@@ -1,0 +1,29 @@
+---
+layout: bootstrap
+---
+
+<div class="container bd-gutter mt-3 my-md-4 bd-layout">
+  <aside class="bd-sidebar scrollBar">
+    <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="bdSidebar"
+      aria-labelledby="bdSidebarOffcanvasLabel">
+      <div class="offcanvas-header border-bottom">
+        <h5 class="offcanvas-title" id="bdSidebarOffcanvasLabel">사용자 매뉴얼 목차</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"
+          data-bs-target="#bdSidebar"></button>
+      </div>
+
+      <div class="offcanvas-body">
+        {% include nav.html %}
+      </div>
+    </div>
+  </aside>
+
+  <main class="bd-main order-1">
+    {% include breadcrumb.html %}
+    <div class="bd-content ps-lg-4">
+      {{ content }}
+    </div>
+
+    {% include bookmark.html %}
+  </main>
+</div>

@@ -1,0 +1,37 @@
+---
+title: 3. 원격 저장소(GitHub) 연동 및 PAT 암호화 인증
+version: MarkQuill v1.0.2
+---
+
+[홈](../index.md) > [내장 Git 소스 제어](./index.md) > **3. 원격 연동 및 PAT 보안 인증**
+
+# 3. 원격 저장소(GitHub) 연동 및 PAT 암호화 인증
+
+GitHub, GitLab 등 HTTPS 원격 저장소와 연결해 여러 Mac에서 문서를 백업하고 동기화할 수 있습니다.
+
+---
+
+## 1. 원격 저장소 및 암호화 인증 설정
+1. Git 패널 상단의 **원격/인증 설정 아이콘 (`link.badge.plus`)**을 클릭합니다.
+2. 다음 정보를 입력하고 **`암호화 저장`**을 클릭합니다.
+   - **원격 저장소 URL (`origin`)**: 예) `https://github.com/username/my-notes.git`
+   - **GitHub / GitLab 사용자명**: 본인 계정 ID
+   - **Personal Access Token (PAT)**: GitHub에서 발급한 `ghp_...` 또는 Fine-grained PAT (저장소 Contents Read/Write 권한)
+   - **기본 커밋 작성자 이름 / 이메일**: 커밋 기록에 남길 이름과 이메일
+
+---
+
+## 2. 왜 안전한가요? (AES-256-GCM 암호화 & 인메모리 인증)
+- **프로젝트 폴더 외부 암호화 저장**: 입력한 PAT는 프로젝트 폴더(`.git/config` 등)에 평문으로 절대 저장되지 않으며, macOS 앱 전용 비공개 보안 파일(`git_credentials.enc`, 파일 권한 `0600`)에 **CryptoKit AES-256-GCM**으로 암호화 보관됩니다.
+- **임시 파일 없는 인메모리 인증**: Push/Pull 시 내장 `libgit2` 엔진과 Apple `SecureTransport` HTTPS 통신을 통해 메모리 콜백으로만 토큰을 전달하므로, 디스크에 임시 인증 파일이나 명령줄 기록이 전혀 남지 않습니다.
+
+---
+
+## 3. 원격 동기화: Pull & Push
+- **Pull (원격 변경 가져오기)**: 상단 **Pull** 버튼으로 `origin`의 최신 커밋을 가져와 Fast-Forward로 안전하게 반영합니다. 이미 최신 상태이거나 이력이 갈라져 수동 병합이 필요한 경우 명확한 안내를 표시합니다.
+- **Push (원격으로 올리기)**: 상단 **Push** 버튼으로 로컬 커밋을 `origin/<현재브랜치>`로 업로드합니다. 최초 푸시 시 업스트림 추적 브랜치도 자동으로 연결됩니다.
+- 상단 브랜치 바에 **앞선 커밋(`↑N`) / 뒤처진 커밋(`↓N`)** 개수가 표시되어 동기화 상태를 한눈에 확인할 수 있습니다.
+
+---
+
+[← 이전: 2. 커밋 · 스냅샷 복원 · 브랜치](./02-커밋-스냅샷복원-브랜치.md) | [내장 Git 개요](./index.md) | [다음: AI 협업 문서 작성 →](../ai/index.md)

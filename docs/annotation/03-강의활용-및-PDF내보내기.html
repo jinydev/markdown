@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="/assets/img/markquill_icon.png">
+
+  <!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>강의·발표 실전 활용 및 PDF 내보내기 | MarkQuill — Native Markdown Editor for macOS</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="강의·발표 실전 활용 및 PDF 내보내기" />
+<meta name="author" content="JinyDev" />
+<meta property="og:locale" content="ko" />
+<meta name="description" content="Preview 직접 편집, 스크롤 연동 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git을 하나로 통합한 macOS 네이티브 마크다운 편집기 공식 가이드" />
+<meta name="twitter:description" property="og:description" content="Preview 직접 편집, 스크롤 연동 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git을 하나로 통합한 macOS 네이티브 마크다운 편집기 공식 가이드" />
+<link rel="canonical" href="http://localhost:4000/annotation/03-%EA%B0%95%EC%9D%98%ED%99%9C%EC%9A%A9-%EB%B0%8F-PDF%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0.html" />
+<meta property="og:url" content="http://localhost:4000/annotation/03-%EA%B0%95%EC%9D%98%ED%99%9C%EC%9A%A9-%EB%B0%8F-PDF%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0.html" />
+<meta property="og:site_name" content="MarkQuill — Native Markdown Editor for macOS" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="강의·발표 실전 활용 및 PDF 내보내기" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Preview 직접 편집, 스크롤 연동 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git을 하나로 통합한 macOS 네이티브 마크다운 편집기 공식 가이드","headline":"강의·발표 실전 활용 및 PDF 내보내기","url":"http://localhost:4000/annotation/03-%EA%B0%95%EC%9D%98%ED%99%9C%EC%9A%A9-%EB%B0%8F-PDF%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  <link href="/assets/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="/assets/css/docs.css" rel="stylesheet" />
+  <link href="/assets/css/highlight.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --mq-navy-top: #1e293b;
+      --mq-navy-bot: #28286b;
+      --mq-gold: #e6a83a;
+    }
+
+    .bd-navbar {
+      background: linear-gradient(90deg, var(--mq-navy-top) 0%, var(--mq-navy-bot) 100%) !important;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.16);
+    }
+
+    .bd-navbar .navbar-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #ffffff !important;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-size: 1.15rem;
+    }
+
+    .bd-navbar .nav-link {
+      color: rgba(255, 255, 255, 0.82) !important;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .bd-navbar .nav-link:hover,
+    .bd-navbar .nav-link.active {
+      color: #ffffff !important;
+      font-weight: 700;
+    }
+
+    blockquote {
+      border-left: solid 4px #3b82f6;
+      padding: 0.75rem 1rem;
+      background-color: #f8fafc;
+      border-radius: 0 0.5rem 0.5rem 0;
+      margin: 1.25rem 0;
+    }
+
+    blockquote > p:last-child {
+      margin-bottom: 0;
+    }
+
+    .bd-content table {
+      width: 100%;
+      margin-bottom: 1.5rem;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+
+    .bd-content table th,
+    .bd-content table td {
+      padding: 0.65rem 0.85rem;
+      border: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+
+    .bd-content table thead th {
+      background-color: #f1f5f9;
+      color: #1e293b;
+      font-weight: 700;
+    }
+
+    .bd-content table tbody tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    .bd-content h1, .bd-content h2, .bd-content h3 {
+      color: #0f172a;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .bd-content h2 {
+      margin-top: 2.25rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .bd-content pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1rem 1.15rem;
+      border-radius: 0.65rem;
+      overflow-x: auto;
+    }
+
+    .bd-content code {
+      font-size: 0.88em;
+    }
+
+    .bd-content p code,
+    .bd-content li code,
+    .bd-content td code {
+      background: #f1f5f9;
+      color: #1e293b;
+      padding: 0.12rem 0.35rem;
+      border-radius: 0.3rem;
+    }
+
+    h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      vertical-align: top;
+    }
+
+    strong a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .scrollBar::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .scrollBar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 5px;
+    }
+
+    .scrollBar::-webkit-scrollbar-track {
+      background: rgba(30, 41, 59, 0.05);
+    }
+  </style>
+
+  <!-- MathJax for LaTeX Rendering -->
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script type="text/javascript" id="MathJax-script" async
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+  </script>
+</head>
+
+<body>
+  <header class="navbar navbar-expand-lg bd-navbar sticky-top">
+    <nav class="container bd-gutter flex-wrap flex-lg-nowrap position-relative" aria-label="Main navigation">
+
+      <!-- Mobile: Left Sidebar Toggle -->
+      <div class="bd-navbar-toggle d-lg-none">
+        <button class="navbar-toggler p-2 text-white" type="button" data-bs-toggle="offcanvas" data-bs-target="#bdSidebar"
+          aria-controls="bdSidebar" aria-label="Toggle docs navigation">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" class="bi" fill="currentColor"
+            viewBox="0 0 16 16">
+            <path fill-rule="evenodd"
+              d="M2.5 11.5A.5.5 0 0 1 3 11h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4A.5.5 0 0 1 3 7h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4A.5.5 0 0 1 3 3h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z">
+            </path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Brand -->
+      <a class="navbar-brand p-0 me-0 me-lg-4" href="/" aria-label="MarkQuill Home">
+        <img src="/assets/img/markquill_icon.png" alt="MarkQuill" width="30" height="30" style="border-radius: 6px;">
+        <span>MarkQuill</span>
+      </a>
+
+      <!-- Mobile: Right Menu Toggle -->
+      <div class="d-flex d-lg-none ms-auto">
+        <button class="navbar-toggler p-2 text-white" type="button" data-bs-toggle="offcanvas" data-bs-target="#bdNavbar"
+          aria-controls="bdNavbar" aria-label="Toggle navigation">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-grid"
+            viewBox="0 0 16 16">
+            <path
+              d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5v-3zM2.5 2a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zm6.5.5A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zM1 10.5A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zm6.5.5A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3z" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Top Navigation Offcanvas -->
+      <div class="offcanvas-lg offcanvas-end flex-grow-1" tabindex="-1" id="bdNavbar"
+        aria-labelledby="bdNavbarOffcanvasLabel" data-bs-scroll="true" style="background-color: #1e293b;">
+        <div class="offcanvas-header px-4 pb-0">
+          <h5 class="offcanvas-title text-white" id="bdNavbarOffcanvasLabel">MarkQuill</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"
+            data-bs-target="#bdNavbar"></button>
+        </div>
+
+        <div class="offcanvas-body p-4 pt-0 p-lg-0">
+          <hr class="d-lg-none text-white-50">
+
+          
+          <ul class="navbar-nav flex-column flex-lg-row bd-navbar-nav">
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/feature.html">주요 기능</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/start/">시작하기</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/basic/">기본 사용법</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/syntax/">문법</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 active"
+                href="/annotation/">판서</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/git/">Git</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/ai/">AI 협업</a>
+            </li>
+            
+          </ul>
+
+          <hr class="d-lg-none text-white-50">
+
+          <ul class="navbar-nav flex-row flex-wrap ms-md-auto align-items-lg-center">
+            <li class="nav-item col-6 col-lg-auto">
+              <a class="nav-link py-2 px-0 px-lg-2" href="https://github.com/jinydev/markquill_for_mac" target="_blank"
+                rel="noopener">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="navbar-nav-svg"
+                  viewBox="0 0 512 499.36" role="img">
+                  <title>GitHub</title>
+                  <path fill="currentColor" fill-rule="evenodd"
+                    d="M256 0C114.64 0 0 114.61 0 256c0 113.09 73.34 209 175.08 242.9 12.8 2.35 17.47-5.56 17.47-12.34 0-6.08-.22-22.18-.35-43.54-71.2 15.49-86.2-34.34-86.2-34.34-11.64-29.57-28.42-37.45-28.42-37.45-23.27-15.84 1.73-15.55 1.73-15.55 25.69 1.81 39.21 26.38 39.21 26.38 22.84 39.12 59.92 27.82 74.5 21.27 2.33-16.54 8.94-27.82 16.25-34.22-56.84-6.43-116.6-28.43-116.6-126.49 0-27.95 10-50.8 26.35-68.69-2.63-6.48-11.42-32.5 2.51-67.75 0 0 21.49-6.88 70.4 26.24a242.65 242.65 0 0 1 128.18 0c48.87-33.13 70.33-26.24 70.33-26.24 14 35.25 5.18 61.27 2.55 67.75 16.41 17.9 26.31 40.75 26.31 68.69 0 98.35-59.85 120-116.88 126.32 9.19 7.9 17.38 23.53 17.38 47.41 0 34.22-.31 61.83-.31 70.23 0 6.85 4.61 14.81 17.6 12.31C438.72 464.97 512 369.08 512 256.02 512 114.62 397.37 0 256 0z">
+                  </path>
+                </svg>
+                <span class="ms-1 small">GitHub</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="container bd-gutter mt-3 my-md-4 bd-layout">
+  <aside class="bd-sidebar scrollBar">
+    <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="bdSidebar"
+      aria-labelledby="bdSidebarOffcanvasLabel">
+      <div class="offcanvas-header border-bottom">
+        <h5 class="offcanvas-title" id="bdSidebarOffcanvasLabel">사용자 매뉴얼 목차</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"
+          data-bs-target="#bdSidebar"></button>
+      </div>
+
+      <div class="offcanvas-body">
+        
+<nav class="bd-links w-100" id="bd-docs-nav" aria-label="Docs navigation">
+  <ul class="bd-links-nav list-unstyled mb-0 pb-3 pb-md-2 pe-lg-2">
+    <li class="bd-links-group py-2">
+      <strong class="bd-links-heading d-flex w-100 align-items-center fw-semibold mb-2">
+        MarkQuill 공식 가이드
+      </strong>
+      <ul class="list-unstyled fw-normal pb-2 small">
+        
+        <li>
+          
+            <a href="/"
+              class="bd-links-link d-inline-block rounded ">
+              홈
+            </a>
+          
+        </li>
+        
+        <li>
+          
+            <a href="/feature.html"
+              class="bd-links-link d-inline-block rounded ">
+              주요 기능 소개
+            </a>
+          
+        </li>
+        
+        <li>
+          
+            
+            
+            <button
+              class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
+              data-bs-toggle="collapse" data-bs-target="#collapse-3"
+              aria-expanded="false">
+              시작하기 및 설정
+              <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
+                xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd"
+                  d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z" />
+              </svg>
+            </button>
+            <div class="collapse " id="collapse-3">
+              <ul class="list-unstyled fw-normal pb-1 small ms-3">
+                
+                <li>
+                  <a href="/start/"
+                    class="bd-links-link d-inline-block rounded ">
+                    시작하기 개요
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    1.1 설치 및 화면 구성
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/start/02-%EC%9E%91%EC%97%85%EC%98%81%EC%97%AD-%EB%B0%8F-%ED%8C%8C%EC%9D%BC%ED%83%90%EC%83%89%EA%B8%B0.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    1.2 작업 영역 & 파일 탐색기
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    1.3 환경 설정 및 전체 단축키
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/start/04-%EB%AC%B4%EB%A3%8C-Pro-%EB%B0%8F-%EA%B5%AC%EB%A7%A4%EB%B3%B5%EC%9B%90.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    1.4 무료 · Pro 및 구매 복원
+                  </a>
+                </li>
+                
+              </ul>
+            </div>
+          
+        </li>
+        
+        <li>
+          
+            
+            
+            <button
+              class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
+              data-bs-toggle="collapse" data-bs-target="#collapse-4"
+              aria-expanded="false">
+              기본 사용법 (Basic)
+              <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
+                xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd"
+                  d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z" />
+              </svg>
+            </button>
+            <div class="collapse " id="collapse-4">
+              <ul class="list-unstyled fw-normal pb-1 small ms-3">
+                
+                <li>
+                  <a href="/basic/"
+                    class="bd-links-link d-inline-block rounded ">
+                    기본 사용법 개요
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/basic/01-%EB%A9%94%EB%89%B4-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    메뉴 구조 및 화면 구성
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/basic/02-%ED%8E%B8%EC%A7%91%EB%AA%A8%EB%93%9C-%EB%B0%8F-%EC%A7%91%EC%A4%91%EB%8F%84%EA%B5%AC.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    편집 모드 및 집중 도구
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/basic/03-%EC%A0%80%EC%9E%A5-%EC%9E%90%EB%8F%99%EC%A0%80%EC%9E%A5-%EB%8B%A4%EC%8B%9C%EC%9D%BD%EA%B8%B0.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    저장 · 자동저장 · 다시읽기
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/basic/04-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    문서 내보내기 (Export)
+                  </a>
+                </li>
+                
+              </ul>
+            </div>
+          
+        </li>
+        
+        <li>
+          
+            <a href="/syntax/"
+              class="bd-links-link d-inline-block rounded ">
+              문법 가이드 홈
+            </a>
+          
+        </li>
+        
+        <li>
+          
+            
+            
+            <button
+              class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
+              data-bs-toggle="collapse" data-bs-target="#collapse-6"
+              aria-expanded="false">
+              문법 ① 기본 문법 (표준)
+              <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
+                xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd"
+                  d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z" />
+              </svg>
+            </button>
+            <div class="collapse " id="collapse-6">
+              <ul class="list-unstyled fw-normal pb-1 small ms-3">
+                
+                <li>
+                  <a href="/syntax/standard/"
+                    class="bd-links-link d-inline-block rounded ">
+                    기본 문법 개요 및 지원표
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/syntax/standard/01-%EC%A0%9C%EB%AA%A9-%EB%AC%B8%EB%8B%A8-%EA%B0%95%EC%A1%B0.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    1.1 제목 · 문단 · 텍스트 강조
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/syntax/standard/02-%EB%AA%A9%EB%A1%9D-%EC%B2%B4%ED%81%AC%EB%B0%95%EC%8A%A4-%EC%9D%B8%EC%9A%A9%EA%B5%AC.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    1.2 목록 · 체크리스트 · 인용구
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/syntax/standard/03-%EB%A7%81%ED%81%AC-%EC%9D%B4%EB%AF%B8%EC%A7%80-%ED%91%9C.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    1.3 링크 · 기본 이미지 · 표
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/syntax/standard/04-%EC%BD%94%EB%93%9C%EB%B8%94%EB%A1%9D-HTML.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    1.4 코드 블록 · Raw HTML
+                  </a>
+                </li>
+                
+              </ul>
+            </div>
+          
+        </li>
+        
+        <li>
+          
+            
+            
+            <button
+              class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
+              data-bs-toggle="collapse" data-bs-target="#collapse-7"
+              aria-expanded="false">
+              문법 ② 확장 문법 (MarkQuill)
+              <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
+                xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd"
+                  d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z" />
+              </svg>
+            </button>
+            <div class="collapse " id="collapse-7">
+              <ul class="list-unstyled fw-normal pb-1 small ms-3">
+                
+                <li>
+                  <a href="/syntax/extended/"
+                    class="bd-links-link d-inline-block rounded ">
+                    확장 문법 개요 및 설계 원칙
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/syntax/extended/01-%EC%9D%B4%EB%AF%B8%EC%A7%80-%ED%81%AC%EA%B8%B0-%EB%B0%B0%EC%B9%98.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    2.1 이미지 크기 · 배치 · 캡션
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/syntax/extended/02-%EB%8B%A4%EB%8B%A8-%EB%A0%88%EC%9D%B4%EC%95%84%EC%9B%83.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    2.2 다단 레이아웃 (:::columns)
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/syntax/extended/03-%EC%BD%9C%EC%95%84%EC%9B%83-%EA%B0%95%EC%A1%B0%EB%B0%95%EC%8A%A4.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    2.3 콜아웃 강조 박스 (:::callout)
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/syntax/extended/04-%EB%AC%B8%EC%84%9C%EB%B6%84%ED%95%A0-%EB%B0%8F-%EC%9D%B8%EB%9D%BC%EC%9D%B8%EA%B2%B0%ED%95%A9.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    2.4 문서 분할 및 인라인 결합
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/syntax/extended/05-%ED%98%95%EA%B4%91%ED%8E%9C-%EC%88%98%EC%8B%9D-Frontmatter-%ED%98%B8%ED%99%98.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    2.5 형광펜 · 수식 · Frontmatter
+                  </a>
+                </li>
+                
+              </ul>
+            </div>
+          
+        </li>
+        
+        <li>
+          
+            
+            
+            <button
+              class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
+              data-bs-toggle="collapse" data-bs-target="#collapse-8"
+              aria-expanded="true">
+              특화 판서 기능 (.mkink)
+              <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
+                xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd"
+                  d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z" />
+              </svg>
+            </button>
+            <div class="collapse show" id="collapse-8">
+              <ul class="list-unstyled fw-normal pb-1 small ms-3">
+                
+                <li>
+                  <a href="/annotation/"
+                    class="bd-links-link d-inline-block rounded ">
+                    판서 기능 개요
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/annotation/01-%ED%8C%90%EC%84%9C%EC%8B%9C%EC%9E%91-%EB%B0%8F-%EB%8F%84%EA%B5%AC8%EC%A2%85.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    1. 판서 시작 및 8종 벡터 도구
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/annotation/02-%EC%8A%A4%ED%81%AC%EB%A1%A4%EC%97%B0%EB%8F%99-%EB%B0%8F-mkink%EC%A0%80%EC%9E%A5.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    2. 스크롤 연동 및 .mkink 저장
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/annotation/03-%EA%B0%95%EC%9D%98%ED%99%9C%EC%9A%A9-%EB%B0%8F-PDF%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0.html"
+                    class="bd-links-link d-inline-block rounded active">
+                    3. 강의 활용 및 PDF 내보내기
+                  </a>
+                </li>
+                
+              </ul>
+            </div>
+          
+        </li>
+        
+        <li>
+          
+            
+            
+            <button
+              class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
+              data-bs-toggle="collapse" data-bs-target="#collapse-9"
+              aria-expanded="false">
+              내장 Git 소스 제어
+              <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
+                xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd"
+                  d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z" />
+              </svg>
+            </button>
+            <div class="collapse " id="collapse-9">
+              <ul class="list-unstyled fw-normal pb-1 small ms-3">
+                
+                <li>
+                  <a href="/git/"
+                    class="bd-links-link d-inline-block rounded ">
+                    내장 Git 개요
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/git/01-%EC%A0%80%EC%9E%A5%EC%86%8C%EC%B4%88%EA%B8%B0%ED%99%94-%EB%B0%8F-%EB%B3%80%EA%B2%BD%EA%B4%80%EB%A6%AC.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    1. 저장소 초기화 · Diff · 변경 관리
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/git/02-%EC%BB%A4%EB%B0%8B-%EC%8A%A4%EB%83%85%EC%83%B7%EB%B3%B5%EC%9B%90-%EB%B8%8C%EB%9E%9C%EC%B9%98.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    2. 커밋 · 스냅샷 복원 · 브랜치
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/git/03-%EC%9B%90%EA%B2%A9%EC%97%B0%EB%8F%99-%EB%B0%8F-PAT%EB%B3%B4%EC%95%88%EC%9D%B8%EC%A6%9D.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    3. 원격 연동 및 PAT 보안 인증
+                  </a>
+                </li>
+                
+              </ul>
+            </div>
+          
+        </li>
+        
+        <li>
+          
+            
+            
+            <button
+              class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
+              data-bs-toggle="collapse" data-bs-target="#collapse-10"
+              aria-expanded="false">
+              AI 협업 문서 작성
+              <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
+                xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd"
+                  d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z" />
+              </svg>
+            </button>
+            <div class="collapse " id="collapse-10">
+              <ul class="list-unstyled fw-normal pb-1 small ms-3">
+                
+                <li>
+                  <a href="/ai/"
+                    class="bd-links-link d-inline-block rounded ">
+                    AI 협업 개요
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/ai/01-API%ED%82%A4-%EB%B0%8F-%EB%B3%B4%EC%95%88%EC%84%A4%EC%A0%95.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    1. API 키 설정 및 보안 관리
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/ai/02-%EB%B8%94%EB%A1%9D-AI-%EC%B1%84%ED%8C%85-%EB%B0%8F-%ED%98%91%EC%97%85.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    2. 선택 블록 AI 채팅 및 협업
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/ai/03-%EC%83%9D%EC%84%B1%ED%98%95-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EB%B0%8F-%EC%8A%A4%ED%83%80%EC%9D%BC%EA%B0%80%EC%9D%B4%EB%93%9C.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    3. 생성형 이미지 및 스타일 가이드
+                  </a>
+                </li>
+                
+              </ul>
+            </div>
+          
+        </li>
+        
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+      </div>
+    </div>
+  </aside>
+
+  <main class="bd-main order-1">
+    
+<nav aria-label="breadcrumb" class="mt-3">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">홈</a></li>
+    
+    
+    
+      
+        
+        
+          
+          
+          <li class="breadcrumb-item"><a href="/annotation/">특화 판서 기능 (.mkink)</a></li>
+        
+      
+    
+      
+        
+        
+          <li class="breadcrumb-item active" aria-current="page">3. 강의·발표 실전 활용 및 PDF 내보내기</li>
+        
+      
+    
+  </ol>
+</nav>
+
+    <div class="bd-content ps-lg-4">
+      <p><a href="../">홈</a> &gt; <a href="./">판서 기능</a> &gt; <strong>3. 강의·발표 실전 활용 및 PDF 내보내기</strong></p>
+
+<h1 id="3-강의발표-실전-활용-및-pdf-내보내기">3. 강의·발표 실전 활용 및 PDF 내보내기</h1>
+
+<h2 id="1-라이브-강의--유튜브-녹화-추천-워크플로우">1. 라이브 강의 · 유튜브 녹화 추천 워크플로우</h2>
+
+<ol>
+  <li><strong>사이드바 접기 (<code class="language-plaintext highlighter-rouge">⌥⌘S</code>)</strong>: 강의 화면에 본문만 넓게 보이도록 왼쪽 사이드바를 깔끔하게 접습니다.</li>
+  <li><strong>가독성 배율 맞추기 (<code class="language-plaintext highlighter-rouge">⌘+</code>)</strong>: 화면 공유·녹화 해상도에 맞게 글자 크기를 110~130%로 키웁니다.</li>
+  <li><strong>핵심 코드·수식 위 실시간 판서 (<code class="language-plaintext highlighter-rouge">⌥⌘D</code>)</strong>:
+    <ul>
+      <li>중요한 문장은 <strong>형광펜</strong>으로 강조하고,</li>
+      <li>코드 흐름이나 아키텍처 다이어그램 위에는 <strong><code class="language-plaintext highlighter-rouge">Shift</code> + 화살표</strong>로 깔끔하게 설명합니다.</li>
+      <li>문서를 아래로 스크롤해도 방금 필기한 내용이 해당 문단에 그대로 남아, 다시 위로 올라가 복습할 때도 필기가 유지됩니다.</li>
+    </ul>
+  </li>
+  <li><strong>수강생 복습 자료 PDF 즉시 배포 (<code class="language-plaintext highlighter-rouge">⇧⌘P</code>)</strong>: 강의가 끝난 직후 판서가 켜진 상태에서 PDF로 내보내면 필기가 모두 포함된 복습 교안이 1초 만에 완성됩니다.</li>
+</ol>
+
+<hr />
+
+<h2 id="2-판서-포함-pdf-vs-판서-제외-원본-pdf">2. 판서 포함 PDF vs 판서 제외 원본 PDF</h2>
+
+<p>MarkQuill의 <strong>PDF 문서로 내보내기 (<code class="language-plaintext highlighter-rouge">⇧⌘P</code>)</strong>는 현재 화면의 <strong>판서 레이어 표시(<code class="language-plaintext highlighter-rouge">⌥⌘H</code>)</strong> 상태를 그대로 반영합니다.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>원하는 결과물</th>
+      <th>준비 상태</th>
+      <th>실행</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>판서가 포함된 강의 복습용 PDF</strong></td>
+      <td>판서 레이어 표시 <strong>켜기</strong> (<code class="language-plaintext highlighter-rouge">⌥⌘H</code> 눈 아이콘 ON)</td>
+      <td><code class="language-plaintext highlighter-rouge">⇧⌘P</code> (파일 → 내보내기 → PDF)</td>
+    </tr>
+    <tr>
+      <td><strong>필기 없는 깨끗한 배포용 원본 PDF</strong></td>
+      <td>판서 레이어 표시 <strong>끄기</strong> (<code class="language-plaintext highlighter-rouge">⌥⌘H</code> 눈 아이콘 OFF)</td>
+      <td><code class="language-plaintext highlighter-rouge">⇧⌘P</code> (파일 → 내보내기 → PDF)</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li><strong>인쇄용 밝은 배경 팁</strong>: 다크 테마(<code class="language-plaintext highlighter-rouge">Midnight Dark</code>)로 강의했다면 PDF 출력 직전에 하단 상태바에서 <strong><code class="language-plaintext highlighter-rouge">Paper Light</code></strong> 또는 <strong><code class="language-plaintext highlighter-rouge">GitHub Clean</code></strong>으로 전환하면 인쇄에 적합한 흰 배경 PDF를 얻을 수 있습니다.</li>
+  <li>내보내기 상세 옵션은 <a href="../basic/04-문서-내보내기.html">3.4 문서 내보내기 (Export)</a>를 참고하세요.</li>
+</ul>
+
+<hr />
+
+<h2 id="3-팀-코드-리뷰--기술-미팅-활용-팁">3. 팀 코드 리뷰 · 기술 미팅 활용 팁</h2>
+
+<ul>
+  <li><strong>Markdown2 다단 레이아웃 + 판서 조합</strong>: 왼쪽에 스크린샷이나 기존 코드, 오른쪽에 개선 코드를 <code class="language-plaintext highlighter-rouge">:::columns{divider}</code>로 나란히 두고, 화살표와 사각형으로 변경 포인트를 짚어 주며 리뷰할 수 있습니다.</li>
+  <li><strong>원본 훼손 없는 리뷰 메모</strong>: 리뷰 중 남긴 판서는 <code class="language-plaintext highlighter-rouge">.mkink</code>로만 저장되므로, 리뷰가 끝난 뒤에도 원본 <code class="language-plaintext highlighter-rouge">.md</code> 문서를 다시 정리할 필요가 없습니다.</li>
+</ul>
+
+<hr />
+
+<table>
+  <tbody>
+    <tr>
+      <td><a href="./02-스크롤연동-및-mkink저장.html">← 이전: 2. 스크롤 연동 및 .mkink 저장</a></td>
+      <td><a href="./">판서 기능 개요</a></td>
+      <td><a href="../git/">다음: 내장 Git 소스 제어 →</a></td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+    <div class="bd-toc mt-3 mb-5 my-lg-0 ps-xl-3 mb-lg-5 text-body-secondary">
+  <button class="btn btn-link p-md-0 mb-2 mb-md-0 text-decoration-none bd-toc-toggle d-md-none" type="button"
+    data-bs-toggle="collapse" data-bs-target="#tocContents" aria-expanded="false" aria-controls="tocContents">
+    이 페이지 목차
+  </button>
+
+  <strong class="d-none d-md-block h6 my-2">이 페이지 목차</strong>
+
+  <div class="collapse bd-toc-collapse" id="tocContents">
+    <nav id="TableOfContents"></nav>
+  </div>
+</div>
+
+  </main>
+</div>
+
+
+  
+<footer class="border-top mt-5 pt-5 pb-4 bg-light text-secondary">
+  <div class="container">
+    <div class="row g-4 mb-4">
+      <!-- 브랜드 소개 -->
+      <div class="col-lg-5">
+        <div class="d-flex align-items-center mb-3">
+          <img src="/assets/img/markquill_icon.png" alt="MarkQuill" width="32" height="32" class="me-2" style="border-radius: 7px;">
+          <span class="fs-5 fw-bold text-dark">MarkQuill for macOS</span>
+        </div>
+        <p class="small text-secondary mb-3 pe-lg-4 lh-base">
+          SwiftUI + AppKit + WebKit으로 설계한 경량 네이티브 macOS 마크다운 편집기입니다. Preview 직접 편집, 스크롤 연동 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git 소스 제어, AI 협업까지 문서 작성의 모든 흐름을 한곳에 담았습니다.
+        </p>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#MarkQuill</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#macOS_Native</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Markdown2</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#강의판서</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Git통합</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#AI협업</span>
+          
+        </div>
+      </div>
+
+      <!-- 사용자 가이드 -->
+      <div class="col-6 col-lg-3">
+        <h6 class="fw-bold text-dark mb-3">사용자 매뉴얼</h6>
+        <ul class="list-unstyled small mb-0">
+          
+          <li class="mb-2">
+            <a href="/feature.html" class="text-secondary text-decoration-none">
+              ✨ 핵심 주요 기능 소개
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/start/" class="text-secondary text-decoration-none">
+              시작하기 및 설정 (Start)
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/basic/" class="text-secondary text-decoration-none">
+              기본 사용법 (Basic)
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/syntax/" class="text-secondary text-decoration-none">
+              문법 (기본 · 확장)
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/annotation/" class="text-secondary text-decoration-none">
+              특화 판서 기능 (.mkink)
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/git/" class="text-secondary text-decoration-none">
+              내장 Git 소스 제어
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/ai/" class="text-secondary text-decoration-none">
+              AI 협업 문서 작성
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+
+      <!-- 주요 문서 & 링크 -->
+      <div class="col-6 col-lg-4">
+        <h6 class="fw-bold text-dark mb-3">핵심 문서 및 참고</h6>
+        <ul class="list-unstyled small mb-0">
+          
+          <li class="mb-2">
+            <a href="/basic/01-%EB%A9%94%EB%89%B4-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html"
+               
+               class="text-secondary text-decoration-none">
+              메뉴 구조 및 화면 구성
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/syntax/standard/"
+               
+               class="text-secondary text-decoration-none">
+              ① 기본 문법 (표준 Markdown)
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/syntax/extended/"
+               
+               class="text-secondary text-decoration-none">
+              ② 확장 문법 (MarkQuill Markdown2)
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/basic/04-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0.html"
+               
+               class="text-secondary text-decoration-none">
+              문서 내보내기(Export) 매뉴얼
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html"
+               
+               class="text-secondary text-decoration-none">
+              환경 설정 및 전체 단축키
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/start/04-%EB%AC%B4%EB%A3%8C-Pro-%EB%B0%8F-%EA%B5%AC%EB%A7%A4%EB%B3%B5%EC%9B%90.html"
+               
+               class="text-secondary text-decoration-none">
+              무료 · Pro 및 구매 복원 안내
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="https://github.com/jinydev/markquill_for_mac"
+               target="_blank" rel="noopener"
+               class="text-secondary text-decoration-none">
+              GitHub 저장소
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+    </div>
+
+    <hr class="my-3 text-muted">
+    <div class="row align-items-center small">
+      <div class="col-md-7 text-center text-md-start mb-2 mb-md-0">
+        <p class="mb-0 text-secondary">
+          Copyright &copy; 2026 <strong>JinyDev</strong>. All Rights Reserved.
+        </p>
+      </div>
+      <div class="col-md-5 text-center text-md-end">
+        <a href="#" class="text-decoration-none text-secondary me-3" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+          맨 위로 가기 ↑
+        </a>
+        <a href="https://github.com/jinydev/markquill_for_mac" target="_blank" rel="noopener" class="text-decoration-none text-secondary">GitHub</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-w76AqPfDkMBDXo30jS1Sgez6pr3x5MlQ1ZAGC+nuZB+EYdgRZgiwxhTBTkF7CXvN"
+    crossorigin="anonymous"></script>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+
+    window.addEventListener('load', async function () {
+      mermaid.initialize({ startOnLoad: false });
+      const mermaidCodes = document.querySelectorAll('pre code.language-mermaid');
+      const mermaidDivs = [];
+      mermaidCodes.forEach(codeBlock => {
+        const mermaidDefinition = codeBlock.textContent.trim();
+        const container = codeBlock.closest('div.highlighter-rouge');
+        const mermaidDiv = document.createElement('div');
+        mermaidDiv.className = 'mermaid';
+        mermaidDiv.textContent = mermaidDefinition;
+        if (container) {
+          container.replaceWith(mermaidDiv);
+        } else if (codeBlock.parentElement) {
+          codeBlock.parentElement.replaceWith(mermaidDiv);
+        }
+        mermaidDivs.push(mermaidDiv);
+      });
+      if (mermaidDivs.length > 0) {
+        await mermaid.run({ nodes: mermaidDivs });
+      }
+    });
+  </script>
+  <script src="/assets/js/toc.js"></script>
+</body>
+
+</html>

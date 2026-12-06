@@ -1,0 +1,42 @@
+title: "MarkQuill — Native Markdown Editor for macOS"
+description: "Preview 직접 편집, 스크롤 연동 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git을 하나로 통합한 macOS 네이티브 마크다운 편집기 공식 가이드"
+author: "JinyDev"
+lang: ko
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-gist
+
+# Build Settings (GitHub Pages: docs/)
+source: src
+destination: docs
+url: "https://markdown.jiny.dev"
+baseurl: ""
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  math_engine: mathjax
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: "docs"
+
+sass:
+  load_paths:
+    - _sass
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/
+  - .github/
+  - .git/
+  - .jekyll-cache/
+  - README.md

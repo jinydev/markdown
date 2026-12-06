@@ -1,0 +1,67 @@
+{% assign f = site.data.footer %}
+<footer class="border-top mt-5 pt-5 pb-4 bg-light text-secondary">
+  <div class="container">
+    <div class="row g-4 mb-4">
+      <!-- 브랜드 소개 -->
+      <div class="col-lg-5">
+        <div class="d-flex align-items-center mb-3">
+          <img src="{{ '/assets/img/markquill_icon.png' | relative_url }}" alt="MarkQuill" width="32" height="32" class="me-2" style="border-radius: 7px;">
+          <span class="fs-5 fw-bold text-dark">{{ f.brand.title }}</span>
+        </div>
+        <p class="small text-secondary mb-3 pe-lg-4 lh-base">
+          {{ f.brand.description }}
+        </p>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          {% for badge in f.brand.badges %}
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">{{ badge }}</span>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- 사용자 가이드 -->
+      <div class="col-6 col-lg-3">
+        <h6 class="fw-bold text-dark mb-3">사용자 매뉴얼</h6>
+        <ul class="list-unstyled small mb-0">
+          {% for link in f.guide_links %}
+          <li class="mb-2">
+            <a href="{{ link.url | relative_url }}" class="text-secondary text-decoration-none">
+              {{ link.title }}
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <!-- 주요 문서 & 링크 -->
+      <div class="col-6 col-lg-4">
+        <h6 class="fw-bold text-dark mb-3">핵심 문서 및 참고</h6>
+        <ul class="list-unstyled small mb-0">
+          {% for link in f.resource_links %}
+          <li class="mb-2">
+            <a href="{% if link.external %}{{ link.url }}{% else %}{{ link.url | relative_url }}{% endif %}"
+               {% if link.external %}target="_blank" rel="noopener"{% endif %}
+               class="text-secondary text-decoration-none">
+              {{ link.title }}
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <hr class="my-3 text-muted">
+    <div class="row align-items-center small">
+      <div class="col-md-7 text-center text-md-start mb-2 mb-md-0">
+        <p class="mb-0 text-secondary">
+          Copyright &copy; {{ f.copyright.years }} <strong>{{ f.copyright.owner }}</strong>. {{ f.copyright.rights }}
+        </p>
+      </div>
+      <div class="col-md-5 text-center text-md-end">
+        <a href="#" class="text-decoration-none text-secondary me-3" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+          맨 위로 가기 ↑
+        </a>
+        <a href="https://github.com/jinydev/markquill_for_mac" target="_blank" rel="noopener" class="text-decoration-none text-secondary">GitHub</a>
+      </div>
+    </div>
+  </div>
+</footer>
