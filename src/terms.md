@@ -1,0 +1,59 @@
+---
+title: MarkQuill 이용약관 (Terms of Use)
+version: MarkQuill v1.0.2
+---
+
+[홈](./index.md) > **이용약관**
+
+# MarkQuill 이용약관 (Terms of Use)
+
+*최종 업데이트: 2026년 12월 7일*
+
+본 약관은 JinyDev(이하 "개발자")가 제공하는 **MarkQuill** 애플리케이션(macOS, iPadOS, iOS, Android 버전 일체, 이하 "앱") 및 관련 공식 웹사이트(`markdown.jiny.dev`)의 이용 조건을 규정합니다. App Store를 통해 배포되는 앱에는 **Apple 표준 최종 사용자 사용권 계약(Apple Standard EULA)**이, Google Play를 통해 배포되는 Android 앱에는 **Google Play 서비스 약관**이 함께 적용됩니다.
+
+- Apple 표준 EULA 원문: [https://www.apple.com/legal/internet-services/itunes/dev/stdeula/](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/)
+
+---
+
+## 1. 서비스 개요 및 지원 기기
+
+MarkQuill은 macOS, iPadOS, iOS, Android 환경에서 마크다운(`.md`) 문서 작성, Markdown2 확장 문법 렌더링, 강의 판서(`.mkink`), 내장 `libgit2` Git 소스 제어(Apple), 클라우드/로컬 작업 영역 연동, BYOK AI 문서 협업 및 문서 내보내기를 제공하는 로컬 우선(Local-First) 네이티브 애플리케이션입니다.
+
+## 2. 30일 무료 체험 및 연간 통합 구독
+
+1. **30일 무료 사용 기간**:
+   - 처음 앱을 설치한 사용자는 사전 결제 정보 입력 없이 설치일로부터 **30일간** 모든 기능을 자유롭게 사용할 수 있습니다. 30일 무료 사용 기간이 종료되더라도 사용자가 직접 구독을 신청하기 전까지는 어떠한 요금도 자동 청구되지 않습니다.
+2. **구독 상품명 및 요금**:
+   - **MarkQuill 연간 통합 구독 (`com.markquill.pro.yearly`)**: **연간 $9.99** (App Store 지역·환율 및 세금 정책에 따라 현지 통화로 표시·청구됩니다.)
+3. **플랫폼별 전 기기 통합 사용**:
+   - **Apple (Universal Purchase)**: 1회의 유효한 App Store 연간 구독으로 동일한 Apple ID가 로그인된 **Mac, iPad, iPhone** 모든 기기에서 전체 기능을 이용할 수 있습니다.
+   - **Android (Google Play)**: 1회의 유효한 Google Play 연간 구독으로 동일한 Google 계정이 로그인된 모든 **Android 스마트폰·폴더블·태블릿**에서 전체 기능을 이용할 수 있습니다.
+4. **자동 갱신 및 해지**:
+   - 연간 구독 신청 후 현재 구독 기간 만료 **최소 24시간 전까지** 자동 갱신을 끄지 않으면 구독이 자동으로 갱신되며, 기간 종료 전 24시간 이내에 Apple ID 또는 Google Play 계정으로 연간 구독 요금이 청구됩니다.
+   - 구독 관리 및 해지는 [Apple 구독 관리](https://apps.apple.com/account/subscriptions) 또는 [Google Play 구독 관리](https://play.google.com/store/account/subscriptions)에서 언제든 직접 진행할 수 있습니다.
+5. **결제 및 환불**:
+   - 모든 결제는 Apple App Store 또는 Google Play를 통해 처리되며, 개발자는 사용자의 결제 카드 정보를 수집·보관하지 않습니다.
+   - 환불 요청은 각 스토어 정책을 따릅니다. ([Apple 환불](https://reportaproblem.apple.com/) · [Google Play 환불](https://support.google.com/googleplay/answer/2479637))
+6. **구독 만료 후 데이터 접근 보장**:
+   - 30일 무료 사용 기간 또는 구독이 만료된 이후에도 사용자의 로컬 디스크 및 iCloud Drive에 저장된 `.md`, `.mkink` 및 첨부 이미지는 삭제되거나 잠기지 않습니다.
+   - 만료 상태에서도 앱 내에서 **기존 문서의 읽기 전용 열람과 4종 내보내기(Markdown · GitHub MD · HTML · PDF)**는 영구 무료로 제공됩니다.
+
+## 3. 사용자 콘텐츠 및 외부 API(BYOK)
+
+1. **콘텐츠 소유권**: 사용자가 MarkQuill로 작성한 모든 마크다운 문서, 판서 데이터(`.mkink`), 이미지 및 Git 저장소의 모든 권리는 전적으로 사용자에게 귀속됩니다.
+2. **BYOK AI 서비스**: AI 협업 기능은 사용자가 직접 발급·입력한 외부 AI 공급자(Google Gemini, OpenAI, Custom OpenAI 호환 엔드포인트 등)의 API 키를 사용합니다. 외부 API 이용에 따른 요금, 한도 및 데이터 처리는 해당 AI 공급자의 약관을 따릅니다.
+3. **Git 원격 저장소**: 내장 `libgit2`를 통해 GitHub, GitLab 등 외부 원격 저장소에 Push/Pull 시 발생하는 데이터 전송은 해당 원격 플랫폼의 약관을 따릅니다.
+
+## 4. 면책 및 책임의 한계
+
+1. 앱은 "있는 그대로(AS-IS)" 제공되며, 관련 법령이 허용하는 범위 내에서 개발자는 사용자의 기기 고장, OS 오류, iCloud 동기화 충돌 또는 외부 서비스 장애로 인한 데이터 손실에 대해 간접·특별·결과적 책임을 지지 않습니다. 중요한 문서는 정기적인 Git 커밋 또는 별도 백업을 권장합니다.
+2. 개발자는 기능 개선 및 보안 패치를 위해 앱의 일부 기능을 업데이트하거나 변경할 수 있습니다.
+
+## 5. 약관 변경 및 문의
+
+- 본 약관이 변경될 경우 공식 웹사이트(`https://markdown.jiny.dev/terms.html`)에 최신 버전과 시행일을 게시합니다.
+- 문의 및 지원: [GitHub Issues (jinydev/markquill_for_mac)](https://github.com/jinydev/markquill_for_mac/issues)
+
+---
+
+[← 가격 및 구독 정책](./pricing.md) | [개인정보 처리방침 →](./privacy.md)

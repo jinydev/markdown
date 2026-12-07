@@ -1,14 +1,14 @@
 ---
 title: MarkQuill 핵심 주요 기능 소개
 version: MarkQuill v1.0.2
-platform: macOS 14.0 (Sonoma) 이상
+platform: macOS 14+ · iPadOS 17+ · iOS 17+ · Android 8.0+ (API 26+)
 ---
 
 [홈](./index.md) > **주요 기능 소개**
 
 # MarkQuill 핵심 주요 기능
 
-**MarkQuill**은 단순한 마크다운 뷰어가 아닙니다. macOS 네이티브 환경에서 **직관적인 작성(Preview 직접 편집)**, **문서 위 실시간 설명(강의 판서)**, **풍부한 시각 문서 정리(Markdown2 확장 문법)**를 하나로 통합한 차세대 마크다운 편집기입니다.
+**MarkQuill**은 단순한 마크다운 뷰어가 아닙니다. **Mac · iPad · iPhone · Android** 순수 네이티브 환경에서 **직관적인 작성(Preview 직접 편집)**, **문서 위 실시간 설명(강의 판서)**, **풍부한 시각 문서 정리(Markdown2 확장 문법)**를 하나로 통합한 차세대 마크다운 편집기입니다. 처음 설치 후 **30일간 어떠한 경고나 제한 없이 무료로 사용**하고, 이후 **연간 $9.99** 구독으로 계속 이용할 수 있습니다.
 
 ---
 
@@ -21,7 +21,7 @@ platform: macOS 14.0 (Sonoma) 이상
 - **Code 원문 (`⌥⌘2`) & 1:1 분할 모드 (`⌥⌘3`) 즉시 전환**: 정밀한 원문 제어가 필요할 때는 `⌘/` 한 번으로 Code 모드로 전환하거나, 상단 기준 양방향 스크롤 동기화가 적용된 분할 모드에서 깜빡임 없이 동시에 편집할 수 있습니다.
 - **통합 실행 취소(`⌘Z`) & 다시 실행(`⇧⌘Z`)**: Preview·Code·분할 어느 모드에서 작업하든 텍스트 입력, 이미지 크기 조절, 다단 삽입, 문서 분할까지 **최대 150단계**를 일관되게 되돌릴 수 있습니다.
 - **서식 툴바 · 이미지 자동 저장 · 외부 편집 `다시읽기`**: 스크린샷을 `⌘V`로 붙여넣으면 `./img/` 폴더에 자동 저장·삽입되며, VS Code 등 외부 편집기에서 수정한 내용도 **`다시읽기`(`⇧⌘R`)**로 안전하게 동기화합니다.
-- **4종 에디토리얼 테마 & 집중 도구**: `Paper Light`, `Midnight Dark`, `Warm Sepia`, `GitHub Clean` 4종 테마와 **포커스 모드(`⌥⌘F`) · 타자기 모드(`⇧⌘T`)**를 모두 무료로 제공합니다.
+- **4종 에디토리얼 테마 & 집중 도구**: `Paper Light`, `Midnight Dark`, `Warm Sepia`, `GitHub Clean` 4종 테마와 **포커스 모드(`⌥⌘F`) · 타자기 모드(`⇧⌘T`)**를 기본 제공합니다.
 
 > 자세한 사용법: [기본 사용법 (메뉴 · 편집 모드)](./basic/index.md) · [편집 모드 및 집중 도구](./basic/02-편집모드-및-집중도구.md) · [저장 · 자동저장 · 다시읽기](./basic/03-저장-자동저장-다시읽기.md)
 
@@ -60,6 +60,32 @@ platform: macOS 14.0 (Sonoma) 이상
 - **외부 플랫폼 100% 호환 (No Vendor Lock-in)**: **파일 → 내보내기 → GitHub 호환 표준 마크다운 (`.md`)**을 실행하면 Markdown2 이미지(`<img>`), 다단(`<table>`), 콜아웃(`> [!TIP]`)이 GitHub·Notion에서도 깨지지 않는 표준 형식으로 자동 변환됩니다.
 
 > 자세한 사용법: [문법 가이드 홈](./syntax/index.md) · [확장 문법(Markdown2)](./syntax/extended/index.md) · [문서 분할 및 인라인 결합](./syntax/extended/04-문서분할-및-인라인결합.md) · [3.4 문서 내보내기](./basic/04-문서-내보내기.md)
+
+---
+
+## 4. Mac · iPad · iPhone 하나의 구독으로 완벽한 Apple 생태계 연동
+
+MarkQuill은 Mac, iPad, iPhone이 **`MarkQuillCore` 공유 엔진**을 100% 함께 사용하며, **연간 $9.99 1회 구독(신규 30일 무료 체험)**으로 동일 Apple ID의 모든 기기에서 추가 비용 없이 사용할 수 있습니다.
+
+- **iPad (`iPadOS 17+`)**: `NavigationSplitView` 기반 문서 탐색기, **Apple Pencil 전용 판서 + 손가락 스크롤(팜 리젝션)**, Preview/Code/Split 분할 편집, Magic Keyboard 단축키 지원
+- **iPhone (`iOS 17+`)**: 한 손 탐색에 맞춘 깔끔한 모바일 탐색기, 실수 터치를 막는 **기본 수정 잠금(읽기 전용 → 원탭 잠금 해제 편집)**, **1손가락 판서 + 2손가락 스크롤** 및 `✋` 스크롤 전환 버튼
+- **3가지 명확한 저장 공간 (iPad & iPhone)**: ① 앱 내부 기본 문서함 ② 기기 로컬 외부 폴더(앱 삭제 후에도 보존) ③ **iCloud Drive**(Mac · iPad · iPhone 간 `.md` 및 `.mkink` 자동 동기화)
+- **빠른 작업 흐름**: 목록에서 **왼쪽 스와이프**로 빈 새 문서 편집창을 즉시 열고 이탈 시 파일명·저장 위치를 지정할 수 있으며, `⋯` 메뉴로 파일·폴더 **이동**(동반 `.mkink` 포함)까지 깔끔하게 지원합니다.
+
+---
+
+## 5. Android 순수 Java 네이티브 에디션 (Bar · 폴더블 · 14" 태블릿)
+
+Android 버전(`MarkQuill_android`)은 Kotlin·Flutter·Electron 없이 **100% 순수 Java 네이티브(Java 17 + AndroidX + Material 3 + WebView)**로 구현해 구형 기기부터 최신 플래그십까지 빠르고 가볍게 동작합니다. Mac · iPad · iPhone과 동일한 **Markdown2 문법**과 **`.mkink` 강의 판서 포맷**을 100% 호환합니다.
+
+- **3가지 Android 폼팩터 완벽 대응**:
+  1. **Bar 스마트폰 (갤럭시 노트8 등 · Android 8.0 / API 26 이상)**: API 26 완전 호환 I/O, **S-Pen 스타일러스 판서 팜 리젝션**, 1단 빠른 탐색기 및 아이콘 전용 에디터 툴바
+  2. **폴더블 스마트폰 (갤럭시 Z 폴드5 등)**: 접힘 커버 화면 초협소 폭 최적화 ↔ 펼침 시 **2단 탐색기 + 실시간 미리보기** 및 **분할(Code+Preview)** 모드 무손실 자동 전환
+  3. **14인치 대화면 태블릿 (갤럭시 탭 S8 울트라 등)**: 데스크톱급 **2단 탐색기(`340dp`) + 실시간 미리보기**, Samsung DeX / 리사이즈 멀티윈도우, **외장 키보드 단축키(`Ctrl+N/S/B/I/K/1~3/Z/D/L`)** 지원
+- **3개 저장 공간 작업 영역 (Android SAF)**: ① **앱 내부 기본 문서함** ② **내 기기 로컬 폴더**(`Documents` · `Download`, 앱 삭제 후에도 유지) ③ **클라우드 저장소 (Google Drive · OneDrive)** 폴더/문서 직접 연결 및 `.mkink` 동반 관리
+- **모바일 UX 통일**: 왼쪽 스와이프 빠른 새 문서 초안, 기본 수정 잠금 보호, 좌측 슬라이드 목차, 파일/폴더 이동, `PrintManager` PDF · HTML · GitHub `.md` 내보내기, Google Play 공식 인앱 구독(`com.markquill.pro.yearly`) 지원
+
+> 자세한 요금제 및 정책: [가격 및 구독 정책 (30일 무료 · 연 $9.99)](./pricing.md)
 
 ---
 
