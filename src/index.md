@@ -5,6 +5,8 @@ title: "MarkQuill — Windows · macOS · iPad · iPhone · Android 네이티브
 
 {% include home_hero.html %}
 
+{% include home_showcase.html %}
+
 {% include home_features.html %}
 
 {% include home_platforms.html %}
