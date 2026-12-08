@@ -1,17 +1,48 @@
 {% assign current_url = page.url | url_decode %}
+{% assign url_parts = current_url | split: '/' %}
+{% assign top_dir = url_parts[1] %}
+
+{% assign section_data = site.data.navigation %}
+{% if top_dir == "feature.html" %}
+  {% assign section_data = site.data.feature %}
+{% elsif top_dir == "pricing.html" or top_dir == "terms.html" or top_dir == "privacy.html" %}
+  {% assign section_data = site.data.pricing %}
+{% elsif top_dir == "start" %}
+  {% assign section_data = site.data.start %}
+{% elsif top_dir == "basic" %}
+  {% assign section_data = site.data.basic %}
+{% elsif top_dir == "syntax" %}
+  {% assign section_data = site.data.syntax %}
+{% elsif top_dir == "annotation" %}
+  {% assign section_data = site.data.annotation %}
+{% elsif top_dir == "git" %}
+  {% assign section_data = site.data.git %}
+{% elsif top_dir == "ai" %}
+  {% assign section_data = site.data.ai %}
+{% endif %}
+
+{% assign part_data = section_data.main %}
+{% assign section_heading = section_data.title | default: "MarkQuill 공식 가이드" %}
+
 <nav class="bd-links w-100" id="bd-docs-nav" aria-label="Docs navigation">
   <ul class="bd-links-nav list-unstyled mb-0 pb-3 pb-md-2 pe-lg-2">
     <li class="bd-links-group py-2">
       <strong class="bd-links-heading d-flex w-100 align-items-center fw-semibold mb-2">
-        MarkQuill 공식 가이드
+        {{ section_heading }}
       </strong>
       <ul class="list-unstyled fw-normal pb-2 small">
-        {% for item in site.data.navigation.main %}
+        {% for item in part_data %}
         <li>
           {% if item.subitems %}
             {% assign is_active_group = false %}
-            {% if current_url contains item.url %}
+            {% if current_url == "/syntax/" or current_url contains item.url %}
               {% assign is_active_group = true %}
+            {% else %}
+              {% for subitem in item.subitems %}
+                {% if current_url == subitem.url %}
+                  {% assign is_active_group = true %}
+                {% endif %}
+              {% endfor %}
             {% endif %}
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 {% unless is_active_group %}collapsed{% endunless %} w-100"
