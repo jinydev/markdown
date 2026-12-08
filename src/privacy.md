@@ -1,15 +1,15 @@
 ---
 title: MarkQuill 개인정보 처리방침 (Privacy Policy)
-version: MarkQuill v1.0.2
+version: MarkQuill v1.0.3
 ---
 
 [홈](./index.md) > **개인정보 처리방침**
 
 # MarkQuill 개인정보 처리방침 (Privacy Policy)
 
-*최종 업데이트: 2026년 12월 7일*
+*최종 업데이트: 2026년 12월 8일*
 
-JinyDev(이하 "개발자")는 **MarkQuill**(macOS, iPadOS, iOS, Android 앱 일체) 사용자의 프라이버시를 최우선으로 설계했습니다. MarkQuill은 **100% 로컬 우선(Local-First)** 아키텍처로 동작하며, 사용자의 문서나 개인정보를 수집하는 별도의 백엔드 서버를 운영하지 않습니다.
+JinyDev(이하 "개발자")는 **MarkQuill**(macOS, Windows, iPadOS, iOS, Android 앱 일체) 사용자의 프라이버시를 최우선으로 설계했습니다. MarkQuill은 **100% 로컬 우선(Local-First)** 아키텍처로 동작하며, 사용자의 문서나 개인정보를 수집하는 별도의 백엔드 서버를 운영하지 않습니다.
 
 ---
 
@@ -25,17 +25,17 @@ MarkQuill은 다음 정보를 **수집, 저장, 추적, 제3자 판매하지 않
 
 MarkQuill이 기능 수행을 위해 로컬에 저장하는 설정 정보는 모두 사용자의 기기 내부에만 머뭅니다.
 
-1. **AI API 키 (BYOK)**: 사용자가 입력한 Google Gemini, OpenAI, Custom API 키는 Apple **CryptoKit AES-256-GCM**으로 암호화되어 기기 내부 보안 저장소에만 보관되며, 개발자 서버를 거치지 않고 사용자가 지정한 AI 공급자 API 엔드포인트로 직접 HTTPS 통신합니다.
+1. **AI API 키 (BYOK)**: 사용자가 입력한 Google Gemini, OpenAI, Custom API 키는 Apple **CryptoKit AES-256-GCM**, Windows **DPAPI(`ProtectedData`)**, 또는 Android **Keystore AES-256-GCM**으로 암호화되어 기기 내부 보안 저장소에만 보관되며, 개발자 서버를 거치지 않고 사용자가 지정한 AI 공급자 API 엔드포인트로 직접 HTTPS 통신합니다.
 2. **Git 원격 인증 토큰 (PAT)**: 원격 저장소 Push/Pull용 Personal Access Token 역시 작업 영역 폴더 외부의 기기 로컬 저장소에 **AES-256-GCM**으로 암호화 보관되며(macOS 파일 권한 `0600`), `.git` 저장소나 문서 폴더에 평문으로 기록되지 않습니다.
 3. **작업 영역 접근 권한**: 사용자가 직접 선택한 폴더만 macOS/iOS **Security-Scoped Bookmark** 또는 Android **Storage Access Framework(SAF)** 표준 메커니즘을 통해 안전하게 접근합니다.
 
-## 3. 스토어 결제 및 클라우드 연동 (App Store · Google Play · iCloud · Drive · OneDrive)
+## 3. 스토어 결제 및 클라우드 연동 (App Store · Microsoft Store · Google Play · iCloud · Drive · OneDrive)
 
-1. **인앱 구독 및 결제 (StoreKit 2 / Google Play Billing 7)**:
-   - 연간 통합 구독(`$9.99/년`), 구매 복원 및 영수증 검증은 전적으로 Apple의 **StoreKit 2** 또는 Google의 **Play Billing Library**를 통해 처리됩니다.
-   - 결제 수단, 청구 주소, 계정 정보는 Apple 또는 Google이 직접 관리하며 개발자는 이에 접근하지 않습니다.
+1. **인앱 구독 및 결제 (StoreKit 2 / Microsoft StoreContext / Google Play Billing 7)**:
+   - 연간 통합 구독(`$9.99/년`), 구매 복원 및 영수증 검증은 전적으로 Apple의 **StoreKit 2**, Microsoft의 **StoreContext**, 또는 Google의 **Play Billing Library**를 통해 처리됩니다.
+   - 결제 수단, 청구 주소, 계정 정보는 각 스토어(Apple / Microsoft / Google)가 직접 관리하며 개발자는 이에 접근하지 않습니다.
 2. **클라우드 폴더 동기화 (선택)**:
-   - 사용자가 **iCloud Drive**(Apple) 또는 **Google Drive · Microsoft OneDrive**(Android SAF) 폴더를 작업 영역으로 연결한 경우, 파일 동기화는 각 클라우드 공급자 인프라를 통해 이루어지며 해당 서비스의 개인정보 처리방침이 적용됩니다.
+   - 사용자가 **iCloud Drive**(Apple), **Microsoft OneDrive**(Windows · Android), 또는 **Google Drive**(Android SAF) 폴더를 작업 영역으로 연결한 경우, 파일 동기화는 각 클라우드 공급자 인프라를 통해 이루어지며 해당 서비스의 개인정보 처리방침이 적용됩니다.
 
 ## 4. 제3자 서비스로의 직접 통신 (사용자 명시적 실행 시)
 

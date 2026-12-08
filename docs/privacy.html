@@ -816,9 +816,9 @@
 
 <h1 id="markquill-개인정보-처리방침-privacy-policy">MarkQuill 개인정보 처리방침 (Privacy Policy)</h1>
 
-<p><em>최종 업데이트: 2026년 12월 7일</em></p>
+<p><em>최종 업데이트: 2026년 12월 8일</em></p>
 
-<p>JinyDev(이하 “개발자”)는 <strong>MarkQuill</strong>(macOS, iPadOS, iOS, Android 앱 일체) 사용자의 프라이버시를 최우선으로 설계했습니다. MarkQuill은 <strong>100% 로컬 우선(Local-First)</strong> 아키텍처로 동작하며, 사용자의 문서나 개인정보를 수집하는 별도의 백엔드 서버를 운영하지 않습니다.</p>
+<p>JinyDev(이하 “개발자”)는 <strong>MarkQuill</strong>(macOS, Windows, iPadOS, iOS, Android 앱 일체) 사용자의 프라이버시를 최우선으로 설계했습니다. MarkQuill은 <strong>100% 로컬 우선(Local-First)</strong> 아키텍처로 동작하며, 사용자의 문서나 개인정보를 수집하는 별도의 백엔드 서버를 운영하지 않습니다.</p>
 
 <hr />
 
@@ -837,23 +837,23 @@
 <p>MarkQuill이 기능 수행을 위해 로컬에 저장하는 설정 정보는 모두 사용자의 기기 내부에만 머뭅니다.</p>
 
 <ol>
-  <li><strong>AI API 키 (BYOK)</strong>: 사용자가 입력한 Google Gemini, OpenAI, Custom API 키는 Apple <strong>CryptoKit AES-256-GCM</strong>으로 암호화되어 기기 내부 보안 저장소에만 보관되며, 개발자 서버를 거치지 않고 사용자가 지정한 AI 공급자 API 엔드포인트로 직접 HTTPS 통신합니다.</li>
+  <li><strong>AI API 키 (BYOK)</strong>: 사용자가 입력한 Google Gemini, OpenAI, Custom API 키는 Apple <strong>CryptoKit AES-256-GCM</strong>, Windows <strong>DPAPI(<code class="language-plaintext highlighter-rouge">ProtectedData</code>)</strong>, 또는 Android <strong>Keystore AES-256-GCM</strong>으로 암호화되어 기기 내부 보안 저장소에만 보관되며, 개발자 서버를 거치지 않고 사용자가 지정한 AI 공급자 API 엔드포인트로 직접 HTTPS 통신합니다.</li>
   <li><strong>Git 원격 인증 토큰 (PAT)</strong>: 원격 저장소 Push/Pull용 Personal Access Token 역시 작업 영역 폴더 외부의 기기 로컬 저장소에 <strong>AES-256-GCM</strong>으로 암호화 보관되며(macOS 파일 권한 <code class="language-plaintext highlighter-rouge">0600</code>), <code class="language-plaintext highlighter-rouge">.git</code> 저장소나 문서 폴더에 평문으로 기록되지 않습니다.</li>
   <li><strong>작업 영역 접근 권한</strong>: 사용자가 직접 선택한 폴더만 macOS/iOS <strong>Security-Scoped Bookmark</strong> 또는 Android <strong>Storage Access Framework(SAF)</strong> 표준 메커니즘을 통해 안전하게 접근합니다.</li>
 </ol>
 
-<h2 id="3-스토어-결제-및-클라우드-연동-app-store--google-play--icloud--drive--onedrive">3. 스토어 결제 및 클라우드 연동 (App Store · Google Play · iCloud · Drive · OneDrive)</h2>
+<h2 id="3-스토어-결제-및-클라우드-연동-app-store--microsoft-store--google-play--icloud--drive--onedrive">3. 스토어 결제 및 클라우드 연동 (App Store · Microsoft Store · Google Play · iCloud · Drive · OneDrive)</h2>
 
 <ol>
-  <li><strong>인앱 구독 및 결제 (StoreKit 2 / Google Play Billing 7)</strong>:
+  <li><strong>인앱 구독 및 결제 (StoreKit 2 / Microsoft StoreContext / Google Play Billing 7)</strong>:
     <ul>
-      <li>연간 통합 구독(<code class="language-plaintext highlighter-rouge">$9.99/년</code>), 구매 복원 및 영수증 검증은 전적으로 Apple의 <strong>StoreKit 2</strong> 또는 Google의 <strong>Play Billing Library</strong>를 통해 처리됩니다.</li>
-      <li>결제 수단, 청구 주소, 계정 정보는 Apple 또는 Google이 직접 관리하며 개발자는 이에 접근하지 않습니다.</li>
+      <li>연간 통합 구독(<code class="language-plaintext highlighter-rouge">$9.99/년</code>), 구매 복원 및 영수증 검증은 전적으로 Apple의 <strong>StoreKit 2</strong>, Microsoft의 <strong>StoreContext</strong>, 또는 Google의 <strong>Play Billing Library</strong>를 통해 처리됩니다.</li>
+      <li>결제 수단, 청구 주소, 계정 정보는 각 스토어(Apple / Microsoft / Google)가 직접 관리하며 개발자는 이에 접근하지 않습니다.</li>
     </ul>
   </li>
   <li><strong>클라우드 폴더 동기화 (선택)</strong>:
     <ul>
-      <li>사용자가 <strong>iCloud Drive</strong>(Apple) 또는 <strong>Google Drive · Microsoft OneDrive</strong>(Android SAF) 폴더를 작업 영역으로 연결한 경우, 파일 동기화는 각 클라우드 공급자 인프라를 통해 이루어지며 해당 서비스의 개인정보 처리방침이 적용됩니다.</li>
+      <li>사용자가 <strong>iCloud Drive</strong>(Apple), <strong>Microsoft OneDrive</strong>(Windows · Android), 또는 <strong>Google Drive</strong>(Android SAF) 폴더를 작업 영역으로 연결한 경우, 파일 동기화는 각 클라우드 공급자 인프라를 통해 이루어지며 해당 서비스의 개인정보 처리방침이 적용됩니다.</li>
     </ul>
   </li>
 </ol>
@@ -920,13 +920,15 @@
           <span class="fs-5 fw-bold text-dark">MarkQuill</span>
         </div>
         <p class="small text-secondary mb-3 pe-lg-4 lh-base">
-          Mac · iPad · iPhone(SwiftUI) 및 Android(순수 Java) 네이티브 마크다운 편집기입니다. 설치 후 30일 무료 사용 후 연 $9.99 구독으로 Preview 직접 편집, 강의 판서(.mkink), Markdown2, 내장 Git, AI 협업을 통합 이용할 수 있습니다.
+          macOS · Windows(WinUI 3) · iPad · iPhone(SwiftUI) · Android(순수 Java) 5대 플랫폼 네이티브 마크다운 편집기입니다. 설치 후 30일 무료 사용 후 연 $9.99 구독으로 Preview 직접 편집, 강의 판서(.mkink), Markdown2, 내장 Git, AI 협업을 통합 이용할 수 있습니다.
         </p>
         <div class="d-flex flex-wrap gap-2 mb-3">
           
           <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#MarkQuill</span>
           
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Mac_iPad_iPhone</span>
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#macOS_Windows</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#iPad_iPhone</span>
           
           <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Android_Java</span>
           

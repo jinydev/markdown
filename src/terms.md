@@ -1,15 +1,15 @@
 ---
 title: MarkQuill 이용약관 (Terms of Use)
-version: MarkQuill v1.0.2
+version: MarkQuill v1.0.3
 ---
 
 [홈](./index.md) > **이용약관**
 
 # MarkQuill 이용약관 (Terms of Use)
 
-*최종 업데이트: 2026년 12월 7일*
+*최종 업데이트: 2026년 12월 8일*
 
-본 약관은 JinyDev(이하 "개발자")가 제공하는 **MarkQuill** 애플리케이션(macOS, iPadOS, iOS, Android 버전 일체, 이하 "앱") 및 관련 공식 웹사이트(`markdown.jiny.dev`)의 이용 조건을 규정합니다. App Store를 통해 배포되는 앱에는 **Apple 표준 최종 사용자 사용권 계약(Apple Standard EULA)**이, Google Play를 통해 배포되는 Android 앱에는 **Google Play 서비스 약관**이 함께 적용됩니다.
+본 약관은 JinyDev(이하 "개발자")가 제공하는 **MarkQuill** 애플리케이션(macOS, Windows, iPadOS, iOS, Android 버전 일체, 이하 "앱") 및 관련 공식 웹사이트(`markdown.jiny.dev`)의 이용 조건을 규정합니다. App Store를 통해 배포되는 앱에는 **Apple 표준 최종 사용자 사용권 계약(Apple Standard EULA)**이, Microsoft Store를 통해 배포되는 Windows 앱에는 **Microsoft Store 서비스 약관**이, Google Play를 통해 배포되는 Android 앱에는 **Google Play 서비스 약관**이 함께 적용됩니다.
 
 - Apple 표준 EULA 원문: [https://www.apple.com/legal/internet-services/itunes/dev/stdeula/](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/)
 
@@ -17,7 +17,7 @@ version: MarkQuill v1.0.2
 
 ## 1. 서비스 개요 및 지원 기기
 
-MarkQuill은 macOS, iPadOS, iOS, Android 환경에서 마크다운(`.md`) 문서 작성, Markdown2 확장 문법 렌더링, 강의 판서(`.mkink`), 내장 `libgit2` Git 소스 제어(Apple), 클라우드/로컬 작업 영역 연동, BYOK AI 문서 협업 및 문서 내보내기를 제공하는 로컬 우선(Local-First) 네이티브 애플리케이션입니다.
+MarkQuill은 macOS, Windows, iPadOS, iOS, Android 환경에서 마크다운(`.md`) 문서 작성, Markdown2 확장 문법 렌더링, 강의 판서(`.mkink`), 내장 Git 소스 제어, 클라우드/로컬 작업 영역 연동, BYOK AI 문서 협업 및 문서 내보내기를 제공하는 로컬 우선(Local-First) 네이티브 애플리케이션입니다.
 
 ## 2. 30일 무료 체험 및 연간 통합 구독
 
@@ -27,13 +27,14 @@ MarkQuill은 macOS, iPadOS, iOS, Android 환경에서 마크다운(`.md`) 문서
    - **MarkQuill 연간 통합 구독 (`com.markquill.pro.yearly`)**: **연간 $9.99** (App Store 지역·환율 및 세금 정책에 따라 현지 통화로 표시·청구됩니다.)
 3. **플랫폼별 전 기기 통합 사용**:
    - **Apple (Universal Purchase)**: 1회의 유효한 App Store 연간 구독으로 동일한 Apple ID가 로그인된 **Mac, iPad, iPhone** 모든 기기에서 전체 기능을 이용할 수 있습니다.
+   - **Windows (Microsoft Store)**: 1회의 유효한 Microsoft Store 연간 구독으로 동일한 Microsoft 계정이 로그인된 **Windows 10/11 PC · 태블릿**에서 전체 기능을 이용할 수 있습니다.
    - **Android (Google Play)**: 1회의 유효한 Google Play 연간 구독으로 동일한 Google 계정이 로그인된 모든 **Android 스마트폰·폴더블·태블릿**에서 전체 기능을 이용할 수 있습니다.
 4. **자동 갱신 및 해지**:
-   - 연간 구독 신청 후 현재 구독 기간 만료 **최소 24시간 전까지** 자동 갱신을 끄지 않으면 구독이 자동으로 갱신되며, 기간 종료 전 24시간 이내에 Apple ID 또는 Google Play 계정으로 연간 구독 요금이 청구됩니다.
-   - 구독 관리 및 해지는 [Apple 구독 관리](https://apps.apple.com/account/subscriptions) 또는 [Google Play 구독 관리](https://play.google.com/store/account/subscriptions)에서 언제든 직접 진행할 수 있습니다.
+   - 연간 구독 신청 후 현재 구독 기간 만료 **최소 24시간 전까지** 자동 갱신을 끄지 않으면 구독이 자동으로 갱신되며, 기간 종료 전 24시간 이내에 Apple ID, Microsoft 계정 또는 Google Play 계정으로 연간 구독 요금이 청구됩니다.
+   - 구독 관리 및 해지는 [Apple 구독 관리](https://apps.apple.com/account/subscriptions), [Microsoft 계정 구독 관리](https://account.microsoft.com/services) 또는 [Google Play 구독 관리](https://play.google.com/store/account/subscriptions)에서 언제든 직접 진행할 수 있습니다.
 5. **결제 및 환불**:
-   - 모든 결제는 Apple App Store 또는 Google Play를 통해 처리되며, 개발자는 사용자의 결제 카드 정보를 수집·보관하지 않습니다.
-   - 환불 요청은 각 스토어 정책을 따릅니다. ([Apple 환불](https://reportaproblem.apple.com/) · [Google Play 환불](https://support.google.com/googleplay/answer/2479637))
+   - 모든 결제는 Apple App Store, Microsoft Store 또는 Google Play를 통해 처리되며, 개발자는 사용자의 결제 카드 정보를 수집·보관하지 않습니다.
+   - 환불 요청은 각 스토어 정책을 따릅니다. ([Apple 환불](https://reportaproblem.apple.com/) · [Microsoft Store 환불](https://support.microsoft.com/ko-kr/account-billing) · [Google Play 환불](https://support.google.com/googleplay/answer/2479637))
 6. **구독 만료 후 데이터 접근 보장**:
    - 30일 무료 사용 기간 또는 구독이 만료된 이후에도 사용자의 로컬 디스크 및 iCloud Drive에 저장된 `.md`, `.mkink` 및 첨부 이미지는 삭제되거나 잠기지 않습니다.
    - 만료 상태에서도 앱 내에서 **기존 문서의 읽기 전용 열람과 4종 내보내기(Markdown · GitHub MD · HTML · PDF)**는 영구 무료로 제공됩니다.

@@ -1,14 +1,16 @@
 ---
 title: MarkQuill 핵심 주요 기능 소개
-version: MarkQuill v1.0.2
-platform: macOS 14+ · iPadOS 17+ · iOS 17+ · Android 8.0+ (API 26+)
+version: MarkQuill v1.0.3
+platform: macOS 14+ · Windows 10/11 · iPadOS 17+ · iOS 17+ · Android 8.0+ (API 26+)
 ---
 
 [홈](./index.md) > **주요 기능 소개**
 
 # MarkQuill 핵심 주요 기능
 
-**MarkQuill**은 단순한 마크다운 뷰어가 아닙니다. **Mac · iPad · iPhone · Android** 순수 네이티브 환경에서 **직관적인 작성(Preview 직접 편집)**, **문서 위 실시간 설명(강의 판서)**, **풍부한 시각 문서 정리(Markdown2 확장 문법)**를 하나로 통합한 차세대 마크다운 편집기입니다. 처음 설치 후 **30일간 어떠한 경고나 제한 없이 무료로 사용**하고, 이후 **연간 $9.99** 구독으로 계속 이용할 수 있습니다.
+**MarkQuill**은 단순한 마크다운 뷰어가 아닙니다. **macOS · Windows · iPad · iPhone · Android** 5대 플랫폼 순수 네이티브 환경에서 **직관적인 작성(Preview 직접 편집)**, **문서 위 실시간 설명(강의 판서)**, **풍부한 시각 문서 정리(Markdown2 확장 문법)**를 하나로 통합한 차세대 마크다운 편집기입니다. 처음 설치 후 **30일간 어떠한 경고나 제한 없이 무료로 사용**하고, 이후 **연간 $9.99** 구독으로 계속 이용할 수 있습니다.
+
+![MarkQuill for macOS 실제 실행 화면 — Preview 직접 편집, 실시간 목차, Markdown2 콜아웃 및 2단 카드 레이아웃](./assets/img/screenshots/mac-preview-showcase.png)
 
 ---
 
@@ -84,6 +86,19 @@ Android 버전(`MarkQuill_android`)은 Kotlin·Flutter·Electron 없이 **100% �
   3. **14인치 대화면 태블릿 (갤럭시 탭 S8 울트라 등)**: 데스크톱급 **2단 탐색기(`340dp`) + 실시간 미리보기**, Samsung DeX / 리사이즈 멀티윈도우, **외장 키보드 단축키(`Ctrl+N/S/B/I/K/1~3/Z/D/L`)** 지원
 - **3개 저장 공간 작업 영역 (Android SAF)**: ① **앱 내부 기본 문서함** ② **내 기기 로컬 폴더**(`Documents` · `Download`, 앱 삭제 후에도 유지) ③ **클라우드 저장소 (Google Drive · OneDrive)** 폴더/문서 직접 연결 및 `.mkink` 동반 관리
 - **모바일 UX 통일**: 왼쪽 스와이프 빠른 새 문서 초안, 기본 수정 잠금 보호, 좌측 슬라이드 목차, 파일/폴더 이동, `PrintManager` PDF · HTML · GitHub `.md` 내보내기, Google Play 공식 인앱 구독(`com.markquill.pro.yearly`) 지원
+
+![MarkQuill for Android 14인치 태블릿 분할 편집 및 강의 판서](./assets/img/screenshots/android-tablet-split.png)
+
+---
+
+## 6. Windows 10/11 순수 네이티브 에디션 (WinUI 3 · Microsoft Store MSIX)
+
+Windows 버전(`MarkQuill_windows`)은 Electron이나 무거운 크로스플랫폼 런타임 없이 Microsoft의 공식 네이티브 데스크톱 스택(**WinUI 3 + Windows App SDK 1.6 + C# .NET 8 + OS 내장 Edge WebView2 + MSIX**)으로 구현했습니다. macOS · iPad · iPhone · Android 버전과 동일한 **Markdown2 문법**, **4종 에디토리얼 테마**, **`.mkink` 강의 판서 포맷**을 100% 그대로 호환합니다.
+
+- **Windows 11 Fluent Design & 고해상도 최적화**: 네이티브 **Mica 백드롭**, Per-Monitor V2 HiDPI 스케일링, **`x64` 및 `ARM64`**(Snapdragon X 등) 네이티브 MSIX 패키지 지원
+- **macOS와 동일한 3열 데스크톱 워크스페이스**: 좌측 미니 레일(작업 영역 탐색기 `Ctrl+Shift+1` · 실시간 목차 `Ctrl+Shift+2` · 내장 Git `Ctrl+Shift+3`), 중앙 Preview/Code/50:50 분할 편집, 우측 BYOK AI 패널(`Ctrl+Shift+A`)
+- **Surface Pen 강의 판서 & OneDrive 자동 감지**: Windows 기본 내장 Edge WebView2 위에서 스크롤 연동 `.mkink` 벡터 판서(Surface Pen 팜 리젝션 포함)와 `CoreWebView2.PrintToPdfAsync` 고품질 PDF 출력을 제공하며, **OneDrive 폴더**를 연결하면 Mac·iPad·Android·Windows 간 `.md`와 `.mkink`가 자동 동기화됩니다.
+- **보안 & Microsoft Store 배포**: Windows 탐색기 `.md`/`.markdown`/`.mkd` 더블클릭 연결, **Windows DPAPI(`ProtectedData`)** 로컬 API 키 암호화, **Microsoft Store 공식 `StoreContext` 연간 구독**(`$9.99/년` · 30일 무경고 무료 체험) 지원
 
 > 자세한 요금제 및 정책: [가격 및 구독 정책 (30일 무료 · 연 $9.99)](./pricing.md)
 
