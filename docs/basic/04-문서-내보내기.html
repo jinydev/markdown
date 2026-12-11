@@ -7,21 +7,21 @@
   <link rel="icon" type="image/png" href="/assets/img/markquill_icon.png">
 
   <!-- Begin Jekyll SEO tag v2.9.0 -->
-<title>MarkQuill 문서 내보내기(Export) 사용자 매뉴얼 | MarkQuill — Native Markdown Editor for macOS</title>
+<title>MarkQuill 문서 내보내기(Export) 사용자 매뉴얼 | MarkQuill — 5대 플랫폼 순수 네이티브 로컬 마크다운 앱</title>
 <meta name="generator" content="Jekyll v4.4.1" />
 <meta property="og:title" content="MarkQuill 문서 내보내기(Export) 사용자 매뉴얼" />
 <meta name="author" content="JinyDev" />
 <meta property="og:locale" content="ko" />
-<meta name="description" content="Preview 직접 편집, 스크롤 연동 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git을 하나로 통합한 macOS 네이티브 마크다운 편집기 공식 가이드" />
-<meta name="twitter:description" property="og:description" content="Preview 직접 편집, 스크롤 연동 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git을 하나로 통합한 macOS 네이티브 마크다운 편집기 공식 가이드" />
+<meta name="description" content="macOS · Windows · iPad · iPhone · Android 순수 네이티브 로컬 마크다운 문서 관리·편집기. 종속 없는 순수 .md 파일 관리, Preview 직접 편집, 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git·BYOK AI 공식 가이드" />
+<meta name="twitter:description" property="og:description" content="macOS · Windows · iPad · iPhone · Android 순수 네이티브 로컬 마크다운 문서 관리·편집기. 종속 없는 순수 .md 파일 관리, Preview 직접 편집, 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git·BYOK AI 공식 가이드" />
 <link rel="canonical" href="https://markdown.jiny.dev/basic/04-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0.html" />
 <meta property="og:url" content="https://markdown.jiny.dev/basic/04-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0.html" />
-<meta property="og:site_name" content="MarkQuill — Native Markdown Editor for macOS" />
+<meta property="og:site_name" content="MarkQuill — 5대 플랫폼 순수 네이티브 로컬 마크다운 앱" />
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="MarkQuill 문서 내보내기(Export) 사용자 매뉴얼" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Preview 직접 편집, 스크롤 연동 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git을 하나로 통합한 macOS 네이티브 마크다운 편집기 공식 가이드","headline":"MarkQuill 문서 내보내기(Export) 사용자 매뉴얼","url":"https://markdown.jiny.dev/basic/04-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0.html"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"macOS · Windows · iPad · iPhone · Android 순수 네이티브 로컬 마크다운 문서 관리·편집기. 종속 없는 순수 .md 파일 관리, Preview 직접 편집, 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git·BYOK AI 공식 가이드","headline":"MarkQuill 문서 내보내기(Export) 사용자 매뉴얼","url":"https://markdown.jiny.dev/basic/04-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0.html"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -61,6 +61,71 @@
     .bd-navbar .nav-link.active {
       color: #ffffff !important;
       font-weight: 700;
+    }
+
+    /* Language Switcher (Right Navbar) */
+    .mq-lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .mq-lang-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.2rem;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+      opacity: 0.65;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .mq-lang-btn:hover {
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+
+    .mq-lang-btn.is-active {
+      opacity: 1;
+    }
+
+    .mq-lang-btn:focus-visible {
+      outline: 2px solid var(--mq-gold);
+      outline-offset: 3px;
+      opacity: 1;
+    }
+
+    .mq-lang-flag {
+      display: block;
+      inline-size: 24px;
+      block-size: 16px;
+      border-radius: 0;
+      flex: none;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mq-lang-btn {
+        transition: none;
+      }
+      .mq-lang-btn:hover {
+        transform: none;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .mq-lang-btn.is-active {
+        outline: 2px solid Highlight;
+      }
     }
 
     blockquote {
@@ -165,7 +230,7 @@
   <script>
     MathJax = {
       tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        inlineMath: [['\\(', '\\)']],
         displayMath: [['$$', '$$'], ['\\[', '\\]']]
       },
       svg: {
@@ -272,21 +337,104 @@
 
           <hr class="d-lg-none text-white-50">
 
-          <ul class="navbar-nav flex-row flex-wrap ms-md-auto align-items-lg-center">
-            <li class="nav-item col-6 col-lg-auto">
-              <a class="nav-link py-2 px-0 px-lg-2" href="https://github.com/jinydev/markquill_for_mac" target="_blank"
-                rel="noopener">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="navbar-nav-svg"
-                  viewBox="0 0 512 499.36" role="img">
-                  <title>GitHub</title>
-                  <path fill="currentColor" fill-rule="evenodd"
-                    d="M256 0C114.64 0 0 114.61 0 256c0 113.09 73.34 209 175.08 242.9 12.8 2.35 17.47-5.56 17.47-12.34 0-6.08-.22-22.18-.35-43.54-71.2 15.49-86.2-34.34-86.2-34.34-11.64-29.57-28.42-37.45-28.42-37.45-23.27-15.84 1.73-15.55 1.73-15.55 25.69 1.81 39.21 26.38 39.21 26.38 22.84 39.12 59.92 27.82 74.5 21.27 2.33-16.54 8.94-27.82 16.25-34.22-56.84-6.43-116.6-28.43-116.6-126.49 0-27.95 10-50.8 26.35-68.69-2.63-6.48-11.42-32.5 2.51-67.75 0 0 21.49-6.88 70.4 26.24a242.65 242.65 0 0 1 128.18 0c48.87-33.13 70.33-26.24 70.33-26.24 14 35.25 5.18 61.27 2.55 67.75 16.41 17.9 26.31 40.75 26.31 68.69 0 98.35-59.85 120-116.88 126.32 9.19 7.9 17.38 23.53 17.38 47.41 0 34.22-.31 61.83-.31 70.23 0 6.85 4.61 14.81 17.6 12.31C438.72 464.97 512 369.08 512 256.02 512 114.62 397.37 0 256 0z">
-                  </path>
+          <div class="d-flex align-items-center ms-lg-auto mt-2 mt-lg-0">
+            <div class="mq-lang-switcher" role="group" aria-label="언어 선택">
+              <!-- 한국어 (현재 기본 언어) -->
+              <button type="button" class="mq-lang-btn is-active" data-lang="ko" aria-label="한국어 (현재 언어)" aria-pressed="true" title="한국어">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <!-- Taegeuk (official 33.69° diagonal construction) -->
+                  <g transform="translate(12 8) rotate(33.69)">
+                    <circle r="3.8" fill="#cd2e3a"/>
+                    <path d="M -3.8,0 A 3.8,3.8 0 0 0 3.8,0 Z" fill="#0047a0"/>
+                    <circle cx="1.9" cy="0" r="1.9" fill="#0047a0"/>
+                    <circle cx="-1.9" cy="0" r="1.9" fill="#cd2e3a"/>
+                  </g>
+                  <!-- 4 Trigrams (perpendicular to the two diagonals) -->
+                  <g stroke="#111827" stroke-width="0.78" stroke-linecap="butt">
+                    <!-- Top-left: Geon (3 solid) -->
+                    <g transform="translate(5.2 3.8) rotate(-56.31)">
+                      <line x1="-2.1" y1="-1.2" x2="2.1" y2="-1.2"/>
+                      <line x1="-2.1" y1="0" x2="2.1" y2="0"/>
+                      <line x1="-2.1" y1="1.2" x2="2.1" y2="1.2"/>
+                    </g>
+                    <!-- Bottom-right: Gon (3 broken) -->
+                    <g transform="translate(18.8 12.2) rotate(-56.31)">
+                      <line x1="-2.1" y1="-1.2" x2="-0.3" y2="-1.2"/>
+                      <line x1="0.3" y1="-1.2" x2="2.1" y2="-1.2"/>
+                      <line x1="-2.1" y1="0" x2="-0.3" y2="0"/>
+                      <line x1="0.3" y1="0" x2="2.1" y2="0"/>
+                      <line x1="-2.1" y1="1.2" x2="-0.3" y2="1.2"/>
+                      <line x1="0.3" y1="1.2" x2="2.1" y2="1.2"/>
+                    </g>
+                    <!-- Top-right: Gam (broken-solid-broken) -->
+                    <g transform="translate(18.8 3.8) rotate(56.31)">
+                      <line x1="-2.1" y1="-1.2" x2="-0.3" y2="-1.2"/>
+                      <line x1="0.3" y1="-1.2" x2="2.1" y2="-1.2"/>
+                      <line x1="-2.1" y1="0" x2="2.1" y2="0"/>
+                      <line x1="-2.1" y1="1.2" x2="-0.3" y2="1.2"/>
+                      <line x1="0.3" y1="1.2" x2="2.1" y2="1.2"/>
+                    </g>
+                    <!-- Bottom-left: Ri (solid-broken-solid) -->
+                    <g transform="translate(5.2 12.2) rotate(56.31)">
+                      <line x1="-2.1" y1="-1.2" x2="2.1" y2="-1.2"/>
+                      <line x1="-2.1" y1="0" x2="-0.3" y2="0"/>
+                      <line x1="0.3" y1="0" x2="2.1" y2="0"/>
+                      <line x1="-2.1" y1="1.2" x2="2.1" y2="1.2"/>
+                    </g>
+                  </g>
                 </svg>
-                <span class="ms-1 small">GitHub</span>
-              </a>
-            </li>
-          </ul>
+                <span class="d-lg-none">한국어</span>
+              </button>
+
+              <!-- 영어 (준비 중) -->
+              <button type="button" class="mq-lang-btn" data-lang="en" aria-label="English (준비 중)" aria-pressed="false" title="English (준비 중)">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <g fill="#b22234">
+                    <rect y="0" width="24" height="1.23"/>
+                    <rect y="2.46" width="24" height="1.23"/>
+                    <rect y="4.92" width="24" height="1.23"/>
+                    <rect y="7.38" width="24" height="1.23"/>
+                    <rect y="9.85" width="24" height="1.23"/>
+                    <rect y="12.31" width="24" height="1.23"/>
+                    <rect y="14.77" width="24" height="1.23"/>
+                  </g>
+                  <rect width="10.4" height="8.62" fill="#3c3b6e"/>
+                  <g fill="#ffffff">
+                    <circle cx="1.9" cy="1.7" r="0.55"/>
+                    <circle cx="4.1" cy="1.7" r="0.55"/>
+                    <circle cx="6.3" cy="1.7" r="0.55"/>
+                    <circle cx="8.5" cy="1.7" r="0.55"/>
+                    <circle cx="3.0" cy="3.2" r="0.55"/>
+                    <circle cx="5.2" cy="3.2" r="0.55"/>
+                    <circle cx="7.4" cy="3.2" r="0.55"/>
+                    <circle cx="1.9" cy="4.7" r="0.55"/>
+                    <circle cx="4.1" cy="4.7" r="0.55"/>
+                    <circle cx="6.3" cy="4.7" r="0.55"/>
+                    <circle cx="8.5" cy="4.7" r="0.55"/>
+                    <circle cx="3.0" cy="6.2" r="0.55"/>
+                    <circle cx="5.2" cy="6.2" r="0.55"/>
+                    <circle cx="7.4" cy="6.2" r="0.55"/>
+                    <circle cx="1.9" cy="7.4" r="0.55"/>
+                    <circle cx="4.1" cy="7.4" r="0.55"/>
+                    <circle cx="6.3" cy="7.4" r="0.55"/>
+                    <circle cx="8.5" cy="7.4" r="0.55"/>
+                  </g>
+                </svg>
+                <span class="d-lg-none">EN</span>
+              </button>
+
+              <!-- 일본어 (준비 중) -->
+              <button type="button" class="mq-lang-btn" data-lang="ja" aria-label="日本語 (준비 중)" aria-pressed="false" title="日本語 (준비 중)">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <circle cx="12" cy="8" r="4.6" fill="#bc002d"/>
+                </svg>
+                <span class="d-lg-none">日本語</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </nav>
@@ -407,60 +555,67 @@
 
 <h1 id="문서-내보내기export-사용자-매뉴얼">문서 내보내기(Export) 사용자 매뉴얼</h1>
 
-<p><strong>MarkQuill</strong>은 작성한 마크다운 문서를 목적과 공유 대상에 맞게 <strong>4가지 형식</strong>으로 내보낼 수 있습니다.<br />
-4가지 내보내기 기능은 모두 <strong>구독 중은 물론 체험·구독 만료 후(읽기 전용 상태)에도 영구 무료로 제한 없이</strong> 사용할 수 있습니다.</p>
+<p><strong>MarkQuill</strong>은 작성한 마크다운 문서를 목적과 공유 대상에 맞게 <strong>PDF · 단독 HTML · GitHub 호환 표준 <code class="language-plaintext highlighter-rouge">.md</code></strong> (및 macOS <strong>결합 <code class="language-plaintext highlighter-rouge">.md</code></strong>) 형식으로 내보낼 수 있습니다.
+모든 내보내기 기능은 <strong>구독 중은 물론 90일 체험·구독 만료 후(읽기 전용 상태)에도 전 플랫폼에서 영구 무료로 제한 없이</strong> 사용할 수 있습니다.</p>
 
 <blockquote>
-  <p><strong>메뉴 위치</strong>: 상단 메뉴 바 → <strong>파일(File) → 내보내기(Export)</strong></p>
+  <p><strong>메뉴 위치</strong>:</p>
+  <ul>
+    <li><strong>macOS · Windows</strong>: 상단 메뉴 바 → <strong>파일(File) → 내보내기(Export)</strong></li>
+    <li><strong>iPad · iPhone · Android</strong>: 편집 화면 상단 공유/더보기(<code class="language-plaintext highlighter-rouge">⋯</code>) 메뉴 → <strong>PDF / HTML / GitHub <code class="language-plaintext highlighter-rouge">.md</code> 내보내기</strong></li>
+  </ul>
 </blockquote>
+
+<h3 id="플랫폼별-내보내기-지원-현황">플랫폼별 내보내기 지원 현황</h3>
+
+<h4 id="macos">macOS</h4>
+<ul>
+  <li><strong>PDF (<code class="language-plaintext highlighter-rouge">⇧⌘P</code>)</strong>: <code class="language-plaintext highlighter-rouge">WKWebView</code> 기반 고해상도 벡터 PDF (판서 레이어 포함/제외 토글 반영)</li>
+  <li><strong>단독 HTML (<code class="language-plaintext highlighter-rouge">⇧⌘E</code>)</strong> · <strong>GitHub 호환 <code class="language-plaintext highlighter-rouge">.md</code></strong> · <strong>결합 단일 <code class="language-plaintext highlighter-rouge">.md</code> (<code class="language-plaintext highlighter-rouge">⇧⌘M</code>)</strong> 4종 전체 지원</li>
+</ul>
+
+<h4 id="windows">Windows</h4>
+<ul>
+  <li><strong>PDF</strong>: <code class="language-plaintext highlighter-rouge">CoreWebView2.PrintToPdfAsync</code> 고품질 PDF 출력</li>
+  <li><strong>단독 HTML</strong> · <strong>GitHub 호환 <code class="language-plaintext highlighter-rouge">.md</code></strong> (하위 Include 문서 자동 포함)</li>
+</ul>
+
+<h4 id="ipad--iphone">iPad · iPhone</h4>
+<ul>
+  <li><strong>PDF (<code class="language-plaintext highlighter-rouge">WKWebView.createPDF</code>)</strong> · <strong>단독 HTML</strong> · <strong>GitHub 호환 <code class="language-plaintext highlighter-rouge">.md</code></strong> — iOS/iPadOS 시스템 공유 시트로 즉시 저장·전송</li>
+</ul>
+
+<h4 id="android">Android</h4>
+<ul>
+  <li><strong>PDF (<code class="language-plaintext highlighter-rouge">PrintManager</code>)</strong> · <strong>단독 HTML</strong> · <strong>GitHub 호환 <code class="language-plaintext highlighter-rouge">.md</code></strong> — <code class="language-plaintext highlighter-rouge">FileProvider</code> 공유로 메신저·메일·클라우드 즉시 전달</li>
+</ul>
 
 <hr />
 
-<h2 id="1-4가지-내보내기-한눈에-비교하기">1. 4가지 내보내기 한눈에 비교하기</h2>
+<h2 id="1-목적에-맞는-내보내기-형식-고르기">1. 목적에 맞는 내보내기 형식 고르기</h2>
 
-<table>
-  <thead>
-    <tr>
-      <th>메뉴 항목</th>
-      <th>단축키</th>
-      <th>기본 저장 파일명</th>
-      <th>핵심 용도</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>결합된 단일 마크다운으로 내보내기 (<code class="language-plaintext highlighter-rouge">.md</code>)…</strong></td>
-      <td><code class="language-plaintext highlighter-rouge">⇧⌘M</code></td>
-      <td><code class="language-plaintext highlighter-rouge">&lt;문서명&gt;_결합본.md</code></td>
-      <td>분할해 둔 하위 <code class="language-plaintext highlighter-rouge">.md</code> 파일을 하나로 합쳐 MarkQuill 백업·공유</td>
-    </tr>
-    <tr>
-      <td><strong>GitHub 호환 표준 마크다운으로 내보내기 (<code class="language-plaintext highlighter-rouge">.md</code>)…</strong></td>
-      <td>메뉴 선택</td>
-      <td><code class="language-plaintext highlighter-rouge">&lt;문서명&gt;_github_결합본.md</code></td>
-      <td>GitHub <code class="language-plaintext highlighter-rouge">README.md</code> · Wiki · Notion · 일반 마크다운 뷰어 업로드</td>
-    </tr>
-    <tr>
-      <td><strong>HTML 문서로 내보내기 (<code class="language-plaintext highlighter-rouge">.html</code>)…</strong></td>
-      <td><code class="language-plaintext highlighter-rouge">⇧⌘E</code></td>
-      <td><code class="language-plaintext highlighter-rouge">&lt;문서명&gt;.html</code></td>
-      <td>브라우저에서 바로 열어보는 웹 문서·사내 공지·포트폴리오</td>
-    </tr>
-    <tr>
-      <td><strong>PDF 문서로 내보내기 (<code class="language-plaintext highlighter-rouge">.pdf</code>)…</strong></td>
-      <td><code class="language-plaintext highlighter-rouge">⇧⌘P</code></td>
-      <td><code class="language-plaintext highlighter-rouge">&lt;문서명&gt;.pdf</code></td>
-      <td>강의 교안 배포·보고서 제출·인쇄용 고정 레이아웃 문서</td>
-    </tr>
-  </tbody>
-</table>
-
-<h3 id="어떤-형식을-선택하면-좋을까요">어떤 형식을 선택하면 좋을까요?</h3>
+<h3 id="-결합된-단일-마크다운-md--macos-m">① 결합된 단일 마크다운 (<code class="language-plaintext highlighter-rouge">.md</code> · macOS <code class="language-plaintext highlighter-rouge">⇧⌘M</code>)</h3>
 <ul>
-  <li><strong>GitHub / GitLab / Notion에 올릴 때</strong> → <strong>GitHub 호환 표준 마크다운 (<code class="language-plaintext highlighter-rouge">.md</code>)</strong></li>
-  <li><strong>여러 파일로 나눈 원고를 MarkQuill 문법 그대로 한 파일로 합칠 때</strong> → <strong>결합된 단일 마크다운 (<code class="language-plaintext highlighter-rouge">.md</code>)</strong></li>
-  <li><strong>웹 브라우저에서 테마·스타일 그대로 공유할 때</strong> → <strong>HTML 문서 (<code class="language-plaintext highlighter-rouge">.html</code>)</strong></li>
-  <li><strong>수강생·동료에게 레이아웃(및 강의 판서) 그대로 인쇄·배포할 때</strong> → <strong>PDF 문서 (<code class="language-plaintext highlighter-rouge">.pdf</code>)</strong></li>
+  <li><strong>기본 파일명</strong>: <code class="language-plaintext highlighter-rouge">&lt;문서명&gt;_결합본.md</code></li>
+  <li><strong>추천 용도</strong>: 여러 파일로 분할해 둔 하위 <code class="language-plaintext highlighter-rouge">.md</code> 문서를 MarkQuill 확장 문법 그대로 하나의 파일로 합쳐 백업·공유할 때</li>
+</ul>
+
+<h3 id="-github-호환-표준-마크다운-md--전-플랫폼">② GitHub 호환 표준 마크다운 (<code class="language-plaintext highlighter-rouge">.md</code> · 전 플랫폼)</h3>
+<ul>
+  <li><strong>기본 파일명</strong>: <code class="language-plaintext highlighter-rouge">&lt;문서명&gt;_github.md</code></li>
+  <li><strong>추천 용도</strong>: GitHub <code class="language-plaintext highlighter-rouge">README.md</code> · Wiki · Notion · 일반 마크다운 뷰어에 깨짐 없이 업로드할 때</li>
+</ul>
+
+<h3 id="-html-문서-html--전-플랫폼--macos-e">③ HTML 문서 (<code class="language-plaintext highlighter-rouge">.html</code> · 전 플랫폼 / macOS <code class="language-plaintext highlighter-rouge">⇧⌘E</code>)</h3>
+<ul>
+  <li><strong>기본 파일명</strong>: <code class="language-plaintext highlighter-rouge">&lt;문서명&gt;.html</code></li>
+  <li><strong>추천 용도</strong>: 현재 에디토리얼 테마 그대로 브라우저에서 열어보는 웹 문서·사내 공지·포트폴리오 공유 시</li>
+</ul>
+
+<h3 id="-pdf-문서-pdf--전-플랫폼--macos-p">④ PDF 문서 (<code class="language-plaintext highlighter-rouge">.pdf</code> · 전 플랫폼 / macOS <code class="language-plaintext highlighter-rouge">⇧⌘P</code>)</h3>
+<ul>
+  <li><strong>기본 파일명</strong>: <code class="language-plaintext highlighter-rouge">&lt;문서명&gt;.pdf</code></li>
+  <li><strong>추천 용도</strong>: 수강생·동료에게 고정 레이아웃(및 강의 판서) 그대로 인쇄·배포할 때</li>
 </ul>
 
 <hr />
@@ -492,36 +647,13 @@
 
 <h3 id="자동-변환-규칙">자동 변환 규칙</h3>
 
-<table>
-  <thead>
-    <tr>
-      <th>MarkQuill 작성 문법</th>
-      <th>변환 결과 (GitHub / Notion 호환)</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">![제목](./sub.md)</code> (하위 문서 포함)</td>
-      <td>하위 <code class="language-plaintext highlighter-rouge">.md</code> 본문을 재귀적으로 펼쳐 단일 문서로 병합</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">:::columns{ratio=4:6 middle}</code> + <code class="language-plaintext highlighter-rouge">\|\|\|</code></td>
-      <td><code class="language-plaintext highlighter-rouge">&lt;table width="100%"&gt;&lt;tr&gt;&lt;td width="40%" valign="middle"&gt;...&lt;/td&gt;&lt;td width="60%" valign="middle"&gt;...&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</code></td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">:::callout{tip title="핵심 팁"}</code></td>
-      <td>GitHub 공식 Alerts 문법 (<code class="language-plaintext highlighter-rouge">&gt; [!TIP]</code>, <code class="language-plaintext highlighter-rouge">&gt; [!NOTE]</code>, <code class="language-plaintext highlighter-rouge">&gt; [!IMPORTANT]</code>, <code class="language-plaintext highlighter-rouge">&gt; [!WARNING]</code>, <code class="language-plaintext highlighter-rouge">&gt; [!CAUTION]</code>)</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">![설명](./img/a.png){w=60% center caption="그림 1"}</code></td>
-      <td><code class="language-plaintext highlighter-rouge">&lt;p align="center"&gt;&lt;img src="./img/a.png" alt="설명" width="60%"&gt;&lt;br&gt;&lt;em&gt;그림 1&lt;/em&gt;&lt;/p&gt;</code></td>
-    </tr>
-    <tr>
-      <td>코드 블록(<code class="language-plaintext highlighter-rouge">```</code>) 안의 Markdown2 예시</td>
-      <td><strong>원본 그대로 보존</strong> (문서화 예시 코드 손상 없음)</td>
-    </tr>
-  </tbody>
-</table>
+<ul>
+  <li><strong>하위 문서 포함 (<code class="language-plaintext highlighter-rouge">![제목](./sub.md)</code>)</strong> → 하위 <code class="language-plaintext highlighter-rouge">.md</code> 본문을 재귀적으로 펼쳐 단일 문서로 병합 <em>(macOS · iPadOS · Windows)</em></li>
+  <li><strong>다단 레이아웃 (<code class="language-plaintext highlighter-rouge">:::columns{ratio=4:6 middle}</code> + <code class="language-plaintext highlighter-rouge">|||</code>)</strong> → 표준 HTML <code class="language-plaintext highlighter-rouge">&lt;table width="100%"&gt;&lt;tr&gt;&lt;td width="40%" valign="middle"&gt;...&lt;/td&gt;...&lt;/tr&gt;&lt;/table&gt;</code></li>
+  <li><strong>콜아웃 강조 박스 (<code class="language-plaintext highlighter-rouge">:::callout{tip title="핵심 팁"}</code>)</strong> → GitHub 공식 Alerts 문법 (<code class="language-plaintext highlighter-rouge">&gt; [!TIP]</code>, <code class="language-plaintext highlighter-rouge">&gt; [!NOTE]</code>, <code class="language-plaintext highlighter-rouge">&gt; [!IMPORTANT]</code>, <code class="language-plaintext highlighter-rouge">&gt; [!WARNING]</code>, <code class="language-plaintext highlighter-rouge">&gt; [!CAUTION]</code>)</li>
+  <li><strong>확장 이미지 (<code class="language-plaintext highlighter-rouge">![설명](./img/a.png){w=60% center caption="그림 1"}</code>)</strong> → <code class="language-plaintext highlighter-rouge">&lt;p align="center"&gt;&lt;img src="./img/a.png" alt="설명" width="60%"&gt;&lt;br&gt;&lt;em&gt;그림 1&lt;/em&gt;&lt;/p&gt;</code></li>
+  <li><strong>코드 블록(<code class="language-plaintext highlighter-rouge">```</code>) 안의 Markdown2 예시</strong> → <strong>원본 그대로 보존</strong> (문서화 예시 코드 손상 없음)</li>
+</ul>
 
 <h3 id="변환-예시">변환 예시</h3>
 
@@ -605,9 +737,9 @@
 
 <h3 id="주의-및-팁-3">주의 및 팁</h3>
 <ul>
-  <li><strong>반드시 Preview 모드(<code class="language-plaintext highlighter-rouge">⌥⌘1</code>) 또는 분할 모드(<code class="language-plaintext highlighter-rouge">⌥⌘3</code>)에서 실행하세요.</strong><br />
-Code 전용 모드(<code class="language-plaintext highlighter-rouge">⌥⌘2</code>)에서는 Preview 렌더링 뷰가 비활성 상태이므로 <em>“Preview 또는 분할 모드에서 PDF를 내보내 주세요.”</em> 안내 배너가 표시됩니다.</li>
-  <li>인쇄용 흰 배경 문서를 원하신다면 내보내기 전에 하단 상태바에서 테마를 <strong><code class="language-plaintext highlighter-rouge">Paper Light</code></strong> 또는 <strong><code class="language-plaintext highlighter-rouge">GitHub Clean</code></strong>으로 전환한 뒤 <code class="language-plaintext highlighter-rouge">⇧⌘P</code>를 실행하세요.</li>
+  <li><strong>반드시 Preview 모드(<code class="language-plaintext highlighter-rouge">⌥⌘1</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Alt+1</code>) 또는 분할 모드(<code class="language-plaintext highlighter-rouge">⌥⌘3</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Alt+3</code>)에서 실행하세요.</strong>
+Code 전용 모드에서는 Preview 렌더링 뷰가 비활성 상태이므로, Preview 화면을 표시한 상태에서 PDF 내보내기를 실행하면 가장 정확합니다.</li>
+  <li>인쇄용 흰 배경 문서를 원하신다면 내보내기 전에 테마를 <strong><code class="language-plaintext highlighter-rouge">Paper Light</code></strong> 또는 <strong><code class="language-plaintext highlighter-rouge">GitHub Clean</code></strong>으로 전환한 뒤 PDF 내보내기를 실행하세요.</li>
 </ul>
 
 <hr />
@@ -635,7 +767,7 @@ Code 전용 모드(<code class="language-plaintext highlighter-rouge">⌥⌘2</c
     <li>기본 사용법 목차: <a href="./">기본 사용법 (Basic)</a></li>
     <li>문법 가이드 (기본 · 확장): <a href="../syntax/">문법 홈</a></li>
     <li>MarkQuill 확장 문법(Markdown2): <a href="../syntax/extended/">확장 문법 개요</a></li>
-    <li>가격표 및 구독·구매 복원 안내: <a href="../pricing.html">가격 및 구독 정책</a> · <a href="../start/04-무료-Pro-및-구매복원.html">1.4 30일 무료 · 구독 및 복원</a></li>
+    <li>가격표 및 구독·구매 복원 안내: <a href="../pricing.html">가격 및 구독 정책</a> · <a href="../start/04-무료-Pro-및-구매복원.html">1.4 90일 무료 · 구독 및 복원</a></li>
   </ul>
 </blockquote>
 
@@ -681,9 +813,11 @@ Code 전용 모드(<code class="language-plaintext highlighter-rouge">⌥⌘2</c
           <span class="fs-5 fw-bold text-dark">MarkQuill</span>
         </div>
         <p class="small text-secondary mb-3 pe-lg-4 lh-base">
-          macOS · Windows(WinUI 3) · iPad · iPhone(SwiftUI) · Android(순수 Java) 5대 플랫폼 네이티브 마크다운 편집기입니다. 설치 후 30일 무료 사용 후 연 $9.99 구독으로 Preview 직접 편집, 강의 판서(.mkink), Markdown2, 내장 Git, AI 협업을 통합 이용할 수 있습니다.
+          종속 없는 순수 .md 로컬 마크다운 문서를 가장 쉽게 관리하는 5대 플랫폼 순수 네이티브 앱(macOS · Windows WinUI 3 · iPad/iPhone SwiftUI · Android 순수 Java)입니다. 설치 후 90일 무료 사용 후 연 $9.99 구독으로 Preview 직접 편집, 강의 판서(.mkink), Markdown2, 내장 Git, BYOK AI를 통합 이용할 수 있습니다.
         </p>
         <div class="d-flex flex-wrap gap-2 mb-3">
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#LocalFirst</span>
           
           <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#MarkQuill</span>
           
@@ -803,7 +937,7 @@ Code 전용 모드(<code class="language-plaintext highlighter-rouge">⌥⌘2</c
             <a href="/pricing.html"
                
                class="text-secondary text-decoration-none">
-              가격 및 구독 정책 (30일 무료 · 연 $9.99)
+              가격 및 구독 정책 (90일 무료 · 연 $9.99)
             </a>
           </li>
           

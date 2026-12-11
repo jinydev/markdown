@@ -7,21 +7,21 @@
   <link rel="icon" type="image/png" href="/assets/img/markquill_icon.png">
 
   <!-- Begin Jekyll SEO tag v2.9.0 -->
-<title>MarkQuill — Windows · macOS · iPad · iPhone · Android 네이티브 마크다운 편집기 공식 가이드 | MarkQuill — Native Markdown Editor for macOS</title>
+<title>MarkQuill — Windows · macOS · iPad · iPhone · Android 네이티브 마크다운 편집기 공식 가이드 | MarkQuill — 5대 플랫폼 순수 네이티브 로컬 마크다운 앱</title>
 <meta name="generator" content="Jekyll v4.4.1" />
 <meta property="og:title" content="MarkQuill — Windows · macOS · iPad · iPhone · Android 네이티브 마크다운 편집기 공식 가이드" />
 <meta name="author" content="JinyDev" />
 <meta property="og:locale" content="ko" />
-<meta name="description" content="Preview 직접 편집, 스크롤 연동 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git을 하나로 통합한 macOS 네이티브 마크다운 편집기 공식 가이드" />
-<meta name="twitter:description" property="og:description" content="Preview 직접 편집, 스크롤 연동 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git을 하나로 통합한 macOS 네이티브 마크다운 편집기 공식 가이드" />
+<meta name="description" content="macOS · Windows · iPad · iPhone · Android 순수 네이티브 로컬 마크다운 문서 관리·편집기. 종속 없는 순수 .md 파일 관리, Preview 직접 편집, 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git·BYOK AI 공식 가이드" />
+<meta name="twitter:description" property="og:description" content="macOS · Windows · iPad · iPhone · Android 순수 네이티브 로컬 마크다운 문서 관리·편집기. 종속 없는 순수 .md 파일 관리, Preview 직접 편집, 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git·BYOK AI 공식 가이드" />
 <link rel="canonical" href="https://markdown.jiny.dev/" />
 <meta property="og:url" content="https://markdown.jiny.dev/" />
-<meta property="og:site_name" content="MarkQuill — Native Markdown Editor for macOS" />
+<meta property="og:site_name" content="MarkQuill — 5대 플랫폼 순수 네이티브 로컬 마크다운 앱" />
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="MarkQuill — Windows · macOS · iPad · iPhone · Android 네이티브 마크다운 편집기 공식 가이드" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","author":{"@type":"Person","name":"JinyDev"},"description":"Preview 직접 편집, 스크롤 연동 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git을 하나로 통합한 macOS 네이티브 마크다운 편집기 공식 가이드","headline":"MarkQuill — Windows · macOS · iPad · iPhone · Android 네이티브 마크다운 편집기 공식 가이드","name":"MarkQuill — Native Markdown Editor for macOS","url":"https://markdown.jiny.dev/"}</script>
+{"@context":"https://schema.org","@type":"WebSite","author":{"@type":"Person","name":"JinyDev"},"description":"macOS · Windows · iPad · iPhone · Android 순수 네이티브 로컬 마크다운 문서 관리·편집기. 종속 없는 순수 .md 파일 관리, Preview 직접 편집, 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git·BYOK AI 공식 가이드","headline":"MarkQuill — Windows · macOS · iPad · iPhone · Android 네이티브 마크다운 편집기 공식 가이드","name":"MarkQuill — 5대 플랫폼 순수 네이티브 로컬 마크다운 앱","url":"https://markdown.jiny.dev/"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -61,6 +61,71 @@
     .bd-navbar .nav-link.active {
       color: #ffffff !important;
       font-weight: 700;
+    }
+
+    /* Language Switcher (Right Navbar) */
+    .mq-lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .mq-lang-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.2rem;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+      opacity: 0.65;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .mq-lang-btn:hover {
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+
+    .mq-lang-btn.is-active {
+      opacity: 1;
+    }
+
+    .mq-lang-btn:focus-visible {
+      outline: 2px solid var(--mq-gold);
+      outline-offset: 3px;
+      opacity: 1;
+    }
+
+    .mq-lang-flag {
+      display: block;
+      inline-size: 24px;
+      block-size: 16px;
+      border-radius: 0;
+      flex: none;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mq-lang-btn {
+        transition: none;
+      }
+      .mq-lang-btn:hover {
+        transform: none;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .mq-lang-btn.is-active {
+        outline: 2px solid Highlight;
+      }
     }
 
     blockquote {
@@ -165,7 +230,7 @@
   <script>
     MathJax = {
       tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        inlineMath: [['\\(', '\\)']],
         displayMath: [['$$', '$$'], ['\\[', '\\]']]
       },
       svg: {
@@ -272,21 +337,104 @@
 
           <hr class="d-lg-none text-white-50">
 
-          <ul class="navbar-nav flex-row flex-wrap ms-md-auto align-items-lg-center">
-            <li class="nav-item col-6 col-lg-auto">
-              <a class="nav-link py-2 px-0 px-lg-2" href="https://github.com/jinydev/markquill_for_mac" target="_blank"
-                rel="noopener">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="navbar-nav-svg"
-                  viewBox="0 0 512 499.36" role="img">
-                  <title>GitHub</title>
-                  <path fill="currentColor" fill-rule="evenodd"
-                    d="M256 0C114.64 0 0 114.61 0 256c0 113.09 73.34 209 175.08 242.9 12.8 2.35 17.47-5.56 17.47-12.34 0-6.08-.22-22.18-.35-43.54-71.2 15.49-86.2-34.34-86.2-34.34-11.64-29.57-28.42-37.45-28.42-37.45-23.27-15.84 1.73-15.55 1.73-15.55 25.69 1.81 39.21 26.38 39.21 26.38 22.84 39.12 59.92 27.82 74.5 21.27 2.33-16.54 8.94-27.82 16.25-34.22-56.84-6.43-116.6-28.43-116.6-126.49 0-27.95 10-50.8 26.35-68.69-2.63-6.48-11.42-32.5 2.51-67.75 0 0 21.49-6.88 70.4 26.24a242.65 242.65 0 0 1 128.18 0c48.87-33.13 70.33-26.24 70.33-26.24 14 35.25 5.18 61.27 2.55 67.75 16.41 17.9 26.31 40.75 26.31 68.69 0 98.35-59.85 120-116.88 126.32 9.19 7.9 17.38 23.53 17.38 47.41 0 34.22-.31 61.83-.31 70.23 0 6.85 4.61 14.81 17.6 12.31C438.72 464.97 512 369.08 512 256.02 512 114.62 397.37 0 256 0z">
-                  </path>
+          <div class="d-flex align-items-center ms-lg-auto mt-2 mt-lg-0">
+            <div class="mq-lang-switcher" role="group" aria-label="언어 선택">
+              <!-- 한국어 (현재 기본 언어) -->
+              <button type="button" class="mq-lang-btn is-active" data-lang="ko" aria-label="한국어 (현재 언어)" aria-pressed="true" title="한국어">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <!-- Taegeuk (official 33.69° diagonal construction) -->
+                  <g transform="translate(12 8) rotate(33.69)">
+                    <circle r="3.8" fill="#cd2e3a"/>
+                    <path d="M -3.8,0 A 3.8,3.8 0 0 0 3.8,0 Z" fill="#0047a0"/>
+                    <circle cx="1.9" cy="0" r="1.9" fill="#0047a0"/>
+                    <circle cx="-1.9" cy="0" r="1.9" fill="#cd2e3a"/>
+                  </g>
+                  <!-- 4 Trigrams (perpendicular to the two diagonals) -->
+                  <g stroke="#111827" stroke-width="0.78" stroke-linecap="butt">
+                    <!-- Top-left: Geon (3 solid) -->
+                    <g transform="translate(5.2 3.8) rotate(-56.31)">
+                      <line x1="-2.1" y1="-1.2" x2="2.1" y2="-1.2"/>
+                      <line x1="-2.1" y1="0" x2="2.1" y2="0"/>
+                      <line x1="-2.1" y1="1.2" x2="2.1" y2="1.2"/>
+                    </g>
+                    <!-- Bottom-right: Gon (3 broken) -->
+                    <g transform="translate(18.8 12.2) rotate(-56.31)">
+                      <line x1="-2.1" y1="-1.2" x2="-0.3" y2="-1.2"/>
+                      <line x1="0.3" y1="-1.2" x2="2.1" y2="-1.2"/>
+                      <line x1="-2.1" y1="0" x2="-0.3" y2="0"/>
+                      <line x1="0.3" y1="0" x2="2.1" y2="0"/>
+                      <line x1="-2.1" y1="1.2" x2="-0.3" y2="1.2"/>
+                      <line x1="0.3" y1="1.2" x2="2.1" y2="1.2"/>
+                    </g>
+                    <!-- Top-right: Gam (broken-solid-broken) -->
+                    <g transform="translate(18.8 3.8) rotate(56.31)">
+                      <line x1="-2.1" y1="-1.2" x2="-0.3" y2="-1.2"/>
+                      <line x1="0.3" y1="-1.2" x2="2.1" y2="-1.2"/>
+                      <line x1="-2.1" y1="0" x2="2.1" y2="0"/>
+                      <line x1="-2.1" y1="1.2" x2="-0.3" y2="1.2"/>
+                      <line x1="0.3" y1="1.2" x2="2.1" y2="1.2"/>
+                    </g>
+                    <!-- Bottom-left: Ri (solid-broken-solid) -->
+                    <g transform="translate(5.2 12.2) rotate(56.31)">
+                      <line x1="-2.1" y1="-1.2" x2="2.1" y2="-1.2"/>
+                      <line x1="-2.1" y1="0" x2="-0.3" y2="0"/>
+                      <line x1="0.3" y1="0" x2="2.1" y2="0"/>
+                      <line x1="-2.1" y1="1.2" x2="2.1" y2="1.2"/>
+                    </g>
+                  </g>
                 </svg>
-                <span class="ms-1 small">GitHub</span>
-              </a>
-            </li>
-          </ul>
+                <span class="d-lg-none">한국어</span>
+              </button>
+
+              <!-- 영어 (준비 중) -->
+              <button type="button" class="mq-lang-btn" data-lang="en" aria-label="English (준비 중)" aria-pressed="false" title="English (준비 중)">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <g fill="#b22234">
+                    <rect y="0" width="24" height="1.23"/>
+                    <rect y="2.46" width="24" height="1.23"/>
+                    <rect y="4.92" width="24" height="1.23"/>
+                    <rect y="7.38" width="24" height="1.23"/>
+                    <rect y="9.85" width="24" height="1.23"/>
+                    <rect y="12.31" width="24" height="1.23"/>
+                    <rect y="14.77" width="24" height="1.23"/>
+                  </g>
+                  <rect width="10.4" height="8.62" fill="#3c3b6e"/>
+                  <g fill="#ffffff">
+                    <circle cx="1.9" cy="1.7" r="0.55"/>
+                    <circle cx="4.1" cy="1.7" r="0.55"/>
+                    <circle cx="6.3" cy="1.7" r="0.55"/>
+                    <circle cx="8.5" cy="1.7" r="0.55"/>
+                    <circle cx="3.0" cy="3.2" r="0.55"/>
+                    <circle cx="5.2" cy="3.2" r="0.55"/>
+                    <circle cx="7.4" cy="3.2" r="0.55"/>
+                    <circle cx="1.9" cy="4.7" r="0.55"/>
+                    <circle cx="4.1" cy="4.7" r="0.55"/>
+                    <circle cx="6.3" cy="4.7" r="0.55"/>
+                    <circle cx="8.5" cy="4.7" r="0.55"/>
+                    <circle cx="3.0" cy="6.2" r="0.55"/>
+                    <circle cx="5.2" cy="6.2" r="0.55"/>
+                    <circle cx="7.4" cy="6.2" r="0.55"/>
+                    <circle cx="1.9" cy="7.4" r="0.55"/>
+                    <circle cx="4.1" cy="7.4" r="0.55"/>
+                    <circle cx="6.3" cy="7.4" r="0.55"/>
+                    <circle cx="8.5" cy="7.4" r="0.55"/>
+                  </g>
+                </svg>
+                <span class="d-lg-none">EN</span>
+              </button>
+
+              <!-- 일본어 (준비 중) -->
+              <button type="button" class="mq-lang-btn" data-lang="ja" aria-label="日本語 (준비 중)" aria-pressed="false" title="日本語 (준비 중)">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <circle cx="12" cy="8" r="4.6" fill="#bc002d"/>
+                </svg>
+                <span class="d-lg-none">日本語</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </nav>
@@ -442,15 +590,16 @@
     <div class="row align-items-center g-4">
       <div class="col-lg-8 text-center text-lg-start">
         <div class="mq-hero-badge">
-          <span>macOS · Windows · iPad · iPhone · Android — 5대 플랫폼 순수 네이티브</span>
+          <span>Local-First 순수 .md · macOS · Windows · iPad · iPhone · Android</span>
         </div>
         <h1 class="mq-hero-title">
-          쓰고, 판서하고, 정리하는<br />올플랫폼 네이티브 마크다운 편집기
+          로컬 마크다운 문서를 가장 쉽게 관리하는<br />올플랫폼 네이티브 마크다운 앱
         </h1>
         <p class="mq-hero-subtitle">
-          완성된 화면을 보며 바로 수정하는 <strong>Preview 직접 편집</strong>, 문서 스크롤에 1:1 연동되는
-          <strong>강의 판서(.mkink · Apple Pencil / S-Pen / Surface Pen)</strong>, <strong>Markdown2 확장 문법</strong>과 <strong>내장 Git</strong>까지
-          — Electron 없이 가볍고 빠른 순수 네이티브 경험을 <strong>macOS · Windows · iPad · iPhone · Android 모든 기기</strong>에서 하나로 이어서 사용하세요.
+          별도 클라우드 DB나 종속 없이 내 PC·기기의 <strong>순수 <code>.md</code> 폴더를 그대로 열어 관리하는 로컬 앱</strong>입니다.
+          <strong>Preview 직접 편집</strong>, 문서 스크롤에 1:1 연동되는 <strong>강의 판서(<code>.mkink</code> · Apple Pencil · S-Pen · Surface Pen)</strong>,
+          <strong>Markdown2 확장 문법</strong>, <strong>Git · BYOK AI</strong>까지 — Electron 없이 가볍고 빠른 순수 네이티브 경험을
+          <strong>macOS · Windows · iPad · iPhone · Android 모든 기기</strong>에서 하나로 이어서 사용하세요.
         </p>
         <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3">
           <a href="/feature.html" class="btn mq-btn-gold btn-lg px-4 py-2 rounded-pill">
@@ -466,7 +615,7 @@
           <img src="/assets/img/markquill_nib.svg" alt="MarkQuill Golden Nib" width="168" height="224" class="mq-hero-nib-img" />
         </div>
         <div class="mt-2 small text-white-50">
-          설치 즉시 30일 무료 사용 · 연 $9.99<br />
+          설치 즉시 90일 무료 사용 · 연 $9.99<br />
           App Store · Microsoft Store · Google Play
         </div>
       </div>
@@ -517,32 +666,46 @@
 <section class="container mb-5">
   <div class="text-center mb-4">
     <span class="mq-pill-tag mb-2" style="background: #eef2ff; color: #3730a3;">WHY MARKQUILL</span>
-    <h2 class="fw-bold text-dark">MarkQuill의 3가지 핵심 강점</h2>
-    <p class="text-secondary">문서 작성부터 실시간 설명·레이아웃 꾸미기까지 한 번에 해결합니다.</p>
+    <h2 class="fw-bold text-dark">MarkQuill의 4가지 핵심 강점</h2>
+    <p class="text-secondary">종속 없는 로컬 마크다운 관리부터 실시간 편집·강의 판서·문서 꾸미기까지 한 번에 해결합니다.</p>
   </div>
 
   <div class="row g-4">
-    <div class="col-md-4">
+    <div class="col-md-6 col-lg-3">
       <div class="mq-card p-4 d-flex flex-column">
-        <div class="fs-2 mb-3">✍️</div>
-        <h5 class="fw-bold text-dark mb-2">1. Preview 모드 직접 수정·편집</h5>
+        <div class="fs-2 mb-3">📂</div>
+        <h5 class="fw-bold text-dark mb-2">1. 종속 없는 로컬 마크다운 관리</h5>
         <p class="small text-secondary flex-grow-1 lh-base">
-          완성된 서식을 보면서 워드프로세서처럼 바로 타이핑하고 수정합니다. Code 원문·1:1 분할 모드 전환,
-          통합 실행 취소(<code>⌘Z</code>), 클립보드 이미지 자동 저장(<code>./img/</code>), 외부 편집 <code>다시읽기</code>까지 완비했습니다.
+          독자 DB나 변환 없이 내 기기의 <strong>순수 <code>.md</code> 폴더를 그대로 등록</strong>해 100% 오프라인으로 관리합니다.
+          iCloud Drive · OneDrive · Google Drive · Git 폴더와 즉시 연동되며, 모바일에서는 <strong>왼쪽 스와이프 새 문서</strong>와 폴더 이동까지 지원합니다.
         </p>
-        <a href="/basic/02-%ED%8E%B8%EC%A7%91%EB%AA%A8%EB%93%9C-%EB%B0%8F-%EC%A7%91%EC%A4%91%EB%8F%84%EA%B5%AC.html" class="small fw-semibold text-decoration-none mt-2">
-          편집 모드 자세히 보기 →
+        <a href="/start/02-%EC%9E%91%EC%97%85%EC%98%81%EC%97%AD-%EB%B0%8F-%ED%8C%8C%EC%9D%BC%ED%83%90%EC%83%89%EA%B8%B0.html" class="small fw-semibold text-decoration-none mt-2">
+          작업 영역 · 로컬 관리 보기 →
         </a>
       </div>
     </div>
 
-    <div class="col-md-4">
+    <div class="col-md-6 col-lg-3">
+      <div class="mq-card p-4 d-flex flex-column">
+        <div class="fs-2 mb-3">✍️</div>
+        <h5 class="fw-bold text-dark mb-2">2. Preview 직접 편집 · 수정 잠금</h5>
+        <p class="small text-secondary flex-grow-1 lh-base">
+          완성된 서식을 보며 바로 타이핑하고, <strong>기본 수정 잠금(읽기 전용)</strong>으로 열람·발표 중 오입력을 방지합니다.
+          Code · 1:1 분할 전환, 통합 실행 취소(<code>⌘Z</code> / <code>Ctrl+Z</code>), 외부 편집 <code>다시읽기</code>까지 완비했습니다.
+        </p>
+        <a href="/basic/02-%ED%8E%B8%EC%A7%91%EB%AA%A8%EB%93%9C-%EB%B0%8F-%EC%A7%91%EC%A4%91%EB%8F%84%EA%B5%AC.html" class="small fw-semibold text-decoration-none mt-2">
+          편집 모드 · 잠금 보호 보기 →
+        </a>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
       <div class="mq-card p-4 d-flex flex-column">
         <div class="fs-2 mb-3">🖍️</div>
-        <h5 class="fw-bold text-dark mb-2">2. 문서 스크롤 연동 강의 판서</h5>
+        <h5 class="fw-bold text-dark mb-2">3. 문서 스크롤 연동 강의 판서</h5>
         <p class="small text-secondary flex-grow-1 lh-base">
-          <code>⌥⌘D</code> 한 번으로 문서 위에 펜·형광펜·화살표·도형·텍스트 메모를 직접 필기합니다.
-          스크롤·확대와 1:1로 연동되며, 원본 <code>.md</code>를 건드리지 않고 <code>.mkink</code> 파일로 자동 저장됩니다.
+          <code>⌥⌘D</code>(Mac) · <code>Ctrl+D</code>(Windows) 또는 펜 버튼 한 번으로 Apple Pencil · S-Pen · Surface Pen 판서를 시작합니다.
+          원본 <code>.md</code>를 건드리지 않고 공용 <code>.mkink</code> 사이드카 파일로 저장되어 전 기기에서 이어집니다.
         </p>
         <a href="/annotation/" class="small fw-semibold text-decoration-none mt-2">
           특화 판서 기능 자세히 보기 →
@@ -550,17 +713,133 @@
       </div>
     </div>
 
-    <div class="col-md-4">
+    <div class="col-md-6 col-lg-3">
       <div class="mq-card p-4 d-flex flex-column">
         <div class="fs-2 mb-3">🎨</div>
-        <h5 class="fw-bold text-dark mb-2">3. Markdown2 확장 문법으로 꾸미기</h5>
+        <h5 class="fw-bold text-dark mb-2">4. Markdown2 확장 · 영구 무료 내보내기</h5>
         <p class="small text-secondary flex-grow-1 lh-base">
-          이미지 드래그 리사이즈·정렬·캡션, 2~4단 레이아웃(<code>:::columns</code>), 5종 콜아웃(<code>:::callout</code>),
-          문서 분할·인라인 결합까지 지원하며 GitHub 호환 표준 <code>.md</code>·HTML·PDF로 자유롭게 내보냅니다.
+          이미지 크기·정렬·캡션, 2~4단 레이아웃(<code>:::columns</code>), 5종 콜아웃(<code>:::callout</code>), 문서 포함(<code>Include</code>)을 지원하며,
+          GitHub 호환 표준 <code>.md</code> · 단독 HTML · PDF 내보내기를 영구 무료로 제공합니다.
         </p>
         <a href="/syntax/extended/" class="small fw-semibold text-decoration-none mt-2">
-          Markdown2 확장 문법 자세히 보기 →
+          Markdown2 확장 문법 보기 →
         </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.mq-trial90-band {
+  background: linear-gradient(135deg, #fdfbf7 0%, #f8fafc 58%, #f1f5f9 100%);
+  color: #1e293b;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.5rem;
+  box-shadow: 0 12px 32px -20px rgba(15, 23, 42, 0.14);
+}
+.mq-trial90-num-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.25rem;
+  box-shadow: 0 6px 20px -12px rgba(15, 23, 42, 0.12);
+}
+.mq-trial90-promise {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  height: 100%;
+}
+.mq-trial90-band code {
+  background: #f1f5f9;
+  color: #334155;
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.3rem;
+  font-size: 0.85em;
+}
+.mq-trial90-cta-primary {
+  background: #1e293b;
+  color: #ffffff;
+  border: 1px solid #1e293b;
+  font-weight: 600;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+.mq-trial90-cta-primary:hover {
+  background: #0f172a;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+.mq-trial90-cta-secondary {
+  background: #ffffff;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.mq-trial90-cta-secondary:hover {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+</style>
+
+<section class="container my-5">
+  <div class="mq-trial90-band p-4 p-md-5">
+    <div class="row align-items-center g-4 mb-4">
+      <div class="col-lg-8">
+        <span class="mq-pill-tag mb-3" style="background: #fef3c7; color: #92400e; border: 1px solid #fde68a;">
+          90-DAY UNLIMITED FREE TRIAL · NO CREDIT CARD
+        </span>
+        <h2 class="fw-bold mb-3" style="color: #0f172a; font-size: clamp(1.6rem, 2.8vw, 2.2rem); line-height: 1.28;">
+          보통의 7일·14일이 아닙니다.<br />
+          <span style="color: #b45309;">파격적인 90일(3개월) 무료 체험</span>으로 충분히 써보세요
+        </h2>
+        <p class="mb-0" style="color: #475569; font-size: 1.02rem; line-height: 1.72;">
+          문서 관리 앱은 한 학기, 한 프로젝트를 직접 써봐야 진짜 가치를 알 수 있습니다.
+          카드 등록이나 귀찮은 체험 경고 없이 <strong style="color: #0f172a;">설치 즉시 90일 동안 모든 기능을 100% 자유롭게</strong> 사용해 보시고,
+          <strong style="color: #0f172a;">정말 마음에 드실 때 그때 구독</strong>해 주세요.
+        </p>
+      </div>
+      <div class="col-lg-4 text-center">
+        <div class="mq-trial90-num-card p-4">
+          <div class="small fw-semibold" style="color: #92400e; letter-spacing: 0.08em;">FULL ACCESS FREE</div>
+          <div class="fw-bold my-1" style="color: #0f172a; font-size: 3.3rem; line-height: 1.05;">90<span class="fs-3 fw-semibold" style="color: #b45309;">일</span></div>
+          <div class="small mb-3" style="color: #64748b;">카드 등록 없음 · 자동 결제 절대 없음<br />마음에 들면 이후 연 $9.99 (월 약 $0.83)</div>
+          <div class="d-grid gap-2">
+            <a href="/pricing.html" class="btn mq-trial90-cta-primary rounded-pill py-2">
+              90일 무료 · 가격 정책 자세히 보기 →
+            </a>
+            <a href="/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html" class="btn btn-sm mq-trial90-cta-secondary rounded-pill py-2">
+              공식 스토어에서 바로 시작하기
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="mq-trial90-promise p-3 p-md-4">
+          <div class="fw-bold mb-1" style="color: #92400e;">01 · 3개월간 모든 기능 100% 개방</div>
+          <p class="small mb-0" style="color: #475569; line-height: 1.65;">
+            Preview 직접 편집, 강의 판서(<code>.mkink</code>), Markdown2, 무제한 작업 영역, 내장 Git, BYOK AI까지 단 하나의 기능 제한이나 카운트다운 배너 없이 그대로 사용합니다.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="mq-trial90-promise p-3 p-md-4">
+          <div class="fw-bold mb-1" style="color: #1e40af;">02 · 90일 종료 시 자동 결제 제로</div>
+          <p class="small mb-0" style="color: #475569; line-height: 1.65;">
+            체험 시작 시 결제 수단을 묻지 않습니다. 90일이 지나더라도 사용자가 직접 구독 버튼을 누르기 전까지는 어떠한 요금도 자동으로 청구되지 않습니다.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="mq-trial90-promise p-3 p-md-4">
+          <div class="fw-bold mb-1" style="color: #047857;">03 · 무료 기간이 끝나도 로컬 문서는 영구 열람</div>
+          <p class="small mb-0" style="color: #475569; line-height: 1.65;">
+            모든 문서는 내 기기의 <strong style="color: #0f172a;">순수 로컬 <code>.md</code> 파일</strong>로 저장됩니다. 기간이 끝나도 <strong style="color: #0f172a;">MarkQuill 안에서 언제든지 열어보고 PDF·HTML·MD로 내보낼 수 있으며</strong>, 다른 편집기에서도 자유롭게 열 수 있습니다.
+          </p>
+        </div>
       </div>
     </div>
   </div>
@@ -583,9 +862,9 @@
         <h5 class="fw-bold text-dark mb-2">MarkQuill for Mac</h5>
         <p class="small text-secondary flex-grow-1 lh-base mb-2">
           <strong>SwiftUI + AppKit + WKWebView + libgit2</strong> 순수 네이티브.
-          3열 사이드바(탐색기·목차·Git), Preview 직접 편집, 1:1 분할 동기화, BYOK AI, 4종 내보내기 지원.
+          3열 애니메이션 드로어(탐색기·목차·Git), Preview 직접 편집·수정 잠금, 1:1 분할 동기화, BYOK AI·이미지 생성, 4종 내보내기 지원.
         </p>
-        <div class="small text-muted">Apple 통합 구독 · iCloud Drive</div>
+        <div class="small text-muted">Apple 통합 구독 · 로컬 · iCloud · libgit2</div>
       </div>
     </div>
 
@@ -595,9 +874,9 @@
         <h5 class="fw-bold text-dark mb-2">MarkQuill for Windows</h5>
         <p class="small text-secondary flex-grow-1 lh-base mb-2">
           <strong>WinUI 3 + Windows App SDK 1.6 + Edge WebView2</strong> 네이티브 MSIX(<code>x64</code>·<code>ARM64</code>).
-          Mica UI, Surface Pen 판서, OneDrive 자동 감지, DPAPI 키 암호화, <code>.md</code> 탐색기 연결 지원.
+          Mica UI, 수정 잠금, Surface Pen 판서, OneDrive 자동 감지, DPAPI 암호화, WebView2 PDF 내보내기, <code>.md</code> 탐색기 연결 지원.
         </p>
-        <div class="small text-muted">Microsoft Store · OneDrive · Git</div>
+        <div class="small text-muted">Microsoft Store · 로컬 · OneDrive · Git</div>
       </div>
     </div>
 
@@ -607,7 +886,7 @@
         <h5 class="fw-bold text-dark mb-2">MarkQuill for iPad · iPhone</h5>
         <p class="small text-secondary flex-grow-1 lh-base mb-2">
           <strong>SwiftUI + UIKit + MarkQuillCore</strong> 공유 엔진.
-          Apple Pencil 팜 리젝션, 왼쪽 스와이프 빠른 새 문서, 수정 잠금 보호, 3종 저장소(앱·로컬·iCloud) 지원.
+          Apple Pencil 팜 리젝션, 왼쪽 스와이프 빠른 새 문서, 파일·폴더 이동, 수정 잠금 보호, 내장 <code>libgit2</code>, 3종 저장소(앱·로컬·iCloud) 지원.
         </p>
         <div class="small text-muted">Mac과 1회 구독 통합 · Universal</div>
       </div>
@@ -619,9 +898,9 @@
         <h5 class="fw-bold text-dark mb-2">MarkQuill for Android</h5>
         <p class="small text-secondary flex-grow-1 lh-base mb-2">
           <strong>100% 순수 Java 17 네이티브</strong>(AndroidX + Material 3).
-          Bar 스마트폰 · 폴더블 · 14" 태블릿(DeX) 3종 폼팩터 최적화, S-Pen 판서, Google Drive · OneDrive 연동.
+          Bar · 폴더블 · 14" 태블릿(DeX) 3종 폼팩터, 왼쪽 스와이프 새 문서·파일 이동, 수정 잠금, S-Pen 판서, Google Drive · OneDrive 연동.
         </p>
-        <div class="small text-muted">Google Play 통합 · SAF 클라우드</div>
+        <div class="small text-muted">Google Play 통합 · 로컬 · SAF 클라우드</div>
       </div>
     </div>
   </div>
@@ -653,6 +932,154 @@
 </section>
 
 <section class="container my-5">
+  <div class="p-4 p-md-5 rounded-4 border" style="background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);">
+    <div class="text-center mb-4">
+      <span class="mq-pill-tag mb-2" style="background: #dbeafe; color: #1e40af;">EASY OFFICIAL STORE DOWNLOAD</span>
+      <h2 class="fw-bold text-dark mb-2">공식 앱 스토어에서 클릭 한 번으로 간편 설치</h2>
+      <p class="text-secondary mx-auto mb-0" style="max-width: 680px;">
+        복잡한 런타임 설치나 수동 업데이트 없이 <strong>Apple App Store · Microsoft Store · Google Play</strong>에서
+        <strong>MarkQuill</strong>을 검색해 즉시 다운로드하고 안전하게 자동 업데이트를 받을 수 있습니다.
+        설치 직후 <strong>90일간 별도 결제 등록 없이 모든 기능을 무료</strong>로 바로 시작하세요.
+      </p>
+    </div>
+
+    <style>
+.mq-store-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+@media (max-width: 767.98px) {
+  .mq-store-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.mq-store-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.95rem 1.2rem;
+  border-radius: 14px;
+  background: #0f172a;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.mq-store-badge:hover {
+  transform: translateY(-3px);
+  background: #1e293b;
+  border-color: rgba(251, 191, 36, 0.55);
+  box-shadow: 0 16px 30px -12px rgba(15, 23, 42, 0.55);
+  color: #ffffff !important;
+}
+.mq-store-icon {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.mq-store-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  text-align: left;
+  min-width: 0;
+}
+.mq-store-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: #cbd5e1;
+  letter-spacing: 0.02em;
+}
+.mq-store-name {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-top: 2px;
+}
+.mq-store-sub {
+  font-size: 0.74rem;
+  color: #94a3b8;
+  margin-top: 3px;
+}
+</style>
+
+
+
+
+<div class="mq-store-grid my-3">
+  <!-- Apple App Store -->
+  <a href="/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html#install-apple" class="mq-store-badge" aria-label="Apple App Store 다운로드 및 설치 안내">
+    <span class="mq-store-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="32" height="32" fill="#ffffff" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.95 1.07.08 2.17-.54 2.83-1.33z" />
+      </svg>
+    </span>
+    <span class="mq-store-meta">
+      <span class="mq-store-eyebrow">Download on the</span>
+      <span class="mq-store-name">App Store</span>
+      <span class="mq-store-sub">macOS · iPad · iPhone 통합</span>
+    </span>
+  </a>
+
+  <!-- Microsoft Store -->
+  <a href="/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html#install-windows" class="mq-store-badge" aria-label="Microsoft Store 다운로드 및 설치 안내">
+    <span class="mq-store-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="30" height="30" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="2" width="9.3" height="9.3" rx="1.2" fill="#F25022" />
+        <rect x="12.7" y="2" width="9.3" height="9.3" rx="1.2" fill="#7FBA00" />
+        <rect x="2" y="12.7" width="9.3" height="9.3" rx="1.2" fill="#00A4EF" />
+        <rect x="12.7" y="12.7" width="9.3" height="9.3" rx="1.2" fill="#FFB900" />
+      </svg>
+    </span>
+    <span class="mq-store-meta">
+      <span class="mq-store-eyebrow">Get it from</span>
+      <span class="mq-store-name">Microsoft Store</span>
+      <span class="mq-store-sub">Windows 10/11 · x64 · ARM64</span>
+    </span>
+  </a>
+
+  <!-- Google Play -->
+  <a href="/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html#install-android" class="mq-store-badge" aria-label="Google Play 다운로드 및 설치 안내">
+    <span class="mq-store-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="30" height="30" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3.61 1.814L13.793 12 3.61 22.186a1.5 1.5 0 0 1-.61-1.21V3.024c0-.5.245-.942.61-1.21z" fill="#00D2FF" />
+        <path d="M17.217 8.576L13.793 12l3.424 3.424 3.87-2.203c.727-.414.727-1.464 0-1.878l-3.87-2.767z" fill="#FFD400" />
+        <path d="M3.61 1.814c.385-.276.9-.31 1.356-.05l12.25 6.812L13.793 12 3.61 1.814z" fill="#00F076" />
+        <path d="M13.793 12l3.424 3.424-12.25 6.812a1.33 1.33 0 0 1-1.356-.05L13.793 12z" fill="#FF3A44" />
+      </svg>
+    </span>
+    <span class="mq-store-meta">
+      <span class="mq-store-eyebrow">GET IT ON</span>
+      <span class="mq-store-name">Google Play</span>
+      <span class="mq-store-sub">Android 폰 · 폴더블 · 14" 태블릿</span>
+    </span>
+  </a>
+</div>
+
+
+    <div class="row g-3 mt-3 text-center small text-secondary">
+      <div class="col-md-4">
+        <strong class="text-dark">🔒 스토어 검증 &amp; 자동 업데이트</strong><br />
+        각 운영체제 공식 스토어 서명과 샌드박스 보안 검증을 거쳐 안심하고 설치합니다.
+      </div>
+      <div class="col-md-4">
+        <strong class="text-dark">⚡ 설치 즉시 1초 실행</strong><br />
+        Electron이나 추가 런타임 없이 OS 네이티브 앱으로 바로 열리고 로컬 <code>.md</code> 폴더를 즉시 불러옵니다.
+      </div>
+      <div class="col-md-4">
+        <strong class="text-dark">📖 플랫폼별 상세 설치 가이드</strong><br />
+        위 스토어 배지를 클릭하거나 <a href="/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html" class="fw-semibold text-decoration-none">설치 방법 안내 →</a>에서 단계별로 확인하세요.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container my-5">
   <div class="text-center mb-4">
     <span class="mq-pill-tag mb-2" style="background: #f0fdf4; color: #166534;">USER GUIDE</span>
     <h2 class="fw-bold text-dark">계층형 사용자 매뉴얼</h2>
@@ -668,7 +1095,7 @@
           <li class="mb-1"><a href="/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html" class="text-decoration-none text-secondary">1.1 설치 및 화면 구성</a></li>
           <li class="mb-1"><a href="/start/02-%EC%9E%91%EC%97%85%EC%98%81%EC%97%AD-%EB%B0%8F-%ED%8C%8C%EC%9D%BC%ED%83%90%EC%83%89%EA%B8%B0.html" class="text-decoration-none text-secondary">1.2 작업 영역 &amp; 파일 탐색기</a></li>
           <li class="mb-1"><a href="/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html" class="text-decoration-none text-secondary">1.3 환경 설정 및 전체 단축키</a></li>
-          <li class="mb-1"><a href="/start/04-%EB%AC%B4%EB%A3%8C-Pro-%EB%B0%8F-%EA%B5%AC%EB%A7%A4%EB%B3%B5%EC%9B%90.html" class="text-decoration-none text-secondary">1.4 30일 무료 · 구독 및 복원</a></li>
+          <li class="mb-1"><a href="/start/04-%EB%AC%B4%EB%A3%8C-Pro-%EB%B0%8F-%EA%B5%AC%EB%A7%A4%EB%B3%B5%EC%9B%90.html" class="text-decoration-none text-secondary">1.4 90일 무료 · 구독 및 복원</a></li>
         </ul>
         <a href="/start/" class="btn btn-sm btn-outline-dark rounded-pill">시작하기 열기</a>
       </div>
@@ -709,8 +1136,8 @@
         <h5 class="fw-bold text-dark mb-2">판서 · Git · AI 협업</h5>
         <ul class="list-unstyled small text-secondary mb-3 flex-grow-1">
           <li class="mb-2"><a href="/annotation/" class="text-decoration-none text-secondary"><strong>특화 판서 기능 (.mkink)</strong></a></li>
-          <li class="mb-2"><a href="/git/" class="text-decoration-none text-secondary"><strong>내장 Git 소스 제어 (libgit2)</strong></a></li>
-          <li class="mb-2"><a href="/ai/" class="text-decoration-none text-secondary"><strong>AI 협업 문서 작성 &amp; 이미지 생성</strong></a></li>
+          <li class="mb-2"><a href="/git/" class="text-decoration-none text-secondary"><strong>내장 Git 소스 제어 (libgit2 · Git CLI)</strong></a></li>
+          <li class="mb-2"><a href="/ai/" class="text-decoration-none text-secondary"><strong>AI 협업 문서 작성 (BYOK)</strong></a></li>
         </ul>
         <a href="/annotation/" class="btn btn-sm btn-outline-dark rounded-pill">특화 기능 열기</a>
       </div>
@@ -722,15 +1149,14 @@
   <div class="p-4 p-md-5 rounded-4 border" style="background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);">
     <div class="row align-items-center g-4">
       <div class="col-lg-8">
-        <span class="mq-pill-tag mb-2" style="background: #fef3c7; color: #92400e;">30-DAY FREE TRIAL · WINDOWS · APPLE · ANDROID NATIVE</span>
-        <h3 class="fw-bold text-dark mb-2">설치 직후 30일간 자유롭게 무료 사용, 이후 연 $9.99</h3>
+        <span class="mq-pill-tag mb-2" style="background: #fef3c7; color: #92400e;">90-DAY FREE TRIAL · LOCAL-FIRST GUARANTEE</span>
+        <h3 class="fw-bold text-dark mb-2">90일간 충분히 사용해 보시고, 마음에 들면 연 $9.99</h3>
         <p class="text-secondary mb-2">
-          카드 등록이나 귀찮은 경고 표시 없이 처음 설치 후 <strong>30일 동안 모든 기능을 100% 자유롭게</strong> 사용해 보세요.
-          Preview 직접 편집, Apple Pencil · S-Pen · Surface Pen 강의 판서(<code>.mkink</code>), Markdown2, 무제한 작업 영역, 내장 Git, BYOK AI, 4종 내보내기를 모두 경험할 수 있습니다.
+          카드 등록이나 귀찮은 경고 표시 없이 <strong>90일(3개월) 동안 모든 기능을 100% 자유롭게</strong> 사용해 보세요.
+          충분히 경험해 보신 뒤 계속 사용을 원하실 때만 직접 구독하실 수 있습니다.
         </p>
         <p class="small text-secondary mb-0">
-          30일 무료 사용 기간이 끝나면 안내가 표시되며, <strong>연간 $9.99(월 약 $0.83)</strong> 구독으로
-          <strong>Apple(Mac · iPad · iPhone 통합)</strong>, <strong>Windows(Microsoft Store)</strong>, <strong>Android(스마트폰 · 폴더블 · 태블릿 통합)</strong>에서 계속 이용할 수 있습니다. 구독하지 않으셔도 기존 문서 열람(읽기 전용) 및 내보내기는 영구 무료입니다.
+          무료 기간이 끝나더라도 <strong>로컬에 저장된 <code>.md</code> · <code>.mkink</code> 문서는 언제든지 MarkQuill에서 열어보고 PDF · HTML · GitHub MD로 내보내기</strong>할 수 있으며, 다른 어떤 편집기에서도 그대로 열 수 있습니다.
         </p>
       </div>
       <div class="col-lg-4 text-lg-end">
@@ -762,9 +1188,11 @@
           <span class="fs-5 fw-bold text-dark">MarkQuill</span>
         </div>
         <p class="small text-secondary mb-3 pe-lg-4 lh-base">
-          macOS · Windows(WinUI 3) · iPad · iPhone(SwiftUI) · Android(순수 Java) 5대 플랫폼 네이티브 마크다운 편집기입니다. 설치 후 30일 무료 사용 후 연 $9.99 구독으로 Preview 직접 편집, 강의 판서(.mkink), Markdown2, 내장 Git, AI 협업을 통합 이용할 수 있습니다.
+          종속 없는 순수 .md 로컬 마크다운 문서를 가장 쉽게 관리하는 5대 플랫폼 순수 네이티브 앱(macOS · Windows WinUI 3 · iPad/iPhone SwiftUI · Android 순수 Java)입니다. 설치 후 90일 무료 사용 후 연 $9.99 구독으로 Preview 직접 편집, 강의 판서(.mkink), Markdown2, 내장 Git, BYOK AI를 통합 이용할 수 있습니다.
         </p>
         <div class="d-flex flex-wrap gap-2 mb-3">
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#LocalFirst</span>
           
           <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#MarkQuill</span>
           
@@ -884,7 +1312,7 @@
             <a href="/pricing.html"
                
                class="text-secondary text-decoration-none">
-              가격 및 구독 정책 (30일 무료 · 연 $9.99)
+              가격 및 구독 정책 (90일 무료 · 연 $9.99)
             </a>
           </li>
           

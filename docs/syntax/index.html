@@ -7,21 +7,21 @@
   <link rel="icon" type="image/png" href="/assets/img/markquill_icon.png">
 
   <!-- Begin Jekyll SEO tag v2.9.0 -->
-<title>MarkQuill 마크다운 문법 가이드 | MarkQuill — Native Markdown Editor for macOS</title>
+<title>MarkQuill 마크다운 문법 가이드 | MarkQuill — 5대 플랫폼 순수 네이티브 로컬 마크다운 앱</title>
 <meta name="generator" content="Jekyll v4.4.1" />
 <meta property="og:title" content="MarkQuill 마크다운 문법 가이드" />
 <meta name="author" content="JinyDev" />
 <meta property="og:locale" content="ko" />
-<meta name="description" content="Preview 직접 편집, 스크롤 연동 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git을 하나로 통합한 macOS 네이티브 마크다운 편집기 공식 가이드" />
-<meta name="twitter:description" property="og:description" content="Preview 직접 편집, 스크롤 연동 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git을 하나로 통합한 macOS 네이티브 마크다운 편집기 공식 가이드" />
+<meta name="description" content="macOS · Windows · iPad · iPhone · Android 순수 네이티브 로컬 마크다운 문서 관리·편집기. 종속 없는 순수 .md 파일 관리, Preview 직접 편집, 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git·BYOK AI 공식 가이드" />
+<meta name="twitter:description" property="og:description" content="macOS · Windows · iPad · iPhone · Android 순수 네이티브 로컬 마크다운 문서 관리·편집기. 종속 없는 순수 .md 파일 관리, Preview 직접 편집, 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git·BYOK AI 공식 가이드" />
 <link rel="canonical" href="https://markdown.jiny.dev/syntax/" />
 <meta property="og:url" content="https://markdown.jiny.dev/syntax/" />
-<meta property="og:site_name" content="MarkQuill — Native Markdown Editor for macOS" />
+<meta property="og:site_name" content="MarkQuill — 5대 플랫폼 순수 네이티브 로컬 마크다운 앱" />
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="MarkQuill 마크다운 문법 가이드" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Preview 직접 편집, 스크롤 연동 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git을 하나로 통합한 macOS 네이티브 마크다운 편집기 공식 가이드","headline":"MarkQuill 마크다운 문법 가이드","url":"https://markdown.jiny.dev/syntax/"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"macOS · Windows · iPad · iPhone · Android 순수 네이티브 로컬 마크다운 문서 관리·편집기. 종속 없는 순수 .md 파일 관리, Preview 직접 편집, 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git·BYOK AI 공식 가이드","headline":"MarkQuill 마크다운 문법 가이드","url":"https://markdown.jiny.dev/syntax/"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -61,6 +61,71 @@
     .bd-navbar .nav-link.active {
       color: #ffffff !important;
       font-weight: 700;
+    }
+
+    /* Language Switcher (Right Navbar) */
+    .mq-lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .mq-lang-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.2rem;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+      opacity: 0.65;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .mq-lang-btn:hover {
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+
+    .mq-lang-btn.is-active {
+      opacity: 1;
+    }
+
+    .mq-lang-btn:focus-visible {
+      outline: 2px solid var(--mq-gold);
+      outline-offset: 3px;
+      opacity: 1;
+    }
+
+    .mq-lang-flag {
+      display: block;
+      inline-size: 24px;
+      block-size: 16px;
+      border-radius: 0;
+      flex: none;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mq-lang-btn {
+        transition: none;
+      }
+      .mq-lang-btn:hover {
+        transform: none;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .mq-lang-btn.is-active {
+        outline: 2px solid Highlight;
+      }
     }
 
     blockquote {
@@ -165,7 +230,7 @@
   <script>
     MathJax = {
       tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        inlineMath: [['\\(', '\\)']],
         displayMath: [['$$', '$$'], ['\\[', '\\]']]
       },
       svg: {
@@ -272,21 +337,104 @@
 
           <hr class="d-lg-none text-white-50">
 
-          <ul class="navbar-nav flex-row flex-wrap ms-md-auto align-items-lg-center">
-            <li class="nav-item col-6 col-lg-auto">
-              <a class="nav-link py-2 px-0 px-lg-2" href="https://github.com/jinydev/markquill_for_mac" target="_blank"
-                rel="noopener">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="navbar-nav-svg"
-                  viewBox="0 0 512 499.36" role="img">
-                  <title>GitHub</title>
-                  <path fill="currentColor" fill-rule="evenodd"
-                    d="M256 0C114.64 0 0 114.61 0 256c0 113.09 73.34 209 175.08 242.9 12.8 2.35 17.47-5.56 17.47-12.34 0-6.08-.22-22.18-.35-43.54-71.2 15.49-86.2-34.34-86.2-34.34-11.64-29.57-28.42-37.45-28.42-37.45-23.27-15.84 1.73-15.55 1.73-15.55 25.69 1.81 39.21 26.38 39.21 26.38 22.84 39.12 59.92 27.82 74.5 21.27 2.33-16.54 8.94-27.82 16.25-34.22-56.84-6.43-116.6-28.43-116.6-126.49 0-27.95 10-50.8 26.35-68.69-2.63-6.48-11.42-32.5 2.51-67.75 0 0 21.49-6.88 70.4 26.24a242.65 242.65 0 0 1 128.18 0c48.87-33.13 70.33-26.24 70.33-26.24 14 35.25 5.18 61.27 2.55 67.75 16.41 17.9 26.31 40.75 26.31 68.69 0 98.35-59.85 120-116.88 126.32 9.19 7.9 17.38 23.53 17.38 47.41 0 34.22-.31 61.83-.31 70.23 0 6.85 4.61 14.81 17.6 12.31C438.72 464.97 512 369.08 512 256.02 512 114.62 397.37 0 256 0z">
-                  </path>
+          <div class="d-flex align-items-center ms-lg-auto mt-2 mt-lg-0">
+            <div class="mq-lang-switcher" role="group" aria-label="언어 선택">
+              <!-- 한국어 (현재 기본 언어) -->
+              <button type="button" class="mq-lang-btn is-active" data-lang="ko" aria-label="한국어 (현재 언어)" aria-pressed="true" title="한국어">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <!-- Taegeuk (official 33.69° diagonal construction) -->
+                  <g transform="translate(12 8) rotate(33.69)">
+                    <circle r="3.8" fill="#cd2e3a"/>
+                    <path d="M -3.8,0 A 3.8,3.8 0 0 0 3.8,0 Z" fill="#0047a0"/>
+                    <circle cx="1.9" cy="0" r="1.9" fill="#0047a0"/>
+                    <circle cx="-1.9" cy="0" r="1.9" fill="#cd2e3a"/>
+                  </g>
+                  <!-- 4 Trigrams (perpendicular to the two diagonals) -->
+                  <g stroke="#111827" stroke-width="0.78" stroke-linecap="butt">
+                    <!-- Top-left: Geon (3 solid) -->
+                    <g transform="translate(5.2 3.8) rotate(-56.31)">
+                      <line x1="-2.1" y1="-1.2" x2="2.1" y2="-1.2"/>
+                      <line x1="-2.1" y1="0" x2="2.1" y2="0"/>
+                      <line x1="-2.1" y1="1.2" x2="2.1" y2="1.2"/>
+                    </g>
+                    <!-- Bottom-right: Gon (3 broken) -->
+                    <g transform="translate(18.8 12.2) rotate(-56.31)">
+                      <line x1="-2.1" y1="-1.2" x2="-0.3" y2="-1.2"/>
+                      <line x1="0.3" y1="-1.2" x2="2.1" y2="-1.2"/>
+                      <line x1="-2.1" y1="0" x2="-0.3" y2="0"/>
+                      <line x1="0.3" y1="0" x2="2.1" y2="0"/>
+                      <line x1="-2.1" y1="1.2" x2="-0.3" y2="1.2"/>
+                      <line x1="0.3" y1="1.2" x2="2.1" y2="1.2"/>
+                    </g>
+                    <!-- Top-right: Gam (broken-solid-broken) -->
+                    <g transform="translate(18.8 3.8) rotate(56.31)">
+                      <line x1="-2.1" y1="-1.2" x2="-0.3" y2="-1.2"/>
+                      <line x1="0.3" y1="-1.2" x2="2.1" y2="-1.2"/>
+                      <line x1="-2.1" y1="0" x2="2.1" y2="0"/>
+                      <line x1="-2.1" y1="1.2" x2="-0.3" y2="1.2"/>
+                      <line x1="0.3" y1="1.2" x2="2.1" y2="1.2"/>
+                    </g>
+                    <!-- Bottom-left: Ri (solid-broken-solid) -->
+                    <g transform="translate(5.2 12.2) rotate(56.31)">
+                      <line x1="-2.1" y1="-1.2" x2="2.1" y2="-1.2"/>
+                      <line x1="-2.1" y1="0" x2="-0.3" y2="0"/>
+                      <line x1="0.3" y1="0" x2="2.1" y2="0"/>
+                      <line x1="-2.1" y1="1.2" x2="2.1" y2="1.2"/>
+                    </g>
+                  </g>
                 </svg>
-                <span class="ms-1 small">GitHub</span>
-              </a>
-            </li>
-          </ul>
+                <span class="d-lg-none">한국어</span>
+              </button>
+
+              <!-- 영어 (준비 중) -->
+              <button type="button" class="mq-lang-btn" data-lang="en" aria-label="English (준비 중)" aria-pressed="false" title="English (준비 중)">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <g fill="#b22234">
+                    <rect y="0" width="24" height="1.23"/>
+                    <rect y="2.46" width="24" height="1.23"/>
+                    <rect y="4.92" width="24" height="1.23"/>
+                    <rect y="7.38" width="24" height="1.23"/>
+                    <rect y="9.85" width="24" height="1.23"/>
+                    <rect y="12.31" width="24" height="1.23"/>
+                    <rect y="14.77" width="24" height="1.23"/>
+                  </g>
+                  <rect width="10.4" height="8.62" fill="#3c3b6e"/>
+                  <g fill="#ffffff">
+                    <circle cx="1.9" cy="1.7" r="0.55"/>
+                    <circle cx="4.1" cy="1.7" r="0.55"/>
+                    <circle cx="6.3" cy="1.7" r="0.55"/>
+                    <circle cx="8.5" cy="1.7" r="0.55"/>
+                    <circle cx="3.0" cy="3.2" r="0.55"/>
+                    <circle cx="5.2" cy="3.2" r="0.55"/>
+                    <circle cx="7.4" cy="3.2" r="0.55"/>
+                    <circle cx="1.9" cy="4.7" r="0.55"/>
+                    <circle cx="4.1" cy="4.7" r="0.55"/>
+                    <circle cx="6.3" cy="4.7" r="0.55"/>
+                    <circle cx="8.5" cy="4.7" r="0.55"/>
+                    <circle cx="3.0" cy="6.2" r="0.55"/>
+                    <circle cx="5.2" cy="6.2" r="0.55"/>
+                    <circle cx="7.4" cy="6.2" r="0.55"/>
+                    <circle cx="1.9" cy="7.4" r="0.55"/>
+                    <circle cx="4.1" cy="7.4" r="0.55"/>
+                    <circle cx="6.3" cy="7.4" r="0.55"/>
+                    <circle cx="8.5" cy="7.4" r="0.55"/>
+                  </g>
+                </svg>
+                <span class="d-lg-none">EN</span>
+              </button>
+
+              <!-- 일본어 (준비 중) -->
+              <button type="button" class="mq-lang-btn" data-lang="ja" aria-label="日本語 (준비 중)" aria-pressed="false" title="日本語 (준비 중)">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <circle cx="12" cy="8" r="4.6" fill="#bc002d"/>
+                </svg>
+                <span class="d-lg-none">日本語</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </nav>
@@ -514,130 +662,129 @@
 
 <hr />
 
-<h2 id="기본-문법-vs-확장-문법-한눈에-비교하기">기본 문법 vs 확장 문법 한눈에 비교하기</h2>
+<h2 id="기본-문법-vs-확장-문법-구조-비교">기본 문법 vs 확장 문법 구조 비교</h2>
 
-<table>
-  <thead>
-    <tr>
-      <th>구분</th>
-      <th>기본 문법 (공용 표준)</th>
-      <th>확장 문법 (MarkQuill 고유 · Markdown2)</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>호환성</strong></td>
-      <td>GitHub, VS Code, Notion 등 모든 마크다운 도구와 100% 공용</td>
-      <td>MarkQuill 전용 렌더링 <em>(내보내기로 GitHub 호환 자동 변환 가능)</em></td>
-    </tr>
-    <tr>
-      <td><strong>핵심 역할</strong></td>
-      <td>제목, 문단, 강조, 목록, 체크박스, 인용구, 링크, 이미지, 표, 코드</td>
-      <td>이미지 크기·정렬·캡션, 2~4단 레이아웃, 콜아웃, 문서 분할·결합, 형광펜, 수식</td>
-    </tr>
-    <tr>
-      <td><strong>편집 방식</strong></td>
-      <td>텍스트 입력 + Preview WYSIWYG 직접 편집 + 단축키</td>
-      <td>원문 <code class="language-plaintext highlighter-rouge">{...}</code> / <code class="language-plaintext highlighter-rouge">:::</code> 문법 + <strong>Preview 클릭 드래그 리사이즈 &amp; 플로팅 툴바</strong></td>
-    </tr>
-    <tr>
-      <td><strong>외부 공유</strong></td>
-      <td>원본 <code class="language-plaintext highlighter-rouge">.md</code> 파일 그대로 어디서나 공유</td>
-      <td><strong>파일 → 내보내기 → GitHub 호환 표준 <code class="language-plaintext highlighter-rouge">.md</code> / HTML / PDF</strong></td>
-    </tr>
-  </tbody>
-</table>
+<div class="my-4 p-3 p-md-4 bg-white border rounded-4 shadow-sm">
+  <svg viewBox="0 0 880 184" width="100%" role="img" aria-label="표준 마크다운 기본 문법과 MarkQuill Markdown2 확장 문법, 그리고 GitHub 호환 내보내기 관계도" xmlns="http://www.w3.org/2000/svg" style="display:block;height:auto;">
+    <defs>
+      <marker id="synArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+      </marker>
+    </defs>
+    <!-- Left: Standard -->
+    <rect x="12" y="18" width="256" height="148" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="32" y="46" font-size="11" font-weight="700" fill="#0369a1">BRANCH 1 · STANDARD</text>
+    <text x="32" y="70" font-size="15" font-weight="800" fill="#0f172a">표준 마크다운 (CommonMark/GFM)</text>
+    <text x="32" y="96" font-size="12" fill="#475569">• 제목 · 문단 · 강조 · 목록 · 체크박스</text>
+    <text x="32" y="116" font-size="12" fill="#475569">• 링크 · 이미지 · GFM 표 · 코드 블록</text>
+    <text x="32" y="140" font-size="11" font-weight="600" fill="#0369a1">→ 모든 도구·플랫폼 100% 공용</text>
+
+    <!-- Plus -->
+    <circle cx="294" cy="92" r="16" fill="#e0e7ff" />
+    <text x="294" y="98" text-anchor="middle" font-size="18" font-weight="800" fill="#4338ca">+</text>
+
+    <!-- Center: Markdown2 -->
+    <rect x="322" y="18" width="276" height="148" rx="16" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5" />
+    <text x="342" y="46" font-size="11" font-weight="700" fill="#6d28d9">BRANCH 2 · MARKQUILL MARKDOWN2</text>
+    <text x="342" y="70" font-size="15" font-weight="800" fill="#0f172a">MarkQuill 고유 확장 문법</text>
+    <text x="342" y="96" font-size="12" fill="#475569">• 이미지 {w=, center, shadow, caption}</text>
+    <text x="342" y="116" font-size="12" fill="#475569">• :::columns 다단 · :::callout 5종</text>
+    <text x="342" y="136" font-size="12" fill="#475569">• ![제목](./sub.md) 분할 · ==형광== · $$</text>
+
+    <!-- Arrow -->
+    <line x1="600" y1="92" x2="634" y2="92" stroke="#475569" stroke-width="2" marker-end="url(#synArr)" />
+
+    <!-- Right: Export -->
+    <rect x="638" y="18" width="230" height="148" rx="16" fill="#0f172a" />
+    <text x="658" y="46" font-size="11" font-weight="700" fill="#fbbf24">NO VENDOR LOCK-IN</text>
+    <text x="658" y="70" font-size="15" font-weight="800" fill="#ffffff">영구 무료 호환 내보내기</text>
+    <text x="658" y="96" font-size="12" fill="#cbd5e1">• GitHub 호환 표준 .md</text>
+    <text x="658" y="116" font-size="12" fill="#cbd5e1">• 테마 포함 단독 .html</text>
+    <text x="658" y="136" font-size="12" fill="#cbd5e1">• 강의 판서 연동 .pdf</text>
+  </svg>
+</div>
+
+<blockquote>
+  <p><strong>4개 플랫폼 문법 호환성 요약</strong>:</p>
+  <ul>
+    <li><strong>표준 마크다운(CommonMark/GFM) · 형광펜 · 수식 · YAML Frontmatter · 핵심 Markdown2(<code class="language-plaintext highlighter-rouge">:::columns</code>, <code class="language-plaintext highlighter-rouge">:::callout</code>, 이미지 <code class="language-plaintext highlighter-rouge">{w=, center, shadow, caption=}</code>)</strong> 및 <strong>GitHub 호환 내보내기</strong>는 <strong>macOS · Windows · iPad/iPhone · Android 4개 플랫폼 모두</strong> 지원합니다.</li>
+    <li><strong>하위 문서 포함(<code class="language-plaintext highlighter-rouge">![제목](./sub.md)</code>)</strong>은 <strong>macOS · iPad/iPhone · Windows</strong>에서 지원하며(Android는 추후 예정), Preview 마우스 드래그 리사이즈·다단 플로팅 바·자동 분할(<code class="language-plaintext highlighter-rouge">⌥⌘E</code>)은 <strong>macOS 데스크톱</strong> 특화 기능입니다.</li>
+  </ul>
+</blockquote>
 
 <hr />
 
 <h2 id="줄기-1-기본-문법-commonmark--gfm">줄기 1. 기본 문법 (CommonMark / GFM)</h2>
 
-<p>대부분의 사용자가 이미 알고 있고 모든 플랫폼에서 공용으로 사용하는 표준 마크다운 문법입니다.</p>
+<h3 id="기본-문법-개요-및-지원-검증">기본 문법 개요 및 지원 검증</h3>
+<ul>
+  <li>MarkQuill 4개 플랫폼 네이티브 엔진의 표준 마크다운 지원 현황을 항목별로 정리했습니다.</li>
+  <li>👉 <a href="./standard/">기본 문법 개요 및 지원 현황</a></li>
+</ul>
 
-<table>
-  <thead>
-    <tr>
-      <th>번호</th>
-      <th>문서</th>
-      <th>다루는 문법</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>개요</strong></td>
-      <td><a href="./standard/">기본 문법 개요 및 지원 검증표</a></td>
-      <td>MarkQuill 엔진의 표준 마크다운 지원 여부(✅/🟡/❌) 일괄 검증표</td>
-    </tr>
-    <tr>
-      <td><strong>1.1</strong></td>
-      <td><a href="./standard/01-제목-문단-강조.html">제목 · 문단 · 텍스트 강조</a></td>
-      <td>제목(<code class="language-plaintext highlighter-rouge">#</code>~<code class="language-plaintext highlighter-rouge">######</code>), 문단·줄바꿈, 굵게·기울임·취소선·인라인 코드, 백슬래시 이스케이프</td>
-    </tr>
-    <tr>
-      <td><strong>1.2</strong></td>
-      <td><a href="./standard/02-목록-체크박스-인용구.html">목록 · 체크리스트 · 인용구 · 구분선</a></td>
-      <td>비순서/순서 목록, GFM 클릭 체크리스트(<code class="language-plaintext highlighter-rouge">- [ ]</code>), 중첩 인용구(<code class="language-plaintext highlighter-rouge">&gt;</code>), 수평 구분선(<code class="language-plaintext highlighter-rouge">---</code>)</td>
-    </tr>
-    <tr>
-      <td><strong>1.3</strong></td>
-      <td><a href="./standard/03-링크-이미지-표.html">링크 · 이미지 · 표(GFM Table)</a></td>
-      <td>인라인 링크, 표준 이미지 및 빈 <code class="language-plaintext highlighter-rouge">![]()</code> 삽입, GFM 표 및 좌/중앙/우 정렬</td>
-    </tr>
-    <tr>
-      <td><strong>1.4</strong></td>
-      <td><a href="./standard/04-코드블록-HTML.html">코드 블록 · Raw HTML</a></td>
-      <td>펜스 코드 블록(<code class="language-plaintext highlighter-rouge">```</code>) 구문 강조·접기, 안전한 인라인/블록 HTML(<code class="language-plaintext highlighter-rouge">&lt;kbd&gt;</code>, <code class="language-plaintext highlighter-rouge">&lt;details&gt;</code>)</td>
-    </tr>
-  </tbody>
-</table>
+<h3 id="11-제목--문단--텍스트-강조">1.1 제목 · 문단 · 텍스트 강조</h3>
+<ul>
+  <li>제목(<code class="language-plaintext highlighter-rouge">#</code>~<code class="language-plaintext highlighter-rouge">######</code>), 문단·줄바꿈, 굵게·기울임·취소선·인라인 코드, 백슬래시 이스케이프 17종</li>
+  <li>👉 <a href="./standard/01-제목-문단-강조.html">1.1 제목 · 문단 · 텍스트 강조</a></li>
+</ul>
+
+<h3 id="12-목록--체크리스트--인용구--구분선">1.2 목록 · 체크리스트 · 인용구 · 구분선</h3>
+<ul>
+  <li>비순서/순서 목록, Preview 클릭 양방향 체크리스트(<code class="language-plaintext highlighter-rouge">- [ ]</code>), 중첩 인용구(<code class="language-plaintext highlighter-rouge">&gt;</code>), 수평 구분선(<code class="language-plaintext highlighter-rouge">---</code>)</li>
+  <li>👉 <a href="./standard/02-목록-체크박스-인용구.html">1.2 목록 · 체크리스트 · 인용구 · 구분선</a></li>
+</ul>
+
+<h3 id="13-링크--이미지--표gfm-table">1.3 링크 · 이미지 · 표(GFM Table)</h3>
+<ul>
+  <li>인라인 링크, 표준 이미지 및 빈 <code class="language-plaintext highlighter-rouge">![]()</code> 삽입, GFM 표 및 좌/중앙/우 정렬 문법</li>
+  <li>👉 <a href="./standard/03-링크-이미지-표.html">1.3 링크 · 이미지 · 표(GFM Table)</a></li>
+</ul>
+
+<h3 id="14-코드-블록--raw-html">1.4 코드 블록 · Raw HTML</h3>
+<ul>
+  <li>펜스 코드 블록(<code class="language-plaintext highlighter-rouge">```</code>) 구문 강조·접기 및 안전한 인라인/블록 HTML(<code class="language-plaintext highlighter-rouge">&lt;kbd&gt;</code>, <code class="language-plaintext highlighter-rouge">&lt;details&gt;</code>)</li>
+  <li>👉 <a href="./standard/04-코드블록-HTML.html">1.4 코드 블록 · Raw HTML</a></li>
+</ul>
 
 <hr />
 
 <h2 id="줄기-2-확장-문법-markquill-고유--markdown2">줄기 2. 확장 문법 (MarkQuill 고유 · Markdown2)</h2>
 
-<p>표준 마크다운만으로는 표현하기 어려운 시각적 문서 정리와 대형 원고 관리를 위해 MarkQuill이 고유하게 제공하는 확장 문법입니다.</p>
+<h3 id="확장-문법-개요-및-플랫폼-지원-범위">확장 문법 개요 및 플랫폼 지원 범위</h3>
+<ul>
+  <li>Markdown2 설계 3대 원칙과 macOS · Windows · iPad/iPhone · Android 플랫폼별 확장 기능 지원 범위를 안내합니다.</li>
+  <li>👉 <a href="./extended/">확장 문법 개요 및 설계 원칙</a></li>
+</ul>
 
-<table>
-  <thead>
-    <tr>
-      <th>번호</th>
-      <th>문서</th>
-      <th>다루는 확장 문법</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>개요</strong></td>
-      <td><a href="./extended/">확장 문법 개요 및 설계 원칙</a></td>
-      <td>Markdown2 설계 3원칙, 전체 확장 기능 지원표</td>
-    </tr>
-    <tr>
-      <td><strong>2.1</strong></td>
-      <td><a href="./extended/01-이미지-크기-배치.html">이미지 크기 · 배치 · 비율 · 캡션</a></td>
-      <td><code class="language-plaintext highlighter-rouge">![alt](url){w=60% center ratio=16:9 shadow caption="..."}</code>, 나란히 배치, 드래그 리사이즈</td>
-    </tr>
-    <tr>
-      <td><strong>2.2</strong></td>
-      <td><a href="./extended/02-다단-레이아웃.html">다단 레이아웃 (<code class="language-plaintext highlighter-rouge">:::columns</code>)</a></td>
-      <td><code class="language-plaintext highlighter-rouge">:::columns{ratio=4:6 middle divider card}</code> + <code class="language-plaintext highlighter-rouge">\|\|\|</code>, 2~4단 구성, Preview 플로팅 바</td>
-    </tr>
-    <tr>
-      <td><strong>2.3</strong></td>
-      <td><a href="./extended/03-콜아웃-강조박스.html">콜아웃 강조 박스 (<code class="language-plaintext highlighter-rouge">:::callout</code>)</a></td>
-      <td><code class="language-plaintext highlighter-rouge">:::callout{tip\|note\|info\|warning\|danger title="..."}</code> 5종 강조 박스</td>
-    </tr>
-    <tr>
-      <td><strong>2.4</strong></td>
-      <td><a href="./extended/04-문서분할-및-인라인결합.html">모듈형 문서 분할 및 인라인 결합</a></td>
-      <td><code class="language-plaintext highlighter-rouge">![제목](./파일.md)</code> 인라인 결합, 선택 블록 분리(<code class="language-plaintext highlighter-rouge">⌥⌘E</code>), 제목별 분할, 안전장치</td>
-    </tr>
-    <tr>
-      <td><strong>2.5</strong></td>
-      <td><a href="./extended/05-형광펜-수식-Frontmatter-호환.html">형광펜 · LaTeX 수식 · Frontmatter · GitHub 호환</a></td>
-      <td><code class="language-plaintext highlighter-rouge">==형광펜==</code>, <code class="language-plaintext highlighter-rouge">$...$</code>/<code class="language-plaintext highlighter-rouge">$$...$$</code> 수식, <code class="language-plaintext highlighter-rouge">---</code> YAML 카드, GitHub 호환 자동 변환 규칙</td>
-    </tr>
-  </tbody>
-</table>
+<h3 id="21-이미지-크기--배치--비율--캡션">2.1 이미지 크기 · 배치 · 비율 · 캡션</h3>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">![alt](url){w=60% center ratio=16:9 shadow caption="..."}</code> 확장 속성, 나란히 배치, macOS Preview 드래그 리사이즈</li>
+  <li>👉 <a href="./extended/01-이미지-크기-배치.html">2.1 이미지 크기 · 배치 · 비율 · 캡션</a></li>
+</ul>
+
+<h3 id="22-다단-레이아웃-columns">2.2 다단 레이아웃 (<code class="language-plaintext highlighter-rouge">:::columns</code>)</h3>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">:::columns{ratio=4:6 middle divider card}</code> + <code class="language-plaintext highlighter-rouge">|||</code> 2~4단 구성과 macOS Preview 플로팅 바 조작</li>
+  <li>👉 <a href="./extended/02-다단-레이아웃.html">2.2 다단 레이아웃 (<code class="language-plaintext highlighter-rouge">:::columns</code>)</a></li>
+</ul>
+
+<h3 id="23-콜아웃-강조-박스-callout">2.3 콜아웃 강조 박스 (<code class="language-plaintext highlighter-rouge">:::callout</code>)</h3>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">note</code>, <code class="language-plaintext highlighter-rouge">info</code>, <code class="language-plaintext highlighter-rouge">tip</code>, <code class="language-plaintext highlighter-rouge">warning</code>, <code class="language-plaintext highlighter-rouge">danger</code> 5종 강조 박스 및 GitHub Alerts 자동 변환</li>
+  <li>👉 <a href="./extended/03-콜아웃-강조박스.html">2.3 콜아웃 강조 박스 (<code class="language-plaintext highlighter-rouge">:::callout</code>)</a></li>
+</ul>
+
+<h3 id="24-모듈형-문서-분할-및-인라인-결합">2.4 모듈형 문서 분할 및 인라인 결합</h3>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">![제목](./파일.md)</code> 인라인 결합, macOS 선택 블록 분리(<code class="language-plaintext highlighter-rouge">⌥⌘E</code>)·자동 분할, 순환 참조 방지 안전장치</li>
+  <li>👉 <a href="./extended/04-문서분할-및-인라인결합.html">2.4 모듈형 문서 분할 및 인라인 결합</a></li>
+</ul>
+
+<h3 id="25-형광펜--latex-수식--frontmatter--github-호환">2.5 형광펜 · LaTeX 수식 · Frontmatter · GitHub 호환</h3>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">==형광펜==</code>, <code class="language-plaintext highlighter-rouge">$...$</code>/<code class="language-plaintext highlighter-rouge">$$...$$</code> 수식, <code class="language-plaintext highlighter-rouge">---</code> YAML 카드, 전 플랫폼 영구 무료 GitHub 호환 변환 규칙</li>
+  <li>👉 <a href="./extended/05-형광펜-수식-Frontmatter-호환.html">2.5 형광펜 · LaTeX 수식 · Frontmatter · GitHub 호환</a></li>
+</ul>
 
 <hr />
 
@@ -681,9 +828,11 @@
           <span class="fs-5 fw-bold text-dark">MarkQuill</span>
         </div>
         <p class="small text-secondary mb-3 pe-lg-4 lh-base">
-          macOS · Windows(WinUI 3) · iPad · iPhone(SwiftUI) · Android(순수 Java) 5대 플랫폼 네이티브 마크다운 편집기입니다. 설치 후 30일 무료 사용 후 연 $9.99 구독으로 Preview 직접 편집, 강의 판서(.mkink), Markdown2, 내장 Git, AI 협업을 통합 이용할 수 있습니다.
+          종속 없는 순수 .md 로컬 마크다운 문서를 가장 쉽게 관리하는 5대 플랫폼 순수 네이티브 앱(macOS · Windows WinUI 3 · iPad/iPhone SwiftUI · Android 순수 Java)입니다. 설치 후 90일 무료 사용 후 연 $9.99 구독으로 Preview 직접 편집, 강의 판서(.mkink), Markdown2, 내장 Git, BYOK AI를 통합 이용할 수 있습니다.
         </p>
         <div class="d-flex flex-wrap gap-2 mb-3">
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#LocalFirst</span>
           
           <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#MarkQuill</span>
           
@@ -803,7 +952,7 @@
             <a href="/pricing.html"
                
                class="text-secondary text-decoration-none">
-              가격 및 구독 정책 (30일 무료 · 연 $9.99)
+              가격 및 구독 정책 (90일 무료 · 연 $9.99)
             </a>
           </li>
           

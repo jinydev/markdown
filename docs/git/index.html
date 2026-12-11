@@ -7,21 +7,21 @@
   <link rel="icon" type="image/png" href="/assets/img/markquill_icon.png">
 
   <!-- Begin Jekyll SEO tag v2.9.0 -->
-<title>내장 Git 소스 제어 (libgit2) | MarkQuill — Native Markdown Editor for macOS</title>
+<title>내장 Git 소스 제어 (libgit2 · Git CLI) | MarkQuill — 5대 플랫폼 순수 네이티브 로컬 마크다운 앱</title>
 <meta name="generator" content="Jekyll v4.4.1" />
-<meta property="og:title" content="내장 Git 소스 제어 (libgit2)" />
+<meta property="og:title" content="내장 Git 소스 제어 (libgit2 · Git CLI)" />
 <meta name="author" content="JinyDev" />
 <meta property="og:locale" content="ko" />
-<meta name="description" content="Preview 직접 편집, 스크롤 연동 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git을 하나로 통합한 macOS 네이티브 마크다운 편집기 공식 가이드" />
-<meta name="twitter:description" property="og:description" content="Preview 직접 편집, 스크롤 연동 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git을 하나로 통합한 macOS 네이티브 마크다운 편집기 공식 가이드" />
+<meta name="description" content="macOS · Windows · iPad · iPhone · Android 순수 네이티브 로컬 마크다운 문서 관리·편집기. 종속 없는 순수 .md 파일 관리, Preview 직접 편집, 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git·BYOK AI 공식 가이드" />
+<meta name="twitter:description" property="og:description" content="macOS · Windows · iPad · iPhone · Android 순수 네이티브 로컬 마크다운 문서 관리·편집기. 종속 없는 순수 .md 파일 관리, Preview 직접 편집, 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git·BYOK AI 공식 가이드" />
 <link rel="canonical" href="https://markdown.jiny.dev/git/" />
 <meta property="og:url" content="https://markdown.jiny.dev/git/" />
-<meta property="og:site_name" content="MarkQuill — Native Markdown Editor for macOS" />
+<meta property="og:site_name" content="MarkQuill — 5대 플랫폼 순수 네이티브 로컬 마크다운 앱" />
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="내장 Git 소스 제어 (libgit2)" />
+<meta name="twitter:title" content="내장 Git 소스 제어 (libgit2 · Git CLI)" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Preview 직접 편집, 스크롤 연동 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git을 하나로 통합한 macOS 네이티브 마크다운 편집기 공식 가이드","headline":"내장 Git 소스 제어 (libgit2)","url":"https://markdown.jiny.dev/git/"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"macOS · Windows · iPad · iPhone · Android 순수 네이티브 로컬 마크다운 문서 관리·편집기. 종속 없는 순수 .md 파일 관리, Preview 직접 편집, 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git·BYOK AI 공식 가이드","headline":"내장 Git 소스 제어 (libgit2 · Git CLI)","url":"https://markdown.jiny.dev/git/"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -61,6 +61,71 @@
     .bd-navbar .nav-link.active {
       color: #ffffff !important;
       font-weight: 700;
+    }
+
+    /* Language Switcher (Right Navbar) */
+    .mq-lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .mq-lang-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.2rem;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+      opacity: 0.65;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .mq-lang-btn:hover {
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+
+    .mq-lang-btn.is-active {
+      opacity: 1;
+    }
+
+    .mq-lang-btn:focus-visible {
+      outline: 2px solid var(--mq-gold);
+      outline-offset: 3px;
+      opacity: 1;
+    }
+
+    .mq-lang-flag {
+      display: block;
+      inline-size: 24px;
+      block-size: 16px;
+      border-radius: 0;
+      flex: none;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mq-lang-btn {
+        transition: none;
+      }
+      .mq-lang-btn:hover {
+        transform: none;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .mq-lang-btn.is-active {
+        outline: 2px solid Highlight;
+      }
     }
 
     blockquote {
@@ -165,7 +230,7 @@
   <script>
     MathJax = {
       tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        inlineMath: [['\\(', '\\)']],
         displayMath: [['$$', '$$'], ['\\[', '\\]']]
       },
       svg: {
@@ -272,21 +337,104 @@
 
           <hr class="d-lg-none text-white-50">
 
-          <ul class="navbar-nav flex-row flex-wrap ms-md-auto align-items-lg-center">
-            <li class="nav-item col-6 col-lg-auto">
-              <a class="nav-link py-2 px-0 px-lg-2" href="https://github.com/jinydev/markquill_for_mac" target="_blank"
-                rel="noopener">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="navbar-nav-svg"
-                  viewBox="0 0 512 499.36" role="img">
-                  <title>GitHub</title>
-                  <path fill="currentColor" fill-rule="evenodd"
-                    d="M256 0C114.64 0 0 114.61 0 256c0 113.09 73.34 209 175.08 242.9 12.8 2.35 17.47-5.56 17.47-12.34 0-6.08-.22-22.18-.35-43.54-71.2 15.49-86.2-34.34-86.2-34.34-11.64-29.57-28.42-37.45-28.42-37.45-23.27-15.84 1.73-15.55 1.73-15.55 25.69 1.81 39.21 26.38 39.21 26.38 22.84 39.12 59.92 27.82 74.5 21.27 2.33-16.54 8.94-27.82 16.25-34.22-56.84-6.43-116.6-28.43-116.6-126.49 0-27.95 10-50.8 26.35-68.69-2.63-6.48-11.42-32.5 2.51-67.75 0 0 21.49-6.88 70.4 26.24a242.65 242.65 0 0 1 128.18 0c48.87-33.13 70.33-26.24 70.33-26.24 14 35.25 5.18 61.27 2.55 67.75 16.41 17.9 26.31 40.75 26.31 68.69 0 98.35-59.85 120-116.88 126.32 9.19 7.9 17.38 23.53 17.38 47.41 0 34.22-.31 61.83-.31 70.23 0 6.85 4.61 14.81 17.6 12.31C438.72 464.97 512 369.08 512 256.02 512 114.62 397.37 0 256 0z">
-                  </path>
+          <div class="d-flex align-items-center ms-lg-auto mt-2 mt-lg-0">
+            <div class="mq-lang-switcher" role="group" aria-label="언어 선택">
+              <!-- 한국어 (현재 기본 언어) -->
+              <button type="button" class="mq-lang-btn is-active" data-lang="ko" aria-label="한국어 (현재 언어)" aria-pressed="true" title="한국어">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <!-- Taegeuk (official 33.69° diagonal construction) -->
+                  <g transform="translate(12 8) rotate(33.69)">
+                    <circle r="3.8" fill="#cd2e3a"/>
+                    <path d="M -3.8,0 A 3.8,3.8 0 0 0 3.8,0 Z" fill="#0047a0"/>
+                    <circle cx="1.9" cy="0" r="1.9" fill="#0047a0"/>
+                    <circle cx="-1.9" cy="0" r="1.9" fill="#cd2e3a"/>
+                  </g>
+                  <!-- 4 Trigrams (perpendicular to the two diagonals) -->
+                  <g stroke="#111827" stroke-width="0.78" stroke-linecap="butt">
+                    <!-- Top-left: Geon (3 solid) -->
+                    <g transform="translate(5.2 3.8) rotate(-56.31)">
+                      <line x1="-2.1" y1="-1.2" x2="2.1" y2="-1.2"/>
+                      <line x1="-2.1" y1="0" x2="2.1" y2="0"/>
+                      <line x1="-2.1" y1="1.2" x2="2.1" y2="1.2"/>
+                    </g>
+                    <!-- Bottom-right: Gon (3 broken) -->
+                    <g transform="translate(18.8 12.2) rotate(-56.31)">
+                      <line x1="-2.1" y1="-1.2" x2="-0.3" y2="-1.2"/>
+                      <line x1="0.3" y1="-1.2" x2="2.1" y2="-1.2"/>
+                      <line x1="-2.1" y1="0" x2="-0.3" y2="0"/>
+                      <line x1="0.3" y1="0" x2="2.1" y2="0"/>
+                      <line x1="-2.1" y1="1.2" x2="-0.3" y2="1.2"/>
+                      <line x1="0.3" y1="1.2" x2="2.1" y2="1.2"/>
+                    </g>
+                    <!-- Top-right: Gam (broken-solid-broken) -->
+                    <g transform="translate(18.8 3.8) rotate(56.31)">
+                      <line x1="-2.1" y1="-1.2" x2="-0.3" y2="-1.2"/>
+                      <line x1="0.3" y1="-1.2" x2="2.1" y2="-1.2"/>
+                      <line x1="-2.1" y1="0" x2="2.1" y2="0"/>
+                      <line x1="-2.1" y1="1.2" x2="-0.3" y2="1.2"/>
+                      <line x1="0.3" y1="1.2" x2="2.1" y2="1.2"/>
+                    </g>
+                    <!-- Bottom-left: Ri (solid-broken-solid) -->
+                    <g transform="translate(5.2 12.2) rotate(56.31)">
+                      <line x1="-2.1" y1="-1.2" x2="2.1" y2="-1.2"/>
+                      <line x1="-2.1" y1="0" x2="-0.3" y2="0"/>
+                      <line x1="0.3" y1="0" x2="2.1" y2="0"/>
+                      <line x1="-2.1" y1="1.2" x2="2.1" y2="1.2"/>
+                    </g>
+                  </g>
                 </svg>
-                <span class="ms-1 small">GitHub</span>
-              </a>
-            </li>
-          </ul>
+                <span class="d-lg-none">한국어</span>
+              </button>
+
+              <!-- 영어 (준비 중) -->
+              <button type="button" class="mq-lang-btn" data-lang="en" aria-label="English (준비 중)" aria-pressed="false" title="English (준비 중)">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <g fill="#b22234">
+                    <rect y="0" width="24" height="1.23"/>
+                    <rect y="2.46" width="24" height="1.23"/>
+                    <rect y="4.92" width="24" height="1.23"/>
+                    <rect y="7.38" width="24" height="1.23"/>
+                    <rect y="9.85" width="24" height="1.23"/>
+                    <rect y="12.31" width="24" height="1.23"/>
+                    <rect y="14.77" width="24" height="1.23"/>
+                  </g>
+                  <rect width="10.4" height="8.62" fill="#3c3b6e"/>
+                  <g fill="#ffffff">
+                    <circle cx="1.9" cy="1.7" r="0.55"/>
+                    <circle cx="4.1" cy="1.7" r="0.55"/>
+                    <circle cx="6.3" cy="1.7" r="0.55"/>
+                    <circle cx="8.5" cy="1.7" r="0.55"/>
+                    <circle cx="3.0" cy="3.2" r="0.55"/>
+                    <circle cx="5.2" cy="3.2" r="0.55"/>
+                    <circle cx="7.4" cy="3.2" r="0.55"/>
+                    <circle cx="1.9" cy="4.7" r="0.55"/>
+                    <circle cx="4.1" cy="4.7" r="0.55"/>
+                    <circle cx="6.3" cy="4.7" r="0.55"/>
+                    <circle cx="8.5" cy="4.7" r="0.55"/>
+                    <circle cx="3.0" cy="6.2" r="0.55"/>
+                    <circle cx="5.2" cy="6.2" r="0.55"/>
+                    <circle cx="7.4" cy="6.2" r="0.55"/>
+                    <circle cx="1.9" cy="7.4" r="0.55"/>
+                    <circle cx="4.1" cy="7.4" r="0.55"/>
+                    <circle cx="6.3" cy="7.4" r="0.55"/>
+                    <circle cx="8.5" cy="7.4" r="0.55"/>
+                  </g>
+                </svg>
+                <span class="d-lg-none">EN</span>
+              </button>
+
+              <!-- 일본어 (준비 중) -->
+              <button type="button" class="mq-lang-btn" data-lang="ja" aria-label="日本語 (준비 중)" aria-pressed="false" title="日本語 (준비 중)">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <circle cx="12" cy="8" r="4.6" fill="#bc002d"/>
+                </svg>
+                <span class="d-lg-none">日本語</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </nav>
@@ -377,7 +525,7 @@
       
         
         
-          <li class="breadcrumb-item active" aria-current="page">내장 Git 소스 제어 (libgit2)</li>
+          <li class="breadcrumb-item active" aria-current="page">내장 Git 소스 제어 (libgit2 · Git CLI)</li>
         
       
     
@@ -387,51 +535,96 @@
     <div class="bd-content ps-lg-4">
       <p><a href="../">홈</a> &gt; <strong>내장 Git 소스 제어</strong></p>
 
-<h1 id="내장-git-소스-제어-3">내장 Git 소스 제어 (<code class="language-plaintext highlighter-rouge">⌃⌘3</code>)</h1>
+<h1 id="내장-git-소스-제어-3--ctrlshift3">내장 Git 소스 제어 (<code class="language-plaintext highlighter-rouge">⌃⌘3</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+3</code>)</h1>
 
-<p>터미널을 열거나 별도의 Git 클라이언트 앱을 설치하지 않아도, MarkQuill 안에서 <strong>VS Code 스타일의 시각적 UI</strong>로 마크다운 프로젝트의 변경 이력을 완벽하게 관리할 수 있습니다.</p>
+<p>로컬 <code class="language-plaintext highlighter-rouge">.md</code> 파일로 문서를 관리하는 MarkQuill은 <strong>Git 버전 관리</strong>와 자연스럽게 결합됩니다. 터미널을 열지 않고도 앱 내부에서 마크다운 프로젝트의 변경 이력을 시각적으로 관리할 수 있습니다.</p>
+
+<div class="my-4 p-3 p-md-4 bg-white border rounded-4 shadow-sm">
+  <svg viewBox="0 0 880 156" width="100%" role="img" aria-label="MarkQuill 내장 Git 워크플로우: 변경 감지 및 Diff -&gt; 스테이징 -&gt; 커밋(AI 메시지) -&gt; 스냅샷 복원 및 GitHub Push/Pull" xmlns="http://www.w3.org/2000/svg" style="display:block;height:auto;">
+    <defs>
+      <marker id="gitArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+      </marker>
+    </defs>
+
+    <rect x="8" y="16" width="194" height="124" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="24" y="42" font-size="11" font-weight="700" fill="#2563eb">1. STATUS &amp; DIFF</text>
+    <text x="24" y="66" font-size="14.5" font-weight="800" fill="#0f172a">변경 감지 · Diff</text>
+    <text x="24" y="88" font-size="11.5" fill="#475569">M / A / U / D 상태 배지</text>
+    <text x="24" y="106" font-size="11.5" fill="#475569">줄 단위 + / - 비교</text>
+
+    <line x1="204" y1="78" x2="228" y2="78" stroke="#475569" stroke-width="2" marker-end="url(#gitArr)" />
+
+    <rect x="232" y="16" width="194" height="124" rx="14" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" />
+    <text x="248" y="42" font-size="11" font-weight="700" fill="#15803d">2. STAGE</text>
+    <text x="248" y="66" font-size="14.5" font-weight="800" fill="#0f172a">스테이징 선택</text>
+    <text x="248" y="88" font-size="11.5" fill="#475569">파일별 선택 또는 일괄</text>
+    <text x="248" y="106" font-size="11.5" fill="#475569">.mkink 제외 옵션 지원</text>
+
+    <line x1="428" y1="78" x2="452" y2="78" stroke="#475569" stroke-width="2" marker-end="url(#gitArr)" />
+
+    <rect x="456" y="16" width="194" height="124" rx="14" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.5" />
+    <text x="472" y="42" font-size="11" font-weight="700" fill="#7e22ce">3. COMMIT</text>
+    <text x="472" y="66" font-size="14.5" font-weight="800" fill="#0f172a">커밋 · AI 메시지</text>
+    <text x="472" y="88" font-size="11.5" fill="#475569">Diff 기반 AI 추천</text>
+    <text x="472" y="106" font-size="11.5" fill="#475569">과거 스냅샷 원클릭 복원</text>
+
+    <line x1="652" y1="78" x2="676" y2="78" stroke="#475569" stroke-width="2" marker-end="url(#gitArr)" />
+
+    <rect x="680" y="16" width="192" height="124" rx="14" fill="#0f172a" />
+    <text x="696" y="42" font-size="11" font-weight="700" fill="#fbbf24">4. REMOTE SYNC</text>
+    <text x="696" y="66" font-size="14.5" font-weight="800" fill="#ffffff">GitHub Push · Pull</text>
+    <text x="696" y="88" font-size="11.5" fill="#cbd5e1">Mac: PAT AES-256-GCM</text>
+    <text x="696" y="106" font-size="11.5" fill="#cbd5e1">Win: Git Credential Mgr</text>
+  </svg>
+</div>
 
 <hr />
 
-<h2 id="markquill-내장-git의-강점">MarkQuill 내장 Git의 강점</h2>
+<h2 id="1-4개-플랫폼-git-지원-현황">1. 4개 플랫폼 Git 지원 현황</h2>
 
+<h3 id="macos--내장-libgit2-설치-제로--전체-지원">macOS — 내장 <code class="language-plaintext highlighter-rouge">libgit2</code> (설치 제로 · 전체 지원)</h3>
 <ul>
-  <li><strong>설치 제로 (<code class="language-plaintext highlighter-rouge">libgit2</code> 엔진 기본 내장)</strong>: macOS에 별도의 <code class="language-plaintext highlighter-rouge">git</code>이나 Xcode Command Line Tools가 설치되어 있지 않아도, Mac App Store 샌드박스 환경에서 100% 독립적으로 즉시 동작합니다.</li>
-  <li><strong>작업 영역별 멀티 저장소 관리</strong>: 여러 작업 영역(무제한)마다 독립된 Git 저장소를 전환하며 변경 건수 배지·브랜치·커밋 이력을 한눈에 확인합니다.</li>
-  <li><strong>문서 친화적 워크플로우</strong>: 변경된 마크다운 줄 비교(Diff), AI 커밋 메시지 추천, 과거 커밋 시점의 문서 스냅샷 미리보기·원클릭 복원을 지원합니다.</li>
-  <li><strong>강력한 보안 인증</strong>: GitHub / GitLab 원격 Push·Pull용 Personal Access Token(PAT)은 프로젝트 폴더 외부의 암호화 저장소(<code class="language-plaintext highlighter-rouge">AES-256-GCM</code>, 권한 <code class="language-plaintext highlighter-rouge">0600</code>)에 안전하게 보관됩니다.</li>
+  <li>별도의 <code class="language-plaintext highlighter-rouge">git</code>이나 Xcode CLI 설치 없이 Mac App Store 샌드박스 안에서 독립 동작합니다.</li>
+  <li>저장소 초기화(<code class="language-plaintext highlighter-rouge">.mkink</code> <code class="language-plaintext highlighter-rouge">.gitignore</code> 옵션), 파일별 스테이징, 인라인 Diff, 커밋, <strong>AI 커밋 메시지</strong>, 스냅샷 원클릭 복원, 브랜치 생성/전환, <strong>원격 Push/Pull 및 PAT AES-256-GCM 암호화</strong>까지 모두 지원합니다.</li>
+</ul>
+
+<h3 id="ipad--iphone--내장-libgit2-설치-제로--로컬-버전-관리">iPad · iPhone — 내장 <code class="language-plaintext highlighter-rouge">libgit2</code> (설치 제로 · 로컬 버전 관리)</h3>
+<ul>
+  <li>앱 샌드박스 인프로세스 <code class="language-plaintext highlighter-rouge">libgit2</code>로 저장소 초기화, 상태 조회, 파일별 스테이징, Diff 시트, 커밋, <strong>AI 커밋 메시지</strong>, 최근 커밋 이력 조회를 지원합니다. <em>(원격 Push/Pull · 브랜치 전환 UI는 추후 확대)</em></li>
+</ul>
+
+<h3 id="windows--로컬-gitexe-cli-연동-ctrlshift3">Windows — 로컬 <code class="language-plaintext highlighter-rouge">git.exe</code> CLI 연동 (<code class="language-plaintext highlighter-rouge">Ctrl+Shift+3</code>)</h3>
+<ul>
+  <li>PC에 설치된 공식 <code class="language-plaintext highlighter-rouge">git.exe</code>와 <strong>Windows Git Credential Manager</strong>를 연동해 상태 조회, 현재 브랜치 및 <code class="language-plaintext highlighter-rouge">↑N/↓N</code> 배지, 일괄 스테이지 &amp; 커밋, <strong>원격 Push / Pull</strong>을 수행합니다.</li>
+</ul>
+
+<h3 id="android--클라우드--로컬-저장소-중심">Android — 클라우드 · 로컬 저장소 중심</h3>
+<ul>
+  <li>현재 내장 Git 기능은 미지원입니다. Android에서는 <strong>기기 로컬 및 SAF(Google Drive · OneDrive)</strong> 동기화를 활용하고, Git 백업이 필요할 때 데스크톱(macOS · Windows)과 동기화 폴더를 함께 사용하는 워크플로우를 권장합니다.</li>
 </ul>
 
 <hr />
 
-<h2 id="내장-git-세부-가이드">내장 Git 세부 가이드</h2>
+<h2 id="2-내장-git-세부-가이드">2. 내장 Git 세부 가이드</h2>
 
-<table>
-  <thead>
-    <tr>
-      <th>번호</th>
-      <th>문서</th>
-      <th>주요 내용</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>1</strong></td>
-      <td><a href="./01-저장소초기화-및-변경관리.html">저장소 초기화 · Diff · 변경 관리</a></td>
-      <td><code class="language-plaintext highlighter-rouge">⌃⌘3</code> 패널 열기, <code class="language-plaintext highlighter-rouge">Git 저장소 초기화</code>(<code class="language-plaintext highlighter-rouge">.mkink</code> <code class="language-plaintext highlighter-rouge">.gitignore</code> 옵션), 파일 상태 배지(<code class="language-plaintext highlighter-rouge">M</code>/<code class="language-plaintext highlighter-rouge">U</code>/<code class="language-plaintext highlighter-rouge">D</code>), 인라인 Diff, 스테이징·되돌리기</td>
-    </tr>
-    <tr>
-      <td><strong>2</strong></td>
-      <td><a href="./02-커밋-스냅샷복원-브랜치.html">커밋 · AI 메시지 · 스냅샷 복원 · 브랜치</a></td>
-      <td>커밋, <code class="language-plaintext highlighter-rouge">✨ AI 메시지 생성</code>, 과거 커밋 스냅샷 열람 및 원클릭 복원, 브랜치 생성·전환</td>
-    </tr>
-    <tr>
-      <td><strong>3</strong></td>
-      <td><a href="./03-원격연동-및-PAT보안인증.html">원격 저장소(GitHub) 연동 및 PAT 암호화 인증</a></td>
-      <td><code class="language-plaintext highlighter-rouge">origin</code> URL 등록, PAT·작성자 정보 AES-256-GCM 암호화 저장, Push / Fast-Forward Pull 가이드</td>
-    </tr>
-  </tbody>
-</table>
+<h3 id="21-저장소-초기화--diff--변경-관리">2.1 저장소 초기화 · Diff · 변경 관리</h3>
+<ul>
+  <li>Git 패널 열기(<code class="language-plaintext highlighter-rouge">⌃⌘3</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+3</code>), 저장소 초기화(<code class="language-plaintext highlighter-rouge">.mkink</code> <code class="language-plaintext highlighter-rouge">.gitignore</code> 옵션), <code class="language-plaintext highlighter-rouge">M</code>/<code class="language-plaintext highlighter-rouge">A</code>/<code class="language-plaintext highlighter-rouge">U</code>/<code class="language-plaintext highlighter-rouge">D</code> 상태 배지, 인라인 Diff, 스테이징 및 되돌리기를 안내합니다.</li>
+  <li>👉 <a href="./01-저장소초기화-및-변경관리.html">1. 저장소 초기화 · Diff · 변경 관리</a></li>
+</ul>
+
+<h3 id="22-커밋--ai-커밋-메시지--스냅샷-복원--브랜치">2.2 커밋 · AI 커밋 메시지 · 스냅샷 복원 · 브랜치</h3>
+<ul>
+  <li>커밋 작성, <code class="language-plaintext highlighter-rouge">✨ AI 메시지 생성</code>, 과거 커밋 스냅샷 열람 및 원클릭 복원, 브랜치 생성·전환 방법을 다룹니다.</li>
+  <li>👉 <a href="./02-커밋-스냅샷복원-브랜치.html">2. 커밋 · AI 커밋 메시지 · 스냅샷 복원 · 브랜치</a></li>
+</ul>
+
+<h3 id="23-원격-저장소github-연동-및-보안-인증">2.3 원격 저장소(GitHub) 연동 및 보안 인증</h3>
+<ul>
+  <li>macOS PAT <code class="language-plaintext highlighter-rouge">AES-256-GCM</code> 인메모리 인증과 Windows Git Credential Manager 기반 Push / Pull 동기화 가이드를 정리했습니다.</li>
+  <li>👉 <a href="./03-원격연동-및-PAT보안인증.html">3. 원격 저장소(GitHub) 연동 및 보안 인증</a></li>
+</ul>
 
 <hr />
 
@@ -474,9 +667,11 @@
           <span class="fs-5 fw-bold text-dark">MarkQuill</span>
         </div>
         <p class="small text-secondary mb-3 pe-lg-4 lh-base">
-          macOS · Windows(WinUI 3) · iPad · iPhone(SwiftUI) · Android(순수 Java) 5대 플랫폼 네이티브 마크다운 편집기입니다. 설치 후 30일 무료 사용 후 연 $9.99 구독으로 Preview 직접 편집, 강의 판서(.mkink), Markdown2, 내장 Git, AI 협업을 통합 이용할 수 있습니다.
+          종속 없는 순수 .md 로컬 마크다운 문서를 가장 쉽게 관리하는 5대 플랫폼 순수 네이티브 앱(macOS · Windows WinUI 3 · iPad/iPhone SwiftUI · Android 순수 Java)입니다. 설치 후 90일 무료 사용 후 연 $9.99 구독으로 Preview 직접 편집, 강의 판서(.mkink), Markdown2, 내장 Git, BYOK AI를 통합 이용할 수 있습니다.
         </p>
         <div class="d-flex flex-wrap gap-2 mb-3">
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#LocalFirst</span>
           
           <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#MarkQuill</span>
           
@@ -596,7 +791,7 @@
             <a href="/pricing.html"
                
                class="text-secondary text-decoration-none">
-              가격 및 구독 정책 (30일 무료 · 연 $9.99)
+              가격 및 구독 정책 (90일 무료 · 연 $9.99)
             </a>
           </li>
           

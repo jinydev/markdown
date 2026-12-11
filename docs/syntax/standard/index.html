@@ -7,21 +7,21 @@
   <link rel="icon" type="image/png" href="/assets/img/markquill_icon.png">
 
   <!-- Begin Jekyll SEO tag v2.9.0 -->
-<title>기본 문법 (표준 Markdown) 개요 및 지원 검증표 | MarkQuill — Native Markdown Editor for macOS</title>
+<title>기본 문법 (표준 Markdown) 개요 및 지원 현황 | MarkQuill — 5대 플랫폼 순수 네이티브 로컬 마크다운 앱</title>
 <meta name="generator" content="Jekyll v4.4.1" />
-<meta property="og:title" content="기본 문법 (표준 Markdown) 개요 및 지원 검증표" />
+<meta property="og:title" content="기본 문법 (표준 Markdown) 개요 및 지원 현황" />
 <meta name="author" content="JinyDev" />
 <meta property="og:locale" content="ko" />
-<meta name="description" content="Preview 직접 편집, 스크롤 연동 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git을 하나로 통합한 macOS 네이티브 마크다운 편집기 공식 가이드" />
-<meta name="twitter:description" property="og:description" content="Preview 직접 편집, 스크롤 연동 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git을 하나로 통합한 macOS 네이티브 마크다운 편집기 공식 가이드" />
+<meta name="description" content="macOS · Windows · iPad · iPhone · Android 순수 네이티브 로컬 마크다운 문서 관리·편집기. 종속 없는 순수 .md 파일 관리, Preview 직접 편집, 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git·BYOK AI 공식 가이드" />
+<meta name="twitter:description" property="og:description" content="macOS · Windows · iPad · iPhone · Android 순수 네이티브 로컬 마크다운 문서 관리·편집기. 종속 없는 순수 .md 파일 관리, Preview 직접 편집, 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git·BYOK AI 공식 가이드" />
 <link rel="canonical" href="https://markdown.jiny.dev/syntax/standard/" />
 <meta property="og:url" content="https://markdown.jiny.dev/syntax/standard/" />
-<meta property="og:site_name" content="MarkQuill — Native Markdown Editor for macOS" />
+<meta property="og:site_name" content="MarkQuill — 5대 플랫폼 순수 네이티브 로컬 마크다운 앱" />
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="기본 문법 (표준 Markdown) 개요 및 지원 검증표" />
+<meta name="twitter:title" content="기본 문법 (표준 Markdown) 개요 및 지원 현황" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Preview 직접 편집, 스크롤 연동 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git을 하나로 통합한 macOS 네이티브 마크다운 편집기 공식 가이드","headline":"기본 문법 (표준 Markdown) 개요 및 지원 검증표","url":"https://markdown.jiny.dev/syntax/standard/"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"macOS · Windows · iPad · iPhone · Android 순수 네이티브 로컬 마크다운 문서 관리·편집기. 종속 없는 순수 .md 파일 관리, Preview 직접 편집, 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git·BYOK AI 공식 가이드","headline":"기본 문법 (표준 Markdown) 개요 및 지원 현황","url":"https://markdown.jiny.dev/syntax/standard/"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -61,6 +61,71 @@
     .bd-navbar .nav-link.active {
       color: #ffffff !important;
       font-weight: 700;
+    }
+
+    /* Language Switcher (Right Navbar) */
+    .mq-lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .mq-lang-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.2rem;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+      opacity: 0.65;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .mq-lang-btn:hover {
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+
+    .mq-lang-btn.is-active {
+      opacity: 1;
+    }
+
+    .mq-lang-btn:focus-visible {
+      outline: 2px solid var(--mq-gold);
+      outline-offset: 3px;
+      opacity: 1;
+    }
+
+    .mq-lang-flag {
+      display: block;
+      inline-size: 24px;
+      block-size: 16px;
+      border-radius: 0;
+      flex: none;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mq-lang-btn {
+        transition: none;
+      }
+      .mq-lang-btn:hover {
+        transform: none;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .mq-lang-btn.is-active {
+        outline: 2px solid Highlight;
+      }
     }
 
     blockquote {
@@ -165,7 +230,7 @@
   <script>
     MathJax = {
       tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        inlineMath: [['\\(', '\\)']],
         displayMath: [['$$', '$$'], ['\\[', '\\]']]
       },
       svg: {
@@ -272,21 +337,104 @@
 
           <hr class="d-lg-none text-white-50">
 
-          <ul class="navbar-nav flex-row flex-wrap ms-md-auto align-items-lg-center">
-            <li class="nav-item col-6 col-lg-auto">
-              <a class="nav-link py-2 px-0 px-lg-2" href="https://github.com/jinydev/markquill_for_mac" target="_blank"
-                rel="noopener">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="navbar-nav-svg"
-                  viewBox="0 0 512 499.36" role="img">
-                  <title>GitHub</title>
-                  <path fill="currentColor" fill-rule="evenodd"
-                    d="M256 0C114.64 0 0 114.61 0 256c0 113.09 73.34 209 175.08 242.9 12.8 2.35 17.47-5.56 17.47-12.34 0-6.08-.22-22.18-.35-43.54-71.2 15.49-86.2-34.34-86.2-34.34-11.64-29.57-28.42-37.45-28.42-37.45-23.27-15.84 1.73-15.55 1.73-15.55 25.69 1.81 39.21 26.38 39.21 26.38 22.84 39.12 59.92 27.82 74.5 21.27 2.33-16.54 8.94-27.82 16.25-34.22-56.84-6.43-116.6-28.43-116.6-126.49 0-27.95 10-50.8 26.35-68.69-2.63-6.48-11.42-32.5 2.51-67.75 0 0 21.49-6.88 70.4 26.24a242.65 242.65 0 0 1 128.18 0c48.87-33.13 70.33-26.24 70.33-26.24 14 35.25 5.18 61.27 2.55 67.75 16.41 17.9 26.31 40.75 26.31 68.69 0 98.35-59.85 120-116.88 126.32 9.19 7.9 17.38 23.53 17.38 47.41 0 34.22-.31 61.83-.31 70.23 0 6.85 4.61 14.81 17.6 12.31C438.72 464.97 512 369.08 512 256.02 512 114.62 397.37 0 256 0z">
-                  </path>
+          <div class="d-flex align-items-center ms-lg-auto mt-2 mt-lg-0">
+            <div class="mq-lang-switcher" role="group" aria-label="언어 선택">
+              <!-- 한국어 (현재 기본 언어) -->
+              <button type="button" class="mq-lang-btn is-active" data-lang="ko" aria-label="한국어 (현재 언어)" aria-pressed="true" title="한국어">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <!-- Taegeuk (official 33.69° diagonal construction) -->
+                  <g transform="translate(12 8) rotate(33.69)">
+                    <circle r="3.8" fill="#cd2e3a"/>
+                    <path d="M -3.8,0 A 3.8,3.8 0 0 0 3.8,0 Z" fill="#0047a0"/>
+                    <circle cx="1.9" cy="0" r="1.9" fill="#0047a0"/>
+                    <circle cx="-1.9" cy="0" r="1.9" fill="#cd2e3a"/>
+                  </g>
+                  <!-- 4 Trigrams (perpendicular to the two diagonals) -->
+                  <g stroke="#111827" stroke-width="0.78" stroke-linecap="butt">
+                    <!-- Top-left: Geon (3 solid) -->
+                    <g transform="translate(5.2 3.8) rotate(-56.31)">
+                      <line x1="-2.1" y1="-1.2" x2="2.1" y2="-1.2"/>
+                      <line x1="-2.1" y1="0" x2="2.1" y2="0"/>
+                      <line x1="-2.1" y1="1.2" x2="2.1" y2="1.2"/>
+                    </g>
+                    <!-- Bottom-right: Gon (3 broken) -->
+                    <g transform="translate(18.8 12.2) rotate(-56.31)">
+                      <line x1="-2.1" y1="-1.2" x2="-0.3" y2="-1.2"/>
+                      <line x1="0.3" y1="-1.2" x2="2.1" y2="-1.2"/>
+                      <line x1="-2.1" y1="0" x2="-0.3" y2="0"/>
+                      <line x1="0.3" y1="0" x2="2.1" y2="0"/>
+                      <line x1="-2.1" y1="1.2" x2="-0.3" y2="1.2"/>
+                      <line x1="0.3" y1="1.2" x2="2.1" y2="1.2"/>
+                    </g>
+                    <!-- Top-right: Gam (broken-solid-broken) -->
+                    <g transform="translate(18.8 3.8) rotate(56.31)">
+                      <line x1="-2.1" y1="-1.2" x2="-0.3" y2="-1.2"/>
+                      <line x1="0.3" y1="-1.2" x2="2.1" y2="-1.2"/>
+                      <line x1="-2.1" y1="0" x2="2.1" y2="0"/>
+                      <line x1="-2.1" y1="1.2" x2="-0.3" y2="1.2"/>
+                      <line x1="0.3" y1="1.2" x2="2.1" y2="1.2"/>
+                    </g>
+                    <!-- Bottom-left: Ri (solid-broken-solid) -->
+                    <g transform="translate(5.2 12.2) rotate(56.31)">
+                      <line x1="-2.1" y1="-1.2" x2="2.1" y2="-1.2"/>
+                      <line x1="-2.1" y1="0" x2="-0.3" y2="0"/>
+                      <line x1="0.3" y1="0" x2="2.1" y2="0"/>
+                      <line x1="-2.1" y1="1.2" x2="2.1" y2="1.2"/>
+                    </g>
+                  </g>
                 </svg>
-                <span class="ms-1 small">GitHub</span>
-              </a>
-            </li>
-          </ul>
+                <span class="d-lg-none">한국어</span>
+              </button>
+
+              <!-- 영어 (준비 중) -->
+              <button type="button" class="mq-lang-btn" data-lang="en" aria-label="English (준비 중)" aria-pressed="false" title="English (준비 중)">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <g fill="#b22234">
+                    <rect y="0" width="24" height="1.23"/>
+                    <rect y="2.46" width="24" height="1.23"/>
+                    <rect y="4.92" width="24" height="1.23"/>
+                    <rect y="7.38" width="24" height="1.23"/>
+                    <rect y="9.85" width="24" height="1.23"/>
+                    <rect y="12.31" width="24" height="1.23"/>
+                    <rect y="14.77" width="24" height="1.23"/>
+                  </g>
+                  <rect width="10.4" height="8.62" fill="#3c3b6e"/>
+                  <g fill="#ffffff">
+                    <circle cx="1.9" cy="1.7" r="0.55"/>
+                    <circle cx="4.1" cy="1.7" r="0.55"/>
+                    <circle cx="6.3" cy="1.7" r="0.55"/>
+                    <circle cx="8.5" cy="1.7" r="0.55"/>
+                    <circle cx="3.0" cy="3.2" r="0.55"/>
+                    <circle cx="5.2" cy="3.2" r="0.55"/>
+                    <circle cx="7.4" cy="3.2" r="0.55"/>
+                    <circle cx="1.9" cy="4.7" r="0.55"/>
+                    <circle cx="4.1" cy="4.7" r="0.55"/>
+                    <circle cx="6.3" cy="4.7" r="0.55"/>
+                    <circle cx="8.5" cy="4.7" r="0.55"/>
+                    <circle cx="3.0" cy="6.2" r="0.55"/>
+                    <circle cx="5.2" cy="6.2" r="0.55"/>
+                    <circle cx="7.4" cy="6.2" r="0.55"/>
+                    <circle cx="1.9" cy="7.4" r="0.55"/>
+                    <circle cx="4.1" cy="7.4" r="0.55"/>
+                    <circle cx="6.3" cy="7.4" r="0.55"/>
+                    <circle cx="8.5" cy="7.4" r="0.55"/>
+                  </g>
+                </svg>
+                <span class="d-lg-none">EN</span>
+              </button>
+
+              <!-- 일본어 (준비 중) -->
+              <button type="button" class="mq-lang-btn" data-lang="ja" aria-label="日本語 (준비 중)" aria-pressed="false" title="日本語 (준비 중)">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <circle cx="12" cy="8" r="4.6" fill="#bc002d"/>
+                </svg>
+                <span class="d-lg-none">日本語</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </nav>
@@ -482,7 +630,7 @@
       
         
         
-          <li class="breadcrumb-item active" aria-current="page">1. 기본 문법 (표준 Markdown) 개요 및 지원 검증표</li>
+          <li class="breadcrumb-item active" aria-current="page">1. 기본 문법 (표준 Markdown) 개요 및 지원 현황</li>
         
       
     
@@ -494,177 +642,58 @@
 
 <h1 id="1-기본-문법-표준-markdown--commonmark--gfm">1. 기본 문법 (표준 Markdown · CommonMark / GFM)</h1>
 
-<p><strong>기본 문법</strong>은 GitHub, Notion, 블로그, 위키 등 거의 모든 마크다운 도구에서 <strong>공용으로 사용하는 표준 문법</strong>입니다.<br />
-MarkQuill은 자체 구현한 <code class="language-plaintext highlighter-rouge">MarkQuillCore</code> 엔진으로 표준 마크다운을 빠르게 파싱·렌더링하며, 별도 설정 없이 Preview 화면에서 바로 클릭해 수정할 수 있습니다.</p>
+<p><strong>기본 문법</strong>은 GitHub, Notion, 블로그, 위키 등 거의 모든 마크다운 도구에서 <strong>공용으로 사용하는 표준 문법</strong>입니다.
+MarkQuill은 각 플랫폼의 자체 네이티브 엔진(<strong>macOS/iPadOS <code class="language-plaintext highlighter-rouge">MarkQuillCore</code> · Windows C# Core · Android Java Core</strong>)으로 표준 마크다운을 빠르게 파싱·렌더링합니다.</p>
 
 <hr />
 
-<h2 id="markquill-기본-문법-지원-현황-검증표">MarkQuill 기본 문법 지원 현황 검증표</h2>
+<h2 id="markquill-기본-문법-지원-현황">MarkQuill 기본 문법 지원 현황</h2>
 
-<blockquote>
-  <p>검증 기준: <code class="language-plaintext highlighter-rouge">MarkQuillCore</code> (<code class="language-plaintext highlighter-rouge">MarkdownParser.swift</code>, <code class="language-plaintext highlighter-rouge">HTMLRenderer.swift</code>, <code class="language-plaintext highlighter-rouge">OutlineExtractor.swift</code>) 실제 파싱·렌더링 및 단위 테스트 검증 결과</p>
-</blockquote>
+<h3 id="-완전-지원-전-플랫폼-핵심-문법">✅ 완전 지원 (전 플랫폼 핵심 문법)</h3>
 
-<table>
-  <thead>
-    <tr>
-      <th>분류</th>
-      <th>문법</th>
-      <th>예시</th>
-      <th>MarkQuill 지원</th>
-      <th>비고</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>제목 (ATX)</strong></td>
-      <td><code class="language-plaintext highlighter-rouge">#</code> ~ <code class="language-plaintext highlighter-rouge">######</code></td>
-      <td><code class="language-plaintext highlighter-rouge"># 제목 1</code></td>
-      <td>✅ <strong>완전 지원</strong></td>
-      <td>한글·영문 고유 슬러그, 계층 목차 트리, 섹션 접기 지원</td>
-    </tr>
-    <tr>
-      <td><strong>제목 (Setext 밑줄)</strong></td>
-      <td><code class="language-plaintext highlighter-rouge">===</code> / <code class="language-plaintext highlighter-rouge">---</code></td>
-      <td><code class="language-plaintext highlighter-rouge">제목</code> 아래 <code class="language-plaintext highlighter-rouge">===</code></td>
-      <td>❌ <strong>미지원</strong></td>
-      <td><code class="language-plaintext highlighter-rouge">---</code>는 수평 구분선으로 처리 (<code class="language-plaintext highlighter-rouge">#</code> 문법 권장)</td>
-    </tr>
-    <tr>
-      <td><strong>단락 / 줄바꿈</strong></td>
-      <td>빈 줄 / 연속 줄</td>
-      <td>문단 구분</td>
-      <td>✅ <strong>완전 지원</strong></td>
-      <td>연속 줄 <code class="language-plaintext highlighter-rouge">&lt;br /&gt;</code> 처리, Preview <code class="language-plaintext highlighter-rouge">Enter</code> 새 단락</td>
-    </tr>
-    <tr>
-      <td><strong>굵게</strong></td>
-      <td><code class="language-plaintext highlighter-rouge">**text**</code>, <code class="language-plaintext highlighter-rouge">__text__</code></td>
-      <td><strong>굵은 글씨</strong></td>
-      <td>✅ <strong>완전 지원</strong></td>
-      <td><code class="language-plaintext highlighter-rouge">⌘B</code> 단축키 및 툴바 지원</td>
-    </tr>
-    <tr>
-      <td><strong>기울임</strong></td>
-      <td><code class="language-plaintext highlighter-rouge">*text*</code>, <code class="language-plaintext highlighter-rouge">_text_</code></td>
-      <td><em>기울임</em></td>
-      <td>✅ <strong>완전 지원</strong></td>
-      <td><code class="language-plaintext highlighter-rouge">⌘I</code> 단축키 및 툴바 지원</td>
-    </tr>
-    <tr>
-      <td><strong>취소선 (GFM)</strong></td>
-      <td><code class="language-plaintext highlighter-rouge">~~text~~</code></td>
-      <td><del>취소선</del></td>
-      <td>✅ <strong>완전 지원</strong></td>
-      <td><code class="language-plaintext highlighter-rouge">⇧⌘X</code> 단축키 및 툴바 지원</td>
-    </tr>
-    <tr>
-      <td><strong>인라인 코드</strong></td>
-      <td><code class="language-plaintext highlighter-rouge">`code`</code></td>
-      <td><code class="language-plaintext highlighter-rouge">let x = 1</code></td>
-      <td>✅ <strong>완전 지원</strong></td>
-      <td><code class="language-plaintext highlighter-rouge">⌘E</code> 단축키, HTML 자동 이스케이프</td>
-    </tr>
-    <tr>
-      <td><strong>백슬래시 이스케이프</strong></td>
-      <td><code class="language-plaintext highlighter-rouge">\기호</code></td>
-      <td><code class="language-plaintext highlighter-rouge">\*</code>, <code class="language-plaintext highlighter-rouge">\#</code>, <code class="language-plaintext highlighter-rouge">\|</code></td>
-      <td>✅ <strong>완전 지원</strong></td>
-      <td><code class="language-plaintext highlighter-rouge">\*_{}[]()#+-.!~$|=</code> 17종 기호 지원</td>
-    </tr>
-    <tr>
-      <td><strong>순서 없는 목록</strong></td>
-      <td><code class="language-plaintext highlighter-rouge">-</code>, <code class="language-plaintext highlighter-rouge">*</code>, <code class="language-plaintext highlighter-rouge">+</code></td>
-      <td><code class="language-plaintext highlighter-rouge">- 항목</code></td>
-      <td>🟡 <strong>부분 지원</strong></td>
-      <td>1단 목록 완벽 지원 (다단 들여쓰기 중첩은 평탄화)</td>
-    </tr>
-    <tr>
-      <td><strong>순서 있는 목록</strong></td>
-      <td><code class="language-plaintext highlighter-rouge">1.</code>, <code class="language-plaintext highlighter-rouge">1)</code></td>
-      <td><code class="language-plaintext highlighter-rouge">1. 첫째</code></td>
-      <td>🟡 <strong>부분 지원</strong></td>
-      <td>임의 시작 번호(<code class="language-plaintext highlighter-rouge">start</code>) 지원 (다단 중첩은 평탄화)</td>
-    </tr>
-    <tr>
-      <td><strong>체크리스트 (GFM)</strong></td>
-      <td><code class="language-plaintext highlighter-rouge">- [ ]</code>, <code class="language-plaintext highlighter-rouge">- [x]</code></td>
-      <td><code class="language-plaintext highlighter-rouge">- [x] 완료</code></td>
-      <td>✅ <strong>완전 지원</strong></td>
-      <td>Preview 클릭 토글 및 원문 줄 번호 양방향 동기화</td>
-    </tr>
-    <tr>
-      <td><strong>인용구</strong></td>
-      <td><code class="language-plaintext highlighter-rouge">&gt; ...</code></td>
-      <td><code class="language-plaintext highlighter-rouge">&gt; 인용문</code></td>
-      <td>✅ <strong>완전 지원</strong></td>
-      <td>내부 제목·목록·코드·중첩 인용구(<code class="language-plaintext highlighter-rouge">&gt;&gt;</code>) 재귀 파싱</td>
-    </tr>
-    <tr>
-      <td><strong>펜스 코드 블록</strong></td>
-      <td><code class="language-plaintext highlighter-rouge">```lang</code> / <code class="language-plaintext highlighter-rouge">~~~</code></td>
-      <td><code class="language-plaintext highlighter-rouge">```swift</code></td>
-      <td>✅ <strong>완전 지원</strong></td>
-      <td>구문 하이라이팅, 언어 배지, 코드 블록 접기 지원</td>
-    </tr>
-    <tr>
-      <td><strong>들여쓰기 코드 블록</strong></td>
-      <td>공백 4칸</td>
-      <td>`    code<code class="language-plaintext highlighter-rouge"> | ❌ **미지원** | 펜스 코드 블록(</code><code class="language-plaintext highlighter-rouge"></code>``) 사용 권장</td>
-      <td> </td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td><strong>수평 구분선</strong></td>
-      <td><code class="language-plaintext highlighter-rouge">---</code>, <code class="language-plaintext highlighter-rouge">***</code>, <code class="language-plaintext highlighter-rouge">___</code></td>
-      <td><code class="language-plaintext highlighter-rouge">---</code></td>
-      <td>✅ <strong>완전 지원</strong></td>
-      <td>Preview에서 <code class="language-plaintext highlighter-rouge">---</code> + Enter 시 실시간 <code class="language-plaintext highlighter-rouge">&lt;hr&gt;</code> 변환</td>
-    </tr>
-    <tr>
-      <td><strong>인라인 링크</strong></td>
-      <td><code class="language-plaintext highlighter-rouge">[텍스트](URL)</code></td>
-      <td><code class="language-plaintext highlighter-rouge">[링크](https://...)</code></td>
-      <td>✅ <strong>완전 지원</strong></td>
-      <td><code class="language-plaintext highlighter-rouge">⌘K</code> 지원, <code class="language-plaintext highlighter-rouge">javascript:</code> XSS 자동 차단</td>
-    </tr>
-    <tr>
-      <td><strong>참조형 / 자동 링크</strong></td>
-      <td><code class="language-plaintext highlighter-rouge">[텍스트][id]</code>, <code class="language-plaintext highlighter-rouge">&lt;https://...&gt;</code></td>
-      <td><code class="language-plaintext highlighter-rouge">[홈][1]</code></td>
-      <td>❌ <strong>미지원</strong></td>
-      <td>인라인 링크 <code class="language-plaintext highlighter-rouge">[텍스트](URL)</code> 사용 권장</td>
-    </tr>
-    <tr>
-      <td><strong>기본 이미지</strong></td>
-      <td><code class="language-plaintext highlighter-rouge">![대체텍스트](경로)</code></td>
-      <td><code class="language-plaintext highlighter-rouge">![그림](./img/a.png)</code></td>
-      <td>✅ <strong>완전 지원</strong></td>
-      <td>원격 URL, 로컬 상대경로(<code class="language-plaintext highlighter-rouge">./img/</code>), 빈 <code class="language-plaintext highlighter-rouge">![]()</code> 클릭 삽입</td>
-    </tr>
-    <tr>
-      <td><strong>표 (GFM Table)</strong></td>
-      <td><code class="language-plaintext highlighter-rouge">\| 열 \|</code> + <code class="language-plaintext highlighter-rouge">:---:</code></td>
-      <td>좌/중/우 정렬</td>
-      <td>✅ <strong>완전 지원</strong></td>
-      <td>정렬(<code class="language-plaintext highlighter-rouge">:---</code>, <code class="language-plaintext highlighter-rouge">:---:</code>, <code class="language-plaintext highlighter-rouge">---:</code>) 및 셀 내 인라인 서식</td>
-    </tr>
-    <tr>
-      <td><strong>Raw HTML</strong></td>
-      <td><code class="language-plaintext highlighter-rouge">&lt;details&gt;</code>, <code class="language-plaintext highlighter-rouge">&lt;kbd&gt;</code>, <code class="language-plaintext highlighter-rouge">&lt;u&gt;</code> 등</td>
-      <td><code class="language-plaintext highlighter-rouge">&lt;kbd&gt;⌘S&lt;/kbd&gt;</code></td>
-      <td>✅ <strong>완전 지원</strong></td>
-      <td><code class="language-plaintext highlighter-rouge">&lt;script&gt;</code>, <code class="language-plaintext highlighter-rouge">on*=</code> 이벤트, <code class="language-plaintext highlighter-rouge">javascript:</code> 자동 새니타이징</td>
-    </tr>
-    <tr>
-      <td><strong>각주 (Footnote)</strong></td>
-      <td><code class="language-plaintext highlighter-rouge">[^1]</code></td>
-      <td>본문 각주</td>
-      <td>❌ <strong>미지원</strong></td>
-      <td>추후 확장 검토 예정</td>
-    </tr>
-  </tbody>
-</table>
+<h4 id="제목--문단--강조">제목 · 문단 · 강조</h4>
+<ul>
+  <li><strong>ATX 제목 (<code class="language-plaintext highlighter-rouge">#</code> ~ <code class="language-plaintext highlighter-rouge">######</code>)</strong>: 한글·영문 고유 슬러그, 실시간 계층 목차 트리, macOS 섹션 접기 지원</li>
+  <li><strong>단락 / 줄바꿈</strong>: 빈 줄 문단 구분, 연속 줄 <code class="language-plaintext highlighter-rouge">&lt;br /&gt;</code>, Preview <code class="language-plaintext highlighter-rouge">Enter</code> 새 단락</li>
+  <li><strong>굵게 (<code class="language-plaintext highlighter-rouge">**text**</code>, <code class="language-plaintext highlighter-rouge">__text__</code>)</strong>: <code class="language-plaintext highlighter-rouge">⌘B</code> / <code class="language-plaintext highlighter-rouge">Ctrl+B</code> 및 서식 툴바</li>
+  <li><strong>기울임 (<code class="language-plaintext highlighter-rouge">*text*</code>, <code class="language-plaintext highlighter-rouge">_text_</code>)</strong>: <code class="language-plaintext highlighter-rouge">⌘I</code> / <code class="language-plaintext highlighter-rouge">Ctrl+I</code> 및 서식 툴바</li>
+  <li><strong>취소선 (<code class="language-plaintext highlighter-rouge">~~text~~</code>)</strong>: <code class="language-plaintext highlighter-rouge">⇧⌘X</code> 및 서식 툴바</li>
+  <li><strong>인라인 코드 (<code class="language-plaintext highlighter-rouge">`code`</code>)</strong>: <code class="language-plaintext highlighter-rouge">⌘E</code> / <code class="language-plaintext highlighter-rouge">Ctrl+E</code>, HTML 자동 이스케이프</li>
+  <li><strong>백슬래시 이스케이프 (<code class="language-plaintext highlighter-rouge">\*</code>, <code class="language-plaintext highlighter-rouge">\#</code>, <code class="language-plaintext highlighter-rouge">\|</code>)</strong>: <code class="language-plaintext highlighter-rouge">\*_{}[]()#+-.!~$|=</code> 17종 기호 지원</li>
+</ul>
+
+<h4 id="목록--인용--코드--구분선">목록 · 인용 · 코드 · 구분선</h4>
+<ul>
+  <li><strong>체크리스트 (GFM <code class="language-plaintext highlighter-rouge">- [ ]</code>, <code class="language-plaintext highlighter-rouge">- [x]</code>)</strong>: Preview 클릭/탭 토글 및 원문 줄 번호 양방향 동기화</li>
+  <li><strong>인용구 (<code class="language-plaintext highlighter-rouge">&gt; ...</code>)</strong>: 내부 제목·목록·코드·중첩 인용구(<code class="language-plaintext highlighter-rouge">&gt;&gt;</code>) 재귀 파싱</li>
+  <li><strong>펜스 코드 블록 (<code class="language-plaintext highlighter-rouge">```lang</code> / <code class="language-plaintext highlighter-rouge">~~~</code>)</strong>: 언어 배지 및 macOS 구문 하이라이팅·접기 지원</li>
+  <li><strong>수평 구분선 (<code class="language-plaintext highlighter-rouge">---</code>, <code class="language-plaintext highlighter-rouge">***</code>, <code class="language-plaintext highlighter-rouge">___</code>)</strong>: Preview 실시간 <code class="language-plaintext highlighter-rouge">&lt;hr&gt;</code> 변환</li>
+</ul>
+
+<h4 id="링크--이미지--gfm-표">링크 · 이미지 · GFM 표</h4>
+<ul>
+  <li><strong>인라인 링크 (<code class="language-plaintext highlighter-rouge">[텍스트](URL)</code>)</strong>: <code class="language-plaintext highlighter-rouge">⌘K</code> / <code class="language-plaintext highlighter-rouge">Ctrl+K</code>, <code class="language-plaintext highlighter-rouge">javascript:</code> XSS 자동 차단</li>
+  <li><strong>기본 이미지 (<code class="language-plaintext highlighter-rouge">![설명](경로)</code>)</strong>: 원격 URL, 로컬 상대경로(<code class="language-plaintext highlighter-rouge">./img/</code>), macOS 빈 <code class="language-plaintext highlighter-rouge">![]()</code> 클릭 삽입</li>
+  <li><strong>표 (GFM Table)</strong>: <code class="language-plaintext highlighter-rouge">:---</code> / <code class="language-plaintext highlighter-rouge">:---:</code> / <code class="language-plaintext highlighter-rouge">---:</code> 좌·중·우 정렬 및 셀 내 인라인 서식</li>
+</ul>
+
+<hr />
+
+<h3 id="-부분-지원-또는-플랫폼별-차이">🟡 부분 지원 또는 플랫폼별 차이</h3>
+<ul>
+  <li><strong>순서 없는/있는 목록 (<code class="language-plaintext highlighter-rouge">-</code>, <code class="language-plaintext highlighter-rouge">*</code>, <code class="language-plaintext highlighter-rouge">+</code>, <code class="language-plaintext highlighter-rouge">1.</code>)</strong>: 1단 목록은 전 플랫폼 완벽 지원(다단 들여쓰기 중첩은 평탄화 처리)</li>
+  <li><strong>Raw HTML (<code class="language-plaintext highlighter-rouge">&lt;details&gt;</code>, <code class="language-plaintext highlighter-rouge">&lt;kbd&gt;</code>, <code class="language-plaintext highlighter-rouge">&lt;u&gt;</code> 등)</strong>: <strong>macOS · iPad/iPhone</strong>에서 <code class="language-plaintext highlighter-rouge">&lt;script&gt;</code>/<code class="language-plaintext highlighter-rouge">on*=</code> 보안 새니타이징 후 렌더링 <em>(Windows · Android는 안전을 위해 HTML 이스케이프 처리)</em></li>
+</ul>
+
+<hr />
+
+<h3 id="-의도적-미지원-표준-대체-문법-권장">❌ 의도적 미지원 (표준 대체 문법 권장)</h3>
+<ul>
+  <li><strong>Setext 밑줄 제목 (<code class="language-plaintext highlighter-rouge">===</code> / <code class="language-plaintext highlighter-rouge">---</code>)</strong>: <code class="language-plaintext highlighter-rouge">---</code>는 수평 구분선으로 처리하므로 <code class="language-plaintext highlighter-rouge">#</code> 문법 사용을 권장합니다.</li>
+  <li><strong>들여쓰기(공백 4칸) 코드 블록</strong>: 가독성이 높은 펜스 코드 블록(<code class="language-plaintext highlighter-rouge">```</code>) 사용을 권장합니다.</li>
+  <li><strong>참조형/자동 링크 (<code class="language-plaintext highlighter-rouge">[홈][1]</code>, <code class="language-plaintext highlighter-rouge">&lt;https://...&gt;</code>)</strong>: 인라인 링크 <code class="language-plaintext highlighter-rouge">[텍스트](URL)</code> 사용을 권장합니다.</li>
+  <li><strong>각주 (<code class="language-plaintext highlighter-rouge">[^1]</code>)</strong>: 추후 확장 검토 예정입니다.</li>
+</ul>
 
 <hr />
 
@@ -717,9 +746,11 @@ MarkQuill은 자체 구현한 <code class="language-plaintext highlighter-rouge"
           <span class="fs-5 fw-bold text-dark">MarkQuill</span>
         </div>
         <p class="small text-secondary mb-3 pe-lg-4 lh-base">
-          macOS · Windows(WinUI 3) · iPad · iPhone(SwiftUI) · Android(순수 Java) 5대 플랫폼 네이티브 마크다운 편집기입니다. 설치 후 30일 무료 사용 후 연 $9.99 구독으로 Preview 직접 편집, 강의 판서(.mkink), Markdown2, 내장 Git, AI 협업을 통합 이용할 수 있습니다.
+          종속 없는 순수 .md 로컬 마크다운 문서를 가장 쉽게 관리하는 5대 플랫폼 순수 네이티브 앱(macOS · Windows WinUI 3 · iPad/iPhone SwiftUI · Android 순수 Java)입니다. 설치 후 90일 무료 사용 후 연 $9.99 구독으로 Preview 직접 편집, 강의 판서(.mkink), Markdown2, 내장 Git, BYOK AI를 통합 이용할 수 있습니다.
         </p>
         <div class="d-flex flex-wrap gap-2 mb-3">
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#LocalFirst</span>
           
           <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#MarkQuill</span>
           
@@ -839,7 +870,7 @@ MarkQuill은 자체 구현한 <code class="language-plaintext highlighter-rouge"
             <a href="/pricing.html"
                
                class="text-secondary text-decoration-none">
-              가격 및 구독 정책 (30일 무료 · 연 $9.99)
+              가격 및 구독 정책 (90일 무료 · 연 $9.99)
             </a>
           </li>
           

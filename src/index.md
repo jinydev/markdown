@@ -9,6 +9,10 @@ title: "MarkQuill — Windows · macOS · iPad · iPhone · Android 네이티브
 
 {% include home_features.html %}
 
+{% include home_trial90.html %}
+
 {% include home_platforms.html %}
+
+{% include home_download.html %}
 
 {% include home_manual_grid.html %}

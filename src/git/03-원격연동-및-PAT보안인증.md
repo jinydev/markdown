@@ -1,18 +1,18 @@
 ---
-title: 3. 원격 저장소(GitHub) 연동 및 PAT 암호화 인증
-version: MarkQuill v1.0.2
+title: 3. 원격 저장소(GitHub) 연동 및 보안 인증
+version: MarkQuill v1.0.3
 ---
 
-[홈](../index.md) > [내장 Git 소스 제어](./index.md) > **3. 원격 연동 및 PAT 보안 인증**
+[홈](../index.md) > [내장 Git 소스 제어](./index.md) > **3. 원격 연동 및 보안 인증**
 
-# 3. 원격 저장소(GitHub) 연동 및 PAT 암호화 인증
+# 3. 원격 저장소(GitHub) 연동 및 보안 인증
 
-GitHub, GitLab 등 HTTPS 원격 저장소와 연결해 여러 Mac에서 문서를 백업하고 동기화할 수 있습니다.
+GitHub, GitLab 등 원격 저장소와 연결해 **macOS · Windows** 여러 기기에서 로컬 마크다운 문서를 백업하고 동기화할 수 있습니다. *(iPad/iPhone은 현재 로컬 `libgit2` 버전 관리 중심이며 원격 UI 확대 예정, Android는 SAF 클라우드 동기화 권장)*
 
 ---
 
-## 1. 원격 저장소 및 암호화 인증 설정
-1. Git 패널 상단의 **원격/인증 설정 아이콘 (`link.badge.plus`)**을 클릭합니다.
+## 1. macOS: 원격 저장소 및 PAT 암호화 인증 설정
+1. Git 패널 상단의 **원격/인증 설정 버튼**을 클릭합니다.
 2. 다음 정보를 입력하고 **`암호화 저장`**을 클릭합니다.
    - **원격 저장소 URL (`origin`)**: 예) `https://github.com/username/my-notes.git`
    - **GitHub / GitLab 사용자명**: 본인 계정 ID
@@ -27,7 +27,13 @@ GitHub, GitLab 등 HTTPS 원격 저장소와 연결해 여러 Mac에서 문서�
 
 ---
 
-## 3. 원격 동기화: Pull & Push
+## 3. Windows: `git.exe` 및 Git Credential Manager 연동
+- Windows 버전은 PC에 설치된 공식 `git.exe`와 **Windows Git Credential Manager** 자격 증명을 그대로 활용해 GitHub / GitLab 원격 저장소와 **Push** · **Pull (`--rebase`)**을 수행합니다.
+- Git 패널 상단에서 현재 브랜치명과 **앞선 커밋(`↑N`) / 뒤처진 커밋(`↓N`)** 개수를 실시간 확인할 수 있습니다.
+
+---
+
+## 4. 원격 동기화: Pull & Push (macOS · Windows)
 - **Pull (원격 변경 가져오기)**: 상단 **Pull** 버튼으로 `origin`의 최신 커밋을 가져와 Fast-Forward로 안전하게 반영합니다. 이미 최신 상태이거나 이력이 갈라져 수동 병합이 필요한 경우 명확한 안내를 표시합니다.
 - **Push (원격으로 올리기)**: 상단 **Push** 버튼으로 로컬 커밋을 `origin/<현재브랜치>`로 업로드합니다. 최초 푸시 시 업스트림 추적 브랜치도 자동으로 연결됩니다.
 - 상단 브랜치 바에 **앞선 커밋(`↑N`) / 뒤처진 커밋(`↓N`)** 개수가 표시되어 동기화 상태를 한눈에 확인할 수 있습니다.

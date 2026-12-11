@@ -1,6 +1,6 @@
 ---
 title: 2.5 형광펜 · LaTeX 수식 · Frontmatter · GitHub 호환 변환
-version: MarkQuill v1.0.2
+version: MarkQuill v1.0.3
 ---
 
 [홈](../../index.md) > [문법](../index.md) > [확장 문법](./index.md) > **2.5 형광펜 · 수식 · Frontmatter · GitHub 호환**
@@ -34,7 +34,7 @@ $$
 
 **렌더링 결과:**
 
-아인슈타인의 질량-에너지 등가 원리는 $E = mc^2$ 입니다.
+아인슈타인의 질량-에너지 등가 원리는 \(E = mc^2\) 입니다.
 
 $$
 \int_{0}^{\infty} e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}
@@ -58,19 +58,18 @@ tags: [markdown2, macos]
 
 ---
 
-## 4. GitHub 호환 표준 마크다운 자동 변환 (`파일 > 내보내기`)
+## 4. GitHub 호환 표준 마크다운 자동 변환 (전 플랫폼 영구 무료)
 
-MarkQuill 고유 확장 문법으로 작성한 문서를 GitHub `README.md`, Wiki, Notion 등 외부 플랫폼에 올릴 때는 **파일 → 내보내기 → GitHub 호환 표준 마크다운으로 내보내기 (`.md`)...**를 실행하세요.
+MarkQuill 고유 확장 문법으로 작성한 문서를 GitHub `README.md`, Wiki, Notion 등 외부 플랫폼에 올릴 때는 **내보내기 → GitHub 호환 표준 마크다운 (`.md`)**을 실행하세요. **macOS · Windows · iPad · iPhone · Android 4개 플랫폼 모두** 영구 무료로 지원합니다.
 
-| Markdown2 원문 | GitHub 호환 자동 변환 결과 |
-|---|---|
-| `![설명](./a.png){w=60% center caption="그림 1"}` | `<p align="center"><img src="./a.png" alt="설명" width="60%" /><br /><em>그림 1</em></p>` |
-| `:::columns{ratio=4:6 middle}\nA\n\|\|\|\nB\n:::` | `<table width="100%"><tr><td width="40%" valign="middle">A</td><td width="60%" valign="middle">B</td></tr></table>` |
-| `:::callout{tip title="팁"}\n내용\n:::` | `> [!TIP]\n> **팁**\n>\n> 내용` |
-| `![1장](./ch1.md)` | 하위 파일 본문 자동 재귀 병합 (Flatten) |
+### 항목별 자동 변환 규칙
+- **확장 이미지** `![설명](./a.png){w=60% center caption="그림 1"}` → `<p align="center"><img src="./a.png" alt="설명" width="60%" /><br /><em>그림 1</em></p>`
+- **다단 레이아웃** `:::columns{ratio=4:6 middle}` + `|||` → `<table width="100%"><tr><td width="40%" valign="middle">...</td><td width="60%" valign="middle">...</td></tr></table>`
+- **콜아웃 강조 박스** `:::callout{tip title="팁"}` → GitHub 공식 Alerts (`> [!TIP]`)
+- **하위 문서 포함** `![1장](./ch1.md)` *(macOS · iPadOS · Windows)* → 하위 파일 본문 자동 재귀 병합 (Flatten)
 
 - 펜스 코드 블록(```` ``` ````) 안에 문서화 용도로 적어 둔 문법 예시는 변환하지 않고 원본 그대로 안전하게 보호합니다.
-- 더 자세한 내보내기 규칙은 [3.4 문서 내보내기 (Export)](../../basic/04-문서-내보내기.md)를 참고하세요.
+- 더 자세한 내보내기 규칙은 [문서 내보내기 (Export)](../../basic/04-문서-내보내기.md)를 참고하세요.
 
 ---
 

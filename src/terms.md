@@ -19,10 +19,10 @@ version: MarkQuill v1.0.3
 
 MarkQuill은 macOS, Windows, iPadOS, iOS, Android 환경에서 마크다운(`.md`) 문서 작성, Markdown2 확장 문법 렌더링, 강의 판서(`.mkink`), 내장 Git 소스 제어, 클라우드/로컬 작업 영역 연동, BYOK AI 문서 협업 및 문서 내보내기를 제공하는 로컬 우선(Local-First) 네이티브 애플리케이션입니다.
 
-## 2. 30일 무료 체험 및 연간 통합 구독
+## 2. 90일 무료 체험 및 연간 통합 구독
 
-1. **30일 무료 사용 기간**:
-   - 처음 앱을 설치한 사용자는 사전 결제 정보 입력 없이 설치일로부터 **30일간** 모든 기능을 자유롭게 사용할 수 있습니다. 30일 무료 사용 기간이 종료되더라도 사용자가 직접 구독을 신청하기 전까지는 어떠한 요금도 자동 청구되지 않습니다.
+1. **90일 무료 사용 기간**:
+   - 처음 앱을 설치한 사용자는 사전 결제 정보 입력 없이 설치일로부터 **90일간** 모든 기능을 자유롭게 사용할 수 있습니다. 90일 무료 사용 기간이 종료되더라도 사용자가 직접 구독을 신청하기 전까지는 어떠한 요금도 자동 청구되지 않습니다.
 2. **구독 상품명 및 요금**:
    - **MarkQuill 연간 통합 구독 (`com.markquill.pro.yearly`)**: **연간 $9.99** (App Store 지역·환율 및 세금 정책에 따라 현지 통화로 표시·청구됩니다.)
 3. **플랫폼별 전 기기 통합 사용**:
@@ -36,7 +36,7 @@ MarkQuill은 macOS, Windows, iPadOS, iOS, Android 환경에서 마크다운(`.md
    - 모든 결제는 Apple App Store, Microsoft Store 또는 Google Play를 통해 처리되며, 개발자는 사용자의 결제 카드 정보를 수집·보관하지 않습니다.
    - 환불 요청은 각 스토어 정책을 따릅니다. ([Apple 환불](https://reportaproblem.apple.com/) · [Microsoft Store 환불](https://support.microsoft.com/ko-kr/account-billing) · [Google Play 환불](https://support.google.com/googleplay/answer/2479637))
 6. **구독 만료 후 데이터 접근 보장**:
-   - 30일 무료 사용 기간 또는 구독이 만료된 이후에도 사용자의 로컬 디스크 및 iCloud Drive에 저장된 `.md`, `.mkink` 및 첨부 이미지는 삭제되거나 잠기지 않습니다.
+   - 90일 무료 사용 기간 또는 구독이 만료된 이후에도 사용자의 로컬 디스크 및 iCloud Drive에 저장된 `.md`, `.mkink` 및 첨부 이미지는 삭제되거나 잠기지 않습니다.
    - 만료 상태에서도 앱 내에서 **기존 문서의 읽기 전용 열람과 4종 내보내기(Markdown · GitHub MD · HTML · PDF)**는 영구 무료로 제공됩니다.
 
 ## 3. 사용자 콘텐츠 및 외부 API(BYOK)

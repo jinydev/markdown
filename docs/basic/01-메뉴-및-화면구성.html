@@ -7,21 +7,21 @@
   <link rel="icon" type="image/png" href="/assets/img/markquill_icon.png">
 
   <!-- Begin Jekyll SEO tag v2.9.0 -->
-<title>메뉴 구조 및 화면 구성 | MarkQuill — Native Markdown Editor for macOS</title>
+<title>메뉴 구조 및 화면 구성 | MarkQuill — 5대 플랫폼 순수 네이티브 로컬 마크다운 앱</title>
 <meta name="generator" content="Jekyll v4.4.1" />
 <meta property="og:title" content="메뉴 구조 및 화면 구성" />
 <meta name="author" content="JinyDev" />
 <meta property="og:locale" content="ko" />
-<meta name="description" content="Preview 직접 편집, 스크롤 연동 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git을 하나로 통합한 macOS 네이티브 마크다운 편집기 공식 가이드" />
-<meta name="twitter:description" property="og:description" content="Preview 직접 편집, 스크롤 연동 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git을 하나로 통합한 macOS 네이티브 마크다운 편집기 공식 가이드" />
+<meta name="description" content="macOS · Windows · iPad · iPhone · Android 순수 네이티브 로컬 마크다운 문서 관리·편집기. 종속 없는 순수 .md 파일 관리, Preview 직접 편집, 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git·BYOK AI 공식 가이드" />
+<meta name="twitter:description" property="og:description" content="macOS · Windows · iPad · iPhone · Android 순수 네이티브 로컬 마크다운 문서 관리·편집기. 종속 없는 순수 .md 파일 관리, Preview 직접 편집, 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git·BYOK AI 공식 가이드" />
 <link rel="canonical" href="https://markdown.jiny.dev/basic/01-%EB%A9%94%EB%89%B4-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html" />
 <meta property="og:url" content="https://markdown.jiny.dev/basic/01-%EB%A9%94%EB%89%B4-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html" />
-<meta property="og:site_name" content="MarkQuill — Native Markdown Editor for macOS" />
+<meta property="og:site_name" content="MarkQuill — 5대 플랫폼 순수 네이티브 로컬 마크다운 앱" />
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="메뉴 구조 및 화면 구성" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Preview 직접 편집, 스크롤 연동 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git을 하나로 통합한 macOS 네이티브 마크다운 편집기 공식 가이드","headline":"메뉴 구조 및 화면 구성","url":"https://markdown.jiny.dev/basic/01-%EB%A9%94%EB%89%B4-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"macOS · Windows · iPad · iPhone · Android 순수 네이티브 로컬 마크다운 문서 관리·편집기. 종속 없는 순수 .md 파일 관리, Preview 직접 편집, 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git·BYOK AI 공식 가이드","headline":"메뉴 구조 및 화면 구성","url":"https://markdown.jiny.dev/basic/01-%EB%A9%94%EB%89%B4-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -61,6 +61,71 @@
     .bd-navbar .nav-link.active {
       color: #ffffff !important;
       font-weight: 700;
+    }
+
+    /* Language Switcher (Right Navbar) */
+    .mq-lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .mq-lang-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.2rem;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+      opacity: 0.65;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .mq-lang-btn:hover {
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+
+    .mq-lang-btn.is-active {
+      opacity: 1;
+    }
+
+    .mq-lang-btn:focus-visible {
+      outline: 2px solid var(--mq-gold);
+      outline-offset: 3px;
+      opacity: 1;
+    }
+
+    .mq-lang-flag {
+      display: block;
+      inline-size: 24px;
+      block-size: 16px;
+      border-radius: 0;
+      flex: none;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mq-lang-btn {
+        transition: none;
+      }
+      .mq-lang-btn:hover {
+        transform: none;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .mq-lang-btn.is-active {
+        outline: 2px solid Highlight;
+      }
     }
 
     blockquote {
@@ -165,7 +230,7 @@
   <script>
     MathJax = {
       tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        inlineMath: [['\\(', '\\)']],
         displayMath: [['$$', '$$'], ['\\[', '\\]']]
       },
       svg: {
@@ -272,21 +337,104 @@
 
           <hr class="d-lg-none text-white-50">
 
-          <ul class="navbar-nav flex-row flex-wrap ms-md-auto align-items-lg-center">
-            <li class="nav-item col-6 col-lg-auto">
-              <a class="nav-link py-2 px-0 px-lg-2" href="https://github.com/jinydev/markquill_for_mac" target="_blank"
-                rel="noopener">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="navbar-nav-svg"
-                  viewBox="0 0 512 499.36" role="img">
-                  <title>GitHub</title>
-                  <path fill="currentColor" fill-rule="evenodd"
-                    d="M256 0C114.64 0 0 114.61 0 256c0 113.09 73.34 209 175.08 242.9 12.8 2.35 17.47-5.56 17.47-12.34 0-6.08-.22-22.18-.35-43.54-71.2 15.49-86.2-34.34-86.2-34.34-11.64-29.57-28.42-37.45-28.42-37.45-23.27-15.84 1.73-15.55 1.73-15.55 25.69 1.81 39.21 26.38 39.21 26.38 22.84 39.12 59.92 27.82 74.5 21.27 2.33-16.54 8.94-27.82 16.25-34.22-56.84-6.43-116.6-28.43-116.6-126.49 0-27.95 10-50.8 26.35-68.69-2.63-6.48-11.42-32.5 2.51-67.75 0 0 21.49-6.88 70.4 26.24a242.65 242.65 0 0 1 128.18 0c48.87-33.13 70.33-26.24 70.33-26.24 14 35.25 5.18 61.27 2.55 67.75 16.41 17.9 26.31 40.75 26.31 68.69 0 98.35-59.85 120-116.88 126.32 9.19 7.9 17.38 23.53 17.38 47.41 0 34.22-.31 61.83-.31 70.23 0 6.85 4.61 14.81 17.6 12.31C438.72 464.97 512 369.08 512 256.02 512 114.62 397.37 0 256 0z">
-                  </path>
+          <div class="d-flex align-items-center ms-lg-auto mt-2 mt-lg-0">
+            <div class="mq-lang-switcher" role="group" aria-label="언어 선택">
+              <!-- 한국어 (현재 기본 언어) -->
+              <button type="button" class="mq-lang-btn is-active" data-lang="ko" aria-label="한국어 (현재 언어)" aria-pressed="true" title="한국어">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <!-- Taegeuk (official 33.69° diagonal construction) -->
+                  <g transform="translate(12 8) rotate(33.69)">
+                    <circle r="3.8" fill="#cd2e3a"/>
+                    <path d="M -3.8,0 A 3.8,3.8 0 0 0 3.8,0 Z" fill="#0047a0"/>
+                    <circle cx="1.9" cy="0" r="1.9" fill="#0047a0"/>
+                    <circle cx="-1.9" cy="0" r="1.9" fill="#cd2e3a"/>
+                  </g>
+                  <!-- 4 Trigrams (perpendicular to the two diagonals) -->
+                  <g stroke="#111827" stroke-width="0.78" stroke-linecap="butt">
+                    <!-- Top-left: Geon (3 solid) -->
+                    <g transform="translate(5.2 3.8) rotate(-56.31)">
+                      <line x1="-2.1" y1="-1.2" x2="2.1" y2="-1.2"/>
+                      <line x1="-2.1" y1="0" x2="2.1" y2="0"/>
+                      <line x1="-2.1" y1="1.2" x2="2.1" y2="1.2"/>
+                    </g>
+                    <!-- Bottom-right: Gon (3 broken) -->
+                    <g transform="translate(18.8 12.2) rotate(-56.31)">
+                      <line x1="-2.1" y1="-1.2" x2="-0.3" y2="-1.2"/>
+                      <line x1="0.3" y1="-1.2" x2="2.1" y2="-1.2"/>
+                      <line x1="-2.1" y1="0" x2="-0.3" y2="0"/>
+                      <line x1="0.3" y1="0" x2="2.1" y2="0"/>
+                      <line x1="-2.1" y1="1.2" x2="-0.3" y2="1.2"/>
+                      <line x1="0.3" y1="1.2" x2="2.1" y2="1.2"/>
+                    </g>
+                    <!-- Top-right: Gam (broken-solid-broken) -->
+                    <g transform="translate(18.8 3.8) rotate(56.31)">
+                      <line x1="-2.1" y1="-1.2" x2="-0.3" y2="-1.2"/>
+                      <line x1="0.3" y1="-1.2" x2="2.1" y2="-1.2"/>
+                      <line x1="-2.1" y1="0" x2="2.1" y2="0"/>
+                      <line x1="-2.1" y1="1.2" x2="-0.3" y2="1.2"/>
+                      <line x1="0.3" y1="1.2" x2="2.1" y2="1.2"/>
+                    </g>
+                    <!-- Bottom-left: Ri (solid-broken-solid) -->
+                    <g transform="translate(5.2 12.2) rotate(56.31)">
+                      <line x1="-2.1" y1="-1.2" x2="2.1" y2="-1.2"/>
+                      <line x1="-2.1" y1="0" x2="-0.3" y2="0"/>
+                      <line x1="0.3" y1="0" x2="2.1" y2="0"/>
+                      <line x1="-2.1" y1="1.2" x2="2.1" y2="1.2"/>
+                    </g>
+                  </g>
                 </svg>
-                <span class="ms-1 small">GitHub</span>
-              </a>
-            </li>
-          </ul>
+                <span class="d-lg-none">한국어</span>
+              </button>
+
+              <!-- 영어 (준비 중) -->
+              <button type="button" class="mq-lang-btn" data-lang="en" aria-label="English (준비 중)" aria-pressed="false" title="English (준비 중)">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <g fill="#b22234">
+                    <rect y="0" width="24" height="1.23"/>
+                    <rect y="2.46" width="24" height="1.23"/>
+                    <rect y="4.92" width="24" height="1.23"/>
+                    <rect y="7.38" width="24" height="1.23"/>
+                    <rect y="9.85" width="24" height="1.23"/>
+                    <rect y="12.31" width="24" height="1.23"/>
+                    <rect y="14.77" width="24" height="1.23"/>
+                  </g>
+                  <rect width="10.4" height="8.62" fill="#3c3b6e"/>
+                  <g fill="#ffffff">
+                    <circle cx="1.9" cy="1.7" r="0.55"/>
+                    <circle cx="4.1" cy="1.7" r="0.55"/>
+                    <circle cx="6.3" cy="1.7" r="0.55"/>
+                    <circle cx="8.5" cy="1.7" r="0.55"/>
+                    <circle cx="3.0" cy="3.2" r="0.55"/>
+                    <circle cx="5.2" cy="3.2" r="0.55"/>
+                    <circle cx="7.4" cy="3.2" r="0.55"/>
+                    <circle cx="1.9" cy="4.7" r="0.55"/>
+                    <circle cx="4.1" cy="4.7" r="0.55"/>
+                    <circle cx="6.3" cy="4.7" r="0.55"/>
+                    <circle cx="8.5" cy="4.7" r="0.55"/>
+                    <circle cx="3.0" cy="6.2" r="0.55"/>
+                    <circle cx="5.2" cy="6.2" r="0.55"/>
+                    <circle cx="7.4" cy="6.2" r="0.55"/>
+                    <circle cx="1.9" cy="7.4" r="0.55"/>
+                    <circle cx="4.1" cy="7.4" r="0.55"/>
+                    <circle cx="6.3" cy="7.4" r="0.55"/>
+                    <circle cx="8.5" cy="7.4" r="0.55"/>
+                  </g>
+                </svg>
+                <span class="d-lg-none">EN</span>
+              </button>
+
+              <!-- 일본어 (준비 중) -->
+              <button type="button" class="mq-lang-btn" data-lang="ja" aria-label="日本語 (준비 중)" aria-pressed="false" title="日本語 (준비 중)">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <circle cx="12" cy="8" r="4.6" fill="#bc002d"/>
+                </svg>
+                <span class="d-lg-none">日本語</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </nav>
@@ -407,99 +555,90 @@
 
 <h1 id="메뉴-구조-및-화면-구성">메뉴 구조 및 화면 구성</h1>
 
-<p>MarkQuill은 macOS 네이티브 메뉴 바와 방해 요소를 줄인 6개 화면 영역으로 구성되어 있습니다.</p>
+<p>MarkQuill은 데스크톱(<strong>macOS · Windows</strong>)에서는 네이티브 메뉴 바와 6대 IDE 워크벤치로, 태블릿·모바일(<strong>iPad · iPhone · Android</strong>)에서는 화면 크기에 맞춰 자동 적응하는 네이티브 탐색기와 아이콘 툴바로 구성되어 있습니다.</p>
 
 <hr />
 
-<h2 id="1-상단-메뉴-바-구조-한눈에-보기">1. 상단 메뉴 바 구조 한눈에 보기</h2>
+<h2 id="1-데스크톱-상단-메뉴-구조-macos--windows">1. 데스크톱 상단 메뉴 구조 (macOS · Windows)</h2>
 
-<h3 id="markquill-앱-메뉴"><code class="language-plaintext highlighter-rouge">MarkQuill</code> (앱 메뉴)</h3>
-<p>| 메뉴 항목 | 단축키 | 설명 |
-|—|—|—|
-| <strong>환경 설정 (자동저장 · 이미지 · AI)…</strong> | <code class="language-plaintext highlighter-rouge">⌘,</code> | 자동저장 주기, <code class="language-plaintext highlighter-rouge">./img/</code> 경로 방식, AI API 키(암호화) 설정 |
-| <strong>30일 무료 체험 / 구독 관리…</strong> | — | 30일 무료 체험 시작, Mac · iPad · iPhone 통합 구독 관리 및 이전 구매 복원 |</p>
+<h3 id="앱--설정-메뉴">앱 · 설정 메뉴</h3>
+<ul>
+  <li><strong>환경 설정 (<code class="language-plaintext highlighter-rouge">⌘,</code> / <code class="language-plaintext highlighter-rouge">⚙️ 설정</code>)</strong>: 자동저장, 4종 테마·글꼴, 스타일러스 팜 리젝션, OS 네이티브 암호화 AI API 키를 설정합니다.</li>
+  <li><strong>90일 무료 체험 / 구독 관리</strong>: App Store · Microsoft Store · Google Play 구독 상태 확인, 신청, 이전 구매 복원을 수행합니다.</li>
+</ul>
 
-<h3 id="파일-file"><code class="language-plaintext highlighter-rouge">파일</code> (File)</h3>
-<p>| 메뉴 항목 | 단축키 | 설명 |
-|—|—|—|
-| <strong>새 마크다운 문서</strong> | <code class="language-plaintext highlighter-rouge">⌘N</code> | 빈 마크다운 문서 생성 |
-| <strong>파일 열기…</strong> | <code class="language-plaintext highlighter-rouge">⌘O</code> | 단독 <code class="language-plaintext highlighter-rouge">.md</code> 파일 열기 |
-| <strong>작업 영역에 폴더 추가…</strong> | <code class="language-plaintext highlighter-rouge">⇧⌘O</code> | 사이드바 탐색기에 프로젝트 폴더 무제한 등록 |
-| <strong>작업 영역 관리</strong> | — | 등록된 작업 영역 전환, 현재 작업 영역 제거, 모든 작업 영역 닫기 |
-| <strong>저장 / 다른 이름으로 저장…</strong> | <code class="language-plaintext highlighter-rouge">⌘S</code> / <code class="language-plaintext highlighter-rouge">⇧⌘S</code> | 현재 문서 저장 또는 새 경로에 저장 |
-| <strong>디스크에서 다시읽기</strong> | <code class="language-plaintext highlighter-rouge">⇧⌘R</code> | VS Code 등 외부 편집기에서 바뀐 최신 파일 내용 안전 반영 |
-| <strong>내보내기</strong> | <code class="language-plaintext highlighter-rouge">⇧⌘M</code> / <code class="language-plaintext highlighter-rouge">⇧⌘E</code> / <code class="language-plaintext highlighter-rouge">⇧⌘P</code> | 결합 <code class="language-plaintext highlighter-rouge">.md</code>, GitHub 호환 <code class="language-plaintext highlighter-rouge">.md</code>, HTML, PDF 4종 내보내기 |</p>
+<h3 id="파일-file-메뉴"><code class="language-plaintext highlighter-rouge">파일</code> (File) 메뉴</h3>
+<ul>
+  <li><strong>새 마크다운 문서 (<code class="language-plaintext highlighter-rouge">⌘N</code> / <code class="language-plaintext highlighter-rouge">Ctrl+N</code>)</strong>: 빈 마크다운 문서를 생성합니다.</li>
+  <li><strong>파일 열기 (<code class="language-plaintext highlighter-rouge">⌘O</code> / <code class="language-plaintext highlighter-rouge">Ctrl+O</code>)</strong>: 로컬 디스크의 단독 <code class="language-plaintext highlighter-rouge">.md</code> 파일을 바로 엽니다.</li>
+  <li><strong>작업 영역에 폴더 추가 (<code class="language-plaintext highlighter-rouge">⇧⌘O</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+O</code>)</strong>: 사이드바 탐색기에 로컬·클라우드 폴더를 무제한 등록합니다.</li>
+  <li><strong>저장 / 다른 이름으로 저장 (<code class="language-plaintext highlighter-rouge">⌘S</code>·<code class="language-plaintext highlighter-rouge">⇧⌘S</code> / <code class="language-plaintext highlighter-rouge">Ctrl+S</code>·<code class="language-plaintext highlighter-rouge">Ctrl+Shift+S</code>)</strong>: 현재 문서를 저장하거나 새 경로에 복제 저장합니다.</li>
+  <li><strong>디스크에서 다시읽기 (<code class="language-plaintext highlighter-rouge">⇧⌘R</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+R</code>)</strong>: VS Code·클라우드 동기화·Git Pull 등 외부 변경 사항을 안전하게 반영합니다.</li>
+  <li><strong>내보내기 (Export)</strong>: PDF(<code class="language-plaintext highlighter-rouge">⇧⌘P</code>), 단독 HTML(<code class="language-plaintext highlighter-rouge">⇧⌘E</code>), GitHub 호환 <code class="language-plaintext highlighter-rouge">.md</code> (및 macOS 결합 <code class="language-plaintext highlighter-rouge">.md</code> <code class="language-plaintext highlighter-rouge">⇧⌘M</code>)를 영구 무료로 내보냅니다.</li>
+</ul>
 
-<h3 id="편집-edit"><code class="language-plaintext highlighter-rouge">편집</code> (Edit)</h3>
-<p>| 메뉴 항목 | 단축키 | 설명 |
-|—|—|—|
-| <strong>실행 취소 / 다시 실행</strong> | <code class="language-plaintext highlighter-rouge">⌘Z</code> / <code class="language-plaintext highlighter-rouge">⇧⌘Z</code> | Preview·Code·분할 통합 최대 150단계 실행 취소 (판서 모드에서는 판서 획 단위 자동 전환) |</p>
+<h3 id="편집--서식-edit--format-메뉴"><code class="language-plaintext highlighter-rouge">편집</code> · <code class="language-plaintext highlighter-rouge">서식</code> (Edit &amp; Format) 메뉴</h3>
+<ul>
+  <li><strong>실행 취소 / 다시 실행 (<code class="language-plaintext highlighter-rouge">⌘Z</code>·<code class="language-plaintext highlighter-rouge">⇧⌘Z</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Z</code>·<code class="language-plaintext highlighter-rouge">Ctrl+Y</code>)</strong>: Preview·Code·분할 통합 실행 취소(판서 모드에서는 판서 획 단위로 자동 전환).</li>
+  <li><strong>텍스트 강조</strong>: 굵게(<code class="language-plaintext highlighter-rouge">⌘B</code>/<code class="language-plaintext highlighter-rouge">Ctrl+B</code>), 기울임(<code class="language-plaintext highlighter-rouge">⌘I</code>/<code class="language-plaintext highlighter-rouge">Ctrl+I</code>), 취소선(<code class="language-plaintext highlighter-rouge">⇧⌘X</code>), 인라인 코드(<code class="language-plaintext highlighter-rouge">⌘E</code>/<code class="language-plaintext highlighter-rouge">Ctrl+E</code>).</li>
+  <li><strong>제목 1 ~ 제목 6</strong>: <code class="language-plaintext highlighter-rouge">⌘1</code>~<code class="language-plaintext highlighter-rouge">⌘6</code> (Mac) / <code class="language-plaintext highlighter-rouge">Ctrl+1</code>~<code class="language-plaintext highlighter-rouge">Ctrl+6</code> (Windows Preview).</li>
+  <li><strong>요소 삽입</strong>: 링크(<code class="language-plaintext highlighter-rouge">⌘K</code>), 이미지(<code class="language-plaintext highlighter-rouge">⇧⌘I</code>), 코드 블록(<code class="language-plaintext highlighter-rouge">⌥⌘K</code>), 표, 체크리스트, 수식 블록(<code class="language-plaintext highlighter-rouge">$$</code>).</li>
+  <li><strong>Markdown2 다단 레이아웃 / 5종 콜아웃</strong>: 2~4단 레이아웃(<code class="language-plaintext highlighter-rouge">:::columns</code>)과 5종 콜아웃(<code class="language-plaintext highlighter-rouge">note</code>, <code class="language-plaintext highlighter-rouge">tip</code>, <code class="language-plaintext highlighter-rouge">info/important</code>, <code class="language-plaintext highlighter-rouge">warning</code>, <code class="language-plaintext highlighter-rouge">danger/caution</code>)을 즉시 삽입합니다.</li>
+  <li><strong>문서 분할 및 결합 (<code class="language-plaintext highlighter-rouge">⌥⌘E</code> · macOS)</strong>: 하위 파일 삽입, 선택 블록 분리, 제목(<code class="language-plaintext highlighter-rouge">##</code>) 자동 분할, 일괄 본문 결합을 제공합니다.</li>
+</ul>
 
-<h3 id="서식-format"><code class="language-plaintext highlighter-rouge">서식</code> (Format)</h3>
-<p>| 메뉴 항목 | 단축키 | 설명 |
-|—|—|—|
-| <strong>텍스트 강조</strong> | <code class="language-plaintext highlighter-rouge">⌘B</code>, <code class="language-plaintext highlighter-rouge">⌘I</code>, <code class="language-plaintext highlighter-rouge">⇧⌘X</code>, <code class="language-plaintext highlighter-rouge">⌘E</code> | 굵게, 기울임, 취소선, 인라인 코드 |
-| <strong>제목 1 ~ 제목 6 (<code class="language-plaintext highlighter-rouge">#</code> ~ <code class="language-plaintext highlighter-rouge">######</code>)</strong> | <code class="language-plaintext highlighter-rouge">⌘1</code> ~ <code class="language-plaintext highlighter-rouge">⌘6</code> | 현재 줄의 제목 레벨 지정 |
-| <strong>요소 삽입</strong> | <code class="language-plaintext highlighter-rouge">⌘K</code>, <code class="language-plaintext highlighter-rouge">⇧⌘I</code>, <code class="language-plaintext highlighter-rouge">⌥⌘K</code> | 링크, 이미지(<code class="language-plaintext highlighter-rouge">./img/</code>), 코드 블록, 표, 체크리스트, 수식 블록(<code class="language-plaintext highlighter-rouge">$$</code>) |
-| <strong>Markdown2 다단 레이아웃 / 콜아웃</strong> | — | 2단(1:1), 이미지+설명(4:6), 구분선 비교, 3단 카드, 4종 콜아웃 즉시 삽입 |
-| <strong>문서 분할 및 결합 (<code class="language-plaintext highlighter-rouge">![제목](./파일.md)</code>)</strong> | <code class="language-plaintext highlighter-rouge">⌥⌘E</code> | 하위 파일 삽입, 선택 블록 분리, 제목(<code class="language-plaintext highlighter-rouge">##</code>) 자동 분할, 일괄 본문 결합 |</p>
-
-<h3 id="보기-view"><code class="language-plaintext highlighter-rouge">보기</code> (View)</h3>
-<p>| 메뉴 항목 | 단축키 | 설명 |
-|—|—|—|
-| <strong>찾기 및 바꾸기 / 프로젝트 전체 검색</strong> | <code class="language-plaintext highlighter-rouge">⌘F</code> / <code class="language-plaintext highlighter-rouge">⇧⌘F</code> | 현재 문서 찾기·치환 및 작업 영역 전체 마크다운 통합 검색 |
-| <strong>Preview / Code / 분할 모드</strong> | <code class="language-plaintext highlighter-rouge">⌥⌘1</code> / <code class="language-plaintext highlighter-rouge">⌥⌘2</code> / <code class="language-plaintext highlighter-rouge">⌥⌘3</code> | 보기 모드 전환 (<code class="language-plaintext highlighter-rouge">⌘/</code>로 Preview ↔ Code 빠른 전환) |
-| <strong>라인 번호 및 접기/펼치기 거터</strong> | <code class="language-plaintext highlighter-rouge">⌥⌘L</code> | 줄 번호 표시 및 제목·코드 블록·Frontmatter 접기/펼치기 |
-| <strong>강의 판서 모드 / 판서 레이어 표시</strong> | <code class="language-plaintext highlighter-rouge">⌥⌘D</code> / <code class="language-plaintext highlighter-rouge">⌥⌘H</code> | 문서 위 판서 시작/종료 및 판서 레이어 임시 숨김/표시 |
-| <strong>사이드바 및 패널 토글</strong> | <code class="language-plaintext highlighter-rouge">⌥⌘S</code>, <code class="language-plaintext highlighter-rouge">⌃⌘1</code>~<code class="language-plaintext highlighter-rouge">3</code>, <code class="language-plaintext highlighter-rouge">⌥⌘A</code> | 사이드바 전체, 파일 탐색기, 목차 트리, Git 패널, AI 패널 표시/숨김 |
-| <strong>화면 확대 / 축소 / 100% 초기화</strong> | <code class="language-plaintext highlighter-rouge">⌘+</code> / <code class="language-plaintext highlighter-rouge">⌘-</code> / <code class="language-plaintext highlighter-rouge">⌘0</code> | 본문 및 이미지 뷰어 배율 조절 |
-| <strong>포커스 모드 / 타자기 모드 / 테마 선택</strong> | <code class="language-plaintext highlighter-rouge">⌥⌘F</code> / <code class="language-plaintext highlighter-rouge">⇧⌘T</code> | 집중 작성 도구 및 4종 에디토리얼 테마 전환 |</p>
+<h3 id="보기-view-메뉴"><code class="language-plaintext highlighter-rouge">보기</code> (View) 메뉴</h3>
+<ul>
+  <li><strong>찾기 및 바꾸기 / 전체 검색</strong>: 현재 문서 검색(<code class="language-plaintext highlighter-rouge">⌘F</code> / <code class="language-plaintext highlighter-rouge">Ctrl+F</code>) 및 macOS 작업 영역 전체 검색(<code class="language-plaintext highlighter-rouge">⇧⌘F</code>).</li>
+  <li><strong>보기 모드 전환</strong>: Preview(<code class="language-plaintext highlighter-rouge">⌥⌘1</code>/<code class="language-plaintext highlighter-rouge">Ctrl+Alt+1</code>) · Code(<code class="language-plaintext highlighter-rouge">⌥⌘2</code>/<code class="language-plaintext highlighter-rouge">Ctrl+Alt+2</code>) · 분할(<code class="language-plaintext highlighter-rouge">⌥⌘3</code>/<code class="language-plaintext highlighter-rouge">Ctrl+Alt+3</code>), 빠른 전환(<code class="language-plaintext highlighter-rouge">⌘/</code> / <code class="language-plaintext highlighter-rouge">Ctrl+/</code>).</li>
+  <li><strong>수정 잠금 / 해제 (<code class="language-plaintext highlighter-rouge">Ctrl+L</code>)</strong>: 문서 열람 중 오입력 방지를 위한 읽기 전용 잠금을 전환합니다.</li>
+  <li><strong>라인 번호 &amp; 강의 판서</strong>: 줄번호 거터(<code class="language-plaintext highlighter-rouge">⌥⌘L</code> · macOS 접기 지원), 판서 모드(<code class="language-plaintext highlighter-rouge">⌥⌘D</code> / <code class="language-plaintext highlighter-rouge">Ctrl+D</code>), 판서 레이어 표시(<code class="language-plaintext highlighter-rouge">⌥⌘H</code>).</li>
+  <li><strong>사이드바 드로어 &amp; 집중 도구</strong>: 탐색기(<code class="language-plaintext highlighter-rouge">⌃⌘1</code>/<code class="language-plaintext highlighter-rouge">Ctrl+Shift+1</code>) · 목차(<code class="language-plaintext highlighter-rouge">⌃⌘2</code>/<code class="language-plaintext highlighter-rouge">Ctrl+Shift+2</code>) · Git(<code class="language-plaintext highlighter-rouge">⌃⌘3</code>/<code class="language-plaintext highlighter-rouge">Ctrl+Shift+3</code>) · AI(<code class="language-plaintext highlighter-rouge">⌥⌘A</code>/<code class="language-plaintext highlighter-rouge">Ctrl+Shift+A</code>), 포커스(<code class="language-plaintext highlighter-rouge">⌥⌘F</code>/<code class="language-plaintext highlighter-rouge">Ctrl+Alt+F</code>), 타자기(<code class="language-plaintext highlighter-rouge">⇧⌘T</code>/<code class="language-plaintext highlighter-rouge">Ctrl+Shift+T</code>), 4종 테마.</li>
+</ul>
 
 <hr />
 
-<h2 id="2-6개-화면-영역-구성">2. 6개 화면 영역 구성</h2>
+<h2 id="2-데스크톱-6개-화면-영역-macos--windows">2. 데스크톱 6개 화면 영역 (macOS · Windows)</h2>
 
-<table>
-  <thead>
-    <tr>
-      <th>영역</th>
-      <th>위치</th>
-      <th>주요 역할</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>상단 제목바</strong></td>
-      <td>창 최상단</td>
-      <td>클릭 파일명 인라인 변경, <strong><code class="language-plaintext highlighter-rouge">저장</code>(<code class="language-plaintext highlighter-rouge">⌘S</code>)</strong>, 외부 변경 감지 <strong><code class="language-plaintext highlighter-rouge">다시읽기</code>(<code class="language-plaintext highlighter-rouge">⇧⌘R</code>)</strong>, 문서 검색, AI 패널, 설정</td>
-    </tr>
-    <tr>
-      <td><strong>서식 툴바</strong></td>
-      <td>제목바 아래</td>
-      <td>실행 취소/다시 실행, 제목·서식·이미지·다단/콜아웃·문서 분할/결합 / 우측: 배율, 라인번호(<code class="language-plaintext highlighter-rouge">⌥⌘L</code>), 판서(<code class="language-plaintext highlighter-rouge">⌥⌘D</code>)</td>
-    </tr>
-    <tr>
-      <td><strong>왼쪽 미니 레일</strong></td>
-      <td>창 좌측 끝</td>
-      <td>작업 영역(<code class="language-plaintext highlighter-rouge">⌃⌘1</code>), 목차 트리(<code class="language-plaintext highlighter-rouge">⌃⌘2</code>), Git 소스 제어(<code class="language-plaintext highlighter-rouge">⌃⌘3</code>, 변경 건수 배지), 사이드바 일괄 접기(<code class="language-plaintext highlighter-rouge">⌥⌘S</code>)</td>
-    </tr>
-    <tr>
-      <td><strong>접이식 사이드바</strong></td>
-      <td>미니 레일 옆</td>
-      <td>작업 영역 탐색기 · 계층형 목차(H1~H6) · Git 소스 제어 패널 (경계선 드래그로 너비 조절)</td>
-    </tr>
-    <tr>
-      <td><strong>메인 본문 영역</strong></td>
-      <td>중앙</td>
-      <td><strong>Preview 직접 편집(기본)</strong> / <strong>Code 원문</strong> / <strong>1:1 분할 모드</strong>, 이미지 파일 클릭 시 네이티브 이미지 뷰어</td>
-    </tr>
-    <tr>
-      <td><strong>하단 상태바</strong></td>
-      <td>창 최하단</td>
-      <td>단어·글자·줄 수, 예상 읽기 시간, 자동저장 시각, 구독 상태 배지, 보기 모드, 포커스/타자기, 4종 테마</td>
-    </tr>
-  </tbody>
-</table>
+<h3 id="-상단-제목바">① 상단 제목바</h3>
+<ul>
+  <li>클릭 파일명 인라인 변경, <strong><code class="language-plaintext highlighter-rouge">저장</code></strong>, 외부 변경 감지 <strong><code class="language-plaintext highlighter-rouge">다시읽기</code></strong>, 검색, AI 패널, 설정 버튼이 배치됩니다.</li>
+</ul>
+
+<h3 id="-서식-툴바">② 서식 툴바</h3>
+<ul>
+  <li>실행 취소/다시 실행, 제목·서식·이미지·다단/콜아웃 삽입 버튼과 우측 배율·줄번호·판서 토글이 위치합니다.</li>
+</ul>
+
+<h3 id="-왼쪽-미니-레일">③ 왼쪽 미니 레일</h3>
+<ul>
+  <li>탐색기 · 목차 트리 · Git 소스 제어(변경 배지) · 수정 잠금 · 판서 · 설정 아이콘이 세로로 정렬됩니다.</li>
+</ul>
+
+<h3 id="-오버레이-애니메이션-드로어">④ 오버레이 애니메이션 드로어</h3>
+<ul>
+  <li>탐색기·목차·Git 좌측 패널과 우측 AI 패널이 부드러운 애니메이션으로 개폐되어 본문 깜빡임을 줄입니다.</li>
+</ul>
+
+<h3 id="-메인-본문-영역">⑤ 메인 본문 영역</h3>
+<ul>
+  <li><strong>Preview 직접 편집</strong> / <strong>Code 원문</strong> / <strong>1:1 분할 모드</strong>를 전환하며, macOS에서는 탐색기 이미지 클릭 시 네이티브 이미지 뷰어를 표시합니다.</li>
+</ul>
+
+<h3 id="-하단-상태바">⑥ 하단 상태바</h3>
+<ul>
+  <li><strong>수정 잠금 알약</strong>, 단어·글자·줄 수·예상 읽기 시간, 자동저장 상태, 보기 모드 전환, 포커스/타자기, 4종 테마 선택이 표시됩니다.</li>
+</ul>
+
+<hr />
+
+<h2 id="3-태블릿--폴더블--스마트폰-화면-구성-ipad--iphone--android">3. 태블릿 · 폴더블 · 스마트폰 화면 구성 (iPad · iPhone · Android)</h2>
+
+<ul>
+  <li><strong>상단 아이콘 툴바</strong>: 탐색기에서는 <code class="language-plaintext highlighter-rouge">⚙️ 설정</code>, <code class="language-plaintext highlighter-rouge">새 폴더</code>, <code class="language-plaintext highlighter-rouge">+</code>(새 문서) 아이콘으로, 문서 편집 화면에서는 <code class="language-plaintext highlighter-rouge">←</code>(태블릿은 파일명 병기), <code class="language-plaintext highlighter-rouge">미리보기 / 코드 / 분할</code> 토글, <code class="language-plaintext highlighter-rouge">🔒 잠금</code>, <code class="language-plaintext highlighter-rouge">목차</code>, <code class="language-plaintext highlighter-rouge">✏️ 판서</code>, <code class="language-plaintext highlighter-rouge">⋯ 더보기</code> 아이콘으로 직관적으로 통일되어 있습니다.</li>
+  <li><strong>적응형 2단 레이아웃</strong>: iPad, 갤럭시 Z 폴드 펼침(<code class="language-plaintext highlighter-rouge">580dp+</code>), 14인치 Android 태블릿(<code class="language-plaintext highlighter-rouge">840dp+</code>)에서는 좌측 탐색기 사이드바와 우측 실시간 미리보기가 나란히 표시되며, 접거나 스마트폰으로 전환하면 1단 화면으로 자동 전환됩니다.</li>
+  <li><strong>슬라이드 목차 &amp; 빠른 제스처</strong>: 편집 화면에서 목차 아이콘을 누르면 좌측에서 <code class="language-plaintext highlighter-rouge">H1~H6</code> 목차 드로어가 슬라이드되며, 탐색기 목록에서 <strong>왼쪽 스와이프</strong>로 새 문서 편집창을 즉시 열 수 있습니다.</li>
+</ul>
 
 <hr />
 
@@ -543,9 +682,11 @@
           <span class="fs-5 fw-bold text-dark">MarkQuill</span>
         </div>
         <p class="small text-secondary mb-3 pe-lg-4 lh-base">
-          macOS · Windows(WinUI 3) · iPad · iPhone(SwiftUI) · Android(순수 Java) 5대 플랫폼 네이티브 마크다운 편집기입니다. 설치 후 30일 무료 사용 후 연 $9.99 구독으로 Preview 직접 편집, 강의 판서(.mkink), Markdown2, 내장 Git, AI 협업을 통합 이용할 수 있습니다.
+          종속 없는 순수 .md 로컬 마크다운 문서를 가장 쉽게 관리하는 5대 플랫폼 순수 네이티브 앱(macOS · Windows WinUI 3 · iPad/iPhone SwiftUI · Android 순수 Java)입니다. 설치 후 90일 무료 사용 후 연 $9.99 구독으로 Preview 직접 편집, 강의 판서(.mkink), Markdown2, 내장 Git, BYOK AI를 통합 이용할 수 있습니다.
         </p>
         <div class="d-flex flex-wrap gap-2 mb-3">
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#LocalFirst</span>
           
           <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#MarkQuill</span>
           
@@ -665,7 +806,7 @@
             <a href="/pricing.html"
                
                class="text-secondary text-decoration-none">
-              가격 및 구독 정책 (30일 무료 · 연 $9.99)
+              가격 및 구독 정책 (90일 무료 · 연 $9.99)
             </a>
           </li>
           

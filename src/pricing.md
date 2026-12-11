@@ -1,6 +1,6 @@
 ---
 layout: home
-title: "가격 및 구독 정책 — 30일 무료 체험 · 연 $9.99 통합 구독"
+title: "가격 및 구독 정책 — 90일 무료 체험 · 연 $9.99 통합 구독"
 ---
 
 <style>
@@ -217,13 +217,13 @@ title: "가격 및 구독 정책 — 30일 무료 체험 · 연 $9.99 통합 구
 <!-- 1. PRICING HERO -->
 <section class="mq-pricing-hero text-center">
   <div class="container">
-    <div class="mq-pricing-badge mb-3">SIMPLE &amp; TRANSPARENT PRICING</div>
+    <div class="mq-pricing-badge mb-3">90-DAY UNLIMITED FREE TRIAL · SIMPLE &amp; TRANSPARENT</div>
     <h1 class="fw-bold display-5 text-white mb-3" style="letter-spacing: -0.025em;">
-      복잡한 요금제 없이, 30일 무료 후 연 $9.99
+      파격적인 90일(3개월) 무료 체험 후, 마음에 들면 연 $9.99
     </h1>
-    <p class="lead text-white-50 mx-auto mb-0" style="max-width: 700px; font-size: 1.08rem;">
-      카드 등록이나 귀찮은 체험 경고 배너 없이 설치 즉시 <strong class="text-white">30일 동안 모든 기능을 100% 개방</strong>합니다.<br class="d-none d-md-inline">
-      구독을 중단하더라도 내 문서와 판서는 영구 무료 열람·내보내기를 보장합니다.
+    <p class="lead text-white-50 mx-auto mb-0" style="max-width: 740px; font-size: 1.08rem;">
+      카드 등록이나 귀찮은 경고 배너 없이 <strong class="text-white">90일 동안 모든 기능을 충분히 사용해 보신 뒤</strong> 마음에 들 때 구독해 주세요.<br class="d-none d-md-inline">
+      무료 기간이 끝나거나 구독을 중단하더라도 <strong class="text-white">로컬에 저장된 내 문서와 판서는 언제든지 열람·내보내기</strong>를 영구 보장합니다.
     </p>
   </div>
 </section>
@@ -231,19 +231,19 @@ title: "가격 및 구독 정책 — 30일 무료 체험 · 연 $9.99 통합 구
 <!-- 2. 3-COLUMN PRICING CARDS -->
 <section class="container mq-pricing-cards-wrap">
   <div class="row g-4 align-items-stretch">
-    <!-- Card 1: 30-Day Free Trial -->
+    <!-- Card 1: 90-Day Free Trial -->
     <div class="col-lg-4">
       <div class="mq-plan-card">
         <div class="mb-2">
-          <span class="mq-pill-tag" style="background: #dcfce7; color: #15803d;">신규 설치 자동 적용</span>
+          <span class="mq-pill-tag" style="background: #dcfce7; color: #15803d;">파격 혜택 · 3개월 전 기능 개방</span>
         </div>
-        <h3 class="fw-bold text-dark h4 mb-1">30일 무료 체험</h3>
-        <p class="small text-secondary mb-3">결제 정보 없이 설치 직후 바로 시작</p>
+        <h3 class="fw-bold text-dark h4 mb-1">90일 무료 체험</h3>
+        <p class="small text-secondary mb-3">충분히 써보시고 마음에 들면 그때 구독하세요</p>
         <div class="d-flex align-items-baseline gap-2 mb-1">
           <span class="mq-price-num">$0</span>
-          <span class="mq-price-unit">/ 처음 30일간</span>
+          <span class="mq-price-unit">/ 처음 90일(3개월)</span>
         </div>
-        <div class="small text-muted mb-2">만료 시 자동 결제 없음 · 경고 배지 0건</div>
+        <div class="small text-muted mb-2">카드 등록 불필요 · 자동 결제 없음 · 경고 배지 0건</div>
 
         <ul class="mq-check-list">
           <li><span class="mq-check-icon">✓</span><span>Preview 직접 편집 · Code · 1:1 분할 모드</span></li>
@@ -292,27 +292,51 @@ title: "가격 및 구독 정책 — 30일 무료 체험 · 연 $9.99 통합 구
     <div class="col-lg-4">
       <div class="mq-plan-card">
         <div class="mb-2">
-          <span class="mq-pill-tag" style="background: #f1f5f9; color: #475569;">NO DATA LOCK-IN</span>
+          <span class="mq-pill-tag" style="background: #ecfdf5; color: #047857;">LOCAL-FIRST · NO LOCK-IN</span>
         </div>
-        <h3 class="fw-bold text-dark h4 mb-1">만료 후 읽기 전용</h3>
-        <p class="small text-secondary mb-3">구독하지 않아도 내 문서는 영구 안전 보장</p>
+        <h3 class="fw-bold text-dark h4 mb-1">만료 후에도 로컬 문서 영구 열람</h3>
+        <p class="small text-secondary mb-3">무료 기간이 끝나도 내 문서는 언제든지 볼 수 있습니다</p>
         <div class="d-flex align-items-baseline gap-2 mb-1">
           <span class="mq-price-num">$0</span>
           <span class="mq-price-unit">/ 영구 무료</span>
         </div>
-        <div class="small text-muted mb-2">원본 .md · .mkink 파일 완전 소유</div>
+        <div class="small text-muted mb-2">내 기기 순수 .md · .mkink 파일 100% 소유</div>
 
         <ul class="mq-check-list">
-          <li><span class="mq-check-icon slate">✓</span><span>기존 <code>.md</code> 문서 및 Markdown2 렌더링 열람</span></li>
-          <li><span class="mq-check-icon slate">✓</span><span>기존 <code>.mkink</code> 강의 판서 그대로 열람</span></li>
+          <li><span class="mq-check-icon slate">✓</span><span><strong>로컬에 저장된 모든 <code>.md</code> 문서를 MarkQuill에서 언제든지 열람</strong></span></li>
+          <li><span class="mq-check-icon slate">✓</span><span>기존 <code>.mkink</code> 강의 판서 · Markdown2 서식 그대로 표시</span></li>
           <li><span class="mq-check-icon slate">✓</span><span><strong>4종 내보내기(PDF · HTML · GitHub MD · 결합 MD) 영구 무료</strong></span></li>
-          <li><span class="mq-check-icon slate">✓</span><span>로컬 · iCloud · OneDrive · Google Drive 원본 파일 무제한 보관</span></li>
-          <li><span class="mq-check-icon slate">✓</span><span>언제든 다시 구독하면 즉시 편집·판서 복귀</span></li>
+          <li><span class="mq-check-icon slate">✓</span><span>앱 종속 없음 — 다른 어떤 편집기에서도 로컬 <code>.md</code> 파일 즉시 열기</span></li>
+          <li><span class="mq-check-icon slate">✓</span><span>언제든 구독을 시작하면 기존 문서 그대로 편집·판서 즉시 복귀</span></li>
         </ul>
 
         <a href="{{ '/feature.html' | relative_url }}" class="btn btn-outline-secondary rounded-pill py-2 fw-semibold">
           핵심 기능 자세히 보기
         </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.5. 90-DAY TRIAL & LOCAL OWNERSHIP PROMISE -->
+  <div class="row g-4 mt-4">
+    <div class="col-lg-6">
+      <div class="p-4 rounded-4 border h-100" style="background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%); border-color: #fde68a !important;">
+        <span class="mq-pill-tag mb-2" style="background: #fef3c7; color: #92400e;">WHY 90 DAYS FREE?</span>
+        <h3 class="h5 fw-bold text-dark mb-2">왜 90일(3개월)이나 무료로 제공하나요?</h3>
+        <p class="small text-secondary mb-0 lh-base">
+          며칠짜리 체험으로는 마크다운 문서 관리 앱이 내 작업 흐름에 정말 맞는지 판단하기 어렵습니다.
+          <strong>한 학기 강의 준비나 실제 프로젝트 전체를 MarkQuill로 충분히 경험해 보신 뒤, 진심으로 만족스러우실 때 부담 없이 연간 $9.99로 구독</strong>하실 수 있도록 90일 무경고 무료 체험을 제공합니다.
+        </p>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="p-4 rounded-4 border h-100" style="background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 100%); border-color: #a7f3d0 !important;">
+        <span class="mq-pill-tag mb-2" style="background: #dcfce7; color: #15803d;">YOUR FILES STAY YOURS FOREVER</span>
+        <h3 class="h5 fw-bold text-dark mb-2">무료 기간이 끝나도 로컬에 저장된 문서는 언제든지 볼 수 있습니다</h3>
+        <p class="small text-secondary mb-0 lh-base">
+          MarkQuill은 독자 클라우드 DB가 아닌 <strong>내 PC·스마트폰·태블릿의 순수 로컬 <code>.md</code> 파일</strong>로 문서를 관리합니다.
+          90일 체험이나 구독이 만료되어도 <strong>MarkQuill 앱 안에서 기존 문서와 강의 판서(<code>.mkink</code>)를 언제든지 열어보고 PDF·HTML·GitHub MD로 내보낼 수 있으며</strong>, 로컬 폴더의 파일은 VS Code·메모장 등 어떤 앱에서도 제약 없이 그대로 열 수 있습니다.
+        </p>
       </div>
     </div>
   </div>
@@ -385,7 +409,7 @@ title: "가격 및 구독 정책 — 30일 무료 체험 · 연 $9.99 통합 구
     <div class="text-center mb-4">
       <span class="mq-pill-tag mb-2" style="background: #e2e8f0; color: #334155;">FEATURE COMPARISON</span>
       <h2 class="fw-bold text-dark">단계별 기능 한눈에 비교하기</h2>
-      <p class="text-secondary mb-0">30일 무료 체험과 연간 구독의 기능은 100% 동일합니다.</p>
+      <p class="text-secondary mb-0">90일 무료 체험과 연간 구독의 기능은 100% 동일합니다.</p>
     </div>
 
     <div class="mq-compare-table table-responsive">
@@ -393,7 +417,7 @@ title: "가격 및 구독 정책 — 30일 무료 체험 · 연 $9.99 통합 구
         <thead>
           <tr>
             <th style="width: 34%;">기능 항목</th>
-            <th class="text-center" style="width: 22%;">30일 무료 체험</th>
+            <th class="text-center" style="width: 22%;">90일 무료 체험</th>
             <th class="text-center col-featured" style="width: 22%;">연간 통합 구독 ($9.99/년)</th>
             <th class="text-center" style="width: 22%;">만료 후 (읽기 전용)</th>
           </tr>
@@ -474,10 +498,10 @@ title: "가격 및 구독 정책 — 30일 무료 체험 · 연 $9.99 통합 구
   </div>
 
   <details class="mq-faq-item" open>
-    <summary>30일 무료 체험 기간에 기능 제한이나 자동 결제가 있나요?</summary>
+    <summary>90일 무료 체험 기간에 기능 제한이나 자동 결제가 있나요?</summary>
     <div class="mq-faq-body">
       아니요. <strong>단 하나의 기능 제한도 없으며, 결제 수단 등록이나 자동 결제도 없습니다.</strong>
-      작업 영역 무제한 연결, 강의 판서(<code>.mkink</code>), Markdown2, 내장 Git, BYOK AI, 4종 내보내기까지 30일간 아무런 경고 배너 없이 100% 체험해 보신 뒤, 계속 사용을 원하실 때만 직접 구독을 신청하시면 됩니다.
+      작업 영역 무제한 연결, 강의 판서(<code>.mkink</code>), Markdown2, 내장 Git, BYOK AI, 4종 내보내기까지 90일간 아무런 경고 배너 없이 100% 체험해 보신 뒤, 계속 사용을 원하실 때만 직접 구독을 신청하시면 됩니다.
     </div>
   </details>
 
@@ -497,15 +521,15 @@ title: "가격 및 구독 정책 — 30일 무료 체험 · 연 $9.99 통합 구
     <summary>AI 협업 기능은 별도 요금이 드나요?</summary>
     <div class="mq-faq-body">
       MarkQuill은 중계 서버나 추가 AI 요금을 받지 않는 <strong>BYOK (Bring Your Own Key)</strong> 방식입니다.
-      본인의 Google Gemini, OpenAI 또는 Custom API 키를 등록하면 Apple CryptoKit AES-256-GCM · Windows DPAPI · Android Keystore로 기기 내부에 암호화 보관되어 공급자 API와 직접 통신합니다.
+      본인의 Google Gemini, OpenAI 또는 Custom API 키를 등록하면 Apple CryptoKit AES-256-GCM · Windows DPAPI · Android 로컬 AES-256-GCM으로 기기 내부에 암호화 보관되어 공급자 API와 직접 통신합니다.
     </div>
   </details>
 
-  <details class="mq-faq-item">
-    <summary>구독을 중단하면 내 파일이 사라지거나 열지 못하게 되나요?</summary>
+  <details class="mq-faq-item" open>
+    <summary>무료 기간이 끝나거나 구독을 중단해도 로컬에 저장된 문서를 계속 볼 수 있나요?</summary>
     <div class="mq-faq-body">
-      절대 그렇지 않습니다. MarkQuill은 표준 <code>.md</code> 파일과 <code>.mkink</code> JSON 사이드카 파일을 사용자의 로컬 폴더·iCloud Drive·OneDrive·Google Drive에 직접 저장합니다.
-      구독이 끝나도 MarkQuill에서 <strong>읽기 전용 열람 및 PDF · HTML · Markdown 4종 내보내기</strong>를 영구 무료로 사용할 수 있으며, 다른 어떤 편집기에서도 <code>.md</code> 파일을 그대로 열 수 있습니다.
+      <strong>네, 언제든지 볼 수 있습니다.</strong> MarkQuill은 문서를 별도 서버나 독자 DB에 가두지 않고 사용자의 로컬 폴더·iCloud Drive·OneDrive·Google Drive에 표준 <code>.md</code> 파일과 <code>.mkink</code> 사이드카 파일로 직접 저장합니다.<br>
+      90일 무료 체험이나 구독이 끝나더라도 <strong>MarkQuill 앱 안에서 기존 문서와 판서를 읽기 전용으로 언제든지 열람하고 PDF · HTML · GitHub Markdown으로 내보내기</strong>할 수 있으며, 로컬 디스크의 원본 <code>.md</code> 파일은 다른 어떤 편집기에서도 그대로 열고 편집할 수 있습니다.
     </div>
   </details>
 </section>

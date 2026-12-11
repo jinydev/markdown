@@ -1,0 +1,125 @@
+<style>
+.mq-store-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+@media (max-width: 767.98px) {
+  .mq-store-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.mq-store-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.95rem 1.2rem;
+  border-radius: 14px;
+  background: #0f172a;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.mq-store-badge:hover {
+  transform: translateY(-3px);
+  background: #1e293b;
+  border-color: rgba(251, 191, 36, 0.55);
+  box-shadow: 0 16px 30px -12px rgba(15, 23, 42, 0.55);
+  color: #ffffff !important;
+}
+.mq-store-icon {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.mq-store-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  text-align: left;
+  min-width: 0;
+}
+.mq-store-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: #cbd5e1;
+  letter-spacing: 0.02em;
+}
+.mq-store-name {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-top: 2px;
+}
+.mq-store-sub {
+  font-size: 0.74rem;
+  color: #94a3b8;
+  margin-top: 3px;
+}
+</style>
+
+{% assign base_install_url = '/start/01-설치-및-화면구성.html' | relative_url %}
+{% if include.local_anchor == true %}
+  {% assign apple_href = '#install-apple' %}
+  {% assign windows_href = '#install-windows' %}
+  {% assign android_href = '#install-android' %}
+{% else %}
+  {% assign apple_href = base_install_url | append: '#install-apple' %}
+  {% assign windows_href = base_install_url | append: '#install-windows' %}
+  {% assign android_href = base_install_url | append: '#install-android' %}
+{% endif %}
+
+<div class="mq-store-grid my-3">
+  <!-- Apple App Store -->
+  <a href="{{ apple_href }}" class="mq-store-badge" aria-label="Apple App Store 다운로드 및 설치 안내">
+    <span class="mq-store-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="32" height="32" fill="#ffffff" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.95 1.07.08 2.17-.54 2.83-1.33z"/>
+      </svg>
+    </span>
+    <span class="mq-store-meta">
+      <span class="mq-store-eyebrow">Download on the</span>
+      <span class="mq-store-name">App Store</span>
+      <span class="mq-store-sub">macOS · iPad · iPhone 통합</span>
+    </span>
+  </a>
+
+  <!-- Microsoft Store -->
+  <a href="{{ windows_href }}" class="mq-store-badge" aria-label="Microsoft Store 다운로드 및 설치 안내">
+    <span class="mq-store-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="30" height="30" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="2" width="9.3" height="9.3" rx="1.2" fill="#F25022"/>
+        <rect x="12.7" y="2" width="9.3" height="9.3" rx="1.2" fill="#7FBA00"/>
+        <rect x="2" y="12.7" width="9.3" height="9.3" rx="1.2" fill="#00A4EF"/>
+        <rect x="12.7" y="12.7" width="9.3" height="9.3" rx="1.2" fill="#FFB900"/>
+      </svg>
+    </span>
+    <span class="mq-store-meta">
+      <span class="mq-store-eyebrow">Get it from</span>
+      <span class="mq-store-name">Microsoft Store</span>
+      <span class="mq-store-sub">Windows 10/11 · x64 · ARM64</span>
+    </span>
+  </a>
+
+  <!-- Google Play -->
+  <a href="{{ android_href }}" class="mq-store-badge" aria-label="Google Play 다운로드 및 설치 안내">
+    <span class="mq-store-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="30" height="30" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3.61 1.814L13.793 12 3.61 22.186a1.5 1.5 0 0 1-.61-1.21V3.024c0-.5.245-.942.61-1.21z" fill="#00D2FF"/>
+        <path d="M17.217 8.576L13.793 12l3.424 3.424 3.87-2.203c.727-.414.727-1.464 0-1.878l-3.87-2.767z" fill="#FFD400"/>
+        <path d="M3.61 1.814c.385-.276.9-.31 1.356-.05l12.25 6.812L13.793 12 3.61 1.814z" fill="#00F076"/>
+        <path d="M13.793 12l3.424 3.424-12.25 6.812a1.33 1.33 0 0 1-1.356-.05L13.793 12z" fill="#FF3A44"/>
+      </svg>
+    </span>
+    <span class="mq-store-meta">
+      <span class="mq-store-eyebrow">GET IT ON</span>
+      <span class="mq-store-name">Google Play</span>
+      <span class="mq-store-sub">Android 폰 · 폴더블 · 14" 태블릿</span>
+    </span>
+  </a>
+</div>

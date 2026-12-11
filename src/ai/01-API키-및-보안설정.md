@@ -1,40 +1,54 @@
 ---
-title: 1. API 키 설정 및 AES-256-GCM 보안 관리
-version: MarkQuill v1.0.2
+title: 1. API 키 설정 및 OS별 암호화 보안 관리
+version: MarkQuill v1.0.3
 ---
 
 [홈](../index.md) > [AI 협업 문서 작성](./index.md) > **1. API 키 설정 및 보안 관리**
 
-# 1. API 키 설정 및 AES-256-GCM 보안 관리
+# 1. API 키 설정 및 OS별 암호화 보안 관리
 
-MarkQuill은 중개 서버나 별도의 AI 월 구독을 강요하지 않는 **BYOK (Bring Your Own Key)** 방식입니다. 본인의 API 키를 등록하면 공급자 서버와 직접 HTTPS로 통신합니다.
+MarkQuill은 중개 서버나 별도의 AI 월 구독을 강요하지 않는 **BYOK (Bring Your Own Key)** 방식입니다. **macOS · Windows · iPad · iPhone · Android 4개 플랫폼 모두** 본인의 API 키를 로컬에 암호화 보관하고 공급자 서버와 직접 HTTPS로 통신합니다.
 
 ---
 
 ## 1. 지원하는 AI 공급자 및 기본 모델
 
-상단 설정 아이콘 또는 **`⌘,` (환경 설정)** → **AI 연동** 탭에서 원하는 공급자를 선택합니다.
+설정 화면(**macOS `⌘,`** · **Windows / iPad / iPhone / Android `⚙️ 설정`**) → **AI 연동**에서 원하는 공급자와 API 키를 등록합니다.
 
-| 공급자 | 기본 텍스트 모델 | 기본 이미지 모델 | 특징 |
-|---|---|---|---|
-| **Google Gemini API** | `gemini-2.5-flash` | `imagen-3.0-generate-002` | 빠른 응답 속도, 한국어 문서 요약·정리·번역에 우수 |
-| **OpenAI API** | `gpt-4o-mini` | `gpt-image-1` | 높은 지시 이행력, 구조화된 마크다운·표 생성에 강점 |
-| **Custom (OpenAI 호환)** | `gpt-4o-mini` (변경 가능) | `dall-e-3` (변경 가능) | OpenRouter, 사내 LLM 게이트웨이, 로컬 Ollama 등 OpenAI 호환 엔드포인트 연결 |
+### Google Gemini API
+- **기본 텍스트 모델 (전 플랫폼)**: `gemini-2.5-flash`
+- **기본 이미지 모델 (macOS 전용)**: `imagen-3.0-generate-002` *(Nano Banana 계열 `gemini-*-image` 네이티브 모델도 지원)*
+- **특징**: 빠른 응답 속도, 한국어 문서 요약·정리·번역에 우수
 
-- 텍스트 모델명과 이미지 모델명은 원하는 최신 모델 이름으로 자유롭게 변경할 수 있습니다.
-- API 키가 정상 연동되면 AI 패널(`⌥⌘A`) 상단의 열쇠 아이콘이 **초록색**으로 표시됩니다.
+### OpenAI API
+- **기본 텍스트 모델 (전 플랫폼)**: `gpt-4o-mini`
+- **기본 이미지 모델 (macOS 전용)**: `gpt-image-1`
+- **특징**: 높은 지시 이행력, 구조화된 마크다운·표 생성에 강점
 
----
-
-## 2. 2중 보안 암호화 보관 구조
-
-API 키가 Git 저장소나 일반 설정 파일에 실수로 유출되지 않도록 2단계로 보호합니다.
-
-1. **저장 위치 분리 & 소유자 전용 권한 (`0600`)**: API 키는 작업 중인 마크다운 프로젝트 폴더가 아닌, macOS 앱 전용 비공개 컨테이너 디렉터리의 `ai_config.enc` 파일(권한 `0600`)에만 보관됩니다.
-2. **CryptoKit AES-256-GCM 암호화**:
-   - 설정 저장 시 매번 무작위 Nonce와 무결성 태그를 포함해 `AES-256-GCM`으로 암호화합니다.
-   - AI 요청을 보낼 때만 메모리 안에서 복호화해 사용하고, 디스크나 로그에 평문 키를 남기지 않습니다.
+### Custom (OpenAI 호환 엔드포인트)
+- **모델 지정**: 사용자 자유 입력 (`gpt-4o-mini`, `dall-e-3` 등)
+- **특징**: OpenRouter, 사내 LLM 게이트웨이, 로컬 Ollama 등 OpenAI 호환 API 자유 연결
 
 ---
 
-[← AI 협업 개요](./index.md) | [전체 홈](../index.md) | [다음: 2. 선택 블록 AI 채팅 및 협업 →](./02-블록-AI-채팅-및-협업.md)
+## 2. 플랫폼별 로컬 암호화 보안 저장 구조
+
+API 키가 마크다운 작업 영역 폴더나 Git 저장소에 실수로 유출되지 않도록, 모든 플랫폼에서 **작업 폴더와 완전히 분리된 앱 전용 암호화 영역**에 보관합니다.
+
+### macOS
+- **Apple CryptoKit AES-256-GCM**: 앱 전용 비공개 디렉터리의 `ai_config.enc` 파일(소유자 전용 권한 `0600`)에 매 저장 시 무작위 Nonce와 무결성 태그로 암호화합니다.
+
+### iPad · iPhone
+- **Apple CryptoKit AES-256-GCM**: 앱 샌드박스 비공개 저장소에 `.completeFileProtection` 파일 보호 옵션을 적용해 암호화합니다.
+
+### Windows
+- **Windows DPAPI (`ProtectedData.Protect`)**: `DataProtectionScope.CurrentUser` 사용자 계정 바인딩 암호화를 적용해 타 Windows 계정이나 타 PC로 설정 파일을 복사해도 복호화할 수 없습니다.
+
+### Android
+- **로컬 AES-256-GCM (`AES/GCM/NoPadding`)**: 앱 비공개 `SharedPreferences` 내에 암호화 보관합니다.
+
+> 모든 플랫폼에서 API 요청을 보낼 때만 메모리 안에서 잠시 복호화해 사용하며, 개발사 서버로 API 키나 문서 내용을 절대 전송하지 않습니다.
+
+---
+
+[← AI 협업 개요](./index.md) | [전체 홈](../index.md) | [다음: 2. AI 채팅 및 협업 →](./02-블록-AI-채팅-및-협업.md)

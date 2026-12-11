@@ -7,21 +7,21 @@
   <link rel="icon" type="image/png" href="/assets/img/markquill_icon.png">
 
   <!-- Begin Jekyll SEO tag v2.9.0 -->
-<title>MarkQuill 특화 판서 기능 (.mkink) | MarkQuill — Native Markdown Editor for macOS</title>
+<title>MarkQuill 특화 판서 기능 (.mkink) | MarkQuill — 5대 플랫폼 순수 네이티브 로컬 마크다운 앱</title>
 <meta name="generator" content="Jekyll v4.4.1" />
 <meta property="og:title" content="MarkQuill 특화 판서 기능 (.mkink)" />
 <meta name="author" content="JinyDev" />
 <meta property="og:locale" content="ko" />
-<meta name="description" content="Preview 직접 편집, 스크롤 연동 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git을 하나로 통합한 macOS 네이티브 마크다운 편집기 공식 가이드" />
-<meta name="twitter:description" property="og:description" content="Preview 직접 편집, 스크롤 연동 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git을 하나로 통합한 macOS 네이티브 마크다운 편집기 공식 가이드" />
+<meta name="description" content="macOS · Windows · iPad · iPhone · Android 순수 네이티브 로컬 마크다운 문서 관리·편집기. 종속 없는 순수 .md 파일 관리, Preview 직접 편집, 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git·BYOK AI 공식 가이드" />
+<meta name="twitter:description" property="og:description" content="macOS · Windows · iPad · iPhone · Android 순수 네이티브 로컬 마크다운 문서 관리·편집기. 종속 없는 순수 .md 파일 관리, Preview 직접 편집, 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git·BYOK AI 공식 가이드" />
 <link rel="canonical" href="https://markdown.jiny.dev/annotation/" />
 <meta property="og:url" content="https://markdown.jiny.dev/annotation/" />
-<meta property="og:site_name" content="MarkQuill — Native Markdown Editor for macOS" />
+<meta property="og:site_name" content="MarkQuill — 5대 플랫폼 순수 네이티브 로컬 마크다운 앱" />
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="MarkQuill 특화 판서 기능 (.mkink)" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Preview 직접 편집, 스크롤 연동 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git을 하나로 통합한 macOS 네이티브 마크다운 편집기 공식 가이드","headline":"MarkQuill 특화 판서 기능 (.mkink)","url":"https://markdown.jiny.dev/annotation/"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"macOS · Windows · iPad · iPhone · Android 순수 네이티브 로컬 마크다운 문서 관리·편집기. 종속 없는 순수 .md 파일 관리, Preview 직접 편집, 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git·BYOK AI 공식 가이드","headline":"MarkQuill 특화 판서 기능 (.mkink)","url":"https://markdown.jiny.dev/annotation/"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -61,6 +61,71 @@
     .bd-navbar .nav-link.active {
       color: #ffffff !important;
       font-weight: 700;
+    }
+
+    /* Language Switcher (Right Navbar) */
+    .mq-lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .mq-lang-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.2rem;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+      opacity: 0.65;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .mq-lang-btn:hover {
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+
+    .mq-lang-btn.is-active {
+      opacity: 1;
+    }
+
+    .mq-lang-btn:focus-visible {
+      outline: 2px solid var(--mq-gold);
+      outline-offset: 3px;
+      opacity: 1;
+    }
+
+    .mq-lang-flag {
+      display: block;
+      inline-size: 24px;
+      block-size: 16px;
+      border-radius: 0;
+      flex: none;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mq-lang-btn {
+        transition: none;
+      }
+      .mq-lang-btn:hover {
+        transform: none;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .mq-lang-btn.is-active {
+        outline: 2px solid Highlight;
+      }
     }
 
     blockquote {
@@ -165,7 +230,7 @@
   <script>
     MathJax = {
       tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        inlineMath: [['\\(', '\\)']],
         displayMath: [['$$', '$$'], ['\\[', '\\]']]
       },
       svg: {
@@ -272,21 +337,104 @@
 
           <hr class="d-lg-none text-white-50">
 
-          <ul class="navbar-nav flex-row flex-wrap ms-md-auto align-items-lg-center">
-            <li class="nav-item col-6 col-lg-auto">
-              <a class="nav-link py-2 px-0 px-lg-2" href="https://github.com/jinydev/markquill_for_mac" target="_blank"
-                rel="noopener">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="navbar-nav-svg"
-                  viewBox="0 0 512 499.36" role="img">
-                  <title>GitHub</title>
-                  <path fill="currentColor" fill-rule="evenodd"
-                    d="M256 0C114.64 0 0 114.61 0 256c0 113.09 73.34 209 175.08 242.9 12.8 2.35 17.47-5.56 17.47-12.34 0-6.08-.22-22.18-.35-43.54-71.2 15.49-86.2-34.34-86.2-34.34-11.64-29.57-28.42-37.45-28.42-37.45-23.27-15.84 1.73-15.55 1.73-15.55 25.69 1.81 39.21 26.38 39.21 26.38 22.84 39.12 59.92 27.82 74.5 21.27 2.33-16.54 8.94-27.82 16.25-34.22-56.84-6.43-116.6-28.43-116.6-126.49 0-27.95 10-50.8 26.35-68.69-2.63-6.48-11.42-32.5 2.51-67.75 0 0 21.49-6.88 70.4 26.24a242.65 242.65 0 0 1 128.18 0c48.87-33.13 70.33-26.24 70.33-26.24 14 35.25 5.18 61.27 2.55 67.75 16.41 17.9 26.31 40.75 26.31 68.69 0 98.35-59.85 120-116.88 126.32 9.19 7.9 17.38 23.53 17.38 47.41 0 34.22-.31 61.83-.31 70.23 0 6.85 4.61 14.81 17.6 12.31C438.72 464.97 512 369.08 512 256.02 512 114.62 397.37 0 256 0z">
-                  </path>
+          <div class="d-flex align-items-center ms-lg-auto mt-2 mt-lg-0">
+            <div class="mq-lang-switcher" role="group" aria-label="언어 선택">
+              <!-- 한국어 (현재 기본 언어) -->
+              <button type="button" class="mq-lang-btn is-active" data-lang="ko" aria-label="한국어 (현재 언어)" aria-pressed="true" title="한국어">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <!-- Taegeuk (official 33.69° diagonal construction) -->
+                  <g transform="translate(12 8) rotate(33.69)">
+                    <circle r="3.8" fill="#cd2e3a"/>
+                    <path d="M -3.8,0 A 3.8,3.8 0 0 0 3.8,0 Z" fill="#0047a0"/>
+                    <circle cx="1.9" cy="0" r="1.9" fill="#0047a0"/>
+                    <circle cx="-1.9" cy="0" r="1.9" fill="#cd2e3a"/>
+                  </g>
+                  <!-- 4 Trigrams (perpendicular to the two diagonals) -->
+                  <g stroke="#111827" stroke-width="0.78" stroke-linecap="butt">
+                    <!-- Top-left: Geon (3 solid) -->
+                    <g transform="translate(5.2 3.8) rotate(-56.31)">
+                      <line x1="-2.1" y1="-1.2" x2="2.1" y2="-1.2"/>
+                      <line x1="-2.1" y1="0" x2="2.1" y2="0"/>
+                      <line x1="-2.1" y1="1.2" x2="2.1" y2="1.2"/>
+                    </g>
+                    <!-- Bottom-right: Gon (3 broken) -->
+                    <g transform="translate(18.8 12.2) rotate(-56.31)">
+                      <line x1="-2.1" y1="-1.2" x2="-0.3" y2="-1.2"/>
+                      <line x1="0.3" y1="-1.2" x2="2.1" y2="-1.2"/>
+                      <line x1="-2.1" y1="0" x2="-0.3" y2="0"/>
+                      <line x1="0.3" y1="0" x2="2.1" y2="0"/>
+                      <line x1="-2.1" y1="1.2" x2="-0.3" y2="1.2"/>
+                      <line x1="0.3" y1="1.2" x2="2.1" y2="1.2"/>
+                    </g>
+                    <!-- Top-right: Gam (broken-solid-broken) -->
+                    <g transform="translate(18.8 3.8) rotate(56.31)">
+                      <line x1="-2.1" y1="-1.2" x2="-0.3" y2="-1.2"/>
+                      <line x1="0.3" y1="-1.2" x2="2.1" y2="-1.2"/>
+                      <line x1="-2.1" y1="0" x2="2.1" y2="0"/>
+                      <line x1="-2.1" y1="1.2" x2="-0.3" y2="1.2"/>
+                      <line x1="0.3" y1="1.2" x2="2.1" y2="1.2"/>
+                    </g>
+                    <!-- Bottom-left: Ri (solid-broken-solid) -->
+                    <g transform="translate(5.2 12.2) rotate(56.31)">
+                      <line x1="-2.1" y1="-1.2" x2="2.1" y2="-1.2"/>
+                      <line x1="-2.1" y1="0" x2="-0.3" y2="0"/>
+                      <line x1="0.3" y1="0" x2="2.1" y2="0"/>
+                      <line x1="-2.1" y1="1.2" x2="2.1" y2="1.2"/>
+                    </g>
+                  </g>
                 </svg>
-                <span class="ms-1 small">GitHub</span>
-              </a>
-            </li>
-          </ul>
+                <span class="d-lg-none">한국어</span>
+              </button>
+
+              <!-- 영어 (준비 중) -->
+              <button type="button" class="mq-lang-btn" data-lang="en" aria-label="English (준비 중)" aria-pressed="false" title="English (준비 중)">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <g fill="#b22234">
+                    <rect y="0" width="24" height="1.23"/>
+                    <rect y="2.46" width="24" height="1.23"/>
+                    <rect y="4.92" width="24" height="1.23"/>
+                    <rect y="7.38" width="24" height="1.23"/>
+                    <rect y="9.85" width="24" height="1.23"/>
+                    <rect y="12.31" width="24" height="1.23"/>
+                    <rect y="14.77" width="24" height="1.23"/>
+                  </g>
+                  <rect width="10.4" height="8.62" fill="#3c3b6e"/>
+                  <g fill="#ffffff">
+                    <circle cx="1.9" cy="1.7" r="0.55"/>
+                    <circle cx="4.1" cy="1.7" r="0.55"/>
+                    <circle cx="6.3" cy="1.7" r="0.55"/>
+                    <circle cx="8.5" cy="1.7" r="0.55"/>
+                    <circle cx="3.0" cy="3.2" r="0.55"/>
+                    <circle cx="5.2" cy="3.2" r="0.55"/>
+                    <circle cx="7.4" cy="3.2" r="0.55"/>
+                    <circle cx="1.9" cy="4.7" r="0.55"/>
+                    <circle cx="4.1" cy="4.7" r="0.55"/>
+                    <circle cx="6.3" cy="4.7" r="0.55"/>
+                    <circle cx="8.5" cy="4.7" r="0.55"/>
+                    <circle cx="3.0" cy="6.2" r="0.55"/>
+                    <circle cx="5.2" cy="6.2" r="0.55"/>
+                    <circle cx="7.4" cy="6.2" r="0.55"/>
+                    <circle cx="1.9" cy="7.4" r="0.55"/>
+                    <circle cx="4.1" cy="7.4" r="0.55"/>
+                    <circle cx="6.3" cy="7.4" r="0.55"/>
+                    <circle cx="8.5" cy="7.4" r="0.55"/>
+                  </g>
+                </svg>
+                <span class="d-lg-none">EN</span>
+              </button>
+
+              <!-- 일본어 (준비 중) -->
+              <button type="button" class="mq-lang-btn" data-lang="ja" aria-label="日本語 (준비 중)" aria-pressed="false" title="日本語 (준비 중)">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <circle cx="12" cy="8" r="4.6" fill="#bc002d"/>
+                </svg>
+                <span class="d-lg-none">日本語</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </nav>
@@ -334,7 +482,7 @@
           
             <a href="/annotation/01-%ED%8C%90%EC%84%9C%EC%8B%9C%EC%9E%91-%EB%B0%8F-%EB%8F%84%EA%B5%AC8%EC%A2%85.html"
               class="bd-links-link d-inline-block rounded ">
-              1. 판서 시작 및 8종 벡터 도구
+              1. 판서 시작 · 도구 및 펜/터치 입력
             </a>
           
         </li>
@@ -389,80 +537,121 @@
 
 <h1 id="markquill-특화-판서-기능-mkink">MarkQuill 특화 판서 기능 (<code class="language-plaintext highlighter-rouge">.mkink</code>)</h1>
 
-<p>MarkQuill은 일반 마크다운 편집기에는 없는 <strong>문서 좌표계 연동 벡터 판서 기능</strong>을 기본 내장하고 있습니다.<br />
+<p>MarkQuill은 일반 마크다운 편집기에는 없는 <strong>문서 좌표계 연동 벡터 판서 기능</strong>을 기본 내장하고 있습니다.
 강의 녹화, 온라인 세미나, 팀 코드 리뷰, 1:1 멘토링 중에 별도의 화면 판서 앱이나 슬라이드 변환 없이 <strong>마크다운 문서 위에서 바로 필기하고 설명</strong>할 수 있습니다.</p>
 
+<div class="my-4 p-3 p-md-4 bg-white border rounded-4 shadow-sm">
+  <svg viewBox="0 0 880 186" width="100%" role="img" aria-label="MarkQuill 비파괴 강의 판서 구조: 순수 마크다운 레이어 위에 문서 좌표계 1:1 연동 .mkink 판서 레이어 결합 및 5대 플랫폼 공유" xmlns="http://www.w3.org/2000/svg" style="display:block;height:auto;">
+    <defs>
+      <marker id="inkArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+      </marker>
+    </defs>
+
+    <!-- Layer 1 -->
+    <rect x="14" y="18" width="248" height="68" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="32" y="44" font-size="13" font-weight="800" fill="#0f172a">📄 lecture.md (원본 0바이트 보존)</text>
+    <text x="32" y="66" font-size="11.5" fill="#475569">표준 마크다운 · Git diff 오염 없음</text>
+
+    <!-- Layer 2 -->
+    <rect x="14" y="100" width="248" height="68" rx="14" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5" />
+    <text x="32" y="126" font-size="13" font-weight="800" fill="#92400e">✏️ lecture.mkink (사이드카 JSON)</text>
+    <text x="32" y="148" font-size="11.5" fill="#78350f">문서 좌표 1:1 고정 · 5대 플랫폼 공용</text>
+
+    <!-- Merge Arrows -->
+    <path d="M 264 52 C 296 52, 296 93, 326 93" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#inkArr)" />
+    <path d="M 264 134 C 296 134, 296 93, 326 93" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#inkArr)" />
+
+    <!-- Center: Combined Canvas -->
+    <rect x="330" y="24" width="256" height="138" rx="16" fill="#0f172a" />
+    <text x="350" y="52" font-size="11" font-weight="700" fill="#fbbf24">SCROLL-LOCKED OVERLAY</text>
+    <text x="350" y="76" font-size="15" font-weight="800" fill="#ffffff">문서 좌표 1:1 실시간 결합</text>
+    <text x="350" y="100" font-size="11.5" fill="#cbd5e1">• 스크롤·확대해도 필기 위치 유지</text>
+    <text x="350" y="120" font-size="11.5" fill="#cbd5e1">• Apple Pencil · S-Pen · Surface Pen</text>
+    <text x="350" y="140" font-size="11.5" fill="#93c5fd">• 원클릭 표시/숨김 (⌥⌘H / 눈 아이콘)</text>
+
+    <line x1="588" y1="93" x2="626" y2="93" stroke="#2563eb" stroke-width="2" marker-end="url(#inkArr)" />
+
+    <!-- Right: Output -->
+    <rect x="630" y="24" width="236" height="138" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" />
+    <text x="650" y="52" font-size="11" font-weight="700" fill="#1d4ed8">INSTANT EXPORT &amp; SYNC</text>
+    <text x="650" y="76" font-size="15" font-weight="800" fill="#0f172a">강의 배포 · 전 기기 이어쓰기</text>
+    <text x="650" y="100" font-size="11.5" fill="#475569">• 판서 포함 복습용 PDF 출력</text>
+    <text x="650" y="120" font-size="11.5" fill="#475569">• 판서 제외 깨끗한 원본 PDF</text>
+    <text x="650" y="140" font-size="11.5" fill="#475569">• 클라우드·Git으로 타 기기 동기화</text>
+  </svg>
+</div>
+
 <hr />
 
-<h2 id="일반-화면-판서-앱과-무엇이-다른가요">일반 화면 판서 앱과 무엇이 다른가요?</h2>
+<h2 id="1-일반-화면-판서-앱과-무엇이-다른가요">1. 일반 화면 판서 앱과 무엇이 다른가요?</h2>
 
-<table>
-  <thead>
-    <tr>
-      <th>비교 항목</th>
-      <th>일반 화면 판서 앱 (오버레이 방식)</th>
-      <th>MarkQuill 내장 판서 (<code class="language-plaintext highlighter-rouge">.mkink</code>)</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>스크롤 시 동작</strong></td>
-      <td>화면 유리에 고정되어 글자를 스크롤하면 필기가 어긋남</td>
-      <td><strong>문서 좌표계에 1:1 고정</strong> — 스크롤해도 글자·코드 위치를 그대로 따라감</td>
-    </tr>
-    <tr>
-      <td><strong>화면 확대/축소</strong></td>
-      <td>배율을 바꾸면 필기 위치와 크기가 틀어짐</td>
-      <td><strong><code class="language-plaintext highlighter-rouge">⌘+</code>/<code class="language-plaintext highlighter-rouge">⌘-</code> 확대·축소와 1:1 비율 연동</strong> (선명한 벡터 SVG)</td>
-    </tr>
-    <tr>
-      <td><strong>저장 및 재사용</strong></td>
-      <td>창을 닫으면 필기가 사라지거나 스크린샷으로만 남음</td>
-      <td><strong><code class="language-plaintext highlighter-rouge">&lt;문서명&gt;.mkink</code> 사이드카 파일 자동 저장</strong> — 다음에 열어도 필기 그대로 복원</td>
-    </tr>
-    <tr>
-      <td><strong>원본 <code class="language-plaintext highlighter-rouge">.md</code> 오염 여부</strong></td>
-      <td>—</td>
-      <td><strong>원본 <code class="language-plaintext highlighter-rouge">.md</code> 파일 0바이트 수정</strong> (Git diff·Markdown 문법 전혀 오염 없음)</td>
-    </tr>
-    <tr>
-      <td><strong>배포(PDF 출력)</strong></td>
-      <td>별도 캡처 후 편집 필요</td>
-      <td><strong>판서 표시 토글(<code class="language-plaintext highlighter-rouge">⌥⌘H</code>) 후 <code class="language-plaintext highlighter-rouge">⇧⌘P</code></strong> 한 번으로 판서 포함/제외 PDF 즉시 출력</td>
-    </tr>
-  </tbody>
-</table>
+<h3 id="문서-좌표계-11-고정-스크롤--확대-연동">문서 좌표계 1:1 고정 (스크롤 · 확대 연동)</h3>
+<ul>
+  <li>일반 화면 판서 앱은 모니터 유리에 그리는 방식이라 글자를 스크롤하거나 확대하면 필기가 즉시 어긋납니다.</li>
+  <li>MarkQuill 판서는 <strong>문서 내부 좌표계에 고정</strong>되어 긴 문서를 위아래로 넘기거나 배율을 바꿔도 밑줄·화살표·메모가 해당 글자 위치를 그대로 따라갑니다.</li>
+</ul>
+
+<h3 id="원본-md-비파괴-저장-mkink-사이드카">원본 <code class="language-plaintext highlighter-rouge">.md</code> 비파괴 저장 (<code class="language-plaintext highlighter-rouge">.mkink</code> 사이드카)</h3>
+<ul>
+  <li>마크다운 원본 파일은 단 1바이트도 수정하지 않고 같은 폴더의 <code class="language-plaintext highlighter-rouge">&lt;문서명&gt;.mkink</code> JSON 파일에 자동 저장합니다.</li>
+  <li>다음에 문서를 다시 열거나 다른 기기에서 열어도 필기가 그대로 복원되며, 판서를 모두 지우면 <code class="language-plaintext highlighter-rouge">.mkink</code> 파일도 자동 정리됩니다.</li>
+</ul>
+
+<h3 id="판서-포함--제외-pdf-원클릭-배포">판서 포함 / 제외 PDF 원클릭 배포</h3>
+<ul>
+  <li>판서 표시 토글(<code class="language-plaintext highlighter-rouge">⌥⌘H</code> / 눈 아이콘)을 켠 채 PDF 내보내기를 실행하면 강의 복습용 PDF를, 끄고 내보내면 깨끗한 원본 PDF를 즉시 얻을 수 있습니다.</li>
+</ul>
 
 <hr />
 
-<h2 id="판서-기능-세부-가이드">판서 기능 세부 가이드</h2>
+<h2 id="2-4개-플랫폼-판서-입력--엔진-지원-현황">2. 4개 플랫폼 판서 입력 · 엔진 지원 현황</h2>
 
-<table>
-  <thead>
-    <tr>
-      <th>번호</th>
-      <th>문서</th>
-      <th>주요 내용</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>1</strong></td>
-      <td><a href="./01-판서시작-및-도구8종.html">판서 시작 및 8종 벡터 도구</a></td>
-      <td><code class="language-plaintext highlighter-rouge">⌥⌘D</code> 모드 진입, 펜·형광펜·직선·화살표·사각형·원/타원·텍스트 메모·지우개, <code class="language-plaintext highlighter-rouge">Shift</code> 스냅, 6색·4굵기</td>
-    </tr>
-    <tr>
-      <td><strong>2</strong></td>
-      <td><a href="./02-스크롤연동-및-mkink저장.html">스크롤·확대 연동 및 <code class="language-plaintext highlighter-rouge">.mkink</code> 비파괴 저장</a></td>
-      <td>문서 좌표계 고정 원리, <code class="language-plaintext highlighter-rouge">.mkink</code> 사이드카 자동 관리, 표시/숨김(<code class="language-plaintext highlighter-rouge">⌥⌘H</code>), Git 추적/제외 전략</td>
-    </tr>
-    <tr>
-      <td><strong>3</strong></td>
-      <td><a href="./03-강의활용-및-PDF내보내기.html">강의·발표 실전 활용 및 PDF 내보내기</a></td>
-      <td>라이브 강의·코드 리뷰 추천 워크플로우, 수강생 복습용 판서 포함 PDF vs 원본 PDF 출력</td>
-    </tr>
-  </tbody>
-</table>
+<h3 id="macos-d">macOS (<code class="language-plaintext highlighter-rouge">⌥⌘D</code>)</h3>
+<ul>
+  <li><strong>엔진 / 입력</strong>: SVG 벡터 오버레이 · 마우스·트랙패드 · <code class="language-plaintext highlighter-rouge">Shift</code> 각도/정비율 스냅</li>
+  <li><strong>도구</strong>: <strong>8종 전체</strong> (펜·형광펜·직선·화살표·사각형·원·텍스트 메모·지우개) · 6색 · 4단계 굵기</li>
+</ul>
+
+<h3 id="windows-ctrld">Windows (<code class="language-plaintext highlighter-rouge">Ctrl+D</code>)</h3>
+<ul>
+  <li><strong>엔진 / 입력</strong>: 고해상도 HTML5 Canvas (<code class="language-plaintext highlighter-rouge">.mkink</code> 벡터 JSON 저장) · <strong>Surface Pen / 스타일러스 팜 리젝션</strong> · 마우스 · <code class="language-plaintext highlighter-rouge">✋ 스크롤</code> 토글</li>
+  <li><strong>도구</strong>: <strong>8종 전체</strong> · 6색 · 4단계 굵기</li>
+</ul>
+
+<h3 id="ipad--iphone-펜-아이콘">iPad · iPhone (펜 아이콘)</h3>
+<ul>
+  <li><strong>엔진 / 입력</strong>: SVG 벡터 오버레이 · <strong>iPad Apple Pencil 전용 팜 리젝션</strong> / <strong>iPhone 1손가락 필기 · 2손가락 스크롤 · <code class="language-plaintext highlighter-rouge">✋</code> 이동 모드</strong></li>
+  <li><strong>도구</strong>: <strong>8종 전체</strong> · 6색 · 연속 굵기 슬라이더(<code class="language-plaintext highlighter-rouge">1.5~12.0</code>)</li>
+</ul>
+
+<h3 id="android-펜-아이콘--ctrld">Android (펜 아이콘 / <code class="language-plaintext highlighter-rouge">Ctrl+D</code>)</h3>
+<ul>
+  <li><strong>엔진 / 입력</strong>: SVG 벡터 오버레이 · <strong>S-Pen / 스타일러스 전용 팜 리젝션</strong> · 1손가락 필기 · 2손가락 스크롤 · <code class="language-plaintext highlighter-rouge">✋스크롤</code> 토글</li>
+  <li><strong>도구</strong>: <strong>6종</strong> (펜·형광펜·직선·사각형·원·지우개) · 4색</li>
+</ul>
+
+<hr />
+
+<h2 id="3-판서-기능-세부-가이드">3. 판서 기능 세부 가이드</h2>
+
+<h3 id="31-판서-시작--도구-및-펜터치-입력">3.1 판서 시작 · 도구 및 펜/터치 입력</h3>
+<ul>
+  <li>진입 단축키(<code class="language-plaintext highlighter-rouge">⌥⌘D</code> / <code class="language-plaintext highlighter-rouge">Ctrl+D</code>), Apple Pencil · S-Pen · Surface Pen 팜 리젝션, 8종 도구 및 <code class="language-plaintext highlighter-rouge">Shift</code> 스냅 팁을 안내합니다.</li>
+  <li>👉 <a href="./01-판서시작-및-도구8종.html">1. 판서 시작 · 도구 및 펜/터치 입력</a></li>
+</ul>
+
+<h3 id="32-스크롤확대-연동-및-mkink-비파괴-저장">3.2 스크롤·확대 연동 및 <code class="language-plaintext highlighter-rouge">.mkink</code> 비파괴 저장</h3>
+<ul>
+  <li>문서 좌표계 고정 원리, <code class="language-plaintext highlighter-rouge">.mkink</code> 사이드카 자동 관리, 표시/숨김 토글, 클라우드/Git 추적 전략을 다룹니다.</li>
+  <li>👉 <a href="./02-스크롤연동-및-mkink저장.html">2. 스크롤·확대 연동 및 <code class="language-plaintext highlighter-rouge">.mkink</code> 비파괴 저장</a></li>
+</ul>
+
+<h3 id="33-강의발표-실전-활용-및-pdf-내보내기">3.3 강의·발표 실전 활용 및 PDF 내보내기</h3>
+<ul>
+  <li>데스크톱·태블릿 라이브 강의 워크플로우와 판서 포함/제외 PDF 배포 가이드를 정리했습니다.</li>
+  <li>👉 <a href="./03-강의활용-및-PDF내보내기.html">3. 강의·발표 실전 활용 및 PDF 내보내기</a></li>
+</ul>
 
 <hr />
 
@@ -470,7 +659,7 @@
   <tbody>
     <tr>
       <td><a href="../">← 전체 홈</a></td>
-      <td><a href="./01-판서시작-및-도구8종.html">다음: 1. 판서 시작 및 8종 벡터 도구 →</a></td>
+      <td><a href="./01-판서시작-및-도구8종.html">다음: 1. 판서 시작 · 도구 및 펜/터치 입력 →</a></td>
     </tr>
   </tbody>
 </table>
@@ -505,9 +694,11 @@
           <span class="fs-5 fw-bold text-dark">MarkQuill</span>
         </div>
         <p class="small text-secondary mb-3 pe-lg-4 lh-base">
-          macOS · Windows(WinUI 3) · iPad · iPhone(SwiftUI) · Android(순수 Java) 5대 플랫폼 네이티브 마크다운 편집기입니다. 설치 후 30일 무료 사용 후 연 $9.99 구독으로 Preview 직접 편집, 강의 판서(.mkink), Markdown2, 내장 Git, AI 협업을 통합 이용할 수 있습니다.
+          종속 없는 순수 .md 로컬 마크다운 문서를 가장 쉽게 관리하는 5대 플랫폼 순수 네이티브 앱(macOS · Windows WinUI 3 · iPad/iPhone SwiftUI · Android 순수 Java)입니다. 설치 후 90일 무료 사용 후 연 $9.99 구독으로 Preview 직접 편집, 강의 판서(.mkink), Markdown2, 내장 Git, BYOK AI를 통합 이용할 수 있습니다.
         </p>
         <div class="d-flex flex-wrap gap-2 mb-3">
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#LocalFirst</span>
           
           <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#MarkQuill</span>
           
@@ -627,7 +818,7 @@
             <a href="/pricing.html"
                
                class="text-secondary text-decoration-none">
-              가격 및 구독 정책 (30일 무료 · 연 $9.99)
+              가격 및 구독 정책 (90일 무료 · 연 $9.99)
             </a>
           </li>
           
