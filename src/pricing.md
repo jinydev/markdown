@@ -266,7 +266,7 @@ title: "가격 및 구독 정책 — 90일 무료 체험 · 연 $9.99 통합 구
         <div class="mb-2 mt-1">
           <span class="mq-pill-tag" style="background: #fef3c7; color: #92400e;">ALL FEATURES UNLOCKED</span>
         </div>
-        <h3 class="fw-bold text-dark h4 mb-1">MarkQuill 연간 통합 구독</h3>
+        <h3 class="fw-bold text-dark h4 mb-1">JinyMark 연간 통합 구독</h3>
         <p class="small text-secondary mb-3">모든 기능 무제한 + 스토어별 전 기기 통합</p>
         <div class="d-flex align-items-baseline gap-2 mb-1">
           <span class="mq-price-num">$9.99</span>
@@ -303,7 +303,7 @@ title: "가격 및 구독 정책 — 90일 무료 체험 · 연 $9.99 통합 구
         <div class="small text-muted mb-2">내 기기 순수 .md · .mkink 파일 100% 소유</div>
 
         <ul class="mq-check-list">
-          <li><span class="mq-check-icon slate">✓</span><span><strong>로컬에 저장된 모든 <code>.md</code> 문서를 MarkQuill에서 언제든지 열람</strong></span></li>
+          <li><span class="mq-check-icon slate">✓</span><span><strong>로컬에 저장된 모든 <code>.md</code> 문서를 JinyMark에서 언제든지 열람</strong></span></li>
           <li><span class="mq-check-icon slate">✓</span><span>기존 <code>.mkink</code> 강의 판서 · Markdown2 서식 그대로 표시</span></li>
           <li><span class="mq-check-icon slate">✓</span><span><strong>4종 내보내기(PDF · HTML · GitHub MD · 결합 MD) 영구 무료</strong></span></li>
           <li><span class="mq-check-icon slate">✓</span><span>앱 종속 없음 — 다른 어떤 편집기에서도 로컬 <code>.md</code> 파일 즉시 열기</span></li>
@@ -325,7 +325,7 @@ title: "가격 및 구독 정책 — 90일 무료 체험 · 연 $9.99 통합 구
         <h3 class="h5 fw-bold text-dark mb-2">왜 90일(3개월)이나 무료로 제공하나요?</h3>
         <p class="small text-secondary mb-0 lh-base">
           며칠짜리 체험으로는 마크다운 문서 관리 앱이 내 작업 흐름에 정말 맞는지 판단하기 어렵습니다.
-          <strong>한 학기 강의 준비나 실제 프로젝트 전체를 MarkQuill로 충분히 경험해 보신 뒤, 진심으로 만족스러우실 때 부담 없이 연간 $9.99로 구독</strong>하실 수 있도록 90일 무경고 무료 체험을 제공합니다.
+          <strong>한 학기 강의 준비나 실제 프로젝트 전체를 JinyMark로 충분히 경험해 보신 뒤, 진심으로 만족스러우실 때 부담 없이 연간 $9.99로 구독</strong>하실 수 있도록 90일 무경고 무료 체험을 제공합니다.
         </p>
       </div>
     </div>
@@ -334,8 +334,8 @@ title: "가격 및 구독 정책 — 90일 무료 체험 · 연 $9.99 통합 구
         <span class="mq-pill-tag mb-2" style="background: #dcfce7; color: #15803d;">YOUR FILES STAY YOURS FOREVER</span>
         <h3 class="h5 fw-bold text-dark mb-2">무료 기간이 끝나도 로컬에 저장된 문서는 언제든지 볼 수 있습니다</h3>
         <p class="small text-secondary mb-0 lh-base">
-          MarkQuill은 독자 클라우드 DB가 아닌 <strong>내 PC·스마트폰·태블릿의 순수 로컬 <code>.md</code> 파일</strong>로 문서를 관리합니다.
-          90일 체험이나 구독이 만료되어도 <strong>MarkQuill 앱 안에서 기존 문서와 강의 판서(<code>.mkink</code>)를 언제든지 열어보고 PDF·HTML·GitHub MD로 내보낼 수 있으며</strong>, 로컬 폴더의 파일은 VS Code·메모장 등 어떤 앱에서도 제약 없이 그대로 열 수 있습니다.
+          JinyMark는 독자 클라우드 DB가 아닌 <strong>내 PC·스마트폰·태블릿의 순수 로컬 <code>.md</code> 파일</strong>로 문서를 관리합니다.
+          90일 체험이나 구독이 만료되어도 <strong>JinyMark 앱 안에서 기존 문서와 강의 판서(<code>.mkink</code>)를 언제든지 열어보고 PDF·HTML·GitHub MD로 내보낼 수 있으며</strong>, 로컬 폴더의 파일은 VS Code·메모장 등 어떤 앱에서도 제약 없이 그대로 열 수 있습니다.
         </p>
       </div>
     </div>
@@ -520,7 +520,7 @@ title: "가격 및 구독 정책 — 90일 무료 체험 · 연 $9.99 통합 구
   <details class="mq-faq-item">
     <summary>AI 협업 기능은 별도 요금이 드나요?</summary>
     <div class="mq-faq-body">
-      MarkQuill은 중계 서버나 추가 AI 요금을 받지 않는 <strong>BYOK (Bring Your Own Key)</strong> 방식입니다.
+      JinyMark는 중계 서버나 추가 AI 요금을 받지 않는 <strong>BYOK (Bring Your Own Key)</strong> 방식입니다.
       본인의 Google Gemini, OpenAI 또는 Custom API 키를 등록하면 Apple CryptoKit AES-256-GCM · Windows DPAPI · Android 로컬 AES-256-GCM으로 기기 내부에 암호화 보관되어 공급자 API와 직접 통신합니다.
     </div>
   </details>
@@ -528,8 +528,8 @@ title: "가격 및 구독 정책 — 90일 무료 체험 · 연 $9.99 통합 구
   <details class="mq-faq-item" open>
     <summary>무료 기간이 끝나거나 구독을 중단해도 로컬에 저장된 문서를 계속 볼 수 있나요?</summary>
     <div class="mq-faq-body">
-      <strong>네, 언제든지 볼 수 있습니다.</strong> MarkQuill은 문서를 별도 서버나 독자 DB에 가두지 않고 사용자의 로컬 폴더·iCloud Drive·OneDrive·Google Drive에 표준 <code>.md</code> 파일과 <code>.mkink</code> 사이드카 파일로 직접 저장합니다.<br>
-      90일 무료 체험이나 구독이 끝나더라도 <strong>MarkQuill 앱 안에서 기존 문서와 판서를 읽기 전용으로 언제든지 열람하고 PDF · HTML · GitHub Markdown으로 내보내기</strong>할 수 있으며, 로컬 디스크의 원본 <code>.md</code> 파일은 다른 어떤 편집기에서도 그대로 열고 편집할 수 있습니다.
+      <strong>네, 언제든지 볼 수 있습니다.</strong> JinyMark는 문서를 별도 서버나 독자 DB에 가두지 않고 사용자의 로컬 폴더·iCloud Drive·OneDrive·Google Drive에 표준 <code>.md</code> 파일과 <code>.mkink</code> 사이드카 파일로 직접 저장합니다.<br>
+      90일 무료 체험이나 구독이 끝나더라도 <strong>JinyMark 앱 안에서 기존 문서와 판서를 읽기 전용으로 언제든지 열람하고 PDF · HTML · GitHub Markdown으로 내보내기</strong>할 수 있으며, 로컬 디스크의 원본 <code>.md</code> 파일은 다른 어떤 편집기에서도 그대로 열고 편집할 수 있습니다.
     </div>
   </details>
 </section>

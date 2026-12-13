@@ -1,21 +1,21 @@
 ---
-title: MarkQuill 개인정보 처리방침 (Privacy Policy)
-version: MarkQuill v1.0.3
+title: JinyMark 개인정보 처리방침 (Privacy Policy)
+version: JinyMark v1.0.3
 ---
 
 [홈](./index.md) > **개인정보 처리방침**
 
-# MarkQuill 개인정보 처리방침 (Privacy Policy)
+# JinyMark 개인정보 처리방침 (Privacy Policy)
 
 *최종 업데이트: 2026년 12월 8일*
 
-JinyDev(이하 "개발자")는 **MarkQuill**(macOS, Windows, iPadOS, iOS, Android 앱 일체) 사용자의 프라이버시를 최우선으로 설계했습니다. MarkQuill은 **100% 로컬 우선(Local-First)** 아키텍처로 동작하며, 사용자의 문서나 개인정보를 수집하는 별도의 백엔드 서버를 운영하지 않습니다.
+JinyDev(이하 "개발자")는 **JinyMark**(macOS, Windows, iPadOS, iOS, Android 앱 일체) 사용자의 프라이버시를 최우선으로 설계했습니다. JinyMark는 **100% 로컬 우선(Local-First)** 아키텍처로 동작하며, 사용자의 문서나 개인정보를 수집하는 별도의 백엔드 서버를 운영하지 않습니다.
 
 ---
 
 ## 1. 수집하지 않는 정보 (Zero Tracking)
 
-MarkQuill은 다음 정보를 **수집, 저장, 추적, 제3자 판매하지 않습니다**:
+JinyMark는 다음 정보를 **수집, 저장, 추적, 제3자 판매하지 않습니다**:
 
 - 사용자가 작성하거나 열람하는 마크다운 문서(`.md`), 강의 판서(`.mkink`), 이미지 및 폴더 목록
 - 사용자 이름, 이메일, 전화번호, 위치 정보, 기기 광고 식별자(IDFA)
@@ -23,7 +23,7 @@ MarkQuill은 다음 정보를 **수집, 저장, 추적, 제3자 판매하지 않
 
 ## 2. 기기 내 보안 저장 및 암호화
 
-MarkQuill이 기능 수행을 위해 로컬에 저장하는 설정 정보는 모두 사용자의 기기 내부에만 머뭅니다.
+JinyMark가 기능 수행을 위해 로컬에 저장하는 설정 정보는 모두 사용자의 기기 내부에만 머뭅니다.
 
 1. **AI API 키 (BYOK)**: 사용자가 입력한 Google Gemini, OpenAI, Custom API 키는 Apple **CryptoKit AES-256-GCM**, Windows **DPAPI(`ProtectedData`)**, 또는 Android **Keystore AES-256-GCM**으로 암호화되어 기기 내부 보안 저장소에만 보관되며, 개발자 서버를 거치지 않고 사용자가 지정한 AI 공급자 API 엔드포인트로 직접 HTTPS 통신합니다.
 2. **Git 원격 인증 토큰 (PAT)**: 원격 저장소 Push/Pull용 Personal Access Token 역시 작업 영역 폴더 외부의 기기 로컬 저장소에 **AES-256-GCM**으로 암호화 보관되며(macOS 파일 권한 `0600`), `.git` 저장소나 문서 폴더에 평문으로 기록되지 않습니다.
@@ -47,11 +47,11 @@ MarkQuill이 기능 수행을 위해 로컬에 저장하는 설정 정보는 모
 
 ## 5. 아동의 개인정보 보호
 
-MarkQuill은 별도의 회원가입이나 개인정보 수집 절차가 없으며, 만 14세 미만 아동의 개인정보를 의도적으로 수집하지 않습니다.
+JinyMark는 별도의 회원가입이나 개인정보 수집 절차가 없으며, 만 14세 미만 아동의 개인정보를 의도적으로 수집하지 않습니다.
 
 ## 6. 방침 변경 및 문의
 
-- 본 개인정보 처리방침이 변경되는 경우 공식 웹사이트(`https://markdown.jiny.dev/privacy.html`)를 통해 공지합니다.
+- 본 개인정보 처리방침이 변경되는 경우 공식 웹사이트(`https://markdown.jiny.app/privacy.html`)를 통해 공지합니다.
 - 개인정보 관련 문의: [GitHub Issues (jinydev/markquill_for_mac)](https://github.com/jinydev/markquill_for_mac/issues)
 
 ---

@@ -1,17 +1,17 @@
 ---
-title: MarkQuill 특화 판서 기능 (.mkink)
-version: MarkQuill v1.0.3
+title: JinyMark 특화 판서 기능 (.mkink)
+version: JinyMark v1.0.3
 ---
 
 [홈](../index.md) > **판서 기능 (`.mkink`)**
 
-# MarkQuill 특화 판서 기능 (`.mkink`)
+# JinyMark 특화 판서 기능 (`.mkink`)
 
-MarkQuill은 일반 마크다운 편집기에는 없는 **문서 좌표계 연동 벡터 판서 기능**을 기본 내장하고 있습니다.
+JinyMark는 일반 마크다운 편집기에는 없는 **문서 좌표계 연동 벡터 판서 기능**을 기본 내장하고 있습니다.
 강의 녹화, 온라인 세미나, 팀 코드 리뷰, 1:1 멘토링 중에 별도의 화면 판서 앱이나 슬라이드 변환 없이 **마크다운 문서 위에서 바로 필기하고 설명**할 수 있습니다.
 
 <div class="my-4 p-3 p-md-4 bg-white border rounded-4 shadow-sm">
-  <svg viewBox="0 0 880 186" width="100%" role="img" aria-label="MarkQuill 비파괴 강의 판서 구조: 순수 마크다운 레이어 위에 문서 좌표계 1:1 연동 .mkink 판서 레이어 결합 및 5대 플랫폼 공유" xmlns="http://www.w3.org/2000/svg" style="display:block;height:auto;">
+  <svg viewBox="0 0 880 186" width="100%" role="img" aria-label="JinyMark 비파괴 강의 판서 구조: 순수 마크다운 레이어 위에 문서 좌표계 1:1 연동 .mkink 판서 레이어 결합 및 5대 플랫폼 공유" xmlns="http://www.w3.org/2000/svg" style="display:block;height:auto;">
     <defs>
       <marker id="inkArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
         <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
@@ -58,7 +58,7 @@ MarkQuill은 일반 마크다운 편집기에는 없는 **문서 좌표계 연�
 
 ### 문서 좌표계 1:1 고정 (스크롤 · 확대 연동)
 - 일반 화면 판서 앱은 모니터 유리에 그리는 방식이라 글자를 스크롤하거나 확대하면 필기가 즉시 어긋납니다.
-- MarkQuill 판서는 **문서 내부 좌표계에 고정**되어 긴 문서를 위아래로 넘기거나 배율을 바꿔도 밑줄·화살표·메모가 해당 글자 위치를 그대로 따라갑니다.
+- JinyMark 판서는 **문서 내부 좌표계에 고정**되어 긴 문서를 위아래로 넘기거나 배율을 바꿔도 밑줄·화살표·메모가 해당 글자 위치를 그대로 따라갑니다.
 
 ### 원본 `.md` 비파괴 저장 (`.mkink` 사이드카)
 - 마크다운 원본 파일은 단 1바이트도 수정하지 않고 같은 폴더의 `<문서명>.mkink` JSON 파일에 자동 저장합니다.

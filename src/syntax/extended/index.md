@@ -1,14 +1,14 @@
 ---
-title: 2. 확장 문법 (MarkQuill 고유 · Markdown2) 개요
-version: MarkQuill v1.0.3
+title: 2. 확장 문법 (JinyMark 고유 · Markdown2) 개요
+version: JinyMark v1.0.3
 compatibility: CommonMark/GFM 100% 하위 호환 + GitHub 표준 마크다운 자동 변환 지원
 ---
 
-[홈](../../index.md) > [문법](../index.md) > **확장 문법 (MarkQuill 고유 · Markdown2)**
+[홈](../../index.md) > [문법](../index.md) > **확장 문법 (JinyMark 고유 · Markdown2)**
 
-# 2. 확장 문법 (MarkQuill 고유 · Markdown2)
+# 2. 확장 문법 (JinyMark 고유 · Markdown2)
 
-**확장 문법(Markdown2)**은 일반 표준 마크다운에는 없지만, 강의 교안·기술 문서·보고서를 훨씬 풍부하고 깔끔하게 정리하기 위해 **MarkQuill이 고유하게 제공하는 확장 문법 체계**입니다.
+**확장 문법(Markdown2)**은 일반 표준 마크다운에는 없지만, 강의 교안·기술 문서·보고서를 훨씬 풍부하고 깔끔하게 정리하기 위해 **JinyMark가 고유하게 제공하는 확장 문법 체계**입니다.
 
 > **Markdown2 설계 3대 원칙**
 > 1. **표준 100% 하위 호환**: 기존 표준 마크다운 문법은 단 한 글자도 바꾸지 않고 그대로 동작합니다.
@@ -39,11 +39,11 @@ compatibility: CommonMark/GFM 100% 하위 호환 + GitHub 표준 마크다운 �
 
 ## 2. 플랫폼별 확장 문법 지원 범위
 
-### macOS · iPad · iPhone (`MarkQuillCore` 공유 엔진)
+### macOS · iPad · iPhone (`JinyMarkCore` 공유 엔진)
 - **핵심 Markdown2 전체**, **하위 문서 포함(`![제목](./sub.md)`)**, **Obsidian `|WxH` 이미지 읽기**, **GitHub 호환 내보내기(영구 무료)** 지원.
 - macOS 데스크톱에서는 **Preview 드래그 리사이즈 · 다단 플로팅 바 · 선택 블록 분리(`⌥⌘E`) · 자동 분할 · 결합 `.md` 내보내기(`⇧⌘M`)**까지 완전 지원합니다.
 
-### Windows (`MarkQuill.Core` C#)
+### Windows (`JinyMark.Core` C#)
 - **핵심 Markdown2**(`w=`, `center`, `shadow`, `rounded`, `caption=`, `:::columns`, `:::callout`, `==`, `$$`, Frontmatter), **하위 문서 포함(`![제목](./sub.md)`)** 렌더링, **GitHub 호환 내보내기(영구 무료)** 지원.
 
 ### Android (`com.markquill.app.core` 순수 Java)

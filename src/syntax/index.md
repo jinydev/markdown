@@ -1,13 +1,13 @@
 ---
-title: MarkQuill 마크다운 문법 가이드
-version: MarkQuill v1.0.3
+title: JinyMark 마크다운 문법 가이드
+version: JinyMark v1.0.3
 ---
 
 [홈](../index.md) > **문법 가이드**
 
-# MarkQuill 마크다운 문법 가이드
+# JinyMark 마크다운 문법 가이드
 
-MarkQuill의 문법 체계는 목적에 따라 크게 **2가지 줄기**로 나뉩니다.
+JinyMark의 문법 체계는 목적에 따라 크게 **2가지 줄기**로 나뉩니다.
 
 <div class="row g-4 my-3">
   <div class="col-md-6">
@@ -16,17 +16,17 @@ MarkQuill의 문법 체계는 목적에 따라 크게 **2가지 줄기**로 나�
       <h3 class="h5 fw-bold text-dark mt-1">1. 기본 문법 (Standard Markdown)</h3>
       <p class="small text-secondary mb-3">
         GitHub, Notion, 블로그, 기술 문서 등 <strong>어디서나 공통으로 사용하는 표준 마크다운(CommonMark / GFM)</strong> 문법입니다.
-        MarkQuill은 표준 문법을 빠르고 정확하게 렌더링하며, Preview 화면에서 직접 편집할 수 있습니다.
+        JinyMark는 표준 문법을 빠르고 정확하게 렌더링하며, Preview 화면에서 직접 편집할 수 있습니다.
       </p>
       <a href="./standard/" class="btn btn-sm btn-dark rounded-pill px-3">기본 문법 자세히 보기 →</a>
     </div>
   </div>
   <div class="col-md-6">
     <div class="p-4 border rounded-4 h-100" style="background: #f5f3ff;">
-      <span class="badge rounded-pill mb-2" style="background: #ede9fe; color: #5b21b6;">줄기 2 · MarkQuill 고유 확장</span>
-      <h3 class="h5 fw-bold text-dark mt-1">2. 확장 문법 (MarkQuill Markdown2)</h3>
+      <span class="badge rounded-pill mb-2" style="background: #ede9fe; color: #5b21b6;">줄기 2 · JinyMark 고유 확장</span>
+      <h3 class="h5 fw-bold text-dark mt-1">2. 확장 문법 (JinyMark Markdown2)</h3>
       <p class="small text-secondary mb-3">
-        표준 마크다운의 한계를 보완하기 위해 <strong>MarkQuill이 고유하게 제공하는 확장 문법</strong>입니다.
+        표준 마크다운의 한계를 보완하기 위해 <strong>JinyMark가 고유하게 제공하는 확장 문법</strong>입니다.
         이미지 크기·배치, 2~4단 레이아웃, 콜아웃 박스, 문서 분할·인라인 결합까지 지원하며, GitHub 호환 변환도 자동 제공합니다.
       </p>
       <a href="./extended/" class="btn btn-sm btn-primary rounded-pill px-3">확장 문법 자세히 보기 →</a>
@@ -39,7 +39,7 @@ MarkQuill의 문법 체계는 목적에 따라 크게 **2가지 줄기**로 나�
 ## 기본 문법 vs 확장 문법 구조 비교
 
 <div class="my-4 p-3 p-md-4 bg-white border rounded-4 shadow-sm">
-  <svg viewBox="0 0 880 184" width="100%" role="img" aria-label="표준 마크다운 기본 문법과 MarkQuill Markdown2 확장 문법, 그리고 GitHub 호환 내보내기 관계도" xmlns="http://www.w3.org/2000/svg" style="display:block;height:auto;">
+  <svg viewBox="0 0 880 184" width="100%" role="img" aria-label="표준 마크다운 기본 문법과 JinyMark Markdown2 확장 문법, 그리고 GitHub 호환 내보내기 관계도" xmlns="http://www.w3.org/2000/svg" style="display:block;height:auto;">
     <defs>
       <marker id="synArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
         <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
@@ -59,8 +59,8 @@ MarkQuill의 문법 체계는 목적에 따라 크게 **2가지 줄기**로 나�
 
     <!-- Center: Markdown2 -->
     <rect x="322" y="18" width="276" height="148" rx="16" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
-    <text x="342" y="46" font-size="11" font-weight="700" fill="#6d28d9">BRANCH 2 · MARKQUILL MARKDOWN2</text>
-    <text x="342" y="70" font-size="15" font-weight="800" fill="#0f172a">MarkQuill 고유 확장 문법</text>
+    <text x="342" y="46" font-size="11" font-weight="700" fill="#6d28d9">BRANCH 2 · JINYMARK MARKDOWN2</text>
+    <text x="342" y="70" font-size="15" font-weight="800" fill="#0f172a">JinyMark 고유 확장 문법</text>
     <text x="342" y="96" font-size="12" fill="#475569">• 이미지 {w=, center, shadow, caption}</text>
     <text x="342" y="116" font-size="12" fill="#475569">• :::columns 다단 · :::callout 5종</text>
     <text x="342" y="136" font-size="12" fill="#475569">• ![제목](./sub.md) 분할 · ==형광== · $$</text>
@@ -87,7 +87,7 @@ MarkQuill의 문법 체계는 목적에 따라 크게 **2가지 줄기**로 나�
 ## 줄기 1. 기본 문법 (CommonMark / GFM)
 
 ### 기본 문법 개요 및 지원 검증
-- MarkQuill 4개 플랫폼 네이티브 엔진의 표준 마크다운 지원 현황을 항목별로 정리했습니다.
+- JinyMark 4개 플랫폼 네이티브 엔진의 표준 마크다운 지원 현황을 항목별로 정리했습니다.
 - 👉 [기본 문법 개요 및 지원 현황](./standard/index.md)
 
 ### 1.1 제목 · 문단 · 텍스트 강조
@@ -108,7 +108,7 @@ MarkQuill의 문법 체계는 목적에 따라 크게 **2가지 줄기**로 나�
 
 ---
 
-## 줄기 2. 확장 문법 (MarkQuill 고유 · Markdown2)
+## 줄기 2. 확장 문법 (JinyMark 고유 · Markdown2)
 
 ### 확장 문법 개요 및 플랫폼 지원 범위
 - Markdown2 설계 3대 원칙과 macOS · Windows · iPad/iPhone · Android 플랫폼별 확장 기능 지원 범위를 안내합니다.

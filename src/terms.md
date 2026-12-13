@@ -1,15 +1,15 @@
 ---
-title: MarkQuill 이용약관 (Terms of Use)
-version: MarkQuill v1.0.3
+title: JinyMark 이용약관 (Terms of Use)
+version: JinyMark v1.0.3
 ---
 
 [홈](./index.md) > **이용약관**
 
-# MarkQuill 이용약관 (Terms of Use)
+# JinyMark 이용약관 (Terms of Use)
 
 *최종 업데이트: 2026년 12월 8일*
 
-본 약관은 JinyDev(이하 "개발자")가 제공하는 **MarkQuill** 애플리케이션(macOS, Windows, iPadOS, iOS, Android 버전 일체, 이하 "앱") 및 관련 공식 웹사이트(`markdown.jiny.dev`)의 이용 조건을 규정합니다. App Store를 통해 배포되는 앱에는 **Apple 표준 최종 사용자 사용권 계약(Apple Standard EULA)**이, Microsoft Store를 통해 배포되는 Windows 앱에는 **Microsoft Store 서비스 약관**이, Google Play를 통해 배포되는 Android 앱에는 **Google Play 서비스 약관**이 함께 적용됩니다.
+본 약관은 JinyDev(이하 "개발자")가 제공하는 **JinyMark** 애플리케이션(macOS, Windows, iPadOS, iOS, Android 버전 일체, 이하 "앱") 및 관련 공식 웹사이트(`markdown.jiny.app`)의 이용 조건을 규정합니다. App Store를 통해 배포되는 앱에는 **Apple 표준 최종 사용자 사용권 계약(Apple Standard EULA)**이, Microsoft Store를 통해 배포되는 Windows 앱에는 **Microsoft Store 서비스 약관**이, Google Play를 통해 배포되는 Android 앱에는 **Google Play 서비스 약관**이 함께 적용됩니다.
 
 - Apple 표준 EULA 원문: [https://www.apple.com/legal/internet-services/itunes/dev/stdeula/](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/)
 
@@ -17,14 +17,14 @@ version: MarkQuill v1.0.3
 
 ## 1. 서비스 개요 및 지원 기기
 
-MarkQuill은 macOS, Windows, iPadOS, iOS, Android 환경에서 마크다운(`.md`) 문서 작성, Markdown2 확장 문법 렌더링, 강의 판서(`.mkink`), 내장 Git 소스 제어, 클라우드/로컬 작업 영역 연동, BYOK AI 문서 협업 및 문서 내보내기를 제공하는 로컬 우선(Local-First) 네이티브 애플리케이션입니다.
+JinyMark는 macOS, Windows, iPadOS, iOS, Android 환경에서 마크다운(`.md`) 문서 작성, Markdown2 확장 문법 렌더링, 강의 판서(`.mkink`), 내장 Git 소스 제어, 클라우드/로컬 작업 영역 연동, BYOK AI 문서 협업 및 문서 내보내기를 제공하는 로컬 우선(Local-First) 네이티브 애플리케이션입니다.
 
 ## 2. 90일 무료 체험 및 연간 통합 구독
 
 1. **90일 무료 사용 기간**:
    - 처음 앱을 설치한 사용자는 사전 결제 정보 입력 없이 설치일로부터 **90일간** 모든 기능을 자유롭게 사용할 수 있습니다. 90일 무료 사용 기간이 종료되더라도 사용자가 직접 구독을 신청하기 전까지는 어떠한 요금도 자동 청구되지 않습니다.
 2. **구독 상품명 및 요금**:
-   - **MarkQuill 연간 통합 구독 (`com.markquill.pro.yearly`)**: **연간 $9.99** (App Store 지역·환율 및 세금 정책에 따라 현지 통화로 표시·청구됩니다.)
+   - **JinyMark 연간 통합 구독 (`com.markquill.pro.yearly`)**: **연간 $9.99** (App Store 지역·환율 및 세금 정책에 따라 현지 통화로 표시·청구됩니다.)
 3. **플랫폼별 전 기기 통합 사용**:
    - **Apple (Universal Purchase)**: 1회의 유효한 App Store 연간 구독으로 동일한 Apple ID가 로그인된 **Mac, iPad, iPhone** 모든 기기에서 전체 기능을 이용할 수 있습니다.
    - **Windows (Microsoft Store)**: 1회의 유효한 Microsoft Store 연간 구독으로 동일한 Microsoft 계정이 로그인된 **Windows 10/11 PC · 태블릿**에서 전체 기능을 이용할 수 있습니다.
@@ -41,7 +41,7 @@ MarkQuill은 macOS, Windows, iPadOS, iOS, Android 환경에서 마크다운(`.md
 
 ## 3. 사용자 콘텐츠 및 외부 API(BYOK)
 
-1. **콘텐츠 소유권**: 사용자가 MarkQuill로 작성한 모든 마크다운 문서, 판서 데이터(`.mkink`), 이미지 및 Git 저장소의 모든 권리는 전적으로 사용자에게 귀속됩니다.
+1. **콘텐츠 소유권**: 사용자가 JinyMark로 작성한 모든 마크다운 문서, 판서 데이터(`.mkink`), 이미지 및 Git 저장소의 모든 권리는 전적으로 사용자에게 귀속됩니다.
 2. **BYOK AI 서비스**: AI 협업 기능은 사용자가 직접 발급·입력한 외부 AI 공급자(Google Gemini, OpenAI, Custom OpenAI 호환 엔드포인트 등)의 API 키를 사용합니다. 외부 API 이용에 따른 요금, 한도 및 데이터 처리는 해당 AI 공급자의 약관을 따릅니다.
 3. **Git 원격 저장소**: 내장 `libgit2`를 통해 GitHub, GitLab 등 외부 원격 저장소에 Push/Pull 시 발생하는 데이터 전송은 해당 원격 플랫폼의 약관을 따릅니다.
 
@@ -52,7 +52,7 @@ MarkQuill은 macOS, Windows, iPadOS, iOS, Android 환경에서 마크다운(`.md
 
 ## 5. 약관 변경 및 문의
 
-- 본 약관이 변경될 경우 공식 웹사이트(`https://markdown.jiny.dev/terms.html`)에 최신 버전과 시행일을 게시합니다.
+- 본 약관이 변경될 경우 공식 웹사이트(`https://markdown.jiny.app/terms.html`)에 최신 버전과 시행일을 게시합니다.
 - 문의 및 지원: [GitHub Issues (jinydev/markquill_for_mac)](https://github.com/jinydev/markquill_for_mac/issues)
 
 ---

@@ -1,22 +1,22 @@
 ---
-title: MarkQuill 핵심 주요 기능 소개
-version: MarkQuill v1.0.3
+title: JinyMark 핵심 주요 기능 소개
+version: JinyMark v1.0.3
 platform: macOS 14+ · Windows 10/11 · iPadOS 17+ · iOS 17+ · Android 8.0+ (API 26+)
 ---
 
 [홈](./index.md) > **주요 기능 소개**
 
-# MarkQuill 핵심 주요 기능
+# JinyMark 핵심 주요 기능
 
-**MarkQuill**은 별도의 클라우드 DB나 독자 포맷에 문서를 가두지 않는 **로컬-퍼스트(Local-First) 네이티브 마크다운 문서 관리·편집 앱**입니다. 내 PC·스마트폰·태블릿의 순수 `.md` 폴더를 그대로 열어 100% 오프라인으로 관리하면서도, **macOS · Windows · iPad · iPhone · Android** 5대 플랫폼 순수 네이티브 환경에서 **Preview 직접 편집**, **기본 수정 잠금 보호**, **문서 스크롤 연동 강의 판서(`.mkink`)**, **Markdown2 확장 문법**을 하나로 통합했습니다. 처음 설치 후 **90일간 어떠한 경고나 제한 없이 무료로 사용**하고, 이후 **연간 $9.99** 구독으로 계속 이용할 수 있습니다.
+**JinyMark**는 별도의 클라우드 DB나 독자 포맷에 문서를 가두지 않는 **로컬-퍼스트(Local-First) 네이티브 마크다운 문서 관리·편집 앱**입니다. 내 PC·스마트폰·태블릿의 순수 `.md` 폴더를 그대로 열어 100% 오프라인으로 관리하면서도, **macOS · Windows · iPad · iPhone · Android** 5대 플랫폼 순수 네이티브 환경에서 **Preview 직접 편집**, **기본 수정 잠금 보호**, **문서 스크롤 연동 강의 판서(`.mkink`)**, **Markdown2 확장 문법**을 하나로 통합했습니다. 처음 설치 후 **90일간 어떠한 경고나 제한 없이 무료로 사용**하고, 이후 **연간 $9.99** 구독으로 계속 이용할 수 있습니다.
 
-![MarkQuill for macOS 실제 실행 화면 — Preview 직접 편집, 실시간 목차, Markdown2 콜아웃 및 2단 카드 레이아웃](./assets/img/screenshots/mac-preview-showcase.png)
+![JinyMark for macOS 실제 실행 화면 — Preview 직접 편집, 실시간 목차, Markdown2 콜아웃 및 2단 카드 레이아웃](./assets/img/screenshots/mac-preview-showcase.png)
 
 ---
 
 ## 1. 마크다운 문서를 Preview 모드에서 바로 수정 및 편집할 수 있습니다
 
-복잡한 마크다운 기호를 외우거나 왼쪽 코드와 오른쪽 미리보기를 번갈아 보며 수정할 필요가 없습니다. **MarkQuill은 앱을 여는 순간 완성된 서식이 보이는 Preview 모드가 기본**이며, 워드프로세서처럼 본문을 클릭해 바로 타이핑하고 편집할 수 있습니다.
+복잡한 마크다운 기호를 외우거나 왼쪽 코드와 오른쪽 미리보기를 번갈아 보며 수정할 필요가 없습니다. **JinyMark는 앱을 여는 순간 완성된 서식이 보이는 Preview 모드가 기본**이며, 워드프로세서처럼 본문을 클릭해 바로 타이핑하고 편집할 수 있습니다.
 
 ### 왜 편리한가요?
 - **종속 없는 로컬 마크다운 관리**: 파일 가져오기(Import)나 DB 변환 없이 내 디스크·iCloud Drive·OneDrive·Google Drive·Git 폴더의 순수 `.md` 파일을 그대로 열어 관리합니다.
@@ -34,19 +34,19 @@ platform: macOS 14+ · Windows 10/11 · iPadOS 17+ · iOS 17+ · Android 8.0+ (A
 
 강의 녹화, 온라인 세미나, 팀 코드 리뷰 중 별도의 화면 캡처나 화이트보드 앱을 켤 필요가 없습니다. 단축키 **`⌥⌘D`(Mac) / `Ctrl+D`(Windows · Android 키보드)** 또는 상단 펜 아이콘 한 번이면 현재 보고 있는 마크다운 문서 자체가 바로 판서 칠판이 됩니다.
 
-### MarkQuill 판서가 특별한 이유
+### JinyMark 판서가 특별한 이유
 - **문서 스크롤·확대와 1:1 좌표 연동**: 화면 유리에 그리는 임시 낙서가 아니라 **문서 본문 좌표계에 고정**됩니다. 긴 문서를 스크롤하거나 글자를 확대·축소해도 밑줄, 화살표, 메모가 정확히 그 문장과 코드 위치를 그대로 따라갑니다.
 - **Apple Pencil · S-Pen · Surface Pen 팜 리젝션 & 다양한 도구**: 데스크톱(macOS·Windows)과 iPad/iPhone에서는 8종 도구(펜·형광펜·직선·화살표·사각·원·메모·지우개), Android에서는 6종 도구와 `✋` 스크롤 전환·1손가락 필기/2손가락 스크롤을 지원합니다.
 - **원본 `.md` 비파괴 저장 (`.mkink`)**: 판서 데이터는 마크다운 원문을 전혀 오염시키지 않고 동일 폴더의 `<문서명>.mkink` 사이드카 파일로 자동 저장됩니다.
 - **원클릭 표시/숨김(`⌥⌘H` / 눈 아이콘) & PDF 출력 연동**: 판서 표시를 켠 채 PDF 내보내기(`⇧⌘P` / Windows `PrintToPdf` / Android `PrintManager`)를 실행하면 필기가 담긴 강의 복습 자료 PDF를 바로 배포할 수 있습니다.
 
-> 자세한 사용법: [MarkQuill 특화 판서 기능 가이드](./annotation/index.md) · [8종 벡터 도구](./annotation/01-판서시작-및-도구8종.md) · [강의 활용 및 PDF 내보내기](./annotation/03-강의활용-및-PDF내보내기.md)
+> 자세한 사용법: [JinyMark 특화 판서 기능 가이드](./annotation/index.md) · [8종 벡터 도구](./annotation/01-판서시작-및-도구8종.md) · [강의 활용 및 PDF 내보내기](./annotation/03-강의활용-및-PDF내보내기.md)
 
 ---
 
 ## 3. 확장 문법(Markdown2)을 통하여 문서를 다양하게 꾸밀 수 있습니다
 
-표준 마크다운(CommonMark / GFM)은 간결하지만 이미지 크기 조절, 좌우 나란히 배치, 강조 박스, 긴 원고 분할 등에 한계가 있습니다. MarkQuill은 **표준 마크다운과 100% 호환되는 확장 문법(Markdown2)**과 직관적인 **시각 편집 도구**를 함께 제공합니다.
+표준 마크다운(CommonMark / GFM)은 간결하지만 이미지 크기 조절, 좌우 나란히 배치, 강조 박스, 긴 원고 분할 등에 한계가 있습니다. JinyMark는 **표준 마크다운과 100% 호환되는 확장 문법(Markdown2)**과 직관적인 **시각 편집 도구**를 함께 제공합니다.
 
 ### Markdown2로 꾸밀 수 있는 요소들
 - **이미지 크기·배치·비율·캡션 조절 (`![alt](url){...}`)**:
@@ -68,7 +68,7 @@ platform: macOS 14+ · Windows 10/11 · iPadOS 17+ · iOS 17+ · Android 8.0+ (A
 
 ## 4. Mac · iPad · iPhone 하나의 구독으로 완벽한 Apple 생태계 연동
 
-MarkQuill은 Mac, iPad, iPhone이 **`MarkQuillCore` 공유 엔진**을 100% 함께 사용하며, **연간 $9.99 1회 구독(신규 90일 무료 체험)**으로 동일 Apple ID의 모든 기기에서 추가 비용 없이 사용할 수 있습니다.
+JinyMark는 Mac, iPad, iPhone이 **`JinyMarkCore` 공유 엔진**을 100% 함께 사용하며, **연간 $9.99 1회 구독(신규 90일 무료 체험)**으로 동일 Apple ID의 모든 기기에서 추가 비용 없이 사용할 수 있습니다.
 
 - **iPad (`iPadOS 17+`)**: `NavigationSplitView` 기반 문서 탐색기, **Apple Pencil 전용 판서 + 손가락 스크롤(팜 리젝션)**, Preview/Code/Split 분할 편집, Magic Keyboard 단축키 지원
 - **iPhone (`iOS 17+`)**: 한 손 탐색에 맞춘 깔끔한 모바일 탐색기, 실수 터치를 막는 **기본 수정 잠금(읽기 전용 → 원탭 잠금 해제 편집)**, **1손가락 판서 + 2손가락 스크롤** 및 `✋` 스크롤 전환 버튼
@@ -79,7 +79,7 @@ MarkQuill은 Mac, iPad, iPhone이 **`MarkQuillCore` 공유 엔진**을 100% 함�
 
 ## 5. Android 순수 Java 네이티브 에디션 (Bar · 폴더블 · 14" 태블릿)
 
-Android 버전(`MarkQuill_android`)은 Kotlin·Flutter·Electron 없이 **100% 순수 Java 네이티브(Java 17 + AndroidX + Material 3 + WebView)**로 구현해 구형 기기부터 최신 플래그십까지 빠르고 가볍게 동작합니다. Mac · iPad · iPhone과 동일한 **Markdown2 문법**과 **`.mkink` 강의 판서 포맷**을 100% 호환합니다.
+Android 버전(**JinyMark for Android**)은 Kotlin·Flutter·Electron 없이 **100% 순수 Java 네이티브(Java 17 + AndroidX + Material 3 + WebView)**로 구현해 구형 기기부터 최신 플래그십까지 빠르고 가볍게 동작합니다. Mac · iPad · iPhone과 동일한 **Markdown2 문법**과 **`.mkink` 강의 판서 포맷**을 100% 호환합니다.
 
 - **3가지 Android 폼팩터 완벽 대응**:
   1. **Bar 스마트폰 (갤럭시 노트8 등 · Android 8.0 / API 26 이상)**: API 26 완전 호환 I/O, **S-Pen 스타일러스 판서 팜 리젝션**, 1단 빠른 탐색기 및 아이콘 전용 에디터 툴바
@@ -88,13 +88,13 @@ Android 버전(`MarkQuill_android`)은 Kotlin·Flutter·Electron 없이 **100% �
 - **3개 저장 공간 작업 영역 (Android SAF)**: ① **앱 내부 기본 문서함** ② **내 기기 로컬 폴더**(`Documents` · `Download`, 앱 삭제 후에도 유지) ③ **클라우드 저장소 (Google Drive · OneDrive)** 폴더/문서 직접 연결 및 `.mkink` 동반 관리
 - **모바일 UX 통일**: 왼쪽 스와이프 빠른 새 문서 초안, 기본 수정 잠금 보호, 좌측 슬라이드 목차, 파일/폴더 이동, `PrintManager` PDF · HTML · GitHub `.md` 내보내기, Google Play 공식 인앱 구독(`com.markquill.pro.yearly`) 지원
 
-![MarkQuill for Android 14인치 태블릿 분할 편집 및 강의 판서](./assets/img/screenshots/android-tablet-split.png)
+![JinyMark for Android 14인치 태블릿 분할 편집 및 강의 판서](./assets/img/screenshots/android-tablet-split.png)
 
 ---
 
 ## 6. Windows 10/11 순수 네이티브 에디션 (WinUI 3 · Microsoft Store MSIX)
 
-Windows 버전(`MarkQuill_windows`)은 Electron이나 무거운 크로스플랫폼 런타임 없이 Microsoft의 공식 네이티브 데스크톱 스택(**WinUI 3 + Windows App SDK 1.6 + C# .NET 8 + OS 내장 Edge WebView2 + MSIX**)으로 구현했습니다. macOS · iPad · iPhone · Android 버전과 동일한 **Markdown2 문법**, **4종 에디토리얼 테마**, **`.mkink` 강의 판서 포맷**을 100% 그대로 호환합니다.
+Windows 버전(**JinyMark for Windows**)은 Electron이나 무거운 크로스플랫폼 런타임 없이 Microsoft의 공식 네이티브 데스크톱 스택(**WinUI 3 + Windows App SDK 1.6 + C# .NET 8 + OS 내장 Edge WebView2 + MSIX**)으로 구현했습니다. macOS · iPad · iPhone · Android 버전과 동일한 **Markdown2 문법**, **4종 에디토리얼 테마**, **`.mkink` 강의 판서 포맷**을 100% 그대로 호환합니다.
 
 - **Windows 11 Fluent Design & 고해상도 최적화**: 네이티브 **Mica 백드롭**, Per-Monitor V2 HiDPI 스케일링, **`x64` 및 `ARM64`**(Snapdragon X 등) 네이티브 MSIX 패키지 지원
 - **macOS와 동일한 3열 데스크톱 워크스페이스**: 좌측 미니 레일(작업 영역 탐색기 `Ctrl+Shift+1` · 실시간 목차 `Ctrl+Shift+2` · 내장 Git `Ctrl+Shift+3`), 중앙 Preview/Code/50:50 분할 편집, 우측 BYOK AI 패널(`Ctrl+Shift+A`)

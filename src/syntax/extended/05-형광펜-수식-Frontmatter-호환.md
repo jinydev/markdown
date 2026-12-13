@@ -1,6 +1,6 @@
 ---
 title: 2.5 형광펜 · LaTeX 수식 · Frontmatter · GitHub 호환 변환
-version: MarkQuill v1.0.3
+version: JinyMark v1.0.3
 ---
 
 [홈](../../index.md) > [문법](../index.md) > [확장 문법](./index.md) > **2.5 형광펜 · 수식 · Frontmatter · GitHub 호환**
@@ -12,11 +12,11 @@ version: MarkQuill v1.0.3
 문장에서 핵심 키워드나 암기 포인트를 노란 형광펜(`<mark>`)으로 강조할 때 양쪽을 `==`로 감쌉니다.
 
 ```markdown
-MarkQuill은 ==Preview 직접 편집==과 ==Markdown2 확장 문법==을 함께 제공합니다.
+JinyMark는 ==Preview 직접 편집==과 ==Markdown2 확장 문법==을 함께 제공합니다.
 ```
 
-**MarkQuill 렌더링 모습:**  
-MarkQuill은 <mark>Preview 직접 편집</mark>과 <mark>Markdown2 확장 문법</mark>을 함께 제공합니다.
+**JinyMark 렌더링 모습:**  
+JinyMark는 <mark>Preview 직접 편집</mark>과 <mark>Markdown2 확장 문법</mark>을 함께 제공합니다.
 
 ---
 
@@ -44,12 +44,12 @@ $$
 
 ## 3. YAML Frontmatter (`--- ... ---`) — ✅ 완전 지원
 
-문서 최상단 첫 줄에 `---`로 감싼 YAML 메타데이터를 작성하면, MarkQuill Preview에서는 **테두리 없는 은은한 회색 YAML 카드**로 깔끔하게 렌더링되며 라인 번호 모드(`⌥⌘L`)에서 접기/펼치기(`-`/`+`)를 지원합니다.
+문서 최상단 첫 줄에 `---`로 감싼 YAML 메타데이터를 작성하면, JinyMark Preview에서는 **테두리 없는 은은한 회색 YAML 카드**로 깔끔하게 렌더링되며 라인 번호 모드(`⌥⌘L`)에서 접기/펼치기(`-`/`+`)를 지원합니다.
 
 ```markdown
 ---
-title: MarkQuill 문서
-author: MarkQuill
+title: JinyMark 문서
+author: JinyMark
 tags: [markdown2, macos]
 ---
 ```
@@ -60,7 +60,7 @@ tags: [markdown2, macos]
 
 ## 4. GitHub 호환 표준 마크다운 자동 변환 (전 플랫폼 영구 무료)
 
-MarkQuill 고유 확장 문법으로 작성한 문서를 GitHub `README.md`, Wiki, Notion 등 외부 플랫폼에 올릴 때는 **내보내기 → GitHub 호환 표준 마크다운 (`.md`)**을 실행하세요. **macOS · Windows · iPad · iPhone · Android 4개 플랫폼 모두** 영구 무료로 지원합니다.
+JinyMark 고유 확장 문법으로 작성한 문서를 GitHub `README.md`, Wiki, Notion 등 외부 플랫폼에 올릴 때는 **내보내기 → GitHub 호환 표준 마크다운 (`.md`)**을 실행하세요. **macOS · Windows · iPad · iPhone · Android 4개 플랫폼 모두** 영구 무료로 지원합니다.
 
 ### 항목별 자동 변환 규칙
 - **확장 이미지** `![설명](./a.png){w=60% center caption="그림 1"}` → `<p align="center"><img src="./a.png" alt="설명" width="60%" /><br /><em>그림 1</em></p>`

@@ -1,13 +1,13 @@
 ---
 title: 1. API 키 설정 및 OS별 암호화 보안 관리
-version: MarkQuill v1.0.3
+version: JinyMark v1.0.3
 ---
 
 [홈](../index.md) > [AI 협업 문서 작성](./index.md) > **1. API 키 설정 및 보안 관리**
 
 # 1. API 키 설정 및 OS별 암호화 보안 관리
 
-MarkQuill은 중개 서버나 별도의 AI 월 구독을 강요하지 않는 **BYOK (Bring Your Own Key)** 방식입니다. **macOS · Windows · iPad · iPhone · Android 4개 플랫폼 모두** 본인의 API 키를 로컬에 암호화 보관하고 공급자 서버와 직접 HTTPS로 통신합니다.
+JinyMark는 중개 서버나 별도의 AI 월 구독을 강요하지 않는 **BYOK (Bring Your Own Key)** 방식입니다. **macOS · Windows · iPad · iPhone · Android 4개 플랫폼 모두** 본인의 API 키를 로컬에 암호화 보관하고 공급자 서버와 직접 HTTPS로 통신합니다.
 
 ---
 
