@@ -1,17 +1,17 @@
 ---
 title: 시작하기 및 설정 (Start)
-version: JinyMark v1.0.3
+version: MarkSketch v1.0.3
 ---
 
 [홈](../index.md) > **시작하기 및 설정**
 
 # 시작하기 및 설정 (Start)
 
-**JinyMark**는 독자 데이터베이스나 특정 클라우드 서버에 문서를 가두지 않고, 내 기기의 **순수 마크다운(`.md`) 폴더를 그대로 열어 관리하는 로컬-퍼스트(Local-First) 네이티브 앱**입니다.
-**macOS · Windows · iPad · iPhone · Android** 5대 플랫폼에서 설치부터 작업 영역 연결, 단축키 설정, 90일 무료 체험까지 아래 4단계 순서대로 가볍게 시작해 보세요.
+**MarkSketch**는 독자 데이터베이스나 특정 클라우드 서버에 문서를 가두지 않고, 내 기기의 **순수 마크다운(`.md`) 폴더를 그대로 열어 관리하는 로컬-퍼스트(Local-First) 네이티브 앱**입니다.
+**macOS · Windows · iPad · iPhone · Android** 5대 플랫폼에서 설치부터 작업 영역 연결, 단축키 설정, 30일 무료 체험 및 플랜 선택까지 아래 4단계 순서대로 가볍게 시작해 보세요.
 
 <figure class="my-4 p-2 bg-white border rounded-4 shadow-sm">
-  <img src="{{ '/assets/img/start-ecosystem.jpg' | relative_url }}" alt="JinyMark 로컬-퍼스트 5대 플랫폼 생태계 — 순수 .md 폴더와 강의 판서, 데스크톱·태블릿·스마트폰 동기화" class="img-fluid rounded-3 w-100" loading="eager">
+  <img src="{{ '/assets/img/start-ecosystem.jpg' | relative_url }}" alt="MarkSketch 로컬-퍼스트 5대 플랫폼 생태계 — 순수 .md 폴더와 강의 판서, 데스크톱·태블릿·스마트폰 동기화" class="img-fluid rounded-3 w-100" loading="eager">
   <figcaption class="text-center small text-secondary mt-2 mb-1">
     내 로컬 폴더(<code>.md</code> + <code>.mkink</code>)를 중심으로 macOS · Windows · iPad/iPhone · Android가 클라우드·Git으로 자연스럽게 이어집니다.
   </figcaption>
@@ -22,7 +22,7 @@ version: JinyMark v1.0.3
 ## 한눈에 보는 4단계 시작 흐름
 
 <div class="my-4 p-3 p-md-4 bg-white border rounded-4 shadow-sm">
-  <svg viewBox="0 0 880 156" width="100%" role="img" aria-label="JinyMark 4단계 시작 흐름도: 1. 공식 스토어 설치, 2. 로컬 및 클라우드 폴더 연결, 3. 테마·단축키·AI 설정, 4. 90일 무료 체험 및 통합 구독" xmlns="http://www.w3.org/2000/svg" style="display:block;height:auto;">
+  <svg viewBox="0 0 880 156" width="100%" role="img" aria-label="MarkSketch 4단계 시작 흐름도: 1. 공식 스토어 설치, 2. 로컬 및 클라우드 폴더 연결, 3. 테마·단축키·AI 설정, 4. 30일 무료 체험 및 3단계 플랜·평생회원" xmlns="http://www.w3.org/2000/svg" style="display:block;height:auto;">
     <defs>
       <linearGradient id="stepGrad1" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stop-color="#eff6ff"/><stop offset="100%" stop-color="#dbeafe"/>
@@ -75,9 +75,9 @@ version: JinyMark v1.0.3
     <rect x="680" y="16" width="192" height="124" rx="16" fill="url(#stepGrad4)" stroke="#fcd34d" stroke-width="1.5"/>
     <rect x="696" y="30" width="54" height="22" rx="11" fill="#d97706"/>
     <text x="723" y="45" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">STEP 4</text>
-    <text x="696" y="76" font-size="15" font-weight="800" fill="#0f172a">90일 무료 · 통합 구독</text>
-    <text x="696" y="98" font-size="11.5" fill="#475569">무경고 90일 전 기능</text>
-    <text x="696" y="116" font-size="11.5" fill="#475569">열람·내보내기 영구 무료</text>
+    <text x="696" y="76" font-size="15" font-weight="800" fill="#0f172a">30일 무료 · 플랜 선택</text>
+    <text x="696" y="98" font-size="11.5" fill="#475569">30일 Premium 전 기능</text>
+    <text x="696" y="116" font-size="11.5" fill="#475569">구독($9.99~) · 평생회원</text>
   </svg>
 </div>
 
@@ -87,13 +87,13 @@ version: JinyMark v1.0.3
 
 ### 1.1 공식 앱 스토어 다운로드 및 화면 구성
 
-복잡한 수동 설치나 추가 런타임 없이 각 운영체제 공식 스토어에서 **JinyMark**를 검색해 클릭 한 번으로 설치할 수 있습니다. 아래 스토어 배지를 선택하면 해당 플랫폼의 단계별 설치 안내로 바로 이동합니다.
+복잡한 수동 설치나 추가 런타임 없이 각 운영체제 공식 스토어에서 **MarkSketch**를 검색해 클릭 한 번으로 설치할 수 있습니다. 아래 스토어 배지를 선택하면 해당 플랫폼의 단계별 설치 안내로 바로 이동합니다.
 
 {% include store_badges.html %}
 
 #### 플랫폼별 핵심 설치 특징
 - **Apple App Store (macOS · iPad · iPhone)**: Apple 서명 검증과 자동 업데이트를 지원하며, 하나의 Apple ID 구독으로 Mac·iPad·iPhone 전 기기를 통합 이용합니다. (macOS는 DMG 직접 배포판도 지원)
-- **Microsoft Store (Windows 10/11 · `x64` · `ARM64`)**: 공식 MSIX 패키지로 설치 즉시 Windows 탐색기 `.md`/`.markdown`/`.mkd` 연결과 `%OneDrive%\JinyMark` 자동 감지가 완료됩니다.
+- **Microsoft Store (Windows 10/11 · `x64` · `ARM64`)**: 공식 MSIX 패키지로 설치 즉시 Windows 탐색기 `.md`/`.markdown`/`.mkd` 연결과 `%OneDrive%\MarkSketch` 자동 감지가 완료됩니다.
 - **Google Play (Android Bar · 폴더블 · 14" 태블릿)**: Android 8.0(API 26) 이상 전 기기에서 순수 Java 네이티브로 가볍게 실행되며, 화면 폭에 맞춰 1단/2단·분할 화면이 자동 최적화됩니다.
 
 > 👉 상세 가이드 보기: **[1.1 설치 방법 및 화면 구성](./01-설치-및-화면구성.md)**
@@ -102,7 +102,7 @@ version: JinyMark v1.0.3
 
 ### 1.2 작업 영역(Workspace)과 로컬-퍼스트 파일 관리
 
-JinyMark는 파일을 앱 내부 DB로 변환해 가두지 않습니다. 사용자가 지정한 폴더의 **순수 `.md` 파일과 동반 `.mkink` 강의 판서 파일**을 그대로 읽고 저장합니다.
+MarkSketch는 파일을 앱 내부 DB로 변환해 가두지 않습니다. 사용자가 지정한 폴더의 **순수 `.md` 파일과 동반 `.mkink` 강의 판서 파일**을 그대로 읽고 저장합니다.
 
 <div class="my-4 p-3 p-md-4 bg-white border rounded-4 shadow-sm">
   <svg viewBox="0 0 880 210" width="100%" role="img" aria-label="로컬-퍼스트 마크다운 저장 및 5대 플랫폼 동기화 도식" xmlns="http://www.w3.org/2000/svg" style="display:block;height:auto;">
@@ -187,19 +187,19 @@ JinyMark는 파일을 앱 내부 DB로 변환해 가두지 않습니다. 사용�
 
 ---
 
-### 2.2 90일 무료 체험 · 연간 통합 구독 및 구매 복원
+### 2.2 30일 무료 체험 · 3단계 플랜 · 평생회원 및 구매 복원
 
-JinyMark는 기능 차별이나 귀찮은 체험 배너 없이 **가장 단순하고 투명한 정책**으로 운영됩니다.
+MarkSketch는 30일간 Premium 전체 기능을 충분히 써본 뒤, 사용 목적에 맞는 등급 또는 평생회원을 투명하게 선택할 수 있습니다.
 
 #### 핵심 요금 및 데이터 보호 원칙
-- **설치 직후 90일 무경고 무료 체험**: 결제 등록·경고·카운트다운 없이 90일 동안 모든 기능을 100% 자유롭게 사용합니다.
-- **생태계별 연 $9.99 통합 구독**: 만료 후 원할 때만 구독하며, **Apple(Mac·iPad·iPhone 통합)**, **Windows(Microsoft Store)**, **Android(Google Play 전 폼팩터 통합)** 각 스토어에서 1회 구독으로 동일 계정의 모든 기기에서 이용합니다.
-- **읽기 전용 & 3종 내보내기 영구 무료**: 체험·구독이 만료되어도 사용자가 작성한 로컬 `.md`·`.mkink` 문서 열람과 **PDF · 단독 HTML · GitHub `.md` 내보내기**는 영구 무료로 보장합니다.
+- **설치 직후 30일 전 기능 무료 체험**: 결제 등록·자동 청구 없이 30일 동안 Premium 모든 기능을 100% 자유롭게 사용합니다.
+- **3단계 연간 구독 & 평생회원 (Apple Universal Purchase)**: Basic(`$9.99/년`), Pro(`$19.99/년`), Premium(`$29.99/년`), 또는 **평생회원(`$79.99` 1회 결제)** 중 선택하며, Apple 생태계에서는 1회 결제로 Mac · iPad · iPhone 전 기기에서 통합 이용합니다.
+- **읽기 전용 & 4종 기본 내보내기 영구 무료**: 체험·구독이 만료되어도 사용자가 작성한 로컬 `.md`·`.mkink` 문서 열람과 **문서 PDF · 단독 HTML · GitHub `.md` · 결합 `.md` 내보내기**는 영구 무료로 보장합니다.
 
 #### 기기 변경 · 재설치 시 구매 복원
-- 새 기기를 구입하거나 OS를 재설치한 경우, 각 플랫폼 설정 화면의 **「이전 구매 복원」** 버튼 한 번으로 추가 결제 없이 기존 구독 권한을 즉시 복구할 수 있습니다.
+- 새 기기를 구입하거나 OS를 재설치한 경우, 각 플랫폼 설정 화면의 **「이전 구매 복원」** 버튼 한 번으로 추가 결제 없이 기존 구독 또는 평생회원 권한을 즉시 복구할 수 있습니다.
 
-> 👉 상세 가이드 보기: **[1.4 90일 무료 체험 · 통합 구독 및 구매 복원 안내](./04-무료-Pro-및-구매복원.md)** · **[가격 및 구독 정책 요약](../pricing.md)**
+> 👉 상세 가이드 보기: **[1.4 30일 무료 체험 · 플랜 및 구매 복원 안내](./04-무료-Pro-및-구매복원.md)** · **[가격 및 플랜 안내](../pricing.md)**
 
 ---
 

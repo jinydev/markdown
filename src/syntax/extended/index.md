@@ -1,14 +1,14 @@
 ---
-title: 2. 확장 문법 (JinyMark 고유 · Markdown2) 개요
-version: JinyMark v1.0.3
+title: 2. 확장 문법 (MarkSketch 고유 · Markdown2) 개요
+version: MarkSketch v1.0.3
 compatibility: CommonMark/GFM 100% 하위 호환 + GitHub 표준 마크다운 자동 변환 지원
 ---
 
-[홈](../../index.md) > [문법](../index.md) > **확장 문법 (JinyMark 고유 · Markdown2)**
+[홈](../../index.md) > [문법](../index.md) > **확장 문법 (MarkSketch 고유 · Markdown2)**
 
-# 2. 확장 문법 (JinyMark 고유 · Markdown2)
+# 2. 확장 문법 (MarkSketch 고유 · Markdown2)
 
-**확장 문법(Markdown2)**은 일반 표준 마크다운에는 없지만, 강의 교안·기술 문서·보고서를 훨씬 풍부하고 깔끔하게 정리하기 위해 **JinyMark가 고유하게 제공하는 확장 문법 체계**입니다.
+**확장 문법(Markdown2)**은 일반 표준 마크다운에는 없지만, 강의 교안·기술 문서·보고서를 훨씬 풍부하고 깔끔하게 정리하기 위해 **MarkSketch가 고유하게 제공하는 확장 문법 체계**입니다.
 
 > **Markdown2 설계 3대 원칙**
 > 1. **표준 100% 하위 호환**: 기존 표준 마크다운 문법은 단 한 글자도 바꾸지 않고 그대로 동작합니다.
@@ -35,15 +35,21 @@ compatibility: CommonMark/GFM 100% 하위 호환 + GitHub 표준 마크다운 �
 ### ⑤ 형광펜 · LaTeX 수식 · YAML Frontmatter
 - `==강조할 내용==` 노란 형광펜, `$E=mc^2$` / `$$ ... $$` 수식, 문서 최상단 `--- ... ---` 회색 메타데이터 카드를 지원합니다.
 
+### ⑥ 오프라인 Pure-Swift Mermaid 6종 & YouTube 인라인 재생
+- 외부 인터넷 없이 `flowchart` · `sequenceDiagram` · `stateDiagram-v2` · `mindmap` · `pie` · `erDiagram` 6종을 선명한 벡터 SVG로 렌더링하고, YouTube URL(`@[youtube](URL)`)을 문서와 16:9 슬라이드 안에서 즉시 재생합니다.
+
+### ⑦ 단축 문법 (`:::columns ratio=4:6` · `:::tip`) & 즉시 이미지 피규어
+- 중괄호 없이 `:::columns ratio=4:6 divider` 또는 `:::tip 제목` · `:::warning` · `:::caution` · `:::info` · `:::note` 단축 문법을 지원하며, 붙여넣거나 삽입한 모든 이미지가 즉시 정렬·캡션 가능한 피규어 블록으로 구성됩니다.
+
 ---
 
 ## 2. 플랫폼별 확장 문법 지원 범위
 
-### macOS · iPad · iPhone (`JinyMarkCore` 공유 엔진)
+### macOS · iPad · iPhone (`MarkSketchCore` 공유 엔진)
 - **핵심 Markdown2 전체**, **하위 문서 포함(`![제목](./sub.md)`)**, **Obsidian `|WxH` 이미지 읽기**, **GitHub 호환 내보내기(영구 무료)** 지원.
 - macOS 데스크톱에서는 **Preview 드래그 리사이즈 · 다단 플로팅 바 · 선택 블록 분리(`⌥⌘E`) · 자동 분할 · 결합 `.md` 내보내기(`⇧⌘M`)**까지 완전 지원합니다.
 
-### Windows (`JinyMark.Core` C#)
+### Windows (`MarkSketch.Core` C#)
 - **핵심 Markdown2**(`w=`, `center`, `shadow`, `rounded`, `caption=`, `:::columns`, `:::callout`, `==`, `$$`, Frontmatter), **하위 문서 포함(`![제목](./sub.md)`)** 렌더링, **GitHub 호환 내보내기(영구 무료)** 지원.
 
 ### Android (`com.markquill.app.core` 순수 Java)
@@ -58,6 +64,7 @@ compatibility: CommonMark/GFM 100% 하위 호환 + GitHub 표준 마크다운 �
 3. [2.3 콜아웃 강조 박스 (`:::callout`)](./03-콜아웃-강조박스.md)
 4. [2.4 모듈형 문서 분할 및 인라인 결합](./04-문서분할-및-인라인결합.md) (`![제목](./파일.md)`)
 5. [2.5 형광펜 · LaTeX 수식 · Frontmatter · GitHub 호환 변환](./05-형광펜-수식-Frontmatter-호환.md)
+6. [2.6 오프라인 Mermaid 다이어그램 (6종) & YouTube 동영상 임베드](./06-Mermaid-다이어그램-및-YouTube-임베드.md)
 
 ---
 

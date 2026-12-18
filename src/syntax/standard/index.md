@@ -1,6 +1,6 @@
 ---
 title: 1. 기본 문법 (표준 Markdown) 개요 및 지원 현황
-version: JinyMark v1.0.3
+version: MarkSketch v1.0.3
 standard: CommonMark / GFM (GitHub Flavored Markdown)
 ---
 
@@ -9,11 +9,11 @@ standard: CommonMark / GFM (GitHub Flavored Markdown)
 # 1. 기본 문법 (표준 Markdown · CommonMark / GFM)
 
 **기본 문법**은 GitHub, Notion, 블로그, 위키 등 거의 모든 마크다운 도구에서 **공용으로 사용하는 표준 문법**입니다.
-JinyMark는 각 플랫폼의 자체 네이티브 엔진(**macOS/iPadOS `JinyMarkCore` · Windows C# Core · Android Java Core**)으로 표준 마크다운을 빠르게 파싱·렌더링합니다.
+MarkSketch는 각 플랫폼의 자체 네이티브 엔진(**macOS/iPadOS `MarkSketchCore` · Windows C# Core · Android Java Core**)으로 표준 마크다운을 빠르게 파싱·렌더링합니다.
 
 ---
 
-## JinyMark 기본 문법 지원 현황
+## MarkSketch 기본 문법 지원 현황
 
 ### ✅ 완전 지원 (전 플랫폼 핵심 문법)
 

@@ -1,130 +1,131 @@
 ---
-title: JinyMark 핵심 주요 기능 소개
-version: JinyMark v1.0.3
+title: MarkSketch 핵심 주요 기능 소개
+version: MarkSketch v1.0.3
 platform: macOS 14+ · Windows 10/11 · iPadOS 17+ · iOS 17+ · Android 8.0+ (API 26+)
 ---
 
 [홈](./index.md) > **주요 기능 소개**
 
-# JinyMark 핵심 주요 기능
+# MarkSketch 핵심 주요 기능
 
-**JinyMark**는 별도의 클라우드 DB나 독자 포맷에 문서를 가두지 않는 **로컬-퍼스트(Local-First) 네이티브 마크다운 문서 관리·편집 앱**입니다. 내 PC·스마트폰·태블릿의 순수 `.md` 폴더를 그대로 열어 100% 오프라인으로 관리하면서도, **macOS · Windows · iPad · iPhone · Android** 5대 플랫폼 순수 네이티브 환경에서 **Preview 직접 편집**, **기본 수정 잠금 보호**, **문서 스크롤 연동 강의 판서(`.mkink`)**, **Markdown2 확장 문법**을 하나로 통합했습니다. 처음 설치 후 **90일간 어떠한 경고나 제한 없이 무료로 사용**하고, 이후 **연간 $9.99** 구독으로 계속 이용할 수 있습니다.
+**MarkSketch**는 별도의 클라우드 DB나 독자 포맷에 문서를 가두지 않는 **로컬-퍼스트(Local-First) 네이티브 마크다운 문서 관리·편집·판서·발표 앱**입니다. 내 PC·스마트폰·태블릿의 순수 `.md` 폴더를 그대로 열어 100% 오프라인으로 관리하면서도, **macOS · Windows · iPad · iPhone · Android** 5대 플랫폼 순수 네이티브 환경에서 **Preview 직접 편집**, **강의 판서(`.mkink`)**, **원클릭 16:9 슬라이드 발표 & MP4 강의 녹화 스튜디오**, **오프라인 Mermaid 6종 & YouTube 인라인 재생**, **Finder Quick Look**, **BYOK AI 협업**을 하나로 통합했습니다. 처음 설치 후 **30일간 Premium 모든 기능을 무료로 체험**하고, 이후 **Basic($9.99/년) · Pro($19.99/년) · Premium($29.99/년)** 또는 **평생회원($79.99 1회 결제)** 중 합리적으로 선택해 계속 이용할 수 있습니다.
 
-![JinyMark for macOS 실제 실행 화면 — Preview 직접 편집, 실시간 목차, Markdown2 콜아웃 및 2단 카드 레이아웃](./assets/img/screenshots/mac-preview-showcase.png)
+![MarkSketch for macOS 실제 실행 화면 — Preview 직접 편집, 실시간 목차, Markdown2 콜아웃 및 2단 카드 레이아웃](./assets/img/screenshots/mac-preview-showcase.png)
 
 ---
 
 ## 1. 마크다운 문서를 Preview 모드에서 바로 수정 및 편집할 수 있습니다
 
-복잡한 마크다운 기호를 외우거나 왼쪽 코드와 오른쪽 미리보기를 번갈아 보며 수정할 필요가 없습니다. **JinyMark는 앱을 여는 순간 완성된 서식이 보이는 Preview 모드가 기본**이며, 워드프로세서처럼 본문을 클릭해 바로 타이핑하고 편집할 수 있습니다.
+복잡한 마크다운 기호를 외우거나 왼쪽 코드와 오른쪽 미리보기를 번갈아 보며 수정할 필요가 없습니다. **MarkSketch는 앱을 여는 순간 완성된 서식이 보이는 Preview 모드가 기본**이며, 워드프로세서처럼 본문을 클릭해 바로 타이핑하고 편집할 수 있습니다.
 
 ### 왜 편리한가요?
 - **종속 없는 로컬 마크다운 관리**: 파일 가져오기(Import)나 DB 변환 없이 내 디스크·iCloud Drive·OneDrive·Google Drive·Git 폴더의 순수 `.md` 파일을 그대로 열어 관리합니다.
 - **WYSIWYG Preview 직접 편집 (`⌥⌘1` / `Ctrl+Alt+1`) & 기본 수정 잠금 (`Ctrl+L`)**: 문서 열람 시 기본 **읽기 전용 수정 잠금**으로 실수 입력을 막고, 원클릭/원탭으로 잠금을 해제해 워드프로세서처럼 바로 작성·수정합니다.
-- **Code 원문 (`⌥⌘2` / `Ctrl+Alt+2`) & 1:1 분할 모드 (`⌥⌘3` / `Ctrl+Alt+3`) 즉시 전환**: 정밀한 원문 제어가 필요할 때는 `⌘/`(Mac) 또는 상단 모드 전환으로 Code·분할 모드로 즉시 전환할 수 있습니다.
-- **통합 실행 취소(`⌘Z` / `Ctrl+Z`) & 다시 실행(`⇧⌘Z` / `Ctrl+Shift+Z`)**: Preview·Code·분할 어느 모드에서 작업하든 일관되게 되돌릴 수 있습니다.
-- **서식 툴바 · 이미지 자동 저장 · 외부 편집 `다시읽기`**: macOS에서는 스크린샷을 `⌘V`로 붙여넣으면 `./img/` 폴더에 자동 저장·삽입되며, VS Code 등 외부 편집기나 클라우드 동기화로 수정된 내용도 **`다시읽기`(`⇧⌘R` / `Ctrl+Shift+R`)**로 안전하게 반영합니다.
+- **Code 원문 (`⌥⌘2` / `Ctrl+Alt+2`) & 1:1 분할 모드 (`⌥⌘3` / `Ctrl+Alt+3`) 즉시 전환**: 정밀한 원문 제어가 필요할 때는 `⌘/`(Mac) 또는 상단 모드 전환으로 Code·분할 모드로 즉시 전환합니다.
+- **서식 유지 복사 (`⌥⌘C`) & 스마트 붙여넣기 (`⇧⌥⌘V`)**: Apple Notes·Notion·Word·Mail로 서식을 유지해 붙여넣기(HTML + RTF + 평문)할 수 있으며, 웹 페이지·Notion의 리치 HTML을 표준 GFM 마크다운으로 자동 변환하거나 텍스트 선택 상태에서 URL을 붙여넣어 즉시 링크로 변환합니다.
+- **`⌘+클릭` 문서 링크 탐색**: Preview와 Code 어디서든 `⌘+클릭`으로 외부 URL(기본 브라우저), 문서 내부 `#heading-slug` 앵커, 로컬 상대·절대 경로 `.md` 파일(`./guide.md#section-2` 포함)을 MarkSketch 탭으로 즉시 이동합니다.
 - **4종 에디토리얼 테마 & 집중 도구**: `Paper Light`, `Midnight Dark`, `Warm Sepia`, `GitHub Clean` 4종 테마와 **포커스 모드(`⌥⌘F` / `Ctrl+Alt+F`) · 타자기 모드(`⇧⌘T` / `Ctrl+Shift+T`)**를 제공합니다.
 
 > 자세한 사용법: [기본 사용법 (메뉴 · 편집 모드)](./basic/index.md) · [편집 모드 및 집중 도구](./basic/02-편집모드-및-집중도구.md) · [저장 · 자동저장 · 다시읽기](./basic/03-저장-자동저장-다시읽기.md)
 
 ---
 
-## 2. 마크다운 문서 위에서 직접 필기하는 판서 기능을 제공합니다
+## 2. 문서 위 강의 판서(`.mkink`) · 원클릭 슬라이드 발표(`⌥⌘P`) · MP4 강의 녹화
 
-강의 녹화, 온라인 세미나, 팀 코드 리뷰 중 별도의 화면 캡처나 화이트보드 앱을 켤 필요가 없습니다. 단축키 **`⌥⌘D`(Mac) / `Ctrl+D`(Windows · Android 키보드)** 또는 상단 펜 아이콘 한 번이면 현재 보고 있는 마크다운 문서 자체가 바로 판서 칠판이 됩니다.
+강의 녹화, 온라인 세미나, 팀 코드 리뷰 중 별도의 프레젠테이션 툴이나 화면 녹화 앱을 켤 필요가 없습니다. MarkSketch는 **문서 위 직접 판서**부터 **16:9 슬라이드 발표**, **슬라이드별 MP4 강의 동영상 녹화·재녹화·단일 MP4 병합**까지 한 번에 완결합니다.
 
-### JinyMark 판서가 특별한 이유
-- **문서 스크롤·확대와 1:1 좌표 연동**: 화면 유리에 그리는 임시 낙서가 아니라 **문서 본문 좌표계에 고정**됩니다. 긴 문서를 스크롤하거나 글자를 확대·축소해도 밑줄, 화살표, 메모가 정확히 그 문장과 코드 위치를 그대로 따라갑니다.
-- **Apple Pencil · S-Pen · Surface Pen 팜 리젝션 & 다양한 도구**: 데스크톱(macOS·Windows)과 iPad/iPhone에서는 8종 도구(펜·형광펜·직선·화살표·사각·원·메모·지우개), Android에서는 6종 도구와 `✋` 스크롤 전환·1손가락 필기/2손가락 스크롤을 지원합니다.
-- **원본 `.md` 비파괴 저장 (`.mkink`)**: 판서 데이터는 마크다운 원문을 전혀 오염시키지 않고 동일 폴더의 `<문서명>.mkink` 사이드카 파일로 자동 저장됩니다.
-- **원클릭 표시/숨김(`⌥⌘H` / 눈 아이콘) & PDF 출력 연동**: 판서 표시를 켠 채 PDF 내보내기(`⇧⌘P` / Windows `PrintToPdf` / Android `PrintManager`)를 실행하면 필기가 담긴 강의 복습 자료 PDF를 바로 배포할 수 있습니다.
+### 문서 스크롤 연동 강의 판서 (`⌥⌘D`)
+- **문서 본문 좌표 1:1 고정**: 화면 유리에 그리는 임시 낙서가 아니라 문서 본문 좌표계에 고정되어 스크롤·글자 확대/축소 시에도 밑줄·화살표·메모가 해당 문장을 정확히 따라갑니다.
+- **펜 팜 리젝션 & 8종 벡터 도구**: Apple Pencil · S-Pen · Surface Pen 입력을 지원하며 펜·형광펜·직선·화살표·사각·원·메모·지우개 8종 도구(Android 6종 + `✋` 스크롤 전환)를 제공합니다.
+- **원본 `.md` 비파괴 저장 (`.mkink`)**: 판서는 원문을 건드리지 않고 동일 폴더의 `<문서명>.mkink` 사이드카 파일로 저장되며, 판서 표시를 켠 채 문서 PDF(`⇧⌘P`)로 출력할 수 있습니다.
 
-> 자세한 사용법: [JinyMark 특화 판서 기능 가이드](./annotation/index.md) · [8종 벡터 도구](./annotation/01-판서시작-및-도구8종.md) · [강의 활용 및 PDF 내보내기](./annotation/03-강의활용-및-PDF내보내기.md)
+### 원클릭 16:9 슬라이드 발표 모드 (`⌥⌘P`)
+- **현재 문단에서 즉시 발표 시작**: 보고 있던 중앙 문단이 속한 슬라이드에서 16:9 와이드스크린 발표가 바로 열립니다(`자동` / `---` 구분선 / `#·##` 제목 기준 분할 선택).
+- **한글 입력기 안전 맥북 단축키 & 즉시 툴팁**: `←`/`→`(`Space`/`PageDown`)는 슬라이드 이동, `↑`/`↓`는 긴 슬라이드 스크롤로 완벽 분리되어 있으며, 한글 입력기 상태에서도 물리 키 위치 그대로 `V`(포인터)·`L`(레이저)·`P`(펜)·`H`(형광펜)·`A`(화살표)·`E`(지우개)·`1`~`6`(색상)·`[`/`]`(굵기)·`S`(스크롤 잠금)가 즉시 동작합니다.
+- **트랙패드 2손가락 스크롤·핀치 확대·스마트 줌**: 모든 도구 상태에서 자연스럽게 확대·스크롤할 수 있으며, `⌘S` 2x PNG 캡처, **16:9 다중 페이지 슬라이드 PDF 내보내기**, `G` 개요 그리드, `N` 발표자 노트(`<!-- notes: ... -->`) 및 타이머(`T`), `B` 블랙아웃, `?` 단축키 치트시트를 제공합니다.
 
----
+### 슬라이드별 강의 동영상 녹화 · 재녹화 · 단일 MP4 병합 스튜디오 (`R` / `M`)
+- **macOS 네이티브 `ScreenCaptureKit` + `AVFoundation`**: HUD와 토스트 안내가 제외된 깨끗한 16:9 슬라이드 본문·라이브 판서·레이저 포인터·스크롤/확대 화면을 H.264/AAC `.mp4`로 녹화합니다(`1080p Full HD` / `720p HD`).
+- **슬라이드 단위 독립 녹화 & 즉시 재녹화**: 실수한 슬라이드만 `R`로 다시 녹화하고 녹화 스튜디오(`M`)에서 인라인 재생으로 바로 검수할 수 있으며, 녹화 중 슬라이드를 넘기면 현재 클립이 자동 저장됩니다.
+- **단일 MP4 자동 병합 & 세션 영속화**: 모든 슬라이드 클립은 `videos/<문서명>/slide_001.mp4` 형태로 보존되어 앱을 닫았다 열어도 그대로 이어 작업할 수 있고, 버튼 한 번으로 A/V 동기화된 단일 강의 영상 `videos/<문서명>.mp4`로 병합합니다.
 
-## 3. 확장 문법(Markdown2)을 통하여 문서를 다양하게 꾸밀 수 있습니다
-
-표준 마크다운(CommonMark / GFM)은 간결하지만 이미지 크기 조절, 좌우 나란히 배치, 강조 박스, 긴 원고 분할 등에 한계가 있습니다. JinyMark는 **표준 마크다운과 100% 호환되는 확장 문법(Markdown2)**과 직관적인 **시각 편집 도구**를 함께 제공합니다.
-
-### Markdown2로 꾸밀 수 있는 요소들
-- **이미지 크기·배치·비율·캡션 조절 (`![alt](url){...}`)**:
-  - Preview에서 이미지를 클릭하면 나타나는 **드래그 리사이즈 핸들**과 **미니 플로팅 툴바**로 좌/중앙/우 정렬, 너비(`25%~100%`), 비율(`16:9`, `4:3`, `1:1`), 테두리, 그림자, 둥근 모서리, 캡션을 마우스로 바로 적용할 수 있습니다.
-  - 예: `![아키텍처](./img/arch.png){w=70% center shadow radius=12 caption="시스템 구조"}`
-- **좌우 2~4단 다단 레이아웃 (`:::columns` + `|||`)**:
-  - 왼쪽에는 이미지, 오른쪽에는 핵심 설명을 배치하거나 2단 비교·3단 카드 레이아웃을 툴바 클릭 한 번으로 현재 커서 위치에 삽입합니다.
-  - Preview 상단 플로팅 바에서 비율(`1:1`, `4:6`, `6:4`), 세로 정렬, 구분선, 카드 스타일, 단 추가/삭제를 즉시 조절할 수 있습니다.
-- **콜아웃 강조 박스 (`:::callout`)**:
-  - `팁(tip)`, `안내(note)`, `중요(important)`, `주의(warning)`, `경고(caution)` 5종 색상 강조 박스로 핵심 내용을 돋보이게 정리합니다.
-- **모듈형 문서 분할 & 인라인 결합 (`![제목](./파일.md)`)**:
-  - 긴 강의안이나 책 원고를 여러 `.md` 파일로 분리(`⌥⌘E`)해 관리하면서도, 마스터 문서 안에서 하나의 문서처럼 펼쳐 보고 한 번에 병합·출력합니다.
-- **풍부한 문서 표현**: 형광펜(`==강조==`), LaTeX 수식(`$...$`, `$$...$$`), YAML Frontmatter 회색 카드, 안전한 HTML(`<details>`, `<kbd>` 등)을 지원합니다.
-- **외부 플랫폼 100% 호환 (No Vendor Lock-in)**: **파일 → 내보내기 → GitHub 호환 표준 마크다운 (`.md`)**을 실행하면 Markdown2 이미지(`<img>`), 다단(`<table>`), 콜아웃(`> [!TIP]`)이 GitHub·Notion에서도 깨지지 않는 표준 형식으로 자동 변환됩니다.
-
-> 자세한 사용법: [문법 가이드 홈](./syntax/index.md) · [확장 문법(Markdown2)](./syntax/extended/index.md) · [문서 분할 및 인라인 결합](./syntax/extended/04-문서분할-및-인라인결합.md) · [문서 내보내기](./basic/04-문서-내보내기.md)
+> 자세한 사용법: [MarkSketch 특화 판서 기능 가이드](./annotation/index.md) · [슬라이드 발표 및 강의 동영상 녹화 스튜디오](./annotation/04-슬라이드-발표-및-강의-동영상-녹화.md)
 
 ---
 
-## 4. Mac · iPad · iPhone 하나의 구독으로 완벽한 Apple 생태계 연동
+## 3. 오프라인 Mermaid 6종 · YouTube 인라인 재생 · Markdown2 확장 문법
 
-JinyMark는 Mac, iPad, iPhone이 **`JinyMarkCore` 공유 엔진**을 100% 함께 사용하며, **연간 $9.99 1회 구독(신규 90일 무료 체험)**으로 동일 Apple ID의 모든 기기에서 추가 비용 없이 사용할 수 있습니다.
+표준 마크다운(CommonMark / GFM)을 100% 지원하면서, 시각 다이어그램·동영상 임베드·정밀 레이아웃까지 외부 인터넷이나 플러그인 없이 바로 구현합니다.
 
-- **iPad (`iPadOS 17+`)**: `NavigationSplitView` 기반 문서 탐색기, **Apple Pencil 전용 판서 + 손가락 스크롤(팜 리젝션)**, Preview/Code/Split 분할 편집, Magic Keyboard 단축키 지원
-- **iPhone (`iOS 17+`)**: 한 손 탐색에 맞춘 깔끔한 모바일 탐색기, 실수 터치를 막는 **기본 수정 잠금(읽기 전용 → 원탭 잠금 해제 편집)**, **1손가락 판서 + 2손가락 스크롤** 및 `✋` 스크롤 전환 버튼
-- **3가지 명확한 저장 공간 (iPad & iPhone)**: ① 앱 내부 기본 문서함 ② 기기 로컬 외부 폴더(앱 삭제 후에도 보존) ③ **iCloud Drive**(Mac · iPad · iPhone 간 `.md` 및 `.mkink` 자동 동기화)
-- **빠른 작업 흐름**: 목록에서 **왼쪽 스와이프**로 빈 새 문서 편집창을 즉시 열고 이탈 시 파일명·저장 위치를 지정할 수 있으며, `⋯` 메뉴로 파일·폴더 **이동**(동반 `.mkink` 포함)까지 깔끔하게 지원합니다.
+### 오프라인 Pure-Swift Mermaid 벡터 다이어그램 (6종)
+- 인터넷 연결이나 외부 CDN 없이 순수 Swift 네이티브 파서로 **플로우차트(`flowchart TD`) · 시퀀스 다이어그램(`sequenceDiagram`) · 상태 다이어그램(`stateDiagram-v2`) · 마인드맵(`mindmap`) · 파이 차트(`pie`) · ER 다이어그램(`erDiagram`)** 6종을 선명한 벡터 SVG로 즉시 렌더링합니다.
+- Preview 다이어그램 우측 상단의 **편집** 버튼으로 원본 코드를 바로 수정할 수 있으며, 단독 HTML·PDF 내보내기에도 벡터 SVG 그대로 포함됩니다.
 
----
+### YouTube 동영상 임베드 & 문서·슬라이드 인라인 재생
+- 상단 툴바 `▶` 버튼(`서식 → YouTube 동영상 삽입...` · `⇧⌘K`)에서 URL(클립보드 자동 채우기)과 시작 시간(`?t=90`, `1m30s`)을 입력해 삽입합니다.
+- `@[youtube](URL)`, `@[youtube: 제목](URL)`, `![제목](https://youtu.be/...)`, `<iframe>` 3가지 문법을 모두 인식해 깔끔한 16:9 포스터 카드로 표시하며, **문서 본문과 슬라이드 발표 화면 모두에서 `youtube-nocookie.com` 인라인 재생**을 지원합니다.
+- **GitHub 호환 내보내기** 시 클릭 가능한 썸네일 링크(`[![제목](썸네일)](URL)`)로 자동 변환됩니다.
 
-## 5. Android 순수 Java 네이티브 에디션 (Bar · 폴더블 · 14" 태블릿)
+### Markdown2 시각 레이아웃 & 개선된 이미지 플로팅 편집
+- **이미지 즉시 피규어 & 경계 인식 플로팅 바**: 클립보드 붙여넣기·파일 삽입·드래그 앤 드롭 이미지는 즉시 `figure` 블록으로 구성되어 모든 이미지에서 좌/중앙/우 정렬, 너비(`25%~100%`), 비율(`16:9`/`4:3`/`1:1`), 테두리·그림자·캡션을 바로 조절할 수 있습니다. 플로팅 툴바는 좌측 사이드바와 우측 스크롤바를 피해 항상 잘리지 않는 위치에 표시됩니다.
+- **단축 다단 레이아웃 (`:::columns ratio=4:6 divider`) & 단축 콜아웃 (`:::tip 제목`)**: 기본 `:::columns`·`:::callout` 문법은 물론 더 간결한 단축 문법(`:::tip`, `:::warning`, `:::caution`, `:::info`, `:::note`)을 모두 지원하며, GitHub 호환 내보내기 시 표준 마크다운으로 자동 변환됩니다.
+- **모듈형 문서 분할 & 인라인 결합 (`![제목](./파일.md)`)**: 긴 책·강의안을 여러 `.md`로 분리(`⌥⌘E`)해 관리하면서 마스터 문서 안에서 하나로 펼쳐 보고 단일 결합 `.md`(`⇧⌘M`)·HTML·PDF로 출력합니다.
 
-Android 버전(**JinyMark for Android**)은 Kotlin·Flutter·Electron 없이 **100% 순수 Java 네이티브(Java 17 + AndroidX + Material 3 + WebView)**로 구현해 구형 기기부터 최신 플래그십까지 빠르고 가볍게 동작합니다. Mac · iPad · iPhone과 동일한 **Markdown2 문법**과 **`.mkink` 강의 판서 포맷**을 100% 호환합니다.
-
-- **3가지 Android 폼팩터 완벽 대응**:
-  1. **Bar 스마트폰 (갤럭시 노트8 등 · Android 8.0 / API 26 이상)**: API 26 완전 호환 I/O, **S-Pen 스타일러스 판서 팜 리젝션**, 1단 빠른 탐색기 및 아이콘 전용 에디터 툴바
-  2. **폴더블 스마트폰 (갤럭시 Z 폴드5 등)**: 접힘 커버 화면 초협소 폭 최적화 ↔ 펼침 시 **2단 탐색기 + 실시간 미리보기** 및 **분할(Code+Preview)** 모드 무손실 자동 전환
-  3. **14인치 대화면 태블릿 (갤럭시 탭 S8 울트라 등)**: 데스크톱급 **2단 탐색기(`340dp`) + 실시간 미리보기**, Samsung DeX / 리사이즈 멀티윈도우, **외장 키보드 단축키(`Ctrl+N/S/B/I/K/1~3/Z/D/L`)** 지원
-- **3개 저장 공간 작업 영역 (Android SAF)**: ① **앱 내부 기본 문서함** ② **내 기기 로컬 폴더**(`Documents` · `Download`, 앱 삭제 후에도 유지) ③ **클라우드 저장소 (Google Drive · OneDrive)** 폴더/문서 직접 연결 및 `.mkink` 동반 관리
-- **모바일 UX 통일**: 왼쪽 스와이프 빠른 새 문서 초안, 기본 수정 잠금 보호, 좌측 슬라이드 목차, 파일/폴더 이동, `PrintManager` PDF · HTML · GitHub `.md` 내보내기, Google Play 공식 인앱 구독(`com.markquill.pro.yearly`) 지원
-
-![JinyMark for Android 14인치 태블릿 분할 편집 및 강의 판서](./assets/img/screenshots/android-tablet-split.png)
+> 자세한 사용법: [확장 문법(Markdown2)](./syntax/extended/index.md) · [Mermaid 다이어그램 & YouTube 임베드](./syntax/extended/06-Mermaid-다이어그램-및-YouTube-임베드.md) · [문서 내보내기 5종](./basic/04-문서-내보내기.md)
 
 ---
 
-## 6. Windows 10/11 순수 네이티브 에디션 (WinUI 3 · Microsoft Store MSIX)
+## 4. macOS 생산성 통합 — Finder Quick Look · 멀티 탭 · 커맨드 팔레트 · 8개 언어
 
-Windows 버전(**JinyMark for Windows**)은 Electron이나 무거운 크로스플랫폼 런타임 없이 Microsoft의 공식 네이티브 데스크톱 스택(**WinUI 3 + Windows App SDK 1.6 + C# .NET 8 + OS 내장 Edge WebView2 + MSIX**)으로 구현했습니다. macOS · iPad · iPhone · Android 버전과 동일한 **Markdown2 문법**, **4종 에디토리얼 테마**, **`.mkink` 강의 판서 포맷**을 100% 그대로 호환합니다.
+MarkSketch for Mac은 데스크톱 문서 작업 흐름을 OS 수준까지 깊게 통합했습니다.
 
-- **Windows 11 Fluent Design & 고해상도 최적화**: 네이티브 **Mica 백드롭**, Per-Monitor V2 HiDPI 스케일링, **`x64` 및 `ARM64`**(Snapdragon X 등) 네이티브 MSIX 패키지 지원
-- **macOS와 동일한 3열 데스크톱 워크스페이스**: 좌측 미니 레일(작업 영역 탐색기 `Ctrl+Shift+1` · 실시간 목차 `Ctrl+Shift+2` · 내장 Git `Ctrl+Shift+3`), 중앙 Preview/Code/50:50 분할 편집, 우측 BYOK AI 패널(`Ctrl+Shift+A`)
-- **Surface Pen 강의 판서 & OneDrive 자동 감지**: Windows 기본 내장 Edge WebView2 위에서 스크롤 연동 `.mkink` 벡터 판서(Surface Pen 팜 리젝션 포함)와 `CoreWebView2.PrintToPdfAsync` 고품질 PDF 출력을 제공하며, **OneDrive 폴더**를 연결하면 Mac·iPad·Android·Windows 간 `.md`와 `.mkink`가 자동 동기화됩니다.
-- **보안 & Microsoft Store 배포**: Windows 탐색기 `.md`/`.markdown`/`.mkd` 더블클릭 연결, **Windows DPAPI(`ProtectedData`)** 로컬 API 키 암호화, **Microsoft Store 공식 `StoreContext` 연간 구독**(`$9.99/년` · 90일 무경고 무료 체험) 지원
-
-> 자세한 요금제 및 정책: [가격 및 구독 정책 (90일 무료 · 연 $9.99)](./pricing.md)
+- **Finder Quick Look 스페이스바 미리보기 (`MarkSketchQuickLook`)**: macOS Finder에서 `.md` 파일을 선택하고 `Space`만 누르면 앱을 열지 않고도 라이트/다크 모드, 로컬 이미지, Markdown2, Mermaid, YouTube 카드, `.mkink` 판서까지 그대로 미리봅니다.
+- **Finder 우클릭 "새 마크다운 문서"**: Finder 빈 공간이나 폴더 우클릭 메뉴에서 충돌 없는 이름(`Untitled.md`, `Untitled 2.md`)으로 새 문서를 즉시 만들고 MarkSketch에서 바로 엽니다.
+- **멀티 문서 탭 (`⌘T` · `⌘W` · `⇧⌘[` · `⇧⌘]`)**: 여러 `.md` 문서를 상단 탭 바에 동시에 열어두고 드래그·닫기·전환하며 병렬 편집합니다.
+- **커맨드 팔레트 (`⇧⌘K`) & 빠른 파일 열기 (`⌘P`)**: 모든 작업 영역 파일을 퍼지(Fuzzy) 검색으로 즉시 열고, `>` 명령 실행 및 `#` 문서 내 헤딩 점프를 키보드만으로 처리합니다.
+- **최근 파일 히스토리 사이드바 (`⌃⌘4`)**: 최근 연 문서를 시간순 또는 폴더 그룹별로 조회하고 고정(Pin)·필터링·사라진 파일 정리를 한 번에 수행합니다.
+- **8개 언어 실시간 전환 & 5탭 환경 설정 (`⌘,`)**: 앱 재시작 없이 **한국어 · 영어 · 일본어 · 중국어 간체 · 중국어 번체 · 독일어 · 프랑스어 · 스페인어** 8개 언어로 UI·웰컴 가이드·Finder 확장을 즉시 전환합니다.
 
 ---
 
-## 함께 제공하는 올인원 문서 관리 기능
+## 5. 고도화된 BYOK AI 협업 & 클라우드/SVG 듀얼 이미지 생성 (`⌥⌘A`)
 
-3가지 핵심 기능에 더해, 프로젝트 단위의 로컬 문서 관리와 협업까지 앱 안에서 완결할 수 있습니다.
+중개 서버나 별도 AI 구독료 없이 본인의 **Gemini · OpenAI · 로컬 LLM(Ollama / LM Studio)**을 OS 네이티브 암호화 저장소(Keychain / DPAPI)에 보관하고 직접 연동합니다.
 
-### 작업 영역 & 로컬 파일 관리 (`⌃⌘1` / `Ctrl+Shift+1`)
-- 프로젝트·강의 폴더를 멀티-루트로 탐색하고, iCloud Drive · OneDrive · Google Drive 폴더를 그대로 연결합니다.
-- 모바일에서는 왼쪽 스와이프 새 문서와 파일/폴더 이동을, macOS에서는 전체 검색(`⇧⌘F`)과 10~500% 네이티브 이미지 뷰어를 지원합니다.
-- 상세 가이드: [1.2 작업 영역 & 파일 탐색기](./start/02-작업영역-및-파일탐색기.md)
+- **최신 모델 기본 탑재 & 상단 실시간 모델 전환**: `gemini-3.5-flash-lite` / `gemini-nano-banana-3`, `gpt-4o-mini` / `gpt-4.1` / `gpt-image-1`과 로컬 OpenAI 호환 엔드포인트를 지원하며, 설정 창을 열지 않고 AI 패널 상단 드롭다운에서 사용 가능한 라이브 모델 목록을 불러와 즉시 전환합니다.
+- **5종 전문가 역할 & 추가 `.md` 파일 참조**: 일반 편집자 · 테크니컬 라이터 · 블로그 에디터 · 교정·번역가 · 강의 설계자 역할 프리셋과 함께, 현재 문서 외 추가 `.md` 파일을 참조 컨텍스트로 첨부할 수 있습니다.
+- **3가지 안전한 적용 모드**: **커서 아래 삽입 · 문서 하단 추가 · Confirm Diff 교체(변경 전/후 비교 확인)** 중 선택해 원문을 안전하게 수정합니다.
+- **클라우드 이미지 + 텍스트 AI 벡터 SVG 듀얼 엔진**: 선택 텍스트를 바탕으로 삽화·다이어그램을 생성해 패널 내 미리보기 카드에서 확인한 뒤 원하는 위치에 삽입합니다. Gemini 무료 티어 이미지 한도(`HTTP 429`)나 로컬 LLM 환경에서도 **텍스트 AI 벡터 SVG 생성 엔진으로 자동 폴백**되어 끊김 없이 다이어그램을 만들 수 있습니다.
 
-### 내장 Git 소스 제어 (`⌃⌘3` / `Ctrl+Shift+3`)
-- macOS · iPad/iPhone에서는 별도 설치 없는 내장 `libgit2`, Windows에서는 로컬 `git.exe` CLI 연동으로 상태 조회, 커밋, 원격 Push/Pull을 시각적으로 수행합니다.
-- 상세 가이드: [내장 Git 소스 제어 가이드](./git/index.md)
+> 자세한 사용법: [AI 협업 문서 작성 가이드](./ai/index.md) · [생성형 이미지 및 스타일 가이드](./ai/03-생성형-이미지-및-스타일가이드.md)
 
-### AI 협업 문서 작성 (`⌥⌘A` / `Ctrl+Shift+A`)
-- 중개 서버 없이 본인의 Gemini · OpenAI · Custom API 키(BYOK)를 OS 네이티브 암호화로 안전하게 보관하며 문서 요약·윤문·번역과 macOS 스타일 가이드 이미지 생성을 수행합니다.
-- 상세 가이드: [AI 협업 문서 작성 가이드](./ai/index.md)
+---
 
-### 영구 무료 문서 내보내기 (Export)
-- PDF, 테마 포함 단독 HTML, GitHub 호환 표준 `.md` (macOS 결합 `.md` 포함) 내보내기를 체험·구독 만료 후에도 영구 무료로 제공합니다.
-- 상세 가이드: [문서 내보내기](./basic/04-문서-내보내기.md)
+## 6. 5대 플랫폼 순수 네이티브 생태계 (macOS · Windows · iPad · iPhone · Android)
+
+MarkSketch는 Electron 없이 각 OS의 공식 네이티브 기술로 구현되었으며, **`.md` 원문 · Markdown2 확장 문법 · `.mkink` 강의 판서**가 전 플랫폼에서 100% 동일하게 호환됩니다.
+
+### Mac · iPad · iPhone — 1회 통합 구독 (Apple Universal Purchase)
+- **`MarkSketchCore` 공유 엔진**: Mac, iPad, iPhone이 동일한 핵심 엔진을 공유하며 **Apple Universal Purchase 1회 결제(신규 30일 무료 체험 · Basic $9.99/년~ · 평생회원 $79.99)**로 동일 Apple ID의 모든 기기에서 추가 비용 없이 사용합니다.
+- **iPad (`iPadOS 17+`) & iPhone (`iOS 17+`)**: Apple Pencil 팜 리젝션, 파일 앱 "MarkSketch에서 열기" 외부 문서 즉시 편집, 왼쪽 스와이프 빠른 새 문서, 파일·폴더 이동(`.mkink` 동반), 내장 `libgit2`, 3종 저장소(앱 내부·로컬 외부·iCloud Drive) 지원.
+
+### Android 순수 Java 네이티브 에디션 (Bar · 폴더블 · 14" 태블릿)
+- **100% 순수 Java 17 네이티브(AndroidX + Material 3)**: 갤럭시 노트8 등 Bar 스마트폰(Android 8.0 / API 26+), 갤럭시 Z 폴드5 등 폴더블(접힘 1단 ↔ 펼침 2단 분할 자동 전환), 갤럭시 탭 S8 울트라 등 14인치 태블릿(Samsung DeX·외장 키보드 단축키)을 모두 지원합니다.
+- **S-Pen 판서 & 3종 SAF 저장소**: S-Pen 팜 리젝션, 외부 파일 열기, 왼쪽 스와이프 새 문서, 기기 로컬 폴더·Google Drive·OneDrive 연결, Google Play 통합 구독(`com.marksketch.pro.yearly`) 지원.
+
+![MarkSketch for Android 14인치 태블릿 분할 편집 및 강의 판서](./assets/img/screenshots/android-tablet-split.png)
+
+### Windows 10/11 순수 네이티브 에디션 (WinUI 3 · Microsoft Store MSIX)
+- **WinUI 3 + Windows App SDK 1.6 + C# .NET 8 + Edge WebView2**: Mica 백드롭, Per-Monitor V2 HiDPI, `x64`·`ARM64` 네이티브 MSIX 패키지, Surface Pen 판서, OneDrive 자동 감지, Windows DPAPI 키 암호화, `CoreWebView2.PrintToPdfAsync` PDF 출력, Microsoft Store 구독 지원.
+
+> 자세한 요금제 및 정책: [가격 및 플랜 안내 (30일 무료 · Basic/Pro/Premium · 평생회원)](./pricing.md)
+
+---
+
+## 7. 영구 무료 문서 내보내기 5종 & 내장 Git 소스 제어
+
+- **내장 Git 소스 제어 (`⌃⌘3` / `Ctrl+Shift+3`)**: macOS·iPad/iPhone의 내장 `libgit2`와 Windows 로컬 `git.exe` 연동으로 상태 조회, Diff 비교, 커밋, 스냅샷 복원, 브랜치 전환, 원격 Push/Pull을 시각적으로 수행합니다. ([내장 Git 가이드](./git/index.md))
+- **5종 문서 내보내기 (영구 무료)**: **① 단일 결합 `.md`(`⇧⌘M`) · ② GitHub 호환 표준 `.md` · ③ 테마 포함 단독 HTML(`⇧⌘E`) · ④ 판서 포함 문서 PDF(`⇧⌘P`) · ⑤ 16:9 슬라이드 PDF**를 체험·구독 만료 후에도 영구 무료로 제공합니다. ([문서 내보내기 가이드](./basic/04-문서-내보내기.md))
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 layout: home
-title: "JinyMark — Windows · macOS · iPad · iPhone · Android 네이티브 마크다운 편집기 공식 가이드"
+title: "MarkSketch — Windows · macOS · iPad · iPhone · Android 네이티브 마크다운 편집기 공식 가이드"
 ---
 
 {% include home_hero.html %}

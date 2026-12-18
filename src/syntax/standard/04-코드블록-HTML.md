@@ -1,6 +1,6 @@
 ---
 title: 1.4 코드 블록 · Raw HTML
-version: JinyMark v1.0.3
+version: MarkSketch v1.0.3
 ---
 
 [홈](../../index.md) > [문법](../index.md) > [기본 문법](./index.md) > **1.4 코드 블록 · Raw HTML**
@@ -14,7 +14,7 @@ version: JinyMark v1.0.3
 ````markdown
 ```swift
 struct Greeting {
-    let message = "Hello, JinyMark!"
+    let message = "Hello, MarkSketch!"
 }
 ```
 ````
@@ -23,7 +23,7 @@ struct Greeting {
 
 ```swift
 struct Greeting {
-    let message = "Hello, JinyMark!"
+    let message = "Hello, MarkSketch!"
 }
 ```
 
@@ -37,7 +37,7 @@ struct Greeting {
 
 표준 마크다운만으로 표현하기 어려운 `<kbd>`, `<u>`, `<sup>`, `<sub>`, `<details>`, `<summary>` 같은 HTML 태그를 본문에 직접 작성할 수 있습니다.
 
-JinyMark는 렌더링 전에 `<script>` 태그, `onclick=`/`onerror=` 같은 이벤트 핸들러, `javascript:` URL을 자동으로 제거(Sanitizing)하여 안전하게 표시합니다.
+MarkSketch는 렌더링 전에 `<script>` 태그, `onclick=`/`onerror=` 같은 이벤트 핸들러, `javascript:` URL을 자동으로 제거(Sanitizing)하여 안전하게 표시합니다.
 
 ```markdown
 저장 단축키는 <kbd>⌘</kbd> + <kbd>S</kbd> 이며, 물의 화학식은 H<sub>2</sub>O, 2<sup>10</sup> = 1024 입니다.
@@ -59,9 +59,9 @@ HTML details 블록도 Preview와 HTML/PDF 내보내기에서 그대로 동작�
 
 ---
 
-## 다음 단계: JinyMark 확장 문법 (Markdown2)
+## 다음 단계: MarkSketch 확장 문법 (Markdown2)
 
-표준 마크다운의 한계(이미지 크기·정렬·비율, 좌우 다단 레이아웃, 콜아웃 강조 박스, 문서 분할·결합, 형광펜, 수식, YAML Frontmatter)를 해결하는 JinyMark만의 고유 문법은 **[줄기 2: 확장 문법 (Markdown2)](../extended/index.md)**에서 자세히 확인하세요.
+표준 마크다운의 한계(이미지 크기·정렬·비율, 좌우 다단 레이아웃, 콜아웃 강조 박스, 문서 분할·결합, 형광펜, 수식, YAML Frontmatter)를 해결하는 MarkSketch만의 고유 문법은 **[줄기 2: 확장 문법 (Markdown2)](../extended/index.md)**에서 자세히 확인하세요.
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: 3. 원격 저장소(GitHub) 연동 및 보안 인증
-version: JinyMark v1.0.3
+version: MarkSketch v1.0.3
 ---
 
 [홈](../index.md) > [내장 Git 소스 제어](./index.md) > **3. 원격 연동 및 보안 인증**

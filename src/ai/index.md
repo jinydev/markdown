@@ -1,16 +1,16 @@
 ---
 title: AI 협업 문서 작성 (BYOK)
-version: JinyMark v1.0.3
+version: MarkSketch v1.0.3
 ---
 
 [홈](../index.md) > **AI 협업 문서 작성**
 
 # AI 협업 문서 작성 (`⌥⌘A` / `Ctrl+Shift+A`)
 
-JinyMark는 중개 서버나 별도 AI 구독 없이 사용자가 직접 발급한 API 키(**BYOK · Bring Your Own Key**)로 로컬 마크다운 문서를 다듬고 협업하는 워크플로우를 제공합니다.
+MarkSketch는 중개 서버나 별도 AI 구독 없이 사용자가 직접 발급한 API 키(**BYOK · Bring Your Own Key**)로 로컬 마크다운 문서를 다듬고 협업하는 워크플로우를 제공합니다.
 
 <div class="my-4 p-3 p-md-4 bg-white border rounded-4 shadow-sm">
-  <svg viewBox="0 0 880 176" width="100%" role="img" aria-label="JinyMark BYOK AI 협업 구조: 로컬 문서와 OS 암호화 API 키가 중개 서버 없이 Gemini·OpenAI·Custom API로 직접 HTTPS 통신 후 안전 확인 반영" xmlns="http://www.w3.org/2000/svg" style="display:block;height:auto;">
+  <svg viewBox="0 0 880 176" width="100%" role="img" aria-label="MarkSketch BYOK AI 협업 구조: 로컬 문서와 OS 암호화 API 키가 중개 서버 없이 Gemini·OpenAI·Custom API로 직접 HTTPS 통신 후 안전 확인 반영" xmlns="http://www.w3.org/2000/svg" style="display:block;height:auto;">
     <defs>
       <marker id="aiArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
         <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
@@ -72,7 +72,7 @@ JinyMark는 중개 서버나 별도 AI 구독 없이 사용자가 직접 발급�
 
 ---
 
-## 2. JinyMark AI 협업의 4가지 핵심 원칙
+## 2. MarkSketch AI 협업의 4가지 핵심 원칙
 
 ### ① BYOK (개인 API 키) 직접 통신
 - 별도 AI 월 구독이나 중개 서버 없이 본인의 **Google Gemini · OpenAI · Custom(OpenAI 호환)** API 키로 직접 HTTPS 통신합니다.

@@ -1,16 +1,16 @@
 ---
 title: 기본 사용법 (Basic)
-version: JinyMark v1.0.3
+version: MarkSketch v1.0.3
 ---
 
 [홈](../index.md) > **기본 사용법 (Basic)**
 
 # 기본 사용법 (Basic)
 
-**macOS · Windows · iPad · iPhone · Android**에서 JinyMark를 처음 열었을 때 알아두면 좋은 **메뉴 및 화면 구성**, **Preview/Code/분할 편집 모드와 기본 수정 잠금**, **저장·자동저장·외부 편집 다시읽기**, **영구 무료 문서 내보내기**를 순서대로 안내합니다.
+**macOS · Windows · iPad · iPhone · Android**에서 MarkSketch를 처음 열었을 때 알아두면 좋은 **메뉴 및 화면 구성**, **Preview/Code/분할 편집 모드와 기본 수정 잠금**, **저장·자동저장·외부 편집 다시읽기**, **영구 무료 문서 내보내기**를 순서대로 안내합니다.
 
 <div class="my-4 p-3 p-md-4 bg-white border rounded-4 shadow-sm">
-  <svg viewBox="0 0 880 150" width="100%" role="img" aria-label="JinyMark 기본 문서 작성 흐름: 1. 화면 구성 파악, 2. 잠금 해제 및 모드 선택, 3. 자동저장 및 다시읽기, 4. PDF·HTML·GitHub MD 내보내기" xmlns="http://www.w3.org/2000/svg" style="display:block;height:auto;">
+  <svg viewBox="0 0 880 150" width="100%" role="img" aria-label="MarkSketch 기본 문서 작성 흐름: 1. 화면 구성 파악, 2. 잠금 해제 및 모드 선택, 3. 자동저장 및 다시읽기, 4. PDF·HTML·GitHub MD 내보내기" xmlns="http://www.w3.org/2000/svg" style="display:block;height:auto;">
     <defs>
       <marker id="basicArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
         <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
@@ -69,8 +69,8 @@ version: JinyMark v1.0.3
 ---
 
 > **다음으로 살펴보면 좋은 가이드**
-> - 마크다운 기본 문법 & JinyMark 확장 문법(Markdown2): [문법 가이드](../syntax/index.md)
-> - JinyMark만의 문서 스크롤 연동 필기 기능: [판서 기능 가이드](../annotation/index.md)
+> - 마크다운 기본 문법 & MarkSketch 확장 문법(Markdown2): [문법 가이드](../syntax/index.md)
+> - MarkSketch만의 문서 스크롤 연동 필기 기능: [판서 기능 가이드](../annotation/index.md)
 
 ---
 

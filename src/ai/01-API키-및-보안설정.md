@@ -1,33 +1,33 @@
 ---
 title: 1. API 키 설정 및 OS별 암호화 보안 관리
-version: JinyMark v1.0.3
+version: MarkSketch v1.0.3
 ---
 
 [홈](../index.md) > [AI 협업 문서 작성](./index.md) > **1. API 키 설정 및 보안 관리**
 
 # 1. API 키 설정 및 OS별 암호화 보안 관리
 
-JinyMark는 중개 서버나 별도의 AI 월 구독을 강요하지 않는 **BYOK (Bring Your Own Key)** 방식입니다. **macOS · Windows · iPad · iPhone · Android 4개 플랫폼 모두** 본인의 API 키를 로컬에 암호화 보관하고 공급자 서버와 직접 HTTPS로 통신합니다.
+MarkSketch는 중개 서버나 별도의 AI 월 구독을 강요하지 않는 **BYOK (Bring Your Own Key)** 방식입니다. **macOS · Windows · iPad · iPhone · Android 4개 플랫폼 모두** 본인의 API 키를 로컬에 암호화 보관하고 공급자 서버와 직접 HTTPS로 통신합니다.
 
 ---
 
-## 1. 지원하는 AI 공급자 및 기본 모델
+## 1. 지원하는 AI 공급자 · 최신 기본 모델 & 실시간 모델 목록
 
-설정 화면(**macOS `⌘,`** · **Windows / iPad / iPhone / Android `⚙️ 설정`**) → **AI 연동**에서 원하는 공급자와 API 키를 등록합니다.
+설정 화면(**macOS `⌘,` → AI · 로컬 LLM 탭** · **Windows / iPad / iPhone / Android `⚙️ 설정`**)에서 원하는 공급자와 API 키를 등록합니다. macOS에서는 **라이브 모델 목록 불러오기**를 지원하며, AI 패널 상단 드롭다운에서 설정 창을 열지 않고도 실시간으로 모델을 전환할 수 있습니다.
 
 ### Google Gemini API
-- **기본 텍스트 모델 (전 플랫폼)**: `gemini-2.5-flash`
-- **기본 이미지 모델 (macOS 전용)**: `imagen-3.0-generate-002` *(Nano Banana 계열 `gemini-*-image` 네이티브 모델도 지원)*
-- **특징**: 빠른 응답 속도, 한국어 문서 요약·정리·번역에 우수
+- **기본 텍스트 모델**: `gemini-3.5-flash-lite` *(구버전 기본값 자동 마이그레이션 지원)*
+- **기본 이미지 모델 (macOS 전용)**: `gemini-nano-banana-3` *(클라우드 이미지 + 무료 티어 429 한도 시 텍스트 AI 벡터 SVG 자동 폴백)*
+- **특징**: 빠른 응답 속도, 한국어 문서 요약·정리·번역·다이어그램 제작에 우수
 
 ### OpenAI API
-- **기본 텍스트 모델 (전 플랫폼)**: `gpt-4o-mini`
+- **기본 텍스트 모델**: `gpt-4o-mini` · `gpt-4.1`
 - **기본 이미지 모델 (macOS 전용)**: `gpt-image-1`
 - **특징**: 높은 지시 이행력, 구조화된 마크다운·표 생성에 강점
 
-### Custom (OpenAI 호환 엔드포인트)
-- **모델 지정**: 사용자 자유 입력 (`gpt-4o-mini`, `dall-e-3` 등)
-- **특징**: OpenRouter, 사내 LLM 게이트웨이, 로컬 Ollama 등 OpenAI 호환 API 자유 연결
+### Custom (OpenAI 호환 엔드포인트 · 로컬 LLM)
+- **모델 지정**: 사용자 자유 입력 (`llama3`, `qwen2.5`, `gpt-4o-mini` 등)
+- **특징**: 로컬 Ollama · LM Studio, OpenRouter, 사내 LLM 게이트웨이 등 OpenAI 호환 API 자유 연결 *(로컬 LLM 환경에서도 이미지 생성 시 벡터 SVG 엔진 자동 활용)*
 
 ---
 

@@ -1,16 +1,16 @@
 ---
 title: 내장 Git 소스 제어 (libgit2 · Git CLI)
-version: JinyMark v1.0.3
+version: MarkSketch v1.0.3
 ---
 
 [홈](../index.md) > **내장 Git 소스 제어**
 
 # 내장 Git 소스 제어 (`⌃⌘3` / `Ctrl+Shift+3`)
 
-로컬 `.md` 파일로 문서를 관리하는 JinyMark는 **Git 버전 관리**와 자연스럽게 결합됩니다. 터미널을 열지 않고도 앱 내부에서 마크다운 프로젝트의 변경 이력을 시각적으로 관리할 수 있습니다.
+로컬 `.md` 파일로 문서를 관리하는 MarkSketch는 **Git 버전 관리**와 자연스럽게 결합됩니다. 터미널을 열지 않고도 앱 내부에서 마크다운 프로젝트의 변경 이력을 시각적으로 관리할 수 있습니다.
 
 <div class="my-4 p-3 p-md-4 bg-white border rounded-4 shadow-sm">
-  <svg viewBox="0 0 880 156" width="100%" role="img" aria-label="JinyMark 내장 Git 워크플로우: 변경 감지 및 Diff -> 스테이징 -> 커밋(AI 메시지) -> 스냅샷 복원 및 GitHub Push/Pull" xmlns="http://www.w3.org/2000/svg" style="display:block;height:auto;">
+  <svg viewBox="0 0 880 156" width="100%" role="img" aria-label="MarkSketch 내장 Git 워크플로우: 변경 감지 및 Diff -> 스테이징 -> 커밋(AI 메시지) -> 스냅샷 복원 및 GitHub Push/Pull" xmlns="http://www.w3.org/2000/svg" style="display:block;height:auto;">
     <defs>
       <marker id="gitArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
         <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
