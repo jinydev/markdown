@@ -1,6 +1,6 @@
 ---
 layout: home
-title: "MarkSketch — 5大プラットフォーム対応の純粋ネイティブローカル Markdown & 講義スタジオ"
+title: "MarkSketch — ローカル Markdown・ライブ板書・16:9 発表・MP4 講義録画スタジオ"
 ---
 
 {% include home_hero.html %}
@@ -9,7 +9,11 @@ title: "MarkSketch — 5大プラットフォーム対応の純粋ネイティ�
 
 {% include home_features.html %}
 
+{% include home_compare.html %}
+
 {% include home_screen_walkthrough.html %}
+
+{% include home_story.html %}
 
 {% include home_trial90.html %}
 

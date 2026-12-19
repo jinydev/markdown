@@ -6,27 +6,113 @@
 {% endif %}
 {% assign home_key = "home_" | append: site_lang %}
 {% assign s = site.data[home_key].showcase %}
+{% assign demo = site.data.home_cro[site_lang].demo %}
 {% assign main_shot = "/assets/img/screenshots/" | append: site_lang | append: "/main-preview.png" %}
+{% assign demo_video = "/assets/video/demo-30s-" | append: site_lang | append: ".mp4" %}
 
-<section class="mq-showcase-band">
+<style>
+.mq-demo-chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 1rem;
+  background: #0f172a;
+  color: #cbd5e1;
+  font-size: 0.8rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.mq-demo-dots {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.mq-demo-dots span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.mq-demo-chapter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.mq-demo-chip {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.38rem 0.85rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.mq-demo-chip:hover {
+  border-color: #1e3a8a;
+  color: #1e3a8a;
+  background: #eef2ff;
+}
+.mq-demo-chip.is-active {
+  background: #1e3a8a;
+  border-color: #1e3a8a;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+}
+</style>
+
+<section id="demo" class="mq-showcase-band" style="scroll-margin-top: 76px;">
   <div class="container">
     <div class="text-center mb-4">
-      <span class="mq-pill-tag mb-2" style="background: #e2e8f0; color: #334155;">{{ s.pill }}</span>
-      <h2 class="fw-bold text-dark mb-2">{{ s.title }}</h2>
-      <p class="text-secondary mb-0">{{ s.subtitle }}</p>
+      <span class="mq-pill-tag mb-2" style="background: #dbeafe; color: #1e40af;">{{ demo.pill | default: s.pill }}</span>
+      <h2 class="fw-bold text-dark mb-2">{{ demo.title | default: s.title }}</h2>
+      <p class="text-secondary mx-auto mb-0" style="max-width: 760px;">{{ demo.subtitle | default: s.subtitle }}</p>
     </div>
 
     <div class="row justify-content-center">
       <div class="col-xl-11">
-        <div class="mq-showcase-frame">
-          <img
-            src="{{ main_shot | relative_url }}"
-            alt="{{ s.img_alt }}"
-            width="1600"
-            height="970"
-            loading="eager">
+        <div class="mq-showcase-frame" style="background: #0f172a;">
+          <div class="mq-demo-chrome">
+            <div class="d-flex align-items-center gap-3">
+              <span class="mq-demo-dots" aria-hidden="true">
+                <span style="background:#ef4444;"></span>
+                <span style="background:#f59e0b;"></span>
+                <span style="background:#22c55e;"></span>
+              </span>
+              <span class="fw-semibold d-none d-sm-inline">{{ demo.bar_label }}</span>
+            </div>
+            <span class="badge rounded-pill" style="background:rgba(245,158,11,0.2);color:#fbbf24;border:1px solid rgba(251,191,36,0.4);font-size:0.72rem;">
+              ● {{ demo.live_badge }}
+            </span>
+          </div>
+          <video
+            id="mqDemoVideo"
+            autoplay
+            muted
+            loop
+            playsinline
+            controls
+            preload="metadata"
+            poster="{{ main_shot | relative_url }}"
+            style="display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0f172a;">
+            <source src="{{ demo_video | relative_url }}" type="video/mp4">
+            <img src="{{ main_shot | relative_url }}" alt="{{ s.img_alt }}" width="1600" height="970">
+          </video>
         </div>
-        <div class="row g-3 mt-3 text-center text-md-start">
+
+        {% if demo.chapters %}
+        <div class="mq-demo-chapter-bar" role="group" aria-label="Demo chapters">
+          {% for ch in demo.chapters %}
+          <button type="button" class="mq-demo-chip{% if forloop.first %} is-active{% endif %}" data-seek="{{ ch.t }}">
+            {{ ch.label }}
+          </button>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="row g-3 mt-4 text-center text-md-start">
           {% for item in s.highlights %}
           <div class="col-md-4">
             <div class="px-1">
@@ -40,3 +126,40 @@
     </div>
   </div>
 </section>
+
+<script>
+(function () {
+  var vid = document.getElementById('mqDemoVideo');
+  if (!vid) return;
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.mq-demo-chip'));
+  if (!chips.length) return;
+
+  function setActive(idx) {
+    chips.forEach(function (c, i) {
+      c.classList.toggle('is-active', i === idx);
+    });
+  }
+
+  chips.forEach(function (chip, idx) {
+    chip.addEventListener('click', function () {
+      var t = parseFloat(chip.getAttribute('data-seek') || '0');
+      try {
+        vid.currentTime = t;
+        var p = vid.play();
+        if (p && p.catch) p.catch(function () {});
+      } catch (e) {}
+      setActive(idx);
+    });
+  });
+
+  vid.addEventListener('timeupdate', function () {
+    var ct = vid.currentTime || 0;
+    var active = 0;
+    for (var i = 0; i < chips.length; i++) {
+      var st = parseFloat(chips[i].getAttribute('data-seek') || '0');
+      if (ct >= st - 0.15) active = i;
+    }
+    setActive(active);
+  });
+})();
+</script>

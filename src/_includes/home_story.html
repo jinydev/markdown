@@ -1,0 +1,48 @@
+{% assign decoded_url = page.url | url_decode %}
+{% assign first_seg = decoded_url | split: '/' | slice: 1 | first %}
+{% assign site_lang = "en" %}
+{% if first_seg == "ko" or first_seg == "jp" or first_seg == "fr" or first_seg == "de" or first_seg == "es" or first_seg == "zh" %}
+  {% assign site_lang = first_seg %}
+{% endif %}
+{% assign st = site.data.home_cro[site_lang].story %}
+{% if st %}
+<section class="container my-5 py-2">
+  <div class="rounded-4 border p-4 p-md-5 bg-white shadow-sm" style="border-color: #e2e8f0 !important;">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7">
+        <span class="mq-pill-tag mb-2" style="background: #fef3c7; color: #92400e;">{{ st.pill }}</span>
+        <h2 class="fw-bold text-dark mb-3">{{ st.title }}</h2>
+        <p class="text-secondary mb-3" style="line-height: 1.75; font-size: 1rem;">{{ st.p1 }}</p>
+        <p class="text-secondary mb-4" style="line-height: 1.75; font-size: 1rem;">{{ st.p2 }}</p>
+        <div class="d-flex align-items-center gap-3 pt-2 border-top" style="border-color: #f1f5f9 !important;">
+          <img src="{{ '/assets/img/marksketch_icon.png' | relative_url }}" alt="MarkSketch" width="44" height="44" class="rounded-3 shadow-sm">
+          <div>
+            <div class="fw-bold text-dark" style="font-size: 0.94rem;">{{ st.author }}</div>
+            <div class="text-secondary" style="font-size: 0.82rem;">{{ st.role }}</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="rounded-4 p-4 h-100" style="background: #f8fafc; border: 1px solid #e2e8f0;">
+          <div class="fw-bold text-dark mb-3" style="font-size: 0.96rem;">{{ st.flow_title }}</div>
+          <div class="d-flex flex-column gap-3">
+            {% for step in st.steps %}
+            <div class="d-flex align-items-start gap-3">
+              <span class="badge rounded-circle d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width:28px;height:28px;background:#1e3a8a;color:#fff;font-size:0.8rem;">{{ forloop.index }}</span>
+              <div>
+                <div class="fw-bold text-dark" style="font-size: 0.9rem;">{{ step.title }}</div>
+                <div class="text-secondary" style="font-size: 0.83rem; line-height: 1.5;">{{ step.desc }}</div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+          <div class="mt-4 pt-3 border-top d-flex flex-wrap gap-2" style="border-color: #e2e8f0 !important;">
+            <a href="#download" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold">{{ st.cta1 }}</a>
+            <a href="{{ st.cta2_url | relative_url }}" class="btn btn-outline-secondary btn-sm rounded-pill px-3 fw-semibold">{{ st.cta2 }}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}

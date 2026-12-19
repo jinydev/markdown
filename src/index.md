@@ -1,6 +1,6 @@
 ---
 layout: home
-title: "MarkSketch — Pure Native Local Markdown, Live Ink & Lecture Studio"
+title: "MarkSketch — Local Markdown, Live Ink Annotation, 16:9 Slides & MP4 Lecture Studio"
 ---
 
 {% include home_hero.html %}
@@ -9,7 +9,11 @@ title: "MarkSketch — Pure Native Local Markdown, Live Ink & Lecture Studio"
 
 {% include home_features.html %}
 
+{% include home_compare.html %}
+
 {% include home_screen_walkthrough.html %}
+
+{% include home_story.html %}
 
 {% include home_trial90.html %}
 

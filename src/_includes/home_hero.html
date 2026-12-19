@@ -164,14 +164,25 @@
         <p class="mq-hero-subtitle">
           {{ h.subtitle_html }}
         </p>
+        {% assign hero_primary_href = h.cta_primary_url %}
+        {% assign hero_primary_ext = false %}
+        {% if h.cta_primary_url == '#download' and site.data.stores.apple_url and site.data.stores.apple_url != '' %}
+          {% assign hero_primary_href = site.data.stores.apple_url %}
+          {% assign hero_primary_ext = true %}
+        {% endif %}
         <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3">
-          <a href="{{ h.cta_primary_url | relative_url }}" class="btn mq-btn-gold btn-lg px-4 py-2 rounded-pill">
+          <a href="{% if hero_primary_ext %}{{ hero_primary_href }}{% else %}{{ hero_primary_href | relative_url }}{% endif %}"{% if hero_primary_ext %} target="_blank" rel="noopener"{% endif %} class="btn mq-btn-gold btn-lg px-4 py-2 rounded-pill">
             {{ h.cta_primary_text }}
           </a>
           <a href="{{ h.cta_secondary_url | relative_url }}" class="btn mq-btn-ghost btn-lg px-4 py-2 rounded-pill">
             {{ h.cta_secondary_text }}
           </a>
         </div>
+        {% if h.micro_trust %}
+        <div class="mt-3 small" style="color: #94a3b8; font-size: 0.86rem;">
+          {{ h.micro_trust }}
+        </div>
+        {% endif %}
       </div>
       <div class="col-lg-4 text-center">
         <div class="mq-hero-nib-stage">

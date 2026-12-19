@@ -1,6 +1,6 @@
 ---
 layout: home
-title: "MarkSketch — Windows · macOS · iPad · iPhone · Android 네이티브 마크다운 편집기 공식 가이드"
+title: "MarkSketch — 마크다운 작성 · 라이브 판서 · 16:9 슬라이드 발표 · MP4 강의 녹화"
 ---
 
 {% include home_hero.html %}
@@ -9,7 +9,11 @@ title: "MarkSketch — Windows · macOS · iPad · iPhone · Android 네이티�
 
 {% include home_features.html %}
 
+{% include home_compare.html %}
+
 {% include home_screen_walkthrough.html %}
+
+{% include home_story.html %}
 
 {% include home_trial90.html %}
 
