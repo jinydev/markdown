@@ -9,6 +9,8 @@ Turn any Markdown document into a full-screen 16:9 presentation and record studi
 
 ---
 
+{% include manual_figure.html lang="en" key="slides" %}
+
 ## 1. Authoring Slides in Markdown
 Insert a horizontal rule (`---`) between sections to create slide breaks. Headings, Markdown2 columns, callouts, offline Mermaid diagrams, and embedded YouTube clips automatically scale into balanced 16:9 slides.
 

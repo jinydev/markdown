@@ -9,6 +9,8 @@ Welcome to the official **MarkSketch** user manual. Whether you are installing M
 
 ---
 
+{% include manual_figure.html lang="en" key="workbench" %}
+
 ## Chapter 1 · Getting Started & Workspace Layout
 
 ### 1.1 Install & First Launch (5 Platforms)

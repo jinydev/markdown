@@ -9,6 +9,8 @@ Stay immersed in long-form writing with distraction-free ergonomics.
 
 ---
 
+{% include manual_figure.html lang="en" key="workbench" %}
+
 ## Focus Mode & Typewriter Mode
 - **Focus Mode**: Softly dims surrounding paragraphs so only your active sentence or block stands out at full contrast.
 - **Typewriter Mode**: Keeps your active cursor vertically centered on screen so your neck and eyes stay relaxed during long sessions.

@@ -12,6 +12,8 @@ MarkSketch는 중개 서버나 별도의 AI 월 구독을 강요하지 않는 **
 
 ---
 
+{% include manual_figure.html lang="ko" key="settings" %}
+
 ## 1. 지원하는 AI 공급자 · 로컬 LLM & 실시간 모델 목록
 
 설정 화면(**macOS `⌘,` → AI · 로컬 LLM 탭** · **iPad/iPhone/Windows/Android `⚙️ 설정`**)에서 원하는 연결 방식과 API 키를 등록합니다. macOS · iPad · iPhone에서는 **라이브 모델 목록 불러오기**를 지원하며, AI 패널 상단 드롭다운에서 설정 창을 열지 않고도 실시간으로 모델을 전환할 수 있습니다.
@@ -31,6 +33,8 @@ MarkSketch는 중개 서버나 별도의 AI 월 구독을 강요하지 않는 **
 - **특징**: **API 비용 0원 · 완전 오프라인/사내망 보안** 환경에서도 스트리밍 AI 채팅과 오프라인 벡터 SVG 다이어그램 생성을 그대로 이용할 수 있습니다. *(iPad/iPhone에서 같은 Wi-Fi의 Mac/PC Ollama에 연결할 때는 로컬 네트워크 권한을 허용해 주세요.)*
 
 ---
+
+{% include manual_figure.html lang="ko" key="ai_drawer" %}
 
 ## 2. 플랫폼별 로컬 암호화 보안 저장 구조
 

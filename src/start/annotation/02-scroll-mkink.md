@@ -9,6 +9,8 @@ Unlike screen-overlay tools that break the instant you scroll, MarkSketch anchor
 
 ---
 
+{% include manual_figure.html lang="en" key="annotation" %}
+
 ## Scroll-Synchronized Vector Canvas
 Scroll up or down freely through a 20-page lecture note — every highlight, arrow, and handwritten equation travels smoothly with the exact paragraph it belongs to and stays razor-sharp at any zoom level.
 

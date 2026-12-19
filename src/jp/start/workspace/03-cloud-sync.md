@@ -14,3 +14,5 @@ title: "2.3 クラウド同期戦略"
 ---
 
 次へ：[2.4 モバイルスワイプ作成・ファイル移動 →]({{ '/jp/start/workspace/04-mobile-swipe-move.html' | relative_url }})
+
+{% include manual_figure.html lang="jp" key="workbench" %}

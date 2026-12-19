@@ -10,3 +10,5 @@ GitHub や GitLab の HTTPS リポジトリ URL と Personal Access Token（PAT�
 ---
 
 次へ：[8.1 API キーとローカル LLM の安全設定 →]({{ '/jp/start/ai/01-api-keys-security.html' | relative_url }})
+
+{% include manual_figure.html lang="jp" key="integrated_studio" %}

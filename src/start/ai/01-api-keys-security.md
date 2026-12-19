@@ -9,10 +9,14 @@ MarkSketch follows a **Bring Your Own Key (BYOK)** model: you connect directly t
 
 ---
 
+{% include manual_figure.html lang="en" key="settings" %}
+
 ## Supported Providers
 - **Google Gemini**: Connect your Google AI Studio API key for fast, high-context drafting and image generation.
 - **OpenAI**: Connect your OpenAI API key to use GPT models directly.
 - **Local LLM (Ollama)**: Point MarkSketch to your local Ollama endpoint (default `http://localhost:11434`) to run open models **100% offline with zero data leaving your computer**.
+
+{% include manual_figure.html lang="en" key="ai_drawer" %}
 
 ## Secure Credential Storage
 API keys are saved exclusively in your native OS security vault (Keychain / DPAPI / Keystore) and transmitted solely between your device and the AI endpoint you choose.

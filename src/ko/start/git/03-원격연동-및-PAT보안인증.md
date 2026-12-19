@@ -12,6 +12,8 @@ GitHub, GitLab 등 원격 저장소와 연결해 **macOS · Windows** 여러 기
 
 ---
 
+{% include manual_figure.html lang="ko" key="integrated_studio" %}
+
 ## 1. macOS: 원격 저장소 및 PAT 암호화 인증 설정
 1. Git 패널 상단의 **원격/인증 설정 버튼**을 클릭합니다.
 2. 다음 정보를 입력하고 **`암호화 저장`**을 클릭합니다.

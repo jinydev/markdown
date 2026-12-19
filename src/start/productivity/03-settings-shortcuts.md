@@ -9,6 +9,8 @@ Tailor MarkSketch to your writing habits and preferred language.
 
 ---
 
+{% include manual_figure.html lang="en" key="settings" %}
+
 ## Real-Time 8-Language Interface
 Switch the MarkSketch app interface live without restarting across **English, Korean, Japanese, Simplified Chinese, Traditional Chinese, German, French, and Spanish** via **Settings → Appearance / Language**.
 

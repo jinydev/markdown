@@ -10,3 +10,5 @@ title: "7.1 リポジトリ初期化・Diff・ステージング"
 ---
 
 次へ：[7.2 コミット・スナップショット復元・ブランチ →]({{ '/jp/start/git/02-commits-snapshots-branches.html' | relative_url }})
+
+{% include manual_figure.html lang="jp" key="git_sidebar" %}

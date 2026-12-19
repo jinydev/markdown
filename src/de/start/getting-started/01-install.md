@@ -7,6 +7,8 @@ title: "1.1 Installation (5 Plattformen)"
 
 {% include store_badges.html local_anchor=true %}
 
+{% include manual_figure.html lang="de" key="workbench" %}
+
 ## Apple App Store (macOS · iPad · iPhone) {#install-apple}
 macOS 14+ & iPadOS/iOS 17+. Im App Store nach **MarkSketch** suchen; der 30-Tage-Test startet sofort. Ein Kauf deckt Mac, iPad und iPhone ab.
 

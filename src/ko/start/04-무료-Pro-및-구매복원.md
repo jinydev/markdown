@@ -8,6 +8,8 @@ version: MarkSketch v1.0.3
 
 # 1.4 30일 무료 체험 · 3단계 플랜 · 평생회원 및 구매 복원 안내
 
+{% include manual_figure.html lang="ko" key="settings" %}
+
 ## 1. 30일 무료 체험 & 3단계 플랜 + 평생회원 정책
 
 MarkSketch는 설치 직후 **30일 동안 Premium 전체 기능을 무료로 체험**해 본 뒤, 나의 사용 목적에 가장 잘 맞는 플랜을 합리적으로 선택할 수 있도록 설계되었습니다.

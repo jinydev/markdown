@@ -9,6 +9,8 @@ Illustrate articles, technical specifications, and lecture slides in seconds —
 
 ---
 
+{% include manual_figure.html lang="en" key="ai_drawer" %}
+
 ## Dual Engine Reliability (Cloud Raster + Vector SVG Fallback)
 1. Describe the visual you need in the AI Image tab and choose one of **6 curated visual styles** (*Editorial Illustration*, *Clean Isometric*, *Technical Blueprint*, *Minimal Diagram*, *Watercolor*, *Infographic*).
 2. MarkSketch generates the asset, saves it locally alongside your `.md` document, and inserts a clean relative Markdown image link automatically.

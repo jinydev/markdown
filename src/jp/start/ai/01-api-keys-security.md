@@ -12,3 +12,5 @@ MarkSketch はご自身の API キーやローカルモデルを直接つなぐ 
 ---
 
 次へ：[8.2 ストリーミング AI チャットと Confirm Diff →]({{ '/jp/start/ai/02-ai-chat-confirm-diff.html' | relative_url }})
+
+{% include manual_figure.html lang="jp" key="settings" %}

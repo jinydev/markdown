@@ -9,6 +9,8 @@ MarkSketch protects your documents both from accidental typing during lectures a
 
 ---
 
+{% include manual_figure.html lang="en" key="settings" %}
+
 ## Default Edit Lock Protection
 By default, documents open in **Edit Lock** mode so scrolling, touching a tablet screen, or presenting on a projector never inserts stray characters. Tap the **Lock/Unlock** toolbar button (or press `⌘E`) whenever you are ready to edit. You can customize default lock behavior in Settings.
 

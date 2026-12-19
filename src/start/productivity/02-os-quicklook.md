@@ -9,6 +9,8 @@ MarkSketch integrates deeply into macOS, Windows, iPadOS, and Android so your Ma
 
 ---
 
+{% include manual_figure.html lang="en" key="workbench" %}
+
 ## macOS Finder Quick Look (Spacebar Preview)
 Select any `.md` file in Finder and press **Spacebar** — MarkSketch's built-in Quick Look extension renders formatted headings, tables, Markdown2 callouts, and offline Mermaid diagrams immediately without even launching the main editor.
 

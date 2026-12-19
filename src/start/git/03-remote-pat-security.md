@@ -9,6 +9,8 @@ Back up your Markdown library to GitHub, GitLab, or a private Git server over en
 
 ---
 
+{% include manual_figure.html lang="en" key="integrated_studio" %}
+
 ## Connecting a Remote Repository
 1. Open the **Git Sidebar → Remote Settings**.
 2. Paste your HTTPS repository URL (for example, `https://github.com/username/my-notes.git`).

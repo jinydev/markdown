@@ -12,3 +12,5 @@ title: "7.2 コミット・スナップショット復元・ブランチ"
 ---
 
 次へ：[7.3 リモート同期と PAT セキュリティ認証 →]({{ '/jp/start/git/03-remote-pat-security.html' | relative_url }})
+
+{% include manual_figure.html lang="jp" key="git_sidebar" %}

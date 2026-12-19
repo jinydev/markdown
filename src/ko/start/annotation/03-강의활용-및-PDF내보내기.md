@@ -8,6 +8,8 @@ version: MarkSketch v1.0.3
 
 # 6.3 강의·발표 실전 활용 및 PDF 내보내기
 
+{% include manual_figure.html lang="ko" key="annotation" %}
+
 ## 1. 데스크톱 · 태블릿 라이브 강의 추천 워크플로우
 
 ### 데스크톱 (macOS · Windows)

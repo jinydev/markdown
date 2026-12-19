@@ -9,6 +9,8 @@ Open the AI drawer anytime with `⌥⌘A` to brainstorm, rewrite, translate, or 
 
 ---
 
+{% include manual_figure.html lang="en" key="ai_drawer" %}
+
 ## Live Model Switching & 5 Expert Roles
 Switch models mid-conversation and select from 5 purpose-built writing roles:
 1. **General Assistant** — Everyday Q&A and outlining.
@@ -19,6 +21,8 @@ Switch models mid-conversation and select from 5 purpose-built writing roles:
 
 ## Multi-File Context Attachment
 Attach additional `.md` files from your workspace so the AI understands your glossary, syllabus, or style guide before drafting.
+
+{% include manual_figure.html lang="en" key="integrated_studio" %}
 
 ## Confirm Diff Safe Replacement
 AI suggestions never overwrite your document automatically. Click **Preview Diff** to inspect every added or removed line side by side, then click **Apply** only when you approve.

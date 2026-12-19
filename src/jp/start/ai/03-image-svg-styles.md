@@ -10,3 +10,5 @@ AI 画像タブで説明を入力し、6 種のスタイル（エディトリア
 ---
 
 次へ：[Markdown・Markdown2 記法ガイド →]({{ '/jp/syntax/' | relative_url }})
+
+{% include manual_figure.html lang="jp" key="ai_drawer" %}

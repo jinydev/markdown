@@ -9,6 +9,8 @@ MarkSketch gives you a full month to experience every capability before deciding
 
 ---
 
+{% include manual_figure.html lang="en" key="settings" %}
+
 ## 1. 30-Day Unrestricted Free Trial
 - Starts automatically on first launch — **no sign-up and no credit card required**.
 - Unlocks **100% of Premium features**: Direct Preview Edit, Markdown2, Offline Mermaid, Built-in Git, 8-Tool Vector Ink, 16:9 Slide Presentation, Per-Slide MP4 Recording, and BYOK AI Studio.

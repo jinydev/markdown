@@ -12,3 +12,5 @@ title: "4.2 Finder Quick Look と OS 連携"
 ---
 
 次へ：[4.3 環境設定・8言語切替・ショートカット →]({{ '/jp/start/productivity/03-settings-shortcuts.html' | relative_url }})
+
+{% include manual_figure.html lang="jp" key="workbench" %}

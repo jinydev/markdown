@@ -12,3 +12,5 @@ title: "3.2 保存・自動保存・編集ロック・再読み込み"
 ---
 
 次へ：[3.3 集中ツール・折りたたみ・4種テーマ →]({{ '/jp/start/editing/03-focus-folding-themes.html' | relative_url }})
+
+{% include manual_figure.html lang="jp" key="settings" %}

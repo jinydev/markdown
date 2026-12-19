@@ -9,6 +9,8 @@ Because MarkSketch stores plain `.md` files and lightweight `.mkink` JSON sideca
 
 ---
 
+{% include manual_figure.html lang="en" key="workbench" %}
+
 ## Apple Ecosystem (Mac · iPad · iPhone)
 Store your workspace folder inside **iCloud Drive**. Edits, images, and `.mkink` lecture ink sync natively across Mac, iPad, and iPhone with zero configuration.
 

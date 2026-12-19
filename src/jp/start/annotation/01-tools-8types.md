@@ -19,3 +19,5 @@ iPad（Apple Pencil）・Windows（Surface Pen）・Android（S-Pen）ではパ�
 ---
 
 次へ：[6.2 スクロール連動と .mkink 非破壊保存 →]({{ '/jp/start/annotation/02-scroll-mkink.html' | relative_url }})
+
+{% include manual_figure.html lang="jp" key="annotation" %}

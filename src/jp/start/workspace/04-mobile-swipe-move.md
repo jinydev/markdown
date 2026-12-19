@@ -14,3 +14,5 @@ iPhone・iPad・Android では片手で素早くメモを始められる操作�
 ---
 
 次へ：[3.1 Preview 直接編集・Code・1:1 分割 →]({{ '/jp/start/editing/01-editing-modes.html' | relative_url }})
+
+{% include manual_figure.html lang="jp" key="annotation" %}

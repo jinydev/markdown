@@ -10,3 +10,5 @@ title: "6.3 講義・発表活用と板書付き PDF"
 ---
 
 次へ：[6.4 16:9 スライド発表と MP4 講義録画 →]({{ '/jp/start/annotation/04-slides-mp4.html' | relative_url }})
+
+{% include manual_figure.html lang="jp" key="annotation" %}

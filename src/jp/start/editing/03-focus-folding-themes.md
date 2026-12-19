@@ -12,3 +12,5 @@ title: "3.3 集中ツール・折りたたみ・4種テーマ"
 ---
 
 次へ：[3.4 書式付きコピー・スマート貼り付け・リンク →]({{ '/jp/start/editing/04-rich-copy-links.html' | relative_url }})
+
+{% include manual_figure.html lang="jp" key="workbench" %}

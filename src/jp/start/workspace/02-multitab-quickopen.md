@@ -12,3 +12,5 @@ title: "2.2 マルチタブ・最近の履歴・クイックオープン"
 ---
 
 次へ：[2.3 クラウド同期戦略 →]({{ '/jp/start/workspace/03-cloud-sync.html' | relative_url }})
+
+{% include manual_figure.html lang="jp" key="quick_open" %}

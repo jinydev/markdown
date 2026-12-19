@@ -9,6 +9,8 @@ Share polished deliverables with colleagues, students, or web publishers in one 
 
 ---
 
+{% include manual_figure.html lang="en" key="slides" %}
+
 ## 4 Core Exports (Free Forever — Even After Trial Expiry)
 
 ### 1. Merged Single `.md`
@@ -24,6 +26,8 @@ Produces a self-contained `.html` page with embedded typography styles, syntax h
 Exports crisp, print-ready vector PDFs with preserved headings, tables, Mermaid charts, and optional baked-in lecture annotations.
 
 ---
+
+{% include manual_figure.html lang="en" key="annotation" %}
 
 ## 5. 16:9 Slide Deck PDF *(Pro / Premium / Lifetime)*
 Transforms your `---`-separated Markdown document into a widescreen 16:9 presentation handout PDF, optionally including every slide's live vector ink sketches.

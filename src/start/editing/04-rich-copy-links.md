@@ -9,6 +9,8 @@ Move content cleanly between MarkSketch, web browsers, email clients, and office
 
 ---
 
+{% include manual_figure.html lang="en" key="split_sync" %}
+
 ## Rich Copy (`⌥⌘C`)
 Copies your selected Markdown section as clean formatted rich text (HTML + styled fallback) so pasting into Apple Mail, Microsoft Word, Google Docs, or Slack preserves headings, bold text, lists, and tables accurately.
 

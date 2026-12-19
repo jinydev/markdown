@@ -9,6 +9,8 @@ Turn any Markdown document into an interactive whiteboard without leaving MarkSk
 
 ---
 
+{% include manual_figure.html lang="en" key="annotation" %}
+
 ## Starting Annotation Mode
 Press `⌥⌘D` (or click the **Pen** icon in the toolbar) to activate the floating annotation bar. Edit Lock engages automatically so writing strokes never accidentally alter your underlying prose.
 

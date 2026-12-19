@@ -14,3 +14,5 @@ MarkSketch は独自データベースを使わず、端末上の通常フォル
 ---
 
 次へ：[2.2 マルチタブ・最近の履歴・クイックオープン →]({{ '/jp/start/workspace/02-multitab-quickopen.html' | relative_url }})
+
+{% include manual_figure.html lang="jp" key="workbench" %}

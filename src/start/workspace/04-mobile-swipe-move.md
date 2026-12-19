@@ -9,6 +9,8 @@ MarkSketch for **iPhone, iPad, and Android** is engineered for rapid capture on 
 
 ---
 
+{% include manual_figure.html lang="en" key="annotation" %}
+
 ## Swipe Left for Instant New Document
 Instead of tapping `+` and naming a file before writing, simply **swipe left** on the file/folder list:
 1. A blank editor canvas opens immediately on the right so you can start capturing ideas right away.

@@ -62,6 +62,8 @@ version: MarkSketch v1.0.3
 
 ---
 
+{% include manual_figure.html lang="ko" key="workbench" %}
+
 ## 0. 나에게 맞는 추천 학습 코스 (목적별 빠른 시작)
 
 ### 🐣 처음 설치한 초보자 (10분 완주 코스)

@@ -9,6 +9,8 @@ Move effortlessly across large documentation projects, lecture series, and resea
 
 ---
 
+{% include manual_figure.html lang="en" key="quick_open" %}
+
 ## Multi-Document Tabs
 - Press `⌘T` (macOS) / `Ctrl+T` (Windows) to open a new document tab.
 - Click any file while holding `⌘` (or middle-click) to open it in a background tab.

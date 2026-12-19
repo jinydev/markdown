@@ -9,6 +9,8 @@ title: "MarkSketch ユーザーマニュアル"
 
 ---
 
+{% include manual_figure.html lang="jp" key="workbench" %}
+
 ## 第1章 · 導入と画面構成
 
 - [1.1 インストールと初回起動（5大プラットフォーム）]({{ '/jp/start/getting-started/01-install.html' | relative_url }})

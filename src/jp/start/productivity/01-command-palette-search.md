@@ -12,3 +12,5 @@ title: "4.1 コマンドパレットと全文検索"
 ---
 
 次へ：[4.2 Finder Quick Look と OS 連携 →]({{ '/jp/start/productivity/02-os-quicklook.html' | relative_url }})
+
+{% include manual_figure.html lang="jp" key="command_palette" %}

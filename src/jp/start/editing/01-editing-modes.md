@@ -12,3 +12,5 @@ title: "3.1 Preview 直接編集・Code・1:1 分割同期"
 ---
 
 次へ：[3.2 保存・自動保存・編集ロック・再読み込み →]({{ '/jp/start/editing/02-save-lock-reload.html' | relative_url }})
+
+{% include manual_figure.html lang="jp" key="split_sync" %}

@@ -13,3 +13,5 @@ title: "6.2 スクロール連動と .mkink 非破壊保存"
 ---
 
 次へ：[6.3 講義・発表活用と板書付き PDF →]({{ '/jp/start/annotation/03-lecture-pdf.html' | relative_url }})
+
+{% include manual_figure.html lang="jp" key="annotation" %}

@@ -13,3 +13,5 @@ title: "6.4 16:9 スライド発表と MP4 講義録画"
 ---
 
 次へ：[7.1 リポジトリ初期化・Diff・ステージング →]({{ '/jp/start/git/01-init-diff-staging.html' | relative_url }})
+
+{% include manual_figure.html lang="jp" key="slides" %}

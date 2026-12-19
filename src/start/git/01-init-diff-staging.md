@@ -9,6 +9,8 @@ Track every draft of your notes, books, or lecture courses visually — with zer
 
 ---
 
+{% include manual_figure.html lang="en" key="git_sidebar" %}
+
 ## Initializing a Workspace as a Git Repo
 1. Open the **Git Sidebar (`⌃⌘3`)** on the left rail.
 2. If the current workspace is not yet version-controlled, click **Initialize Git Repository**.

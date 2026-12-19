@@ -12,3 +12,5 @@ title: "3.4 書式付きコピー・スマート貼り付け・リンク"
 ---
 
 次へ：[4.1 コマンドパレットと全文検索 →]({{ '/jp/start/productivity/01-command-palette-search.html' | relative_url }})
+
+{% include manual_figure.html lang="jp" key="split_sync" %}

@@ -11,6 +11,8 @@ MarkSketch is distributed exclusively as a signed, pure native application throu
 
 ---
 
+{% include manual_figure.html lang="en" key="workbench" %}
+
 ## Apple App Store (macOS · iPad · iPhone) {#install-apple}
 
 ### System Requirements

@@ -9,6 +9,8 @@ Switch fluidly between three tailored editing views depending on your task.
 
 ---
 
+{% include manual_figure.html lang="en" key="split_sync" %}
+
 ## 1. Preview Direct Edit (WYSIWYG-Style)
 Type directly inside the rendered document. Headings, bold/italic styles, lists, tables, callouts, and links appear in their final visual form while saving 100% clean standard Markdown behind the scenes.
 

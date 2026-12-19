@@ -12,6 +12,8 @@ MarkSketch는 운영체제와 깊숙이 결합된 순수 네이티브 앱입니�
 
 ---
 
+{% include manual_figure.html lang="ko" key="workbench" %}
+
 ## 1. macOS Finder Quick Look (`Space` 키 즉시 미리보기)
 
 macOS 기본 Finder는 `.md` 파일에서 `Space`를 누르면 꾸밈없는 일반 텍스트 원문만 보여 줍니다. MarkSketch의 Quick Look 확장을 켜면 Finder가 즉시 고품질 마크다운 뷰어로 변신합니다.

@@ -9,6 +9,8 @@ Deliver engaging classes, code reviews, and technical workshops — then hand ou
 
 ---
 
+{% include manual_figure.html lang="en" key="annotation" %}
+
 ## Classroom & Live Stream Workflow
 1. Prepare your lecture in clean Markdown2 (with callouts, code blocks, and offline Mermaid diagrams).
 2. During class, press `⌥⌘D` to sketch live over equations, trace algorithms, and underline key ideas.

@@ -11,6 +11,8 @@ MarkSketch は各 OS の公式アプリストアから純粋ネイティブア�
 
 ---
 
+{% include manual_figure.html lang="jp" key="workbench" %}
+
 ## Apple App Store（macOS・iPad・iPhone） {#install-apple}
 
 ### 動作環境

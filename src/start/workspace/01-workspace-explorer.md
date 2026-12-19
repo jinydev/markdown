@@ -9,6 +9,8 @@ MarkSketch is built around a **Local-First** philosophy: your folders on disk *a
 
 ---
 
+{% include manual_figure.html lang="en" key="workbench" %}
+
 ## Registering Unlimited Workspaces
 1. Click the **+ Add Folder** button in the File Explorer sidebar.
 2. Select any directory on your local drive, external SSD, iCloud Drive, OneDrive, or Google Drive.

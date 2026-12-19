@@ -7,6 +7,8 @@ title: "1.1 安装与首次启动（5 平台）"
 
 {% include store_badges.html local_anchor=true %}
 
+{% include manual_figure.html lang="zh" key="workbench" %}
+
 ## Apple App Store（macOS · iPad · iPhone） {#install-apple}
 支持 macOS 14+ 与 iPadOS/iOS 17+。搜索 **MarkSketch** 安装即享 30 天免费试用；一次购买三端通用。
 

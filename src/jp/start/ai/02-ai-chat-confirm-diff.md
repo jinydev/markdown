@@ -13,3 +13,5 @@ title: "8.2 ストリーミング AI チャットと Confirm Diff"
 ---
 
 次へ：[8.3 デュアル画像/SVG 生成と6種スタイル →]({{ '/jp/start/ai/03-image-svg-styles.html' | relative_url }})
+
+{% include manual_figure.html lang="jp" key="ai_drawer" %}

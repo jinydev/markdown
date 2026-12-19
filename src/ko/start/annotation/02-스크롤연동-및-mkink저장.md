@@ -8,6 +8,8 @@ version: MarkSketch v1.0.3
 
 # 6.2 스크롤·확대 연동 및 `.mkink` 비파괴 저장
 
+{% include manual_figure.html lang="ko" key="annotation" %}
+
 ## 1. 문서 좌표계 1:1 스크롤 · 확대 연동
 
 일반적인 화면 판서 도구는 모니터 위에 투명 창을 덮어씌우는 방식이라, 문서를 조금만 스크롤하거나 확대하면 필기가 글자에서 벗어나 버립니다.

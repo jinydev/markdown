@@ -9,6 +9,8 @@ Save named milestones whenever you finish a chapter or lecture, and roll back fe
 
 ---
 
+{% include manual_figure.html lang="en" key="git_sidebar" %}
+
 ## Creating Snapshot Commits
 1. Stage the files you want to record in the Git sidebar.
 2. Enter a concise summary message (for example, `Add Chapter 4 Mermaid diagrams`) and click **Commit**.
