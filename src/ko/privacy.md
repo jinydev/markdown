@@ -53,8 +53,8 @@ MarkSketch는 별도의 회원가입이나 개인정보 수집 절차가 없으�
 
 ## 6. 방침 변경 및 문의
 
-- 본 개인정보 처리방침이 변경되는 경우 공식 웹사이트(`https://mark.jiny.app/privacy.html`)를 통해 공지합니다.
-- 개인정보 관련 문의 및 고객 지원: [고객 지원 센터 (mark.jiny.app/support)](./support.md) · [GitHub Issues](https://github.com/jinydev/markquill_for_mac/issues)
+- 본 개인정보 처리방침이 변경되는 경우 공식 웹사이트(`https://mark.jiny.app/ko/privacy.html`)를 통해 공지합니다.
+- 개인정보 관련 문의 및 고객 지원: [고객 지원 센터 (mark.jiny.app/ko/support)](./support.md) · [info@jinyphp.com](mailto:info@jinyphp.com)
 
 ---
 

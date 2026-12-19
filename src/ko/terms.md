@@ -60,7 +60,7 @@ MarkSketch는 macOS, iPadOS, iOS, Windows, Android 환경에서 마크다운(`.m
 ## 5. 약관 변경 및 문의
 
 - 본 약관이 변경될 경우 공식 웹사이트(`https://mark.jiny.app/terms.html`)에 최신 버전과 시행일을 게시합니다.
-- 공식 고객 지원 및 문의: [고객 지원 센터 (mark.jiny.app/support)](./support.md) · [GitHub Issues](https://github.com/jinydev/markquill_for_mac/issues)
+- 공식 고객 지원 및 문의: [고객 지원 센터 (mark.jiny.app/ko/support)](./support.md) · [info@jinyphp.com](mailto:info@jinyphp.com)
 
 ---
 
