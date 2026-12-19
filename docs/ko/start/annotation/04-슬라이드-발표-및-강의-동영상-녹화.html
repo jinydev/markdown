@@ -1,0 +1,1418 @@
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="/assets/img/marksketch_icon.png">
+
+  <script>
+    (function () {
+      var p = window.location.pathname;
+      if (p === '/' || p === '/index.html') {
+        var saved = null;
+        try { saved = window.localStorage.getItem('marksketch_lang'); } catch (e) {}
+        var routes = { ko: '/ko/', jp: '/jp/', ja: '/jp/', fr: '/fr/', de: '/de/', es: '/es/', zh: '/zh/' };
+        if (saved && routes[saved]) {
+          window.location.replace(routes[saved]);
+          return;
+        }
+        if (!saved) {
+          var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+          for (var i = 0; i < langs.length; i++) {
+            var lc = String(langs[i] || '').toLowerCase();
+            if (lc.indexOf('ko') === 0) { window.location.replace('/ko/'); return; }
+            if (lc.indexOf('ja') === 0) { window.location.replace('/jp/'); return; }
+            if (lc.indexOf('fr') === 0) { window.location.replace('/fr/'); return; }
+            if (lc.indexOf('de') === 0) { window.location.replace('/de/'); return; }
+            if (lc.indexOf('es') === 0) { window.location.replace('/es/'); return; }
+            if (lc.indexOf('zh') === 0) { window.location.replace('/zh/'); return; }
+            if (lc.indexOf('en') === 0) { break; }
+          }
+        }
+      }
+    })();
+  </script>
+
+  <!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>6.4 16:9 슬라이드 발표 모드 &amp; MP4 강의 녹화 스튜디오 | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="6.4 16:9 슬라이드 발표 모드 &amp; MP4 강의 녹화 스튜디오" />
+<meta name="author" content="JinyDev" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android." />
+<meta name="twitter:description" property="og:description" content="Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android." />
+<link rel="canonical" href="https://mark.jiny.app/ko/start/annotation/04-%EC%8A%AC%EB%9D%BC%EC%9D%B4%EB%93%9C-%EB%B0%9C%ED%91%9C-%EB%B0%8F-%EA%B0%95%EC%9D%98-%EB%8F%99%EC%98%81%EC%83%81-%EB%85%B9%ED%99%94.html" />
+<meta property="og:url" content="https://mark.jiny.app/ko/start/annotation/04-%EC%8A%AC%EB%9D%BC%EC%9D%B4%EB%93%9C-%EB%B0%9C%ED%91%9C-%EB%B0%8F-%EA%B0%95%EC%9D%98-%EB%8F%99%EC%98%81%EC%83%81-%EB%85%B9%ED%99%94.html" />
+<meta property="og:site_name" content="MarkSketch — Pure Native Local Markdown &amp; Lecture Studio" />
+<meta property="og:image" content="https://mark.jiny.app/assets/img/marksketch_logo.png" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://mark.jiny.app/assets/img/marksketch_logo.png" />
+<meta name="twitter:title" content="6.4 16:9 슬라이드 발표 모드 &amp; MP4 강의 녹화 스튜디오" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"6.4 16:9 슬라이드 발표 모드 &amp; MP4 강의 녹화 스튜디오","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/ko/start/annotation/04-%EC%8A%AC%EB%9D%BC%EC%9D%B4%EB%93%9C-%EB%B0%9C%ED%91%9C-%EB%B0%8F-%EA%B0%95%EC%9D%98-%EB%8F%99%EC%98%81%EC%83%81-%EB%85%B9%ED%99%94.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  <link rel="alternate" hreflang="en" href="https://mark.jiny.app/">
+  <link rel="alternate" hreflang="ko" href="https://mark.jiny.app/ko/">
+  <link rel="alternate" hreflang="ja" href="https://mark.jiny.app/jp/">
+  <link rel="alternate" hreflang="fr" href="https://mark.jiny.app/fr/">
+  <link rel="alternate" hreflang="de" href="https://mark.jiny.app/de/">
+  <link rel="alternate" hreflang="es" href="https://mark.jiny.app/es/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://mark.jiny.app/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://mark.jiny.app/">
+
+  <link href="/assets/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="/assets/css/docs.css" rel="stylesheet" />
+  <link href="/assets/css/highlight.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --mq-navy-top: #1e293b;
+      --mq-navy-bot: #28286b;
+      --mq-gold: #e6a83a;
+    }
+
+    .bd-navbar {
+      background: linear-gradient(90deg, var(--mq-navy-top) 0%, var(--mq-navy-bot) 100%) !important;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.16);
+    }
+
+    .bd-navbar .navbar-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #ffffff !important;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-size: 1.15rem;
+    }
+
+    .bd-navbar .nav-link {
+      color: rgba(255, 255, 255, 0.82) !important;
+      font-weight: 500;
+      font-size: 0.93rem;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .bd-navbar .nav-link:hover,
+    .bd-navbar .nav-link.active {
+      color: #ffffff !important;
+      font-weight: 700;
+    }
+
+    /* Language Switcher (Right Navbar) */
+    .mq-lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    @media (min-width: 992px) {
+      .mq-lang-switcher {
+        flex-wrap: nowrap;
+      }
+    }
+
+    .mq-lang-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      padding: 0.18rem;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+      opacity: 0.52;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .mq-lang-btn:hover {
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+
+    .mq-lang-btn.is-active {
+      opacity: 1;
+    }
+
+    .mq-lang-btn:focus-visible {
+      outline: 2px solid var(--mq-gold);
+      outline-offset: 3px;
+      opacity: 1;
+    }
+
+    .mq-lang-flag {
+      display: block;
+      inline-size: 22px;
+      block-size: 15px;
+      border-radius: 0;
+      flex: none;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mq-lang-btn {
+        transition: none;
+      }
+      .mq-lang-btn:hover {
+        transform: none;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .mq-lang-btn.is-active {
+        outline: 2px solid Highlight;
+      }
+    }
+
+    blockquote {
+      border-left: solid 4px #3b82f6;
+      padding: 0.75rem 1rem;
+      background-color: #f8fafc;
+      border-radius: 0 0.5rem 0.5rem 0;
+      margin: 1.25rem 0;
+    }
+
+    blockquote > p:last-child {
+      margin-bottom: 0;
+    }
+
+    .bd-content table {
+      width: 100%;
+      margin-bottom: 1.5rem;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+
+    .bd-content table th,
+    .bd-content table td {
+      padding: 0.65rem 0.85rem;
+      border: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+
+    .bd-content table thead th {
+      background-color: #f1f5f9;
+      color: #1e293b;
+      font-weight: 700;
+    }
+
+    .bd-content table tbody tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    .bd-content h1, .bd-content h2, .bd-content h3 {
+      color: #0f172a;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .bd-content h2 {
+      margin-top: 2.25rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .bd-content pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1rem 1.15rem;
+      border-radius: 0.65rem;
+      overflow-x: auto;
+    }
+
+    .bd-content code {
+      font-size: 0.88em;
+    }
+
+    .bd-content p code,
+    .bd-content li code,
+    .bd-content td code {
+      background: #f1f5f9;
+      color: #1e293b;
+      padding: 0.12rem 0.35rem;
+      border-radius: 0.3rem;
+    }
+
+    h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      vertical-align: top;
+    }
+
+    strong a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .scrollBar::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .scrollBar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 5px;
+    }
+
+    .scrollBar::-webkit-scrollbar-track {
+      background: rgba(30, 41, 59, 0.05);
+    }
+  </style>
+
+  <!-- MathJax for LaTeX Rendering -->
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script type="text/javascript" id="MathJax-script" async
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+  </script>
+</head>
+
+<body>
+  <header class="navbar navbar-expand-lg bd-navbar sticky-top">
+    <nav class="container bd-gutter flex-wrap flex-lg-nowrap position-relative" aria-label="Main navigation">
+
+      <!-- Mobile: Left Sidebar Toggle -->
+      <div class="bd-navbar-toggle d-lg-none">
+        <button class="navbar-toggler p-2 text-white" type="button" data-bs-toggle="offcanvas" data-bs-target="#bdSidebar"
+          aria-controls="bdSidebar" aria-label="Toggle docs navigation">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" class="bi" fill="currentColor"
+            viewBox="0 0 16 16">
+            <path fill-rule="evenodd"
+              d="M2.5 11.5A.5.5 0 0 1 3 11h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4A.5.5 0 0 1 3 7h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4A.5.5 0 0 1 3 3h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z">
+            </path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Brand -->
+      <a class="navbar-brand p-0 me-0 me-lg-3" href="/ko/" aria-label="MarkSketch 홈">
+        <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 6px;">
+        <span>MarkSketch</span>
+      </a>
+
+      <!-- Mobile: Right Menu Toggle -->
+      <div class="d-flex d-lg-none ms-auto">
+        <button class="navbar-toggler p-2 text-white" type="button" data-bs-toggle="offcanvas" data-bs-target="#bdNavbar"
+          aria-controls="bdNavbar" aria-label="Toggle navigation">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-grid"
+            viewBox="0 0 16 16">
+            <path
+              d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5v-3zM2.5 2a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zm6.5.5A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zM1 10.5A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zm6.5.5A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3z" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Top Navigation Offcanvas -->
+      <div class="offcanvas-lg offcanvas-end flex-grow-1" tabindex="-1" id="bdNavbar"
+        aria-labelledby="bdNavbarOffcanvasLabel" data-bs-scroll="true" style="background-color: #1e293b;">
+        <div class="offcanvas-header px-4 pb-0">
+          <h5 class="offcanvas-title text-white" id="bdNavbarOffcanvasLabel">MarkSketch</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"
+            data-bs-target="#bdNavbar"></button>
+        </div>
+
+        <div class="offcanvas-body p-4 pt-0 p-lg-0">
+          <hr class="d-lg-none text-white-50">
+
+          <ul class="navbar-nav flex-column flex-lg-row bd-navbar-nav">
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/ko/feature.html">주요 기능</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/ko/pricing.html">가격 및 정책</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 active"
+                href="/ko/start/">사용자 매뉴얼</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/ko/syntax/">문법</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/ko/annotation/">판서 · 발표</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/ko/git/">Git</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/ko/ai/">AI 협업</a>
+            </li>
+            
+          </ul>
+
+          <hr class="d-lg-none text-white-50">
+
+          <div class="d-flex align-items-center ms-lg-auto mt-2 mt-lg-0">
+            <div class="mq-lang-switcher" role="group" aria-label="언어 선택">
+              <!-- English (Default) -->
+              <button type="button" class="mq-lang-btn " data-lang="en" aria-label="English" aria-pressed="false" title="English">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <g fill="#b22234">
+                    <rect y="0" width="24" height="1.23"/>
+                    <rect y="2.46" width="24" height="1.23"/>
+                    <rect y="4.92" width="24" height="1.23"/>
+                    <rect y="7.38" width="24" height="1.23"/>
+                    <rect y="9.85" width="24" height="1.23"/>
+                    <rect y="12.31" width="24" height="1.23"/>
+                    <rect y="14.77" width="24" height="1.23"/>
+                  </g>
+                  <rect width="10.4" height="8.62" fill="#3c3b6e"/>
+                  <g fill="#ffffff">
+                    <circle cx="1.9" cy="1.7" r="0.55"/><circle cx="4.1" cy="1.7" r="0.55"/><circle cx="6.3" cy="1.7" r="0.55"/><circle cx="8.5" cy="1.7" r="0.55"/>
+                    <circle cx="3.0" cy="3.2" r="0.55"/><circle cx="5.2" cy="3.2" r="0.55"/><circle cx="7.4" cy="3.2" r="0.55"/>
+                    <circle cx="1.9" cy="4.7" r="0.55"/><circle cx="4.1" cy="4.7" r="0.55"/><circle cx="6.3" cy="4.7" r="0.55"/><circle cx="8.5" cy="4.7" r="0.55"/>
+                    <circle cx="3.0" cy="6.2" r="0.55"/><circle cx="5.2" cy="6.2" r="0.55"/><circle cx="7.4" cy="6.2" r="0.55"/>
+                    <circle cx="1.9" cy="7.4" r="0.55"/><circle cx="4.1" cy="7.4" r="0.55"/><circle cx="6.3" cy="7.4" r="0.55"/><circle cx="8.5" cy="7.4" r="0.55"/>
+                  </g>
+                </svg>
+                <span class="d-lg-none">EN</span>
+              </button>
+
+              <!-- Korean (/ko/) -->
+              <button type="button" class="mq-lang-btn is-active" data-lang="ko" aria-label="한국어" aria-pressed="true" title="한국어">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <g transform="translate(12 8) rotate(33.69)">
+                    <circle r="3.8" fill="#cd2e3a"/>
+                    <path d="M -3.8,0 A 3.8,3.8 0 0 0 3.8,0 Z" fill="#0047a0"/>
+                    <circle cx="1.9" cy="0" r="1.9" fill="#0047a0"/>
+                    <circle cx="-1.9" cy="0" r="1.9" fill="#cd2e3a"/>
+                  </g>
+                  <g stroke="#111827" stroke-width="0.78" stroke-linecap="butt">
+                    <g transform="translate(5.2 3.8) rotate(-56.31)"><line x1="-2.1" y1="-1.2" x2="2.1" y2="-1.2"/><line x1="-2.1" y1="0" x2="2.1" y2="0"/><line x1="-2.1" y1="1.2" x2="2.1" y2="1.2"/></g>
+                    <g transform="translate(18.8 12.2) rotate(-56.31)"><line x1="-2.1" y1="-1.2" x2="-0.3" y2="-1.2"/><line x1="0.3" y1="-1.2" x2="2.1" y2="-1.2"/><line x1="-2.1" y1="0" x2="-0.3" y2="0"/><line x1="0.3" y1="0" x2="2.1" y2="0"/><line x1="-2.1" y1="1.2" x2="-0.3" y2="1.2"/><line x1="0.3" y1="1.2" x2="2.1" y2="1.2"/></g>
+                    <g transform="translate(18.8 3.8) rotate(56.31)"><line x1="-2.1" y1="-1.2" x2="-0.3" y2="-1.2"/><line x1="0.3" y1="-1.2" x2="2.1" y2="-1.2"/><line x1="-2.1" y1="0" x2="2.1" y2="0"/><line x1="-2.1" y1="1.2" x2="-0.3" y2="1.2"/><line x1="0.3" y1="1.2" x2="2.1" y2="1.2"/></g>
+                    <g transform="translate(5.2 12.2) rotate(56.31)"><line x1="-2.1" y1="-1.2" x2="2.1" y2="-1.2"/><line x1="-2.1" y1="0" x2="-0.3" y2="0"/><line x1="0.3" y1="0" x2="2.1" y2="0"/><line x1="-2.1" y1="1.2" x2="2.1" y2="1.2"/></g>
+                  </g>
+                </svg>
+                <span class="d-lg-none">한국어</span>
+              </button>
+
+              <!-- Japanese (/jp/) -->
+              <button type="button" class="mq-lang-btn " data-lang="jp" aria-label="日本語" aria-pressed="false" title="日本語">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <circle cx="12" cy="8" r="4.6" fill="#bc002d"/>
+                </svg>
+                <span class="d-lg-none">日本語</span>
+              </button>
+
+              <!-- French (/fr/) -->
+              <button type="button" class="mq-lang-btn " data-lang="fr" aria-label="Français" aria-pressed="false" title="Français">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect x="0" y="0" width="8" height="16" fill="#002395"/>
+                  <rect x="8" y="0" width="8" height="16" fill="#ffffff"/>
+                  <rect x="16" y="0" width="8" height="16" fill="#ed2939"/>
+                </svg>
+                <span class="d-lg-none">FR</span>
+              </button>
+
+              <!-- German (/de/) -->
+              <button type="button" class="mq-lang-btn " data-lang="de" aria-label="Deutsch" aria-pressed="false" title="Deutsch">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect x="0" y="0" width="24" height="5.34" fill="#111111"/>
+                  <rect x="0" y="5.33" width="24" height="5.34" fill="#dd0000"/>
+                  <rect x="0" y="10.66" width="24" height="5.34" fill="#ffce00"/>
+                </svg>
+                <span class="d-lg-none">DE</span>
+              </button>
+
+              <!-- Spanish (/es/) -->
+              <button type="button" class="mq-lang-btn " data-lang="es" aria-label="Español" aria-pressed="false" title="Español">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect x="0" y="0" width="24" height="4" fill="#aa151b"/>
+                  <rect x="0" y="4" width="24" height="8" fill="#f1bf00"/>
+                  <rect x="0" y="12" width="24" height="4" fill="#aa151b"/>
+                  <rect x="6.2" y="6.1" width="2.8" height="3.8" rx="0.4" fill="#aa151b"/>
+                  <rect x="6.7" y="6.7" width="1.8" height="2.6" fill="#f1bf00"/>
+                  <rect x="7.2" y="7.1" width="0.8" height="1.8" fill="#aa151b"/>
+                </svg>
+                <span class="d-lg-none">ES</span>
+              </button>
+
+              <!-- Chinese (/zh/) -->
+              <button type="button" class="mq-lang-btn " data-lang="zh" aria-label="中文" aria-pressed="false" title="中文">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#de2910"/>
+                  <polygon fill="#ffde00" points="4.5,2.2 5.1,4.0 7.0,4.0 5.5,5.1 6.0,6.9 4.5,5.8 3.0,6.9 3.5,5.1 2.0,4.0 3.9,4.0"/>
+                  <circle cx="8.6" cy="2.2" r="0.65" fill="#ffde00"/>
+                  <circle cx="10.0" cy="3.8" r="0.65" fill="#ffde00"/>
+                  <circle cx="10.0" cy="5.8" r="0.65" fill="#ffde00"/>
+                  <circle cx="8.6" cy="7.4" r="0.65" fill="#ffde00"/>
+                </svg>
+                <span class="d-lg-none">中文</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  
+
+
+
+
+
+<div class="container bd-gutter mt-3 my-md-4 bd-layout">
+  <aside class="bd-sidebar scrollBar">
+    <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="bdSidebar"
+      aria-labelledby="bdSidebarOffcanvasLabel">
+      <div class="offcanvas-header border-bottom">
+        <h5 class="offcanvas-title" id="bdSidebarOffcanvasLabel">사용자 매뉴얼 목차</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"
+          data-bs-target="#bdSidebar"></button>
+      </div>
+
+      <div class="offcanvas-body">
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<nav class="bd-links w-100" id="bd-docs-nav" aria-label="Docs navigation">
+  <ul class="bd-links-nav list-unstyled mb-0 pb-3 pb-md-2 pe-lg-2">
+    <li class="bd-links-group py-2">
+      <strong class="bd-links-heading d-flex w-100 align-items-center fw-semibold mb-2">
+        사용자 매뉴얼
+      </strong>
+      <ul class="list-unstyled fw-normal pb-2 small">
+        
+        <li>
+          
+            <a href="/ko/start/"
+              class="bd-links-link d-inline-block rounded ">
+              매뉴얼 홈 (학습 로드맵)
+            </a>
+          
+        </li>
+        
+        <li>
+          
+            
+            
+            <button
+              class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
+              data-bs-toggle="collapse" data-bs-target="#collapse-2"
+              aria-expanded="false">
+              1. 시작 및 화면 구성
+              <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
+                xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd"
+                  d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z" />
+              </svg>
+            </button>
+            <div class="collapse " id="collapse-2">
+              <ul class="list-unstyled fw-normal pb-1 small ms-3">
+                
+                <li>
+                  <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    1.1 설치 및 첫 실행 (5대 플랫폼)
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/ko/start/getting-started/02-%EB%A9%94%EB%89%B4-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    1.2 메뉴 구조 및 6대 화면 영역
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/ko/start/04-%EB%AC%B4%EB%A3%8C-Pro-%EB%B0%8F-%EA%B5%AC%EB%A7%A4%EB%B3%B5%EC%9B%90.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    1.3 30일 무료 · 플랜 및 구매 복원
+                  </a>
+                </li>
+                
+              </ul>
+            </div>
+          
+        </li>
+        
+        <li>
+          
+            
+            
+            <button
+              class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
+              data-bs-toggle="collapse" data-bs-target="#collapse-3"
+              aria-expanded="false">
+              2. 작업 영역 및 파일 관리
+              <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
+                xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd"
+                  d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z" />
+              </svg>
+            </button>
+            <div class="collapse " id="collapse-3">
+              <ul class="list-unstyled fw-normal pb-1 small ms-3">
+                
+                <li>
+                  <a href="/ko/start/02-%EC%9E%91%EC%97%85%EC%98%81%EC%97%AD-%EB%B0%8F-%ED%8C%8C%EC%9D%BC%ED%83%90%EC%83%89%EA%B8%B0.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    2.1 작업 영역 & 파일 탐색기
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/ko/start/workspace/02-%EB%A9%80%ED%8B%B0%ED%83%AD-%EC%B5%9C%EA%B7%BC%EA%B8%B0%EB%A1%9D-%EB%B9%A0%EB%A5%B8%EC%97%B4%EA%B8%B0.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    2.2 멀티 탭 · 최근 기록 · 빠른 열기
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/ko/start/workspace/03-%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-%EB%8F%99%EA%B8%B0%ED%99%94-%EC%A0%84%EB%9E%B5.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    2.3 클라우드 동기화 전략
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/ko/start/workspace/04-%EB%AA%A8%EB%B0%94%EC%9D%BC-%EC%8A%A4%EC%99%80%EC%9D%B4%ED%94%84-%EB%B0%8F-%ED%8C%8C%EC%9D%BC%EC%9D%B4%EB%8F%99.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    2.4 모바일 스와이프 · 파일 이동
+                  </a>
+                </li>
+                
+              </ul>
+            </div>
+          
+        </li>
+        
+        <li>
+          
+            
+            
+            <button
+              class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
+              data-bs-toggle="collapse" data-bs-target="#collapse-4"
+              aria-expanded="false">
+              3. 문서 편집 및 글쓰기 마스터
+              <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
+                xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd"
+                  d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z" />
+              </svg>
+            </button>
+            <div class="collapse " id="collapse-4">
+              <ul class="list-unstyled fw-normal pb-1 small ms-3">
+                
+                <li>
+                  <a href="/ko/start/editing/01-%ED%8E%B8%EC%A7%91%EB%AA%A8%EB%93%9C-%EB%B0%8F-%EB%B6%84%ED%95%A0%EB%8F%99%EA%B8%B0%ED%99%94.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    3.1 Preview 편집 · Code · 1:1 분할
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/ko/start/editing/02-%EC%A0%80%EC%9E%A5-%EC%9E%90%EB%8F%99%EC%A0%80%EC%9E%A5-%EB%8B%A4%EC%8B%9C%EC%9D%BD%EA%B8%B0.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    3.2 저장 · 자동저장 · 잠금 · 다시읽기
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/ko/start/editing/03-%EC%A7%91%EC%A4%91%EB%8F%84%EA%B5%AC-%ED%8F%B4%EB%94%A9-%ED%85%8C%EB%A7%88.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    3.3 집중 도구 · 코드 폴딩 · 4종 테마
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/ko/start/editing/04-%EC%84%9C%EC%8B%9D%EB%B3%B5%EC%82%AC-%EB%B0%8F-%EC%8A%A4%EB%A7%88%ED%8A%B8%EB%B6%99%EC%97%AC%EB%84%A3%EA%B8%B0.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    3.4 서식 복사 · 스마트 붙여넣기 · 링크
+                  </a>
+                </li>
+                
+              </ul>
+            </div>
+          
+        </li>
+        
+        <li>
+          
+            
+            
+            <button
+              class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
+              data-bs-toggle="collapse" data-bs-target="#collapse-5"
+              aria-expanded="false">
+              4. 파워 유저 생산성 & OS 통합
+              <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
+                xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd"
+                  d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z" />
+              </svg>
+            </button>
+            <div class="collapse " id="collapse-5">
+              <ul class="list-unstyled fw-normal pb-1 small ms-3">
+                
+                <li>
+                  <a href="/ko/start/productivity/01-%EC%BB%A4%EB%A7%A8%EB%93%9C%ED%8C%94%EB%A0%88%ED%8A%B8-%EB%B0%8F-%EC%A0%84%EC%B2%B4%EA%B2%80%EC%83%89.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    4.1 커맨드 팔레트 & 전체 검색
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/ko/start/productivity/02-Finder-QuickLook-OS%ED%86%B5%ED%95%A9.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    4.2 Finder Quick Look & OS 통합
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    4.3 환경 설정 · 8개국어 · 전체 단축키
+                  </a>
+                </li>
+                
+              </ul>
+            </div>
+          
+        </li>
+        
+        <li>
+          
+            
+            
+            <button
+              class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
+              data-bs-toggle="collapse" data-bs-target="#collapse-6"
+              aria-expanded="false">
+              5. 문서 내보내기 및 공유
+              <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
+                xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd"
+                  d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z" />
+              </svg>
+            </button>
+            <div class="collapse " id="collapse-6">
+              <ul class="list-unstyled fw-normal pb-1 small ms-3">
+                
+                <li>
+                  <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    5.1 5종 문서 내보내기 (PDF·HTML·MD)
+                  </a>
+                </li>
+                
+              </ul>
+            </div>
+          
+        </li>
+        
+        <li>
+          
+            
+            
+            <button
+              class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
+              data-bs-toggle="collapse" data-bs-target="#collapse-7"
+              aria-expanded="true">
+              6. 판서 · 슬라이드 발표 · MP4 녹화
+              <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
+                xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd"
+                  d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z" />
+              </svg>
+            </button>
+            <div class="collapse show" id="collapse-7">
+              <ul class="list-unstyled fw-normal pb-1 small ms-3">
+                
+                <li>
+                  <a href="/ko/start/annotation/01-%ED%8C%90%EC%84%9C%EC%8B%9C%EC%9E%91-%EB%B0%8F-%EB%8F%84%EA%B5%AC8%EC%A2%85.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    6.1 판서 시작 및 8종 벡터 도구
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/ko/start/annotation/02-%EC%8A%A4%ED%81%AC%EB%A1%A4%EC%97%B0%EB%8F%99-%EB%B0%8F-mkink%EC%A0%80%EC%9E%A5.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    6.2 스크롤 연동 및 .mkink 비파괴 저장
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/ko/start/annotation/03-%EA%B0%95%EC%9D%98%ED%99%9C%EC%9A%A9-%EB%B0%8F-PDF%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    6.3 강의·발표 활용 및 판서 PDF
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/ko/start/annotation/04-%EC%8A%AC%EB%9D%BC%EC%9D%B4%EB%93%9C-%EB%B0%9C%ED%91%9C-%EB%B0%8F-%EA%B0%95%EC%9D%98-%EB%8F%99%EC%98%81%EC%83%81-%EB%85%B9%ED%99%94.html"
+                    class="bd-links-link d-inline-block rounded active">
+                    6.4 16:9 슬라이드 발표 & MP4 녹화
+                  </a>
+                </li>
+                
+              </ul>
+            </div>
+          
+        </li>
+        
+        <li>
+          
+            
+            
+            <button
+              class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
+              data-bs-toggle="collapse" data-bs-target="#collapse-8"
+              aria-expanded="false">
+              7. 내장 Git 소스 제어
+              <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
+                xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd"
+                  d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z" />
+              </svg>
+            </button>
+            <div class="collapse " id="collapse-8">
+              <ul class="list-unstyled fw-normal pb-1 small ms-3">
+                
+                <li>
+                  <a href="/ko/start/git/01-%EC%A0%80%EC%9E%A5%EC%86%8C%EC%B4%88%EA%B8%B0%ED%99%94-%EB%B0%8F-%EB%B3%80%EA%B2%BD%EA%B4%80%EB%A6%AC.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    7.1 저장소 초기화 · Diff · 변경 관리
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/ko/start/git/02-%EC%BB%A4%EB%B0%8B-%EC%8A%A4%EB%83%85%EC%83%B7%EB%B3%B5%EC%9B%90-%EB%B8%8C%EB%9E%9C%EC%B9%98.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    7.2 커밋 · 스냅샷 복원 · 브랜치
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/ko/start/git/03-%EC%9B%90%EA%B2%A9%EC%97%B0%EB%8F%99-%EB%B0%8F-PAT%EB%B3%B4%EC%95%88%EC%9D%B8%EC%A6%9D.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    7.3 원격 연동 및 PAT 보안 인증
+                  </a>
+                </li>
+                
+              </ul>
+            </div>
+          
+        </li>
+        
+        <li>
+          
+            
+            
+            <button
+              class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
+              data-bs-toggle="collapse" data-bs-target="#collapse-9"
+              aria-expanded="false">
+              8. BYOK AI 협업 & 이미지 스튜디오
+              <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
+                xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd"
+                  d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z" />
+              </svg>
+            </button>
+            <div class="collapse " id="collapse-9">
+              <ul class="list-unstyled fw-normal pb-1 small ms-3">
+                
+                <li>
+                  <a href="/ko/start/ai/01-API%ED%82%A4-%EB%B0%8F-%EB%B3%B4%EC%95%88%EC%84%A4%EC%A0%95.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    8.1 API 키 · 로컬 LLM 보안 설정
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/ko/start/ai/02-%EB%B8%94%EB%A1%9D-AI-%EC%B1%84%ED%8C%85-%EB%B0%8F-%ED%98%91%EC%97%85.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    8.2 스트리밍 AI 채팅 · Confirm Diff
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/ko/start/ai/03-%EC%83%9D%EC%84%B1%ED%98%95-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EB%B0%8F-%EC%8A%A4%ED%83%80%EC%9D%BC%EA%B0%80%EC%9D%B4%EB%93%9C.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    8.3 듀얼 이미지/SVG · 6종 스타일
+                  </a>
+                </li>
+                
+              </ul>
+            </div>
+          
+        </li>
+        
+        <li>
+          
+            
+            
+            <button
+              class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
+              data-bs-toggle="collapse" data-bs-target="#collapse-10"
+              aria-expanded="false">
+              9. 심화 문법 매뉴얼
+              <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
+                xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd"
+                  d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z" />
+              </svg>
+            </button>
+            <div class="collapse " id="collapse-10">
+              <ul class="list-unstyled fw-normal pb-1 small ms-3">
+                
+                <li>
+                  <a href="/ko/syntax/"
+                    class="bd-links-link d-inline-block rounded ">
+                    문법 가이드 (표준 · Markdown2 · Mermaid)
+                  </a>
+                </li>
+                
+              </ul>
+            </div>
+          
+        </li>
+        
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+      </div>
+    </div>
+  </aside>
+
+  <main class="bd-main order-1">
+    
+
+
+
+
+
+
+
+
+<nav aria-label="breadcrumb" class="mt-3">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/ko/">홈</a></li>
+    
+    
+    
+      
+        
+        
+          
+          <li class="breadcrumb-item"><a href="/ko/start/">사용자 매뉴얼</a></li>
+        
+      
+    
+      
+        
+        
+          
+          <li class="breadcrumb-item"><a href="/ko/start/annotation/">판서 · 발표</a></li>
+        
+      
+    
+      
+        
+        
+          <li class="breadcrumb-item active" aria-current="page">6.4 16:9 슬라이드 발표 모드 & MP4 강의 녹화 스튜디오</li>
+        
+      
+    
+  </ol>
+</nav>
+
+    <div class="bd-content ps-lg-4">
+      <p><a href="../../">홈</a> &gt; <a href="../">사용자 매뉴얼</a> &gt; 6. 판서 · 슬라이드 발표 · MP4 녹화 &gt; <strong>6.4 16:9 슬라이드 발표 &amp; MP4 강의 녹화</strong></p>
+
+<h1 id="64-원클릭-169-슬라이드-발표-p--mp4-강의-녹화-스튜디오-r--m">6.4 원클릭 16:9 슬라이드 발표 (<code class="language-plaintext highlighter-rouge">⌥⌘P</code>) &amp; MP4 강의 녹화 스튜디오 (<code class="language-plaintext highlighter-rouge">R</code> / <code class="language-plaintext highlighter-rouge">M</code>)</h1>
+
+<p>MarkSketch(<strong>macOS · iPad · iPhone</strong>)에서는 마크다운 문서를 별도의 PowerPoint·Keynote 파일로 변환하거나 외부 화면 녹화 프로그램을 켤 필요가 없습니다. <strong><code class="language-plaintext highlighter-rouge">⌥⌘P</code> 한 번으로 현재 읽고 있던 문단이 속한 슬라이드부터 16:9 와이드스크린 발표를 시작</strong>하고, 라이브 판서와 함께 <strong>슬라이드별 MP4 강의 동영상 녹화 · 부분 재녹화 · 단일 MP4 자동 병합</strong>까지 앱 안에서 완결할 수 있습니다.</p>
+
+<div class="my-4 p-3 p-md-4 bg-white border rounded-4 shadow-sm">
+  <svg viewBox="0 0 880 190" width="100%" role="img" aria-label="MarkSketch 슬라이드 발표 및 강의 동영상 녹화 워크플로우: 마크다운 문서에서 16:9 슬라이드 발표, 라이브 판서, 슬라이드별 MP4 녹화 및 재녹화, 단일 MP4 자동 병합" xmlns="http://www.w3.org/2000/svg" style="display:block;height:auto;">
+    <defs>
+      <marker id="slideArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+      </marker>
+    </defs>
+
+    <rect x="12" y="24" width="194" height="140" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="28" y="50" font-size="11" font-weight="700" fill="#2563eb">STEP 1 · ⌥⌘P</text>
+    <text x="28" y="74" font-size="14" font-weight="800" fill="#0f172a">원클릭 슬라이드 진입</text>
+    <text x="28" y="98" font-size="11.5" fill="#475569">• 현재 문단 슬라이드 즉시 시작</text>
+    <text x="28" y="118" font-size="11.5" fill="#475569">• 자동 / --- / #·## 분할 선택</text>
+    <text x="28" y="138" font-size="11.5" fill="#475569">• 16:9 와이드스크린 스테이지</text>
+
+    <line x1="208" y1="94" x2="232" y2="94" stroke="#2563eb" stroke-width="2" marker-end="url(#slideArr)" />
+
+    <rect x="236" y="24" width="202" height="140" rx="14" fill="#0f172a" />
+    <text x="252" y="50" font-size="11" font-weight="700" fill="#fbbf24">STEP 2 · LIVE INK</text>
+    <text x="252" y="74" font-size="14" font-weight="800" fill="#ffffff">라이브 판서 &amp; 발표</text>
+    <text x="252" y="98" font-size="11.5" fill="#cbd5e1">• 한글 IME 안전 단축키</text>
+    <text x="252" y="118" font-size="11.5" fill="#cbd5e1">• 레이저·펜·형광펜·화살표</text>
+    <text x="252" y="138" font-size="11.5" fill="#93c5fd">• 핀치 줌·스크롤 잠금(S)</text>
+
+    <line x1="440" y1="94" x2="464" y2="94" stroke="#2563eb" stroke-width="2" marker-end="url(#slideArr)" />
+
+    <rect x="468" y="24" width="194" height="140" rx="14" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5" />
+    <text x="484" y="50" font-size="11" font-weight="700" fill="#b45309">STEP 3 · R / M</text>
+    <text x="484" y="74" font-size="14" font-weight="800" fill="#78350f">슬라이드별 MP4 녹화</text>
+    <text x="484" y="98" font-size="11.5" fill="#78350f">• 1080p Full HD 네이티브 녹화</text>
+    <text x="484" y="118" font-size="11.5" fill="#78350f">• HUD 제외 깨끗한 스테이지</text>
+    <text x="484" y="138" font-size="11.5" fill="#78350f">• 실수한 슬라이드만 재녹화</text>
+
+    <line x1="664" y1="94" x2="688" y2="94" stroke="#2563eb" stroke-width="2" marker-end="url(#slideArr)" />
+
+    <rect x="692" y="24" width="176" height="140" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" />
+    <text x="708" y="50" font-size="11" font-weight="700" fill="#1d4ed8">STEP 4 · MERGE</text>
+    <text x="708" y="74" font-size="14" font-weight="800" fill="#0f172a">단일 MP4 병합</text>
+    <text x="708" y="98" font-size="11.5" fill="#475569">• videos/문서명.mp4</text>
+    <text x="708" y="118" font-size="11.5" fill="#475569">• 16:9 슬라이드 PDF</text>
+    <text x="708" y="138" font-size="11.5" fill="#475569">• 2x PNG 캡처 (⌘S)</text>
+  </svg>
+</div>
+
+<hr />
+
+<h2 id="1-원클릭-169-슬라이드-발표-시작-p">1. 원클릭 16:9 슬라이드 발표 시작 (<code class="language-plaintext highlighter-rouge">⌥⌘P</code>)</h2>
+
+<h3 id="현재-문단에서-즉시-시작--3가지-슬라이드-분할-기준">현재 문단에서 즉시 시작 &amp; 3가지 슬라이드 분할 기준</h3>
+<ul>
+  <li>상단 툴바의 <strong>발표</strong> 버튼, 메뉴 <strong>보기 → 슬라이드 발표 모드 (<code class="language-plaintext highlighter-rouge">⌥⌘P</code>)</strong>, 또는 커맨드 팔레트(<code class="language-plaintext highlighter-rouge">⇧⌘K</code>)에서 실행하면 <strong>현재 화면 중앙에서 보고 있던 문단이 속한 슬라이드</strong>로 즉시 16:9 발표가 열립니다.</li>
+  <li>상단 분할 메뉴에서 문서 성격에 맞는 슬라이드 분할 방식을 선택할 수 있습니다.
+    <ul>
+      <li><strong>자동 (기본)</strong>: 문서에 <code class="language-plaintext highlighter-rouge">---</code> 구분선이 있으면 구분선 기준, 없으면 <code class="language-plaintext highlighter-rouge">#</code> / <code class="language-plaintext highlighter-rouge">##</code> 제목 기준으로 자동 분할합니다.</li>
+      <li><strong><code class="language-plaintext highlighter-rouge">---</code> 구분선</strong>: 명시적인 수평선(<code class="language-plaintext highlighter-rouge">---</code>)마다 새 슬라이드를 나눕니다.</li>
+      <li><strong><code class="language-plaintext highlighter-rouge"># · ##</code> 제목</strong>: 최상위·중제목 단위로 강의 챕터 슬라이드를 구성합니다.</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="화살표-키-역할-분리--자연스러운-트랙패드터치-제스처">화살표 키 역할 분리 &amp; 자연스러운 트랙패드·터치 제스처</h3>
+<ul>
+  <li><strong>슬라이드 이동</strong>: <code class="language-plaintext highlighter-rouge">←</code> / <code class="language-plaintext highlighter-rouge">→</code>, <code class="language-plaintext highlighter-rouge">Space</code> / <code class="language-plaintext highlighter-rouge">⇧Space</code>, <code class="language-plaintext highlighter-rouge">PageDown</code> / <code class="language-plaintext highlighter-rouge">PageUp</code>, <code class="language-plaintext highlighter-rouge">Home</code> / <code class="language-plaintext highlighter-rouge">End</code> (iPad/iPhone은 좌우 스와이프)로 슬라이드를 넘깁니다.</li>
+  <li><strong>긴 슬라이드 스크롤</strong>: <code class="language-plaintext highlighter-rouge">↑</code> / <code class="language-plaintext highlighter-rouge">↓</code>로 슬라이드 내부를 스크롤하며(<code class="language-plaintext highlighter-rouge">⇧↑</code> / <code class="language-plaintext highlighter-rouge">⇧↓</code> 3배속, <code class="language-plaintext highlighter-rouge">⌥↑</code> / <code class="language-plaintext highlighter-rouge">⌥↓</code> 최상단·최하단 이동), 모든 도구 상태에서 2손가락 스크롤 · 핀치 확대 · 스마트 줌이 그대로 동작합니다.</li>
+  <li><strong>스크롤 잠금 (<code class="language-plaintext highlighter-rouge">S</code>)</strong>: 펜이나 형광펜으로 촘촘하게 필기할 때 화면이 의도치 않게 스크롤되지 않도록 <code class="language-plaintext highlighter-rouge">S</code> 키로 스크롤을 잠그거나 해제합니다.</li>
+</ul>
+
+<hr />
+
+<h2 id="2-한글-입력기-안전-단축키--라이브-판서-도구">2. 한글 입력기 안전 단축키 &amp; 라이브 판서 도구</h2>
+
+<p>발표 중 한/영 키를 바꾸지 않아도 물리 키 위치를 기준으로 모든 단축키가 즉시 작동합니다. 또한 하단 HUD 도구 버튼에 마우스를 올리면 지연 없는 즉시 단축키 툴팁이 표시됩니다.</p>
+
+<h3 id="발표-판서-도구-전환">발표 판서 도구 전환</h3>
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">V</code></strong>: 기본 포인터 (텍스트 선택 · YouTube 재생 · 스크롤)</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">L</code></strong>: 레이저 포인터 (잠시 남았다 사라지는 붉은 궤적)</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">P</code></strong>: 자유곡선 펜 (현재 슬라이드 전용 벡터 판서)</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">H</code></strong>: 반투명 형광펜</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">A</code></strong>: 화살표 (핵심 요소 지시)</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">E</code></strong>: 지우개 (획 단위 삭제)</li>
+</ul>
+
+<h3 id="색상--굵기--실행-취소--지우기">색상 · 굵기 · 실행 취소 · 지우기</h3>
+<ul>
+  <li><strong>색상 즉시 선택 (<code class="language-plaintext highlighter-rouge">1</code> ~ <code class="language-plaintext highlighter-rouge">6</code>) / 순환 (<code class="language-plaintext highlighter-rouge">X</code> · <code class="language-plaintext highlighter-rouge">⇧X</code>)</strong>: 숫자 키나 <code class="language-plaintext highlighter-rouge">X</code> 키를 누르면 색상이 바뀌며, 포인터·지우개 상태였다면 자동으로 펜 도구로 전환되어 바로 필기할 수 있습니다.</li>
+  <li><strong>선 굵기 조절 (<code class="language-plaintext highlighter-rouge">[</code> / <code class="language-plaintext highlighter-rouge">]</code>)</strong>: <code class="language-plaintext highlighter-rouge">2pt</code>부터 <code class="language-plaintext highlighter-rouge">12pt</code>까지 실시간으로 굵기를 조절합니다.</li>
+  <li><strong>실행 취소 &amp; 정리</strong>: <code class="language-plaintext highlighter-rouge">⌫</code> / <code class="language-plaintext highlighter-rouge">Z</code> / <code class="language-plaintext highlighter-rouge">⌘Z</code> 되돌리기, <code class="language-plaintext highlighter-rouge">⇧Z</code> / <code class="language-plaintext highlighter-rouge">⇧⌘Z</code> 다시 실행, <code class="language-plaintext highlighter-rouge">C</code> / <code class="language-plaintext highlighter-rouge">⇧⌫</code> 현재 슬라이드 판서 지우기, <code class="language-plaintext highlighter-rouge">⇧C</code> / <code class="language-plaintext highlighter-rouge">⌘⌫</code> 전체 슬라이드 판서 지우기.</li>
+</ul>
+
+<h3 id="발표-보조-기능--스마트-esc-해제">발표 보조 기능 &amp; 스마트 <code class="language-plaintext highlighter-rouge">ESC</code> 해제</h3>
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">G</code></strong>: 전체 슬라이드 개요 그리드 (원하는 슬라이드로 즉시 점프)</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">N</code> &amp; <code class="language-plaintext highlighter-rouge">T</code></strong>: 발표자 노트 패널(<code class="language-plaintext highlighter-rouge">&lt;!-- notes: ... --&gt;</code> 주석 표시)과 발표 경과 타이머</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">B</code></strong>: 화면 블랙아웃 (청중 집중 유도)</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">F</code></strong>: 전체 화면 전환</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">?</code></strong>: 발표 단축키 치트시트 오버레이</li>
+  <li><strong>스마트 <code class="language-plaintext highlighter-rouge">ESC</code> 계단식 해제</strong>: 발표자 노트·개요 그리드·단축키 치트시트가 열려 있으면 먼저 닫고, 판서 도구 사용 중이면 포인터로 복귀하며, 모든 오버레이가 닫힌 기본 상태에서 <code class="language-plaintext highlighter-rouge">ESC</code>를 누르면 발표를 종료합니다.</li>
+</ul>
+
+<hr />
+
+<h2 id="3-캡처-및-169-슬라이드-pdf-내보내기">3. 캡처 및 16:9 슬라이드 PDF 내보내기</h2>
+
+<h3 id="현재-슬라이드-고해상도-캡처-s">현재 슬라이드 고해상도 캡처 (<code class="language-plaintext highlighter-rouge">⌘S</code>)</h3>
+<ul>
+  <li>발표 중 <code class="language-plaintext highlighter-rouge">⌘S</code>를 누르면 현재 슬라이드 본문과 라이브 판서가 결합된 <strong>2x 고해상도 PNG 이미지</strong>로 즉시 저장합니다.</li>
+</ul>
+
+<h3 id="169-다중-페이지-슬라이드-pdf-내보내기-pro-이상--30일-체험">16:9 다중 페이지 슬라이드 PDF 내보내기 (Pro 이상 · 30일 체험)</h3>
+<ul>
+  <li>발표 화면 상단 또는 <strong>파일 → 내보내기 → 16:9 슬라이드 PDF</strong>를 실행하면 모든 슬라이드가 깔끔한 16:9 가로 페이지로 구성된 배포용 발표 PDF가 생성됩니다.</li>
+</ul>
+
+<hr />
+
+<h2 id="4-슬라이드별-강의-동영상-녹화--부분-재녹화--단일-mp4-병합-스튜디오-r--m--premium">4. 슬라이드별 강의 동영상 녹화 · 부분 재녹화 · 단일 MP4 병합 스튜디오 (<code class="language-plaintext highlighter-rouge">R</code> / <code class="language-plaintext highlighter-rouge">M</code> · Premium)</h2>
+
+<p>긴 강의를 한 번에 녹화하다가 중간에 말실수를 해도 처음부터 다시 찍을 필요가 없습니다. MarkSketch는 <strong>슬라이드 단위로 독립 녹화</strong>한 뒤, 실수한 슬라이드만 다시 녹화해 <strong>단일 MP4 강의 동영상으로 자동 병합</strong>하는 스튜디오를 기본 내장했습니다.</p>
+
+<h3 id="깨끗한-169-네이티브-녹화">깨끗한 16:9 네이티브 녹화</h3>
+<ul>
+  <li>발표 중 <strong><code class="language-plaintext highlighter-rouge">R</code></strong> 키(또는 하단 녹화 버튼)를 누르면 즉시 녹화가 시작됩니다.</li>
+  <li><strong>HUD와 토스트 안내가 제외된 순수 16:9 슬라이드 스테이지만 캡처</strong>되며, 라이브 판서·레이저 포인터·슬라이드 스크롤·핀치 확대와 마이크 음성이 H.264 / AAC <code class="language-plaintext highlighter-rouge">.mp4</code>로 깔끔하게 기록됩니다.</li>
+  <li><strong>녹화 중 슬라이드 이동 자동 저장</strong>: 설명을 마치고 다음 슬라이드로 넘어가면 현재 슬라이드 클립이 자동으로 저장됩니다.</li>
+</ul>
+
+<h3 id="오디오--해상도--마이크-선택-옵션">오디오 · 해상도 · 마이크 선택 옵션</h3>
+<ul>
+  <li><strong>오디오 소스 3종</strong>: 마이크만 녹음 / 마이크 + 슬라이드 오디오(YouTube 재생음 등) / 무음 녹화</li>
+  <li><strong>마이크 장치 선택</strong>: 내장 마이크, USB 콘덴서 마이크, AirPods 등 연결된 입력 장치를 스튜디오에서 바로 선택</li>
+  <li><strong>해상도 선택</strong>: <code class="language-plaintext highlighter-rouge">1080p Full HD</code> 또는 <code class="language-plaintext highlighter-rouge">720p HD</code></li>
+</ul>
+
+<h3 id="녹화-스튜디오-m--검수--부분-재녹화--단일-mp4-병합">녹화 스튜디오 (<code class="language-plaintext highlighter-rouge">M</code>) — 검수 · 부분 재녹화 · 단일 MP4 병합</h3>
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">M</code></strong> 키를 눌러 녹화 스튜디오를 열면 전체 슬라이드 목록과 각 슬라이드의 녹화 상태·길이를 한눈에 확인할 수 있습니다.</li>
+  <li><strong>인라인 재생 검수 &amp; 부분 재녹화</strong>: 각 슬라이드 클립을 스튜디오 안에서 바로 재생해 확인하고, 마음에 들지 않는 슬라이드만 선택해 다시 녹화하거나 개별 내보내기·삭제할 수 있습니다.</li>
+  <li><strong>단일 MP4 자동 병합</strong>: 녹화가 완료된 슬라이드 클립을 정확한 오디오·비디오 싱크로 하나의 완성된 강의 영상으로 병합합니다.</li>
+</ul>
+
+<h3 id="자동-폴더-구조--세션-간-영속화">자동 폴더 구조 &amp; 세션 간 영속화</h3>
+<p>녹화 클립과 완성된 병합 영상은 현재 마크다운 문서와 같은 위치의 <code class="language-plaintext highlighter-rouge">videos/</code> 폴더에 자동으로 정리되며, 앱을 종료했다가 다음 날 다시 열어도 기존 슬라이드 녹화본을 그대로 불러와 이어 작업할 수 있습니다.</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>내_강의_폴더/
+├── week01-architecture.md
+├── week01-architecture.mkink
+└── videos/
+    ├── week01-architecture/
+    │   ├── slide_001.mp4
+    │   ├── slide_002.mp4
+    │   └── slide_003.mp4
+    └── week01-architecture.mp4   ← 단일 병합 완성 강의 영상
+</code></pre></div></div>
+
+<blockquote>
+  <p>처음 녹화를 시작할 때 OS의 <strong>화면 녹음(macOS)</strong> 및 <strong>마이크</strong> 권한 허용 창이 표시됩니다. 한 번 허용하면 이후 즉시 녹화가 시작됩니다.</p>
+</blockquote>
+
+<hr />
+
+<table>
+  <tbody>
+    <tr>
+      <td><a href="./03-강의활용-및-PDF내보내기.html">← 이전: 6.3 강의·발표 실전 활용 및 PDF 내보내기</a></td>
+      <td><a href="../">매뉴얼 홈</a></td>
+      <td><a href="../git/01-저장소초기화-및-변경관리.html">다음: 7.1 내장 Git 저장소 초기화 · Diff →</a></td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+    
+
+
+
+
+<div class="bd-toc mt-3 mb-5 my-lg-0 ps-xl-3 mb-lg-5 text-body-secondary">
+  <button class="btn btn-link p-md-0 mb-2 mb-md-0 text-decoration-none bd-toc-toggle d-md-none" type="button"
+    data-bs-toggle="collapse" data-bs-target="#tocContents" aria-expanded="false" aria-controls="tocContents">
+    이 페이지 목차
+  </button>
+
+  <strong class="d-none d-md-block h6 my-2">이 페이지 목차</strong>
+
+  <div class="collapse bd-toc-collapse" id="tocContents">
+    <nav id="TableOfContents"></nav>
+  </div>
+</div>
+
+  </main>
+</div>
+
+
+  
+
+
+
+
+
+
+<footer class="border-top mt-5 pt-5 pb-4 bg-light text-secondary">
+  <div class="container">
+    <div class="row g-4 mb-4">
+      <div class="col-lg-5">
+        <div class="d-flex align-items-center mb-3">
+          <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="32" height="32" class="me-2" style="border-radius: 7px;">
+          <span class="fs-5 fw-bold text-dark">MarkSketch</span>
+        </div>
+        <p class="small text-secondary mb-3 pe-lg-4 lh-base">
+          종속 없는 순수 .md 로컬 마크다운 문서를 가장 쉽게 관리하는 5대 플랫폼 순수 네이티브 앱(macOS · Windows · iPad · iPhone · Android)입니다. 설치 후 30일 전 기능 무료 체험 후 Basic($9.99/년) · Pro($19.99/년) · Premium($29.99/년) 또는 평생회원($79.99)으로 이용할 수 있습니다.
+        </p>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#LocalFirst</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#MarkSketch</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#macOS_Windows</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#iPad_iPhone</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Android</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Markdown2</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#강의판서</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Git통합</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#AI협업</span>
+          
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-3">
+        <h6 class="fw-bold text-dark mb-3">사용자 매뉴얼</h6>
+        <ul class="list-unstyled small mb-0">
+          
+          <li class="mb-2">
+            <a href="/ko/feature.html" class="text-secondary text-decoration-none">
+              ✨ 핵심 주요 기능 소개
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/ko/start/" class="text-secondary text-decoration-none">
+              사용자 매뉴얼 (시작 · 기본 · 활용)
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/ko/syntax/" class="text-secondary text-decoration-none">
+              문법 (기본 · 확장)
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/ko/annotation/" class="text-secondary text-decoration-none">
+              특화 판서 기능 (.mkink)
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/ko/git/" class="text-secondary text-decoration-none">
+              내장 Git 소스 제어
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/ko/ai/" class="text-secondary text-decoration-none">
+              AI 협업 문서 작성
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+
+      <div class="col-6 col-lg-4">
+        <h6 class="fw-bold text-dark mb-3">핵심 문서 및 참고</h6>
+        <ul class="list-unstyled small mb-0">
+          
+          <li class="mb-2">
+            <a href="/ko/start/getting-started/02-%EB%A9%94%EB%89%B4-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html"
+               
+               class="text-secondary text-decoration-none">
+              메뉴 구조 및 6대 화면 구성
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/ko/syntax/standard/"
+               
+               class="text-secondary text-decoration-none">
+              ① 기본 문법 (표준 Markdown)
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/ko/syntax/extended/"
+               
+               class="text-secondary text-decoration-none">
+              ② 확장 문법 (MarkSketch Markdown2)
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html"
+               
+               class="text-secondary text-decoration-none">
+              문서 내보내기 5종 (Export) 매뉴얼
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html"
+               
+               class="text-secondary text-decoration-none">
+              환경 설정 · 8개국어 · 전체 단축키
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/ko/pricing.html"
+               
+               class="text-secondary text-decoration-none">
+              가격 및 플랜 안내 (30일 무료 · $9.99/년~ · 평생회원)
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/ko/support.html"
+               
+               class="text-secondary text-decoration-none">
+              고객 지원 센터 (Support · FAQ)
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/ko/start/04-%EB%AC%B4%EB%A3%8C-Pro-%EB%B0%8F-%EA%B5%AC%EB%A7%A4%EB%B3%B5%EC%9B%90.html"
+               
+               class="text-secondary text-decoration-none">
+              구독 시작 및 구매 복원 안내
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/ko/terms.html"
+               
+               class="text-secondary text-decoration-none">
+              이용약관 (Terms of Use)
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/ko/privacy.html"
+               
+               class="text-secondary text-decoration-none">
+              개인정보 처리방침 (Privacy Policy)
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+    </div>
+
+    <hr class="my-3 text-muted">
+    <div class="row align-items-center small">
+      <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+        <p class="mb-0 text-secondary">
+          Copyright &copy; 2026 <strong>JinyDev</strong>. All Rights Reserved.
+        </p>
+      </div>
+      <div class="col-md-6 text-center text-md-end">
+        <a href="/ko/support.html" class="text-decoration-none text-secondary me-3">고객 지원</a>
+        <a href="/ko/terms.html" class="text-decoration-none text-secondary me-3">이용약관</a>
+        <a href="/ko/privacy.html" class="text-decoration-none text-secondary me-3">개인정보 처리방침</a>
+        <a href="#" class="text-decoration-none text-secondary" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+          맨 위로 ↑
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-w76AqPfDkMBDXo30jS1Sgez6pr3x5MlQ1ZAGC+nuZB+EYdgRZgiwxhTBTkF7CXvN"
+    crossorigin="anonymous"></script>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+
+    window.addEventListener('load', async function () {
+      mermaid.initialize({ startOnLoad: false });
+      const mermaidCodes = document.querySelectorAll('pre code.language-mermaid');
+      const mermaidDivs = [];
+      mermaidCodes.forEach(codeBlock => {
+        const mermaidDefinition = codeBlock.textContent.trim();
+        const container = codeBlock.closest('div.highlighter-rouge');
+        const mermaidDiv = document.createElement('div');
+        mermaidDiv.className = 'mermaid';
+        mermaidDiv.textContent = mermaidDefinition;
+        if (container) {
+          container.replaceWith(mermaidDiv);
+        } else if (codeBlock.parentElement) {
+          codeBlock.parentElement.replaceWith(mermaidDiv);
+        }
+        mermaidDivs.push(mermaidDiv);
+      });
+      if (mermaidDivs.length > 0) {
+        await mermaid.run({ nodes: mermaidDivs });
+      }
+    });
+  </script>
+  <script src="/assets/js/toc.js"></script>
+  <script src="/assets/js/lang.js"></script>
+</body>
+
+</html>

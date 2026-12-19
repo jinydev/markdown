@@ -1,8 +1,16 @@
-{% assign f = site.data.footer %}
+{% assign decoded_url = page.url | url_decode %}
+{% assign first_seg = decoded_url | split: '/' | slice: 1 | first %}
+{% assign site_lang = "en" %}
+{% assign lang_prefix = "" %}
+{% if first_seg == "ko" or first_seg == "jp" or first_seg == "fr" or first_seg == "de" or first_seg == "es" or first_seg == "zh" %}
+  {% assign site_lang = first_seg %}
+  {% assign lang_prefix = "/" | append: first_seg %}
+{% endif %}
+{% assign t = site.data.i18n[site_lang] %}
+{% assign f = t.footer %}
 <footer class="border-top mt-5 pt-5 pb-4 bg-light text-secondary">
   <div class="container">
     <div class="row g-4 mb-4">
-      <!-- 브랜드 소개 -->
       <div class="col-lg-5">
         <div class="d-flex align-items-center mb-3">
           <img src="{{ '/assets/img/marksketch_icon.png' | relative_url }}" alt="MarkSketch" width="32" height="32" class="me-2" style="border-radius: 7px;">
@@ -18,9 +26,8 @@
         </div>
       </div>
 
-      <!-- 사용자 가이드 -->
       <div class="col-6 col-lg-3">
-        <h6 class="fw-bold text-dark mb-3">사용자 매뉴얼</h6>
+        <h6 class="fw-bold text-dark mb-3">{{ t.ui.footer_guide_heading }}</h6>
         <ul class="list-unstyled small mb-0">
           {% for link in f.guide_links %}
           <li class="mb-2">
@@ -32,9 +39,8 @@
         </ul>
       </div>
 
-      <!-- 주요 문서 & 링크 -->
       <div class="col-6 col-lg-4">
-        <h6 class="fw-bold text-dark mb-3">핵심 문서 및 참고</h6>
+        <h6 class="fw-bold text-dark mb-3">{{ t.ui.footer_resources_heading }}</h6>
         <ul class="list-unstyled small mb-0">
           {% for link in f.resource_links %}
           <li class="mb-2">
@@ -51,19 +57,18 @@
 
     <hr class="my-3 text-muted">
     <div class="row align-items-center small">
-      <div class="col-md-7 text-center text-md-start mb-2 mb-md-0">
+      <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
         <p class="mb-0 text-secondary">
           Copyright &copy; {{ f.copyright.years }} <strong>{{ f.copyright.owner }}</strong>. {{ f.copyright.rights }}
         </p>
       </div>
-      <div class="col-md-5 text-center text-md-end">
-        <a href="{{ '/support.html' | relative_url }}" class="text-decoration-none text-secondary me-3">고객 지원</a>
-        <a href="{{ '/terms.html' | relative_url }}" class="text-decoration-none text-secondary me-3">이용약관</a>
-        <a href="{{ '/privacy.html' | relative_url }}" class="text-decoration-none text-secondary me-3">개인정보 처리방침</a>
-        <a href="#" class="text-decoration-none text-secondary me-3" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
-          맨 위로 ↑
+      <div class="col-md-6 text-center text-md-end">
+        <a href="{{ lang_prefix | append: '/support.html' | relative_url }}" class="text-decoration-none text-secondary me-3">{{ t.ui.footer_support }}</a>
+        <a href="{{ lang_prefix | append: '/terms.html' | relative_url }}" class="text-decoration-none text-secondary me-3">{{ t.ui.footer_terms }}</a>
+        <a href="{{ lang_prefix | append: '/privacy.html' | relative_url }}" class="text-decoration-none text-secondary me-3">{{ t.ui.footer_privacy }}</a>
+        <a href="#" class="text-decoration-none text-secondary" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+          {{ t.ui.footer_back_to_top }}
         </a>
-        <a href="https://github.com/jinydev/markquill_for_mac" target="_blank" rel="noopener" class="text-decoration-none text-secondary">GitHub</a>
       </div>
     </div>
   </div>

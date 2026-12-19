@@ -1,132 +1,367 @@
 ---
-title: MarkSketch 핵심 주요 기능 소개
-version: MarkSketch v1.0.3
-platform: macOS 14+ · Windows 10/11 · iPadOS 17+ · iOS 17+ · Android 8.0+ (API 26+)
+layout: home
+title: "MarkSketch Features — Write Markdown, Sketch Live, Present 16:9 Slides, Record MP4 & Co-Write with AI"
 ---
 
-[홈](./index.md) > **주요 기능 소개**
+<style>
+.ms-feat-hero {
+  background: linear-gradient(135deg, #0b1120 0%, #172554 48%, #28286b 100%);
+  color: #f8fafc;
+  padding: 4.5rem 1.5rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+.ms-feat-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 82% 20%, rgba(251, 191, 36, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 14% 85%, rgba(99, 102, 241, 0.22) 0%, transparent 45%);
+  pointer-events: none;
+}
+.ms-feat-hero .container { position: relative; z-index: 1; }
+.ms-hero-kicker {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.42);
+  color: #fcd34d; padding: 0.35rem 1rem; border-radius: 999px;
+  font-size: 0.82rem; font-weight: 700; letter-spacing: 0.03em;
+}
+.ms-hero-h1 {
+  font-size: clamp(2rem, 4.2vw, 3.2rem); font-weight: 800; line-height: 1.18;
+  letter-spacing: -0.03em; color: #ffffff;
+}
+.ms-hero-lead { font-size: 1.09rem; color: #cbd5e1; line-height: 1.72; max-width: 780px; }
+.ms-btn-amber {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #0f172a !important; font-weight: 800; border: none;
+  box-shadow: 0 10px 24px -6px rgba(245, 158, 11, 0.5);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.ms-btn-amber:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -6px rgba(245, 158, 11, 0.65); }
+.ms-btn-outline-light {
+  border: 1.5px solid rgba(255, 255, 255, 0.42); color: #ffffff !important; font-weight: 600;
+}
+.ms-btn-outline-light:hover { background: rgba(255, 255, 255, 0.12); border-color: #ffffff; }
+.ms-jump-bar {
+  background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid #e2e8f0;
+  position: sticky; top: 56px; z-index: 20;
+}
+.ms-jump-pill {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  font-size: 0.82rem; font-weight: 600; color: #334155; text-decoration: none;
+  padding: 0.38rem 0.85rem; border-radius: 999px; background: #f1f5f9;
+  border: 1px solid transparent; transition: all 0.15s ease; white-space: nowrap;
+}
+.ms-jump-pill:hover { background: #1e293b; color: #ffffff; }
+.ms-band-white { background: #ffffff; padding: 5rem 0; }
+.ms-band-slate {
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+  border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; padding: 5rem 0;
+}
+.ms-band-ivory {
+  background: linear-gradient(135deg, #fffdf7 0%, #f8fafc 60%, #f1f5f9 100%);
+  border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; padding: 5rem 0;
+}
+.ms-eyebrow {
+  display: inline-block; font-size: 0.76rem; font-weight: 800;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 0.28rem 0.78rem; border-radius: 999px; margin-bottom: 0.85rem;
+}
+.ms-sec-title {
+  font-size: clamp(1.65rem, 3vw, 2.35rem); font-weight: 800; color: #0f172a;
+  line-height: 1.24; letter-spacing: -0.025em;
+}
+.ms-sec-sub { font-size: 1.03rem; color: #475569; line-height: 1.72; }
+.ms-visual-frame {
+  border-radius: 1.25rem; overflow: hidden; border: 1px solid #cbd5e1;
+  background: #0f172a; box-shadow: 0 24px 52px -20px rgba(15, 23, 42, 0.28);
+}
+.ms-visual-frame img { display: block; width: 100%; height: auto; }
+.ms-card {
+  background: #ffffff; border: 1px solid #e2e8f0; border-radius: 1.15rem;
+  padding: 1.5rem; height: 100%;
+  box-shadow: 0 10px 24px -18px rgba(15, 23, 42, 0.16);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.ms-card:hover {
+  transform: translateY(-4px); box-shadow: 0 18px 34px -16px rgba(15, 23, 42, 0.2);
+  border-color: #94a3b8;
+}
+.ms-stat-pill {
+  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 1rem; padding: 1rem 1.25rem; height: 100%;
+}
+</style>
 
-# MarkSketch 핵심 주요 기능
+<!-- 1. HERO -->
+<section class="ms-feat-hero">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="ms-hero-kicker mb-3">THE ALL-IN-ONE PURE NATIVE MARKDOWN STUDIO</div>
+      <h1 class="ms-hero-h1 mb-3">
+        Not Just Another Markdown Editor.<br>
+        Write, Sketch, Present &amp; Record in One App.
+      </h1>
+      <p class="ms-hero-lead mx-auto mb-4">
+        Keep every note as a plain local <code>.md</code> file with zero cloud lock-in, then unlock capabilities no ordinary editor offers:
+        <strong>direct Preview editing</strong>, <strong>scroll-synced 8-tool vector ink (<code>.mkink</code>)</strong>,
+        <strong>one-click 16:9 slide presentation &amp; MP4 lecture recording studio</strong>,
+        <strong>offline 6-type Mermaid diagrams</strong>, <strong>built-in visual Git</strong>, and <strong>BYOK AI with zero subscription markup</strong>.
+      </p>
+      <div class="d-flex flex-wrap justify-content-center gap-3">
+        <a href="{{ '/pricing.html' | relative_url }}" class="btn ms-btn-amber btn-lg rounded-pill px-4">
+          Start 30-Day Free Trial →
+        </a>
+        <a href="{{ '/start/' | relative_url }}" class="btn ms-btn-outline-light btn-lg rounded-pill px-4">
+          Read User Manual
+        </a>
+      </div>
+    </div>
 
-**MarkSketch**는 별도의 클라우드 DB나 독자 포맷에 문서를 가두지 않는 **로컬-퍼스트(Local-First) 네이티브 마크다운 문서 관리·편집·판서·발표 앱**입니다. 내 PC·스마트폰·태블릿의 순수 `.md` 폴더를 그대로 열어 100% 오프라인으로 관리하면서도, **macOS · Windows · iPad · iPhone · Android** 5대 플랫폼 순수 네이티브 환경에서 **Preview 직접 편집**, **강의 판서(`.mkink`)**, **원클릭 16:9 슬라이드 발표 & MP4 강의 녹화 스튜디오**, **오프라인 Mermaid 6종 & YouTube 인라인 재생**, **Finder Quick Look**, **BYOK AI 협업**을 하나로 통합했습니다. 처음 설치 후 **30일간 Premium 모든 기능을 무료로 체험**하고, 이후 **Basic($9.99/년) · Pro($19.99/년) · Premium($29.99/년)** 또는 **평생회원($79.99 1회 결제)** 중 합리적으로 선택해 계속 이용할 수 있습니다.
+    <div class="row justify-content-center mb-4">
+      <div class="col-xl-11">
+        <div class="ms-visual-frame" style="border-color: rgba(255,255,255,0.2);">
+          <img src="{{ '/assets/img/features/feature_hero_showcase.jpg' | relative_url }}" alt="MarkSketch all-in-one Markdown editing, live annotation, and slide studio" loading="eager">
+        </div>
+      </div>
+    </div>
 
-![MarkSketch for macOS 실제 실행 화면 — Preview 직접 편집, 실시간 목차, Markdown2 콜아웃 및 2단 카드 레이아웃](./assets/img/screenshots/mac-preview-showcase.png)
+    <div class="row g-3 text-center">
+      <div class="col-6 col-lg-3">
+        <div class="ms-stat-pill">
+          <div class="fs-4 fw-bold text-white">5 Platforms</div>
+          <div class="small text-white-50">macOS · Windows · iPad · iPhone · Android</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="ms-stat-pill">
+          <div class="fs-4 fw-bold" style="color: #fcd34d;">100% Pure Native</div>
+          <div class="small text-white-50">Instant launch · Plain local .md folders</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="ms-stat-pill">
+          <div class="fs-4 fw-bold text-white">8 Vector Tools + MP4</div>
+          <div class="small text-white-50">.mkink sidecar · 16:9 Slides · Auto-Merge</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="ms-stat-pill">
+          <div class="fs-4 fw-bold" style="color: #6ee7b7;">30-Day Full Trial</div>
+          <div class="small text-white-50">No card · From $9.99/yr or $79.99 Lifetime</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
----
+<!-- STICKY JUMP BAR -->
+<nav class="ms-jump-bar py-2" aria-label="Feature sections">
+  <div class="container d-flex gap-2 overflow-auto">
+    <a href="#preview-edit" class="ms-jump-pill">✍️ Direct Preview</a>
+    <a href="#ink-annotation" class="ms-jump-pill">🖍️ Vector Ink (.mkink)</a>
+    <a href="#slide-studio" class="ms-jump-pill">🎬 16:9 Slides &amp; MP4</a>
+    <a href="#markdown2-mermaid" class="ms-jump-pill">📊 Markdown2 &amp; Mermaid</a>
+    <a href="#byok-ai" class="ms-jump-pill">🤖 BYOK AI Studio</a>
+    <a href="#os-integration" class="ms-jump-pill">⚡ Quick Look &amp; Power Tools</a>
+    <a href="#local-ecosystem" class="ms-jump-pill">🌐 Local-First &amp; Git</a>
+  </div>
+</nav>
 
-## 1. 마크다운 문서를 Preview 모드에서 바로 수정 및 편집할 수 있습니다
+<!-- 2. DIRECT PREVIEW & SPLIT SYNC -->
+<section id="preview-edit" class="ms-band-white">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="ms-eyebrow" style="background: #dbeafe; color: #1d4ed8;">01 · EFFORTLESS WRITING</span>
+        <h2 class="ms-sec-title mb-3">Edit Directly in Preview — or Sync 1:1 with Raw Code</h2>
+        <p class="ms-sec-sub mb-4">
+          Why switch windows just to see how your document looks? Type headings, checklists, tables, and Markdown2 callouts directly in rendered Preview mode — or open 1:1 bidirectional Split mode where scrolling and cursor position stay locked in harmony.
+        </p>
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <div class="ms-card p-3">
+              <div class="fw-bold text-dark small mb-1">🔒 Default Edit Lock</div>
+              <p class="small text-secondary mb-0">Documents open safely locked so accidental keystrokes never corrupt notes during reading or live lectures.</p>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="ms-card p-3">
+              <div class="fw-bold text-dark small mb-1">📋 Rich Copy &amp; Smart Paste</div>
+              <p class="small text-secondary mb-0">Paste into Word, Notion, or Mail with formatting intact (<code>⌥⌘C</code>), or turn web HTML into clean Markdown (<code>⇧⌥⌘V</code>).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="ms-visual-frame">
+          <img src="{{ '/assets/img/features/feature_preview_split.jpg' | relative_url }}" alt="Direct Preview editing and 1:1 split synchronization" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-복잡한 마크다운 기호를 외우거나 왼쪽 코드와 오른쪽 미리보기를 번갈아 보며 수정할 필요가 없습니다. **MarkSketch는 앱을 여는 순간 완성된 서식이 보이는 Preview 모드가 기본**이며, 워드프로세서처럼 본문을 클릭해 바로 타이핑하고 편집할 수 있습니다.
+<!-- 3. SCROLL-SYNCED VECTOR INK -->
+<section id="ink-annotation" class="ms-band-slate">
+  <div class="container">
+    <div class="row align-items-center g-5 flex-lg-row-reverse">
+      <div class="col-lg-6">
+        <span class="ms-eyebrow" style="background: #ffe4e6; color: #be123c;">02 · NON-DESTRUCTIVE VECTOR INK</span>
+        <h2 class="ms-sec-title mb-3">Draw Directly on Markdown — Your Ink Scrolls With the Text</h2>
+        <p class="ms-sec-sub mb-4">
+          Press <code>⌥⌘D</code> to unlock 8 precision vector tools (Pen, Highlighter, Arrow, Rectangle, Circle, Line, Text, Eraser). Every stroke stays anchored to the exact paragraph as you scroll and saves cleanly into a separate <code>.mkink</code> JSON sidecar — keeping your original <code>.md</code> 100% pure and Git-friendly.
+        </p>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <span class="badge bg-white text-dark border px-3 py-2">Apple Pencil · Surface Pen · S-Pen</span>
+          <span class="badge bg-white text-dark border px-3 py-2">Hardware Palm Rejection</span>
+          <span class="badge bg-white text-dark border px-3 py-2">Annotated PDF Export</span>
+        </div>
+        <a href="{{ '/annotation/' | relative_url }}" class="fw-bold text-decoration-none">Explore the Annotation &amp; Lecture Studio →</a>
+      </div>
+      <div class="col-lg-6">
+        <div class="ms-visual-frame">
+          <img src="{{ '/assets/img/features/feature_ink_annotation.jpg' | relative_url }}" alt="Scroll-synced vector ink annotation over Markdown documents" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-### 왜 편리한가요?
-- **종속 없는 로컬 마크다운 관리**: 파일 가져오기(Import)나 DB 변환 없이 내 디스크·iCloud Drive·OneDrive·Google Drive·Git 폴더의 순수 `.md` 파일을 그대로 열어 관리합니다.
-- **WYSIWYG Preview 직접 편집 (`⌥⌘1` / `Ctrl+Alt+1`) & 기본 수정 잠금 (`Ctrl+L`)**: 문서 열람 시 기본 **읽기 전용 수정 잠금**으로 실수 입력을 막고, 원클릭/원탭으로 잠금을 해제해 워드프로세서처럼 바로 작성·수정합니다.
-- **Code 원문 (`⌥⌘2` / `Ctrl+Alt+2`) & 1:1 분할 모드 (`⌥⌘3` / `Ctrl+Alt+3`) 즉시 전환**: 정밀한 원문 제어가 필요할 때는 `⌘/`(Mac) 또는 상단 모드 전환으로 Code·분할 모드로 즉시 전환합니다.
-- **서식 유지 복사 (`⌥⌘C`) & 스마트 붙여넣기 (`⇧⌥⌘V`)**: Apple Notes·Notion·Word·Mail로 서식을 유지해 붙여넣기(HTML + RTF + 평문)할 수 있으며, 웹 페이지·Notion의 리치 HTML을 표준 GFM 마크다운으로 자동 변환하거나 텍스트 선택 상태에서 URL을 붙여넣어 즉시 링크로 변환합니다.
-- **`⌘+클릭` 문서 링크 탐색**: Preview와 Code 어디서든 `⌘+클릭`으로 외부 URL(기본 브라우저), 문서 내부 `#heading-slug` 앵커, 로컬 상대·절대 경로 `.md` 파일(`./guide.md#section-2` 포함)을 MarkSketch 탭으로 즉시 이동합니다.
-- **4종 에디토리얼 테마 & 집중 도구**: `Paper Light`, `Midnight Dark`, `Warm Sepia`, `GitHub Clean` 4종 테마와 **포커스 모드(`⌥⌘F` / `Ctrl+Alt+F`) · 타자기 모드(`⇧⌘T` / `Ctrl+Shift+T`)**를 제공합니다.
+<!-- 4. 16:9 SLIDE PRESENTATION & MP4 LECTURE STUDIO -->
+<section id="slide-studio" class="ms-band-white">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="ms-eyebrow" style="background: #fef3c7; color: #92400e;">03 · ONE-CLICK LECTURE STUDIO</span>
+        <h2 class="ms-sec-title mb-3">Turn Any Markdown File Into a 16:9 Presentation &amp; Narrated MP4 Course</h2>
+        <p class="ms-sec-sub mb-4">
+          Split sections with <code>---</code> and press <code>⌥⌘P</code>. Your notes immediately become a crisp 16:9 slide deck with live vector ink, laser pointer, and built-in per-slide MP4 recording. Made a mistake on Slide 7? Re-record just Slide 7 and press <code>M</code> to auto-merge the entire lecture into one clean MP4 — no video editor required.
+        </p>
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <div class="ms-card p-3">
+              <div class="fw-bold text-dark small mb-1">🎙️ Partial Slide Re-Record</div>
+              <p class="small text-secondary mb-0">Fix a single slide in seconds without re-recording a 30-minute video from scratch.</p>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="ms-card p-3">
+              <div class="fw-bold text-dark small mb-1">🎞️ Instant Single-MP4 Merge</div>
+              <p class="small text-secondary mb-0">Press <code>M</code> to stitch every recorded slide clip into a ready-to-upload HD MP4.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="ms-visual-frame">
+          <img src="{{ '/assets/img/features/feature_slide_recording.jpg' | relative_url }}" alt="16:9 slide presentation and per-slide MP4 lecture recording studio" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-> 자세한 사용법: [기본 사용법 (메뉴 · 편집 모드)](./basic/index.md) · [편집 모드 및 집중 도구](./basic/02-편집모드-및-집중도구.md) · [저장 · 자동저장 · 다시읽기](./basic/03-저장-자동저장-다시읽기.md)
+<!-- 5. MARKDOWN2, OFFLINE MERMAID & YOUTUBE -->
+<section id="markdown2-mermaid" class="ms-band-ivory">
+  <div class="container">
+    <div class="row align-items-center g-5 flex-lg-row-reverse">
+      <div class="col-lg-6">
+        <span class="ms-eyebrow" style="background: #dcfce7; color: #166534;">04 · VISUAL DOCUMENTATION</span>
+        <h2 class="ms-sec-title mb-3">Offline 6-Type Mermaid Diagrams, Inline YouTube &amp; Markdown2 Layouts</h2>
+        <p class="ms-sec-sub mb-4">
+          Create textbook-quality documents without touching CSS. MarkSketch renders <strong>Flowchart, Sequence, State, Mindmap, Pie, and ER</strong> Mermaid diagrams <strong>100% offline</strong>, embeds playable YouTube videos directly in documents and slides, and extends standard Markdown with intuitive <code>:::columns</code>, 5-type <code>:::callout</code> blocks, interactive image resizing, and modular document includes.
+        </p>
+        <a href="{{ '/syntax/' | relative_url }}" class="fw-bold text-decoration-none">Browse Standard &amp; Markdown2 Syntax Guide →</a>
+      </div>
+      <div class="col-lg-6">
+        <div class="ms-visual-frame">
+          <img src="{{ '/assets/img/features/feature_markdown2_mermaid.jpg' | relative_url }}" alt="Offline Mermaid diagrams, inline YouTube, and Markdown2 callouts" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
----
+<!-- 6. BYOK AI STUDIO -->
+<section id="byok-ai" class="ms-band-white">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="ms-eyebrow" style="background: #f3e8ff; color: #6d28d9;">05 · ZERO-MARKUP BYOK AI</span>
+        <h2 class="ms-sec-title mb-3">Bring Your Own API Key — or Run 100% Private Local LLMs</h2>
+        <p class="ms-sec-sub mb-4">
+          Connect <strong>Google Gemini, OpenAI, or your own offline Ollama server</strong> directly from your OS Keychain. Switch models mid-chat, attach reference <code>.md</code> files, inspect every revision safely with <strong>Confirm Diff</strong>, and generate crisp illustrations or vector SVG diagrams with 6 built-in visual styles — even if cloud image quotas hit a limit.
+        </p>
+        <a href="{{ '/ai/' | relative_url }}" class="fw-bold text-decoration-none">Explore BYOK AI &amp; Dual Image/SVG Studio →</a>
+      </div>
+      <div class="col-lg-6">
+        <div class="ms-visual-frame">
+          <img src="{{ '/assets/img/features/feature_byok_ai_studio.jpg' | relative_url }}" alt="BYOK AI writing assistant and dual Cloud Image plus SVG generator" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-## 2. 문서 위 강의 판서(`.mkink`) · 원클릭 슬라이드 발표(`⌥⌘P`) · MP4 강의 녹화
+<!-- 7. OS INTEGRATION & POWER PRODUCTIVITY -->
+<section id="os-integration" class="ms-band-slate">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="ms-eyebrow" style="background: #e0f2fe; color: #0369a1;">06 · POWER USER SPEED</span>
+      <h2 class="ms-sec-title mb-2">Deep OS Integration &amp; Distraction-Free Productivity</h2>
+      <p class="ms-sec-sub mx-auto mb-0" style="max-width: 720px;">
+        Every shortcut, tab, and preview behaves like a true first-class citizen of your operating system.
+      </p>
+    </div>
 
-강의 녹화, 온라인 세미나, 팀 코드 리뷰 중 별도의 프레젠테이션 툴이나 화면 녹화 앱을 켤 필요가 없습니다. MarkSketch는 **문서 위 직접 판서**부터 **16:9 슬라이드 발표**, **슬라이드별 MP4 강의 동영상 녹화·재녹화·단일 MP4 병합**까지 한 번에 완결합니다.
+    <div class="row g-4 mb-4">
+      <div class="col-lg-6">
+        <div class="ms-visual-frame mb-3">
+          <img src="{{ '/assets/img/features/feature_finder_quicklook.jpg' | relative_url }}" alt="macOS Finder Quick Look preview and Command Palette" loading="lazy">
+        </div>
+        <h5 class="fw-bold text-dark">Finder Quick Look · Command Palette · Quick Open</h5>
+        <p class="small text-secondary mb-0">
+          Press Spacebar in macOS Finder to preview rendered Markdown2 &amp; Mermaid instantly, jump across files with <code>⌘P</code>, or run any action from the Command Palette (<code>⇧⌘K</code>).
+        </p>
+      </div>
+      <div class="col-lg-6">
+        <div class="ms-visual-frame mb-3">
+          <img src="{{ '/assets/img/features/feature_productivity_tools.jpg' | relative_url }}" alt="Focus mode, Typewriter mode, Code Folding, and 4 editorial themes" loading="lazy">
+        </div>
+        <h5 class="fw-bold text-dark">Focus &amp; Typewriter Mode · 4 Themes · 8 UI Languages</h5>
+        <p class="small text-secondary mb-0">
+          Stay in flow with paragraph dimming, centered cursor, heading folding, multi-document tabs, 4 typography themes, and instant UI switching across 8 languages.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
 
-### 문서 스크롤 연동 강의 판서 (`⌥⌘D`)
-- **문서 본문 좌표 1:1 고정**: 화면 유리에 그리는 임시 낙서가 아니라 문서 본문 좌표계에 고정되어 스크롤·글자 확대/축소 시에도 밑줄·화살표·메모가 해당 문장을 정확히 따라갑니다.
-- **펜 팜 리젝션 & 8종 벡터 도구**: Apple Pencil · S-Pen · Surface Pen 입력을 지원하며 펜·형광펜·직선·화살표·사각·원·메모·지우개 8종 도구(Android 6종 + `✋` 스크롤 전환)를 제공합니다.
-- **원본 `.md` 비파괴 저장 (`.mkink`)**: 판서는 원문을 건드리지 않고 동일 폴더의 `<문서명>.mkink` 사이드카 파일로 저장되며, 판서 표시를 켠 채 문서 PDF(`⇧⌘P`)로 출력할 수 있습니다.
+<!-- 8. LOCAL-FIRST, BUILT-IN GIT & 5 PLATFORMS -->
+<section id="local-ecosystem" class="ms-band-white">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="ms-eyebrow" style="background: #d1fae5; color: #047857;">07 · ZERO LOCK-IN ECOSYSTEM</span>
+        <h2 class="ms-sec-title mb-3">Pure Native Apps, Built-in Visual Git &amp; 5-Platform Compatibility</h2>
+        <p class="ms-sec-sub mb-4">
+          Your knowledge base belongs on your hard drive, iCloud Drive, OneDrive, Google Drive, or GitHub — never trapped behind a monthly cloud database. Track every draft visually with <strong>built-in Git (Diff, Commit, One-Click Snapshot Restore, Branches, Encrypted PAT Push/Pull)</strong> and continue seamlessly on Mac, Windows, iPad, iPhone, or Android.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="{{ '/git/' | relative_url }}" class="btn btn-outline-dark rounded-pill px-4 fw-semibold">Explore Built-in Git →</a>
+          <a href="{{ '/pricing.html' | relative_url }}" class="btn btn-dark rounded-pill px-4 fw-semibold">View Pricing &amp; 30-Day Trial</a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="ms-visual-frame">
+          <img src="{{ '/assets/img/features/feature_local_first_ecosystem.jpg' | relative_url }}" alt="Local-first ecosystem across macOS, Windows, iPad, iPhone, and Android" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-### 원클릭 16:9 슬라이드 발표 모드 (`⌥⌘P`)
-- **현재 문단에서 즉시 발표 시작**: 보고 있던 중앙 문단이 속한 슬라이드에서 16:9 와이드스크린 발표가 바로 열립니다(`자동` / `---` 구분선 / `#·##` 제목 기준 분할 선택).
-- **한글 입력기 안전 맥북 단축키 & 즉시 툴팁**: `←`/`→`(`Space`/`PageDown`)는 슬라이드 이동, `↑`/`↓`는 긴 슬라이드 스크롤로 완벽 분리되어 있으며, 한글 입력기 상태에서도 물리 키 위치 그대로 `V`(포인터)·`L`(레이저)·`P`(펜)·`H`(형광펜)·`A`(화살표)·`E`(지우개)·`1`~`6`(색상)·`[`/`]`(굵기)·`S`(스크롤 잠금)가 즉시 동작합니다.
-- **트랙패드 2손가락 스크롤·핀치 확대·스마트 줌**: 모든 도구 상태에서 자연스럽게 확대·스크롤할 수 있으며, `⌘S` 2x PNG 캡처, **16:9 다중 페이지 슬라이드 PDF 내보내기**, `G` 개요 그리드, `N` 발표자 노트(`<!-- notes: ... -->`) 및 타이머(`T`), `B` 블랙아웃, `?` 단축키 치트시트를 제공합니다.
-
-### 슬라이드별 강의 동영상 녹화 · 재녹화 · 단일 MP4 병합 스튜디오 (`R` / `M`)
-- **macOS 네이티브 `ScreenCaptureKit` + `AVFoundation`**: HUD와 토스트 안내가 제외된 깨끗한 16:9 슬라이드 본문·라이브 판서·레이저 포인터·스크롤/확대 화면을 H.264/AAC `.mp4`로 녹화합니다(`1080p Full HD` / `720p HD`).
-- **슬라이드 단위 독립 녹화 & 즉시 재녹화**: 실수한 슬라이드만 `R`로 다시 녹화하고 녹화 스튜디오(`M`)에서 인라인 재생으로 바로 검수할 수 있으며, 녹화 중 슬라이드를 넘기면 현재 클립이 자동 저장됩니다.
-- **단일 MP4 자동 병합 & 세션 영속화**: 모든 슬라이드 클립은 `videos/<문서명>/slide_001.mp4` 형태로 보존되어 앱을 닫았다 열어도 그대로 이어 작업할 수 있고, 버튼 한 번으로 A/V 동기화된 단일 강의 영상 `videos/<문서명>.mp4`로 병합합니다.
-
-> 자세한 사용법: [MarkSketch 특화 판서 기능 가이드](./annotation/index.md) · [슬라이드 발표 및 강의 동영상 녹화 스튜디오](./annotation/04-슬라이드-발표-및-강의-동영상-녹화.md)
-
----
-
-## 3. 오프라인 Mermaid 6종 · YouTube 인라인 재생 · Markdown2 확장 문법
-
-표준 마크다운(CommonMark / GFM)을 100% 지원하면서, 시각 다이어그램·동영상 임베드·정밀 레이아웃까지 외부 인터넷이나 플러그인 없이 바로 구현합니다.
-
-### 오프라인 Pure-Swift Mermaid 벡터 다이어그램 (6종)
-- 인터넷 연결이나 외부 CDN 없이 순수 Swift 네이티브 파서로 **플로우차트(`flowchart TD`) · 시퀀스 다이어그램(`sequenceDiagram`) · 상태 다이어그램(`stateDiagram-v2`) · 마인드맵(`mindmap`) · 파이 차트(`pie`) · ER 다이어그램(`erDiagram`)** 6종을 선명한 벡터 SVG로 즉시 렌더링합니다.
-- Preview 다이어그램 우측 상단의 **편집** 버튼으로 원본 코드를 바로 수정할 수 있으며, 단독 HTML·PDF 내보내기에도 벡터 SVG 그대로 포함됩니다.
-
-### YouTube 동영상 임베드 & 문서·슬라이드 인라인 재생
-- 상단 툴바 `▶` 버튼(`서식 → YouTube 동영상 삽입...` · `⇧⌘K`)에서 URL(클립보드 자동 채우기)과 시작 시간(`?t=90`, `1m30s`)을 입력해 삽입합니다.
-- `@[youtube](URL)`, `@[youtube: 제목](URL)`, `![제목](https://youtu.be/...)`, `<iframe>` 3가지 문법을 모두 인식해 깔끔한 16:9 포스터 카드로 표시하며, **문서 본문과 슬라이드 발표 화면 모두에서 `youtube-nocookie.com` 인라인 재생**을 지원합니다.
-- **GitHub 호환 내보내기** 시 클릭 가능한 썸네일 링크(`[![제목](썸네일)](URL)`)로 자동 변환됩니다.
-
-### Markdown2 시각 레이아웃 & 개선된 이미지 플로팅 편집
-- **이미지 즉시 피규어 & 경계 인식 플로팅 바**: 클립보드 붙여넣기·파일 삽입·드래그 앤 드롭 이미지는 즉시 `figure` 블록으로 구성되어 모든 이미지에서 좌/중앙/우 정렬, 너비(`25%~100%`), 비율(`16:9`/`4:3`/`1:1`), 테두리·그림자·캡션을 바로 조절할 수 있습니다. 플로팅 툴바는 좌측 사이드바와 우측 스크롤바를 피해 항상 잘리지 않는 위치에 표시됩니다.
-- **단축 다단 레이아웃 (`:::columns ratio=4:6 divider`) & 단축 콜아웃 (`:::tip 제목`)**: 기본 `:::columns`·`:::callout` 문법은 물론 더 간결한 단축 문법(`:::tip`, `:::warning`, `:::caution`, `:::info`, `:::note`)을 모두 지원하며, GitHub 호환 내보내기 시 표준 마크다운으로 자동 변환됩니다.
-- **모듈형 문서 분할 & 인라인 결합 (`![제목](./파일.md)`)**: 긴 책·강의안을 여러 `.md`로 분리(`⌥⌘E`)해 관리하면서 마스터 문서 안에서 하나로 펼쳐 보고 단일 결합 `.md`(`⇧⌘M`)·HTML·PDF로 출력합니다.
-
-> 자세한 사용법: [확장 문법(Markdown2)](./syntax/extended/index.md) · [Mermaid 다이어그램 & YouTube 임베드](./syntax/extended/06-Mermaid-다이어그램-및-YouTube-임베드.md) · [문서 내보내기 5종](./basic/04-문서-내보내기.md)
-
----
-
-## 4. macOS 생산성 통합 — Finder Quick Look · 멀티 탭 · 커맨드 팔레트 · 8개 언어
-
-MarkSketch for Mac은 데스크톱 문서 작업 흐름을 OS 수준까지 깊게 통합했습니다.
-
-- **Finder Quick Look 스페이스바 미리보기 (`MarkSketchQuickLook`)**: macOS Finder에서 `.md` 파일을 선택하고 `Space`만 누르면 앱을 열지 않고도 라이트/다크 모드, 로컬 이미지, Markdown2, Mermaid, YouTube 카드, `.mkink` 판서까지 그대로 미리봅니다.
-- **Finder 우클릭 "새 마크다운 문서"**: Finder 빈 공간이나 폴더 우클릭 메뉴에서 충돌 없는 이름(`Untitled.md`, `Untitled 2.md`)으로 새 문서를 즉시 만들고 MarkSketch에서 바로 엽니다.
-- **멀티 문서 탭 (`⌘T` · `⌘W` · `⇧⌘[` · `⇧⌘]`)**: 여러 `.md` 문서를 상단 탭 바에 동시에 열어두고 드래그·닫기·전환하며 병렬 편집합니다.
-- **커맨드 팔레트 (`⇧⌘K`) & 빠른 파일 열기 (`⌘P`)**: 모든 작업 영역 파일을 퍼지(Fuzzy) 검색으로 즉시 열고, `>` 명령 실행 및 `#` 문서 내 헤딩 점프를 키보드만으로 처리합니다.
-- **최근 파일 히스토리 사이드바 (`⌃⌘4`)**: 최근 연 문서를 시간순 또는 폴더 그룹별로 조회하고 고정(Pin)·필터링·사라진 파일 정리를 한 번에 수행합니다.
-- **8개 언어 실시간 전환 & 5탭 환경 설정 (`⌘,`)**: 앱 재시작 없이 **한국어 · 영어 · 일본어 · 중국어 간체 · 중국어 번체 · 독일어 · 프랑스어 · 스페인어** 8개 언어로 UI·웰컴 가이드·Finder 확장을 즉시 전환합니다.
-
----
-
-## 5. 고도화된 BYOK AI 협업 & 클라우드/SVG 듀얼 이미지 생성 (`⌥⌘A`)
-
-중개 서버나 별도 AI 구독료 없이 본인의 **Gemini · OpenAI · 로컬 LLM(Ollama / LM Studio)**을 OS 네이티브 암호화 저장소(Keychain / DPAPI)에 보관하고 직접 연동합니다.
-
-- **최신 모델 기본 탑재 & 상단 실시간 모델 전환**: `gemini-3.5-flash-lite` / `gemini-nano-banana-3`, `gpt-4o-mini` / `gpt-4.1` / `gpt-image-1`과 로컬 OpenAI 호환 엔드포인트를 지원하며, 설정 창을 열지 않고 AI 패널 상단 드롭다운에서 사용 가능한 라이브 모델 목록을 불러와 즉시 전환합니다.
-- **5종 전문가 역할 & 추가 `.md` 파일 참조**: 일반 편집자 · 테크니컬 라이터 · 블로그 에디터 · 교정·번역가 · 강의 설계자 역할 프리셋과 함께, 현재 문서 외 추가 `.md` 파일을 참조 컨텍스트로 첨부할 수 있습니다.
-- **3가지 안전한 적용 모드**: **커서 아래 삽입 · 문서 하단 추가 · Confirm Diff 교체(변경 전/후 비교 확인)** 중 선택해 원문을 안전하게 수정합니다.
-- **클라우드 이미지 + 텍스트 AI 벡터 SVG 듀얼 엔진**: 선택 텍스트를 바탕으로 삽화·다이어그램을 생성해 패널 내 미리보기 카드에서 확인한 뒤 원하는 위치에 삽입합니다. Gemini 무료 티어 이미지 한도(`HTTP 429`)나 로컬 LLM 환경에서도 **텍스트 AI 벡터 SVG 생성 엔진으로 자동 폴백**되어 끊김 없이 다이어그램을 만들 수 있습니다.
-
-> 자세한 사용법: [AI 협업 문서 작성 가이드](./ai/index.md) · [생성형 이미지 및 스타일 가이드](./ai/03-생성형-이미지-및-스타일가이드.md)
-
----
-
-## 6. 5대 플랫폼 순수 네이티브 생태계 (macOS · Windows · iPad · iPhone · Android)
-
-MarkSketch는 Electron 없이 각 OS의 공식 네이티브 기술로 구현되었으며, **`.md` 원문 · Markdown2 확장 문법 · `.mkink` 강의 판서**가 전 플랫폼에서 100% 동일하게 호환됩니다.
-
-### Mac · iPad · iPhone — 1회 통합 구독 (Apple Universal Purchase)
-- **`MarkSketchCore` 공유 엔진**: Mac, iPad, iPhone이 동일한 핵심 엔진을 공유하며 **Apple Universal Purchase 1회 결제(신규 30일 무료 체험 · Basic $9.99/년~ · 평생회원 $79.99)**로 동일 Apple ID의 모든 기기에서 추가 비용 없이 사용합니다.
-- **iPad (`iPadOS 17+`) & iPhone (`iOS 17+`)**: Apple Pencil 팜 리젝션, 파일 앱 "MarkSketch에서 열기" 외부 문서 즉시 편집, 왼쪽 스와이프 빠른 새 문서, 파일·폴더 이동(`.mkink` 동반), 내장 `libgit2`, 3종 저장소(앱 내부·로컬 외부·iCloud Drive) 지원.
-
-### Android 순수 Java 네이티브 에디션 (Bar · 폴더블 · 14" 태블릿)
-- **100% 순수 Java 17 네이티브(AndroidX + Material 3)**: 갤럭시 노트8 등 Bar 스마트폰(Android 8.0 / API 26+), 갤럭시 Z 폴드5 등 폴더블(접힘 1단 ↔ 펼침 2단 분할 자동 전환), 갤럭시 탭 S8 울트라 등 14인치 태블릿(Samsung DeX·외장 키보드 단축키)을 모두 지원합니다.
-- **S-Pen 판서 & 3종 SAF 저장소**: S-Pen 팜 리젝션, 외부 파일 열기, 왼쪽 스와이프 새 문서, 기기 로컬 폴더·Google Drive·OneDrive 연결, Google Play 통합 구독(`com.marksketch.pro.yearly`) 지원.
-
-![MarkSketch for Android 14인치 태블릿 분할 편집 및 강의 판서](./assets/img/screenshots/android-tablet-split.png)
-
-### Windows 10/11 순수 네이티브 에디션 (WinUI 3 · Microsoft Store MSIX)
-- **WinUI 3 + Windows App SDK 1.6 + C# .NET 8 + Edge WebView2**: Mica 백드롭, Per-Monitor V2 HiDPI, `x64`·`ARM64` 네이티브 MSIX 패키지, Surface Pen 판서, OneDrive 자동 감지, Windows DPAPI 키 암호화, `CoreWebView2.PrintToPdfAsync` PDF 출력, Microsoft Store 구독 지원.
-
-> 자세한 요금제 및 정책: [가격 및 플랜 안내 (30일 무료 · Basic/Pro/Premium · 평생회원)](./pricing.md)
-
----
-
-## 7. 영구 무료 문서 내보내기 5종 & 내장 Git 소스 제어
-
-- **내장 Git 소스 제어 (`⌃⌘3` / `Ctrl+Shift+3`)**: macOS·iPad/iPhone의 내장 `libgit2`와 Windows 로컬 `git.exe` 연동으로 상태 조회, Diff 비교, 커밋, 스냅샷 복원, 브랜치 전환, 원격 Push/Pull을 시각적으로 수행합니다. ([내장 Git 가이드](./git/index.md))
-- **5종 문서 내보내기 (영구 무료)**: **① 단일 결합 `.md`(`⇧⌘M`) · ② GitHub 호환 표준 `.md` · ③ 테마 포함 단독 HTML(`⇧⌘E`) · ④ 판서 포함 문서 PDF(`⇧⌘P`) · ⑤ 16:9 슬라이드 PDF**를 체험·구독 만료 후에도 영구 무료로 제공합니다. ([문서 내보내기 가이드](./basic/04-문서-내보내기.md))
-
----
-
-[← 전체 사용자 매뉴얼 홈](./index.md) | [다음: 시작하기 및 설정 →](./start/index.md)
+{% include home_screen_walkthrough.html %}

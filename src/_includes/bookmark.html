@@ -1,10 +1,17 @@
+{% assign decoded_url = page.url | url_decode %}
+{% assign first_seg = decoded_url | split: '/' | slice: 1 | first %}
+{% assign site_lang = "en" %}
+{% if first_seg == "ko" or first_seg == "jp" or first_seg == "fr" or first_seg == "de" or first_seg == "es" or first_seg == "zh" %}
+  {% assign site_lang = first_seg %}
+{% endif %}
+{% assign t = site.data.i18n[site_lang] %}
 <div class="bd-toc mt-3 mb-5 my-lg-0 ps-xl-3 mb-lg-5 text-body-secondary">
   <button class="btn btn-link p-md-0 mb-2 mb-md-0 text-decoration-none bd-toc-toggle d-md-none" type="button"
     data-bs-toggle="collapse" data-bs-target="#tocContents" aria-expanded="false" aria-controls="tocContents">
-    이 페이지 목차
+    {{ t.ui.toc_title }}
   </button>
 
-  <strong class="d-none d-md-block h6 my-2">이 페이지 목차</strong>
+  <strong class="d-none d-md-block h6 my-2">{{ t.ui.toc_title }}</strong>
 
   <div class="collapse bd-toc-collapse" id="tocContents">
     <nav id="TableOfContents"></nav>

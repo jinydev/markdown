@@ -1,0 +1,905 @@
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="/assets/img/marksketch_icon.png">
+
+  <script>
+    (function () {
+      var p = window.location.pathname;
+      if (p === '/' || p === '/index.html') {
+        var saved = null;
+        try { saved = window.localStorage.getItem('marksketch_lang'); } catch (e) {}
+        var routes = { ko: '/ko/', jp: '/jp/', ja: '/jp/', fr: '/fr/', de: '/de/', es: '/es/', zh: '/zh/' };
+        if (saved && routes[saved]) {
+          window.location.replace(routes[saved]);
+          return;
+        }
+        if (!saved) {
+          var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+          for (var i = 0; i < langs.length; i++) {
+            var lc = String(langs[i] || '').toLowerCase();
+            if (lc.indexOf('ko') === 0) { window.location.replace('/ko/'); return; }
+            if (lc.indexOf('ja') === 0) { window.location.replace('/jp/'); return; }
+            if (lc.indexOf('fr') === 0) { window.location.replace('/fr/'); return; }
+            if (lc.indexOf('de') === 0) { window.location.replace('/de/'); return; }
+            if (lc.indexOf('es') === 0) { window.location.replace('/es/'); return; }
+            if (lc.indexOf('zh') === 0) { window.location.replace('/zh/'); return; }
+            if (lc.indexOf('en') === 0) { break; }
+          }
+        }
+      }
+    })();
+  </script>
+
+  <!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>Fonctionnalités MarkSketch — Markdown, Annotation, Diapos 16:9, MP4 &amp; IA BYOK | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Fonctionnalités MarkSketch — Markdown, Annotation, Diapos 16:9, MP4 &amp; IA BYOK" />
+<meta name="author" content="JinyDev" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android." />
+<meta name="twitter:description" property="og:description" content="Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android." />
+<link rel="canonical" href="https://mark.jiny.app/fr/feature.html" />
+<meta property="og:url" content="https://mark.jiny.app/fr/feature.html" />
+<meta property="og:site_name" content="MarkSketch — Pure Native Local Markdown &amp; Lecture Studio" />
+<meta property="og:image" content="https://mark.jiny.app/assets/img/marksketch_logo.png" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://mark.jiny.app/assets/img/marksketch_logo.png" />
+<meta name="twitter:title" content="Fonctionnalités MarkSketch — Markdown, Annotation, Diapos 16:9, MP4 &amp; IA BYOK" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"Fonctionnalités MarkSketch — Markdown, Annotation, Diapos 16:9, MP4 &amp; IA BYOK","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/fr/feature.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  <link rel="alternate" hreflang="en" href="https://mark.jiny.app/">
+  <link rel="alternate" hreflang="ko" href="https://mark.jiny.app/ko/">
+  <link rel="alternate" hreflang="ja" href="https://mark.jiny.app/jp/">
+  <link rel="alternate" hreflang="fr" href="https://mark.jiny.app/fr/">
+  <link rel="alternate" hreflang="de" href="https://mark.jiny.app/de/">
+  <link rel="alternate" hreflang="es" href="https://mark.jiny.app/es/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://mark.jiny.app/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://mark.jiny.app/">
+
+  <link href="/assets/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="/assets/css/docs.css" rel="stylesheet" />
+  <link href="/assets/css/highlight.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --mq-navy-top: #1e293b;
+      --mq-navy-bot: #28286b;
+      --mq-gold: #e6a83a;
+    }
+
+    .bd-navbar {
+      background: linear-gradient(90deg, var(--mq-navy-top) 0%, var(--mq-navy-bot) 100%) !important;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.16);
+    }
+
+    .bd-navbar .navbar-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #ffffff !important;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-size: 1.15rem;
+    }
+
+    .bd-navbar .nav-link {
+      color: rgba(255, 255, 255, 0.82) !important;
+      font-weight: 500;
+      font-size: 0.93rem;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .bd-navbar .nav-link:hover,
+    .bd-navbar .nav-link.active {
+      color: #ffffff !important;
+      font-weight: 700;
+    }
+
+    /* Language Switcher (Right Navbar) */
+    .mq-lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    @media (min-width: 992px) {
+      .mq-lang-switcher {
+        flex-wrap: nowrap;
+      }
+    }
+
+    .mq-lang-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      padding: 0.18rem;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+      opacity: 0.52;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .mq-lang-btn:hover {
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+
+    .mq-lang-btn.is-active {
+      opacity: 1;
+    }
+
+    .mq-lang-btn:focus-visible {
+      outline: 2px solid var(--mq-gold);
+      outline-offset: 3px;
+      opacity: 1;
+    }
+
+    .mq-lang-flag {
+      display: block;
+      inline-size: 22px;
+      block-size: 15px;
+      border-radius: 0;
+      flex: none;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mq-lang-btn {
+        transition: none;
+      }
+      .mq-lang-btn:hover {
+        transform: none;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .mq-lang-btn.is-active {
+        outline: 2px solid Highlight;
+      }
+    }
+
+    blockquote {
+      border-left: solid 4px #3b82f6;
+      padding: 0.75rem 1rem;
+      background-color: #f8fafc;
+      border-radius: 0 0.5rem 0.5rem 0;
+      margin: 1.25rem 0;
+    }
+
+    blockquote > p:last-child {
+      margin-bottom: 0;
+    }
+
+    .bd-content table {
+      width: 100%;
+      margin-bottom: 1.5rem;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+
+    .bd-content table th,
+    .bd-content table td {
+      padding: 0.65rem 0.85rem;
+      border: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+
+    .bd-content table thead th {
+      background-color: #f1f5f9;
+      color: #1e293b;
+      font-weight: 700;
+    }
+
+    .bd-content table tbody tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    .bd-content h1, .bd-content h2, .bd-content h3 {
+      color: #0f172a;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .bd-content h2 {
+      margin-top: 2.25rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .bd-content pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1rem 1.15rem;
+      border-radius: 0.65rem;
+      overflow-x: auto;
+    }
+
+    .bd-content code {
+      font-size: 0.88em;
+    }
+
+    .bd-content p code,
+    .bd-content li code,
+    .bd-content td code {
+      background: #f1f5f9;
+      color: #1e293b;
+      padding: 0.12rem 0.35rem;
+      border-radius: 0.3rem;
+    }
+
+    h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      vertical-align: top;
+    }
+
+    strong a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .scrollBar::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .scrollBar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 5px;
+    }
+
+    .scrollBar::-webkit-scrollbar-track {
+      background: rgba(30, 41, 59, 0.05);
+    }
+  </style>
+
+  <!-- MathJax for LaTeX Rendering -->
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script type="text/javascript" id="MathJax-script" async
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+  </script>
+</head>
+
+<body>
+  <header class="navbar navbar-expand-lg bd-navbar sticky-top">
+    <nav class="container bd-gutter flex-wrap flex-lg-nowrap position-relative" aria-label="Main navigation">
+
+      <!-- Mobile: Left Sidebar Toggle -->
+      <div class="bd-navbar-toggle d-lg-none">
+        <button class="navbar-toggler p-2 text-white" type="button" data-bs-toggle="offcanvas" data-bs-target="#bdSidebar"
+          aria-controls="bdSidebar" aria-label="Toggle docs navigation">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" class="bi" fill="currentColor"
+            viewBox="0 0 16 16">
+            <path fill-rule="evenodd"
+              d="M2.5 11.5A.5.5 0 0 1 3 11h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4A.5.5 0 0 1 3 7h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4A.5.5 0 0 1 3 3h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z">
+            </path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Brand -->
+      <a class="navbar-brand p-0 me-0 me-lg-3" href="/fr/" aria-label="Accueil MarkSketch">
+        <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 6px;">
+        <span>MarkSketch</span>
+      </a>
+
+      <!-- Mobile: Right Menu Toggle -->
+      <div class="d-flex d-lg-none ms-auto">
+        <button class="navbar-toggler p-2 text-white" type="button" data-bs-toggle="offcanvas" data-bs-target="#bdNavbar"
+          aria-controls="bdNavbar" aria-label="Toggle navigation">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-grid"
+            viewBox="0 0 16 16">
+            <path
+              d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5v-3zM2.5 2a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zm6.5.5A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zM1 10.5A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zm6.5.5A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3z" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Top Navigation Offcanvas -->
+      <div class="offcanvas-lg offcanvas-end flex-grow-1" tabindex="-1" id="bdNavbar"
+        aria-labelledby="bdNavbarOffcanvasLabel" data-bs-scroll="true" style="background-color: #1e293b;">
+        <div class="offcanvas-header px-4 pb-0">
+          <h5 class="offcanvas-title text-white" id="bdNavbarOffcanvasLabel">MarkSketch</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"
+            data-bs-target="#bdNavbar"></button>
+        </div>
+
+        <div class="offcanvas-body p-4 pt-0 p-lg-0">
+          <hr class="d-lg-none text-white-50">
+
+          <ul class="navbar-nav flex-column flex-lg-row bd-navbar-nav">
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 active"
+                href="/fr/feature.html">Fonctions</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/fr/pricing.html">Tarifs</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/fr/start/">Manuel</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/fr/syntax/">Syntaxe</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/fr/annotation/">Annotation</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/fr/git/">Git</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/fr/ai/">IA</a>
+            </li>
+            
+          </ul>
+
+          <hr class="d-lg-none text-white-50">
+
+          <div class="d-flex align-items-center ms-lg-auto mt-2 mt-lg-0">
+            <div class="mq-lang-switcher" role="group" aria-label="Choisir la langue">
+              <!-- English (Default) -->
+              <button type="button" class="mq-lang-btn " data-lang="en" aria-label="English" aria-pressed="false" title="English">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <g fill="#b22234">
+                    <rect y="0" width="24" height="1.23"/>
+                    <rect y="2.46" width="24" height="1.23"/>
+                    <rect y="4.92" width="24" height="1.23"/>
+                    <rect y="7.38" width="24" height="1.23"/>
+                    <rect y="9.85" width="24" height="1.23"/>
+                    <rect y="12.31" width="24" height="1.23"/>
+                    <rect y="14.77" width="24" height="1.23"/>
+                  </g>
+                  <rect width="10.4" height="8.62" fill="#3c3b6e"/>
+                  <g fill="#ffffff">
+                    <circle cx="1.9" cy="1.7" r="0.55"/><circle cx="4.1" cy="1.7" r="0.55"/><circle cx="6.3" cy="1.7" r="0.55"/><circle cx="8.5" cy="1.7" r="0.55"/>
+                    <circle cx="3.0" cy="3.2" r="0.55"/><circle cx="5.2" cy="3.2" r="0.55"/><circle cx="7.4" cy="3.2" r="0.55"/>
+                    <circle cx="1.9" cy="4.7" r="0.55"/><circle cx="4.1" cy="4.7" r="0.55"/><circle cx="6.3" cy="4.7" r="0.55"/><circle cx="8.5" cy="4.7" r="0.55"/>
+                    <circle cx="3.0" cy="6.2" r="0.55"/><circle cx="5.2" cy="6.2" r="0.55"/><circle cx="7.4" cy="6.2" r="0.55"/>
+                    <circle cx="1.9" cy="7.4" r="0.55"/><circle cx="4.1" cy="7.4" r="0.55"/><circle cx="6.3" cy="7.4" r="0.55"/><circle cx="8.5" cy="7.4" r="0.55"/>
+                  </g>
+                </svg>
+                <span class="d-lg-none">EN</span>
+              </button>
+
+              <!-- Korean (/ko/) -->
+              <button type="button" class="mq-lang-btn " data-lang="ko" aria-label="한국어" aria-pressed="false" title="한국어">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <g transform="translate(12 8) rotate(33.69)">
+                    <circle r="3.8" fill="#cd2e3a"/>
+                    <path d="M -3.8,0 A 3.8,3.8 0 0 0 3.8,0 Z" fill="#0047a0"/>
+                    <circle cx="1.9" cy="0" r="1.9" fill="#0047a0"/>
+                    <circle cx="-1.9" cy="0" r="1.9" fill="#cd2e3a"/>
+                  </g>
+                  <g stroke="#111827" stroke-width="0.78" stroke-linecap="butt">
+                    <g transform="translate(5.2 3.8) rotate(-56.31)"><line x1="-2.1" y1="-1.2" x2="2.1" y2="-1.2"/><line x1="-2.1" y1="0" x2="2.1" y2="0"/><line x1="-2.1" y1="1.2" x2="2.1" y2="1.2"/></g>
+                    <g transform="translate(18.8 12.2) rotate(-56.31)"><line x1="-2.1" y1="-1.2" x2="-0.3" y2="-1.2"/><line x1="0.3" y1="-1.2" x2="2.1" y2="-1.2"/><line x1="-2.1" y1="0" x2="-0.3" y2="0"/><line x1="0.3" y1="0" x2="2.1" y2="0"/><line x1="-2.1" y1="1.2" x2="-0.3" y2="1.2"/><line x1="0.3" y1="1.2" x2="2.1" y2="1.2"/></g>
+                    <g transform="translate(18.8 3.8) rotate(56.31)"><line x1="-2.1" y1="-1.2" x2="-0.3" y2="-1.2"/><line x1="0.3" y1="-1.2" x2="2.1" y2="-1.2"/><line x1="-2.1" y1="0" x2="2.1" y2="0"/><line x1="-2.1" y1="1.2" x2="-0.3" y2="1.2"/><line x1="0.3" y1="1.2" x2="2.1" y2="1.2"/></g>
+                    <g transform="translate(5.2 12.2) rotate(56.31)"><line x1="-2.1" y1="-1.2" x2="2.1" y2="-1.2"/><line x1="-2.1" y1="0" x2="-0.3" y2="0"/><line x1="0.3" y1="0" x2="2.1" y2="0"/><line x1="-2.1" y1="1.2" x2="2.1" y2="1.2"/></g>
+                  </g>
+                </svg>
+                <span class="d-lg-none">한국어</span>
+              </button>
+
+              <!-- Japanese (/jp/) -->
+              <button type="button" class="mq-lang-btn " data-lang="jp" aria-label="日本語" aria-pressed="false" title="日本語">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <circle cx="12" cy="8" r="4.6" fill="#bc002d"/>
+                </svg>
+                <span class="d-lg-none">日本語</span>
+              </button>
+
+              <!-- French (/fr/) -->
+              <button type="button" class="mq-lang-btn is-active" data-lang="fr" aria-label="Français" aria-pressed="true" title="Français">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect x="0" y="0" width="8" height="16" fill="#002395"/>
+                  <rect x="8" y="0" width="8" height="16" fill="#ffffff"/>
+                  <rect x="16" y="0" width="8" height="16" fill="#ed2939"/>
+                </svg>
+                <span class="d-lg-none">FR</span>
+              </button>
+
+              <!-- German (/de/) -->
+              <button type="button" class="mq-lang-btn " data-lang="de" aria-label="Deutsch" aria-pressed="false" title="Deutsch">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect x="0" y="0" width="24" height="5.34" fill="#111111"/>
+                  <rect x="0" y="5.33" width="24" height="5.34" fill="#dd0000"/>
+                  <rect x="0" y="10.66" width="24" height="5.34" fill="#ffce00"/>
+                </svg>
+                <span class="d-lg-none">DE</span>
+              </button>
+
+              <!-- Spanish (/es/) -->
+              <button type="button" class="mq-lang-btn " data-lang="es" aria-label="Español" aria-pressed="false" title="Español">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect x="0" y="0" width="24" height="4" fill="#aa151b"/>
+                  <rect x="0" y="4" width="24" height="8" fill="#f1bf00"/>
+                  <rect x="0" y="12" width="24" height="4" fill="#aa151b"/>
+                  <rect x="6.2" y="6.1" width="2.8" height="3.8" rx="0.4" fill="#aa151b"/>
+                  <rect x="6.7" y="6.7" width="1.8" height="2.6" fill="#f1bf00"/>
+                  <rect x="7.2" y="7.1" width="0.8" height="1.8" fill="#aa151b"/>
+                </svg>
+                <span class="d-lg-none">ES</span>
+              </button>
+
+              <!-- Chinese (/zh/) -->
+              <button type="button" class="mq-lang-btn " data-lang="zh" aria-label="中文" aria-pressed="false" title="中文">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#de2910"/>
+                  <polygon fill="#ffde00" points="4.5,2.2 5.1,4.0 7.0,4.0 5.5,5.1 6.0,6.9 4.5,5.8 3.0,6.9 3.5,5.1 2.0,4.0 3.9,4.0"/>
+                  <circle cx="8.6" cy="2.2" r="0.65" fill="#ffde00"/>
+                  <circle cx="10.0" cy="3.8" r="0.65" fill="#ffde00"/>
+                  <circle cx="10.0" cy="5.8" r="0.65" fill="#ffde00"/>
+                  <circle cx="8.6" cy="7.4" r="0.65" fill="#ffde00"/>
+                </svg>
+                <span class="d-lg-none">中文</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="w-100 pb-5">
+  <style>
+.ms-feat-hero { background: linear-gradient(135deg, #0b1120 0%, #172554 48%, #28286b 100%); color: #f8fafc; padding: 4.5rem 1.5rem 4rem; }
+.ms-hero-kicker { display: inline-flex; background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.42); color: #fcd34d; padding: 0.35rem 1rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700; }
+.ms-hero-h1 { font-size: clamp(2rem, 4.2vw, 3.15rem); font-weight: 800; line-height: 1.2; color: #ffffff; }
+.ms-hero-lead { font-size: 1.08rem; color: #cbd5e1; line-height: 1.72; max-width: 780px; }
+.ms-btn-amber { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #0f172a !important; font-weight: 800; border: none; }
+.ms-btn-outline-light { border: 1.5px solid rgba(255, 255, 255, 0.42); color: #ffffff !important; font-weight: 600; }
+.ms-band-white { background: #ffffff; padding: 4.75rem 0; }
+.ms-band-slate { background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%); border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; padding: 4.75rem 0; }
+.ms-eyebrow { display: inline-block; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.06em; padding: 0.28rem 0.78rem; border-radius: 999px; margin-bottom: 0.85rem; }
+.ms-visual-frame { border-radius: 1.25rem; overflow: hidden; border: 1px solid #cbd5e1; background: #0f172a; box-shadow: 0 24px 52px -20px rgba(15, 23, 42, 0.28); }
+.ms-visual-frame img { display: block; width: 100%; height: auto; }
+</style>
+
+<section class="ms-feat-hero">
+  <div class="container text-center">
+    <div class="ms-hero-kicker mb-3">STUDIO MARKDOWN 100 % NATIF TOUT-EN-UN</div>
+    <h1 class="ms-hero-h1 mb-3">Bien plus qu'un éditeur Markdown.<br />Écrivez, annotez, présentez et enregistrez en MP4.</h1>
+    <p class="ms-hero-lead mx-auto mb-4">Conservez vos dossiers locaux <code>.md</code> sans aucun verrouillage et profitez de l'édition directe en Aperçu, de l'encre vectorielle (<code>.mkink</code>), des présentations 16:9, de l'enregistrement MP4 par diapositive, de Mermaid hors ligne, de Git intégré et de l'IA BYOK.</p>
+    <div class="d-flex flex-wrap justify-content-center gap-3 mb-5">
+      <a href="/fr/pricing.html" class="btn ms-btn-amber btn-lg rounded-pill px-4">Essai gratuit 30 jours →</a>
+      <a href="/fr/start/" class="btn ms-btn-outline-light btn-lg rounded-pill px-4">Manuel utilisateur</a>
+    </div>
+    <div class="row justify-content-center"><div class="col-xl-11"><div class="ms-visual-frame" style="border-color: rgba(255,255,255,0.2);"><img src="/assets/img/features/feature_hero_showcase.jpg" alt="MarkSketch Studio complet" loading="eager" /></div></div></div>
+  </div>
+</section>
+
+<section class="ms-band-white"><div class="container"><div class="row align-items-center g-5"><div class="col-lg-6"><span class="ms-eyebrow" style="background: #dbeafe; color: #1d4ed8;">01 · ÉDITION FLUIDE</span><h2 class="fw-bold text-dark mb-3">Aperçu direct &amp; Synchronisation scindée 1:1</h2><p class="text-secondary">Rédigez directement dans le rendu final ou affichez code et aperçu côte à côte avec défilement synchronisé, verrouillage d'édition par défaut, Copie enrichie (<code>⌥⌘C</code>) et Collage intelligent (<code>⇧⌥⌘V</code>).</p></div><div class="col-lg-6"><div class="ms-visual-frame"><img src="/assets/img/features/feature_preview_split.jpg" alt="Aperçu direct et vue scindée" loading="lazy" /></div></div></div></div></section>
+<section class="ms-band-slate"><div class="container"><div class="row align-items-center g-5 flex-lg-row-reverse"><div class="col-lg-6"><span class="ms-eyebrow" style="background: #ffe4e6; color: #be123c;">02 · ENCRE VECTORIELLE</span><h2 class="fw-bold text-dark mb-3">Annotez directement sur Markdown — l'encre suit le défilement</h2><p class="text-secondary">8 outils vectoriels précis (<code>⌥⌘D</code>), rejet de paume Apple Pencil / Surface Pen / S-Pen et sauvegarde non destructive <code>.mkink</code>.</p><a href="/fr/annotation/" class="fw-bold text-decoration-none">Voir le studio Annotation →</a></div><div class="col-lg-6"><div class="ms-visual-frame"><img src="/assets/img/features/feature_ink_annotation.jpg" alt="Annotation vectorielle synchronisée" loading="lazy" /></div></div></div></div></section>
+<section class="ms-band-white"><div class="container"><div class="row align-items-center g-5"><div class="col-lg-6"><span class="ms-eyebrow" style="background: #fef3c7; color: #92400e;">03 · STUDIO DE COURS MP4</span><h2 class="fw-bold text-dark mb-3">Diaporama 16:9 &amp; Enregistrement MP4 par diapositive</h2><p class="text-secondary">Séparez vos sections par <code>---</code>, lancez <code>⌥⌘P</code>, enregistrez chaque diapositive (<code>R</code>), réenregistrez une seule diapo si besoin et fusionnez le tout en un seul MP4 HD (<code>M</code>).</p></div><div class="col-lg-6"><div class="ms-visual-frame"><img src="/assets/img/features/feature_slide_recording.jpg" alt="Présentation 16:9 et enregistrement MP4" loading="lazy" /></div></div></div></div></section>
+<section class="ms-band-slate"><div class="container"><div class="row align-items-center g-5 flex-lg-row-reverse"><div class="col-lg-6"><span class="ms-eyebrow" style="background: #dcfce7; color: #166534;">04 · DOCUMENTATION VISUELLE</span><h2 class="fw-bold text-dark mb-3">6 diagrammes Mermaid hors ligne, YouTube &amp; Markdown2</h2><p class="text-secondary">Organigrammes, séquences, états, mindmaps, secteurs et diagrammes ER rendus 100 % hors ligne, plus <code>:::columns</code>, encadrés <code>:::callout</code> et YouTube intégré.</p><a href="/fr/syntax/" class="fw-bold text-decoration-none">Guide Markdown2 →</a></div><div class="col-lg-6"><div class="ms-visual-frame"><img src="/assets/img/features/feature_markdown2_mermaid.jpg" alt="Mermaid hors ligne et Markdown2" loading="lazy" /></div></div></div></div></section>
+<section class="ms-band-white"><div class="container"><div class="row align-items-center g-5"><div class="col-lg-6"><span class="ms-eyebrow" style="background: #f3e8ff; color: #6d28d9;">05 · IA BYOK SANS SURCOÛT</span><h2 class="fw-bold text-dark mb-3">Vos propres clés API ou Ollama 100 % local</h2><p class="text-secondary">Connectez Gemini, OpenAI ou Ollama local, relisez chaque modification via <strong>Confirm Diff</strong> et générez des illustrations ou diagrammes SVG vectoriels en 6 styles.</p><a href="/fr/ai/" class="fw-bold text-decoration-none">Explorer le studio IA →</a></div><div class="col-lg-6"><div class="ms-visual-frame"><img src="/assets/img/features/feature_byok_ai_studio.jpg" alt="Studio IA BYOK" loading="lazy" /></div></div></div></div></section>
+<section class="ms-band-slate"><div class="container"><div class="row g-4"><div class="col-lg-6"><div class="ms-visual-frame mb-3"><img src="/assets/img/features/feature_finder_quicklook.jpg" alt="Finder Quick Look et Palette de commandes" loading="lazy" /></div><h5 class="fw-bold text-dark">Finder Quick Look · Palette de commandes · Ouverture rapide</h5><p class="small text-secondary mb-0">Appuyez sur Espace dans Finder pour prévisualiser vos fichiers Markdown2 et Mermaid sans même ouvrir l'application.</p></div><div class="col-lg-6"><div class="ms-visual-frame mb-3"><img src="/assets/img/features/feature_productivity_tools.jpg" alt="Mode Focus, Pliage et 4 Thèmes" loading="lazy" /></div><h5 class="fw-bold text-dark">Focus · Machine à écrire · 4 Thèmes · 8 Langues</h5><p class="small text-secondary mb-0">Pliage des titres, multi-onglets, 4 thèmes typographiques et changement instantané d'interface en 8 langues.</p></div></div></div></section>
+<section class="ms-band-white"><div class="container"><div class="row align-items-center g-5"><div class="col-lg-6"><span class="ms-eyebrow" style="background: #d1fae5; color: #047857;">06 · ÉCOSYSTÈME LOCAL-FIRST</span><h2 class="fw-bold text-dark mb-3">Git visuel intégré &amp; 5 plateformes compatibles</h2><p class="text-secondary">Suivez vos versions dans le panneau Git intégré et synchronisez vos fichiers <code>.md</code> et <code>.mkink</code> sur macOS, Windows, iPad, iPhone et Android.</p><a href="/fr/git/" class="btn btn-outline-dark rounded-pill px-4 me-2 fw-semibold">Explorer Git →</a><a href="/fr/pricing.html" class="btn btn-dark rounded-pill px-4 fw-semibold">Voir les tarifs</a></div><div class="col-lg-6"><div class="ms-visual-frame"><img src="/assets/img/features/feature_local_first_ecosystem.jpg" alt="Écosystème multiplateforme local-first" loading="lazy" /></div></div></div></div></section>
+
+<style>
+.ms-walkthrough-band {
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 4.5rem 0;
+}
+.ms-screen-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 18px 40px -22px rgba(15, 23, 42, 0.22);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.ms-screen-img-wrap {
+  background: #f1f5f9;
+  border-bottom: 1px solid #e2e8f0;
+  overflow: hidden;
+}
+.ms-screen-img-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ms-screen-callouts {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+}
+.ms-screen-callouts li {
+  position: relative;
+  padding-left: 1.15rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.86rem;
+  color: #475569;
+  line-height: 1.5;
+}
+.ms-screen-callouts li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: #3b82f6;
+  font-weight: 700;
+}
+</style>
+
+<section class="ms-walkthrough-band" id="screen-walkthrough">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="mq-pill-tag mb-2" style="background: #dbeafe; color: #1e40af;">VISITE GUIDÉE DE L'INTERFACE RÉELLE</span>
+      <h2 class="fw-bold text-dark mb-2">Découvrez chaque écran de MarkSketch en français</h2>
+      <p class="text-secondary mx-auto mb-0" style="max-width: 760px;">Captures réelles de MarkSketch en français : espaces de travail, Aperçu direct, vue scindée 1:1, annotation vectorielle, Git intégré et Studio IA.</p>
+    </div>
+
+    <div class="row g-4">
+      
+      <div class="col-lg-6">
+        <div class="ms-screen-card">
+          <div class="ms-screen-img-wrap">
+            <img src="/assets/img/screenshots/fr/main-preview.png" alt="Aperçu direct, Explorateur &amp; Plan H1–H6 en direct" loading="lazy" />
+          </div>
+          <div class="p-4 d-flex flex-column flex-grow-1">
+            <span class="mq-pill-tag align-self-start mb-2" style="background: #f1f5f9; color: #334155;">01 · ESPACE PRINCIPAL &amp; PLAN</span>
+            <h5 class="fw-bold text-dark mb-2">Aperçu direct, Explorateur &amp; Plan H1–H6 en direct</h5>
+            <p class="small text-secondary mb-2 lh-base">Parcourez vos dossiers .md à gauche, naviguez via le plan H1–H6 et rédigez directement vos cartes Markdown2 et diagrammes Mermaid hors ligne.</p>
+            <ul class="ms-screen-callouts mt-auto">
+              
+              <li>Rail latéral : basculez Fichiers, Historique, Plan et Git intégré en un clic</li>
+              
+              <li>Barre d'onglets : multi-documents, Ouverture rapide (⌘P) et Palette (⇧⌘K)</li>
+              
+              <li>Barre d'état : compteurs, mode d'affichage, Focus/Machine à écrire et thèmes</li>
+              
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-lg-6">
+        <div class="ms-screen-card">
+          <div class="ms-screen-img-wrap">
+            <img src="/assets/img/screenshots/fr/split-sync.png" alt="Code Markdown (gauche) + Aperçu en direct (droite)" loading="lazy" />
+          </div>
+          <div class="p-4 d-flex flex-column flex-grow-1">
+            <span class="mq-pill-tag align-self-start mb-2" style="background: #f1f5f9; color: #334155;">02 · VUE SCINDÉE 1:1 SYNCHRONISÉE</span>
+            <h5 class="fw-bold text-dark mb-2">Code Markdown (gauche) + Aperçu en direct (droite)</h5>
+            <p class="small text-secondary mb-2 lh-base">Modifiez le code source et la syntaxe Markdown2 à gauche tout en voyant le rendu final synchronisé ligne par ligne à droite.</p>
+            <ul class="ms-screen-callouts mt-auto">
+              
+              <li>Numéros de ligne &amp; pliage des sections pour maîtriser les longs documents</li>
+              
+              <li>Défilement synchronisé 1:1 entre les deux panneaux</li>
+              
+              <li>Raccourcis instantanés : Aperçu (⌥⌘1), Code (⌥⌘2), Scindé (⌥⌘3)</li>
+              
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-lg-6">
+        <div class="ms-screen-card">
+          <div class="ms-screen-img-wrap">
+            <img src="/assets/img/screenshots/fr/annotation-ink.png" alt="8 outils vectoriels ancrés au texte" loading="lazy" />
+          </div>
+          <div class="p-4 d-flex flex-column flex-grow-1">
+            <span class="mq-pill-tag align-self-start mb-2" style="background: #f1f5f9; color: #334155;">03 · ANNOTATION VECTORIELLE (.mkink)</span>
+            <h5 class="fw-bold text-dark mb-2">8 outils vectoriels ancrés au texte</h5>
+            <p class="small text-secondary mb-2 lh-base">Activez le mode Annotation (⌥⌘D) pour afficher les 8 outils flottants : vos tracés suivent le défilement et s'enregistrent dans un fichier .mkink.</p>
+            <ul class="ms-screen-callouts mt-auto">
+              
+              <li>8 outils : Stylo, Surligneur, Ligne, Flèche, Rectangle, Ellipse, Mémo, Gomme</li>
+              
+              <li>Sauvegarde non destructive : le fichier .md reste 100 % pur</li>
+              
+              <li>Prêt pour les cours : rejet de paume et export PDF annoté</li>
+              
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-lg-6">
+        <div class="ms-screen-card">
+          <div class="ms-screen-img-wrap">
+            <img src="/assets/img/screenshots/fr/git-ai-studio.png" alt="Contrôle de version à gauche + Assistant IA à droite" loading="lazy" />
+          </div>
+          <div class="p-4 d-flex flex-column flex-grow-1">
+            <span class="mq-pill-tag align-self-start mb-2" style="background: #f1f5f9; color: #334155;">04 · GIT INTÉGRÉ &amp; STUDIO IA BYOK</span>
+            <h5 class="fw-bold text-dark mb-2">Contrôle de version à gauche + Assistant IA à droite</h5>
+            <p class="small text-secondary mb-2 lh-base">Suivez vos modifications et commits dans Git à gauche tout en collaborant avec Gemini, OpenAI ou Ollama local dans le tiroir IA à droite.</p>
+            <ul class="ms-screen-callouts mt-auto">
+              
+              <li>Panneau Git (⌃⌘3) : branches, fichiers modifiés, commit et historique</li>
+              
+              <li>Assistant IA (⌥⌘A) : API Cloud / LLM local, 5 rôles experts et génération d'images</li>
+              
+              <li>Confirm Diff : vérifiez chaque modification avant application</li>
+              
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+
+</div>
+
+
+  
+
+
+
+
+
+
+<footer class="border-top mt-5 pt-5 pb-4 bg-light text-secondary">
+  <div class="container">
+    <div class="row g-4 mb-4">
+      <div class="col-lg-5">
+        <div class="d-flex align-items-center mb-3">
+          <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="32" height="32" class="me-2" style="border-radius: 7px;">
+          <span class="fs-5 fw-bold text-dark">MarkSketch</span>
+        </div>
+        <p class="small text-secondary mb-3 pe-lg-4 lh-base">
+          Application Markdown locale purement native pour macOS, Windows, iPad, iPhone et Android. Gérez vos dossiers .md sans verrouillage, éditez en Aperçu direct, annotez (.mkink), présentez en 16:9 et enregistrez vos cours en MP4. Essai complet de 30 jours, puis Basic (9,99 $/an), Pro (19,99 $/an), Premium (29,99 $/an) ou À vie (79,99 $).
+        </p>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#LocalFirst</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#MarkSketch</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#macOS_Windows</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#iPad_iPhone</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Android</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Markdown2</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Annotation</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#GitIntégré</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#BYOK_AI</span>
+          
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-3">
+        <h6 class="fw-bold text-dark mb-3">Manuel utilisateur</h6>
+        <ul class="list-unstyled small mb-0">
+          
+          <li class="mb-2">
+            <a href="/fr/feature.html" class="text-secondary text-decoration-none">
+              ✨ Fonctionnalités clés
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/fr/start/" class="text-secondary text-decoration-none">
+              Manuel utilisateur complet
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/fr/syntax/" class="text-secondary text-decoration-none">
+              Syntaxe (Standard · Markdown2)
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/fr/annotation/" class="text-secondary text-decoration-none">
+              Annotation & Studio MP4
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/fr/git/" class="text-secondary text-decoration-none">
+              Git visuel intégré
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/fr/ai/" class="text-secondary text-decoration-none">
+              Studio IA BYOK
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+
+      <div class="col-6 col-lg-4">
+        <h6 class="fw-bold text-dark mb-3">Documents & Ressources</h6>
+        <ul class="list-unstyled small mb-0">
+          
+          <li class="mb-2">
+            <a href="/fr/start/getting-started/02-layout.html"
+               
+               class="text-secondary text-decoration-none">
+              Menus & 6 zones de travail
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/fr/syntax/standard/"
+               
+               class="text-secondary text-decoration-none">
+              ① Syntaxe Markdown standard
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/fr/syntax/extended/"
+               
+               class="text-secondary text-decoration-none">
+              ② Syntaxe étendue Markdown2
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/fr/start/export/01-export-formats.html"
+               
+               class="text-secondary text-decoration-none">
+              5 formats d'export (PDF · HTML · MD)
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/fr/start/productivity/03-settings-shortcuts.html"
+               
+               class="text-secondary text-decoration-none">
+              Paramètres · 8 langues · Raccourcis
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/fr/pricing.html"
+               
+               class="text-secondary text-decoration-none">
+              Tarifs & Essai 30 jours
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/fr/support.html"
+               
+               class="text-secondary text-decoration-none">
+              Centre de support (FAQ)
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/fr/terms.html"
+               
+               class="text-secondary text-decoration-none">
+              Conditions d'utilisation
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/fr/privacy.html"
+               
+               class="text-secondary text-decoration-none">
+              Politique de confidentialité
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+    </div>
+
+    <hr class="my-3 text-muted">
+    <div class="row align-items-center small">
+      <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+        <p class="mb-0 text-secondary">
+          Copyright &copy; 2026 <strong>JinyDev</strong>. Tous droits réservés.
+        </p>
+      </div>
+      <div class="col-md-6 text-center text-md-end">
+        <a href="/fr/support.html" class="text-decoration-none text-secondary me-3">Support</a>
+        <a href="/fr/terms.html" class="text-decoration-none text-secondary me-3">Conditions</a>
+        <a href="/fr/privacy.html" class="text-decoration-none text-secondary me-3">Confidentialité</a>
+        <a href="#" class="text-decoration-none text-secondary" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+          Haut de page ↑
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-w76AqPfDkMBDXo30jS1Sgez6pr3x5MlQ1ZAGC+nuZB+EYdgRZgiwxhTBTkF7CXvN"
+    crossorigin="anonymous"></script>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+
+    window.addEventListener('load', async function () {
+      mermaid.initialize({ startOnLoad: false });
+      const mermaidCodes = document.querySelectorAll('pre code.language-mermaid');
+      const mermaidDivs = [];
+      mermaidCodes.forEach(codeBlock => {
+        const mermaidDefinition = codeBlock.textContent.trim();
+        const container = codeBlock.closest('div.highlighter-rouge');
+        const mermaidDiv = document.createElement('div');
+        mermaidDiv.className = 'mermaid';
+        mermaidDiv.textContent = mermaidDefinition;
+        if (container) {
+          container.replaceWith(mermaidDiv);
+        } else if (codeBlock.parentElement) {
+          codeBlock.parentElement.replaceWith(mermaidDiv);
+        }
+        mermaidDivs.push(mermaidDiv);
+      });
+      if (mermaidDivs.length > 0) {
+        await mermaid.run({ nodes: mermaidDivs });
+      }
+    });
+  </script>
+  <script src="/assets/js/toc.js"></script>
+  <script src="/assets/js/lang.js"></script>
+</body>
+
+</html>

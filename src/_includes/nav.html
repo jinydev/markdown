@@ -1,28 +1,33 @@
 {% assign current_url = page.url | url_decode %}
+{% assign site_lang = "en" %}
 {% assign url_parts = current_url | split: '/' %}
 {% assign top_dir = url_parts[1] %}
+{% if top_dir == "ko" or top_dir == "jp" or top_dir == "fr" or top_dir == "de" or top_dir == "es" or top_dir == "zh" %}
+  {% assign site_lang = top_dir %}
+  {% assign top_dir = url_parts[2] %}
+{% endif %}
 
-{% assign section_data = site.data.navigation %}
-{% if top_dir == "feature.html" %}
-  {% assign section_data = site.data.feature %}
-{% elsif top_dir == "pricing.html" or top_dir == "terms.html" or top_dir == "privacy.html" %}
-  {% assign section_data = site.data.pricing %}
-{% elsif top_dir == "start" %}
-  {% assign section_data = site.data.start %}
-{% elsif top_dir == "basic" %}
-  {% assign section_data = site.data.basic %}
-{% elsif top_dir == "syntax" %}
-  {% assign section_data = site.data.syntax %}
-{% elsif top_dir == "annotation" %}
-  {% assign section_data = site.data.annotation %}
-{% elsif top_dir == "git" %}
-  {% assign section_data = site.data.git %}
-{% elsif top_dir == "ai" %}
-  {% assign section_data = site.data.ai %}
+{% assign start_key = "start_" | append: site_lang %}
+{% assign syntax_key = "syntax_" | append: site_lang %}
+{% assign pricing_key = "pricing_" | append: site_lang %}
+
+{% assign section_data = site.data[start_key] %}
+{% if top_dir == "syntax" %}
+  {% assign section_data = site.data[syntax_key] %}
+{% elsif top_dir == "pricing.html" or top_dir == "terms.html" or top_dir == "privacy.html" or top_dir == "support.html" %}
+  {% assign section_data = site.data[pricing_key] %}
+{% elsif top_dir == "start" or top_dir == "basic" or top_dir == "annotation" or top_dir == "git" or top_dir == "ai" %}
+  {% assign section_data = site.data[start_key] %}
 {% endif %}
 
 {% assign part_data = section_data.main %}
-{% assign section_heading = section_data.title | default: "MarkSketch 공식 가이드" %}
+{% assign section_heading = section_data.title | default: "MarkSketch" %}
+{% assign lang_prefix = "" %}
+{% if site_lang != "en" %}
+  {% assign lang_prefix = "/" | append: site_lang %}
+{% endif %}
+{% assign start_root = lang_prefix | append: "/start/" %}
+{% assign syntax_root = lang_prefix | append: "/syntax/" %}
 
 <nav class="bd-links w-100" id="bd-docs-nav" aria-label="Docs navigation">
   <ul class="bd-links-nav list-unstyled mb-0 pb-3 pb-md-2 pe-lg-2">
@@ -35,7 +40,7 @@
         <li>
           {% if item.subitems %}
             {% assign is_active_group = false %}
-            {% if current_url == "/syntax/" or current_url contains item.url %}
+            {% if current_url == syntax_root or current_url == start_root or current_url contains item.url %}
               {% assign is_active_group = true %}
             {% else %}
               {% for subitem in item.subitems %}

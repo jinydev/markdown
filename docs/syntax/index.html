@@ -1,31 +1,76 @@
+
+
+
+
+
+
+
+
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" href="/assets/img/marksketch_icon.png">
 
+  <script>
+    (function () {
+      var p = window.location.pathname;
+      if (p === '/' || p === '/index.html') {
+        var saved = null;
+        try { saved = window.localStorage.getItem('marksketch_lang'); } catch (e) {}
+        var routes = { ko: '/ko/', jp: '/jp/', ja: '/jp/', fr: '/fr/', de: '/de/', es: '/es/', zh: '/zh/' };
+        if (saved && routes[saved]) {
+          window.location.replace(routes[saved]);
+          return;
+        }
+        if (!saved) {
+          var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+          for (var i = 0; i < langs.length; i++) {
+            var lc = String(langs[i] || '').toLowerCase();
+            if (lc.indexOf('ko') === 0) { window.location.replace('/ko/'); return; }
+            if (lc.indexOf('ja') === 0) { window.location.replace('/jp/'); return; }
+            if (lc.indexOf('fr') === 0) { window.location.replace('/fr/'); return; }
+            if (lc.indexOf('de') === 0) { window.location.replace('/de/'); return; }
+            if (lc.indexOf('es') === 0) { window.location.replace('/es/'); return; }
+            if (lc.indexOf('zh') === 0) { window.location.replace('/zh/'); return; }
+            if (lc.indexOf('en') === 0) { break; }
+          }
+        }
+      }
+    })();
+  </script>
+
   <!-- Begin Jekyll SEO tag v2.9.0 -->
-<title>MarkSketch 마크다운 문법 가이드 | MarkSketch — 5대 플랫폼 순수 네이티브 로컬 마크다운 앱</title>
+<title>Markdown &amp; Markdown2 Syntax Guide | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
 <meta name="generator" content="Jekyll v4.4.1" />
-<meta property="og:title" content="MarkSketch 마크다운 문법 가이드" />
+<meta property="og:title" content="Markdown &amp; Markdown2 Syntax Guide" />
 <meta name="author" content="JinyDev" />
-<meta property="og:locale" content="ko" />
-<meta name="description" content="macOS · Windows · iPad · iPhone · Android 순수 네이티브 로컬 마크다운 문서 관리·편집기. 종속 없는 순수 .md 파일 관리, Preview 직접 편집, 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git·BYOK AI 공식 가이드" />
-<meta name="twitter:description" property="og:description" content="macOS · Windows · iPad · iPhone · Android 순수 네이티브 로컬 마크다운 문서 관리·편집기. 종속 없는 순수 .md 파일 관리, Preview 직접 편집, 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git·BYOK AI 공식 가이드" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android." />
+<meta name="twitter:description" property="og:description" content="Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android." />
 <link rel="canonical" href="https://mark.jiny.app/syntax/" />
 <meta property="og:url" content="https://mark.jiny.app/syntax/" />
-<meta property="og:site_name" content="MarkSketch — 5대 플랫폼 순수 네이티브 로컬 마크다운 앱" />
+<meta property="og:site_name" content="MarkSketch — Pure Native Local Markdown &amp; Lecture Studio" />
 <meta property="og:image" content="https://mark.jiny.app/assets/img/marksketch_logo.png" />
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://mark.jiny.app/assets/img/marksketch_logo.png" />
-<meta name="twitter:title" content="MarkSketch 마크다운 문법 가이드" />
+<meta name="twitter:title" content="Markdown &amp; Markdown2 Syntax Guide" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"macOS · Windows · iPad · iPhone · Android 순수 네이티브 로컬 마크다운 문서 관리·편집기. 종속 없는 순수 .md 파일 관리, Preview 직접 편집, 강의 판서(.mkink), Markdown2 확장 문법, 내장 Git·BYOK AI 공식 가이드","headline":"MarkSketch 마크다운 문법 가이드","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/syntax/"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"Markdown &amp; Markdown2 Syntax Guide","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/syntax/"}</script>
 <!-- End Jekyll SEO tag -->
 
+
+  <link rel="alternate" hreflang="en" href="https://mark.jiny.app/">
+  <link rel="alternate" hreflang="ko" href="https://mark.jiny.app/ko/">
+  <link rel="alternate" hreflang="ja" href="https://mark.jiny.app/jp/">
+  <link rel="alternate" hreflang="fr" href="https://mark.jiny.app/fr/">
+  <link rel="alternate" hreflang="de" href="https://mark.jiny.app/de/">
+  <link rel="alternate" hreflang="es" href="https://mark.jiny.app/es/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://mark.jiny.app/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://mark.jiny.app/">
 
   <link href="/assets/css/bootstrap.min.css" rel="stylesheet" />
   <link href="/assets/css/docs.css" rel="stylesheet" />
@@ -56,6 +101,8 @@
     .bd-navbar .nav-link {
       color: rgba(255, 255, 255, 0.82) !important;
       font-weight: 500;
+      font-size: 0.93rem;
+      white-space: nowrap;
       transition: color 0.15s ease;
     }
 
@@ -69,7 +116,14 @@
     .mq-lang-switcher {
       display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    @media (min-width: 992px) {
+      .mq-lang-switcher {
+        flex-wrap: nowrap;
+      }
     }
 
     .mq-lang-btn {
@@ -77,8 +131,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.35rem;
-      padding: 0.2rem;
+      gap: 0.3rem;
+      padding: 0.18rem;
       border: none;
       border-radius: 0;
       background: transparent;
@@ -87,7 +141,7 @@
       font-weight: 600;
       line-height: 1;
       cursor: pointer;
-      opacity: 0.65;
+      opacity: 0.52;
       transition: opacity 0.15s ease, transform 0.15s ease;
     }
 
@@ -108,11 +162,11 @@
 
     .mq-lang-flag {
       display: block;
-      inline-size: 24px;
-      block-size: 16px;
+      inline-size: 22px;
+      block-size: 15px;
       border-radius: 0;
       flex: none;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -263,7 +317,7 @@
       </div>
 
       <!-- Brand -->
-      <a class="navbar-brand p-0 me-0 me-lg-4" href="/" aria-label="MarkSketch Home">
+      <a class="navbar-brand p-0 me-0 me-lg-3" href="/" aria-label="MarkSketch Home">
         <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 6px;">
         <span>MarkSketch</span>
       </a>
@@ -292,37 +346,31 @@
         <div class="offcanvas-body p-4 pt-0 p-lg-0">
           <hr class="d-lg-none text-white-50">
 
-          
           <ul class="navbar-nav flex-column flex-lg-row bd-navbar-nav">
             
             <li class="nav-item">
               <a class="nav-link py-2 px-0 px-lg-2 "
-                href="/feature.html">주요 기능</a>
+                href="/feature.html">Features</a>
             </li>
             
             <li class="nav-item">
               <a class="nav-link py-2 px-0 px-lg-2 "
-                href="/pricing.html">가격 및 정책</a>
+                href="/pricing.html">Pricing</a>
             </li>
             
             <li class="nav-item">
               <a class="nav-link py-2 px-0 px-lg-2 "
-                href="/start/">시작하기</a>
-            </li>
-            
-            <li class="nav-item">
-              <a class="nav-link py-2 px-0 px-lg-2 "
-                href="/basic/">기본 사용법</a>
+                href="/start/">User Manual</a>
             </li>
             
             <li class="nav-item">
               <a class="nav-link py-2 px-0 px-lg-2 active"
-                href="/syntax/">문법</a>
+                href="/syntax/">Syntax</a>
             </li>
             
             <li class="nav-item">
               <a class="nav-link py-2 px-0 px-lg-2 "
-                href="/annotation/">판서</a>
+                href="/annotation/">Annotation</a>
             </li>
             
             <li class="nav-item">
@@ -332,7 +380,7 @@
             
             <li class="nav-item">
               <a class="nav-link py-2 px-0 px-lg-2 "
-                href="/ai/">AI 협업</a>
+                href="/ai/">AI Studio</a>
             </li>
             
           </ul>
@@ -340,57 +388,9 @@
           <hr class="d-lg-none text-white-50">
 
           <div class="d-flex align-items-center ms-lg-auto mt-2 mt-lg-0">
-            <div class="mq-lang-switcher" role="group" aria-label="언어 선택">
-              <!-- 한국어 (현재 기본 언어) -->
-              <button type="button" class="mq-lang-btn is-active" data-lang="ko" aria-label="한국어 (현재 언어)" aria-pressed="true" title="한국어">
-                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
-                  <rect width="24" height="16" fill="#ffffff"/>
-                  <!-- Taegeuk (official 33.69° diagonal construction) -->
-                  <g transform="translate(12 8) rotate(33.69)">
-                    <circle r="3.8" fill="#cd2e3a"/>
-                    <path d="M -3.8,0 A 3.8,3.8 0 0 0 3.8,0 Z" fill="#0047a0"/>
-                    <circle cx="1.9" cy="0" r="1.9" fill="#0047a0"/>
-                    <circle cx="-1.9" cy="0" r="1.9" fill="#cd2e3a"/>
-                  </g>
-                  <!-- 4 Trigrams (perpendicular to the two diagonals) -->
-                  <g stroke="#111827" stroke-width="0.78" stroke-linecap="butt">
-                    <!-- Top-left: Geon (3 solid) -->
-                    <g transform="translate(5.2 3.8) rotate(-56.31)">
-                      <line x1="-2.1" y1="-1.2" x2="2.1" y2="-1.2"/>
-                      <line x1="-2.1" y1="0" x2="2.1" y2="0"/>
-                      <line x1="-2.1" y1="1.2" x2="2.1" y2="1.2"/>
-                    </g>
-                    <!-- Bottom-right: Gon (3 broken) -->
-                    <g transform="translate(18.8 12.2) rotate(-56.31)">
-                      <line x1="-2.1" y1="-1.2" x2="-0.3" y2="-1.2"/>
-                      <line x1="0.3" y1="-1.2" x2="2.1" y2="-1.2"/>
-                      <line x1="-2.1" y1="0" x2="-0.3" y2="0"/>
-                      <line x1="0.3" y1="0" x2="2.1" y2="0"/>
-                      <line x1="-2.1" y1="1.2" x2="-0.3" y2="1.2"/>
-                      <line x1="0.3" y1="1.2" x2="2.1" y2="1.2"/>
-                    </g>
-                    <!-- Top-right: Gam (broken-solid-broken) -->
-                    <g transform="translate(18.8 3.8) rotate(56.31)">
-                      <line x1="-2.1" y1="-1.2" x2="-0.3" y2="-1.2"/>
-                      <line x1="0.3" y1="-1.2" x2="2.1" y2="-1.2"/>
-                      <line x1="-2.1" y1="0" x2="2.1" y2="0"/>
-                      <line x1="-2.1" y1="1.2" x2="-0.3" y2="1.2"/>
-                      <line x1="0.3" y1="1.2" x2="2.1" y2="1.2"/>
-                    </g>
-                    <!-- Bottom-left: Ri (solid-broken-solid) -->
-                    <g transform="translate(5.2 12.2) rotate(56.31)">
-                      <line x1="-2.1" y1="-1.2" x2="2.1" y2="-1.2"/>
-                      <line x1="-2.1" y1="0" x2="-0.3" y2="0"/>
-                      <line x1="0.3" y1="0" x2="2.1" y2="0"/>
-                      <line x1="-2.1" y1="1.2" x2="2.1" y2="1.2"/>
-                    </g>
-                  </g>
-                </svg>
-                <span class="d-lg-none">한국어</span>
-              </button>
-
-              <!-- 영어 (준비 중) -->
-              <button type="button" class="mq-lang-btn" data-lang="en" aria-label="English (준비 중)" aria-pressed="false" title="English (준비 중)">
+            <div class="mq-lang-switcher" role="group" aria-label="Select language">
+              <!-- English (Default) -->
+              <button type="button" class="mq-lang-btn is-active" data-lang="en" aria-label="English" aria-pressed="true" title="English">
                 <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
                   <rect width="24" height="16" fill="#ffffff"/>
                   <g fill="#b22234">
@@ -404,36 +404,89 @@
                   </g>
                   <rect width="10.4" height="8.62" fill="#3c3b6e"/>
                   <g fill="#ffffff">
-                    <circle cx="1.9" cy="1.7" r="0.55"/>
-                    <circle cx="4.1" cy="1.7" r="0.55"/>
-                    <circle cx="6.3" cy="1.7" r="0.55"/>
-                    <circle cx="8.5" cy="1.7" r="0.55"/>
-                    <circle cx="3.0" cy="3.2" r="0.55"/>
-                    <circle cx="5.2" cy="3.2" r="0.55"/>
-                    <circle cx="7.4" cy="3.2" r="0.55"/>
-                    <circle cx="1.9" cy="4.7" r="0.55"/>
-                    <circle cx="4.1" cy="4.7" r="0.55"/>
-                    <circle cx="6.3" cy="4.7" r="0.55"/>
-                    <circle cx="8.5" cy="4.7" r="0.55"/>
-                    <circle cx="3.0" cy="6.2" r="0.55"/>
-                    <circle cx="5.2" cy="6.2" r="0.55"/>
-                    <circle cx="7.4" cy="6.2" r="0.55"/>
-                    <circle cx="1.9" cy="7.4" r="0.55"/>
-                    <circle cx="4.1" cy="7.4" r="0.55"/>
-                    <circle cx="6.3" cy="7.4" r="0.55"/>
-                    <circle cx="8.5" cy="7.4" r="0.55"/>
+                    <circle cx="1.9" cy="1.7" r="0.55"/><circle cx="4.1" cy="1.7" r="0.55"/><circle cx="6.3" cy="1.7" r="0.55"/><circle cx="8.5" cy="1.7" r="0.55"/>
+                    <circle cx="3.0" cy="3.2" r="0.55"/><circle cx="5.2" cy="3.2" r="0.55"/><circle cx="7.4" cy="3.2" r="0.55"/>
+                    <circle cx="1.9" cy="4.7" r="0.55"/><circle cx="4.1" cy="4.7" r="0.55"/><circle cx="6.3" cy="4.7" r="0.55"/><circle cx="8.5" cy="4.7" r="0.55"/>
+                    <circle cx="3.0" cy="6.2" r="0.55"/><circle cx="5.2" cy="6.2" r="0.55"/><circle cx="7.4" cy="6.2" r="0.55"/>
+                    <circle cx="1.9" cy="7.4" r="0.55"/><circle cx="4.1" cy="7.4" r="0.55"/><circle cx="6.3" cy="7.4" r="0.55"/><circle cx="8.5" cy="7.4" r="0.55"/>
                   </g>
                 </svg>
                 <span class="d-lg-none">EN</span>
               </button>
 
-              <!-- 일본어 (준비 중) -->
-              <button type="button" class="mq-lang-btn" data-lang="ja" aria-label="日本語 (준비 중)" aria-pressed="false" title="日本語 (준비 중)">
+              <!-- Korean (/ko/) -->
+              <button type="button" class="mq-lang-btn " data-lang="ko" aria-label="한국어" aria-pressed="false" title="한국어">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <g transform="translate(12 8) rotate(33.69)">
+                    <circle r="3.8" fill="#cd2e3a"/>
+                    <path d="M -3.8,0 A 3.8,3.8 0 0 0 3.8,0 Z" fill="#0047a0"/>
+                    <circle cx="1.9" cy="0" r="1.9" fill="#0047a0"/>
+                    <circle cx="-1.9" cy="0" r="1.9" fill="#cd2e3a"/>
+                  </g>
+                  <g stroke="#111827" stroke-width="0.78" stroke-linecap="butt">
+                    <g transform="translate(5.2 3.8) rotate(-56.31)"><line x1="-2.1" y1="-1.2" x2="2.1" y2="-1.2"/><line x1="-2.1" y1="0" x2="2.1" y2="0"/><line x1="-2.1" y1="1.2" x2="2.1" y2="1.2"/></g>
+                    <g transform="translate(18.8 12.2) rotate(-56.31)"><line x1="-2.1" y1="-1.2" x2="-0.3" y2="-1.2"/><line x1="0.3" y1="-1.2" x2="2.1" y2="-1.2"/><line x1="-2.1" y1="0" x2="-0.3" y2="0"/><line x1="0.3" y1="0" x2="2.1" y2="0"/><line x1="-2.1" y1="1.2" x2="-0.3" y2="1.2"/><line x1="0.3" y1="1.2" x2="2.1" y2="1.2"/></g>
+                    <g transform="translate(18.8 3.8) rotate(56.31)"><line x1="-2.1" y1="-1.2" x2="-0.3" y2="-1.2"/><line x1="0.3" y1="-1.2" x2="2.1" y2="-1.2"/><line x1="-2.1" y1="0" x2="2.1" y2="0"/><line x1="-2.1" y1="1.2" x2="-0.3" y2="1.2"/><line x1="0.3" y1="1.2" x2="2.1" y2="1.2"/></g>
+                    <g transform="translate(5.2 12.2) rotate(56.31)"><line x1="-2.1" y1="-1.2" x2="2.1" y2="-1.2"/><line x1="-2.1" y1="0" x2="-0.3" y2="0"/><line x1="0.3" y1="0" x2="2.1" y2="0"/><line x1="-2.1" y1="1.2" x2="2.1" y2="1.2"/></g>
+                  </g>
+                </svg>
+                <span class="d-lg-none">한국어</span>
+              </button>
+
+              <!-- Japanese (/jp/) -->
+              <button type="button" class="mq-lang-btn " data-lang="jp" aria-label="日本語" aria-pressed="false" title="日本語">
                 <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
                   <rect width="24" height="16" fill="#ffffff"/>
                   <circle cx="12" cy="8" r="4.6" fill="#bc002d"/>
                 </svg>
                 <span class="d-lg-none">日本語</span>
+              </button>
+
+              <!-- French (/fr/) -->
+              <button type="button" class="mq-lang-btn " data-lang="fr" aria-label="Français" aria-pressed="false" title="Français">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect x="0" y="0" width="8" height="16" fill="#002395"/>
+                  <rect x="8" y="0" width="8" height="16" fill="#ffffff"/>
+                  <rect x="16" y="0" width="8" height="16" fill="#ed2939"/>
+                </svg>
+                <span class="d-lg-none">FR</span>
+              </button>
+
+              <!-- German (/de/) -->
+              <button type="button" class="mq-lang-btn " data-lang="de" aria-label="Deutsch" aria-pressed="false" title="Deutsch">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect x="0" y="0" width="24" height="5.34" fill="#111111"/>
+                  <rect x="0" y="5.33" width="24" height="5.34" fill="#dd0000"/>
+                  <rect x="0" y="10.66" width="24" height="5.34" fill="#ffce00"/>
+                </svg>
+                <span class="d-lg-none">DE</span>
+              </button>
+
+              <!-- Spanish (/es/) -->
+              <button type="button" class="mq-lang-btn " data-lang="es" aria-label="Español" aria-pressed="false" title="Español">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect x="0" y="0" width="24" height="4" fill="#aa151b"/>
+                  <rect x="0" y="4" width="24" height="8" fill="#f1bf00"/>
+                  <rect x="0" y="12" width="24" height="4" fill="#aa151b"/>
+                  <rect x="6.2" y="6.1" width="2.8" height="3.8" rx="0.4" fill="#aa151b"/>
+                  <rect x="6.7" y="6.7" width="1.8" height="2.6" fill="#f1bf00"/>
+                  <rect x="7.2" y="7.1" width="0.8" height="1.8" fill="#aa151b"/>
+                </svg>
+                <span class="d-lg-none">ES</span>
+              </button>
+
+              <!-- Chinese (/zh/) -->
+              <button type="button" class="mq-lang-btn " data-lang="zh" aria-label="中文" aria-pressed="false" title="中文">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#de2910"/>
+                  <polygon fill="#ffde00" points="4.5,2.2 5.1,4.0 7.0,4.0 5.5,5.1 6.0,6.9 4.5,5.8 3.0,6.9 3.5,5.1 2.0,4.0 3.9,4.0"/>
+                  <circle cx="8.6" cy="2.2" r="0.65" fill="#ffde00"/>
+                  <circle cx="10.0" cy="3.8" r="0.65" fill="#ffde00"/>
+                  <circle cx="10.0" cy="5.8" r="0.65" fill="#ffde00"/>
+                  <circle cx="8.6" cy="7.4" r="0.65" fill="#ffde00"/>
+                </svg>
+                <span class="d-lg-none">中文</span>
               </button>
             </div>
           </div>
@@ -442,12 +495,18 @@
     </nav>
   </header>
 
-  <div class="container bd-gutter mt-3 my-md-4 bd-layout">
+  
+
+
+
+
+
+<div class="container bd-gutter mt-3 my-md-4 bd-layout">
   <aside class="bd-sidebar scrollBar">
     <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="bdSidebar"
       aria-labelledby="bdSidebarOffcanvasLabel">
       <div class="offcanvas-header border-bottom">
-        <h5 class="offcanvas-title" id="bdSidebarOffcanvasLabel">사용자 매뉴얼 목차</h5>
+        <h5 class="offcanvas-title" id="bdSidebarOffcanvasLabel">User Manual</h5>
         <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"
           data-bs-target="#bdSidebar"></button>
       </div>
@@ -463,11 +522,21 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
 <nav class="bd-links w-100" id="bd-docs-nav" aria-label="Docs navigation">
   <ul class="bd-links-nav list-unstyled mb-0 pb-3 pb-md-2 pe-lg-2">
     <li class="bd-links-group py-2">
       <strong class="bd-links-heading d-flex w-100 align-items-center fw-semibold mb-2">
-        마크다운 문법
+        Markdown Syntax
       </strong>
       <ul class="list-unstyled fw-normal pb-2 small">
         
@@ -475,7 +544,7 @@
           
             <a href="/syntax/"
               class="bd-links-link d-inline-block rounded active">
-              문법 가이드 홈
+              Syntax Guide Home
             </a>
           
         </li>
@@ -488,7 +557,7 @@
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-2"
               aria-expanded="true">
-              ① 기본 문법 (표준 Markdown)
+              ① Standard Markdown
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -501,35 +570,35 @@
                 <li>
                   <a href="/syntax/standard/"
                     class="bd-links-link d-inline-block rounded ">
-                    기본 문법 개요 및 지원표
+                    Overview & Compatibility
                   </a>
                 </li>
                 
                 <li>
-                  <a href="/syntax/standard/01-%EC%A0%9C%EB%AA%A9-%EB%AC%B8%EB%8B%A8-%EA%B0%95%EC%A1%B0.html"
+                  <a href="/syntax/standard/01-headings-emphasis.html"
                     class="bd-links-link d-inline-block rounded ">
-                    1.1 제목 · 문단 · 텍스트 강조
+                    1.1 Headings, Paragraphs & Emphasis
                   </a>
                 </li>
                 
                 <li>
-                  <a href="/syntax/standard/02-%EB%AA%A9%EB%A1%9D-%EC%B2%B4%ED%81%AC%EB%B0%95%EC%8A%A4-%EC%9D%B8%EC%9A%A9%EA%B5%AC.html"
+                  <a href="/syntax/standard/02-lists-quotes.html"
                     class="bd-links-link d-inline-block rounded ">
-                    1.2 목록 · 체크리스트 · 인용구
+                    1.2 Lists, Checklists & Blockquotes
                   </a>
                 </li>
                 
                 <li>
-                  <a href="/syntax/standard/03-%EB%A7%81%ED%81%AC-%EC%9D%B4%EB%AF%B8%EC%A7%80-%ED%91%9C.html"
+                  <a href="/syntax/standard/03-links-images-tables.html"
                     class="bd-links-link d-inline-block rounded ">
-                    1.3 링크 · 기본 이미지 · 표
+                    1.3 Links, Images & Tables
                   </a>
                 </li>
                 
                 <li>
-                  <a href="/syntax/standard/04-%EC%BD%94%EB%93%9C%EB%B8%94%EB%A1%9D-HTML.html"
+                  <a href="/syntax/standard/04-code-html.html"
                     class="bd-links-link d-inline-block rounded ">
-                    1.4 코드 블록 · Raw HTML
+                    1.4 Code Blocks & Raw HTML
                   </a>
                 </li>
                 
@@ -546,7 +615,7 @@
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-3"
               aria-expanded="true">
-              ② 확장 문법 (MarkSketch Markdown2)
+              ② Extended Markdown2
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -559,49 +628,49 @@
                 <li>
                   <a href="/syntax/extended/"
                     class="bd-links-link d-inline-block rounded ">
-                    확장 문법 개요 및 설계 원칙
+                    Markdown2 Overview & Design
                   </a>
                 </li>
                 
                 <li>
-                  <a href="/syntax/extended/01-%EC%9D%B4%EB%AF%B8%EC%A7%80-%ED%81%AC%EA%B8%B0-%EB%B0%B0%EC%B9%98.html"
+                  <a href="/syntax/extended/01-image-layout.html"
                     class="bd-links-link d-inline-block rounded ">
-                    2.1 이미지 크기 · 배치 · 캡션
+                    2.1 Image Sizing, Alignment & Captions
                   </a>
                 </li>
                 
                 <li>
-                  <a href="/syntax/extended/02-%EB%8B%A4%EB%8B%A8-%EB%A0%88%EC%9D%B4%EC%95%84%EC%9B%83.html"
+                  <a href="/syntax/extended/02-columns.html"
                     class="bd-links-link d-inline-block rounded ">
-                    2.2 다단 레이아웃 (:::columns)
+                    2.2 Multi-Column Layouts (:::columns)
                   </a>
                 </li>
                 
                 <li>
-                  <a href="/syntax/extended/03-%EC%BD%9C%EC%95%84%EC%9B%83-%EA%B0%95%EC%A1%B0%EB%B0%95%EC%8A%A4.html"
+                  <a href="/syntax/extended/03-callouts.html"
                     class="bd-links-link d-inline-block rounded ">
-                    2.3 콜아웃 강조 박스 (:::callout)
+                    2.3 Callout Boxes (:::callout)
                   </a>
                 </li>
                 
                 <li>
-                  <a href="/syntax/extended/04-%EB%AC%B8%EC%84%9C%EB%B6%84%ED%95%A0-%EB%B0%8F-%EC%9D%B8%EB%9D%BC%EC%9D%B8%EA%B2%B0%ED%95%A9.html"
+                  <a href="/syntax/extended/04-includes.html"
                     class="bd-links-link d-inline-block rounded ">
-                    2.4 문서 분할 및 인라인 결합
+                    2.4 Document Includes & Inline Merge
                   </a>
                 </li>
                 
                 <li>
-                  <a href="/syntax/extended/05-%ED%98%95%EA%B4%91%ED%8E%9C-%EC%88%98%EC%8B%9D-Frontmatter-%ED%98%B8%ED%99%98.html"
+                  <a href="/syntax/extended/05-highlight-math-yaml.html"
                     class="bd-links-link d-inline-block rounded ">
-                    2.5 형광펜 · 수식 · Frontmatter
+                    2.5 Highlight, Math & Frontmatter
                   </a>
                 </li>
                 
                 <li>
-                  <a href="/syntax/extended/06-Mermaid-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8-%EB%B0%8F-YouTube-%EC%9E%84%EB%B2%A0%EB%93%9C.html"
+                  <a href="/syntax/extended/06-mermaid-youtube.html"
                     class="bd-links-link d-inline-block rounded ">
-                    2.6 Mermaid · YouTube 임베드
+                    2.6 Offline Mermaid & YouTube Embeds
                   </a>
                 </li>
                 
@@ -621,16 +690,24 @@
 
   <main class="bd-main order-1">
     
+
+
+
+
+
+
+
+
 <nav aria-label="breadcrumb" class="mt-3">
   <ol class="breadcrumb">
-    <li class="breadcrumb-item"><a href="/">홈</a></li>
+    <li class="breadcrumb-item"><a href="/">Home</a></li>
     
     
     
       
         
         
-          <li class="breadcrumb-item active" aria-current="page">MarkSketch 마크다운 문법 가이드</li>
+          <li class="breadcrumb-item active" aria-current="page">Markdown & Markdown2 Syntax Guide</li>
         
       
     
@@ -638,184 +715,32 @@
 </nav>
 
     <div class="bd-content ps-lg-4">
-      <p><a href="../">홈</a> &gt; <strong>문법 가이드</strong></p>
+      <h1 id="marksketch-markdown-syntax-guide">MarkSketch Markdown Syntax Guide</h1>
 
-<h1 id="marksketch-마크다운-문법-가이드">MarkSketch 마크다운 문법 가이드</h1>
+<p>MarkSketch supports two clean, fully compatible syntax tracks:</p>
 
-<p>MarkSketch의 문법 체계는 목적에 따라 크게 <strong>2가지 줄기</strong>로 나뉩니다.</p>
+<h2 id="-standard-markdown-gfm">① Standard Markdown (GFM)</h2>
+<p>100% compatible with CommonMark and GitHub Flavored Markdown — headings, emphasis, lists, task checklists, tables, blockquotes, fenced code blocks, and raw HTML.<br />
+→ <a href="/syntax/standard/">Explore Standard Markdown</a></p>
 
-<div class="row g-4 my-3">
-  <div class="col-md-6">
-    <div class="p-4 border rounded-4 h-100" style="background: #f8fafc;">
-      <span class="badge rounded-pill mb-2" style="background: #e0f2fe; color: #0369a1;">줄기 1 · 표준 공용 문법</span>
-      <h3 class="h5 fw-bold text-dark mt-1">1. 기본 문법 (Standard Markdown)</h3>
-      <p class="small text-secondary mb-3">
-        GitHub, Notion, 블로그, 기술 문서 등 <strong>어디서나 공통으로 사용하는 표준 마크다운(CommonMark / GFM)</strong> 문법입니다.
-        MarkSketch는 표준 문법을 빠르고 정확하게 렌더링하며, Preview 화면에서 직접 편집할 수 있습니다.
-      </p>
-      <a href="./standard/" class="btn btn-sm btn-dark rounded-pill px-3">기본 문법 자세히 보기 →</a>
-    </div>
-  </div>
-  <div class="col-md-6">
-    <div class="p-4 border rounded-4 h-100" style="background: #f5f3ff;">
-      <span class="badge rounded-pill mb-2" style="background: #ede9fe; color: #5b21b6;">줄기 2 · MarkSketch 고유 확장</span>
-      <h3 class="h5 fw-bold text-dark mt-1">2. 확장 문법 (MarkSketch Markdown2)</h3>
-      <p class="small text-secondary mb-3">
-        표준 마크다운의 한계를 보완하기 위해 <strong>MarkSketch가 고유하게 제공하는 확장 문법</strong>입니다.
-        이미지 크기·배치, 2~4단 레이아웃, 콜아웃 박스, 문서 분할·인라인 결합까지 지원하며, GitHub 호환 변환도 자동 제공합니다.
-      </p>
-      <a href="./extended/" class="btn btn-sm btn-primary rounded-pill px-3">확장 문법 자세히 보기 →</a>
-    </div>
-  </div>
-</div>
-
-<hr />
-
-<h2 id="기본-문법-vs-확장-문법-구조-비교">기본 문법 vs 확장 문법 구조 비교</h2>
-
-<div class="my-4 p-3 p-md-4 bg-white border rounded-4 shadow-sm">
-  <svg viewBox="0 0 880 184" width="100%" role="img" aria-label="표준 마크다운 기본 문법과 MarkSketch Markdown2 확장 문법, 그리고 GitHub 호환 내보내기 관계도" xmlns="http://www.w3.org/2000/svg" style="display:block;height:auto;">
-    <defs>
-      <marker id="synArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-        <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
-      </marker>
-    </defs>
-    <!-- Left: Standard -->
-    <rect x="12" y="18" width="256" height="148" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
-    <text x="32" y="46" font-size="11" font-weight="700" fill="#0369a1">BRANCH 1 · STANDARD</text>
-    <text x="32" y="70" font-size="15" font-weight="800" fill="#0f172a">표준 마크다운 (CommonMark/GFM)</text>
-    <text x="32" y="96" font-size="12" fill="#475569">• 제목 · 문단 · 강조 · 목록 · 체크박스</text>
-    <text x="32" y="116" font-size="12" fill="#475569">• 링크 · 이미지 · GFM 표 · 코드 블록</text>
-    <text x="32" y="140" font-size="11" font-weight="600" fill="#0369a1">→ 모든 도구·플랫폼 100% 공용</text>
-
-    <!-- Plus -->
-    <circle cx="294" cy="92" r="16" fill="#e0e7ff" />
-    <text x="294" y="98" text-anchor="middle" font-size="18" font-weight="800" fill="#4338ca">+</text>
-
-    <!-- Center: Markdown2 -->
-    <rect x="322" y="18" width="276" height="148" rx="16" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5" />
-    <text x="342" y="46" font-size="11" font-weight="700" fill="#6d28d9">BRANCH 2 · MARKSKETCH MARKDOWN2</text>
-    <text x="342" y="70" font-size="15" font-weight="800" fill="#0f172a">MarkSketch 고유 확장 문법</text>
-    <text x="342" y="96" font-size="12" fill="#475569">• 이미지 {w=, center, shadow, caption}</text>
-    <text x="342" y="116" font-size="12" fill="#475569">• :::columns 다단 · :::callout 5종</text>
-    <text x="342" y="136" font-size="12" fill="#475569">• ![제목](./sub.md) 분할 · ==형광== · $$</text>
-
-    <!-- Arrow -->
-    <line x1="600" y1="92" x2="634" y2="92" stroke="#475569" stroke-width="2" marker-end="url(#synArr)" />
-
-    <!-- Right: Export -->
-    <rect x="638" y="18" width="230" height="148" rx="16" fill="#0f172a" />
-    <text x="658" y="46" font-size="11" font-weight="700" fill="#fbbf24">NO VENDOR LOCK-IN</text>
-    <text x="658" y="70" font-size="15" font-weight="800" fill="#ffffff">영구 무료 호환 내보내기</text>
-    <text x="658" y="96" font-size="12" fill="#cbd5e1">• GitHub 호환 표준 .md</text>
-    <text x="658" y="116" font-size="12" fill="#cbd5e1">• 테마 포함 단독 .html</text>
-    <text x="658" y="136" font-size="12" fill="#cbd5e1">• 강의 판서 연동 .pdf</text>
-  </svg>
-</div>
-
-<blockquote>
-  <p><strong>4개 플랫폼 문법 호환성 요약</strong>:</p>
-  <ul>
-    <li><strong>표준 마크다운(CommonMark/GFM) · 형광펜 · 수식 · YAML Frontmatter · 핵심 Markdown2(<code class="language-plaintext highlighter-rouge">:::columns</code>, <code class="language-plaintext highlighter-rouge">:::callout</code>, 이미지 <code class="language-plaintext highlighter-rouge">{w=, center, shadow, caption=}</code>)</strong> 및 <strong>GitHub 호환 내보내기</strong>는 <strong>macOS · Windows · iPad/iPhone · Android 4개 플랫폼 모두</strong> 지원합니다.</li>
-    <li><strong>하위 문서 포함(<code class="language-plaintext highlighter-rouge">![제목](./sub.md)</code>)</strong>은 <strong>macOS · iPad/iPhone · Windows</strong>에서 지원하며(Android는 추후 예정), Preview 마우스 드래그 리사이즈·다단 플로팅 바·자동 분할(<code class="language-plaintext highlighter-rouge">⌥⌘E</code>)은 <strong>macOS 데스크톱</strong> 특화 기능입니다.</li>
-  </ul>
-</blockquote>
-
-<hr />
-
-<h2 id="줄기-1-기본-문법-commonmark--gfm">줄기 1. 기본 문법 (CommonMark / GFM)</h2>
-
-<h3 id="기본-문법-개요-및-지원-검증">기본 문법 개요 및 지원 검증</h3>
-<ul>
-  <li>MarkSketch 4개 플랫폼 네이티브 엔진의 표준 마크다운 지원 현황을 항목별로 정리했습니다.</li>
-  <li>👉 <a href="./standard/">기본 문법 개요 및 지원 현황</a></li>
-</ul>
-
-<h3 id="11-제목--문단--텍스트-강조">1.1 제목 · 문단 · 텍스트 강조</h3>
-<ul>
-  <li>제목(<code class="language-plaintext highlighter-rouge">#</code>~<code class="language-plaintext highlighter-rouge">######</code>), 문단·줄바꿈, 굵게·기울임·취소선·인라인 코드, 백슬래시 이스케이프 17종</li>
-  <li>👉 <a href="./standard/01-제목-문단-강조.html">1.1 제목 · 문단 · 텍스트 강조</a></li>
-</ul>
-
-<h3 id="12-목록--체크리스트--인용구--구분선">1.2 목록 · 체크리스트 · 인용구 · 구분선</h3>
-<ul>
-  <li>비순서/순서 목록, Preview 클릭 양방향 체크리스트(<code class="language-plaintext highlighter-rouge">- [ ]</code>), 중첩 인용구(<code class="language-plaintext highlighter-rouge">&gt;</code>), 수평 구분선(<code class="language-plaintext highlighter-rouge">---</code>)</li>
-  <li>👉 <a href="./standard/02-목록-체크박스-인용구.html">1.2 목록 · 체크리스트 · 인용구 · 구분선</a></li>
-</ul>
-
-<h3 id="13-링크--이미지--표gfm-table">1.3 링크 · 이미지 · 표(GFM Table)</h3>
-<ul>
-  <li>인라인 링크, 표준 이미지 및 빈 <code class="language-plaintext highlighter-rouge">![]()</code> 삽입, GFM 표 및 좌/중앙/우 정렬 문법</li>
-  <li>👉 <a href="./standard/03-링크-이미지-표.html">1.3 링크 · 이미지 · 표(GFM Table)</a></li>
-</ul>
-
-<h3 id="14-코드-블록--raw-html">1.4 코드 블록 · Raw HTML</h3>
-<ul>
-  <li>펜스 코드 블록(<code class="language-plaintext highlighter-rouge">```</code>) 구문 강조·접기 및 안전한 인라인/블록 HTML(<code class="language-plaintext highlighter-rouge">&lt;kbd&gt;</code>, <code class="language-plaintext highlighter-rouge">&lt;details&gt;</code>)</li>
-  <li>👉 <a href="./standard/04-코드블록-HTML.html">1.4 코드 블록 · Raw HTML</a></li>
-</ul>
-
-<hr />
-
-<h2 id="줄기-2-확장-문법-marksketch-고유--markdown2">줄기 2. 확장 문법 (MarkSketch 고유 · Markdown2)</h2>
-
-<h3 id="확장-문법-개요-및-플랫폼-지원-범위">확장 문법 개요 및 플랫폼 지원 범위</h3>
-<ul>
-  <li>Markdown2 설계 3대 원칙과 macOS · Windows · iPad/iPhone · Android 플랫폼별 확장 기능 지원 범위를 안내합니다.</li>
-  <li>👉 <a href="./extended/">확장 문법 개요 및 설계 원칙</a></li>
-</ul>
-
-<h3 id="21-이미지-크기--배치--비율--캡션">2.1 이미지 크기 · 배치 · 비율 · 캡션</h3>
-<ul>
-  <li><code class="language-plaintext highlighter-rouge">![alt](url){w=60% center ratio=16:9 shadow caption="..."}</code> 확장 속성, 나란히 배치, macOS Preview 드래그 리사이즈</li>
-  <li>👉 <a href="./extended/01-이미지-크기-배치.html">2.1 이미지 크기 · 배치 · 비율 · 캡션</a></li>
-</ul>
-
-<h3 id="22-다단-레이아웃-columns">2.2 다단 레이아웃 (<code class="language-plaintext highlighter-rouge">:::columns</code>)</h3>
-<ul>
-  <li><code class="language-plaintext highlighter-rouge">:::columns{ratio=4:6 middle divider card}</code> + <code class="language-plaintext highlighter-rouge">|||</code> 2~4단 구성과 macOS Preview 플로팅 바 조작</li>
-  <li>👉 <a href="./extended/02-다단-레이아웃.html">2.2 다단 레이아웃 (<code class="language-plaintext highlighter-rouge">:::columns</code>)</a></li>
-</ul>
-
-<h3 id="23-콜아웃-강조-박스-callout">2.3 콜아웃 강조 박스 (<code class="language-plaintext highlighter-rouge">:::callout</code>)</h3>
-<ul>
-  <li><code class="language-plaintext highlighter-rouge">note</code>, <code class="language-plaintext highlighter-rouge">info</code>, <code class="language-plaintext highlighter-rouge">tip</code>, <code class="language-plaintext highlighter-rouge">warning</code>, <code class="language-plaintext highlighter-rouge">danger</code> 5종 강조 박스 및 GitHub Alerts 자동 변환</li>
-  <li>👉 <a href="./extended/03-콜아웃-강조박스.html">2.3 콜아웃 강조 박스 (<code class="language-plaintext highlighter-rouge">:::callout</code>)</a></li>
-</ul>
-
-<h3 id="24-모듈형-문서-분할-및-인라인-결합">2.4 모듈형 문서 분할 및 인라인 결합</h3>
-<ul>
-  <li><code class="language-plaintext highlighter-rouge">![제목](./파일.md)</code> 인라인 결합, macOS 선택 블록 분리(<code class="language-plaintext highlighter-rouge">⌥⌘E</code>)·자동 분할, 순환 참조 방지 안전장치</li>
-  <li>👉 <a href="./extended/04-문서분할-및-인라인결합.html">2.4 모듈형 문서 분할 및 인라인 결합</a></li>
-</ul>
-
-<h3 id="25-형광펜--latex-수식--frontmatter--github-호환">2.5 형광펜 · LaTeX 수식 · Frontmatter · GitHub 호환</h3>
-<ul>
-  <li><code class="language-plaintext highlighter-rouge">==형광펜==</code>, <code class="language-plaintext highlighter-rouge">$...$</code>/<code class="language-plaintext highlighter-rouge">$$...$$</code> 수식, <code class="language-plaintext highlighter-rouge">---</code> YAML 카드, 전 플랫폼 영구 무료 GitHub 호환 변환 규칙</li>
-  <li>👉 <a href="./extended/05-형광펜-수식-Frontmatter-호환.html">2.5 형광펜 · LaTeX 수식 · Frontmatter · GitHub 호환</a></li>
-</ul>
-
-<hr />
-
-<table>
-  <tbody>
-    <tr>
-      <td><a href="../">← 전체 홈</a></td>
-      <td><a href="./standard/">줄기 1: 기본 문법 시작 →</a></td>
-      <td><a href="./extended/">줄기 2: 확장 문법 시작 →</a></td>
-    </tr>
-  </tbody>
-</table>
+<h2 id="-extended-markdown2-marksketch-visual-extensions">② Extended Markdown2 (MarkSketch Visual Extensions)</h2>
+<p>Thoughtful, plain-text extensions designed for books, documentation, and lecture slides — image sizing &amp; captions, multi-column cards (<code class="language-plaintext highlighter-rouge">:::columns</code>), 5 semantic callouts (<code class="language-plaintext highlighter-rouge">:::callout</code>), modular document includes, inline highlighting, LaTeX math, <strong>offline 6-type Mermaid diagrams</strong>, and <strong>inline YouTube embeds</strong>.<br />
+→ <a href="/syntax/extended/">Explore Extended Markdown2</a></p>
 
     </div>
 
-    <div class="bd-toc mt-3 mb-5 my-lg-0 ps-xl-3 mb-lg-5 text-body-secondary">
+    
+
+
+
+
+<div class="bd-toc mt-3 mb-5 my-lg-0 ps-xl-3 mb-lg-5 text-body-secondary">
   <button class="btn btn-link p-md-0 mb-2 mb-md-0 text-decoration-none bd-toc-toggle d-md-none" type="button"
     data-bs-toggle="collapse" data-bs-target="#tocContents" aria-expanded="false" aria-controls="tocContents">
-    이 페이지 목차
+    On this page
   </button>
 
-  <strong class="d-none d-md-block h6 my-2">이 페이지 목차</strong>
+  <strong class="d-none d-md-block h6 my-2">On this page</strong>
 
   <div class="collapse bd-toc-collapse" id="tocContents">
     <nav id="TableOfContents"></nav>
@@ -827,17 +752,22 @@
 
 
   
+
+
+
+
+
+
 <footer class="border-top mt-5 pt-5 pb-4 bg-light text-secondary">
   <div class="container">
     <div class="row g-4 mb-4">
-      <!-- 브랜드 소개 -->
       <div class="col-lg-5">
         <div class="d-flex align-items-center mb-3">
           <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="32" height="32" class="me-2" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
         </div>
         <p class="small text-secondary mb-3 pe-lg-4 lh-base">
-          종속 없는 순수 .md 로컬 마크다운 문서를 가장 쉽게 관리하는 5대 플랫폼 순수 네이티브 앱(macOS · Windows WinUI 3 · iPad/iPhone SwiftUI · Android 순수 Java)입니다. 설치 후 30일 전 기능 무료 체험 후 Basic($9.99/년) · Pro($19.99/년) · Premium($29.99/년) 또는 평생회원($79.99)으로 통합 이용할 수 있습니다.
+          A pure native local-first Markdown app for macOS, Windows, iPad, iPhone, and Android. Manage plain .md folders with zero lock-in, edit directly in Preview, sketch lectures (.mkink), present 16:9 slides, and record MP4 videos. Start with a 30-day full Premium trial, then choose Basic ($9.99/yr), Pro ($19.99/yr), Premium ($29.99/yr), or Lifetime ($79.99).
         </p>
         <div class="d-flex flex-wrap gap-2 mb-3">
           
@@ -849,79 +779,71 @@
           
           <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#iPad_iPhone</span>
           
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Android_Java</span>
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Android</span>
           
           <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Markdown2</span>
           
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#강의판서</span>
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#LiveAnnotation</span>
           
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Git통합</span>
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#BuiltInGit</span>
           
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#AI협업</span>
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#BYOK_AI</span>
           
         </div>
       </div>
 
-      <!-- 사용자 가이드 -->
       <div class="col-6 col-lg-3">
-        <h6 class="fw-bold text-dark mb-3">사용자 매뉴얼</h6>
+        <h6 class="fw-bold text-dark mb-3">User Manual</h6>
         <ul class="list-unstyled small mb-0">
           
           <li class="mb-2">
             <a href="/feature.html" class="text-secondary text-decoration-none">
-              ✨ 핵심 주요 기능 소개
+              ✨ Core Features Showcase
             </a>
           </li>
           
           <li class="mb-2">
             <a href="/start/" class="text-secondary text-decoration-none">
-              시작하기 및 설정 (Start)
-            </a>
-          </li>
-          
-          <li class="mb-2">
-            <a href="/basic/" class="text-secondary text-decoration-none">
-              기본 사용법 (Basic)
+              User Manual (Start · Edit · Master)
             </a>
           </li>
           
           <li class="mb-2">
             <a href="/syntax/" class="text-secondary text-decoration-none">
-              문법 (기본 · 확장)
+              Markdown Syntax (Standard · Markdown2)
             </a>
           </li>
           
           <li class="mb-2">
             <a href="/annotation/" class="text-secondary text-decoration-none">
-              특화 판서 기능 (.mkink)
+              Annotation & Lecture Recording
             </a>
           </li>
           
           <li class="mb-2">
             <a href="/git/" class="text-secondary text-decoration-none">
-              내장 Git 소스 제어
+              Built-in Visual Git
             </a>
           </li>
           
           <li class="mb-2">
             <a href="/ai/" class="text-secondary text-decoration-none">
-              AI 협업 문서 작성
+              BYOK AI Writing & Image Studio
             </a>
           </li>
           
         </ul>
       </div>
 
-      <!-- 주요 문서 & 링크 -->
       <div class="col-6 col-lg-4">
-        <h6 class="fw-bold text-dark mb-3">핵심 문서 및 참고</h6>
+        <h6 class="fw-bold text-dark mb-3">Key Docs & Resources</h6>
         <ul class="list-unstyled small mb-0">
           
           <li class="mb-2">
-            <a href="/basic/01-%EB%A9%94%EB%89%B4-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html"
+            <a href="/start/getting-started/02-layout.html"
                
                class="text-secondary text-decoration-none">
-              메뉴 구조 및 화면 구성
+              Menu Structure & 6 Workspace Areas
             </a>
           </li>
           
@@ -929,7 +851,7 @@
             <a href="/syntax/standard/"
                
                class="text-secondary text-decoration-none">
-              ① 기본 문법 (표준 Markdown)
+              ① Standard Markdown Syntax
             </a>
           </li>
           
@@ -937,23 +859,23 @@
             <a href="/syntax/extended/"
                
                class="text-secondary text-decoration-none">
-              ② 확장 문법 (MarkSketch Markdown2)
+              ② Extended Markdown2 Syntax
             </a>
           </li>
           
           <li class="mb-2">
-            <a href="/basic/04-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0.html"
+            <a href="/start/export/01-export-formats.html"
                
                class="text-secondary text-decoration-none">
-              문서 내보내기(Export) 매뉴얼
+              5 Export Formats (PDF · HTML · MD)
             </a>
           </li>
           
           <li class="mb-2">
-            <a href="/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html"
+            <a href="/start/productivity/03-settings-shortcuts.html"
                
                class="text-secondary text-decoration-none">
-              환경 설정 및 전체 단축키
+              Settings · 8 Languages · Shortcuts
             </a>
           </li>
           
@@ -961,7 +883,7 @@
             <a href="/pricing.html"
                
                class="text-secondary text-decoration-none">
-              가격 및 플랜 안내 (30일 무료 · $9.99/년~ · 평생회원)
+              Pricing & Plans (30-Day Trial · $9.99/yr~)
             </a>
           </li>
           
@@ -969,15 +891,15 @@
             <a href="/support.html"
                
                class="text-secondary text-decoration-none">
-              고객 지원 센터 (Support · FAQ)
+              Support Center (FAQ · Contact)
             </a>
           </li>
           
           <li class="mb-2">
-            <a href="/start/04-%EB%AC%B4%EB%A3%8C-Pro-%EB%B0%8F-%EA%B5%AC%EB%A7%A4%EB%B3%B5%EC%9B%90.html"
+            <a href="/start/getting-started/03-plans-restore.html"
                
                class="text-secondary text-decoration-none">
-              구독 시작 및 구매 복원 안내
+              Trial, Subscriptions & Restore Purchase
             </a>
           </li>
           
@@ -985,7 +907,7 @@
             <a href="/terms.html"
                
                class="text-secondary text-decoration-none">
-              이용약관 (Terms of Use)
+              Terms of Use
             </a>
           </li>
           
@@ -993,15 +915,7 @@
             <a href="/privacy.html"
                
                class="text-secondary text-decoration-none">
-              개인정보 처리방침 (Privacy Policy)
-            </a>
-          </li>
-          
-          <li class="mb-2">
-            <a href="https://github.com/jinydev/markquill_for_mac"
-               target="_blank" rel="noopener"
-               class="text-secondary text-decoration-none">
-              GitHub 저장소
+              Privacy Policy
             </a>
           </li>
           
@@ -1011,19 +925,18 @@
 
     <hr class="my-3 text-muted">
     <div class="row align-items-center small">
-      <div class="col-md-7 text-center text-md-start mb-2 mb-md-0">
+      <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
         <p class="mb-0 text-secondary">
           Copyright &copy; 2026 <strong>JinyDev</strong>. All Rights Reserved.
         </p>
       </div>
-      <div class="col-md-5 text-center text-md-end">
-        <a href="/support.html" class="text-decoration-none text-secondary me-3">고객 지원</a>
-        <a href="/terms.html" class="text-decoration-none text-secondary me-3">이용약관</a>
-        <a href="/privacy.html" class="text-decoration-none text-secondary me-3">개인정보 처리방침</a>
-        <a href="#" class="text-decoration-none text-secondary me-3" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
-          맨 위로 ↑
+      <div class="col-md-6 text-center text-md-end">
+        <a href="/support.html" class="text-decoration-none text-secondary me-3">Support</a>
+        <a href="/terms.html" class="text-decoration-none text-secondary me-3">Terms of Use</a>
+        <a href="/privacy.html" class="text-decoration-none text-secondary me-3">Privacy Policy</a>
+        <a href="#" class="text-decoration-none text-secondary" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+          Back to top ↑
         </a>
-        <a href="https://github.com/jinydev/markquill_for_mac" target="_blank" rel="noopener" class="text-decoration-none text-secondary">GitHub</a>
       </div>
     </div>
   </div>
@@ -1059,6 +972,7 @@
     });
   </script>
   <script src="/assets/js/toc.js"></script>
+  <script src="/assets/js/lang.js"></script>
 </body>
 
 </html>

@@ -1,3 +1,12 @@
+{% assign decoded_url = page.url | url_decode %}
+{% assign first_seg = decoded_url | split: '/' | slice: 1 | first %}
+{% assign site_lang = "en" %}
+{% if first_seg == "ko" or first_seg == "jp" or first_seg == "fr" or first_seg == "de" or first_seg == "es" or first_seg == "zh" %}
+  {% assign site_lang = first_seg %}
+{% endif %}
+{% assign home_key = "home_" | append: site_lang %}
+{% assign h = site.data[home_key].hero %}
+
 <style>
 .mq-hero {
   background: linear-gradient(135deg, #0f172a 0%, #1e293b 52%, #28286b 100%);
@@ -147,24 +156,20 @@
     <div class="row align-items-center g-4">
       <div class="col-lg-8 text-center text-lg-start">
         <div class="mq-hero-badge">
-          <span>MarkSketch · Local-First .md · 판서 · 슬라이드 발표 &amp; MP4 녹화 · 8개 언어</span>
+          <span>{{ h.badge }}</span>
         </div>
         <h1 class="mq-hero-title">
-          마크다운 작성부터 판서·발표·강의 녹화까지<br>하나로 끝내는 올플랫폼 네이티브 앱
+          {{ h.title_line1 }}<br>{{ h.title_line2 }}
         </h1>
         <p class="mq-hero-subtitle">
-          별도 클라우드 DB나 종속 없이 내 PC·기기의 <strong>순수 <code>.md</code> 폴더를 그대로 관리하는 로컬 앱</strong>입니다.
-          <strong>Preview 직접 편집</strong>과 <strong>강의 판서(<code>.mkink</code>)</strong>는 물론,
-          <strong>원클릭 16:9 슬라이드 발표(<code>⌥⌘P</code>) · MP4 강의 녹화 스튜디오</strong>,
-          <strong>오프라인 Mermaid 6종 · YouTube 인라인 재생 · Finder Quick Look · BYOK AI · Git</strong>까지 —
-          Electron 없이 가볍고 빠른 순수 네이티브 경험을 <strong>macOS · Windows · iPad · iPhone · Android</strong>에서 이어서 사용하세요.
+          {{ h.subtitle_html }}
         </p>
         <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3">
-          <a href="{{ '/feature.html' | relative_url }}" class="btn mq-btn-gold btn-lg px-4 py-2 rounded-pill">
-            핵심 주요 기능 보기 →
+          <a href="{{ h.cta_primary_url | relative_url }}" class="btn mq-btn-gold btn-lg px-4 py-2 rounded-pill">
+            {{ h.cta_primary_text }}
           </a>
-          <a href="{{ '/start/' | relative_url }}" class="btn mq-btn-ghost btn-lg px-4 py-2 rounded-pill">
-            사용자 매뉴얼
+          <a href="{{ h.cta_secondary_url | relative_url }}" class="btn mq-btn-ghost btn-lg px-4 py-2 rounded-pill">
+            {{ h.cta_secondary_text }}
           </a>
         </div>
       </div>
@@ -173,8 +178,8 @@
           <img src="{{ '/assets/img/marksketch_icon.png' | relative_url }}" alt="MarkSketch App Icon" width="224" height="224" class="mq-hero-nib-img">
         </div>
         <div class="mt-2 small text-white-50">
-          30일 전 기능 무료 체험 · 연 $9.99~ / 평생회원 $79.99<br>
-          App Store · Microsoft Store · Google Play
+          {{ h.icon_caption_line1 }}<br>
+          {{ h.icon_caption_line2 }}
         </div>
       </div>
     </div>

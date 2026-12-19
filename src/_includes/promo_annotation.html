@@ -1,0 +1,206 @@
+{% assign decoded_url = page.url | url_decode %}
+{% assign first_seg = decoded_url | split: '/' | slice: 1 | first %}
+{% assign site_lang = "en" %}
+{% if first_seg == "ko" or first_seg == "jp" or first_seg == "fr" or first_seg == "de" or first_seg == "es" or first_seg == "zh" %}
+  {% assign site_lang = first_seg %}
+{% endif %}
+{% assign d = site.data.promo_annotation[site_lang] %}
+{% assign shot_ink = "/assets/img/screenshots/" | append: site_lang | append: "/annotation-ink.png" %}
+{% assign shot_slide = "/assets/img/screenshots/" | append: site_lang | append: "/slide-presentation.png" %}
+
+<style>
+.ms-p-hero { background: linear-gradient(135deg, #090f1e 0%, #131c38 48%, #1e1b4b 100%); color: #f8fafc; padding: 4.5rem 1.5rem 4rem; position: relative; overflow: hidden; }
+.ms-p-hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 80% 18%, rgba(244, 63, 94, 0.16) 0%, transparent 42%), radial-gradient(circle at 18% 82%, rgba(251, 191, 36, 0.14) 0%, transparent 45%); pointer-events: none; }
+.ms-p-hero .container { position: relative; z-index: 1; }
+.ms-p-kicker { display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(244, 63, 94, 0.16); border: 1px solid rgba(251, 113, 133, 0.45); color: #fda4af; padding: 0.35rem 1rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.03em; }
+.ms-p-h1 { font-size: clamp(2rem, 4.2vw, 3.15rem); font-weight: 800; line-height: 1.2; letter-spacing: -0.025em; color: #ffffff; }
+.ms-p-lead { font-size: 1.07rem; color: #cbd5e1; line-height: 1.74; max-width: 800px; }
+.ms-p-gold { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #0f172a !important; font-weight: 800; border: none; box-shadow: 0 10px 24px -6px rgba(245, 158, 11, 0.5); }
+.ms-p-ghost { border: 1.5px solid rgba(255, 255, 255, 0.42); color: #ffffff !important; font-weight: 600; }
+.ms-p-ghost:hover { background: rgba(255, 255, 255, 0.12); border-color: #ffffff; }
+.ms-p-band-w { background: #ffffff; padding: 5rem 0; }
+.ms-p-band-s { background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%); border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; padding: 5rem 0; }
+.ms-p-band-i { background: linear-gradient(135deg, #fffdf7 0%, #f8fafc 60%, #f1f5f9 100%); border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; padding: 5rem 0; }
+.ms-p-eyebrow { display: inline-block; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.28rem 0.78rem; border-radius: 999px; margin-bottom: 0.85rem; }
+.ms-p-frame { border-radius: 1.2rem; overflow: hidden; border: 1px solid #cbd5e1; box-shadow: 0 24px 52px -20px rgba(15, 23, 42, 0.26); background: #0f172a; }
+.ms-p-frame img { display: block; width: 100%; height: auto; }
+.ms-p-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 1.1rem; padding: 1.4rem; height: 100%; box-shadow: 0 10px 24px -18px rgba(15, 23, 42, 0.14); }
+.ms-p-stat { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 1rem; padding: 1rem 1.2rem; height: 100%; }
+.ms-p-step-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 999px; background: #1e293b; color: #ffffff; font-size: 0.8rem; font-weight: 800; flex-shrink: 0; }
+</style>
+
+<!-- 1. HERO -->
+<section class="ms-p-hero">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="ms-p-kicker mb-3">{{ d.hero.kicker }}</div>
+      <h1 class="ms-p-h1 mb-3">{{ d.hero.title }}</h1>
+      <p class="ms-p-lead mx-auto mb-4">{{ d.hero.lead }}</p>
+      <div class="d-flex flex-wrap justify-content-center gap-3 mb-5">
+        <a href="{{ d.hero.cta1_url | relative_url }}" class="btn ms-p-gold btn-lg rounded-pill px-4">{{ d.hero.cta1_text }}</a>
+        <a href="{{ d.hero.cta2_url | relative_url }}" class="btn ms-p-ghost btn-lg rounded-pill px-4">{{ d.hero.cta2_text }}</a>
+      </div>
+      <div class="row justify-content-center mb-4">
+        <div class="col-xl-11">
+          <div class="ms-p-frame" style="border-color: rgba(255,255,255,0.2);">
+            <img src="{{ '/assets/img/annotation/promo_annotation_hero.jpg' | relative_url }}" alt="{{ d.hero.title }}" loading="eager">
+          </div>
+        </div>
+      </div>
+      <div class="row g-3 text-center">
+        {% for st in d.hero.stats %}
+        <div class="col-6 col-lg-3">
+          <div class="ms-p-stat">
+            <div class="fs-5 fw-bold text-white">{{ st.val }}</div>
+            <div class="small text-white-50">{{ st.label }}</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. REAL APP SCREENSHOT #1: LIVE ANNOTATION SCREEN WALKTHROUGH -->
+<section class="ms-p-band-w">
+  <div class="container">
+    <div class="text-center mb-4">
+      <span class="ms-p-eyebrow" style="background: #ffe4e6; color: #be123c;">{{ d.screen_ink.eyebrow }}</span>
+      <h2 class="fw-bold text-dark mb-2" style="font-size: clamp(1.65rem, 3vw, 2.35rem);">{{ d.screen_ink.title }}</h2>
+      <p class="text-secondary mx-auto mb-0" style="max-width: 780px; line-height: 1.72;">{{ d.screen_ink.lead }}</p>
+    </div>
+
+    <div class="row justify-content-center mb-4">
+      <div class="col-xl-11">
+        <div class="ms-p-frame">
+          <img src="{{ shot_ink | relative_url }}" alt="{{ d.screen_ink.title }}" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      {% for pt in d.screen_ink.points %}
+      <div class="col-md-6 col-lg-3">
+        <div class="ms-p-card">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="ms-p-step-num">{{ forloop.index }}</span>
+            <h6 class="fw-bold text-dark mb-0">{{ pt.title }}</h6>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">{{ pt.desc }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 3. 8 PRECISION VECTOR TOOLS & PALM REJECTION DEEP DIVE -->
+<section class="ms-p-band-s">
+  <div class="container">
+    <div class="row align-items-center g-5 mb-5">
+      <div class="col-lg-6">
+        <span class="ms-p-eyebrow" style="background: #fef3c7; color: #92400e;">{{ d.tools.eyebrow }}</span>
+        <h2 class="fw-bold text-dark mb-3" style="font-size: clamp(1.6rem, 2.9vw, 2.25rem);">{{ d.tools.title }}</h2>
+        <p class="text-secondary mb-4" style="line-height: 1.74;">{{ d.tools.lead }}</p>
+        <div class="row g-3">
+          {% for item in d.tools.highlights %}
+          <div class="col-sm-6">
+            <div class="ms-p-card p-3">
+              <div class="fw-bold text-dark small mb-1">{{ item.title }}</div>
+              <p class="small text-secondary mb-0">{{ item.desc }}</p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="ms-p-frame">
+          <img src="{{ '/assets/img/annotation/promo_8tools_palm_rejection.jpg' | relative_url }}" alt="{{ d.tools.title }}" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. REAL APP SCREENSHOT #2: 16:9 SLIDE PRESENTATION WALKTHROUGH -->
+<section class="ms-p-band-w">
+  <div class="container">
+    <div class="text-center mb-4">
+      <span class="ms-p-eyebrow" style="background: #e0e7ff; color: #3730a3;">{{ d.screen_slide.eyebrow }}</span>
+      <h2 class="fw-bold text-dark mb-2" style="font-size: clamp(1.65rem, 3vw, 2.35rem);">{{ d.screen_slide.title }}</h2>
+      <p class="text-secondary mx-auto mb-0" style="max-width: 780px; line-height: 1.72;">{{ d.screen_slide.lead }}</p>
+    </div>
+
+    <div class="row justify-content-center mb-4">
+      <div class="col-xl-11">
+        <div class="ms-p-frame">
+          <img src="{{ shot_slide | relative_url }}" alt="{{ d.screen_slide.title }}" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      {% for pt in d.screen_slide.points %}
+      <div class="col-md-6 col-lg-3">
+        <div class="ms-p-card">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="ms-p-step-num" style="background: #3730a3;">{{ forloop.index }}</span>
+            <h6 class="fw-bold text-dark mb-0">{{ pt.title }}</h6>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">{{ pt.desc }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 5. PER-SLIDE MP4 RECORDING & MERGE WORKFLOW -->
+<section class="ms-p-band-s">
+  <div class="container">
+    <div class="row align-items-center g-5 flex-lg-row-reverse">
+      <div class="col-lg-6">
+        <span class="ms-p-eyebrow" style="background: #dcfce7; color: #166534;">{{ d.mp4.eyebrow }}</span>
+        <h2 class="fw-bold text-dark mb-3" style="font-size: clamp(1.6rem, 2.9vw, 2.25rem);">{{ d.mp4.title }}</h2>
+        <p class="text-secondary mb-4" style="line-height: 1.74;">{{ d.mp4.lead }}</p>
+        <div class="d-flex flex-column gap-3 mb-4">
+          {% for step in d.mp4.steps %}
+          <div class="ms-p-card p-3 d-flex gap-3 align-items-start">
+            <span class="ms-p-step-num" style="background: #047857;">{{ forloop.index }}</span>
+            <div>
+              <div class="fw-bold text-dark small mb-1">{{ step.title }}</div>
+              <div class="small text-secondary">{{ step.desc }}</div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        <a href="{{ d.mp4.cta_url | relative_url }}" class="btn btn-dark rounded-pill px-4 fw-semibold">{{ d.mp4.cta_text }}</a>
+      </div>
+      <div class="col-lg-6">
+        <div class="ms-p-frame">
+          <img src="{{ '/assets/img/annotation/promo_rerecord_merge_workflow.jpg' | relative_url }}" alt="{{ d.mp4.title }}" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. MANUAL CHAPTER CARDS -->
+<section class="ms-p-band-i">
+  <div class="container text-center">
+    <span class="ms-p-eyebrow" style="background: #dbeafe; color: #1d4ed8;">{{ d.manual.eyebrow }}</span>
+    <h2 class="fw-bold text-dark mb-4">{{ d.manual.title }}</h2>
+    <div class="row g-3 text-start">
+      {% for card in d.manual.cards %}
+      <div class="col-md-6 col-lg-3">
+        <a href="{{ card.url | relative_url }}" class="text-decoration-none">
+          <div class="ms-p-card">
+            <div class="fw-bold text-dark mb-1">{{ card.title }}</div>
+            <div class="small text-secondary">{{ card.desc }}</div>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

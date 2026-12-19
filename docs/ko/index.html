@@ -1,0 +1,1632 @@
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="/assets/img/marksketch_icon.png">
+
+  <script>
+    (function () {
+      var p = window.location.pathname;
+      if (p === '/' || p === '/index.html') {
+        var saved = null;
+        try { saved = window.localStorage.getItem('marksketch_lang'); } catch (e) {}
+        var routes = { ko: '/ko/', jp: '/jp/', ja: '/jp/', fr: '/fr/', de: '/de/', es: '/es/', zh: '/zh/' };
+        if (saved && routes[saved]) {
+          window.location.replace(routes[saved]);
+          return;
+        }
+        if (!saved) {
+          var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+          for (var i = 0; i < langs.length; i++) {
+            var lc = String(langs[i] || '').toLowerCase();
+            if (lc.indexOf('ko') === 0) { window.location.replace('/ko/'); return; }
+            if (lc.indexOf('ja') === 0) { window.location.replace('/jp/'); return; }
+            if (lc.indexOf('fr') === 0) { window.location.replace('/fr/'); return; }
+            if (lc.indexOf('de') === 0) { window.location.replace('/de/'); return; }
+            if (lc.indexOf('es') === 0) { window.location.replace('/es/'); return; }
+            if (lc.indexOf('zh') === 0) { window.location.replace('/zh/'); return; }
+            if (lc.indexOf('en') === 0) { break; }
+          }
+        }
+      }
+    })();
+  </script>
+
+  <!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>MarkSketch — Windows · macOS · iPad · iPhone · Android 네이티브 마크다운 편집기 공식 가이드 | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="MarkSketch — Windows · macOS · iPad · iPhone · Android 네이티브 마크다운 편집기 공식 가이드" />
+<meta name="author" content="JinyDev" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android." />
+<meta name="twitter:description" property="og:description" content="Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android." />
+<link rel="canonical" href="https://mark.jiny.app/ko/" />
+<meta property="og:url" content="https://mark.jiny.app/ko/" />
+<meta property="og:site_name" content="MarkSketch — Pure Native Local Markdown &amp; Lecture Studio" />
+<meta property="og:image" content="https://mark.jiny.app/assets/img/marksketch_logo.png" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://mark.jiny.app/assets/img/marksketch_logo.png" />
+<meta name="twitter:title" content="MarkSketch — Windows · macOS · iPad · iPhone · Android 네이티브 마크다운 편집기 공식 가이드" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"MarkSketch — Windows · macOS · iPad · iPhone · Android 네이티브 마크다운 편집기 공식 가이드","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/ko/"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  <link rel="alternate" hreflang="en" href="https://mark.jiny.app/">
+  <link rel="alternate" hreflang="ko" href="https://mark.jiny.app/ko/">
+  <link rel="alternate" hreflang="ja" href="https://mark.jiny.app/jp/">
+  <link rel="alternate" hreflang="fr" href="https://mark.jiny.app/fr/">
+  <link rel="alternate" hreflang="de" href="https://mark.jiny.app/de/">
+  <link rel="alternate" hreflang="es" href="https://mark.jiny.app/es/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://mark.jiny.app/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://mark.jiny.app/">
+
+  <link href="/assets/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="/assets/css/docs.css" rel="stylesheet" />
+  <link href="/assets/css/highlight.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --mq-navy-top: #1e293b;
+      --mq-navy-bot: #28286b;
+      --mq-gold: #e6a83a;
+    }
+
+    .bd-navbar {
+      background: linear-gradient(90deg, var(--mq-navy-top) 0%, var(--mq-navy-bot) 100%) !important;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.16);
+    }
+
+    .bd-navbar .navbar-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #ffffff !important;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-size: 1.15rem;
+    }
+
+    .bd-navbar .nav-link {
+      color: rgba(255, 255, 255, 0.82) !important;
+      font-weight: 500;
+      font-size: 0.93rem;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .bd-navbar .nav-link:hover,
+    .bd-navbar .nav-link.active {
+      color: #ffffff !important;
+      font-weight: 700;
+    }
+
+    /* Language Switcher (Right Navbar) */
+    .mq-lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    @media (min-width: 992px) {
+      .mq-lang-switcher {
+        flex-wrap: nowrap;
+      }
+    }
+
+    .mq-lang-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      padding: 0.18rem;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+      opacity: 0.52;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .mq-lang-btn:hover {
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+
+    .mq-lang-btn.is-active {
+      opacity: 1;
+    }
+
+    .mq-lang-btn:focus-visible {
+      outline: 2px solid var(--mq-gold);
+      outline-offset: 3px;
+      opacity: 1;
+    }
+
+    .mq-lang-flag {
+      display: block;
+      inline-size: 22px;
+      block-size: 15px;
+      border-radius: 0;
+      flex: none;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mq-lang-btn {
+        transition: none;
+      }
+      .mq-lang-btn:hover {
+        transform: none;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .mq-lang-btn.is-active {
+        outline: 2px solid Highlight;
+      }
+    }
+
+    blockquote {
+      border-left: solid 4px #3b82f6;
+      padding: 0.75rem 1rem;
+      background-color: #f8fafc;
+      border-radius: 0 0.5rem 0.5rem 0;
+      margin: 1.25rem 0;
+    }
+
+    blockquote > p:last-child {
+      margin-bottom: 0;
+    }
+
+    .bd-content table {
+      width: 100%;
+      margin-bottom: 1.5rem;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+
+    .bd-content table th,
+    .bd-content table td {
+      padding: 0.65rem 0.85rem;
+      border: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+
+    .bd-content table thead th {
+      background-color: #f1f5f9;
+      color: #1e293b;
+      font-weight: 700;
+    }
+
+    .bd-content table tbody tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    .bd-content h1, .bd-content h2, .bd-content h3 {
+      color: #0f172a;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .bd-content h2 {
+      margin-top: 2.25rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .bd-content pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1rem 1.15rem;
+      border-radius: 0.65rem;
+      overflow-x: auto;
+    }
+
+    .bd-content code {
+      font-size: 0.88em;
+    }
+
+    .bd-content p code,
+    .bd-content li code,
+    .bd-content td code {
+      background: #f1f5f9;
+      color: #1e293b;
+      padding: 0.12rem 0.35rem;
+      border-radius: 0.3rem;
+    }
+
+    h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      vertical-align: top;
+    }
+
+    strong a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .scrollBar::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .scrollBar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 5px;
+    }
+
+    .scrollBar::-webkit-scrollbar-track {
+      background: rgba(30, 41, 59, 0.05);
+    }
+  </style>
+
+  <!-- MathJax for LaTeX Rendering -->
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script type="text/javascript" id="MathJax-script" async
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+  </script>
+</head>
+
+<body>
+  <header class="navbar navbar-expand-lg bd-navbar sticky-top">
+    <nav class="container bd-gutter flex-wrap flex-lg-nowrap position-relative" aria-label="Main navigation">
+
+      <!-- Mobile: Left Sidebar Toggle -->
+      <div class="bd-navbar-toggle d-lg-none">
+        <button class="navbar-toggler p-2 text-white" type="button" data-bs-toggle="offcanvas" data-bs-target="#bdSidebar"
+          aria-controls="bdSidebar" aria-label="Toggle docs navigation">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" class="bi" fill="currentColor"
+            viewBox="0 0 16 16">
+            <path fill-rule="evenodd"
+              d="M2.5 11.5A.5.5 0 0 1 3 11h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4A.5.5 0 0 1 3 7h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4A.5.5 0 0 1 3 3h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z">
+            </path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Brand -->
+      <a class="navbar-brand p-0 me-0 me-lg-3" href="/ko/" aria-label="MarkSketch 홈">
+        <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 6px;">
+        <span>MarkSketch</span>
+      </a>
+
+      <!-- Mobile: Right Menu Toggle -->
+      <div class="d-flex d-lg-none ms-auto">
+        <button class="navbar-toggler p-2 text-white" type="button" data-bs-toggle="offcanvas" data-bs-target="#bdNavbar"
+          aria-controls="bdNavbar" aria-label="Toggle navigation">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-grid"
+            viewBox="0 0 16 16">
+            <path
+              d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5v-3zM2.5 2a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zm6.5.5A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zM1 10.5A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zm6.5.5A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3z" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Top Navigation Offcanvas -->
+      <div class="offcanvas-lg offcanvas-end flex-grow-1" tabindex="-1" id="bdNavbar"
+        aria-labelledby="bdNavbarOffcanvasLabel" data-bs-scroll="true" style="background-color: #1e293b;">
+        <div class="offcanvas-header px-4 pb-0">
+          <h5 class="offcanvas-title text-white" id="bdNavbarOffcanvasLabel">MarkSketch</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"
+            data-bs-target="#bdNavbar"></button>
+        </div>
+
+        <div class="offcanvas-body p-4 pt-0 p-lg-0">
+          <hr class="d-lg-none text-white-50">
+
+          <ul class="navbar-nav flex-column flex-lg-row bd-navbar-nav">
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/ko/feature.html">주요 기능</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/ko/pricing.html">가격 및 정책</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/ko/start/">사용자 매뉴얼</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/ko/syntax/">문법</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/ko/annotation/">판서 · 발표</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/ko/git/">Git</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/ko/ai/">AI 협업</a>
+            </li>
+            
+          </ul>
+
+          <hr class="d-lg-none text-white-50">
+
+          <div class="d-flex align-items-center ms-lg-auto mt-2 mt-lg-0">
+            <div class="mq-lang-switcher" role="group" aria-label="언어 선택">
+              <!-- English (Default) -->
+              <button type="button" class="mq-lang-btn " data-lang="en" aria-label="English" aria-pressed="false" title="English">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <g fill="#b22234">
+                    <rect y="0" width="24" height="1.23"/>
+                    <rect y="2.46" width="24" height="1.23"/>
+                    <rect y="4.92" width="24" height="1.23"/>
+                    <rect y="7.38" width="24" height="1.23"/>
+                    <rect y="9.85" width="24" height="1.23"/>
+                    <rect y="12.31" width="24" height="1.23"/>
+                    <rect y="14.77" width="24" height="1.23"/>
+                  </g>
+                  <rect width="10.4" height="8.62" fill="#3c3b6e"/>
+                  <g fill="#ffffff">
+                    <circle cx="1.9" cy="1.7" r="0.55"/><circle cx="4.1" cy="1.7" r="0.55"/><circle cx="6.3" cy="1.7" r="0.55"/><circle cx="8.5" cy="1.7" r="0.55"/>
+                    <circle cx="3.0" cy="3.2" r="0.55"/><circle cx="5.2" cy="3.2" r="0.55"/><circle cx="7.4" cy="3.2" r="0.55"/>
+                    <circle cx="1.9" cy="4.7" r="0.55"/><circle cx="4.1" cy="4.7" r="0.55"/><circle cx="6.3" cy="4.7" r="0.55"/><circle cx="8.5" cy="4.7" r="0.55"/>
+                    <circle cx="3.0" cy="6.2" r="0.55"/><circle cx="5.2" cy="6.2" r="0.55"/><circle cx="7.4" cy="6.2" r="0.55"/>
+                    <circle cx="1.9" cy="7.4" r="0.55"/><circle cx="4.1" cy="7.4" r="0.55"/><circle cx="6.3" cy="7.4" r="0.55"/><circle cx="8.5" cy="7.4" r="0.55"/>
+                  </g>
+                </svg>
+                <span class="d-lg-none">EN</span>
+              </button>
+
+              <!-- Korean (/ko/) -->
+              <button type="button" class="mq-lang-btn is-active" data-lang="ko" aria-label="한국어" aria-pressed="true" title="한국어">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <g transform="translate(12 8) rotate(33.69)">
+                    <circle r="3.8" fill="#cd2e3a"/>
+                    <path d="M -3.8,0 A 3.8,3.8 0 0 0 3.8,0 Z" fill="#0047a0"/>
+                    <circle cx="1.9" cy="0" r="1.9" fill="#0047a0"/>
+                    <circle cx="-1.9" cy="0" r="1.9" fill="#cd2e3a"/>
+                  </g>
+                  <g stroke="#111827" stroke-width="0.78" stroke-linecap="butt">
+                    <g transform="translate(5.2 3.8) rotate(-56.31)"><line x1="-2.1" y1="-1.2" x2="2.1" y2="-1.2"/><line x1="-2.1" y1="0" x2="2.1" y2="0"/><line x1="-2.1" y1="1.2" x2="2.1" y2="1.2"/></g>
+                    <g transform="translate(18.8 12.2) rotate(-56.31)"><line x1="-2.1" y1="-1.2" x2="-0.3" y2="-1.2"/><line x1="0.3" y1="-1.2" x2="2.1" y2="-1.2"/><line x1="-2.1" y1="0" x2="-0.3" y2="0"/><line x1="0.3" y1="0" x2="2.1" y2="0"/><line x1="-2.1" y1="1.2" x2="-0.3" y2="1.2"/><line x1="0.3" y1="1.2" x2="2.1" y2="1.2"/></g>
+                    <g transform="translate(18.8 3.8) rotate(56.31)"><line x1="-2.1" y1="-1.2" x2="-0.3" y2="-1.2"/><line x1="0.3" y1="-1.2" x2="2.1" y2="-1.2"/><line x1="-2.1" y1="0" x2="2.1" y2="0"/><line x1="-2.1" y1="1.2" x2="-0.3" y2="1.2"/><line x1="0.3" y1="1.2" x2="2.1" y2="1.2"/></g>
+                    <g transform="translate(5.2 12.2) rotate(56.31)"><line x1="-2.1" y1="-1.2" x2="2.1" y2="-1.2"/><line x1="-2.1" y1="0" x2="-0.3" y2="0"/><line x1="0.3" y1="0" x2="2.1" y2="0"/><line x1="-2.1" y1="1.2" x2="2.1" y2="1.2"/></g>
+                  </g>
+                </svg>
+                <span class="d-lg-none">한국어</span>
+              </button>
+
+              <!-- Japanese (/jp/) -->
+              <button type="button" class="mq-lang-btn " data-lang="jp" aria-label="日本語" aria-pressed="false" title="日本語">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <circle cx="12" cy="8" r="4.6" fill="#bc002d"/>
+                </svg>
+                <span class="d-lg-none">日本語</span>
+              </button>
+
+              <!-- French (/fr/) -->
+              <button type="button" class="mq-lang-btn " data-lang="fr" aria-label="Français" aria-pressed="false" title="Français">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect x="0" y="0" width="8" height="16" fill="#002395"/>
+                  <rect x="8" y="0" width="8" height="16" fill="#ffffff"/>
+                  <rect x="16" y="0" width="8" height="16" fill="#ed2939"/>
+                </svg>
+                <span class="d-lg-none">FR</span>
+              </button>
+
+              <!-- German (/de/) -->
+              <button type="button" class="mq-lang-btn " data-lang="de" aria-label="Deutsch" aria-pressed="false" title="Deutsch">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect x="0" y="0" width="24" height="5.34" fill="#111111"/>
+                  <rect x="0" y="5.33" width="24" height="5.34" fill="#dd0000"/>
+                  <rect x="0" y="10.66" width="24" height="5.34" fill="#ffce00"/>
+                </svg>
+                <span class="d-lg-none">DE</span>
+              </button>
+
+              <!-- Spanish (/es/) -->
+              <button type="button" class="mq-lang-btn " data-lang="es" aria-label="Español" aria-pressed="false" title="Español">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect x="0" y="0" width="24" height="4" fill="#aa151b"/>
+                  <rect x="0" y="4" width="24" height="8" fill="#f1bf00"/>
+                  <rect x="0" y="12" width="24" height="4" fill="#aa151b"/>
+                  <rect x="6.2" y="6.1" width="2.8" height="3.8" rx="0.4" fill="#aa151b"/>
+                  <rect x="6.7" y="6.7" width="1.8" height="2.6" fill="#f1bf00"/>
+                  <rect x="7.2" y="7.1" width="0.8" height="1.8" fill="#aa151b"/>
+                </svg>
+                <span class="d-lg-none">ES</span>
+              </button>
+
+              <!-- Chinese (/zh/) -->
+              <button type="button" class="mq-lang-btn " data-lang="zh" aria-label="中文" aria-pressed="false" title="中文">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#de2910"/>
+                  <polygon fill="#ffde00" points="4.5,2.2 5.1,4.0 7.0,4.0 5.5,5.1 6.0,6.9 4.5,5.8 3.0,6.9 3.5,5.1 2.0,4.0 3.9,4.0"/>
+                  <circle cx="8.6" cy="2.2" r="0.65" fill="#ffde00"/>
+                  <circle cx="10.0" cy="3.8" r="0.65" fill="#ffde00"/>
+                  <circle cx="10.0" cy="5.8" r="0.65" fill="#ffde00"/>
+                  <circle cx="8.6" cy="7.4" r="0.65" fill="#ffde00"/>
+                </svg>
+                <span class="d-lg-none">中文</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="w-100 pb-5">
+  
+<style>
+.mq-hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 52%, #28286b 100%);
+  color: #f8fafc;
+  padding: 4.5rem 1.5rem 4rem;
+  border-radius: 0;
+  margin-bottom: 0;
+  box-shadow: none;
+}
+.mq-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(230, 168, 58, 0.16);
+  border: 1px solid rgba(230, 168, 58, 0.45);
+  color: #fbbf24;
+  padding: 0.35rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  margin-bottom: 1.2rem;
+}
+.mq-hero-title {
+  font-size: clamp(2rem, 4vw, 2.95rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+.mq-hero-subtitle {
+  font-size: 1.08rem;
+  color: #cbd5e1;
+  line-height: 1.65;
+  margin-top: 1.1rem;
+  margin-bottom: 1.85rem;
+}
+.mq-btn-gold {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #0f172a !important;
+  font-weight: 700;
+  border: none;
+  box-shadow: 0 8px 20px -4px rgba(245, 158, 11, 0.45);
+}
+.mq-btn-gold:hover {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  transform: translateY(-1px);
+}
+.mq-btn-ghost {
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff !important;
+  font-weight: 600;
+}
+.mq-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #ffffff;
+}
+.mq-hero-nib-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1.25rem;
+}
+.mq-hero-nib-stage::before {
+  content: "";
+  position: absolute;
+  inset: -48px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(251, 191, 36, 0.20) 0%,
+    rgba(245, 158, 11, 0.08) 34%,
+    rgba(99, 102, 241, 0.04) 54%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+.mq-hero-nib-img {
+  position: relative;
+  z-index: 1;
+  width: 224px;
+  height: 224px;
+  max-width: 100%;
+  filter:
+    drop-shadow(0 18px 28px rgba(0, 0, 0, 0.45))
+    drop-shadow(0 0 22px rgba(251, 191, 36, 0.22));
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+.mq-hero-nib-stage:hover .mq-hero-nib-img {
+  transform: translateY(-5px) scale(1.025);
+}
+.mq-showcase-band {
+  background: #f1f5f9;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 4rem 0 3.75rem;
+  margin-bottom: 3.5rem;
+}
+.mq-showcase-frame {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 24px 52px -18px rgba(15, 23, 42, 0.22);
+  background: #ffffff;
+}
+.mq-showcase-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.mq-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.15rem;
+  height: 100%;
+  background: #ffffff;
+}
+.mq-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 28px -10px rgba(15, 23, 42, 0.12);
+  border-color: #28286b;
+}
+.mq-pill-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+}
+.mq-shot-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 14px 30px -14px rgba(15, 23, 42, 0.18);
+}
+.mq-shot-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+</style>
+
+<section class="mq-hero">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-8 text-center text-lg-start">
+        <div class="mq-hero-badge">
+          <span>MarkSketch · Local-First .md · 판서 · 슬라이드 발표 &amp; MP4 녹화 · 8개 언어</span>
+        </div>
+        <h1 class="mq-hero-title">
+          마크다운 작성부터 판서·발표·강의 녹화까지<br />하나로 끝내는 올플랫폼 네이티브 앱
+        </h1>
+        <p class="mq-hero-subtitle">
+          별도 클라우드 DB나 종속 없이 내 PC·기기의 <strong>순수 <code>.md</code> 폴더를 그대로 관리하는 로컬 앱</strong>입니다. <strong>Preview 직접 편집</strong>과 <strong>강의 판서(<code>.mkink</code>)</strong>는 물론, <strong>원클릭 16:9 슬라이드 발표(<code>⌥⌘P</code>) · MP4 강의 녹화 스튜디오</strong>, <strong>오프라인 Mermaid 6종 · YouTube 인라인 재생 · Finder Quick Look · BYOK AI · Git</strong>까지 — 가볍고 빠른 순수 네이티브 앱 경험을 <strong>macOS · Windows · iPad · iPhone · Android</strong>에서 이어서 사용하세요.
+        </p>
+        <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3">
+          <a href="/ko/feature.html" class="btn mq-btn-gold btn-lg px-4 py-2 rounded-pill">
+            핵심 주요 기능 보기 →
+          </a>
+          <a href="/ko/start/" class="btn mq-btn-ghost btn-lg px-4 py-2 rounded-pill">
+            사용자 매뉴얼
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-4 text-center">
+        <div class="mq-hero-nib-stage">
+          <img src="/assets/img/marksketch_icon.png" alt="MarkSketch App Icon" width="224" height="224" class="mq-hero-nib-img" />
+        </div>
+        <div class="mt-2 small text-white-50">
+          30일 전 기능 무료 체험 · 연 $9.99~ / 평생회원 $79.99<br />
+          App Store · Microsoft Store · Google Play
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mq-showcase-band">
+  <div class="container">
+    <div class="text-center mb-4">
+      <span class="mq-pill-tag mb-2" style="background: #e2e8f0; color: #334155;">ACTUAL WORKSPACE</span>
+      <h2 class="fw-bold text-dark mb-2">완성된 서식을 보며 바로 쓰는 실제 작업 화면</h2>
+      <p class="text-secondary mb-0">마크다운 기호에 방해받지 않는 Preview 직접 편집, 실시간 계층 목차(H1~H6), Markdown2 콜아웃과 2단 카드 레이아웃을 한 화면에서 다룹니다.</p>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-xl-11">
+        <div class="mq-showcase-frame">
+          <img src="/assets/img/screenshots/ko/main-preview.png" alt="MarkSketch for macOS 실제 실행 화면 — Preview 직접 편집, 실시간 목차, Markdown2 콜아웃 및 2단 카드 레이아웃" width="1600" height="970" loading="eager" />
+        </div>
+        <div class="row g-3 mt-3 text-center text-md-start">
+          
+          <div class="col-md-4">
+            <div class="px-1">
+              <div class="fw-bold text-dark small mb-1">실시간 목차 &amp; 3열 접이식 사이드바</div>
+              <div class="small text-secondary">파일 탐색기·목차(H1~H6)·내장 Git 패널을 미니 레일로 즉시 열고 접어 글쓰기에 집중합니다.</div>
+            </div>
+          </div>
+          
+          <div class="col-md-4">
+            <div class="px-1">
+              <div class="fw-bold text-dark small mb-1">Markdown2 시각 레이아웃</div>
+              <div class="small text-secondary">YAML 메타 카드, 5종 강조 콜아웃, 2~4단 카드 레이아웃을 원문과 완벽하게 동기화해 렌더링합니다.</div>
+            </div>
+          </div>
+          
+          <div class="col-md-4">
+            <div class="px-1">
+              <div class="fw-bold text-dark small mb-1">macOS · Windows 동일 워크스페이스</div>
+              <div class="small text-secondary">macOS와 Windows에서 동일한 화면 구성과 <code>.md</code>·<code>.mkink</code> 포맷을 그대로 이어갑니다.</div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container mb-5">
+  <div class="text-center mb-4">
+    <span class="mq-pill-tag mb-2" style="background: #eef2ff; color: #3730a3;">WHY MARKSKETCH</span>
+    <h2 class="fw-bold text-dark">MarkSketch의 6가지 핵심 강점</h2>
+    <p class="text-secondary">종속 없는 로컬 마크다운 관리부터 실시간 편집·판서·슬라이드 발표·강의 녹화·오프라인 다이어그램·AI 협업까지 한 번에 해결합니다.</p>
+  </div>
+
+  <div class="row g-4">
+    
+    <div class="col-md-6 col-lg-4">
+      <div class="mq-card p-4 d-flex flex-column">
+        <div class="fs-2 mb-3">📂</div>
+        <h5 class="fw-bold text-dark mb-2">1. 로컬 마크다운 · 멀티 탭 · Finder 통합</h5>
+        <p class="small text-secondary flex-grow-1 lh-base">독자 DB 없이 내 기기의 <strong>순수 <code>.md</code> 폴더를 100% 오프라인</strong>으로 관리합니다. <strong>멀티 문서 탭(<code>⌘T</code>) · 빠른 열기(<code>⌘P</code>) · 커맨드 팔레트(<code>⇧⌘K</code>) · 최근 파일 히스토리(<code>⌃⌘4</code>)</strong>와 macOS <strong>Finder Quick Look(스페이스바 미리보기) · 우클릭 새 문서</strong>까지 완비했습니다.</p>
+        <a href="/ko/start/02-%EC%9E%91%EC%97%85%EC%98%81%EC%97%AD-%EB%B0%8F-%ED%8C%8C%EC%9D%BC%ED%83%90%EC%83%89%EA%B8%B0.html" class="small fw-semibold text-decoration-none mt-2">
+          작업 영역 · 로컬 관리 보기 →
+        </a>
+      </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-4">
+      <div class="mq-card p-4 d-flex flex-column">
+        <div class="fs-2 mb-3">✍️</div>
+        <h5 class="fw-bold text-dark mb-2">2. Preview 직접 편집 · 리치 복사 · <code>⌘+클릭</code></h5>
+        <p class="small text-secondary flex-grow-1 lh-base">완성된 서식을 보며 바로 타이핑하고, <strong>기본 수정 잠금</strong>으로 발표·열람 중 오입력을 방지합니다. <strong>서식 유지 복사(<code>⌥⌘C</code>) · 스마트 붙여넣기(<code>⇧⌥⌘V</code>)</strong>와 외부 URL·내부 목차·상대 경로 <code>.md</code>를 탭으로 여는 <strong><code>⌘+클릭</code> 탐색</strong>을 지원합니다.</p>
+        <a href="/ko/start/editing/01-%ED%8E%B8%EC%A7%91%EB%AA%A8%EB%93%9C-%EB%B0%8F-%EB%B6%84%ED%95%A0%EB%8F%99%EA%B8%B0%ED%99%94.html" class="small fw-semibold text-decoration-none mt-2">
+          편집 모드 · 집중 도구 보기 →
+        </a>
+      </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-4">
+      <div class="mq-card p-4 d-flex flex-column">
+        <div class="fs-2 mb-3">🎬</div>
+        <h5 class="fw-bold text-dark mb-2">3. 판서(<code>.mkink</code>) · 슬라이드 발표 · MP4 녹화</h5>
+        <p class="small text-secondary flex-grow-1 lh-base">문서 스크롤 연동 <strong>강의 판서(<code>⌥⌘D</code>)</strong>에 더해, <strong><code>⌥⌘P</code> 한 번으로 16:9 슬라이드 발표</strong>를 시작하고 한글 입력기에서도 동작하는 단축키로 라이브 판서를 진행합니다. <strong>슬라이드별 MP4 녹화·재녹화 및 단일 MP4 자동 병합(<code>R</code>/<code>M</code>)</strong>까지 내장했습니다.</p>
+        <a href="/ko/annotation/" class="small fw-semibold text-decoration-none mt-2">
+          슬라이드 발표 · 강의 녹화 보기 →
+        </a>
+      </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-4">
+      <div class="mq-card p-4 d-flex flex-column">
+        <div class="fs-2 mb-3">📊</div>
+        <h5 class="fw-bold text-dark mb-2">4. 오프라인 Mermaid 6종 · YouTube · Markdown2</h5>
+        <p class="small text-secondary flex-grow-1 lh-base">인터넷 없이 렌더링되는 <strong>오프라인 Mermaid 6종(플로우차트·시퀀스·상태·마인드맵·파이·ER)</strong>, 문서·슬라이드에서 바로 재생되는 <strong>YouTube 임베드</strong>, 이미지 크기·단축 <code>:::columns</code>·<code>:::tip</code> 콜아웃과 문서 분할 결합을 지원합니다.</p>
+        <a href="/ko/syntax/extended/06-Mermaid-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8-%EB%B0%8F-YouTube-%EC%9E%84%EB%B2%A0%EB%93%9C.html" class="small fw-semibold text-decoration-none mt-2">
+          Mermaid · YouTube · 확장 문법 보기 →
+        </a>
+      </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-4">
+      <div class="mq-card p-4 d-flex flex-column">
+        <div class="fs-2 mb-3">🔀</div>
+        <h5 class="fw-bold text-dark mb-2">5. 내장 Git 소스 제어 · 5종 문서 내보내기</h5>
+        <p class="small text-secondary flex-grow-1 lh-base">별도 설치 없는 <strong>내장 Git 소스 제어</strong>로 Diff·커밋·브랜치·원격 Push/Pull을 시각적으로 관리합니다. <strong>단일 결합 <code>.md</code> · GitHub 호환 <code>.md</code> · 단독 HTML · 문서 PDF</strong> 4종 기본 내보내기는 영구 무료, <strong>16:9 슬라이드 PDF</strong>까지 지원합니다.</p>
+        <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html" class="small fw-semibold text-decoration-none mt-2">
+          문서 내보내기 5종 · Git 보기 →
+        </a>
+      </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-4">
+      <div class="mq-card p-4 d-flex flex-column">
+        <div class="fs-2 mb-3">🤖</div>
+        <h5 class="fw-bold text-dark mb-2">6. BYOK AI · 듀얼 이미지 생성 · 8개 언어</h5>
+        <p class="small text-secondary flex-grow-1 lh-base"><strong>Gemini · OpenAI · 로컬 LLM(Ollama)</strong> 실시간 모델 전환, 5종 전문가 역할, 추가 <code>.md</code> 참조, Confirm Diff 교체를 지원합니다. <strong>클라우드 이미지 + 벡터 SVG 듀얼 엔진</strong>으로 무료 티어 한도에서도 멈추지 않으며 <strong>8개 언어 실시간 전환</strong>을 제공합니다.</p>
+        <a href="/ko/ai/" class="small fw-semibold text-decoration-none mt-2">
+          AI 협업 · 이미지 생성 보기 →
+        </a>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+<style>
+.ms-walkthrough-band {
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 4.5rem 0;
+}
+.ms-screen-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 18px 40px -22px rgba(15, 23, 42, 0.22);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.ms-screen-img-wrap {
+  background: #f1f5f9;
+  border-bottom: 1px solid #e2e8f0;
+  overflow: hidden;
+}
+.ms-screen-img-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ms-screen-callouts {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+}
+.ms-screen-callouts li {
+  position: relative;
+  padding-left: 1.15rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.86rem;
+  color: #475569;
+  line-height: 1.5;
+}
+.ms-screen-callouts li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: #3b82f6;
+  font-weight: 700;
+}
+</style>
+
+<section class="ms-walkthrough-band" id="screen-walkthrough">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="mq-pill-tag mb-2" style="background: #dbeafe; color: #1e40af;">실제 앱 화면 구성 상세 안내</span>
+      <h2 class="fw-bold text-dark mb-2">기능별 MarkSketch 실제 화면 한눈에 살펴보기</h2>
+      <p class="text-secondary mx-auto mb-0" style="max-width: 760px;">한국어 UI로 실행한 실제 MarkSketch 화면입니다. 작업 영역 · Preview 직접 편집 · 1:1 분할 동기화 · 강의 판서 · 내장 Git · BYOK AI 구성을 직접 확인하세요.</p>
+    </div>
+
+    <div class="row g-4">
+      
+      <div class="col-lg-6">
+        <div class="ms-screen-card">
+          <div class="ms-screen-img-wrap">
+            <img src="/assets/img/screenshots/ko/main-preview.png" alt="Preview 직접 편집 · 파일 탐색기 · 실시간 H1~H6 목차" loading="lazy" />
+          </div>
+          <div class="p-4 d-flex flex-column flex-grow-1">
+            <span class="mq-pill-tag align-self-start mb-2" style="background: #f1f5f9; color: #334155;">01 · 메인 작업 화면 &amp; 실시간 목차</span>
+            <h5 class="fw-bold text-dark mb-2">Preview 직접 편집 · 파일 탐색기 · 실시간 H1~H6 목차</h5>
+            <p class="small text-secondary mb-2 lh-base">좌측에서 로컬 .md 폴더를 관리하고, 실시간 계층 목차로 즉시 이동하며, YAML 카드 · 콜아웃 · 2단 카드 · 오프라인 Mermaid가 렌더링된 화면에서 바로 편집합니다.</p>
+            <ul class="ms-screen-callouts mt-auto">
+              
+              <li>좌측 미니 레일: 작업 영역 · 최근 기록 · 목차 · 내장 Git 패널을 클릭 한 번으로 즉시 전환</li>
+              
+              <li>멀티 문서 탭바: 여러 .md 문서를 동시에 열고 빠른 열기(⌘P) · 커맨드 팔레트(⇧⌘K) 즉시 실행</li>
+              
+              <li>하단 상태바: 단어/글자 수 · 자동저장 · 보기 모드 전환 · 포커스/타자기 모드 · 테마 실시간 변경</li>
+              
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-lg-6">
+        <div class="ms-screen-card">
+          <div class="ms-screen-img-wrap">
+            <img src="/assets/img/screenshots/ko/split-sync.png" alt="마크다운 코드(좌) + 실시간 미리보기(우) 동시 작업" loading="lazy" />
+          </div>
+          <div class="p-4 d-flex flex-column flex-grow-1">
+            <span class="mq-pill-tag align-self-start mb-2" style="background: #f1f5f9; color: #334155;">02 · 1:1 양방향 분할 동기화</span>
+            <h5 class="fw-bold text-dark mb-2">마크다운 코드(좌) + 실시간 미리보기(우) 동시 작업</h5>
+            <p class="small text-secondary mb-2 lh-base">왼쪽에서 마크다운 원문과 Markdown2 컨테이너 문법을 정밀하게 작성하면서, 오른쪽에서 완성된 레이아웃과 수식 · 다이어그램을 실시간으로 대조합니다.</p>
+            <ul class="ms-screen-callouts mt-auto">
+              
+              <li>줄 번호 &amp; 접기 거터: 긴 장이나 코드 블록을 접어 문서 전체 구조를 한눈에 파악</li>
+              
+              <li>1:1 줄 단위 스크롤 동기화: 한쪽을 스크롤하면 반대쪽도 정확히 같은 소스 줄로 연동</li>
+              
+              <li>즉시 모드 전환: Preview(⌥⌘1) · Code(⌥⌘2) · 분할(⌥⌘3) 단축키로 자유롭게 전환</li>
+              
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-lg-6">
+        <div class="ms-screen-card">
+          <div class="ms-screen-img-wrap">
+            <img src="/assets/img/screenshots/ko/annotation-ink.png" alt="8종 벡터 판서 툴바 &amp; 스크롤 연동 비파괴 필기" loading="lazy" />
+          </div>
+          <div class="p-4 d-flex flex-column flex-grow-1">
+            <span class="mq-pill-tag align-self-start mb-2" style="background: #f1f5f9; color: #334155;">03 · 문서 위 라이브 벡터 판서 (.mkink)</span>
+            <h5 class="fw-bold text-dark mb-2">8종 벡터 판서 툴바 &amp; 스크롤 연동 비파괴 필기</h5>
+            <p class="small text-secondary mb-2 lh-base">판서 모드(⌥⌘D)를 켜면 상단에 8종 벡터 도구가 나타나며, 형광펜 · 화살표 · 도형 · 펜 필기가 문서 본문 좌표에 고정되어 스크롤과 함께 이동합니다.</p>
+            <ul class="ms-screen-callouts mt-auto">
+              
+              <li>8종 벡터 도구: 펜 · 형광펜 · 직선 · 화살표 · 사각형 · 원 · 텍스트 메모 · 지우개</li>
+              
+              <li>비파괴 .mkink 사이드카: 원본 .md를 전혀 오염시키지 않고 별도 .mkink 파일에 자동 저장</li>
+              
+              <li>강의 및 배포 최적화: 스타일러스 팜 리젝션과 판서 포함 PDF 즉시 내보내기 지원</li>
+              
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-lg-6">
+        <div class="ms-screen-card">
+          <div class="ms-screen-img-wrap">
+            <img src="/assets/img/screenshots/ko/git-ai-studio.png" alt="좌측 시각 Git 관리 + 우측 AI 협업 어시스턴트" loading="lazy" />
+          </div>
+          <div class="p-4 d-flex flex-column flex-grow-1">
+            <span class="mq-pill-tag align-self-start mb-2" style="background: #f1f5f9; color: #334155;">04 · 내장 Git 소스 제어 &amp; BYOK AI 스튜디오</span>
+            <h5 class="fw-bold text-dark mb-2">좌측 시각 Git 관리 + 우측 AI 협업 어시스턴트</h5>
+            <p class="small text-secondary mb-2 lh-base">터미널 없이 좌측에서 변경 파일 · 커밋 히스토리를 시각적으로 관리하고, 우측 AI 패널에서 Gemini · OpenAI · 로컬 Ollama로 문서 다듬기와 이미지 생성을 진행합니다.</p>
+            <ul class="ms-screen-callouts mt-auto">
+              
+              <li>좌측 Git 패널(⌃⌘3): 현재 브랜치 · 변경 목록(M) · 커밋 메시지 입력 · 최근 커밋 타임라인</li>
+              
+              <li>우측 AI 어시스턴트(⌥⌘A): 클라우드 API / 로컬 LLM 전환 · 5종 역할 · 참조 .md 첨부 · 이미지 생성</li>
+              
+              <li>Confirm Diff 안전 적용: AI 제안 내용을 줄 단위 비교 후 승인한 부분만 안전하게 반영</li>
+              
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<style>
+.mq-trial90-band {
+  background: linear-gradient(135deg, #fdfbf7 0%, #f8fafc 58%, #f1f5f9 100%);
+  color: #1e293b;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.5rem;
+  box-shadow: 0 12px 32px -20px rgba(15, 23, 42, 0.14);
+}
+.mq-trial90-num-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.25rem;
+  box-shadow: 0 6px 20px -12px rgba(15, 23, 42, 0.12);
+}
+.mq-trial90-promise {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  height: 100%;
+}
+.mq-trial90-band code {
+  background: #f1f5f9;
+  color: #334155;
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.3rem;
+  font-size: 0.85em;
+}
+.mq-trial90-cta-primary {
+  background: #1e293b;
+  color: #ffffff;
+  border: 1px solid #1e293b;
+  font-weight: 600;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+.mq-trial90-cta-primary:hover {
+  background: #0f172a;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+.mq-trial90-cta-secondary {
+  background: #ffffff;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.mq-trial90-cta-secondary:hover {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+</style>
+
+<section class="container my-5">
+  <div class="mq-trial90-band p-4 p-md-5">
+    <div class="row align-items-center g-4 mb-4">
+      <div class="col-lg-8">
+        <span class="mq-pill-tag mb-3" style="background: #fef3c7; color: #92400e; border: 1px solid #fde68a;">
+          30-DAY FULL-ACCESS FREE TRIAL · 3 TIERS + LIFETIME
+        </span>
+        <h2 class="fw-bold mb-3" style="color: #0f172a; font-size: clamp(1.6rem, 2.8vw, 2.2rem); line-height: 1.28;">
+          카드 등록 없이 <span style="color: #b45309;">30일 전 기능 무료 체험</span>,<br />
+          이후 나에게 꼭 맞는 등급 또는 평생회원을 선택하세요
+        </h2>
+        <p class="mb-0" style="color: #475569; font-size: 1.02rem; line-height: 1.72;">
+          설치 즉시 <strong style="color: #0f172a;">30일 동안 Premium의 모든 기능(편집 · 판서 · 16:9 슬라이드 발표 · MP4 녹화 · BYOK AI)</strong>을 자유롭게 써보신 뒤, 문서 작성 전용 <strong style="color: #0f172a;">Basic($9.99/년)</strong>, 판서·발표 <strong style="color: #0f172a;">Pro($19.99/년)</strong>, 올인원 <strong style="color: #0f172a;">Premium($29.99/년)</strong> 또는 <strong style="color: #0f172a;">평생회원($79.99)</strong>을 합리적으로 선택할 수 있습니다.
+        </p>
+      </div>
+      <div class="col-lg-4 text-center">
+        <div class="mq-trial90-num-card p-4">
+          <div class="small fw-semibold" style="color: #92400e; letter-spacing: 0.08em;">FULL PREMIUM FREE</div>
+          <div class="fw-bold my-1" style="color: #0f172a; font-size: 3.3rem; line-height: 1.05;">30<span class="fs-3 fw-semibold" style="color: #b45309;">일</span></div>
+          <div class="small mb-3" style="color: #64748b;">카드 등록 없음 · 자동 결제 절대 없음<br />이후 연 $9.99~ 또는 평생회원 $79.99</div>
+          <div class="d-grid gap-2">
+            <a href="/ko/pricing.html" class="btn mq-trial90-cta-primary rounded-pill py-2">
+              3단계 플랜 · 평생회원 자세히 보기 →
+            </a>
+            <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html" class="btn btn-sm mq-trial90-cta-secondary rounded-pill py-2">
+              공식 스토어에서 바로 시작하기
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-3">
+      
+      <div class="col-md-4">
+        <div class="mq-trial90-promise p-3 p-md-4">
+          <div class="fw-bold mb-1" style="color: #92400e;">01 · 30일간 Premium 전체 기능 개방</div>
+          <p class="small mb-0" style="color: #475569; line-height: 1.65;">Preview 직접 편집, 강의 판서(<code>.mkink</code>), 16:9 슬라이드 발표 &amp; MP4 녹화, Markdown2, 내장 Git, BYOK AI까지 단 하나의 제한 없이 먼저 충분히 경험합니다.</p>
+        </div>
+      </div>
+      
+      <div class="col-md-4">
+        <div class="mq-trial90-promise p-3 p-md-4">
+          <div class="fw-bold mb-1" style="color: #1e40af;">02 · 자동 결제 제로 · 평생회원 지원</div>
+          <p class="small mb-0" style="color: #475569; line-height: 1.65;">30일이 지나도 자동 결제는 일어나지 않습니다. 필요한 등급(Basic·Pro·Premium)을 선택하거나 <strong>평생회원($79.99 1회 결제)</strong>으로 영구 소장할 수 있습니다.</p>
+        </div>
+      </div>
+      
+      <div class="col-md-4">
+        <div class="mq-trial90-promise p-3 p-md-4">
+          <div class="fw-bold mb-1" style="color: #047857;">03 · 체험이 끝나도 로컬 문서는 영구 열람</div>
+          <p class="small mb-0" style="color: #475569; line-height: 1.65;">모든 문서는 내 기기의 <strong style="color: #0f172a;">순수 로컬 <code>.md</code> 파일</strong>로 저장됩니다. 기간이 끝나도 <strong style="color: #0f172a;">MarkSketch 안에서 언제든지 열어보고 4종 기본 내보내기(PDF·HTML·MD)</strong>를 영구 무료로 이용합니다.</p>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<section class="container my-5">
+  <div class="text-center mb-4">
+    <span class="mq-pill-tag mb-2" style="background: #ecfeff; color: #0e7490;">ALL-PLATFORM NATIVE ECOSYSTEM</span>
+    <h2 class="fw-bold text-dark">Windows · macOS · iOS · Android 어디서나 하나의 경험</h2>
+    <p class="text-secondary">각 운영체제의 공식 순수 네이티브 기술로 구현해 압도적인 속도를 유지하면서도, <strong><code>.md</code> 원문 · Markdown2 문법 · <code>.mkink</code> 강의 판서</strong>가 5대 플랫폼 간 100% 그대로 호환됩니다.</p>
+  </div>
+
+  <div class="row g-4 mb-5">
+    
+    <div class="col-md-6 col-lg-3">
+      <div class="mq-card p-4 d-flex flex-column">
+        <span class="mq-pill-tag mb-2 align-self-start" style="background: #f1f5f9; color: #0f172a;">macOS 14+ · App Store</span>
+        <h5 class="fw-bold text-dark mb-2">MarkSketch for Mac</h5>
+        <p class="small text-secondary flex-grow-1 lh-base mb-2"><strong>macOS 순수 네이티브</strong> 설계. 16:9 슬라이드 발표(<code>⌥⌘P</code>)·<strong>MP4 강의 녹화 스튜디오</strong>, 오프라인 Mermaid 6종·YouTube, <strong>Finder Quick Look</strong>, 멀티 탭·커맨드 팔레트, 내장 Git, BYOK AI, <strong>8개 언어</strong>·5종 내보내기 지원.</p>
+        <div class="small text-muted">Apple 통합 구독 · Quick Look · MP4 녹화 · 8개 언어</div>
+      </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-3">
+      <div class="mq-card p-4 d-flex flex-column">
+        <span class="mq-pill-tag mb-2 align-self-start" style="background: #dbeafe; color: #1d4ed8;">Windows 10/11 · MS Store</span>
+        <h5 class="fw-bold text-dark mb-2">MarkSketch for Windows</h5>
+        <p class="small text-secondary flex-grow-1 lh-base mb-2"><strong>Windows 순수 네이티브</strong> MSIX 앱(<code>x64</code>·<code>ARM64</code>). Mica UI, 수정 잠금, Surface Pen 판서, OneDrive 자동 감지, 보안 키 보호, 즉시 PDF 내보내기, <code>.md</code> 탐색기 연결 지원.</p>
+        <div class="small text-muted">Microsoft Store · 로컬 · OneDrive · Git</div>
+      </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-3">
+      <div class="mq-card p-4 d-flex flex-column">
+        <span class="mq-pill-tag mb-2 align-self-start" style="background: #f3e8ff; color: #7e22ce;">iPadOS / iOS 17+ · App Store</span>
+        <h5 class="fw-bold text-dark mb-2">MarkSketch for iPad · iPhone</h5>
+        <p class="small text-secondary flex-grow-1 lh-base mb-2"><strong>iPadOS · iOS 순수 네이티브</strong> 설계. Apple Pencil 팜 리젝션, 16:9 슬라이드 발표·MP4 강의 녹화, 왼쪽 스와이프 빠른 새 문서, 파일·폴더 이동, 수정 잠금 보호, 내장 Git, iCloud Drive 연동 지원.</p>
+        <div class="small text-muted">Mac과 Apple 스토어 통합 이용 · Universal</div>
+      </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-3">
+      <div class="mq-card p-4 d-flex flex-column">
+        <span class="mq-pill-tag mb-2 align-self-start" style="background: #dcfce7; color: #15803d;">Android 8.0+ · Google Play</span>
+        <h5 class="fw-bold text-dark mb-2">MarkSketch for Android</h5>
+        <p class="small text-secondary flex-grow-1 lh-base mb-2"><strong>100% 순수 Java 네이티브</strong>(Material 3). Bar · 폴더블 · 14&quot; 태블릿(DeX) 3종 폼팩터, 왼쪽 스와이프 새 문서·파일 이동, 수정 잠금, S-Pen 판서, Google Drive · OneDrive 연동.</p>
+        <div class="small text-muted">Google Play 통합 · 로컬 · 클라우드 폴더</div>
+      </div>
+    </div>
+    
+  </div>
+
+  <div class="row g-4 align-items-stretch">
+    
+    <div class="col-lg-6">
+      <div class="mq-shot-card h-100 d-flex flex-column">
+        
+        <img src="/assets/img/screenshots/ko/split-sync.png" alt="MarkSketch for macOS — 에디토리얼 Preview 직접 편집, 실시간 목차, Markdown2 2단 카드" width="1600" height="970" loading="lazy" />
+        
+        <div class="p-3 bg-white border-top mt-auto">
+          <div class="fw-bold text-dark small">데스크톱 (macOS · Windows 동일 레이아웃)</div>
+          <div class="small text-secondary">좌측 미니 레일 · 실시간 목차(H1~H6) · YAML 카드 · 콜아웃 · 2단 카드 레이아웃과 내장 Git/AI 패널까지 한 화면에서 작업합니다.</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-lg-6">
+      <div class="mq-shot-card h-100 d-flex flex-column">
+        
+        <img src="/assets/img/screenshots/android-tablet-split.png" alt="MarkSketch for Android 태블릿 — 1:1 분할 편집 및 .mkink 강의 판서" width="1400" height="875" loading="lazy" />
+        
+        <div class="p-3 bg-white border-top mt-auto">
+          <div class="fw-bold text-dark small">태블릿 · 모바일 (iPad · Android · 폴더블)</div>
+          <div class="small text-secondary">14인치 태블릿·폴더블 펼침 화면에서 좌측 마크다운 코드와 우측 실시간 미리보기·<code>.mkink</code> 강의 판서를 동시에 다룹니다.</div>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+<section class="container my-5">
+  <div class="p-4 p-md-5 rounded-4 border" style="background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);">
+    <div class="text-center mb-4">
+      <span class="mq-pill-tag mb-2" style="background: #dbeafe; color: #1e40af;">EASY OFFICIAL STORE DOWNLOAD</span>
+      <h2 class="fw-bold text-dark mb-2">공식 앱 스토어에서 클릭 한 번으로 간편 설치</h2>
+      <p class="text-secondary mx-auto mb-0" style="max-width: 680px;">복잡한 런타임 설치나 수동 업데이트 없이 <strong>Apple App Store · Microsoft Store · Google Play</strong>에서 <strong>MarkSketch</strong>를 검색해 즉시 다운로드하고 안전하게 자동 업데이트를 받을 수 있습니다. 설치 직후 <strong>30일간 별도 결제 등록 없이 Premium 모든 기능을 무료</strong>로 바로 시작하세요.</p>
+    </div>
+
+    
+
+
+
+
+
+<style>
+.mq-store-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+@media (max-width: 767.98px) {
+  .mq-store-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.mq-store-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.95rem 1.2rem;
+  border-radius: 14px;
+  background: #0f172a;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.mq-store-badge:hover {
+  transform: translateY(-3px);
+  background: #1e293b;
+  border-color: rgba(251, 191, 36, 0.55);
+  box-shadow: 0 16px 30px -12px rgba(15, 23, 42, 0.55);
+  color: #ffffff !important;
+}
+.mq-store-icon {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.mq-store-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  text-align: left;
+  min-width: 0;
+}
+.mq-store-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: #cbd5e1;
+  letter-spacing: 0.02em;
+}
+.mq-store-name {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-top: 2px;
+}
+.mq-store-sub {
+  font-size: 0.74rem;
+  color: #94a3b8;
+  margin-top: 3px;
+}
+</style>
+
+
+
+
+<div class="mq-store-grid my-3">
+  <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html#install-apple" class="mq-store-badge" aria-label="Apple App Store">
+    <span class="mq-store-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="32" height="32" fill="#ffffff" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.95 1.07.08 2.17-.54 2.83-1.33z" />
+      </svg>
+    </span>
+    <span class="mq-store-meta">
+      <span class="mq-store-eyebrow">Download on the</span>
+      <span class="mq-store-name">App Store</span>
+      <span class="mq-store-sub">macOS · iPad · iPhone 통합</span>
+    </span>
+  </a>
+
+  <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html#install-windows" class="mq-store-badge" aria-label="Microsoft Store">
+    <span class="mq-store-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="30" height="30" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="2" width="9.3" height="9.3" rx="1.2" fill="#F25022" />
+        <rect x="12.7" y="2" width="9.3" height="9.3" rx="1.2" fill="#7FBA00" />
+        <rect x="2" y="12.7" width="9.3" height="9.3" rx="1.2" fill="#00A4EF" />
+        <rect x="12.7" y="12.7" width="9.3" height="9.3" rx="1.2" fill="#FFB900" />
+      </svg>
+    </span>
+    <span class="mq-store-meta">
+      <span class="mq-store-eyebrow">Get it from</span>
+      <span class="mq-store-name">Microsoft Store</span>
+      <span class="mq-store-sub">Windows 10/11 · x64 · ARM64</span>
+    </span>
+  </a>
+
+  <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html#install-android" class="mq-store-badge" aria-label="Google Play">
+    <span class="mq-store-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="30" height="30" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3.61 1.814L13.793 12 3.61 22.186a1.5 1.5 0 0 1-.61-1.21V3.024c0-.5.245-.942.61-1.21z" fill="#00D2FF" />
+        <path d="M17.217 8.576L13.793 12l3.424 3.424 3.87-2.203c.727-.414.727-1.464 0-1.878l-3.87-2.767z" fill="#FFD400" />
+        <path d="M3.61 1.814c.385-.276.9-.31 1.356-.05l12.25 6.812L13.793 12 3.61 1.814z" fill="#00F076" />
+        <path d="M13.793 12l3.424 3.424-12.25 6.812a1.33 1.33 0 0 1-1.356-.05L13.793 12z" fill="#FF3A44" />
+      </svg>
+    </span>
+    <span class="mq-store-meta">
+      <span class="mq-store-eyebrow">GET IT ON</span>
+      <span class="mq-store-name">Google Play</span>
+      <span class="mq-store-sub">Android 폰 · 폴더블 · 14" 태블릿</span>
+    </span>
+  </a>
+</div>
+
+
+    <div class="row g-3 mt-3 text-center small text-secondary">
+      
+      <div class="col-md-4">
+        <strong class="text-dark">🔒 스토어 검증 &amp; 자동 업데이트</strong><br />
+        각 운영체제 공식 스토어 서명과 샌드박스 보안 검증을 거쳐 안심하고 설치합니다.
+      </div>
+      
+      <div class="col-md-4">
+        <strong class="text-dark">⚡ 설치 즉시 1초 실행</strong><br />
+        별도 런타임 설치 없이 OS 순수 네이티브 앱으로 바로 열리고 로컬 <code>.md</code> 폴더를 즉시 불러옵니다.
+      </div>
+      
+      <div class="col-md-4">
+        <strong class="text-dark">📖 플랫폼별 상세 설치 가이드</strong><br />
+        위 스토어 배지를 클릭하거나 <a href="/ko/start/01-설치-및-화면구성.html" class="fw-semibold text-decoration-none">설치 방법 안내 →</a>에서 단계별로 확인하세요.
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<section class="container my-5">
+  <div class="text-center mb-4">
+    <span class="mq-pill-tag mb-2" style="background: #f0fdf4; color: #166534;">USER GUIDE</span>
+    <h2 class="fw-bold text-dark">계층형 사용자 매뉴얼</h2>
+    <p class="text-secondary">필요한 주제를 선택해 단계별로 살펴보세요.</p>
+  </div>
+
+  <div class="row g-4">
+    
+    <div class="col-md-6 col-lg-3">
+      <div class="mq-card p-4 d-flex flex-column">
+        <span class="mq-pill-tag mb-2 align-self-start" style="background: #e0f2fe; color: #0369a1;">START &amp; WORKSPACE</span>
+        <h5 class="fw-bold text-dark mb-2">시작 · 화면 · 작업 영역</h5>
+        <ul class="list-unstyled small text-secondary mb-3 flex-grow-1">
+          
+          <li class="mb-1"><a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html" class="text-decoration-none text-secondary">1.1 설치 및 첫 실행 (5대 플랫폼)</a></li>
+          
+          <li class="mb-1"><a href="/ko/start/getting-started/02-%EB%A9%94%EB%89%B4-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html" class="text-decoration-none text-secondary">1.2 메뉴 구조 및 6대 화면 영역</a></li>
+          
+          <li class="mb-1"><a href="/ko/start/workspace/02-%EB%A9%80%ED%8B%B0%ED%83%AD-%EC%B5%9C%EA%B7%BC%EA%B8%B0%EB%A1%9D-%EB%B9%A0%EB%A5%B8%EC%97%B4%EA%B8%B0.html" class="text-decoration-none text-secondary">2.2 멀티 탭 · 최근 기록 · 빠른 열기</a></li>
+          
+          <li class="mb-1"><a href="/ko/start/04-%EB%AC%B4%EB%A3%8C-Pro-%EB%B0%8F-%EA%B5%AC%EB%A7%A4%EB%B3%B5%EC%9B%90.html" class="text-decoration-none text-secondary">1.3 30일 무료 · 플랜 및 복원</a></li>
+          
+        </ul>
+        <a href="/ko/start/" class="btn btn-sm btn-outline-dark rounded-pill">통합 매뉴얼 열기</a>
+      </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-3">
+      <div class="mq-card p-4 d-flex flex-column">
+        <span class="mq-pill-tag mb-2 align-self-start" style="background: #f3e8ff; color: #7e22ce;">EDITING &amp; EXPORT</span>
+        <h5 class="fw-bold text-dark mb-2">편집 · 생산성 · 내보내기</h5>
+        <ul class="list-unstyled small text-secondary mb-3 flex-grow-1">
+          
+          <li class="mb-1"><a href="/ko/start/editing/01-%ED%8E%B8%EC%A7%91%EB%AA%A8%EB%93%9C-%EB%B0%8F-%EB%B6%84%ED%95%A0%EB%8F%99%EA%B8%B0%ED%99%94.html" class="text-decoration-none text-secondary">3.1 Preview 편집 · 1:1 분할 동기화</a></li>
+          
+          <li class="mb-1"><a href="/ko/start/editing/04-%EC%84%9C%EC%8B%9D%EB%B3%B5%EC%82%AC-%EB%B0%8F-%EC%8A%A4%EB%A7%88%ED%8A%B8%EB%B6%99%EC%97%AC%EB%84%A3%EA%B8%B0.html" class="text-decoration-none text-secondary">3.4 서식 유지 복사 · 스마트 붙여넣기</a></li>
+          
+          <li class="mb-1"><a href="/ko/start/productivity/02-Finder-QuickLook-OS%ED%86%B5%ED%95%A9.html" class="text-decoration-none text-secondary">4.2 Finder Quick Look &amp; OS 통합</a></li>
+          
+          <li class="mb-1"><a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html" class="text-decoration-none text-secondary">5.1 5종 문서 내보내기 (PDF · HTML · MD)</a></li>
+          
+        </ul>
+        <a href="/ko/start/editing/01-%ED%8E%B8%EC%A7%91%EB%AA%A8%EB%93%9C-%EB%B0%8F-%EB%B6%84%ED%95%A0%EB%8F%99%EA%B8%B0%ED%99%94.html" class="btn btn-sm btn-outline-dark rounded-pill">편집 가이드 열기</a>
+      </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-3">
+      <div class="mq-card p-4 d-flex flex-column">
+        <span class="mq-pill-tag mb-2 align-self-start" style="background: #dcfce7; color: #15803d;">SYNTAX · 2줄기</span>
+        <h5 class="fw-bold text-dark mb-2">문법 (기본 · 확장)</h5>
+        <ul class="list-unstyled small text-secondary mb-3 flex-grow-1">
+          
+          <li class="mb-1"><a href="/ko/syntax/standard/" class="text-decoration-none text-secondary"><strong>① 기본 문법</strong> (표준 Markdown)</a></li>
+          
+          <li class="mb-1"><a href="/ko/syntax/extended/" class="text-decoration-none text-secondary"><strong>② 확장 문법</strong> (MarkSketch 고유)</a></li>
+          
+          <li class="mb-1"><a href="/ko/syntax/extended/01-%EC%9D%B4%EB%AF%B8%EC%A7%80-%ED%81%AC%EA%B8%B0-%EB%B0%B0%EC%B9%98.html" class="text-decoration-none text-secondary">· 이미지 크기·배치·리사이즈</a></li>
+          
+          <li class="mb-1"><a href="/ko/syntax/extended/02-%EB%8B%A4%EB%8B%A8-%EB%A0%88%EC%9D%B4%EC%95%84%EC%9B%83.html" class="text-decoration-none text-secondary">· 다단(:::columns) &amp; 콜아웃</a></li>
+          
+          <li class="mb-1"><a href="/ko/syntax/extended/04-%EB%AC%B8%EC%84%9C%EB%B6%84%ED%95%A0-%EB%B0%8F-%EC%9D%B8%EB%9D%BC%EC%9D%B8%EA%B2%B0%ED%95%A9.html" class="text-decoration-none text-secondary">· 문서 분할 및 인라인 결합</a></li>
+          
+          <li class="mb-1"><a href="/ko/syntax/extended/06-Mermaid-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8-%EB%B0%8F-YouTube-%EC%9E%84%EB%B2%A0%EB%93%9C.html" class="text-decoration-none text-secondary">· 오프라인 Mermaid · YouTube 임베드</a></li>
+          
+        </ul>
+        <a href="/ko/syntax/" class="btn btn-sm btn-outline-dark rounded-pill">문법 가이드 열기</a>
+      </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-3">
+      <div class="mq-card p-4 d-flex flex-column">
+        <span class="mq-pill-tag mb-2 align-self-start" style="background: #fef3c7; color: #b45309;">SPECIAL TOOLS</span>
+        <h5 class="fw-bold text-dark mb-2">판서 · Git · AI 협업</h5>
+        <ul class="list-unstyled small text-secondary mb-3 flex-grow-1">
+          
+          <li class="mb-1"><a href="/ko/annotation/" class="text-decoration-none text-secondary"><strong>판서 · 발표 · MP4 녹화 특집</strong></a></li>
+          
+          <li class="mb-1"><a href="/ko/start/annotation/04-%EC%8A%AC%EB%9D%BC%EC%9D%B4%EB%93%9C-%EB%B0%9C%ED%91%9C-%EB%B0%8F-%EA%B0%95%EC%9D%98-%EB%8F%99%EC%98%81%EC%83%81-%EB%85%B9%ED%99%94.html" class="text-decoration-none text-secondary"><strong>슬라이드 발표 &amp; MP4 녹화 매뉴얼</strong></a></li>
+          
+          <li class="mb-1"><a href="/ko/git/" class="text-decoration-none text-secondary"><strong>내장 Git 소스 제어</strong></a></li>
+          
+          <li class="mb-1"><a href="/ko/ai/" class="text-decoration-none text-secondary"><strong>AI 협업 · 듀얼 이미지 생성 (BYOK)</strong></a></li>
+          
+        </ul>
+        <a href="/ko/annotation/" class="btn btn-sm btn-outline-dark rounded-pill">특화 기능 열기</a>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+<section class="container my-5">
+  <div class="p-4 p-md-5 rounded-4 border" style="background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-8">
+        <span class="mq-pill-tag mb-2" style="background: #fef3c7; color: #92400e;">30-DAY FREE TRIAL · 3 TIERS + LIFETIME</span>
+        <h3 class="fw-bold text-dark mb-2">30일 무료 체험 후, 연 $9.99부터 · 또는 평생회원 $79.99</h3>
+        <p class="text-secondary mb-2">카드 등록 없이 <strong>30일 동안 Premium 전체 기능을 100% 자유롭게</strong> 사용해 보세요. 이후 사용 목적에 맞춰 Basic($9.99/년) · Pro($19.99/년) · Premium($29.99/년) 또는 평생회원($79.99 1회 결제)을 선택하실 수 있습니다.</p>
+        <p class="small text-secondary mb-0">무료 기간이 끝나더라도 <strong>로컬에 저장된 <code>.md</code> · <code>.mkink</code> 문서는 언제든지 MarkSketch에서 열어보고 4종 기본 내보내기(PDF · HTML · GitHub MD · 결합 MD)</strong>를 영구 무료로 이용합니다.</p>
+      </div>
+      <div class="col-lg-4 text-lg-end">
+        <div class="d-flex flex-column flex-sm-row flex-lg-column gap-2 align-items-lg-end">
+          <a href="/ko/pricing.html" class="btn btn-dark btn-lg rounded-pill px-4">
+            가격표 · 구독 정책 보기
+          </a>
+          <a href="/ko/start/04-%EB%AC%B4%EB%A3%8C-Pro-%EB%B0%8F-%EA%B5%AC%EB%A7%A4%EB%B3%B5%EC%9B%90.html" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+            구독 복원 및 안내 →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+</div>
+
+
+  
+
+
+
+
+
+
+<footer class="border-top mt-5 pt-5 pb-4 bg-light text-secondary">
+  <div class="container">
+    <div class="row g-4 mb-4">
+      <div class="col-lg-5">
+        <div class="d-flex align-items-center mb-3">
+          <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="32" height="32" class="me-2" style="border-radius: 7px;">
+          <span class="fs-5 fw-bold text-dark">MarkSketch</span>
+        </div>
+        <p class="small text-secondary mb-3 pe-lg-4 lh-base">
+          종속 없는 순수 .md 로컬 마크다운 문서를 가장 쉽게 관리하는 5대 플랫폼 순수 네이티브 앱(macOS · Windows · iPad · iPhone · Android)입니다. 설치 후 30일 전 기능 무료 체험 후 Basic($9.99/년) · Pro($19.99/년) · Premium($29.99/년) 또는 평생회원($79.99)으로 이용할 수 있습니다.
+        </p>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#LocalFirst</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#MarkSketch</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#macOS_Windows</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#iPad_iPhone</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Android</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Markdown2</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#강의판서</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Git통합</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#AI협업</span>
+          
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-3">
+        <h6 class="fw-bold text-dark mb-3">사용자 매뉴얼</h6>
+        <ul class="list-unstyled small mb-0">
+          
+          <li class="mb-2">
+            <a href="/ko/feature.html" class="text-secondary text-decoration-none">
+              ✨ 핵심 주요 기능 소개
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/ko/start/" class="text-secondary text-decoration-none">
+              사용자 매뉴얼 (시작 · 기본 · 활용)
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/ko/syntax/" class="text-secondary text-decoration-none">
+              문법 (기본 · 확장)
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/ko/annotation/" class="text-secondary text-decoration-none">
+              특화 판서 기능 (.mkink)
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/ko/git/" class="text-secondary text-decoration-none">
+              내장 Git 소스 제어
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/ko/ai/" class="text-secondary text-decoration-none">
+              AI 협업 문서 작성
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+
+      <div class="col-6 col-lg-4">
+        <h6 class="fw-bold text-dark mb-3">핵심 문서 및 참고</h6>
+        <ul class="list-unstyled small mb-0">
+          
+          <li class="mb-2">
+            <a href="/ko/start/getting-started/02-%EB%A9%94%EB%89%B4-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html"
+               
+               class="text-secondary text-decoration-none">
+              메뉴 구조 및 6대 화면 구성
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/ko/syntax/standard/"
+               
+               class="text-secondary text-decoration-none">
+              ① 기본 문법 (표준 Markdown)
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/ko/syntax/extended/"
+               
+               class="text-secondary text-decoration-none">
+              ② 확장 문법 (MarkSketch Markdown2)
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html"
+               
+               class="text-secondary text-decoration-none">
+              문서 내보내기 5종 (Export) 매뉴얼
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html"
+               
+               class="text-secondary text-decoration-none">
+              환경 설정 · 8개국어 · 전체 단축키
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/ko/pricing.html"
+               
+               class="text-secondary text-decoration-none">
+              가격 및 플랜 안내 (30일 무료 · $9.99/년~ · 평생회원)
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/ko/support.html"
+               
+               class="text-secondary text-decoration-none">
+              고객 지원 센터 (Support · FAQ)
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/ko/start/04-%EB%AC%B4%EB%A3%8C-Pro-%EB%B0%8F-%EA%B5%AC%EB%A7%A4%EB%B3%B5%EC%9B%90.html"
+               
+               class="text-secondary text-decoration-none">
+              구독 시작 및 구매 복원 안내
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/ko/terms.html"
+               
+               class="text-secondary text-decoration-none">
+              이용약관 (Terms of Use)
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/ko/privacy.html"
+               
+               class="text-secondary text-decoration-none">
+              개인정보 처리방침 (Privacy Policy)
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+    </div>
+
+    <hr class="my-3 text-muted">
+    <div class="row align-items-center small">
+      <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+        <p class="mb-0 text-secondary">
+          Copyright &copy; 2026 <strong>JinyDev</strong>. All Rights Reserved.
+        </p>
+      </div>
+      <div class="col-md-6 text-center text-md-end">
+        <a href="/ko/support.html" class="text-decoration-none text-secondary me-3">고객 지원</a>
+        <a href="/ko/terms.html" class="text-decoration-none text-secondary me-3">이용약관</a>
+        <a href="/ko/privacy.html" class="text-decoration-none text-secondary me-3">개인정보 처리방침</a>
+        <a href="#" class="text-decoration-none text-secondary" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+          맨 위로 ↑
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-w76AqPfDkMBDXo30jS1Sgez6pr3x5MlQ1ZAGC+nuZB+EYdgRZgiwxhTBTkF7CXvN"
+    crossorigin="anonymous"></script>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+
+    window.addEventListener('load', async function () {
+      mermaid.initialize({ startOnLoad: false });
+      const mermaidCodes = document.querySelectorAll('pre code.language-mermaid');
+      const mermaidDivs = [];
+      mermaidCodes.forEach(codeBlock => {
+        const mermaidDefinition = codeBlock.textContent.trim();
+        const container = codeBlock.closest('div.highlighter-rouge');
+        const mermaidDiv = document.createElement('div');
+        mermaidDiv.className = 'mermaid';
+        mermaidDiv.textContent = mermaidDefinition;
+        if (container) {
+          container.replaceWith(mermaidDiv);
+        } else if (codeBlock.parentElement) {
+          codeBlock.parentElement.replaceWith(mermaidDiv);
+        }
+        mermaidDivs.push(mermaidDiv);
+      });
+      if (mermaidDivs.length > 0) {
+        await mermaid.run({ nodes: mermaidDivs });
+      }
+    });
+  </script>
+  <script src="/assets/js/toc.js"></script>
+  <script src="/assets/js/lang.js"></script>
+</body>
+
+</html>

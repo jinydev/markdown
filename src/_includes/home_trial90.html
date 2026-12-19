@@ -1,3 +1,12 @@
+{% assign decoded_url = page.url | url_decode %}
+{% assign first_seg = decoded_url | split: '/' | slice: 1 | first %}
+{% assign site_lang = "en" %}
+{% if first_seg == "ko" or first_seg == "jp" or first_seg == "fr" or first_seg == "de" or first_seg == "es" or first_seg == "zh" %}
+  {% assign site_lang = first_seg %}
+{% endif %}
+{% assign home_key = "home_" | append: site_lang %}
+{% assign tr = site.data[home_key].trial %}
+
 <style>
 .mq-trial90-band {
   background: linear-gradient(135deg, #fdfbf7 0%, #f8fafc 58%, #f1f5f9 100%);
@@ -56,28 +65,27 @@
     <div class="row align-items-center g-4 mb-4">
       <div class="col-lg-8">
         <span class="mq-pill-tag mb-3" style="background: #fef3c7; color: #92400e; border: 1px solid #fde68a;">
-          30-DAY FULL-ACCESS FREE TRIAL · 3 TIERS + LIFETIME
+          {{ tr.pill }}
         </span>
         <h2 class="fw-bold mb-3" style="color: #0f172a; font-size: clamp(1.6rem, 2.8vw, 2.2rem); line-height: 1.28;">
-          카드 등록 없이 <span style="color: #b45309;">30일 전 기능 무료 체험</span>,<br>
-          이후 나에게 꼭 맞는 등급 또는 평생회원을 선택하세요
+          {{ tr.title_prefix }}<span style="color: #b45309;">{{ tr.title_highlight }}</span>,<br>
+          {{ tr.title_line2 }}
         </h2>
         <p class="mb-0" style="color: #475569; font-size: 1.02rem; line-height: 1.72;">
-          설치 즉시 <strong style="color: #0f172a;">30일 동안 Premium의 모든 기능(편집 · 판서 · 16:9 슬라이드 발표 · MP4 녹화 · BYOK AI)</strong>을 자유롭게 써보신 뒤,
-          문서 작성 전용 <strong style="color: #0f172a;">Basic($9.99/년)</strong>, 판서·발표 <strong style="color: #0f172a;">Pro($19.99/년)</strong>, 올인원 <strong style="color: #0f172a;">Premium($29.99/년)</strong> 또는 <strong style="color: #0f172a;">평생회원($79.99)</strong>을 합리적으로 선택할 수 있습니다.
+          {{ tr.desc_html }}
         </p>
       </div>
       <div class="col-lg-4 text-center">
         <div class="mq-trial90-num-card p-4">
-          <div class="small fw-semibold" style="color: #92400e; letter-spacing: 0.08em;">FULL PREMIUM FREE</div>
-          <div class="fw-bold my-1" style="color: #0f172a; font-size: 3.3rem; line-height: 1.05;">30<span class="fs-3 fw-semibold" style="color: #b45309;">일</span></div>
-          <div class="small mb-3" style="color: #64748b;">카드 등록 없음 · 자동 결제 절대 없음<br>이후 연 $9.99~ 또는 평생회원 $79.99</div>
+          <div class="small fw-semibold" style="color: #92400e; letter-spacing: 0.08em;">{{ tr.card_eyebrow }}</div>
+          <div class="fw-bold my-1" style="color: #0f172a; font-size: 3.3rem; line-height: 1.05;">{{ tr.card_number }}<span class="fs-3 fw-semibold" style="color: #b45309;">{{ tr.card_unit }}</span></div>
+          <div class="small mb-3" style="color: #64748b;">{{ tr.card_sub_line1 }}<br>{{ tr.card_sub_line2 }}</div>
           <div class="d-grid gap-2">
-            <a href="{{ '/pricing.html' | relative_url }}" class="btn mq-trial90-cta-primary rounded-pill py-2">
-              3단계 플랜 · 평생회원 자세히 보기 →
+            <a href="{{ tr.cta_primary_url | relative_url }}" class="btn mq-trial90-cta-primary rounded-pill py-2">
+              {{ tr.cta_primary_text }}
             </a>
-            <a href="{{ '/start/01-설치-및-화면구성.html' | relative_url }}" class="btn btn-sm mq-trial90-cta-secondary rounded-pill py-2">
-              공식 스토어에서 바로 시작하기
+            <a href="{{ tr.cta_secondary_url | relative_url }}" class="btn btn-sm mq-trial90-cta-secondary rounded-pill py-2">
+              {{ tr.cta_secondary_text }}
             </a>
           </div>
         </div>
@@ -85,30 +93,14 @@
     </div>
 
     <div class="row g-3">
+      {% for pr in tr.promises %}
       <div class="col-md-4">
         <div class="mq-trial90-promise p-3 p-md-4">
-          <div class="fw-bold mb-1" style="color: #92400e;">01 · 30일간 Premium 전체 기능 개방</div>
-          <p class="small mb-0" style="color: #475569; line-height: 1.65;">
-            Preview 직접 편집, 강의 판서(<code>.mkink</code>), 16:9 슬라이드 발표 &amp; MP4 녹화, Markdown2, 내장 Git, BYOK AI까지 단 하나의 제한 없이 먼저 충분히 경험합니다.
-          </p>
+          <div class="fw-bold mb-1" style="color: {{ pr.color }};">{{ pr.title }}</div>
+          <p class="small mb-0" style="color: #475569; line-height: 1.65;">{{ pr.desc }}</p>
         </div>
       </div>
-      <div class="col-md-4">
-        <div class="mq-trial90-promise p-3 p-md-4">
-          <div class="fw-bold mb-1" style="color: #1e40af;">02 · 자동 결제 제로 · 평생회원 지원</div>
-          <p class="small mb-0" style="color: #475569; line-height: 1.65;">
-            30일이 지나도 자동 결제는 일어나지 않습니다. 필요한 등급(Basic·Pro·Premium)을 선택하거나 <strong>평생회원($79.99 1회 결제)</strong>으로 Mac · iPad · iPhone에서 영구 소장할 수 있습니다.
-          </p>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="mq-trial90-promise p-3 p-md-4">
-          <div class="fw-bold mb-1" style="color: #047857;">03 · 체험이 끝나도 로컬 문서는 영구 열람</div>
-          <p class="small mb-0" style="color: #475569; line-height: 1.65;">
-            모든 문서는 내 기기의 <strong style="color: #0f172a;">순수 로컬 <code>.md</code> 파일</strong>로 저장됩니다. 기간이 끝나도 <strong style="color: #0f172a;">MarkSketch 안에서 언제든지 열어보고 4종 기본 내보내기(PDF·HTML·MD)</strong>를 영구 무료로 이용합니다.
-          </p>
-        </div>
-      </div>
+      {% endfor %}
     </div>
   </div>
 </section>
