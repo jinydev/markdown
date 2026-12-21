@@ -17,10 +17,12 @@ Switch the MarkSketch app interface live without restarting across **English, Ko
 ## Essential Desktop Keyboard Shortcuts
 
 ### Navigation & Workspace
-- `⌘T` — New document tab
-- `⌘P` — Quick Open file by name
-- `⇧⌘K` — Open Command Palette
-- `⇧⌘F` — Global workspace search
+- `⌘T` / `Ctrl+T` — New document tab (`⌘W` / `Ctrl+W` to close)
+- `⌘+←` / `⌘+→` *(macOS · iPad)* · `Ctrl+←` / `Ctrl+→` *(Windows · Android)* · **Two-finger swipe left/right** *(iPhone · iPad · Android)* — Switch previous / next open tab (`v1.0.4`)
+- `↑` / `↓` / `←` / `→`, `PageUp` / `PageDown`, `Home` / `End`, `Space` / `Shift+Space` *(Read-Only & Annotation; macOS keeps `Space+Drag` pan in Annotation)* · `Ctrl+↑/↓` *(Windows · Android)* / `⌥⌘↑/↓` *(macOS · iPad)* while editing — Keyboard document & margin scrolling (`v1.0.4`)
+- `⌘P` / `Ctrl+P` — Quick Open file by name
+- `⇧⌘K` / `Ctrl+Shift+K` — Open Command Palette
+- `⇧⌘F` / `Ctrl+Shift+F` — Global workspace search
 - `⌃⌘1` / `⌃⌘2` / `⌃⌘3` / `⌃⌘4` — Switch sidebar (Files / Outline / Git / Recents)
 
 ### Editing & Formatting

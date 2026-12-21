@@ -121,16 +121,19 @@ erDiagram
 
 ### 지원하는 3가지 마크다운 문법
 
-#### ① MarkSketch 지시어 문법 (권장)
+#### ① 표준 이미지 문법 `![]()` 자동 인식 (권장 · `v1.0.4`)
+일반 마크다운 이미지 삽입 문법 그대로 `![]()` 안에 YouTube 링크를 넣으면 자동으로 16:9 포스터 플레이어 카드가 삽입되며, Preview 직접 편집 중 입력·붙여넣기해도 즉시 변환되어 클릭 한 번으로 바로 재생할 수 있습니다.
+
+```markdown
+![](https://youtu.be/dQw4w9WgXcQ)
+![시스템 아키텍처 핵심 데모](https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=90)
+```
+
+#### ② 기존 MarkSketch 지시어 문법 (하위 호환)
 ```markdown
 @[youtube](https://youtu.be/dQw4w9WgXcQ)
 @[youtube: 시스템 아키텍처 핵심 데모](https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=90)
 @youtube(https://youtu.be/dQw4w9WgXcQ)
-```
-
-#### ② 이미지 링크 형태 자동 인식
-```markdown
-![시스템 아키텍처 데모](https://youtu.be/dQw4w9WgXcQ)
 ```
 
 #### ③ 표준 HTML `<iframe>` 임베드

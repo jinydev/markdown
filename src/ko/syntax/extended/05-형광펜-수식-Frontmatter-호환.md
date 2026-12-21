@@ -66,7 +66,7 @@ MarkSketch 고유 확장 문법으로 작성한 문서를 GitHub `README.md`, Wi
 - **확장 이미지** `![설명](./a.png){w=60% center caption="그림 1"}` → `<p align="center"><img src="./a.png" alt="설명" width="60%" /><br /><em>그림 1</em></p>`
 - **다단 레이아웃** `:::columns{ratio=4:6 middle}` + `|||` → `<table width="100%"><tr><td width="40%" valign="middle">...</td><td width="60%" valign="middle">...</td></tr></table>`
 - **콜아웃 강조 박스** `:::callout{tip title="팁"}` · 단축 `:::tip` → GitHub 공식 Alerts (`> [!TIP]`)
-- **YouTube 동영상 임베드** `@[youtube](URL)` → 클릭 가능한 썸네일 링크(`[![제목](썸네일)](URL)`)
+- **YouTube 동영상 임베드** `![](YouTube URL)` / `![제목](URL)` (기존 `@[youtube](URL)` 호환) → 클릭 가능한 썸네일 링크(`[![제목](썸네일)](URL)`)
 - **하위 문서 포함** `![1장](./ch1.md)` *(macOS · iPadOS · Windows)* → 하위 파일 본문 자동 재귀 병합 (Flatten)
 
 - 펜스 코드 블록(```` ``` ````) 안에 문서화 용도로 적어 둔 문법 예시는 변환하지 않고 원본 그대로 안전하게 보호합니다.

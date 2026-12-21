@@ -16,6 +16,12 @@ Instead of tapping `+` and naming a file before writing, simply **swipe left** o
 1. A blank editor canvas opens immediately on the right so you can start capturing ideas right away.
 2. When you navigate back or close the draft, MarkSketch prompts you for the filename and target folder — keeping your workspace tidy without interrupting your train of thought.
 
+## Two-Finger Swipe to Switch Open Tabs (`v1.0.4`)
+When multiple documents are open on **iPhone, iPad, or Android**, swipe horizontally with **two fingers** anywhere in Preview or Code mode to switch tabs immediately (with subtle haptic feedback):
+- **Two-finger swipe left** → Next open document tab
+- **Two-finger swipe right** → Previous open document tab
+- Designed to coexist cleanly with pinch-to-zoom, vertical scrolling, and horizontal scrolling of extended margin annotations.
+
 ## Moving Files & Folders
 Long-press any note or subfolder (or tap the item action menu) and choose **Move** to relocate documents across directories. Companion `.mkink` annotation files automatically move alongside their `.md` parent.
 

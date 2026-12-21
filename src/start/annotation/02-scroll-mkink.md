@@ -11,8 +11,11 @@ Unlike screen-overlay tools that break the instant you scroll, MarkSketch anchor
 
 {% include manual_figure.html lang="en" key="annotation" %}
 
-## Scroll-Synchronized Vector Canvas
+## Scroll-Synchronized Vector Canvas & Extended Margin Ink (`v1.0.4`)
 Scroll up or down freely through a 20-page lecture note — every highlight, arrow, and handwritten equation travels smoothly with the exact paragraph it belongs to and stays razor-sharp at any zoom level.
+- **Drawable Left & Right Margins**: On wide desktop windows (Windows · macOS), **iPad**, **Android tablets**, and **unfolded foldables (e.g., Galaxy Z Fold)**, the empty left and right margins outside the 780px reading column automatically expand into writable ink canvas space for margin notes, callout arrows, and sketches.
+- **Document-Anchored Cross-Platform Coordinates**: All strokes stay anchored to the document top-left `(0, 0)` (negative `x` in the left margin, `x > baseDocWidth` in the right margin), keeping ink aligned across window resizes and all platforms.
+- **Automatic Horizontal Scroll on Compact Screens**: When viewing a document with margin annotations on a narrow window, **iPhone**, or **compact/folded Android phone**, horizontal scrolling automatically activates (centering the document on load) so nothing is ever clipped — while documents without margin ink stay cleanly free of horizontal scrollbars.
 
 ## Why `.mkink` Sidecar Files Matter
 When you annotate `lecture01.md`, MarkSketch saves your strokes into `lecture01.mkink` in the exact same folder:

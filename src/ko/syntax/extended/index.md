@@ -36,7 +36,7 @@ compatibility: CommonMark/GFM 100% 하위 호환 + GitHub 표준 마크다운 �
 - `==강조할 내용==` 노란 형광펜, `$E=mc^2$` / `$$ ... $$` 수식, 문서 최상단 `--- ... ---` 회색 메타데이터 카드를 지원합니다.
 
 ### ⑥ 오프라인 Pure-Swift Mermaid 6종 & YouTube 인라인 재생
-- 외부 인터넷 없이 `flowchart` · `sequenceDiagram` · `stateDiagram-v2` · `mindmap` · `pie` · `erDiagram` 6종을 선명한 벡터 SVG로 렌더링하고, YouTube URL(`@[youtube](URL)`)을 문서와 16:9 슬라이드 안에서 즉시 재생합니다.
+- 외부 인터넷 없이 `flowchart` · `sequenceDiagram` · `stateDiagram-v2` · `mindmap` · `pie` · `erDiagram` 6종을 선명한 벡터 SVG로 렌더링하고, 표준 이미지 문법(`![](YouTube URL)` · `![제목](URL)`)으로 넣은 YouTube 영상을 문서와 16:9 슬라이드 안에서 클릭 한 번으로 즉시 재생합니다.
 
 ### ⑦ 단축 문법 (`:::columns ratio=4:6` · `:::tip`) & 즉시 이미지 피규어
 - 중괄호 없이 `:::columns ratio=4:6 divider` 또는 `:::tip 제목` · `:::warning` · `:::caution` · `:::info` · `:::note` 단축 문법을 지원하며, 붙여넣거나 삽입한 모든 이미지가 즉시 정렬·캡션 가능한 피규어 블록으로 구성됩니다.
