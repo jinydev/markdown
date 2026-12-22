@@ -1,11 +1,11 @@
 ---
-title: 2.5 형광펜 · LaTeX 수식 · Frontmatter · GitHub 호환 변환
-version: MarkSketch v1.0.3
+title: 2.5 형광펜 · 오프라인 LaTeX→MathML 수식 · Frontmatter · GitHub 호환
+version: MarkSketch v1.0.4
 ---
 
 [홈](../../index.md) > [문법](../index.md) > [확장 문법](./index.md) > **2.5 형광펜 · 수식 · Frontmatter · GitHub 호환**
 
-# 2.5 형광펜 · LaTeX 수식 · Frontmatter · GitHub 호환 변환
+# 2.5 형광펜 · 오프라인 LaTeX→MathML 수식 · Frontmatter · GitHub 호환 변환
 
 ## 1. 형광펜 강조 (`==text==`) — ✅ 완전 지원
 
@@ -20,15 +20,24 @@ MarkSketch는 <mark>Preview 직접 편집</mark>과 <mark>Markdown2 확장 문�
 
 ---
 
-## 2. 수식 (LaTeX Math) — ✅ 완전 지원
+## 2. Zero-CDN 100% 오프라인 LaTeX → 네이티브 MathML Core 수식 (`v1.0.4`)
 
-인라인 수식은 `$...$`로, 독립 블록 수식은 `$$ ... $$`로 작성합니다.
+MarkSketch `v1.0.4`부터는 외부 CDN(KaTeX/MathJax)이나 인터넷 연결에 의존하지 않고, **macOS · iPad · iPhone · Windows · Android 전 4대 플랫폼에서 100% 오프라인으로 동작하는 내장 LaTeX → W3C MathML Core 변환 엔진**을 통합 제공합니다.
+
+### 왜 Zero-CDN 네이티브 MathML Core인가요?
+- **완전 오프라인 · 제로 지연**: 비행기, 보안망, 오프라인 강의실에서도 수식이 0.001초 만에 브라우저 네이티브 수학 조판 엔진(WebKit / WebView2 / Chromium MathML Core)으로 선명하게 그려집니다.
+- **서식 유지 복사 & 내보내기 보존**: Preview에서 `⌥⌘C`로 서식 복사하거나 단독 HTML · 문서 PDF · 16:9 슬라이드로 발표·내보내기 할 때도 외부 스크립트 없이 MathML 구조 그대로 선명하게 유지됩니다.
+- **밑줄(`_`)·기울임 충돌 방지**: 수식 안의 다중 아래첨자(`y_{real,j}`, `z_{	ext{ling}}^{(t)}`)가 마크다운 기울임(`_..._`)으로 오인되지 않도록 파서 단계에서 안전하게 보호합니다.
+
+### 기본 작성법 (`$...$` 인라인 · `$$...$$` 블록)
 
 ```markdown
-아인슈타인의 질량-에너지 등가 원리는 $E = mc^2$ 입니다.
+아인슈타인의 질량-에너지 등가 원리는 $E = mc^2$ 이며,
+강사 페르소나 프로필은 $\mathcal{P}_{	ext{inst}}^{(t)} = (z_{	ext{ling}}^{(t)}, z_{	ext{pros}}^{(t)})$ 로 정의합니다.
 
 $$
-\int_{0}^{\infty} e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}
+\int_{0}^{\infty} e^{-x^2}\,dx = rac{\sqrt{\pi}}{2}, \qquad
+\hat{\sigma}_{F_0}^{(u)} = \sqrt{rac{1}{N} \sum_{i=1}^{N} (x_i - ar{x})^2}
 $$
 ```
 
@@ -37,8 +46,23 @@ $$
 아인슈타인의 질량-에너지 등가 원리는 \(E = mc^2\) 입니다.
 
 $$
-\int_{0}^{\infty} e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}
+\int_{0}^{\infty} e^{-x^2}\,dx = rac{\sqrt{\pi}}{2}
 $$
+
+### 오프라인 MathML 엔진 주요 지원 문법 (`v1.0.4`)
+
+| 분류 | 지원 LaTeX 명령 예시 | 설명 |
+| --- | --- | --- |
+| **분수 · 제곱근** | `rac{a}{b}`, `\dfrac{a}{b}`, `\sqrt{x}`, `\sqrt[n]{x}` | 중첩 분수 및 n제곱근 완벽 조판 |
+| **위/아래 첨자** | `x^2`, `x_i`, `z_{	ext{ling}}^{(t)}`, `A_{i,j}^{k}` | 다중 중첩 및 동시 위·아래 첨자(`msubsup`) |
+| **대형 연산자** | `\sum_{i=1}^{n}`, `\prod`, `\int_{a}^{b}`, `\lim_{x 	o 0}` | 블록 수식 상하 한계(`munderover`) 자동 배치 |
+| **그리스 문자 · 기호** | `lpha`~`\omega`, `\Gamma`~`\Omega`, `\infty`, `\pm`, `\le`, `\ge`, `
+eq`, `pprox`, `\in`, `\subset`, `	o`, `\Rightarrow`, `orall`, `\exists` | 논문·공학 표준 수학 기호 전체 |
+| **서체 · 텍스트** | `\mathbb{R}`, `\mathcal{D}`, `\mathrm{d}`, `\mathbf{x}`, `	ext{한글/영문}` | 칠판체·필기체·정체·다국어 텍스트 혼합 |
+| **장식 기호 (Accents)** | `\hat{\sigma}`, `ar{x}`, `ec{v}`, `	ilde{y}`, `\dot{x}` | 머리 장식 기호(`mover`) 정밀 정렬 |
+| **행렬 · 괄호** | `egin{pmatrix}...\end{pmatrix}`, `bmatrix`, `vmatrix`, `cases`, `\left( ... ight)` | 행렬·연립 조건식 및 자동 크기 조절 괄호 |
+
+> **작성 팁**: 금액 표시처럼 일반 텍스트에서 달러 기호(`$10`, `$20`)를 쓸 때는 뒤에 공백을 두거나 `\$`로 이스케이프하면 수식으로 오인되지 않습니다. 코드 블록(```` ``` ````) 내부의 `$`는 자동으로 그대로 유지됩니다.
 
 ---
 
@@ -60,7 +84,7 @@ tags: [markdown2, macos]
 
 ## 4. GitHub 호환 표준 마크다운 자동 변환 (전 플랫폼 영구 무료)
 
-MarkSketch 고유 확장 문법으로 작성한 문서를 GitHub `README.md`, Wiki, Notion 등 외부 플랫폼에 올릴 때는 **내보내기 → GitHub 호환 표준 마크다운 (`.md`)**을 실행하세요. **macOS · Windows · iPad · iPhone · Android 4개 플랫폼 모두** 영구 무료로 지원합니다.
+MarkSketch 고유 확장 문법으로 작성한 문서를 GitHub `README.md`, Wiki, Notion 등 외부 플랫폼에 올릴 때는 **내보내기 → GitHub 호환 표준 마크다운 (`.md`)**을 실행하세요. **macOS · Windows · iPad · iPhone · Android 전 플랫폼 모두** 영구 무료로 지원합니다.
 
 ### 항목별 자동 변환 규칙
 - **확장 이미지** `![설명](./a.png){w=60% center caption="그림 1"}` → `<p align="center"><img src="./a.png" alt="설명" width="60%" /><br /><em>그림 1</em></p>`
@@ -70,7 +94,7 @@ MarkSketch 고유 확장 문법으로 작성한 문서를 GitHub `README.md`, Wi
 - **하위 문서 포함** `![1장](./ch1.md)` *(macOS · iPadOS · Windows)* → 하위 파일 본문 자동 재귀 병합 (Flatten)
 
 - 펜스 코드 블록(```` ``` ````) 안에 문서화 용도로 적어 둔 문법 예시는 변환하지 않고 원본 그대로 안전하게 보호합니다.
-- 더 자세한 내보내기 규칙은 [문서 내보내기 (Export)](../../basic/04-문서-내보내기.md)를 참고하세요.
+- 더 자세한 내보내기 규칙은 [문서 내보내기 5종](../../start/export/01-문서-내보내기-5종.md)을 참고하세요.
 
 ---
 

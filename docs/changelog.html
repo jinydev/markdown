@@ -1,0 +1,1577 @@
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="/assets/img/marksketch_icon.png">
+
+  <script>
+    (function () {
+      var p = window.location.pathname;
+      var rootMap = {
+        '/': '/',
+        '/index.html': '/',
+        '/pricing': '/pricing.html',
+        '/pricing.html': '/pricing.html',
+        '/support': '/support.html',
+        '/support.html': '/support.html',
+        '/terms': '/terms.html',
+        '/terms.html': '/terms.html',
+        '/privacy': '/privacy.html',
+        '/privacy.html': '/privacy.html',
+        '/feature': '/feature.html',
+        '/feature.html': '/feature.html',
+        '/changelog': '/changelog.html',
+        '/changelog.html': '/changelog.html'
+      };
+      var mapped = rootMap[p];
+      if (mapped) {
+        var saved = null;
+        try { saved = window.localStorage.getItem('marksketch_lang'); } catch (e) {}
+        var prefixes = { ko: '/ko', jp: '/jp', ja: '/jp', fr: '/fr', de: '/de', es: '/es', zh: '/zh' };
+        if (saved && prefixes[saved]) {
+          window.location.replace(prefixes[saved] + mapped);
+          return;
+        }
+        if (!saved) {
+          var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+          for (var i = 0; i < langs.length; i++) {
+            var lc = String(langs[i] || '').toLowerCase();
+            if (lc.indexOf('ko') === 0) { window.location.replace('/ko' + mapped); return; }
+            if (lc.indexOf('ja') === 0) { window.location.replace('/jp' + mapped); return; }
+            if (lc.indexOf('fr') === 0) { window.location.replace('/fr' + mapped); return; }
+            if (lc.indexOf('de') === 0) { window.location.replace('/de' + mapped); return; }
+            if (lc.indexOf('es') === 0) { window.location.replace('/es' + mapped); return; }
+            if (lc.indexOf('zh') === 0) { window.location.replace('/zh' + mapped); return; }
+            if (lc.indexOf('en') === 0) { break; }
+          }
+        }
+      }
+    })();
+  </script>
+
+  <!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>MarkSketch Version History &amp; Changelog — Release Notes (v1.0.0 – v1.0.4) | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="MarkSketch Version History &amp; Changelog — Release Notes (v1.0.0 – v1.0.4)" />
+<meta name="author" content="JinyDev" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android." />
+<meta name="twitter:description" property="og:description" content="Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android." />
+<link rel="canonical" href="https://mark.jiny.app/changelog.html" />
+<meta property="og:url" content="https://mark.jiny.app/changelog.html" />
+<meta property="og:site_name" content="MarkSketch — Pure Native Local Markdown &amp; Lecture Studio" />
+<meta property="og:image" content="https://mark.jiny.app/assets/img/marksketch_logo.png" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://mark.jiny.app/assets/img/marksketch_logo.png" />
+<meta name="twitter:title" content="MarkSketch Version History &amp; Changelog — Release Notes (v1.0.0 – v1.0.4)" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"MarkSketch Version History &amp; Changelog — Release Notes (v1.0.0 – v1.0.4)","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/changelog.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  <link rel="alternate" hreflang="en" href="https://mark.jiny.app/">
+  <link rel="alternate" hreflang="ko" href="https://mark.jiny.app/ko/">
+  <link rel="alternate" hreflang="ja" href="https://mark.jiny.app/jp/">
+  <link rel="alternate" hreflang="fr" href="https://mark.jiny.app/fr/">
+  <link rel="alternate" hreflang="de" href="https://mark.jiny.app/de/">
+  <link rel="alternate" hreflang="es" href="https://mark.jiny.app/es/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://mark.jiny.app/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://mark.jiny.app/">
+
+  <link href="/assets/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="/assets/css/docs.css" rel="stylesheet" />
+  <link href="/assets/css/highlight.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --mq-navy-top: #1e293b;
+      --mq-navy-bot: #28286b;
+      --mq-gold: #e6a83a;
+    }
+
+    .bd-navbar {
+      background: linear-gradient(90deg, var(--mq-navy-top) 0%, var(--mq-navy-bot) 100%) !important;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.16);
+    }
+
+    .bd-navbar .navbar-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #ffffff !important;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-size: 1.15rem;
+    }
+
+    .bd-navbar .nav-link {
+      color: rgba(255, 255, 255, 0.82) !important;
+      font-weight: 500;
+      font-size: 0.93rem;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .bd-navbar .nav-link:hover,
+    .bd-navbar .nav-link.active {
+      color: #ffffff !important;
+      font-weight: 700;
+    }
+
+    /* Language Switcher (Right Navbar) */
+    .mq-lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    @media (min-width: 992px) {
+      .mq-lang-switcher {
+        flex-wrap: nowrap;
+      }
+    }
+
+    .mq-lang-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      padding: 0.18rem;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+      opacity: 0.52;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .mq-lang-btn:hover {
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+
+    .mq-lang-btn.is-active {
+      opacity: 1;
+    }
+
+    .mq-lang-btn:focus-visible {
+      outline: 2px solid var(--mq-gold);
+      outline-offset: 3px;
+      opacity: 1;
+    }
+
+    .mq-lang-flag {
+      display: block;
+      inline-size: 22px;
+      block-size: 15px;
+      border-radius: 0;
+      flex: none;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mq-lang-btn {
+        transition: none;
+      }
+      .mq-lang-btn:hover {
+        transform: none;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .mq-lang-btn.is-active {
+        outline: 2px solid Highlight;
+      }
+    }
+
+    blockquote {
+      border-left: solid 4px #3b82f6;
+      padding: 0.75rem 1rem;
+      background-color: #f8fafc;
+      border-radius: 0 0.5rem 0.5rem 0;
+      margin: 1.25rem 0;
+    }
+
+    blockquote > p:last-child {
+      margin-bottom: 0;
+    }
+
+    .bd-content table {
+      width: 100%;
+      margin-bottom: 1.5rem;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+
+    .bd-content table th,
+    .bd-content table td {
+      padding: 0.65rem 0.85rem;
+      border: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+
+    .bd-content table thead th {
+      background-color: #f1f5f9;
+      color: #1e293b;
+      font-weight: 700;
+    }
+
+    .bd-content table tbody tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    .bd-content h1, .bd-content h2, .bd-content h3 {
+      color: #0f172a;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .bd-content h2 {
+      margin-top: 2.25rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .bd-content pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1rem 1.15rem;
+      border-radius: 0.65rem;
+      overflow-x: auto;
+    }
+
+    .bd-content code {
+      font-size: 0.88em;
+    }
+
+    .bd-content p code,
+    .bd-content li code,
+    .bd-content td code {
+      background: #f1f5f9;
+      color: #1e293b;
+      padding: 0.12rem 0.35rem;
+      border-radius: 0.3rem;
+    }
+
+    h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      vertical-align: top;
+    }
+
+    strong a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .scrollBar::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .scrollBar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 5px;
+    }
+
+    .scrollBar::-webkit-scrollbar-track {
+      background: rgba(30, 41, 59, 0.05);
+    }
+  </style>
+
+  <!-- MathJax for LaTeX Rendering -->
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script type="text/javascript" id="MathJax-script" async
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+  </script>
+</head>
+
+<body>
+  <header class="navbar navbar-expand-lg bd-navbar sticky-top">
+    <nav class="container bd-gutter flex-wrap flex-lg-nowrap position-relative" aria-label="Main navigation">
+
+      <!-- Mobile: Left Sidebar Toggle -->
+      <div class="bd-navbar-toggle d-lg-none">
+        <button class="navbar-toggler p-2 text-white" type="button" data-bs-toggle="offcanvas" data-bs-target="#bdSidebar"
+          aria-controls="bdSidebar" aria-label="Toggle docs navigation">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" class="bi" fill="currentColor"
+            viewBox="0 0 16 16">
+            <path fill-rule="evenodd"
+              d="M2.5 11.5A.5.5 0 0 1 3 11h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4A.5.5 0 0 1 3 7h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4A.5.5 0 0 1 3 3h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z">
+            </path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Brand -->
+      <a class="navbar-brand p-0 me-0 me-lg-3" href="/" aria-label="MarkSketch Home">
+        <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 6px;">
+        <span>MarkSketch</span>
+      </a>
+
+      <!-- Mobile: Right Menu Toggle -->
+      <div class="d-flex d-lg-none ms-auto">
+        <button class="navbar-toggler p-2 text-white" type="button" data-bs-toggle="offcanvas" data-bs-target="#bdNavbar"
+          aria-controls="bdNavbar" aria-label="Toggle navigation">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-grid"
+            viewBox="0 0 16 16">
+            <path
+              d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5v-3zM2.5 2a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zm6.5.5A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zM1 10.5A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zm6.5.5A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3z" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Top Navigation Offcanvas -->
+      <div class="offcanvas-lg offcanvas-end flex-grow-1" tabindex="-1" id="bdNavbar"
+        aria-labelledby="bdNavbarOffcanvasLabel" data-bs-scroll="true" style="background-color: #1e293b;">
+        <div class="offcanvas-header px-4 pb-0">
+          <h5 class="offcanvas-title text-white" id="bdNavbarOffcanvasLabel">MarkSketch</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"
+            data-bs-target="#bdNavbar"></button>
+        </div>
+
+        <div class="offcanvas-body p-4 pt-0 p-lg-0">
+          <hr class="d-lg-none text-white-50">
+
+          <ul class="navbar-nav flex-column flex-lg-row bd-navbar-nav">
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/feature.html">Features</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/pricing.html">Pricing</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/start/">User Manual</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/syntax/">Syntax</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/annotation/">Annotation</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/git/">Git</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/ai/">AI Studio</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/changelog.html">Changelog</a>
+            </li>
+            
+          </ul>
+
+          <hr class="d-lg-none text-white-50">
+
+          <div class="d-flex align-items-center ms-lg-auto mt-2 mt-lg-0">
+            <div class="mq-lang-switcher" role="group" aria-label="Select language">
+              <!-- English (Default) -->
+              <button type="button" class="mq-lang-btn is-active" data-lang="en" aria-label="English" aria-pressed="true" title="English">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <g fill="#b22234">
+                    <rect y="0" width="24" height="1.23"/>
+                    <rect y="2.46" width="24" height="1.23"/>
+                    <rect y="4.92" width="24" height="1.23"/>
+                    <rect y="7.38" width="24" height="1.23"/>
+                    <rect y="9.85" width="24" height="1.23"/>
+                    <rect y="12.31" width="24" height="1.23"/>
+                    <rect y="14.77" width="24" height="1.23"/>
+                  </g>
+                  <rect width="10.4" height="8.62" fill="#3c3b6e"/>
+                  <g fill="#ffffff">
+                    <circle cx="1.9" cy="1.7" r="0.55"/><circle cx="4.1" cy="1.7" r="0.55"/><circle cx="6.3" cy="1.7" r="0.55"/><circle cx="8.5" cy="1.7" r="0.55"/>
+                    <circle cx="3.0" cy="3.2" r="0.55"/><circle cx="5.2" cy="3.2" r="0.55"/><circle cx="7.4" cy="3.2" r="0.55"/>
+                    <circle cx="1.9" cy="4.7" r="0.55"/><circle cx="4.1" cy="4.7" r="0.55"/><circle cx="6.3" cy="4.7" r="0.55"/><circle cx="8.5" cy="4.7" r="0.55"/>
+                    <circle cx="3.0" cy="6.2" r="0.55"/><circle cx="5.2" cy="6.2" r="0.55"/><circle cx="7.4" cy="6.2" r="0.55"/>
+                    <circle cx="1.9" cy="7.4" r="0.55"/><circle cx="4.1" cy="7.4" r="0.55"/><circle cx="6.3" cy="7.4" r="0.55"/><circle cx="8.5" cy="7.4" r="0.55"/>
+                  </g>
+                </svg>
+                <span class="d-lg-none">EN</span>
+              </button>
+
+              <!-- Korean (/ko/) -->
+              <button type="button" class="mq-lang-btn " data-lang="ko" aria-label="한국어" aria-pressed="false" title="한국어">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <g transform="translate(12 8) rotate(33.69)">
+                    <circle r="3.8" fill="#cd2e3a"/>
+                    <path d="M -3.8,0 A 3.8,3.8 0 0 0 3.8,0 Z" fill="#0047a0"/>
+                    <circle cx="1.9" cy="0" r="1.9" fill="#0047a0"/>
+                    <circle cx="-1.9" cy="0" r="1.9" fill="#cd2e3a"/>
+                  </g>
+                  <g stroke="#111827" stroke-width="0.78" stroke-linecap="butt">
+                    <g transform="translate(5.2 3.8) rotate(-56.31)"><line x1="-2.1" y1="-1.2" x2="2.1" y2="-1.2"/><line x1="-2.1" y1="0" x2="2.1" y2="0"/><line x1="-2.1" y1="1.2" x2="2.1" y2="1.2"/></g>
+                    <g transform="translate(18.8 12.2) rotate(-56.31)"><line x1="-2.1" y1="-1.2" x2="-0.3" y2="-1.2"/><line x1="0.3" y1="-1.2" x2="2.1" y2="-1.2"/><line x1="-2.1" y1="0" x2="-0.3" y2="0"/><line x1="0.3" y1="0" x2="2.1" y2="0"/><line x1="-2.1" y1="1.2" x2="-0.3" y2="1.2"/><line x1="0.3" y1="1.2" x2="2.1" y2="1.2"/></g>
+                    <g transform="translate(18.8 3.8) rotate(56.31)"><line x1="-2.1" y1="-1.2" x2="-0.3" y2="-1.2"/><line x1="0.3" y1="-1.2" x2="2.1" y2="-1.2"/><line x1="-2.1" y1="0" x2="2.1" y2="0"/><line x1="-2.1" y1="1.2" x2="-0.3" y2="1.2"/><line x1="0.3" y1="1.2" x2="2.1" y2="1.2"/></g>
+                    <g transform="translate(5.2 12.2) rotate(56.31)"><line x1="-2.1" y1="-1.2" x2="2.1" y2="-1.2"/><line x1="-2.1" y1="0" x2="-0.3" y2="0"/><line x1="0.3" y1="0" x2="2.1" y2="0"/><line x1="-2.1" y1="1.2" x2="2.1" y2="1.2"/></g>
+                  </g>
+                </svg>
+                <span class="d-lg-none">한국어</span>
+              </button>
+
+              <!-- Japanese (/jp/) -->
+              <button type="button" class="mq-lang-btn " data-lang="jp" aria-label="日本語" aria-pressed="false" title="日本語">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <circle cx="12" cy="8" r="4.6" fill="#bc002d"/>
+                </svg>
+                <span class="d-lg-none">日本語</span>
+              </button>
+
+              <!-- French (/fr/) -->
+              <button type="button" class="mq-lang-btn " data-lang="fr" aria-label="Français" aria-pressed="false" title="Français">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect x="0" y="0" width="8" height="16" fill="#002395"/>
+                  <rect x="8" y="0" width="8" height="16" fill="#ffffff"/>
+                  <rect x="16" y="0" width="8" height="16" fill="#ed2939"/>
+                </svg>
+                <span class="d-lg-none">FR</span>
+              </button>
+
+              <!-- German (/de/) -->
+              <button type="button" class="mq-lang-btn " data-lang="de" aria-label="Deutsch" aria-pressed="false" title="Deutsch">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect x="0" y="0" width="24" height="5.34" fill="#111111"/>
+                  <rect x="0" y="5.33" width="24" height="5.34" fill="#dd0000"/>
+                  <rect x="0" y="10.66" width="24" height="5.34" fill="#ffce00"/>
+                </svg>
+                <span class="d-lg-none">DE</span>
+              </button>
+
+              <!-- Spanish (/es/) -->
+              <button type="button" class="mq-lang-btn " data-lang="es" aria-label="Español" aria-pressed="false" title="Español">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect x="0" y="0" width="24" height="4" fill="#aa151b"/>
+                  <rect x="0" y="4" width="24" height="8" fill="#f1bf00"/>
+                  <rect x="0" y="12" width="24" height="4" fill="#aa151b"/>
+                  <rect x="6.2" y="6.1" width="2.8" height="3.8" rx="0.4" fill="#aa151b"/>
+                  <rect x="6.7" y="6.7" width="1.8" height="2.6" fill="#f1bf00"/>
+                  <rect x="7.2" y="7.1" width="0.8" height="1.8" fill="#aa151b"/>
+                </svg>
+                <span class="d-lg-none">ES</span>
+              </button>
+
+              <!-- Chinese (/zh/) -->
+              <button type="button" class="mq-lang-btn " data-lang="zh" aria-label="中文" aria-pressed="false" title="中文">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#de2910"/>
+                  <polygon fill="#ffde00" points="4.5,2.2 5.1,4.0 7.0,4.0 5.5,5.1 6.0,6.9 4.5,5.8 3.0,6.9 3.5,5.1 2.0,4.0 3.9,4.0"/>
+                  <circle cx="8.6" cy="2.2" r="0.65" fill="#ffde00"/>
+                  <circle cx="10.0" cy="3.8" r="0.65" fill="#ffde00"/>
+                  <circle cx="10.0" cy="5.8" r="0.65" fill="#ffde00"/>
+                  <circle cx="8.6" cy="7.4" r="0.65" fill="#ffde00"/>
+                </svg>
+                <span class="d-lg-none">中文</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="w-100 pb-5">
+  
+<style>
+.ms-cl-hero {
+  background: linear-gradient(135deg, #0b1120 0%, #172554 48%, #28286b 100%);
+  color: #f8fafc;
+  padding: 4.25rem 1.5rem 3.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.ms-cl-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 82% 22%, rgba(251, 191, 36, 0.15) 0%, transparent 42%),
+    radial-gradient(circle at 14% 84%, rgba(99, 102, 241, 0.22) 0%, transparent 45%);
+  pointer-events: none;
+}
+.ms-cl-hero .container { position: relative; z-index: 1; }
+.ms-cl-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(251, 191, 36, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #fcd34d;
+  padding: 0.34rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.ms-cl-h1 {
+  font-size: clamp(1.9rem, 3.8vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+.ms-cl-lead {
+  font-size: 1.06rem;
+  color: #cbd5e1;
+  line-height: 1.7;
+  max-width: 780px;
+}
+.ms-cl-jumpbar {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid #e2e8f0;
+  position: sticky;
+  top: 56px;
+  z-index: 20;
+}
+.ms-cl-jump-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #334155;
+  text-decoration: none;
+  padding: 0.38rem 0.88rem;
+  border-radius: 999px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+.ms-cl-jump-pill:hover,
+.ms-cl-jump-pill.is-latest {
+  background: #1e293b;
+  color: #ffffff;
+  border-color: #1e293b;
+}
+.ms-cl-jump-pill.is-latest:hover {
+  background: #3730a3;
+  border-color: #3730a3;
+}
+.ms-cl-body {
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 18%, #f8fafc 100%);
+  padding: 3.25rem 0 4.5rem;
+}
+.ms-release-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.25rem;
+  padding: 2rem;
+  margin-bottom: 2.25rem;
+  box-shadow: 0 16px 36px -24px rgba(15, 23, 42, 0.22);
+  scroll-margin-top: 120px;
+}
+.ms-release-card.is-latest {
+  border: 1.5px solid #6366f1;
+  box-shadow: 0 22px 44px -22px rgba(67, 56, 202, 0.28);
+}
+.ms-ver-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.92rem;
+  font-weight: 800;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: #1e293b;
+  color: #ffffff;
+}
+.ms-release-card.is-latest .ms-ver-badge {
+  background: linear-gradient(135deg, #4f46e5 0%, #28286b 100%);
+}
+.ms-latest-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.22rem 0.62rem;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b55;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.ms-release-summary {
+  background: #f8fafc;
+  border-left: 4px solid #6366f1;
+  border-radius: 0 0.75rem 0.75rem 0;
+  padding: 0.95rem 1.15rem;
+  color: #334155;
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+.ms-group-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.24rem 0.72rem;
+  border-radius: 999px;
+  margin-bottom: 0.95rem;
+}
+.ms-group-new { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+.ms-group-improved { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+.ms-group-fixed { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+.ms-change-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 0.9rem;
+  padding: 1rem 1.15rem;
+  background: #ffffff;
+  margin-bottom: 0.8rem;
+}
+.ms-change-item:last-child { margin-bottom: 0; }
+.ms-plat-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+.ms-plat-badge.is-all {
+  background: #eef2ff;
+  color: #3730a3;
+  border-color: #c7d2fe;
+}
+.ms-cl-stat {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 0.9rem;
+  padding: 0.85rem 1rem;
+}
+</style>
+
+<section class="ms-cl-hero">
+  <div class="container">
+    <div class="text-center mx-auto" style="max-width: 860px;">
+      <div class="ms-cl-kicker mb-3">RELEASE NOTES &amp; VERSION HISTORY · v1.0.0 → v1.0.4</div>
+      <h1 class="ms-cl-h1 mb-3">MarkSketch Version History &amp; Changelog</h1>
+      <p class="ms-cl-lead mx-auto mb-4">Track every major feature, performance upgrade, and cross-platform improvement across our 5 pure-native apps (macOS, iPad, iPhone, Windows, and Android).</p>
+      <div class="d-flex flex-wrap justify-content-center gap-3 mb-4">
+        <a href="/start/" class="btn btn-warning fw-bold rounded-pill px-4 py-2 text-dark">
+          Open User Manual →
+        </a>
+        <a href="/feature.html" class="btn btn-outline-light rounded-pill px-4 py-2 fw-semibold">
+          Explore Key Features
+        </a>
+      </div>
+      <div class="row g-2 g-md-3 text-center mt-2">
+        
+        <div class="col-6 col-md-3">
+          <div class="ms-cl-stat">
+            <div class="fw-bold fs-5" style="color: #fcd34d;">v1.0.4</div>
+            <div class="small text-white-50">Latest Unified Release</div>
+          </div>
+        </div>
+        
+        <div class="col-6 col-md-3">
+          <div class="ms-cl-stat">
+            <div class="fw-bold fs-5" style="color: #fcd34d;">5 Platforms</div>
+            <div class="small text-white-50">macOS · Win · iOS · Android</div>
+          </div>
+        </div>
+        
+        <div class="col-6 col-md-3">
+          <div class="ms-cl-stat">
+            <div class="fw-bold fs-5" style="color: #fcd34d;">100% Offline</div>
+            <div class="small text-white-50">Zero-CDN MathML &amp; Mermaid</div>
+          </div>
+        </div>
+        
+        <div class="col-6 col-md-3">
+          <div class="ms-cl-stat">
+            <div class="fw-bold fs-5" style="color: #fcd34d;">8 Languages</div>
+            <div class="small text-white-50">Live UI &amp; Guide Switching</div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="ms-cl-jumpbar py-2" aria-label="Version jump navigation">
+  <div class="container">
+    <div class="d-flex gap-2 overflow-auto py-1 align-items-center justify-content-lg-center">
+      
+      <a href="#v1-0-4" class="ms-cl-jump-pill is-latest">
+        <span>v1.0.4</span>
+        <span class="badge bg-warning text-dark rounded-pill" style="font-size: 0.65rem;">Latest</span>
+      </a>
+      
+      <a href="#v1-0-3" class="ms-cl-jump-pill">
+        <span>v1.0.3</span>
+        
+      </a>
+      
+      <a href="#v1-0-2" class="ms-cl-jump-pill">
+        <span>v1.0.2</span>
+        
+      </a>
+      
+      <a href="#v1-0-0" class="ms-cl-jump-pill">
+        <span>v1.0.0 – v1.0.1</span>
+        
+      </a>
+      
+    </div>
+  </div>
+</nav>
+
+<section class="ms-cl-body">
+  <div class="container" style="max-width: 980px;">
+    
+    <article id="v1-0-4" class="ms-release-card is-latest">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <span class="ms-ver-badge">v1.0.4</span>
+          
+          <span class="ms-latest-pill">Latest</span>
+          
+          <span class="small text-muted fw-semibold">2026-12-22</span>
+        </div>
+        <div class="d-flex flex-wrap gap-1">
+          
+          <span class="ms-plat-badge">macOS</span>
+          
+          <span class="ms-plat-badge">iPadOS · iOS</span>
+          
+          <span class="ms-plat-badge">Windows</span>
+          
+          <span class="ms-plat-badge">Android</span>
+          
+        </div>
+      </div>
+
+      <h2 class="h4 fw-bold text-dark mb-3">Zero-CDN Offline LaTeX→MathML Engine · Multi-Tab Workflow Upgrade · Cloud Relative Links &amp; Auto Permission Recovery</h2>
+      <div class="ms-release-summary mb-4">Unifies a brand-new 100% offline LaTeX-to-MathML Core equation engine across all 4 codebases with zero external CDN dependencies. Adds one-click '+' instant writable new tabs from reading mode, drag-and-drop tab reordering, universal hardware keyboard tab &amp; scroll navigation, and resilient relative/cloud Markdown link opening.</div>
+
+      
+      <div class="mb-4">
+        <div class="ms-group-title ms-group-new">
+          <span>✨</span>
+          <span>New Features</span>
+        </div>
+        <div>
+          
+          <div class="ms-change-item">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+              <h3 class="h6 fw-bold text-dark mb-0">Zero-CDN 100% Offline LaTeX → Native MathML Core Equation Engine</h3>
+              
+              <div class="d-flex flex-wrap gap-1">
+                
+                <span class="ms-plat-badge is-all">All Platforms (macOS · iOS · Windows · Android)</span>
+                
+              </div>
+              
+            </div>
+            <p class="small text-secondary lh-base mb-0">Renders inline ($...$) and display ($$...$$) LaTeX equations natively offline via W3C MathML Core without KaTeX/MathJax CDNs. Supports \frac, \sqrt, superscripts/subscripts, Greek symbols, \mathbb/\mathcal, matrices (pmatrix/bmatrix), accents (\hat/\bar/\vec), and preserves math cleanly in Rich Copy, HTML/PDF exports, and 16:9 slides.</p>
+            
+            <div class="mt-2">
+              <a href="/syntax/extended/05-highlight-math-yaml.html" class="small fw-semibold text-decoration-none">
+                📖 Read 2.5 Offline LaTeX &amp; MathML Manual →
+              </a>
+            </div>
+            
+          </div>
+          
+          <div class="ms-change-item">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+              <h3 class="h6 fw-bold text-dark mb-0">Reading-Mode '+' Instant Writable New Document Tab &amp; Always-Visible iPhone/iPad Tab Bar</h3>
+              
+              <div class="d-flex flex-wrap gap-1">
+                
+                <span class="ms-plat-badge is-all">All Platforms (iPhone · iPad · Windows · Android · macOS)</span>
+                
+              </div>
+              
+            </div>
+            <p class="small text-secondary lh-base mb-0">Tapping '+' on the top tab bar — even while locked in read-only mode or viewing a single document — immediately creates a fresh unlocked draft tab ready for typing while preserving unsaved changes in existing tabs. The top tab bar now stays always accessible on both iPhone and iPad.</p>
+            
+            <div class="mt-2">
+              <a href="/start/workspace/02-multitab-quickopen.html" class="small fw-semibold text-decoration-none">
+                📖 Read 2.2 Multi-Tab &amp; Reordering Manual →
+              </a>
+            </div>
+            
+          </div>
+          
+          <div class="ms-change-item">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+              <h3 class="h6 fw-bold text-dark mb-0">Drag-and-Drop Tab Reordering &amp; Tab Context Menu</h3>
+              
+              <div class="d-flex flex-wrap gap-1">
+                
+                <span class="ms-plat-badge">iPadOS · iOS</span>
+                
+                <span class="ms-plat-badge">Windows</span>
+                
+                <span class="ms-plat-badge">Android</span>
+                
+              </div>
+              
+            </div>
+            <p class="small text-secondary lh-base mb-0">Reorder open document tabs directly via native drag-and-drop (mouse drag on Windows WinUI 3, long-press drag on iOS/iPadOS &amp; Android). Windows also adds a right-click tab menu (Move Left / Move Right / Close Other Tabs) and automatic active-tab scrolling.</p>
+            
+            <div class="mt-2">
+              <a href="/start/workspace/02-multitab-quickopen.html" class="small fw-semibold text-decoration-none">
+                📖 Read 2.2 Multi-Tab Workflow Guide →
+              </a>
+            </div>
+            
+          </div>
+          
+          <div class="ms-change-item">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+              <h3 class="h6 fw-bold text-dark mb-0">Universal Hardware Keyboard Tab Switching &amp; Smooth Document Scrolling</h3>
+              
+              <div class="d-flex flex-wrap gap-1">
+                
+                <span class="ms-plat-badge is-all">All Platforms (macOS · iPad · Windows · Android)</span>
+                
+              </div>
+              
+            </div>
+            <p class="small text-secondary lh-base mb-0">Switch tabs rapidly with ⌘+←/→ (macOS &amp; iPad) or Ctrl+←/→ (Windows &amp; Android). Scroll smoothly in Read-Only and Annotation modes with ↑/↓/←/→, PageUp/PageDown, Home/End, and Space, or scroll while editing in Preview, Code, and Split modes via Ctrl+↑/↓ (Windows/Android) and ⌘/⌥⌘+↑/↓ (macOS/iPad), plus 2-finger mobile swipe.</p>
+            
+            <div class="mt-2">
+              <a href="/start/productivity/03-settings-shortcuts.html" class="small fw-semibold text-decoration-none">
+                📖 Read 4.3 Full Keyboard Shortcuts Reference →
+              </a>
+            </div>
+            
+          </div>
+          
+          <div class="ms-change-item">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+              <h3 class="h6 fw-bold text-dark mb-0">Extended-Margin .mkink Ink · Stylus/Touch Separation · Chalkboard Mode · Free OS Voice Dictation</h3>
+              
+              <div class="d-flex flex-wrap gap-1">
+                
+                <span class="ms-plat-badge">macOS</span>
+                
+                <span class="ms-plat-badge">iPadOS · iOS</span>
+                
+                <span class="ms-plat-badge">Windows</span>
+                
+                <span class="ms-plat-badge">Android</span>
+                
+              </div>
+              
+            </div>
+            <p class="small text-secondary lh-base mb-0">Sketch in expanded left/right margins with horizontal scrolling and crisp Apple Pencil / Surface Pen / S-Pen vs. finger scroll separation. Adds Chalkboard/Whiteboard mode, zero-cost OS-native voice dictation, and standard ![](YouTube URL) inline YouTube embeds.</p>
+            
+            <div class="mt-2">
+              <a href="/annotation/" class="small fw-semibold text-decoration-none">
+                📖 Read Live Ink &amp; Slide Studio Manual →
+              </a>
+            </div>
+            
+          </div>
+          
+        </div>
+      </div>
+      
+      <div class="mb-4">
+        <div class="ms-group-title ms-group-improved">
+          <span>⚡</span>
+          <span>Improvements</span>
+        </div>
+        <div>
+          
+          <div class="ms-change-item">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+              <h3 class="h6 fw-bold text-dark mb-0">Seamless Relative &amp; Subfolder .md Link Tabs + Automatic Cloud Folder Permission Recovery</h3>
+              
+              <div class="d-flex flex-wrap gap-1">
+                
+                <span class="ms-plat-badge is-all">All Platforms</span>
+                
+              </div>
+              
+            </div>
+            <p class="small text-secondary lh-base mb-0">Clicking relative or subfolder .md links in read-only mode opens them straight into new tabs. Automatically triggers iCloud .icloud file downloads, macOS sandbox permission prompts, Android SAF tree grant &amp; retry, and Windows OneDrive Files On-Demand retry.</p>
+            
+            <div class="mt-2">
+              <a href="/start/editing/04-rich-copy-links.html" class="small fw-semibold text-decoration-none">
+                📖 Read 3.4 Rich Copy, Links &amp; Cloud Recovery →
+              </a>
+            </div>
+            
+          </div>
+          
+          <div class="ms-change-item">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+              <h3 class="h6 fw-bold text-dark mb-0">NFC/NFD Unicode Filename Matching &amp; Multi-Encoding Auto-Detection</h3>
+              
+              <div class="d-flex flex-wrap gap-1">
+                
+                <span class="ms-plat-badge is-all">All Platforms</span>
+                
+              </div>
+              
+            </div>
+            <p class="small text-secondary lh-base mb-0">Eliminates broken Korean/CJK links across macOS (NFD) and Windows/Android (NFC) cloud sync via normalized path matching, and auto-detects UTF-8, UTF-16, CP949, EUC-KR, and Shift-JIS text files cleanly.</p>
+            
+          </div>
+          
+        </div>
+      </div>
+      
+      <div class="mb-4">
+        <div class="ms-group-title ms-group-fixed">
+          <span>🔧</span>
+          <span>Fixes</span>
+        </div>
+        <div>
+          
+          <div class="ms-change-item">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+              <h3 class="h6 fw-bold text-dark mb-0">Hardware Keyboard Double-Trigger Prevention &amp; Math Underscore / Scribble Polish</h3>
+              
+              <div class="d-flex flex-wrap gap-1">
+                
+                <span class="ms-plat-badge">iPadOS · iOS</span>
+                
+                <span class="ms-plat-badge">Windows</span>
+                
+              </div>
+              
+            </div>
+            <p class="small text-secondary lh-base mb-0">Debounced adjacent-tab switching against key-event bubbling on Windows/iPad, suppressed unintended iPad Apple Pencil Scribble interference during ink drawing, and hardened LaTeX subscript/italic conflict handling inside math expressions.</p>
+            
+          </div>
+          
+        </div>
+      </div>
+      
+    </article>
+    
+    <article id="v1-0-3" class="ms-release-card">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <span class="ms-ver-badge">v1.0.3</span>
+          
+          <span class="small text-muted fw-semibold">2026-12-10</span>
+        </div>
+        <div class="d-flex flex-wrap gap-1">
+          
+          <span class="ms-plat-badge">macOS</span>
+          
+          <span class="ms-plat-badge">iPadOS · iOS</span>
+          
+          <span class="ms-plat-badge">Windows</span>
+          
+          <span class="ms-plat-badge">Android</span>
+          
+        </div>
+      </div>
+
+      <h2 class="h4 fw-bold text-dark mb-3">16:9 Slide Presentation · Per-Slide MP4 Lecture Recording Studio · 3-Tier Plans &amp; 8 Live UI Languages</h2>
+      <div class="ms-release-summary mb-4">Launched the integrated 16:9 slide presentation &amp; per-slide MP4 lecture recording studio and reached full native parity across macOS, iPad/iPhone, Windows WinUI 3, and pure-Java Android.</div>
+
+      
+      <div class="mb-4">
+        <div class="ms-group-title ms-group-new">
+          <span>✨</span>
+          <span>New Features</span>
+        </div>
+        <div>
+          
+          <div class="ms-change-item">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+              <h3 class="h6 fw-bold text-dark mb-0">One-Click 16:9 Slide Presentation &amp; Per-Slide MP4 Recording Studio</h3>
+              
+              <div class="d-flex flex-wrap gap-1">
+                
+                <span class="ms-plat-badge">macOS</span>
+                
+                <span class="ms-plat-badge">Windows</span>
+                
+                <span class="ms-plat-badge">iPadOS</span>
+                
+              </div>
+              
+            </div>
+            <p class="small text-secondary lh-base mb-0">Turn any Markdown file separated by --- into a crisp 16:9 slide deck (⌥⌘P). Record voice + live vector ink per slide (R), re-record any single slide without starting over, and merge all clips into one MP4 (M) with IME-safe presenter hotkeys.</p>
+            
+            <div class="mt-2">
+              <a href="/annotation/" class="small fw-semibold text-decoration-none">
+                📖 Read 16:9 Slides &amp; MP4 Studio Manual →
+              </a>
+            </div>
+            
+          </div>
+          
+          <div class="ms-change-item">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+              <h3 class="h6 fw-bold text-dark mb-0">Real-Time 8-Language Interface Switching</h3>
+              
+              <div class="d-flex flex-wrap gap-1">
+                
+                <span class="ms-plat-badge is-all">All Platforms</span>
+                
+              </div>
+              
+            </div>
+            <p class="small text-secondary lh-base mb-0">Switch instantly without restarting across English, Korean, Japanese, Simplified &amp; Traditional Chinese, German, French, and Spanish — including localized welcome guides and Finder extensions.</p>
+            
+            <div class="mt-2">
+              <a href="/start/productivity/03-settings-shortcuts.html" class="small fw-semibold text-decoration-none">
+                📖 Read 4.3 Settings &amp; 8 Languages →
+              </a>
+            </div>
+            
+          </div>
+          
+          <div class="ms-change-item">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+              <h3 class="h6 fw-bold text-dark mb-0">30-Day Full Free Trial · Unified 3-Tier Plans (Basic/Pro/Premium) &amp; Lifetime</h3>
+              
+              <div class="d-flex flex-wrap gap-1">
+                
+                <span class="ms-plat-badge is-all">All Platforms</span>
+                
+              </div>
+              
+            </div>
+            <p class="small text-secondary lh-base mb-0">Enjoy 30 days of unrestricted Premium access with no card required, then choose Basic ($9.99/yr), Pro ($19.99/yr), Premium ($29.99/yr), or Lifetime ($79.99) across App Store, Microsoft Store, and Google Play.</p>
+            
+            <div class="mt-2">
+              <a href="/pricing.html" class="small fw-semibold text-decoration-none">
+                📖 View Pricing &amp; Plans →
+              </a>
+            </div>
+            
+          </div>
+          
+        </div>
+      </div>
+      
+    </article>
+    
+    <article id="v1-0-2" class="ms-release-card">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <span class="ms-ver-badge">v1.0.2</span>
+          
+          <span class="small text-muted fw-semibold">2026-11-28</span>
+        </div>
+        <div class="d-flex flex-wrap gap-1">
+          
+          <span class="ms-plat-badge">macOS</span>
+          
+          <span class="ms-plat-badge">Windows</span>
+          
+          <span class="ms-plat-badge">iPadOS · iOS</span>
+          
+          <span class="ms-plat-badge">Android</span>
+          
+        </div>
+      </div>
+
+      <h2 class="h4 fw-bold text-dark mb-3">Offline 6-Type Mermaid Diagrams · Built-in Visual Git · BYOK AI Studio &amp; 5 Export Formats</h2>
+      <div class="ms-release-summary mb-4">Added 100% offline Mermaid diagram rendering, zero-CLI visual Git version control, BYOK multi-provider AI with Confirm Diff, and 5 export formats.</div>
+
+      
+      <div class="mb-4">
+        <div class="ms-group-title ms-group-new">
+          <span>✨</span>
+          <span>New Features</span>
+        </div>
+        <div>
+          
+          <div class="ms-change-item">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+              <h3 class="h6 fw-bold text-dark mb-0">Offline 6-Type Mermaid Diagrams</h3>
+              
+              <div class="d-flex flex-wrap gap-1">
+                
+                <span class="ms-plat-badge is-all">All Platforms</span>
+                
+              </div>
+              
+            </div>
+            <p class="small text-secondary lh-base mb-0">Render Flowchart, Sequence, State, Mindmap, Pie, and ER diagrams locally as crisp SVG with zero internet calls.</p>
+            
+            <div class="mt-2">
+              <a href="/syntax/extended/06-mermaid-youtube.html" class="small fw-semibold text-decoration-none">
+                📖 Read 2.6 Mermaid &amp; YouTube Manual →
+              </a>
+            </div>
+            
+          </div>
+          
+          <div class="ms-change-item">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+              <h3 class="h6 fw-bold text-dark mb-0">Built-in Visual Git Source Control</h3>
+              
+              <div class="d-flex flex-wrap gap-1">
+                
+                <span class="ms-plat-badge is-all">All Platforms</span>
+                
+              </div>
+              
+            </div>
+            <p class="small text-secondary lh-base mb-0">Inspect visual line Diffs, commit snapshots, restore prior revisions, switch branches, and Push/Pull directly inside the sidebar.</p>
+            
+            <div class="mt-2">
+              <a href="/git/" class="small fw-semibold text-decoration-none">
+                📖 Read Visual Git Manual →
+              </a>
+            </div>
+            
+          </div>
+          
+          <div class="ms-change-item">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+              <h3 class="h6 fw-bold text-dark mb-0">BYOK AI Studio (Gemini · OpenAI · Local Ollama) &amp; Dual Cloud/SVG Image Engine</h3>
+              
+              <div class="d-flex flex-wrap gap-1">
+                
+                <span class="ms-plat-badge is-all">All Platforms</span>
+                
+              </div>
+              
+            </div>
+            <p class="small text-secondary lh-base mb-0">Store API keys with OS-native encryption, collaborate with 5 expert roles and multi-file context, review every change with Confirm Diff, and fall back seamlessly to offline vector SVG diagrams.</p>
+            
+            <div class="mt-2">
+              <a href="/ai/" class="small fw-semibold text-decoration-none">
+                📖 Read BYOK AI Studio Manual →
+              </a>
+            </div>
+            
+          </div>
+          
+          <div class="ms-change-item">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+              <h3 class="h6 fw-bold text-dark mb-0">5 Export Formats (4 Free Forever + 16:9 Slide PDF)</h3>
+              
+              <div class="d-flex flex-wrap gap-1">
+                
+                <span class="ms-plat-badge is-all">All Platforms</span>
+                
+              </div>
+              
+            </div>
+            <p class="small text-secondary lh-base mb-0">Export Merged Markdown, GitHub-compatible Markdown, Standalone HTML, and Document PDF free forever on every platform, plus 16:9 Slide PDF.</p>
+            
+            <div class="mt-2">
+              <a href="/start/export/01-export-formats.html" class="small fw-semibold text-decoration-none">
+                📖 Read 5.1 Export Formats Manual →
+              </a>
+            </div>
+            
+          </div>
+          
+        </div>
+      </div>
+      
+    </article>
+    
+    <article id="v1-0-0" class="ms-release-card">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <span class="ms-ver-badge">v1.0.0 – v1.0.1</span>
+          
+          <span class="small text-muted fw-semibold">2026-11-10</span>
+        </div>
+        <div class="d-flex flex-wrap gap-1">
+          
+          <span class="ms-plat-badge">macOS</span>
+          
+          <span class="ms-plat-badge">iPadOS · iOS</span>
+          
+          <span class="ms-plat-badge">Windows</span>
+          
+          <span class="ms-plat-badge">Android</span>
+          
+        </div>
+      </div>
+
+      <h2 class="h4 fw-bold text-dark mb-3">MarkSketch Official Launch — Local-First Pure Native Markdown, Direct Preview Editing &amp; .mkink Ink</h2>
+      <div class="ms-release-summary mb-4">Initial release of MarkSketch's pure-native local-first .md workspace with direct WYSIWYG Preview editing, Markdown2 syntax extensions, and non-destructive .mkink vector ink.</div>
+
+      
+      <div class="mb-4">
+        <div class="ms-group-title ms-group-new">
+          <span>🚀</span>
+          <span>Core Foundation</span>
+        </div>
+        <div>
+          
+          <div class="ms-change-item">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+              <h3 class="h6 fw-bold text-dark mb-0">Direct Preview Editing · Code · 1:1 Split Sync &amp; Default Edit Lock</h3>
+              
+              <div class="d-flex flex-wrap gap-1">
+                
+                <span class="ms-plat-badge is-all">All Platforms</span>
+                
+              </div>
+              
+            </div>
+            <p class="small text-secondary lh-base mb-0">Edit directly inside rendered Preview or 1:1 synchronized Split view, protected by Default Edit Lock and 4 editorial themes.</p>
+            
+            <div class="mt-2">
+              <a href="/start/editing/01-editing-modes.html" class="small fw-semibold text-decoration-none">
+                📖 Read 3.1 Editing Modes &amp; Split Sync →
+              </a>
+            </div>
+            
+          </div>
+          
+          <div class="ms-change-item">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+              <h3 class="h6 fw-bold text-dark mb-0">Markdown2 Extensions &amp; Scroll-Synced .mkink Sidecar Annotation</h3>
+              
+              <div class="d-flex flex-wrap gap-1">
+                
+                <span class="ms-plat-badge is-all">All Platforms</span>
+                
+              </div>
+              
+            </div>
+            <p class="small text-secondary lh-base mb-0">Introduced image sizing/captions, :::columns layouts, :::callout boxes, modular .md includes, and scroll-synced .mkink vector annotations that never pollute your .md source.</p>
+            
+            <div class="mt-2">
+              <a href="/syntax/extended/" class="small fw-semibold text-decoration-none">
+                📖 Explore Markdown2 Syntax →
+              </a>
+            </div>
+            
+          </div>
+          
+          <div class="ms-change-item">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+              <h3 class="h6 fw-bold text-dark mb-0">macOS Finder Quick Look · Right-Click New Markdown &amp; Fuzzy Quick Open (⌘P)</h3>
+              
+              <div class="d-flex flex-wrap gap-1">
+                
+                <span class="ms-plat-badge">macOS</span>
+                
+              </div>
+              
+            </div>
+            <p class="small text-secondary lh-base mb-0">Preview styled Markdown2 files directly in Finder with Spacebar and create new .md files from any folder context menu.</p>
+            
+            <div class="mt-2">
+              <a href="/start/productivity/02-os-quicklook.html" class="small fw-semibold text-decoration-none">
+                📖 Read 4.2 Finder Quick Look &amp; OS Integration →
+              </a>
+            </div>
+            
+          </div>
+          
+        </div>
+      </div>
+      
+    </article>
+    
+
+    <div class="text-center mt-4 pt-3">
+      <div class="p-4 rounded-4 border bg-white shadow-sm">
+        <h3 class="h5 fw-bold text-dark mb-2">Get the Most Out of MarkSketch v1.0.4</h3>
+        <p class="small text-secondary mb-3">Every new feature and shortcut is documented step by step in the User Manual.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+          <a href="/start/" class="btn btn-primary rounded-pill px-4 fw-semibold">
+            Open User Manual →
+          </a>
+          <a href="/feature.html" class="btn btn-outline-secondary rounded-pill px-4 fw-semibold">
+            Explore Key Features
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+</div>
+
+
+  
+
+
+
+
+
+
+<footer class="border-top mt-5 pt-5 pb-4 bg-light text-secondary">
+  <div class="container">
+    <div class="row g-4 mb-4">
+      <div class="col-lg-5">
+        <div class="d-flex align-items-center mb-3">
+          <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="32" height="32" class="me-2" style="border-radius: 7px;">
+          <span class="fs-5 fw-bold text-dark">MarkSketch</span>
+        </div>
+        <p class="small text-secondary mb-3 pe-lg-4 lh-base">
+          A pure native local-first Markdown app for macOS, Windows, iPad, iPhone, and Android. Manage plain .md folders with zero lock-in, edit directly in Preview, sketch lectures (.mkink), present 16:9 slides, and record MP4 videos. Start with a 30-day full Premium trial, then choose Basic ($9.99/yr), Pro ($19.99/yr), Premium ($29.99/yr), or Lifetime ($79.99).
+        </p>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#LocalFirst</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#MarkSketch</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#macOS_Windows</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#iPad_iPhone</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Android</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Markdown2</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#LiveAnnotation</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#BuiltInGit</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#BYOK_AI</span>
+          
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-3">
+        <h6 class="fw-bold text-dark mb-3">User Manual</h6>
+        <ul class="list-unstyled small mb-0">
+          
+          <li class="mb-2">
+            <a href="/feature.html" class="text-secondary text-decoration-none">
+              ✨ Core Features Showcase
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/changelog.html" class="text-secondary text-decoration-none">
+              📜 Version History & Changelog (v1.0.4)
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/start/" class="text-secondary text-decoration-none">
+              User Manual (Start · Edit · Master)
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/syntax/" class="text-secondary text-decoration-none">
+              Markdown Syntax (Standard · Markdown2)
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/annotation/" class="text-secondary text-decoration-none">
+              Annotation & Lecture Recording
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/git/" class="text-secondary text-decoration-none">
+              Built-in Visual Git
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/ai/" class="text-secondary text-decoration-none">
+              BYOK AI Writing & Image Studio
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+
+      <div class="col-6 col-lg-4">
+        <h6 class="fw-bold text-dark mb-3">Key Docs & Resources</h6>
+        <ul class="list-unstyled small mb-0">
+          
+          <li class="mb-2">
+            <a href="/start/getting-started/02-layout.html"
+               
+               class="text-secondary text-decoration-none">
+              Menu Structure & 6 Workspace Areas
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/syntax/standard/"
+               
+               class="text-secondary text-decoration-none">
+              ① Standard Markdown Syntax
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/syntax/extended/"
+               
+               class="text-secondary text-decoration-none">
+              ② Extended Markdown2 Syntax
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/start/export/01-export-formats.html"
+               
+               class="text-secondary text-decoration-none">
+              5 Export Formats (PDF · HTML · MD)
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/start/productivity/03-settings-shortcuts.html"
+               
+               class="text-secondary text-decoration-none">
+              Settings · 8 Languages · Shortcuts
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/pricing.html"
+               
+               class="text-secondary text-decoration-none">
+              Pricing & Plans (30-Day Trial · $9.99/yr~)
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/support.html"
+               
+               class="text-secondary text-decoration-none">
+              Support Center (FAQ · Contact)
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/start/getting-started/03-plans-restore.html"
+               
+               class="text-secondary text-decoration-none">
+              Trial, Subscriptions & Restore Purchase
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/terms.html"
+               
+               class="text-secondary text-decoration-none">
+              Terms of Use
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/privacy.html"
+               
+               class="text-secondary text-decoration-none">
+              Privacy Policy
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+    </div>
+
+    <hr class="my-3 text-muted">
+    <div class="row align-items-center small">
+      <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+        <p class="mb-0 text-secondary">
+          Copyright &copy; 2026 <strong>JinyDev</strong>. All Rights Reserved.
+        </p>
+      </div>
+      <div class="col-md-6 text-center text-md-end">
+        <a href="/support.html" class="text-decoration-none text-secondary me-3">Support</a>
+        <a href="/terms.html" class="text-decoration-none text-secondary me-3">Terms of Use</a>
+        <a href="/privacy.html" class="text-decoration-none text-secondary me-3">Privacy Policy</a>
+        <a href="#" class="text-decoration-none text-secondary" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+          Back to top ↑
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-w76AqPfDkMBDXo30jS1Sgez6pr3x5MlQ1ZAGC+nuZB+EYdgRZgiwxhTBTkF7CXvN"
+    crossorigin="anonymous"></script>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+
+    window.addEventListener('load', async function () {
+      mermaid.initialize({ startOnLoad: false });
+      const mermaidCodes = document.querySelectorAll('pre code.language-mermaid');
+      const mermaidDivs = [];
+      mermaidCodes.forEach(codeBlock => {
+        const mermaidDefinition = codeBlock.textContent.trim();
+        const container = codeBlock.closest('div.highlighter-rouge');
+        const mermaidDiv = document.createElement('div');
+        mermaidDiv.className = 'mermaid';
+        mermaidDiv.textContent = mermaidDefinition;
+        if (container) {
+          container.replaceWith(mermaidDiv);
+        } else if (codeBlock.parentElement) {
+          codeBlock.parentElement.replaceWith(mermaidDiv);
+        }
+        mermaidDivs.push(mermaidDiv);
+      });
+      if (mermaidDivs.length > 0) {
+        await mermaid.run({ nodes: mermaidDivs });
+      }
+    });
+  </script>
+  <script src="/assets/js/toc.js"></script>
+  <script src="/assets/js/lang.js"></script>
+</body>
+
+</html>

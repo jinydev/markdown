@@ -5,6 +5,8 @@ title: "MarkSketch — Markdown local, Encre vectorielle, Diapos 16:9 et Studio 
 
 {% include home_hero.html %}
 
+{% include home_whats_new.html %}
+
 {% include home_showcase.html %}
 
 {% include home_features.html %}

@@ -29,7 +29,9 @@
         '/privacy': '/privacy.html',
         '/privacy.html': '/privacy.html',
         '/feature': '/feature.html',
-        '/feature.html': '/feature.html'
+        '/feature.html': '/feature.html',
+        '/changelog': '/changelog.html',
+        '/changelog.html': '/changelog.html'
       };
       var mapped = rootMap[p];
       if (mapped) {
@@ -396,6 +398,11 @@
             <li class="nav-item">
               <a class="nav-link py-2 px-0 px-lg-2 "
                 href="/ai/">AI Studio</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/changelog.html">Changelog</a>
             </li>
             
           </ul>
@@ -953,6 +960,15 @@
           
         </li>
         
+        <li>
+          
+            <a href="/changelog.html"
+              class="bd-links-link d-inline-block rounded ">
+              Version History & Changelog (v1.0.4)
+            </a>
+          
+        </li>
+        
       </ul>
     </li>
   </ul>
@@ -1005,9 +1021,9 @@
 </nav>
 
     <div class="bd-content ps-lg-4">
-      <h1 id="34-rich-copy-smart-paste--cmdclick-links">3.4 Rich Copy, Smart Paste &amp; Cmd+Click Links</h1>
+      <h1 id="34-rich-copy-smart-paste--cloudrelative-markdown-links">3.4 Rich Copy, Smart Paste &amp; Cloud/Relative Markdown Links</h1>
 
-<p>Move content cleanly between MarkSketch, web browsers, email clients, and office suites.</p>
+<p>Move content cleanly between MarkSketch, web browsers, email clients, and office suites — and connect local or cloud <code class="language-plaintext highlighter-rouge">.md</code> notes into an offline personal wiki.</p>
 
 <hr />
 
@@ -1063,18 +1079,28 @@
   
 </figure>
 
-<h2 id="rich-copy-c">Rich Copy (<code class="language-plaintext highlighter-rouge">⌥⌘C</code>)</h2>
-<p>Copies your selected Markdown section as clean formatted rich text (HTML + styled fallback) so pasting into Apple Mail, Microsoft Word, Google Docs, or Slack preserves headings, bold text, lists, and tables accurately.</p>
+<h2 id="1-rich-copy-c">1. Rich Copy (<code class="language-plaintext highlighter-rouge">⌥⌘C</code>)</h2>
+<p>Copies your selected Markdown section (or entire document) as clean formatted rich text (HTML + RTF + plain text) so pasting into Apple Mail, Microsoft Word, Google Docs, or Slack preserves headings, bold text, lists, tables, and <strong>offline MathML equations (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</strong> accurately.</p>
 
-<h2 id="smart-paste-v">Smart Paste (<code class="language-plaintext highlighter-rouge">⇧⌥⌘V</code>)</h2>
-<p>Paste copied web articles, docs, or formatted tables directly into MarkSketch — Smart Paste automatically converts HTML structure into clean, readable Markdown syntax.</p>
+<h2 id="2-smart-paste-v">2. Smart Paste (<code class="language-plaintext highlighter-rouge">⇧⌥⌘V</code>)</h2>
+<p>Paste copied web articles, docs, or formatted tables directly into MarkSketch — Smart Paste automatically converts HTML structure into clean, readable Markdown syntax, wraps selected text with clipboard URLs into <code class="language-plaintext highlighter-rouge">[text](URL)</code>, and saves clipboard images into <code class="language-plaintext highlighter-rouge">./img/</code>.</p>
 
-<h2 id="click-hyperlink--cross-note-navigation"><code class="language-plaintext highlighter-rouge">⌘+Click</code> Hyperlink &amp; Cross-Note Navigation</h2>
-<p>Hold <code class="language-plaintext highlighter-rouge">⌘</code> (or <code class="language-plaintext highlighter-rouge">Ctrl</code> on Windows) and click:</p>
+<h2 id="3-relativesubfolder-md-link-tabs--auto-permission-recovery-v104">3. Relative/Subfolder <code class="language-plaintext highlighter-rouge">.md</code> Link Tabs &amp; Auto Permission Recovery (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</h2>
+
+<p>In <strong>Read-Only mode</strong>, simply click (or tap) any link; while <strong>Editing</strong>, hold <code class="language-plaintext highlighter-rouge">⌘</code> (macOS) or <code class="language-plaintext highlighter-rouge">Ctrl</code> (Windows) and click:</p>
 <ul>
   <li><strong>External URLs (<code class="language-plaintext highlighter-rouge">https://...</code>)</strong>: Opens in your default browser.</li>
   <li><strong>Internal Anchors (<code class="language-plaintext highlighter-rouge">#section-id</code>)</strong>: Scrolls smoothly to the matching heading.</li>
-  <li><strong>Relative Markdown Links (<code class="language-plaintext highlighter-rouge">./chapter2.md</code>)</strong>: Opens the linked local note directly in a new MarkSketch tab.</li>
+  <li><strong>Relative &amp; Subfolder Markdown Links (<code class="language-plaintext highlighter-rouge">./chapter2.md</code>, <code class="language-plaintext highlighter-rouge">./sub/01_plan.md#goals</code>)</strong>: Opens the linked local or cloud note directly in a <strong>new MarkSketch tab</strong>.</li>
+</ul>
+
+<h3 id="automatic-cloud-permission-unicode--encoding-recovery-v104">Automatic Cloud Permission, Unicode &amp; Encoding Recovery (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</h3>
+<ul>
+  <li><strong>iCloud Drive (macOS · iOS · iPadOS)</strong>: Detects <code class="language-plaintext highlighter-rouge">.icloud</code> placeholder files and triggers automatic download before opening; guides one-time parent folder permission when needed.</li>
+  <li><strong>Android SAF (Storage Access Framework)</strong>: If a single file lacks sibling/subfolder read permission, prompts for the parent folder tree grant and automatically retries opening the clicked link.</li>
+  <li><strong>Windows OneDrive (Files On-Demand)</strong>: Automatically retries hydration for cloud-only files so links open reliably.</li>
+  <li><strong>NFC/NFD Unicode Matching</strong>: Resolves Korean/CJK filenames seamlessly across macOS (NFD) and Windows/Android (NFC) cloud sync.</li>
+  <li><strong>Multi-Encoding Auto-Detection</strong>: Decodes <strong>UTF-8, UTF-16, CP949, EUC-KR, and Shift-JIS</strong> files cleanly without garbled text.</li>
 </ul>
 
 <hr />
@@ -1153,6 +1179,12 @@
           <li class="mb-2">
             <a href="/feature.html" class="text-secondary text-decoration-none">
               ✨ Core Features Showcase
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/changelog.html" class="text-secondary text-decoration-none">
+              📜 Version History & Changelog (v1.0.4)
             </a>
           </li>
           

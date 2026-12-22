@@ -5,6 +5,8 @@ title: "MarkSketch — ローカル Markdown・ライブ板書・16:9 発表・M
 
 {% include home_hero.html %}
 
+{% include home_whats_new.html %}
+
 {% include home_showcase.html %}
 
 {% include home_features.html %}

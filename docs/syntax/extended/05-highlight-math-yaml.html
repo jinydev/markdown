@@ -29,7 +29,9 @@
         '/privacy': '/privacy.html',
         '/privacy.html': '/privacy.html',
         '/feature': '/feature.html',
-        '/feature.html': '/feature.html'
+        '/feature.html': '/feature.html',
+        '/changelog': '/changelog.html',
+        '/changelog.html': '/changelog.html'
       };
       var mapped = rootMap[p];
       if (mapped) {
@@ -58,9 +60,9 @@
   </script>
 
   <!-- Begin Jekyll SEO tag v2.9.0 -->
-<title>2.5 Highlight, Math &amp; YAML Frontmatter | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
+<title>2.5 Highlights, Offline LaTeX MathML &amp; YAML | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
 <meta name="generator" content="Jekyll v4.4.1" />
-<meta property="og:title" content="2.5 Highlight, Math &amp; YAML Frontmatter" />
+<meta property="og:title" content="2.5 Highlights, Offline LaTeX MathML &amp; YAML" />
 <meta name="author" content="JinyDev" />
 <meta property="og:locale" content="en" />
 <meta name="description" content="Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android." />
@@ -72,9 +74,9 @@
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://mark.jiny.app/assets/img/marksketch_logo.png" />
-<meta name="twitter:title" content="2.5 Highlight, Math &amp; YAML Frontmatter" />
+<meta name="twitter:title" content="2.5 Highlights, Offline LaTeX MathML &amp; YAML" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"2.5 Highlight, Math &amp; YAML Frontmatter","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/syntax/extended/05-highlight-math-yaml.html"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"2.5 Highlights, Offline LaTeX MathML &amp; YAML","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/syntax/extended/05-highlight-math-yaml.html"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -396,6 +398,11 @@
             <li class="nav-item">
               <a class="nav-link py-2 px-0 px-lg-2 "
                 href="/ai/">AI Studio</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/changelog.html">Changelog</a>
             </li>
             
           </ul>
@@ -738,7 +745,7 @@
       
         
         
-          <li class="breadcrumb-item active" aria-current="page">2.5 Highlight, Math & YAML Frontmatter</li>
+          <li class="breadcrumb-item active" aria-current="page">2.5 Highlights, Offline LaTeX MathML & YAML</li>
         
       
     
@@ -746,24 +753,51 @@
 </nav>
 
     <div class="bd-content ps-lg-4">
-      <h1 id="25-text-highlight-latex-math--yaml-frontmatter">2.5 Text Highlight, LaTeX Math &amp; YAML Frontmatter</h1>
+      <h1 id="25-highlights-zero-cdn-offline-latexmathml--yaml-frontmatter">2.5 Highlights, Zero-CDN Offline LaTeX→MathML &amp; YAML Frontmatter</h1>
 
-<h2 id="inline-text-highlight">Inline Text Highlight</h2>
-<p>Wrap key terms in double equals signs to apply a clean yellow marker highlight:</p>
+<h2 id="1-highlight-text-text">1. Highlight Text (<code class="language-plaintext highlighter-rouge">==text==</code>)</h2>
+<p>Wrap key phrases with <code class="language-plaintext highlighter-rouge">==highlighted text==</code> to render soft editorial yellow highlights (<code class="language-plaintext highlighter-rouge">&lt;mark&gt;</code>).</p>
 
-<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>MarkSketch stores notes as ==100% plain local Markdown== files.
-</code></pre></div></div>
+<h2 id="2-zero-cdn-100-offline-latex--native-mathml-core-v104">2. Zero-CDN 100% Offline LaTeX → Native MathML Core (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</h2>
 
-<h2 id="latex-math-equations">LaTeX Math Equations</h2>
-<p>Write inline math with <code class="language-plaintext highlighter-rouge">$E = mc^2$</code> or display blocks with <code class="language-plaintext highlighter-rouge">$$ ... $$</code>:</p>
+<p>Starting in <strong><code class="language-plaintext highlighter-rouge">v1.0.4</code></strong>, MarkSketch ships a unified <strong>100% offline LaTeX-to-W3C MathML Core engine</strong> across <strong>macOS, iOS/iPadOS, Windows, and Android</strong> — with zero external CDN requests (no KaTeX/MathJax network dependency).</p>
 
-<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>$$
-<span class="se">\i</span>nt_{0}^{<span class="se">\i</span>nfty} e^{-x^2}<span class="se">\,</span>dx = <span class="se">\f</span>rac{<span class="se">\s</span>qrt{<span class="se">\p</span>i}}{2}
+<ul>
+  <li><strong>Instant Offline Rendering</strong>: Works on flights, locked corporate networks, and offline lecture halls via each platform’s native MathML Core layout engine.</li>
+  <li><strong>Preserved Everywhere</strong>: Math renders identically in Preview, Rich Copy (<code class="language-plaintext highlighter-rouge">⌥⌘C</code>), Standalone HTML, Document PDF, and 16:9 Slide Presentations.</li>
+  <li><strong>Underscore &amp; Subscript Safe</strong>: Complex expressions such as <code class="language-plaintext highlighter-rouge">z_{	ext{ling}}^{(t)}</code> or <code class="language-plaintext highlighter-rouge">y_{real,j}</code> are protected from Markdown italic (<code class="language-plaintext highlighter-rouge">_..._</code>) conflicts.</li>
+</ul>
+
+<h3 id="syntax-example--inline---display">Syntax Example (<code class="language-plaintext highlighter-rouge">$...$</code> inline · <code class="language-plaintext highlighter-rouge">$$...$$</code> display)</h3>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Inline energy equation: $E = mc^2$, and policy $<span class="se">\p</span>i_{	heta_t}(y <span class="se">\m</span>id x, z_{	ext{pros}}^{(t)}, <span class="se">\m</span>athcal{B}_t)$.
+
+$$
+<span class="se">\i</span>nt_{0}^{<span class="se">\i</span>nfty} e^{-x^2}<span class="se">\,</span>dx = rac{<span class="se">\s</span>qrt{<span class="se">\p</span>i}}{2}, <span class="se">\q</span>quad
+<span class="se">\h</span>at{<span class="se">\s</span>igma}_{F_0}^{(u)} = <span class="se">\s</span>qrt{rac{1}{N} <span class="se">\s</span>um_{i=1}^{N} (x_i - ar{x})^2}
 $$
 </code></pre></div></div>
 
-<h2 id="yaml-frontmatter-cards">YAML Frontmatter Cards</h2>
+<h3 id="supported-offline-mathml-constructs-v104">Supported Offline MathML Constructs (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</h3>
+
+<p>| Category | Supported LaTeX Commands | Notes |
+| — | — | — |
+| <strong>Fractions &amp; Roots</strong> | `rac{a}{b}<code class="language-plaintext highlighter-rouge">, </code>\dfrac{a}{b}<code class="language-plaintext highlighter-rouge">, </code>\sqrt{x}<code class="language-plaintext highlighter-rouge">, </code>\sqrt[n]{x}<code class="language-plaintext highlighter-rouge"> | Nested fractions &amp; nth roots |
+| **Scripts** | </code>x^2<code class="language-plaintext highlighter-rouge">, </code>x_i<code class="language-plaintext highlighter-rouge">, </code>z_{	ext{ling}}^{(t)}<code class="language-plaintext highlighter-rouge">, </code>A_{i,j}^{k}<code class="language-plaintext highlighter-rouge"> | Combined superscript + subscript (</code>msubsup<code class="language-plaintext highlighter-rouge">) |
+| **Big Operators** | </code>\sum_{i=1}^{n}<code class="language-plaintext highlighter-rouge">, </code>\prod<code class="language-plaintext highlighter-rouge">, </code>\int_{a}^{b}<code class="language-plaintext highlighter-rouge">, </code>\lim_{x 	o 0}<code class="language-plaintext highlighter-rouge"> | Display-mode over/under limits (</code>munderover<code class="language-plaintext highlighter-rouge">) |
+| **Greek &amp; Relations** | </code>lpha<code class="language-plaintext highlighter-rouge">–</code>\omega<code class="language-plaintext highlighter-rouge">, </code>\Gamma<code class="language-plaintext highlighter-rouge">–</code>\Omega<code class="language-plaintext highlighter-rouge">, </code>\infty<code class="language-plaintext highlighter-rouge">, </code>\le<code class="language-plaintext highlighter-rouge">, </code>\ge<code class="language-plaintext highlighter-rouge">, </code>
+eq<code class="language-plaintext highlighter-rouge">, </code>pprox<code class="language-plaintext highlighter-rouge">, </code>\in<code class="language-plaintext highlighter-rouge">, </code>\subset<code class="language-plaintext highlighter-rouge">, </code>	o<code class="language-plaintext highlighter-rouge">, </code>\Rightarrow<code class="language-plaintext highlighter-rouge">, </code>orall<code class="language-plaintext highlighter-rouge">, </code>\exists<code class="language-plaintext highlighter-rouge"> | Full academic symbol coverage |
+| **Fonts &amp; Text** | </code>\mathbb{R}<code class="language-plaintext highlighter-rouge">, </code>\mathcal{D}<code class="language-plaintext highlighter-rouge">, </code>\mathrm{d}<code class="language-plaintext highlighter-rouge">, </code>\mathbf{x}<code class="language-plaintext highlighter-rouge">, </code>	ext{…}<code class="language-plaintext highlighter-rouge"> | Blackboard, calligraphic, bold &amp; multilingual text |
+| **Accents** | </code>\hat{\sigma}<code class="language-plaintext highlighter-rouge">, </code>ar{x}<code class="language-plaintext highlighter-rouge">, </code>ec{v}<code class="language-plaintext highlighter-rouge">, </code>	ilde{y}<code class="language-plaintext highlighter-rouge">, </code>\dot{x}<code class="language-plaintext highlighter-rouge"> | Native </code>mover<code class="language-plaintext highlighter-rouge"> accents |
+| **Matrices &amp; Delimiters** | </code>egin{pmatrix}<code class="language-plaintext highlighter-rouge">, </code>bmatrix<code class="language-plaintext highlighter-rouge">, </code>vmatrix<code class="language-plaintext highlighter-rouge">, </code>cases<code class="language-plaintext highlighter-rouge">, </code>\left( … 
+ight)` | Matrices, piecewise functions &amp; stretchy fences |</p>
+
+<h2 id="3-yaml-frontmatter-cards">3. YAML Frontmatter Cards</h2>
 <p>Add standard YAML metadata (<code class="language-plaintext highlighter-rouge">title</code>, <code class="language-plaintext highlighter-rouge">author</code>, <code class="language-plaintext highlighter-rouge">date</code>, <code class="language-plaintext highlighter-rouge">tags</code>) at the top of a file — MarkSketch renders it as a clean editorial header card while maintaining full compatibility with Jekyll, Hugo, and Obsidian.</p>
+
+<hr />
+
+<p>Next: <a href="/syntax/extended/06-mermaid-youtube.html">2.6 Offline Mermaid Diagrams &amp; YouTube Embeds →</a></p>
 
     </div>
 
@@ -837,6 +871,12 @@ $$
           <li class="mb-2">
             <a href="/feature.html" class="text-secondary text-decoration-none">
               ✨ Core Features Showcase
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/changelog.html" class="text-secondary text-decoration-none">
+              📜 Version History & Changelog (v1.0.4)
             </a>
           </li>
           

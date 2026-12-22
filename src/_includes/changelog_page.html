@@ -1,0 +1,298 @@
+{% assign decoded_url = page.url | url_decode %}
+{% assign first_seg = decoded_url | split: '/' | slice: 1 | first %}
+{% assign site_lang = "en" %}
+{% if first_seg == "ko" or first_seg == "jp" or first_seg == "fr" or first_seg == "de" or first_seg == "es" or first_seg == "zh" %}
+  {% assign site_lang = first_seg %}
+{% endif %}
+{% assign cl_key = "changelog_" | append: site_lang %}
+{% assign cl = site.data[cl_key] %}
+
+<style>
+.ms-cl-hero {
+  background: linear-gradient(135deg, #0b1120 0%, #172554 48%, #28286b 100%);
+  color: #f8fafc;
+  padding: 4.25rem 1.5rem 3.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.ms-cl-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 82% 22%, rgba(251, 191, 36, 0.15) 0%, transparent 42%),
+    radial-gradient(circle at 14% 84%, rgba(99, 102, 241, 0.22) 0%, transparent 45%);
+  pointer-events: none;
+}
+.ms-cl-hero .container { position: relative; z-index: 1; }
+.ms-cl-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(251, 191, 36, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #fcd34d;
+  padding: 0.34rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.ms-cl-h1 {
+  font-size: clamp(1.9rem, 3.8vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+.ms-cl-lead {
+  font-size: 1.06rem;
+  color: #cbd5e1;
+  line-height: 1.7;
+  max-width: 780px;
+}
+.ms-cl-jumpbar {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid #e2e8f0;
+  position: sticky;
+  top: 56px;
+  z-index: 20;
+}
+.ms-cl-jump-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #334155;
+  text-decoration: none;
+  padding: 0.38rem 0.88rem;
+  border-radius: 999px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+.ms-cl-jump-pill:hover,
+.ms-cl-jump-pill.is-latest {
+  background: #1e293b;
+  color: #ffffff;
+  border-color: #1e293b;
+}
+.ms-cl-jump-pill.is-latest:hover {
+  background: #3730a3;
+  border-color: #3730a3;
+}
+.ms-cl-body {
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 18%, #f8fafc 100%);
+  padding: 3.25rem 0 4.5rem;
+}
+.ms-release-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.25rem;
+  padding: 2rem;
+  margin-bottom: 2.25rem;
+  box-shadow: 0 16px 36px -24px rgba(15, 23, 42, 0.22);
+  scroll-margin-top: 120px;
+}
+.ms-release-card.is-latest {
+  border: 1.5px solid #6366f1;
+  box-shadow: 0 22px 44px -22px rgba(67, 56, 202, 0.28);
+}
+.ms-ver-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.92rem;
+  font-weight: 800;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: #1e293b;
+  color: #ffffff;
+}
+.ms-release-card.is-latest .ms-ver-badge {
+  background: linear-gradient(135deg, #4f46e5 0%, #28286b 100%);
+}
+.ms-latest-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.22rem 0.62rem;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b55;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.ms-release-summary {
+  background: #f8fafc;
+  border-left: 4px solid #6366f1;
+  border-radius: 0 0.75rem 0.75rem 0;
+  padding: 0.95rem 1.15rem;
+  color: #334155;
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+.ms-group-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.24rem 0.72rem;
+  border-radius: 999px;
+  margin-bottom: 0.95rem;
+}
+.ms-group-new { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+.ms-group-improved { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+.ms-group-fixed { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+.ms-change-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 0.9rem;
+  padding: 1rem 1.15rem;
+  background: #ffffff;
+  margin-bottom: 0.8rem;
+}
+.ms-change-item:last-child { margin-bottom: 0; }
+.ms-plat-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+.ms-plat-badge.is-all {
+  background: #eef2ff;
+  color: #3730a3;
+  border-color: #c7d2fe;
+}
+.ms-cl-stat {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 0.9rem;
+  padding: 0.85rem 1rem;
+}
+</style>
+
+<section class="ms-cl-hero">
+  <div class="container">
+    <div class="text-center mx-auto" style="max-width: 860px;">
+      <div class="ms-cl-kicker mb-3">{{ cl.hero.kicker }}</div>
+      <h1 class="ms-cl-h1 mb-3">{{ cl.hero.title }}</h1>
+      <p class="ms-cl-lead mx-auto mb-4">{{ cl.hero.subtitle }}</p>
+      <div class="d-flex flex-wrap justify-content-center gap-3 mb-4">
+        <a href="{{ cl.hero.primary_url | relative_url }}" class="btn btn-warning fw-bold rounded-pill px-4 py-2 text-dark">
+          {{ cl.hero.primary_text }}
+        </a>
+        <a href="{{ cl.hero.secondary_url | relative_url }}" class="btn btn-outline-light rounded-pill px-4 py-2 fw-semibold">
+          {{ cl.hero.secondary_text }}
+        </a>
+      </div>
+      <div class="row g-2 g-md-3 text-center mt-2">
+        {% for stat in cl.hero.stats %}
+        <div class="col-6 col-md-3">
+          <div class="ms-cl-stat">
+            <div class="fw-bold fs-5" style="color: #fcd34d;">{{ stat.val }}</div>
+            <div class="small text-white-50">{{ stat.label }}</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="ms-cl-jumpbar py-2" aria-label="Version jump navigation">
+  <div class="container">
+    <div class="d-flex gap-2 overflow-auto py-1 align-items-center justify-content-lg-center">
+      {% for rel in cl.releases %}
+      <a href="#{{ rel.anchor }}" class="ms-cl-jump-pill{% if rel.latest %} is-latest{% endif %}">
+        <span>{{ rel.version }}</span>
+        {% if rel.latest %}<span class="badge bg-warning text-dark rounded-pill" style="font-size: 0.65rem;">{{ cl.ui.latest_badge }}</span>{% endif %}
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</nav>
+
+<section class="ms-cl-body">
+  <div class="container" style="max-width: 980px;">
+    {% for rel in cl.releases %}
+    <article id="{{ rel.anchor }}" class="ms-release-card{% if rel.latest %} is-latest{% endif %}">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <span class="ms-ver-badge">{{ rel.version }}</span>
+          {% if rel.latest %}
+          <span class="ms-latest-pill">{{ cl.ui.latest_badge }}</span>
+          {% endif %}
+          <span class="small text-muted fw-semibold">{{ rel.date }}</span>
+        </div>
+        <div class="d-flex flex-wrap gap-1">
+          {% for plat in rel.platforms %}
+          <span class="ms-plat-badge{% if forloop.first and rel.platforms.size == 1 %} is-all{% endif %}">{{ plat }}</span>
+          {% endfor %}
+        </div>
+      </div>
+
+      <h2 class="h4 fw-bold text-dark mb-3">{{ rel.title }}</h2>
+      <div class="ms-release-summary mb-4">{{ rel.summary }}</div>
+
+      {% for grp in rel.groups %}
+      <div class="mb-4">
+        <div class="ms-group-title ms-group-{{ grp.kind }}">
+          <span>{{ grp.icon }}</span>
+          <span>{{ grp.label }}</span>
+        </div>
+        <div>
+          {% for entry in grp.entries %}
+          <div class="ms-change-item">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+              <h3 class="h6 fw-bold text-dark mb-0">{{ entry.title }}</h3>
+              {% if entry.platforms %}
+              <div class="d-flex flex-wrap gap-1">
+                {% for p in entry.platforms %}
+                <span class="ms-plat-badge{% if p contains 'All' or p contains '전 플랫폼' or p contains '全' or p contains 'Alle' or p contains 'Toutes' or p contains 'Todas' %} is-all{% endif %}">{{ p }}</span>
+                {% endfor %}
+              </div>
+              {% endif %}
+            </div>
+            <p class="small text-secondary lh-base mb-0">{{ entry.desc }}</p>
+            {% if entry.manual_url %}
+            <div class="mt-2">
+              <a href="{{ entry.manual_url | relative_url }}" class="small fw-semibold text-decoration-none">
+                {{ entry.manual_text }}
+              </a>
+            </div>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </article>
+    {% endfor %}
+
+    <div class="text-center mt-4 pt-3">
+      <div class="p-4 rounded-4 border bg-white shadow-sm">
+        <h3 class="h5 fw-bold text-dark mb-2">{{ cl.cta.title }}</h3>
+        <p class="small text-secondary mb-3">{{ cl.cta.subtitle }}</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+          <a href="{{ cl.cta.manual_url | relative_url }}" class="btn btn-primary rounded-pill px-4 fw-semibold">
+            {{ cl.cta.manual_text }}
+          </a>
+          <a href="{{ cl.cta.feature_url | relative_url }}" class="btn btn-outline-secondary rounded-pill px-4 fw-semibold">
+            {{ cl.cta.feature_text }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

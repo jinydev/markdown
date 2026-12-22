@@ -5,6 +5,8 @@ title: "MarkSketch — 本地 Markdown · 实时批注 · 16:9 演示 · 分页 
 
 {% include home_hero.html %}
 
+{% include home_whats_new.html %}
+
 {% include home_showcase.html %}
 
 {% include home_features.html %}
