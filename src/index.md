@@ -5,7 +5,6 @@ title: "MarkSketch — Local Markdown, Live Ink Annotation, 16:9 Slides & MP4 Le
 
 {% include home_hero.html %}
 
-{% include home_whats_new.html %}
 
 {% include home_showcase.html %}
 

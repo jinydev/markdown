@@ -410,77 +410,7 @@ title: "MarkSketch 핵심 주요 기능 — 마크다운 작성 · 판서 · 슬
 <!-- =======================================================================
      NEW IN v1.0.4: LATEST HIGHLIGHTS BAND
      ======================================================================= -->
-<section id="whats-new-v104" class="ms-band-ivory">
-  <div class="container">
-    <div class="row align-items-end justify-content-between g-3 mb-4">
-      <div class="col-lg-8">
-        <span class="ms-eyebrow" style="background: #fef3c7; color: #92400e;">✨ NEW IN v1.0.4 · 전 4대 플랫폼 통합 개선</span>
-        <h2 class="ms-sec-title mb-2">
-          더 강력해진 v1.0.4 핵심 업그레이드
-        </h2>
-        <p class="ms-sec-sub mb-0">
-          외부 CDN 없이 100% 오프라인으로 동작하는 네이티브 MathML 수식 엔진, 멀티 탭 생산성 혁신, 클라우드 상대경로 링크 자동 복구까지 실무·연구 워크플로우를 대폭 고도화했습니다.
-        </p>
-      </div>
-      <div class="col-lg-4 text-lg-end">
-        <a href="{{ '/ko/changelog.html' | relative_url }}" class="btn btn-dark rounded-pill px-4 py-2 fw-bold">
-          전체 버전 히스토리 보기 →
-        </a>
-      </div>
-    </div>
-
-    <div class="row g-4">
-      <div class="col-md-6 col-lg-3">
-        <div class="ms-card d-flex flex-column">
-          <div class="fs-3 mb-2">∑</div>
-          <h3 class="h6 fw-bold text-dark mb-2">Zero-CDN 오프라인 MathML 수식</h3>
-          <p class="small text-secondary flex-grow-1 mb-3">
-            인터넷 없이 <code>$...$</code> · <code>$$...$$</code> LaTeX 수식을 브라우저 네이티브 W3C MathML Core로 즉시 렌더링합니다. 분수·제곱근·행렬·<code>\mathbb</code>/<code>\mathcal</code>를 지원하며 서식 복사·HTML/PDF·16:9 슬라이드에서도 그대로 유지됩니다.
-          </p>
-          <a href="{{ '/ko/syntax/extended/05-형광펜-수식-Frontmatter-호환.html' | relative_url }}" class="small fw-semibold text-decoration-none">
-            2.5 오프라인 수식 매뉴얼 →
-          </a>
-        </div>
-      </div>
-      <div class="col-md-6 col-lg-3">
-        <div class="ms-card d-flex flex-column">
-          <div class="fs-3 mb-2">🗂️</div>
-          <h3 class="h6 fw-bold text-dark mb-2">읽기 모드 '+' 새 탭 · 드래그 순서 변경</h3>
-          <p class="small text-secondary flex-grow-1 mb-3">
-            읽기 전용 상태에서도 상단 <code>+</code> 버튼으로 즉시 편집 가능한 새 문서 탭을 생성하며 iPhone/iPad 탭 바가 상시 표시됩니다. 드래그 앤 드롭 탭 순서 변경과 <code>⌘/Ctrl+←/→</code> · <code>↑/↓</code> 키보드 탐색을 전 플랫폼에 통합했습니다.
-          </p>
-          <a href="{{ '/ko/start/workspace/02-멀티탭-최근기록-빠른열기.html' | relative_url }}" class="small fw-semibold text-decoration-none">
-            2.2 멀티 탭 · 단축키 매뉴얼 →
-          </a>
-        </div>
-      </div>
-      <div class="col-md-6 col-lg-3">
-        <div class="ms-card d-flex flex-column">
-          <div class="fs-3 mb-2">🔗</div>
-          <h3 class="h6 fw-bold text-dark mb-2">클라우드 상대 링크 · 권한/인코딩 복구</h3>
-          <p class="small text-secondary flex-grow-1 mb-3">
-            상대/하위 폴더 <code>.md</code> 링크를 새 탭으로 즉시 열고, iCloud(<code>.icloud</code>) 자동 다운로드·Android SAF 재요청·OneDrive 재시도·한글 <strong>NFC/NFD 매칭</strong> 및 CP949/EUC-KR/UTF-16 자동 디코딩을 지원합니다.
-          </p>
-          <a href="{{ '/ko/start/editing/04-서식복사-및-스마트붙여넣기.html' | relative_url }}" class="small fw-semibold text-decoration-none">
-            3.4 링크 · 인코딩 매뉴얼 →
-          </a>
-        </div>
-      </div>
-      <div class="col-md-6 col-lg-3">
-        <div class="ms-card d-flex flex-column">
-          <div class="fs-3 mb-2">🖍️</div>
-          <h3 class="h6 fw-bold text-dark mb-2">확장 여백 판서 · 칠판 · 무료 음성 입력</h3>
-          <p class="small text-secondary flex-grow-1 mb-3">
-            좌우 확장 여백 판서와 Apple Pencil·Surface Pen·S-Pen / 손가락 스크롤 분리, 칠판/화이트보드 모드, OS 내장 무료 음성 받아쓰기, 표준 <code>![](YouTube URL)</code> 임베드를 제공합니다.
-          </p>
-          <a href="{{ '/ko/annotation/' | relative_url }}" class="small fw-semibold text-decoration-none">
-            특화 판서 · 발표 매뉴얼 →
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+{% include home_whats_new.html %}
 
 <section id="why-different" class="ms-band-white">
   <div class="container">

@@ -5,7 +5,6 @@ title: "MarkSketch — 마크다운 작성 · 라이브 판서 · 16:9 슬라이
 
 {% include home_hero.html %}
 
-{% include home_whats_new.html %}
 
 {% include home_showcase.html %}
 

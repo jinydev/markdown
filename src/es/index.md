@@ -5,7 +5,6 @@ title: "MarkSketch — Markdown local, Tinta vectorial, Diapositivas 16:9 y Estu
 
 {% include home_hero.html %}
 
-{% include home_whats_new.html %}
 
 {% include home_showcase.html %}
 

@@ -66,6 +66,7 @@ title: "MarkSketch 主な機能 — Markdown 執筆・板書・16:9 スライド
 
 <nav class="ms-jump-bar py-2" aria-label="機能セクション">
   <div class="container d-flex gap-2 overflow-auto">
+    <a href="#whats-new-v104" class="ms-jump-pill" style="background: #fef3c7; color: #92400e; border-color: #f59e0b55;">✨ v1.0.4 新機能</a>
     <a href="#preview-edit" class="ms-jump-pill">✍️ Preview 直接編集</a>
     <a href="#ink-annotation" class="ms-jump-pill">🖍️ ベクター板書</a>
     <a href="#slide-studio" class="ms-jump-pill">🎬 16:9 スライド &amp; MP4</a>
@@ -75,6 +76,8 @@ title: "MarkSketch 主な機能 — Markdown 執筆・板書・16:9 スライド
     <a href="#local-ecosystem" class="ms-jump-pill">🌐 ローカル優先 &amp; Git</a>
   </div>
 </nav>
+
+{% include home_whats_new.html %}
 
 <section id="preview-edit" class="ms-band-white">
   <div class="container">

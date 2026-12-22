@@ -176,75 +176,7 @@ title: "MarkSketch Features — Write Markdown, Sketch Live, Present 16:9 Slides
 
 <!-- 2. DIRECT PREVIEW & SPLIT SYNC -->
 <!-- 1. NEW IN v1.0.4 HIGHLIGHTS -->
-<section id="whats-new-v104" class="ms-band-ivory">
-  <div class="container">
-    <div class="row align-items-end justify-content-between g-3 mb-4">
-      <div class="col-lg-8">
-        <span class="ms-eyebrow" style="background: #fef3c7; color: #92400e;">✨ NEW IN v1.0.4 · ALL 4 PLATFORMS</span>
-        <h2 class="ms-sec-title mb-2">Major Upgrades in MarkSketch v1.0.4</h2>
-        <p class="ms-sec-sub mb-0">
-          Zero-CDN 100% offline LaTeX → native MathML Core equations, reading-mode '+' instant draft tabs, drag-and-drop tab reordering, universal hardware keyboard navigation, and resilient cloud relative links.
-        </p>
-      </div>
-      <div class="col-lg-4 text-lg-end">
-        <a href="{{ '/changelog.html' | relative_url }}" class="btn btn-dark rounded-pill px-4 py-2 fw-bold">
-          View Full Version History →
-        </a>
-      </div>
-    </div>
-
-    <div class="row g-4">
-      <div class="col-md-6 col-lg-3">
-        <div class="ms-card d-flex flex-column">
-          <div class="fs-3 mb-2">∑</div>
-          <h3 class="h6 fw-bold text-dark mb-2">Zero-CDN Offline MathML Core</h3>
-          <p class="small text-secondary flex-grow-1 mb-3">
-            Renders <code>$...$</code> and <code>$$...$$</code> LaTeX natively offline across macOS, iOS, Windows, and Android — supporting fractions, roots, matrices, and <code>\mathbb</code>/<code>\mathcal</code>, preserved in Rich Copy, exports, and 16:9 slides.
-          </p>
-          <a href="{{ '/syntax/extended/05-highlight-math-yaml.html' | relative_url }}" class="small fw-semibold text-decoration-none">
-            2.5 Offline MathML Manual →
-          </a>
-        </div>
-      </div>
-      <div class="col-md-6 col-lg-3">
-        <div class="ms-card d-flex flex-column">
-          <div class="fs-3 mb-2">🗂️</div>
-          <h3 class="h6 fw-bold text-dark mb-2">'+' Instant Tab &amp; Drag Reorder</h3>
-          <p class="small text-secondary flex-grow-1 mb-3">
-            Tap <code>+</code> from read-only mode to create a fresh unlocked draft tab, with an always-visible iPhone/iPad tab bar, drag-and-drop tab reordering, and unified <code>⌘/Ctrl+←/→</code> &amp; <code>↑/↓</code> keyboard navigation.
-          </p>
-          <a href="{{ '/start/workspace/02-multitab-quickopen.html' | relative_url }}" class="small fw-semibold text-decoration-none">
-            2.2 Multi-Tab &amp; Shortcuts →
-          </a>
-        </div>
-      </div>
-      <div class="col-md-6 col-lg-3">
-        <div class="ms-card d-flex flex-column">
-          <div class="fs-3 mb-2">🔗</div>
-          <h3 class="h6 fw-bold text-dark mb-2">Cloud Links &amp; Auto Recovery</h3>
-          <p class="small text-secondary flex-grow-1 mb-3">
-            Open relative/subfolder <code>.md</code> links in new tabs with automatic iCloud <code>.icloud</code> download, Android SAF tree grant retry, OneDrive retry, NFC/NFD matching, and multi-encoding auto-decoding.
-          </p>
-          <a href="{{ '/start/editing/04-rich-copy-links.html' | relative_url }}" class="small fw-semibold text-decoration-none">
-            3.4 Links &amp; Recovery →
-          </a>
-        </div>
-      </div>
-      <div class="col-md-6 col-lg-3">
-        <div class="ms-card d-flex flex-column">
-          <div class="fs-3 mb-2">🖍️</div>
-          <h3 class="h6 fw-bold text-dark mb-2">Margin Ink · Chalkboard · Voice</h3>
-          <p class="small text-secondary flex-grow-1 mb-3">
-            Sketch in expanded margins with crisp stylus/finger separation (Apple Pencil, Surface Pen, S-Pen), instant Chalkboard mode, free OS voice dictation, and standard <code>![](YouTube URL)</code> embeds.
-          </p>
-          <a href="{{ '/annotation/' | relative_url }}" class="small fw-semibold text-decoration-none">
-            Ink &amp; Slide Studio →
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+{% include home_whats_new.html %}
 
 <section id="preview-edit" class="ms-band-white">
   <div class="container">
