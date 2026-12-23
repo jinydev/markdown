@@ -15,9 +15,26 @@
       <p class="text-secondary mx-auto mb-0" style="max-width: 680px;">{{ dl.subtitle }}</p>
     </div>
 
+    <div class="mb-2 d-flex align-items-center justify-content-between flex-wrap gap-2">
+      <span class="small fw-bold text-uppercase" style="color: #334155; letter-spacing: 0.04em;">
+        {% if site_lang == "ko" %}방법 1 · 공식 앱 스토어 (Apple · Microsoft · Google){% else %}Option 1 · Official App Stores (Apple · Microsoft · Google){% endif %}
+      </span>
+      <span class="small text-muted">
+        {% if site_lang == "ko" %}판매 승인 완료 시 버튼 클릭으로 공식 스토어 페이지 바로 이동{% else %}Links open each official store page directly once approved{% endif %}
+      </span>
+    </div>
+
     {% include store_badges.html %}
 
-    <div class="row g-3 mt-3 text-center small text-secondary">
+    <div class="mt-4 mb-1 d-flex align-items-center justify-content-between flex-wrap gap-2">
+      <span class="small fw-bold text-uppercase" style="color: #1e40af; letter-spacing: 0.04em;">
+        {% if site_lang == "ko" %}방법 2 · 직접 다운로드 &amp; 1회 영구 라이선스 구매 (Windows Standalone · Polar){% else %}Option 2 · Direct Download &amp; One-Time License Purchase (Windows Standalone · Polar){% endif %}
+      </span>
+    </div>
+
+    {% include standalone_download.html %}
+
+    <div class="row g-3 mt-4 text-center small text-secondary">
       {% for n in dl.notes %}
       <div class="col-md-4">
         <strong class="text-dark">{{ n.title }}</strong><br>

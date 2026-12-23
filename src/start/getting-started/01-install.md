@@ -3,11 +3,24 @@ layout: docs
 title: "1.1 Install & First Launch (5 Platforms)"
 ---
 
-# 1.1 Install & First Launch (5 Platforms)
+# 1.1 Install & First Launch (App Stores & Direct Purchase)
 
-MarkSketch is distributed exclusively as a signed, pure native application through each operating system's official app store. No extra runtimes or manual updaters are needed.
+MarkSketch is available through **two installation and purchasing options**—both deliver **100% identical native features**, differing only in how licenses and updates are managed:
 
+1. **Official App Stores** (**Apple App Store · Microsoft Store · Google Play**): Once approved, clicking each store badge below takes you straight to the official store page for automatic updates and in-app subscription or lifetime purchase.
+2. **Direct Download & One-Time Purchase (Windows Standalone + Polar MoR)**: Download the Windows installer wizard (`x64` / `ARM64`) directly below. **Subscriptions are not available on Direct Download installs**—this edition is strictly a **one-time lifetime purchase (`$79.99`)** unlocked permanently with a Polar.sh license key after your 30-day free trial.
+
+### Option 1 · Official App Stores
 {% include store_badges.html local_anchor=true %}
+
+### Option 2 · Direct Download & Polar One-Time License (Windows Standalone) {#install-direct}
+{% include standalone_download.html %}
+
+#### How to Install & Activate with Polar (Windows Standalone)
+1. **Download & Run the Setup Wizard**: Choose [`MarkSketch_Setup_1.0.4_x64.exe`]({{ '/downloads/windows/MarkSketch_Setup_1.0.4_x64.exe' | relative_url }}) (`51.2 MB`, Intel/AMD) or [`MarkSketch_Setup_1.0.4_ARM64.exe`]({{ '/downloads/windows/MarkSketch_Setup_1.0.4_ARM64.exe' | relative_url }}) (`47.0 MB`, Surface Pro 11 / Snapdragon / Parallels). The 8-language wizard installs into `JinyDev\MarkSketch`, registers `.md` file associations, and includes built-in Update / Uninstall maintenance mode.
+2. **Try Free for 30 Days**: Launch MarkSketch immediately for a 30-day unrestricted Premium trial—no credit card required.
+3. **Purchase a Lifetime License via Polar.sh (MoR)**: Click **Buy Lifetime Key via Polar** above (or inside MarkSketch's License dialog). Polar handles global card payments and VAT/GST compliance as Merchant of Record and emails your license key immediately.
+4. **Activate & Transfer Anytime**: Click the top-right license badge in MarkSketch, paste your Polar key (or an offline `MSK1-...` beta/direct key), and click **Activate Key**. Moving to a new PC? Click **Deactivate on This PC** (or use the Polar Customer Portal) to release your slot cleanly.
 
 ---
 

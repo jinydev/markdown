@@ -1,0 +1,179 @@
+{% assign decoded_url = page.url | url_decode %}
+{% assign first_seg = decoded_url | split: '/' | slice: 1 | first %}
+{% assign site_lang = "en" %}
+{% if first_seg == "ko" or first_seg == "jp" or first_seg == "fr" or first_seg == "de" or first_seg == "es" or first_seg == "zh" %}
+  {% assign site_lang = first_seg %}
+{% endif %}
+{% assign sd = site.data.stores.standalone %}
+{% assign has_polar = false %}
+{% if sd.polar_checkout_url and sd.polar_checkout_url != "" %}
+  {% assign has_polar = true %}
+{% endif %}
+
+<style>
+.mq-direct-box {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 1.5rem 1.6rem;
+  box-shadow: 0 10px 26px -18px rgba(15, 23, 42, 0.25);
+}
+.mq-direct-dl-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.15rem;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  color: #0f172a !important;
+  text-decoration: none !important;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+.mq-direct-dl-btn:hover {
+  transform: translateY(-2px);
+  background: #eff6ff;
+  border-color: #2563eb;
+  color: #0f172a !important;
+}
+.mq-polar-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.35rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #2563eb 0%, #4338ca 100%);
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none !important;
+  box-shadow: 0 10px 22px -10px rgba(37, 99, 235, 0.55);
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+.mq-polar-cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  color: #ffffff !important;
+}
+.mq-direct-step {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  height: 100%;
+  font-size: 0.84rem;
+  color: #475569;
+  line-height: 1.55;
+}
+</style>
+
+<div id="direct-purchase" class="mq-direct-box mt-4" style="scroll-margin-top: 84px;">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <div>
+      <span class="badge rounded-pill mb-1" style="background: #dbeafe; color: #1e40af; font-weight: 700;">
+        {% if site_lang == "ko" %}직접 다운로드 · 1회성 구매 영구 버전 전용 (구독제 미적용 · v{{ sd.version }}){% else %}DIRECT DOWNLOAD · ONE-TIME LIFETIME ONLY (NO SUBSCRIPTION · v{{ sd.version }}){% endif %}
+      </span>
+      <h3 class="h5 fw-bold text-dark mb-1">
+        {% if site_lang == "ko" %}
+          Windows 독립 설치 파일 다운로드 &amp; Polar 1회 영구 라이선스 구매
+        {% else %}
+          Windows Standalone Installer &amp; One-Time Lifetime License via Polar
+        {% endif %}
+      </h3>
+      <p class="small text-secondary mb-0">
+        {% if site_lang == "ko" %}
+          앱 스토어와 <strong>100% 동일한 모든 Premium 기능</strong>을 제공합니다.
+          <strong>직접 다운로드 설치 방식에는 월·연 구독제가 적용되지 않으며, 30일 무료 체험 후 1회성 구매({{ sd.price }}) 영구 시리얼 키로 평생 소유</strong>하는 전용 버전입니다.
+          (구독제를 원하시면 위 공식 앱 스토어 버전을 이용해 주세요.)
+        {% else %}
+          Includes <strong>100% identical Premium features</strong> as the Store edition.
+          <strong>Direct Download installers do not support monthly/annual subscriptions—this edition is strictly a one-time {{ sd.price }} lifetime purchase</strong> (after your 30-day free trial). For subscription tiers, use an official App Store above.
+        {% endif %}
+      </p>
+    </div>
+
+    <div>
+      {% if has_polar %}
+        <a href="{{ sd.polar_checkout_url }}" target="_blank" rel="noopener" class="mq-polar-cta">
+          {% if site_lang == "ko" %}🔑 Polar에서 평생 라이선스 구매 ({{ sd.price }}){% else %}🔑 Buy Lifetime Key via Polar ({{ sd.price }}){% endif %}
+        </a>
+      {% else %}
+        <a href="{% if site_lang == 'ko' %}{{ '/ko/start/01-설치-및-화면구성.html#install-direct' | relative_url }}{% else %}{{ '/start/getting-started/01-install.html#install-direct' | relative_url }}{% endif %}" class="mq-polar-cta">
+          {% if site_lang == "ko" %}🔑 Polar 직접 구매 · 인증 가이드 ({{ sd.price }}){% else %}🔑 Polar Direct Purchase Guide ({{ sd.price }}){% endif %}
+        </a>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- 실제 설치 마법사(.exe) 직접 다운로드 버튼 -->
+  <div class="row g-3 mb-3">
+    <div class="col-md-6">
+      <a href="{{ sd.win_x64_url | relative_url }}" download="{{ sd.win_x64_filename }}" class="mq-direct-dl-btn">
+        <div>
+          <div class="fw-bold text-dark" style="font-size: 0.95rem;">
+            ⬇️ {% if site_lang == "ko" %}Windows x64 설치 마법사{% else %}Windows x64 Installer{% endif %}
+          </div>
+          <div class="small text-secondary">
+            <code>{{ sd.win_x64_filename }}</code> · {% if site_lang == "ko" %}일반 Intel / AMD PC{% else %}Standard Intel / AMD PC{% endif %}
+          </div>
+        </div>
+        <span class="badge text-bg-dark rounded-pill">{{ sd.win_x64_size }}</span>
+      </a>
+    </div>
+    <div class="col-md-6">
+      <a href="{{ sd.win_arm64_url | relative_url }}" download="{{ sd.win_arm64_filename }}" class="mq-direct-dl-btn">
+        <div>
+          <div class="fw-bold text-dark" style="font-size: 0.95rem;">
+            ⬇️ {% if site_lang == "ko" %}Windows ARM64 설치 마법사{% else %}Windows ARM64 Installer{% endif %}
+          </div>
+          <div class="small text-secondary">
+            <code>{{ sd.win_arm64_filename }}</code> · {% if site_lang == "ko" %}Surface Pro 11 · Snapdragon · 패러렐즈{% else %}Surface Pro 11 · Snapdragon · Parallels{% endif %}
+          </div>
+        </div>
+        <span class="badge text-bg-secondary rounded-pill">{{ sd.win_arm64_size }}</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Polar 구매 및 시리얼 키 활성화 3단계 요약 -->
+  <div class="row g-2">
+    <div class="col-md-4">
+      <div class="mq-direct-step">
+        <strong class="text-dark d-block mb-1">
+          {% if site_lang == "ko" %}1. 설치 마법사 다운로드 및 설치{% else %}1. Download &amp; Install Wizard{% endif %}
+        </strong>
+        {% if site_lang == "ko" %}
+          위 <code>Setup.exe</code>를 실행해 8개 국어 마법사로 간편 설치(<code>JinyDev\MarkSketch</code>)합니다. 설치 즉시 30일 전 기능 무료 체험이 시작됩니다.
+        {% else %}
+          Run <code>Setup.exe</code> (8-language installer with <code>.md</code> association &amp; built-in uninstaller). Enjoy a 30-day full free trial immediately.
+        {% endif %}
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="mq-direct-step">
+        <strong class="text-dark d-block mb-1">
+          {% if site_lang == "ko" %}2. Polar(MoR) 1회 라이선스 구매{% else %}2. Buy One-Time Key via Polar{% endif %}
+        </strong>
+        {% if site_lang == "ko" %}
+          글로벌 MoR 결제 플랫폼 <strong>Polar.sh</strong>에서 카드 결제(한국/해외 부가세 자동 처리) 완료 즉시 이메일로 시리얼 키가 자동 발송됩니다.
+        {% else %}
+          Checkout securely through <strong>Polar.sh (MoR)</strong> with automatic tax/VAT invoicing. Your personal license key arrives by email immediately.
+        {% endif %}
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="mq-direct-step">
+        <strong class="text-dark d-block mb-1">
+          {% if site_lang == "ko" %}3. 시리얼 키 입력 → 영구 활성화{% else %}3. Enter Key → Unlocked Forever{% endif %}
+        </strong>
+        {% if site_lang == "ko" %}
+          앱 우측 상단 배지 → <strong>시리얼 키 활성화</strong>에 Polar 키(또는 오프라인 베타/지인 키 <code>MSK1-...</code>)를 붙여넣으면 모든 Premium 기능이 영구 해제됩니다.
+        {% else %}
+          Click the license badge in MarkSketch and paste your Polar key (or offline <code>MSK1-...</code> key) to unlock all Premium features permanently.
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>

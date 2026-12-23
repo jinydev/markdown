@@ -1,0 +1,1631 @@
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="zh-Hans">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="/assets/img/marksketch_icon.png">
+
+  <script>
+    (function () {
+      var p = window.location.pathname;
+      var rootMap = {
+        '/': '/',
+        '/index.html': '/',
+        '/pricing': '/pricing.html',
+        '/pricing.html': '/pricing.html',
+        '/download': '/download.html',
+        '/download.html': '/download.html',
+        '/support': '/support.html',
+        '/support.html': '/support.html',
+        '/terms': '/terms.html',
+        '/terms.html': '/terms.html',
+        '/privacy': '/privacy.html',
+        '/privacy.html': '/privacy.html',
+        '/feature': '/feature.html',
+        '/feature.html': '/feature.html',
+        '/changelog': '/changelog.html',
+        '/changelog.html': '/changelog.html'
+      };
+      var mapped = rootMap[p];
+      if (mapped) {
+        var saved = null;
+        try { saved = window.localStorage.getItem('marksketch_lang'); } catch (e) {}
+        var prefixes = { ko: '/ko', jp: '/jp', ja: '/jp', fr: '/fr', de: '/de', es: '/es', zh: '/zh' };
+        if (saved && prefixes[saved]) {
+          window.location.replace(prefixes[saved] + mapped);
+          return;
+        }
+        if (!saved) {
+          var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+          for (var i = 0; i < langs.length; i++) {
+            var lc = String(langs[i] || '').toLowerCase();
+            if (lc.indexOf('ko') === 0) { window.location.replace('/ko' + mapped); return; }
+            if (lc.indexOf('ja') === 0) { window.location.replace('/jp' + mapped); return; }
+            if (lc.indexOf('fr') === 0) { window.location.replace('/fr' + mapped); return; }
+            if (lc.indexOf('de') === 0) { window.location.replace('/de' + mapped); return; }
+            if (lc.indexOf('es') === 0) { window.location.replace('/es' + mapped); return; }
+            if (lc.indexOf('zh') === 0) { window.location.replace('/zh' + mapped); return; }
+            if (lc.indexOf('en') === 0) { break; }
+          }
+        }
+      }
+    })();
+  </script>
+
+  <!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>下载 MarkSketch — 应用商店与 Windows 独立安装包 | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="下载 MarkSketch — 应用商店与 Windows 独立安装包" />
+<meta name="author" content="JinyDev" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android." />
+<meta name="twitter:description" property="og:description" content="Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android." />
+<link rel="canonical" href="https://mark.jiny.app/zh/download.html" />
+<meta property="og:url" content="https://mark.jiny.app/zh/download.html" />
+<meta property="og:site_name" content="MarkSketch — Pure Native Local Markdown &amp; Lecture Studio" />
+<meta property="og:image" content="https://mark.jiny.app/assets/img/marksketch_logo.png" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://mark.jiny.app/assets/img/marksketch_logo.png" />
+<meta name="twitter:title" content="下载 MarkSketch — 应用商店与 Windows 独立安装包" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"下载 MarkSketch — 应用商店与 Windows 独立安装包","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/zh/download.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  <link rel="alternate" hreflang="en" href="https://mark.jiny.app/">
+  <link rel="alternate" hreflang="ko" href="https://mark.jiny.app/ko/">
+  <link rel="alternate" hreflang="ja" href="https://mark.jiny.app/jp/">
+  <link rel="alternate" hreflang="fr" href="https://mark.jiny.app/fr/">
+  <link rel="alternate" hreflang="de" href="https://mark.jiny.app/de/">
+  <link rel="alternate" hreflang="es" href="https://mark.jiny.app/es/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://mark.jiny.app/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://mark.jiny.app/">
+
+  <link href="/assets/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="/assets/css/docs.css" rel="stylesheet" />
+  <link href="/assets/css/highlight.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --mq-navy-top: #1e293b;
+      --mq-navy-bot: #28286b;
+      --mq-gold: #e6a83a;
+    }
+
+    .bd-navbar {
+      background: linear-gradient(90deg, var(--mq-navy-top) 0%, var(--mq-navy-bot) 100%) !important;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.16);
+    }
+
+    .bd-navbar .navbar-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #ffffff !important;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-size: 1.15rem;
+    }
+
+    .bd-navbar .nav-link {
+      color: rgba(255, 255, 255, 0.82) !important;
+      font-weight: 500;
+      font-size: 0.93rem;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .bd-navbar .nav-link:hover,
+    .bd-navbar .nav-link.active {
+      color: #ffffff !important;
+      font-weight: 700;
+    }
+
+    /* Top Navbar Dropdown (Desktop + Responsive Mobile Offcanvas) */
+    .bd-navbar .mq-nav-dropdown-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.32rem;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .bd-navbar .mq-nav-dropdown-toggle::after {
+      display: none !important;
+    }
+
+    .mq-nav-chevron {
+      flex: none;
+      width: 14px;
+      height: 14px;
+      opacity: 0.8;
+      transition: transform 0.2s ease, opacity 0.15s ease;
+    }
+
+    .bd-navbar .mq-nav-dropdown-toggle[aria-expanded="true"] .mq-nav-chevron {
+      transform: rotate(180deg);
+      opacity: 1;
+    }
+
+    .mq-nav-dropdown-menu {
+      min-width: 280px;
+      padding: 0.5rem;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: #0f172a;
+      box-shadow: 0 20px 44px -12px rgba(2, 6, 23, 0.6);
+      margin-top: 0.45rem !important;
+    }
+
+    .mq-nav-dropdown-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.12rem;
+      padding: 0.58rem 0.8rem;
+      border-radius: 10px;
+      color: #f8fafc !important;
+      text-decoration: none !important;
+      transition: background 0.15s ease;
+    }
+
+    .mq-nav-dropdown-item:hover,
+    .mq-nav-dropdown-item:focus-visible {
+      background: rgba(59, 130, 246, 0.18);
+      color: #ffffff !important;
+      outline: none;
+    }
+
+    .mq-nav-dropdown-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #f8fafc;
+    }
+
+    .mq-nav-dropdown-desc {
+      font-size: 0.74rem;
+      line-height: 1.35;
+      color: #94a3b8;
+    }
+
+    .mq-nav-dropdown-divider {
+      margin: 0.45rem 0.25rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .mq-nav-dl-header {
+      padding: 0.25rem 0.75rem 0.2rem;
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #60a5fa;
+    }
+
+    .mq-nav-dl-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.48rem 0.75rem;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #e2e8f0 !important;
+      text-decoration: none !important;
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      margin: 0.3rem 0.2rem 0;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .mq-nav-dl-link:hover,
+    .mq-nav-dl-link:focus-visible {
+      background: rgba(37, 99, 235, 0.26);
+      border-color: rgba(96, 165, 250, 0.55);
+      color: #ffffff !important;
+      outline: none;
+    }
+
+    .mq-nav-dl-size {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #94a3b8;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 992px) {
+      .bd-navbar .mq-nav-dropdown-toggle {
+        width: auto;
+      }
+    }
+
+    @media (max-width: 991.98px) {
+      .bd-navbar .mq-nav-dropdown-menu {
+        position: static !important;
+        transform: none !important;
+        float: none;
+        width: 100%;
+        min-width: 0;
+        margin: 0.2rem 0 0.6rem !important;
+        padding: 0.45rem 0.5rem;
+        background: rgba(15, 23, 42, 0.65);
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        border-left: 3px solid #3b82f6;
+        border-radius: 10px;
+        box-shadow: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mq-nav-chevron {
+        transition: none;
+      }
+    }
+
+    /* Language Switcher (Right Navbar) */
+    .mq-lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    @media (min-width: 992px) {
+      .mq-lang-switcher {
+        flex-wrap: nowrap;
+      }
+    }
+
+    .mq-lang-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      padding: 0.18rem;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+      opacity: 0.52;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .mq-lang-btn:hover {
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+
+    .mq-lang-btn.is-active {
+      opacity: 1;
+    }
+
+    .mq-lang-btn:focus-visible {
+      outline: 2px solid var(--mq-gold);
+      outline-offset: 3px;
+      opacity: 1;
+    }
+
+    .mq-lang-flag {
+      display: block;
+      inline-size: 22px;
+      block-size: 15px;
+      border-radius: 0;
+      flex: none;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mq-lang-btn {
+        transition: none;
+      }
+      .mq-lang-btn:hover {
+        transform: none;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .mq-lang-btn.is-active {
+        outline: 2px solid Highlight;
+      }
+    }
+
+    blockquote {
+      border-left: solid 4px #3b82f6;
+      padding: 0.75rem 1rem;
+      background-color: #f8fafc;
+      border-radius: 0 0.5rem 0.5rem 0;
+      margin: 1.25rem 0;
+    }
+
+    blockquote > p:last-child {
+      margin-bottom: 0;
+    }
+
+    .bd-content table {
+      width: 100%;
+      margin-bottom: 1.5rem;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+
+    .bd-content table th,
+    .bd-content table td {
+      padding: 0.65rem 0.85rem;
+      border: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+
+    .bd-content table thead th {
+      background-color: #f1f5f9;
+      color: #1e293b;
+      font-weight: 700;
+    }
+
+    .bd-content table tbody tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    .bd-content h1, .bd-content h2, .bd-content h3 {
+      color: #0f172a;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .bd-content h2 {
+      margin-top: 2.25rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .bd-content pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1rem 1.15rem;
+      border-radius: 0.65rem;
+      overflow-x: auto;
+    }
+
+    .bd-content code {
+      font-size: 0.88em;
+    }
+
+    .bd-content p code,
+    .bd-content li code,
+    .bd-content td code {
+      background: #f1f5f9;
+      color: #1e293b;
+      padding: 0.12rem 0.35rem;
+      border-radius: 0.3rem;
+    }
+
+    h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      vertical-align: top;
+    }
+
+    strong a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .scrollBar::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .scrollBar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 5px;
+    }
+
+    .scrollBar::-webkit-scrollbar-track {
+      background: rgba(30, 41, 59, 0.05);
+    }
+  </style>
+
+  <!-- MathJax for LaTeX Rendering -->
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script type="text/javascript" id="MathJax-script" async
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+  </script>
+</head>
+
+<body>
+  <header class="navbar navbar-expand-lg bd-navbar sticky-top">
+    <nav class="container bd-gutter flex-wrap flex-lg-nowrap position-relative" aria-label="Main navigation">
+
+      <!-- Mobile: Left Sidebar Toggle -->
+      <div class="bd-navbar-toggle d-lg-none">
+        <button class="navbar-toggler p-2 text-white" type="button" data-bs-toggle="offcanvas" data-bs-target="#bdSidebar"
+          aria-controls="bdSidebar" aria-label="Toggle docs navigation">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" class="bi" fill="currentColor"
+            viewBox="0 0 16 16">
+            <path fill-rule="evenodd"
+              d="M2.5 11.5A.5.5 0 0 1 3 11h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4A.5.5 0 0 1 3 7h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4A.5.5 0 0 1 3 3h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z">
+            </path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Brand -->
+      <a class="navbar-brand p-0 me-0 me-lg-3" href="/zh/" aria-label="MarkSketch 首页">
+        <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 6px;">
+        <span>MarkSketch</span>
+      </a>
+
+      <!-- Mobile: Right Menu Toggle -->
+      <div class="d-flex d-lg-none ms-auto">
+        <button class="navbar-toggler p-2 text-white" type="button" data-bs-toggle="offcanvas" data-bs-target="#bdNavbar"
+          aria-controls="bdNavbar" aria-label="Toggle navigation">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-grid"
+            viewBox="0 0 16 16">
+            <path
+              d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5v-3zM2.5 2a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zm6.5.5A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zM1 10.5A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zm6.5.5A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3z" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Top Navigation Offcanvas -->
+      <div class="offcanvas-lg offcanvas-end flex-grow-1" tabindex="-1" id="bdNavbar"
+        aria-labelledby="bdNavbarOffcanvasLabel" data-bs-scroll="true" style="background-color: #1e293b;">
+        <div class="offcanvas-header px-4 pb-0">
+          <h5 class="offcanvas-title text-white" id="bdNavbarOffcanvasLabel">MarkSketch</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"
+            data-bs-target="#bdNavbar"></button>
+        </div>
+
+        <div class="offcanvas-body p-4 pt-0 p-lg-0">
+          <hr class="d-lg-none text-white-50">
+
+          
+          <ul class="navbar-nav flex-column flex-lg-row bd-navbar-nav">
+            
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/zh/feature.html">核心功能</a>
+            </li>
+            
+            
+            
+            <li class="nav-item dropdown">
+              <a class="nav-link py-2 px-0 px-lg-2 mq-nav-dropdown-toggle "
+                href="/zh/pricing.html"
+                id="navDropdown-2"
+                role="button"
+                data-bs-toggle="dropdown"
+                data-bs-auto-close="outside"
+                aria-expanded="false">
+                <span>价格方案</span>
+                <svg class="mq-nav-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 6l4 4 4-4" />
+                </svg>
+              </a>
+              <div class="dropdown-menu mq-nav-dropdown-menu" aria-labelledby="navDropdown-2">
+                
+                <a class="mq-nav-dropdown-item" href="/zh/pricing.html">
+                  <span class="mq-nav-dropdown-title">价格政策</span>
+                  <span class="mq-nav-dropdown-desc">30天免费试用 · 3档订阅与终身买断</span>
+                </a>
+                
+                <a class="mq-nav-dropdown-item" href="/zh/pricing.html#app-stores">
+                  <span class="mq-nav-dropdown-title">应用商店</span>
+                  <span class="mq-nav-dropdown-desc">Apple App Store · Microsoft Store · Google Play</span>
+                </a>
+                
+                <a class="mq-nav-dropdown-item" href="/zh/pricing.html#direct-purchase">
+                  <span class="mq-nav-dropdown-title">许可证</span>
+                  <span class="mq-nav-dropdown-desc">独立版一次性买断 · Polar 序列号</span>
+                </a>
+                
+
+                
+                <div class="mq-nav-dropdown-divider" role="separator"></div>
+                <a class="mq-nav-dl-link" href="/zh/download.html">
+                  <span>⬇️ 下载中心</span>
+                  <span class="mq-nav-dl-size">v1.0.4 →</span>
+                </a>
+                
+              </div>
+            </li>
+            
+            
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/zh/start/">用户手册</a>
+            </li>
+            
+            
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/zh/syntax/">语法指南</a>
+            </li>
+            
+            
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/zh/annotation/">批注演示</a>
+            </li>
+            
+            
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/zh/git/">Git</a>
+            </li>
+            
+            
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/zh/ai/">AI 协作</a>
+            </li>
+            
+            
+            
+            <li class="nav-item">
+              <a class="nav-link py-2 px-0 px-lg-2 "
+                href="/zh/changelog.html">更新日志</a>
+            </li>
+            
+            
+          </ul>
+
+          <hr class="d-lg-none text-white-50">
+
+          <div class="d-flex align-items-center ms-lg-auto mt-2 mt-lg-0">
+            <div class="mq-lang-switcher" role="group" aria-label="选择语言">
+              <!-- English (Default) -->
+              <button type="button" class="mq-lang-btn " data-lang="en" aria-label="English" aria-pressed="false" title="English">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <g fill="#b22234">
+                    <rect y="0" width="24" height="1.23"/>
+                    <rect y="2.46" width="24" height="1.23"/>
+                    <rect y="4.92" width="24" height="1.23"/>
+                    <rect y="7.38" width="24" height="1.23"/>
+                    <rect y="9.85" width="24" height="1.23"/>
+                    <rect y="12.31" width="24" height="1.23"/>
+                    <rect y="14.77" width="24" height="1.23"/>
+                  </g>
+                  <rect width="10.4" height="8.62" fill="#3c3b6e"/>
+                  <g fill="#ffffff">
+                    <circle cx="1.9" cy="1.7" r="0.55"/><circle cx="4.1" cy="1.7" r="0.55"/><circle cx="6.3" cy="1.7" r="0.55"/><circle cx="8.5" cy="1.7" r="0.55"/>
+                    <circle cx="3.0" cy="3.2" r="0.55"/><circle cx="5.2" cy="3.2" r="0.55"/><circle cx="7.4" cy="3.2" r="0.55"/>
+                    <circle cx="1.9" cy="4.7" r="0.55"/><circle cx="4.1" cy="4.7" r="0.55"/><circle cx="6.3" cy="4.7" r="0.55"/><circle cx="8.5" cy="4.7" r="0.55"/>
+                    <circle cx="3.0" cy="6.2" r="0.55"/><circle cx="5.2" cy="6.2" r="0.55"/><circle cx="7.4" cy="6.2" r="0.55"/>
+                    <circle cx="1.9" cy="7.4" r="0.55"/><circle cx="4.1" cy="7.4" r="0.55"/><circle cx="6.3" cy="7.4" r="0.55"/><circle cx="8.5" cy="7.4" r="0.55"/>
+                  </g>
+                </svg>
+                <span class="d-lg-none">EN</span>
+              </button>
+
+              <!-- Korean (/ko/) -->
+              <button type="button" class="mq-lang-btn " data-lang="ko" aria-label="한국어" aria-pressed="false" title="한국어">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <g transform="translate(12 8) rotate(33.69)">
+                    <circle r="3.8" fill="#cd2e3a"/>
+                    <path d="M -3.8,0 A 3.8,3.8 0 0 0 3.8,0 Z" fill="#0047a0"/>
+                    <circle cx="1.9" cy="0" r="1.9" fill="#0047a0"/>
+                    <circle cx="-1.9" cy="0" r="1.9" fill="#cd2e3a"/>
+                  </g>
+                  <g stroke="#111827" stroke-width="0.78" stroke-linecap="butt">
+                    <g transform="translate(5.2 3.8) rotate(-56.31)"><line x1="-2.1" y1="-1.2" x2="2.1" y2="-1.2"/><line x1="-2.1" y1="0" x2="2.1" y2="0"/><line x1="-2.1" y1="1.2" x2="2.1" y2="1.2"/></g>
+                    <g transform="translate(18.8 12.2) rotate(-56.31)"><line x1="-2.1" y1="-1.2" x2="-0.3" y2="-1.2"/><line x1="0.3" y1="-1.2" x2="2.1" y2="-1.2"/><line x1="-2.1" y1="0" x2="-0.3" y2="0"/><line x1="0.3" y1="0" x2="2.1" y2="0"/><line x1="-2.1" y1="1.2" x2="-0.3" y2="1.2"/><line x1="0.3" y1="1.2" x2="2.1" y2="1.2"/></g>
+                    <g transform="translate(18.8 3.8) rotate(56.31)"><line x1="-2.1" y1="-1.2" x2="-0.3" y2="-1.2"/><line x1="0.3" y1="-1.2" x2="2.1" y2="-1.2"/><line x1="-2.1" y1="0" x2="2.1" y2="0"/><line x1="-2.1" y1="1.2" x2="-0.3" y2="1.2"/><line x1="0.3" y1="1.2" x2="2.1" y2="1.2"/></g>
+                    <g transform="translate(5.2 12.2) rotate(56.31)"><line x1="-2.1" y1="-1.2" x2="2.1" y2="-1.2"/><line x1="-2.1" y1="0" x2="-0.3" y2="0"/><line x1="0.3" y1="0" x2="2.1" y2="0"/><line x1="-2.1" y1="1.2" x2="2.1" y2="1.2"/></g>
+                  </g>
+                </svg>
+                <span class="d-lg-none">한국어</span>
+              </button>
+
+              <!-- Japanese (/jp/) -->
+              <button type="button" class="mq-lang-btn " data-lang="jp" aria-label="日本語" aria-pressed="false" title="日本語">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <circle cx="12" cy="8" r="4.6" fill="#bc002d"/>
+                </svg>
+                <span class="d-lg-none">日本語</span>
+              </button>
+
+              <!-- French (/fr/) -->
+              <button type="button" class="mq-lang-btn " data-lang="fr" aria-label="Français" aria-pressed="false" title="Français">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect x="0" y="0" width="8" height="16" fill="#002395"/>
+                  <rect x="8" y="0" width="8" height="16" fill="#ffffff"/>
+                  <rect x="16" y="0" width="8" height="16" fill="#ed2939"/>
+                </svg>
+                <span class="d-lg-none">FR</span>
+              </button>
+
+              <!-- German (/de/) -->
+              <button type="button" class="mq-lang-btn " data-lang="de" aria-label="Deutsch" aria-pressed="false" title="Deutsch">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect x="0" y="0" width="24" height="5.34" fill="#111111"/>
+                  <rect x="0" y="5.33" width="24" height="5.34" fill="#dd0000"/>
+                  <rect x="0" y="10.66" width="24" height="5.34" fill="#ffce00"/>
+                </svg>
+                <span class="d-lg-none">DE</span>
+              </button>
+
+              <!-- Spanish (/es/) -->
+              <button type="button" class="mq-lang-btn " data-lang="es" aria-label="Español" aria-pressed="false" title="Español">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect x="0" y="0" width="24" height="4" fill="#aa151b"/>
+                  <rect x="0" y="4" width="24" height="8" fill="#f1bf00"/>
+                  <rect x="0" y="12" width="24" height="4" fill="#aa151b"/>
+                  <rect x="6.2" y="6.1" width="2.8" height="3.8" rx="0.4" fill="#aa151b"/>
+                  <rect x="6.7" y="6.7" width="1.8" height="2.6" fill="#f1bf00"/>
+                  <rect x="7.2" y="7.1" width="0.8" height="1.8" fill="#aa151b"/>
+                </svg>
+                <span class="d-lg-none">ES</span>
+              </button>
+
+              <!-- Chinese (/zh/) -->
+              <button type="button" class="mq-lang-btn is-active" data-lang="zh" aria-label="中文" aria-pressed="true" title="中文">
+                <svg class="mq-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#de2910"/>
+                  <polygon fill="#ffde00" points="4.5,2.2 5.1,4.0 7.0,4.0 5.5,5.1 6.0,6.9 4.5,5.8 3.0,6.9 3.5,5.1 2.0,4.0 3.9,4.0"/>
+                  <circle cx="8.6" cy="2.2" r="0.65" fill="#ffde00"/>
+                  <circle cx="10.0" cy="3.8" r="0.65" fill="#ffde00"/>
+                  <circle cx="10.0" cy="5.8" r="0.65" fill="#ffde00"/>
+                  <circle cx="8.6" cy="7.4" r="0.65" fill="#ffde00"/>
+                </svg>
+                <span class="d-lg-none">中文</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="w-100 pb-5">
+  
+<style>
+/* 1. Editorial Full-Bleed Background Hero */
+.mq-dl-hero {
+  position: relative;
+  overflow: hidden;
+  background-color: #0b1120;
+  color: #f8fafc;
+  padding: 5.25rem 0 5.5rem;
+}
+
+.mq-dl-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: 76% center;
+  background-repeat: no-repeat;
+  opacity: 0.72;
+  transform: scale(1.02);
+  pointer-events: none;
+}
+
+.mq-dl-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(59, 130, 246, 0.16), transparent 45%),
+    linear-gradient(90deg,
+      rgba(11, 17, 32, 0.96) 0%,
+      rgba(15, 23, 42, 0.92) 45%,
+      rgba(22, 30, 58, 0.54) 72%,
+      rgba(15, 23, 42, 0.32) 100%);
+  pointer-events: none;
+}
+
+.mq-dl-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+}
+
+.mq-dl-hero h1,
+.mq-dl-hero p,
+.mq-dl-section h2,
+.mq-dl-section-tinted h2,
+.mq-dl-section p,
+.mq-dl-section-tinted p {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.mq-dl-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+}
+
+.mq-dl-hero-eyebrow {
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #fbbf24;
+}
+
+.mq-dl-hero-platforms {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  font-size: 0.82rem;
+  color: #94a3b8;
+}
+
+@media (max-width: 991.98px) {
+  .mq-dl-hero-bg {
+    background-position: center center;
+    opacity: 0.38;
+  }
+  .mq-dl-hero::after {
+    background: linear-gradient(180deg, rgba(11, 17, 32, 0.84) 0%, rgba(15, 23, 42, 0.92) 100%);
+  }
+}
+
+/* 2. Alternating Editorial Sections */
+.mq-dl-section {
+  padding: 4.25rem 0;
+  background: #ffffff;
+}
+
+.mq-dl-section-tinted {
+  padding: 4.25rem 0;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.mq-dl-container {
+  max-width: 1020px;
+}
+
+.mq-dl-sec-kicker {
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #2563eb;
+  margin-bottom: 0.4rem;
+}
+
+/* 3. Card-less Editorial Download List */
+.mq-dl-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid #e2e8f0;
+}
+
+.mq-dl-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding: 1.25rem 0.75rem;
+  border-bottom: 1px solid #e2e8f0;
+  transition: background 0.15s ease;
+}
+
+.mq-dl-row:hover {
+  background: rgba(241, 245, 249, 0.7);
+}
+
+.mq-dl-row-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.mq-dl-os-icon {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #0f172a;
+  color: #ffffff;
+  margin-top: 2px;
+}
+
+.mq-dl-os-icon.mac {
+  background: linear-gradient(135deg, #334155 0%, #0f172a 100%);
+}
+
+.mq-dl-os-icon.win {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
+}
+
+.mq-dl-row-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 1.03rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.2rem;
+}
+
+.mq-dl-row-meta {
+  font-size: 0.85rem;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.mq-dl-row-meta code {
+  font-size: 0.82rem;
+  color: #334155;
+  background: #f1f5f9;
+  padding: 0.1rem 0.4rem;
+  border-radius: 5px;
+}
+
+.mq-dl-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-shrink: 0;
+}
+
+.mq-dl-size {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #64748b;
+  min-width: 64px;
+  text-align: right;
+}
+
+.mq-dl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.56rem 1.2rem;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.mq-dl-btn:hover {
+  transform: translateY(-1px);
+}
+
+.mq-dl-btn-primary {
+  background: #0f172a;
+  color: #ffffff !important;
+  border: 1px solid #0f172a;
+}
+
+.mq-dl-btn-primary:hover {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff !important;
+}
+
+.mq-dl-btn-gold {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #0f172a !important;
+  border: none;
+  box-shadow: 0 10px 22px -10px rgba(245, 158, 11, 0.6);
+}
+
+.mq-dl-btn-gold:hover {
+  filter: brightness(1.06);
+  color: #0f172a !important;
+}
+
+.mq-dl-btn-polar {
+  background: linear-gradient(135deg, #2563eb 0%, #4338ca 100%);
+  color: #ffffff !important;
+  border: none;
+  box-shadow: 0 10px 22px -10px rgba(37, 99, 235, 0.55);
+}
+
+.mq-dl-btn-polar:hover {
+  filter: brightness(1.07);
+  color: #ffffff !important;
+}
+
+.mq-dl-btn-outline {
+  background: transparent;
+  color: #334155 !important;
+  border: 1px solid #cbd5e1;
+}
+
+.mq-dl-btn-outline:hover {
+  border-color: #0f172a;
+  color: #0f172a !important;
+}
+
+.mq-dl-btn-hero-ghost {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc !important;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.mq-dl-btn-hero-ghost:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff !important;
+}
+
+.mq-dl-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+}
+
+.mq-dl-pill-blue { background: #dbeafe; color: #1d4ed8; }
+.mq-dl-pill-amber { background: #fef3c7; color: #92400e; }
+.mq-dl-pill-green { background: #dcfce7; color: #166534; }
+.mq-dl-pill-slate { background: #e2e8f0; color: #475569; }
+
+/* 4. Polar License Section (Numbered List + Visual) */
+.mq-dl-visual-frame {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 18px 40px -22px rgba(15, 23, 42, 0.25);
+  background: #ffffff;
+}
+
+.mq-dl-visual-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.mq-dl-step-list {
+  list-style: none;
+  margin: 1.25rem 0 1.5rem;
+  padding: 0;
+  border-top: 1px solid #e2e8f0;
+}
+
+.mq-dl-step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.95rem 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.mq-dl-step-num {
+  flex: 0 0 30px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #2563eb;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  padding-top: 2px;
+}
+
+@media (max-width: 767.98px) {
+  .mq-dl-hero { padding: 3rem 0 3.25rem; }
+  .mq-dl-section, .mq-dl-section-tinted { padding: 3rem 0; }
+  .mq-dl-row { padding: 1.1rem 0.25rem; }
+  .mq-dl-row-actions { width: 100%; justify-content: space-between; padding-left: 58px; }
+  .mq-dl-size { text-align: left; }
+}
+</style>
+
+<!-- ═══════════════════════════════════════════════════════════
+     HERO SECTION (Full-Bleed Background Visual · Windows & macOS)
+     ═══════════════════════════════════════════════════════════ -->
+<section class="mq-dl-hero">
+  <div class="mq-dl-hero-bg" style="background-image: url('/assets/img/download/download_hero_desktop.jpg');" aria-hidden="true"></div>
+  <div class="container mq-dl-container">
+    <div class="mq-dl-hero-inner">
+      <div class="mq-dl-eyebrow mq-dl-hero-eyebrow mb-3">
+        MARKSKETCH v1.0.4 · WINDOWS &amp; MACOS
+      </div>
+      <h1 class="fw-bold mb-3" style="font-size: clamp(2rem, 3.8vw, 2.95rem); letter-spacing: -0.025em; line-height: 1.24;">
+        
+          Pure Native MarkSketch<br />for Windows &amp; macOS
+        
+      </h1>
+      <p class="mb-4" style="color: #cbd5e1; font-size: 1.03rem; line-height: 1.75; max-width: 600px;">
+        
+          Start immediately with a <strong class="text-white">30-day unrestricted free trial</strong>.<br class="d-none d-sm-inline" />
+          <strong class="text-white">Direct Download installers</strong> are strictly <strong class="text-white">one-time lifetime licenses ($79.99, no subscriptions)</strong>; use an official App Store for annual plans.
+        
+      </p>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="#direct-downloads" class="mq-dl-btn mq-dl-btn-gold">
+          Direct Installers ↓
+        </a>
+        <a href="#store-downloads" class="mq-dl-btn mq-dl-btn-hero-ghost">
+          Official App Stores
+        </a>
+      </div>
+      <div class="mq-dl-hero-platforms">
+        <span>Windows 10/11 (x64 · ARM64)</span>
+        <span style="opacity: 0.45;">·</span>
+        <span>macOS 14+ (Apple Silicon · Intel)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 1: 직접 다운로드 목록 (Windows & macOS · 카드 없는 리스트)
+     ═══════════════════════════════════════════════════════════ -->
+<section id="direct-downloads" class="mq-dl-section" style="scroll-margin-top: 76px;">
+  <div class="container mq-dl-container">
+    <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-4">
+      <div>
+        <div class="mq-dl-sec-kicker">
+          OPTION 01 · DIRECT DOWNLOAD · ONE-TIME LIFETIME ONLY (NO SUBSCRIPTION)
+        </div>
+        <h2 class="h3 fw-bold text-dark mb-1">
+          Desktop Direct Installers (Windows · macOS)
+        </h2>
+        <p class="small text-secondary mb-0">
+          
+            Choose the installer matching your desktop OS and CPU architecture. Features are 100% identical to App Store builds.
+          
+        </p>
+      </div>
+      <span class="mq-dl-pill mq-dl-pill-amber">
+        Latest v1.0.4 · 30-Day Free Trial
+      </span>
+    </div>
+
+    <ul class="mq-dl-list">
+      <!-- Row 1: Windows x64 -->
+      <li class="mq-dl-row">
+        <div class="mq-dl-row-main">
+          <span class="mq-dl-os-icon win" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <rect x="2" y="2" width="9.2" height="9.2" rx="1" />
+              <rect x="12.8" y="2" width="9.2" height="9.2" rx="1" />
+              <rect x="2" y="12.8" width="9.2" height="9.2" rx="1" />
+              <rect x="12.8" y="12.8" width="9.2" height="9.2" rx="1" />
+            </svg>
+          </span>
+          <div>
+            <div class="mq-dl-row-title">
+              <span>Windows 10 / 11 — x64</span>
+              <span class="mq-dl-pill mq-dl-pill-blue">Recommended</span>
+            </div>
+            <div class="mq-dl-row-meta">
+              <code>MarkSketch_Setup_1.0.4_x64.exe</code> ·
+              Intel / AMD 64-bit · 8-language Setup &amp; Uninstall Wizard
+            </div>
+          </div>
+        </div>
+        <div class="mq-dl-row-actions">
+          <span class="mq-dl-size">51.2 MB</span>
+          <a href="/downloads/windows/MarkSketch_Setup_1.0.4_x64.exe" download="MarkSketch_Setup_1.0.4_x64.exe" class="mq-dl-btn mq-dl-btn-primary">
+            ⬇️ Download
+          </a>
+        </div>
+      </li>
+
+      <!-- Row 2: Windows ARM64 -->
+      <li class="mq-dl-row">
+        <div class="mq-dl-row-main">
+          <span class="mq-dl-os-icon win" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <rect x="2" y="2" width="9.2" height="9.2" rx="1" />
+              <rect x="12.8" y="2" width="9.2" height="9.2" rx="1" />
+              <rect x="2" y="12.8" width="9.2" height="9.2" rx="1" />
+              <rect x="12.8" y="12.8" width="9.2" height="9.2" rx="1" />
+            </svg>
+          </span>
+          <div>
+            <div class="mq-dl-row-title">
+              <span>Windows 10 / 11 — ARM64</span>
+              <span class="mq-dl-pill mq-dl-pill-slate">ARM Native</span>
+            </div>
+            <div class="mq-dl-row-meta">
+              <code>MarkSketch_Setup_1.0.4_ARM64.exe</code> ·
+              Surface Pro 11 · Snapdragon X · Parallels on Apple Silicon
+            </div>
+          </div>
+        </div>
+        <div class="mq-dl-row-actions">
+          <span class="mq-dl-size">47.0 MB</span>
+          <a href="/downloads/windows/MarkSketch_Setup_1.0.4_ARM64.exe" download="MarkSketch_Setup_1.0.4_ARM64.exe" class="mq-dl-btn mq-dl-btn-primary">
+            ⬇️ Download
+          </a>
+        </div>
+      </li>
+
+      <!-- Row 3: macOS Universal DMG -->
+      <li class="mq-dl-row">
+        <div class="mq-dl-row-main">
+          <span class="mq-dl-os-icon mac" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.95 1.07.08 2.17-.54 2.83-1.33z" />
+            </svg>
+          </span>
+          <div>
+            <div class="mq-dl-row-title">
+              <span>macOS 14+ (Sonoma 이상) — Universal</span>
+              
+                <span class="mq-dl-pill mq-dl-pill-amber">DMG Preparing</span>
+              
+            </div>
+            <div class="mq-dl-row-meta">
+              <code>MarkSketch-1.0.4-Universal.dmg</code> ·
+              Apple Silicon (M1–M4) &amp; Intel Universal · Pure Native SwiftUI
+            </div>
+          </div>
+        </div>
+        <div class="mq-dl-row-actions">
+          <span class="mq-dl-size">Universal</span>
+          
+            <a href="#store-downloads" class="mq-dl-btn mq-dl-btn-outline">
+              View Mac App Store →
+            </a>
+          
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 2: 1회 구매 영구 라이선스 (Polar MoR · 생성형 이미지 + 번호 목록)
+     ═══════════════════════════════════════════════════════════ -->
+<section id="direct-purchase" class="mq-dl-section-tinted" style="scroll-margin-top: 76px;">
+  <div class="container mq-dl-container">
+    <div class="row align-items-center g-4 g-lg-5">
+      <div class="col-lg-5">
+        <div class="mq-dl-visual-frame">
+          <img src="/assets/img/download/download_license_key.jpg" alt="MarkSketch one-time lifetime license key" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="mq-dl-sec-kicker" style="color: #b45309;">
+          ONE-TIME LIFETIME LICENSE · NO SUBSCRIPTIONS
+        </div>
+        <h2 class="h3 fw-bold text-dark mb-2">
+          
+            Pay Once ($79.99) and Own Every<br />Premium Feature Forever
+          
+        </h2>
+        <p class="small text-secondary mb-0" style="line-height: 1.65;">
+          
+            Direct Download installers never use recurring subscriptions—they unlock permanently with a single one-time key.
+            Global card payments and VAT invoicing are handled securely by <strong>Polar.sh (Merchant of Record)</strong>.
+          
+        </p>
+
+        <ol class="mq-dl-step-list">
+          <li class="mq-dl-step-item">
+            <span class="mq-dl-step-num">01</span>
+            <div class="small text-secondary">
+              <strong class="text-dark">Install &amp; Try Free for 30 Days</strong> —
+              Run the installer above to enjoy 30 days of unrestricted Premium access with no card required.
+            </div>
+          </li>
+          <li class="mq-dl-step-item">
+            <span class="mq-dl-step-num">02</span>
+            <div class="small text-secondary">
+              <strong class="text-dark">One-Time Purchase via Polar</strong> —
+              Your personal license key is emailed immediately upon checkout and can be transferred between PCs.
+            </div>
+          </li>
+          <li class="mq-dl-step-item">
+            <span class="mq-dl-step-num">03</span>
+            <div class="small text-secondary">
+              <strong class="text-dark">Paste Key in App → Unlocked Forever</strong> —
+              Click the top-right license badge and paste your Polar key (or offline <code>MSK1-...</code> key) to unlock forever.
+            </div>
+          </li>
+        </ol>
+
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          
+            <a href="/start/getting-started/01-install.html#install-direct" class="mq-dl-btn mq-dl-btn-polar">
+              🔑 Polar Purchase &amp; Activation Guide
+            </a>
+          
+          <a href="/zh/pricing.html" class="small fw-semibold text-decoration-none text-dark">
+            Compare all plans →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 3: 공식 앱 스토어 목록 (Windows Microsoft Store · macOS App Store)
+     ═══════════════════════════════════════════════════════════ -->
+<section id="store-downloads" class="mq-dl-section" style="scroll-margin-top: 76px;">
+  <div class="container mq-dl-container">
+    <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-4">
+      <div>
+        <div class="mq-dl-sec-kicker">
+          OPTION 02 · OFFICIAL APP STORES · SUBSCRIPTION OR LIFETIME
+        </div>
+        <h2 class="h3 fw-bold text-dark mb-1">
+          Install from Official App Stores
+        </h2>
+        <p class="small text-secondary mb-0">
+          
+            Prefer annual subscriptions (Basic $9.99 · Pro $19.99 · Premium $29.99) and store-managed automatic updates? Use an official App Store.
+          
+        </p>
+      </div>
+    </div>
+
+    <ul class="mq-dl-list">
+      <!-- Microsoft Store (Windows) -->
+      <li class="mq-dl-row">
+        <div class="mq-dl-row-main">
+          <span class="mq-dl-os-icon" style="background: #0f172a;" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20">
+              <rect x="2" y="2" width="9.3" height="9.3" rx="1.2" fill="#F25022" />
+              <rect x="12.7" y="2" width="9.3" height="9.3" rx="1.2" fill="#7FBA00" />
+              <rect x="2" y="12.7" width="9.3" height="9.3" rx="1.2" fill="#00A4EF" />
+              <rect x="12.7" y="12.7" width="9.3" height="9.3" rx="1.2" fill="#FFB900" />
+            </svg>
+          </span>
+          <div>
+            <div class="mq-dl-row-title">
+              <span>Microsoft Store — Windows 10 / 11</span>
+              
+                <span class="mq-dl-pill mq-dl-pill-green">立即下载</span>
+              
+            </div>
+            <div class="mq-dl-row-meta">
+              Official MSIX · Auto updates · Subscriptions (Basic/Pro/Premium) &amp; Lifetime via Microsoft Account
+            </div>
+          </div>
+        </div>
+        <div class="mq-dl-row-actions">
+          
+            <a href="https://apps.microsoft.com/detail/9NLJ1FL3M3QT" target="_blank" rel="noopener" class="mq-dl-btn mq-dl-btn-primary">
+              Open Microsoft Store →
+            </a>
+          
+        </div>
+      </li>
+
+      <!-- Mac App Store (macOS) -->
+      <li class="mq-dl-row">
+        <div class="mq-dl-row-main">
+          <span class="mq-dl-os-icon mac" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="#ffffff">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.95 1.07.08 2.17-.54 2.83-1.33z" />
+            </svg>
+          </span>
+          <div>
+            <div class="mq-dl-row-title">
+              <span>Mac App Store — macOS 14+</span>
+              
+                <span class="mq-dl-pill mq-dl-pill-amber">即将上线</span>
+              
+            </div>
+            <div class="mq-dl-row-meta">
+              Apple Universal Purchase · Unlocks Mac, iPad &amp; iPhone together · iCloud Drive sync
+            </div>
+          </div>
+        </div>
+        <div class="mq-dl-row-actions">
+          
+            <a href="/start/getting-started/01-install.html#install-apple" class="mq-dl-btn mq-dl-btn-outline">
+              Store Details →
+            </a>
+          
+        </div>
+      </li>
+    </ul>
+
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-4 small text-secondary">
+      <span>
+        Looking for iPad, iPhone, or Android apps? See our full installation guide.
+      </span>
+      <a href="/start/getting-started/01-install.html" class="fw-semibold text-decoration-none text-dark">
+        Full installation guide →
+      </a>
+    </div>
+  </div>
+</section>
+
+
+</div>
+
+
+  
+
+
+
+
+
+
+<footer class="border-top mt-5 pt-5 pb-4 bg-light text-secondary">
+  <div class="container">
+    <div class="row g-4 mb-4">
+      <div class="col-lg-5">
+        <div class="d-flex align-items-center mb-3">
+          <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="32" height="32" class="me-2" style="border-radius: 7px;">
+          <span class="fs-5 fw-bold text-dark">MarkSketch</span>
+        </div>
+        <p class="small text-secondary mb-3 pe-lg-4 lh-base">
+          支持 macOS、Windows、iPad、iPhone 与 Android 五大平台的纯原生本地优先 Markdown 应用。直接管理纯 .md 文件夹，零云端锁定；集成预览直接编辑、手写批注 (.mkink)、16:9 幻灯片演示、MP4 课程录制、离线 Mermaid、内置 Git 与 BYOK AI。30 天全功能免费试用，后续可按需选择 Basic ($9.99/年)、Pro ($19.99/年)、Premium ($29.99/年) 或买断版 ($79.99)。
+        </p>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#本地优先</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#MarkSketch</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#macOS_Windows</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#iPad_iPhone</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Android</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Markdown2</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#课程批注</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#内置Git</span>
+          
+          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#BYOK_AI</span>
+          
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-3">
+        <h6 class="fw-bold text-dark mb-3">用户手册</h6>
+        <ul class="list-unstyled small mb-0">
+          
+          <li class="mb-2">
+            <a href="/zh/feature.html" class="text-secondary text-decoration-none">
+              ✨ 核心功能亮点
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/zh/changelog.html" class="text-secondary text-decoration-none">
+              📜 版本历史与更新日志 (v1.0.4)
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/zh/start/" class="text-secondary text-decoration-none">
+              完整用户手册
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/zh/syntax/" class="text-secondary text-decoration-none">
+              语法指南（标准 · Markdown2）
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/zh/annotation/" class="text-secondary text-decoration-none">
+              批注 · 幻灯片与 MP4 录课
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/zh/git/" class="text-secondary text-decoration-none">
+              内置可视化 Git
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/zh/ai/" class="text-secondary text-decoration-none">
+              BYOK AI 写作与绘图
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+
+      <div class="col-6 col-lg-4">
+        <h6 class="fw-bold text-dark mb-3">核心文档与资源</h6>
+        <ul class="list-unstyled small mb-0">
+          
+          <li class="mb-2">
+            <a href="/zh/start/getting-started/02-layout.html"
+               
+               class="text-secondary text-decoration-none">
+              菜单结构与 6 大工作区
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/zh/syntax/standard/"
+               
+               class="text-secondary text-decoration-none">
+              ① 标准 Markdown 语法
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/zh/syntax/extended/"
+               
+               class="text-secondary text-decoration-none">
+              ② 扩展 Markdown2 语法
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/zh/start/export/01-export-formats.html"
+               
+               class="text-secondary text-decoration-none">
+              5 种导出格式（PDF · HTML · MD）
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/zh/start/productivity/03-settings-shortcuts.html"
+               
+               class="text-secondary text-decoration-none">
+              设置 · 8 种语言 · 快捷键
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/zh/pricing.html"
+               
+               class="text-secondary text-decoration-none">
+              价格与 30 天免费试用
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/zh/support.html"
+               
+               class="text-secondary text-decoration-none">
+              支持中心（FAQ）
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/zh/terms.html"
+               
+               class="text-secondary text-decoration-none">
+              使用条款
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a href="/zh/privacy.html"
+               
+               class="text-secondary text-decoration-none">
+              隐私政策
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+    </div>
+
+    <hr class="my-3 text-muted">
+    <div class="row align-items-center small">
+      <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+        <p class="mb-0 text-secondary">
+          Copyright &copy; 2026 <strong>JinyDev</strong>. 保留所有权利。
+        </p>
+      </div>
+      <div class="col-md-6 text-center text-md-end">
+        <a href="/zh/support.html" class="text-decoration-none text-secondary me-3">技术支持</a>
+        <a href="/zh/terms.html" class="text-decoration-none text-secondary me-3">使用条款</a>
+        <a href="/zh/privacy.html" class="text-decoration-none text-secondary me-3">隐私政策</a>
+        <a href="#" class="text-decoration-none text-secondary" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+          返回顶部 ↑
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-w76AqPfDkMBDXo30jS1Sgez6pr3x5MlQ1ZAGC+nuZB+EYdgRZgiwxhTBTkF7CXvN"
+    crossorigin="anonymous"></script>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+
+    window.addEventListener('load', async function () {
+      mermaid.initialize({ startOnLoad: false });
+      const mermaidCodes = document.querySelectorAll('pre code.language-mermaid');
+      const mermaidDivs = [];
+      mermaidCodes.forEach(codeBlock => {
+        const mermaidDefinition = codeBlock.textContent.trim();
+        const container = codeBlock.closest('div.highlighter-rouge');
+        const mermaidDiv = document.createElement('div');
+        mermaidDiv.className = 'mermaid';
+        mermaidDiv.textContent = mermaidDefinition;
+        if (container) {
+          container.replaceWith(mermaidDiv);
+        } else if (codeBlock.parentElement) {
+          codeBlock.parentElement.replaceWith(mermaidDiv);
+        }
+        mermaidDivs.push(mermaidDiv);
+      });
+      if (mermaidDivs.length > 0) {
+        await mermaid.run({ nodes: mermaidDivs });
+      }
+    });
+  </script>
+  <script src="/assets/js/toc.js"></script>
+  <script src="/assets/js/lang.js"></script>
+  <script>
+    (function () {
+      var offcanvasEl = document.getElementById('bdNavbar');
+      if (!offcanvasEl) return;
+      offcanvasEl.addEventListener('click', function (e) {
+        var link = e.target.closest('a.mq-nav-dropdown-item, a.mq-nav-dl-link');
+        if (!link) return;
+        // 데스크톱 드롭다운 & 모바일 오프캔버스에서 같은 페이지 앵커/다운로드 클릭 시 깔끔히 닫기
+        if (window.bootstrap) {
+          var oc = window.bootstrap.Offcanvas.getInstance(offcanvasEl);
+          if (oc) oc.hide();
+          var toggle = link.closest('.dropdown')?.querySelector('[data-bs-toggle="dropdown"]');
+          if (toggle) {
+            var dd = window.bootstrap.Dropdown.getInstance(toggle);
+            if (dd) dd.hide();
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+
+</html>

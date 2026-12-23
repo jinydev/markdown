@@ -1,41 +1,64 @@
-# Centralized official store URLs for MarkSketch (used across all 7 languages)
-# Paste each live store URL here once approved — every Download button and Store Badge
-# across all 7 languages updates automatically on the next build.
+# Centralized official store URLs & Standalone Direct Download settings (used across all 7 languages)
+# 1) App Stores: Paste each live store URL below once approved — every Download button and Store Badge
+#    across all 7 languages automatically switches to direct store purchase links on the next Jekyll build.
+# 2) Direct Purchase (Standalone): Update polar_checkout_url once your Polar.sh Checkout Link is created.
 
-apple_url: ""          # e.g. "https://apps.apple.com/app/idXXXXXXXXXX"
-windows_url: ""        # e.g. "https://apps.microsoft.com/detail/XXXXXXXXXXXX"
-android_url: ""        # e.g. "https://play.google.com/store/apps/details?id=com.marksketch.app"
+apple_url: ""          # 승인 후 입력: e.g. "https://apps.apple.com/app/idXXXXXXXXXX"
+windows_url: "https://apps.microsoft.com/detail/9NLJ1FL3M3QT"
+android_url: ""        # 승인 후 입력: e.g. "https://play.google.com/store/apps/details?id=com.marksketch.app"
 
-apple_status: "ready"        # "live" | "ready" (launching soon)
-windows_status: "coming"     # "live" | "coming"
-android_status: "coming"     # "live" | "coming"
+apple_status: "ready"        # "live" | "review" | "ready" | "coming"
+windows_status: "live"       # "live" | "review" | "ready" | "coming" (v1.0.4 Microsoft Store 출시 완료)
+android_status: "coming"     # "live" | "review" | "ready" | "coming"
+
+standalone:
+  version: "1.0.4"
+  price: "$79.99"
+  polar_checkout_url: ""       # Polar Checkout Link 발급 후 입력: e.g. "https://buy.polar.sh/polar_cl_..."
+  polar_portal_url: "https://polar.sh"
+  win_x64_url: "/downloads/windows/MarkSketch_Setup_1.0.4_x64.exe"
+  win_x64_filename: "MarkSketch_Setup_1.0.4_x64.exe"
+  win_x64_size: "51.2 MB"
+  win_arm64_url: "/downloads/windows/MarkSketch_Setup_1.0.4_ARM64.exe"
+  win_arm64_filename: "MarkSketch_Setup_1.0.4_ARM64.exe"
+  win_arm64_size: "47.0 MB"
+  mac_dmg_url: ""              # macOS DMG 업로드 후 입력: e.g. "/downloads/macos/MarkSketch-1.0.4-Universal.dmg"
+  mac_dmg_filename: "MarkSketch-1.0.4-Universal.dmg"
+  mac_dmg_size: "Universal"
 
 status_labels:
   en:
     ready: "Launching Soon"
+    review: "In Store Review"
     coming: "Coming Soon"
     live: "Available Now"
   ko:
     ready: "출시 임박"
+    review: "스토어 심사 중"
     coming: "출시 예정"
     live: "지금 다운로드"
   jp:
     ready: "まもなく公開"
+    review: "審査中"
     coming: "近日公開"
     live: "今すぐ入手"
   fr:
     ready: "Bientôt disponible"
+    review: "En cours d'examen"
     coming: "Prochainement"
     live: "Disponible"
   de:
     ready: "Startet bald"
+    review: "In Prüfung"
     coming: "Demnächst"
     live: "Jetzt laden"
   es:
     ready: "Lanzamiento pronto"
+    review: "En revisión"
     coming: "Próximamente"
     live: "Disponible"
   zh:
     ready: "即将上线"
+    review: "商店审核中"
     coming: "敬请期待"
     live: "立即下载"

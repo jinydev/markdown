@@ -359,7 +359,7 @@ title: "가격 및 플랜 안내 — 30일 무료 체험 · Basic $9.99 · Pro $
 </section>
 
 <!-- 3. PLATFORM ECOSYSTEM SUMMARY -->
-<section class="mq-gray-band">
+<section id="app-stores" class="mq-gray-band" style="scroll-margin-top: 76px;">
   <div class="container">
     <div class="text-center mb-4">
       <span class="mq-pill-tag mb-2" style="background: #fee2e2; color: #b91c1c;">PLATFORM STORE BILLING · 스토어별 독립 결제</span>
@@ -429,6 +429,8 @@ title: "가격 및 플랜 안내 — 30일 무료 체험 · Basic $9.99 · Pro $
         다만 작성하신 <code>.md</code> 문서와 <code>.mkink</code> 판서 파일은 iCloud · OneDrive · Google Drive · Git을 통해 전 플랫폼에서 100% 동일하게 이어서 작업하실 수 있습니다.
       </div>
     </div>
+
+    {% include standalone_download.html %}
   </div>
 </section>
 

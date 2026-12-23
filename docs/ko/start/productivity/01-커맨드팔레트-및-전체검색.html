@@ -22,6 +22,8 @@
         '/index.html': '/',
         '/pricing': '/pricing.html',
         '/pricing.html': '/pricing.html',
+        '/download': '/download.html',
+        '/download.html': '/download.html',
         '/support': '/support.html',
         '/support.html': '/support.html',
         '/terms': '/terms.html',
@@ -127,6 +129,149 @@
     .bd-navbar .nav-link.active {
       color: #ffffff !important;
       font-weight: 700;
+    }
+
+    /* Top Navbar Dropdown (Desktop + Responsive Mobile Offcanvas) */
+    .bd-navbar .mq-nav-dropdown-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.32rem;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .bd-navbar .mq-nav-dropdown-toggle::after {
+      display: none !important;
+    }
+
+    .mq-nav-chevron {
+      flex: none;
+      width: 14px;
+      height: 14px;
+      opacity: 0.8;
+      transition: transform 0.2s ease, opacity 0.15s ease;
+    }
+
+    .bd-navbar .mq-nav-dropdown-toggle[aria-expanded="true"] .mq-nav-chevron {
+      transform: rotate(180deg);
+      opacity: 1;
+    }
+
+    .mq-nav-dropdown-menu {
+      min-width: 280px;
+      padding: 0.5rem;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: #0f172a;
+      box-shadow: 0 20px 44px -12px rgba(2, 6, 23, 0.6);
+      margin-top: 0.45rem !important;
+    }
+
+    .mq-nav-dropdown-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.12rem;
+      padding: 0.58rem 0.8rem;
+      border-radius: 10px;
+      color: #f8fafc !important;
+      text-decoration: none !important;
+      transition: background 0.15s ease;
+    }
+
+    .mq-nav-dropdown-item:hover,
+    .mq-nav-dropdown-item:focus-visible {
+      background: rgba(59, 130, 246, 0.18);
+      color: #ffffff !important;
+      outline: none;
+    }
+
+    .mq-nav-dropdown-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #f8fafc;
+    }
+
+    .mq-nav-dropdown-desc {
+      font-size: 0.74rem;
+      line-height: 1.35;
+      color: #94a3b8;
+    }
+
+    .mq-nav-dropdown-divider {
+      margin: 0.45rem 0.25rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .mq-nav-dl-header {
+      padding: 0.25rem 0.75rem 0.2rem;
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #60a5fa;
+    }
+
+    .mq-nav-dl-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.48rem 0.75rem;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #e2e8f0 !important;
+      text-decoration: none !important;
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      margin: 0.3rem 0.2rem 0;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .mq-nav-dl-link:hover,
+    .mq-nav-dl-link:focus-visible {
+      background: rgba(37, 99, 235, 0.26);
+      border-color: rgba(96, 165, 250, 0.55);
+      color: #ffffff !important;
+      outline: none;
+    }
+
+    .mq-nav-dl-size {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #94a3b8;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 992px) {
+      .bd-navbar .mq-nav-dropdown-toggle {
+        width: auto;
+      }
+    }
+
+    @media (max-width: 991.98px) {
+      .bd-navbar .mq-nav-dropdown-menu {
+        position: static !important;
+        transform: none !important;
+        float: none;
+        width: 100%;
+        min-width: 0;
+        margin: 0.2rem 0 0.6rem !important;
+        padding: 0.45rem 0.5rem;
+        background: rgba(15, 23, 42, 0.65);
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        border-left: 3px solid #3b82f6;
+        border-radius: 10px;
+        box-shadow: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mq-nav-chevron {
+        transition: none;
+      }
     }
 
     /* Language Switcher (Right Navbar) */
@@ -363,47 +508,101 @@
         <div class="offcanvas-body p-4 pt-0 p-lg-0">
           <hr class="d-lg-none text-white-50">
 
+          
           <ul class="navbar-nav flex-column flex-lg-row bd-navbar-nav">
+            
             
             <li class="nav-item">
               <a class="nav-link py-2 px-0 px-lg-2 "
                 href="/ko/feature.html">주요 기능</a>
             </li>
             
-            <li class="nav-item">
-              <a class="nav-link py-2 px-0 px-lg-2 "
-                href="/ko/pricing.html">가격 및 정책</a>
+            
+            
+            <li class="nav-item dropdown">
+              <a class="nav-link py-2 px-0 px-lg-2 mq-nav-dropdown-toggle "
+                href="/ko/pricing.html"
+                id="navDropdown-2"
+                role="button"
+                data-bs-toggle="dropdown"
+                data-bs-auto-close="outside"
+                aria-expanded="false">
+                <span>가격 및 정책</span>
+                <svg class="mq-nav-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 6l4 4 4-4" />
+                </svg>
+              </a>
+              <div class="dropdown-menu mq-nav-dropdown-menu" aria-labelledby="navDropdown-2">
+                
+                <a class="mq-nav-dropdown-item" href="/ko/pricing.html">
+                  <span class="mq-nav-dropdown-title">가격정책</span>
+                  <span class="mq-nav-dropdown-desc">30일 무료 체험 · 3단계 구독 & 평생회원</span>
+                </a>
+                
+                <a class="mq-nav-dropdown-item" href="/ko/pricing.html#app-stores">
+                  <span class="mq-nav-dropdown-title">앱스토어</span>
+                  <span class="mq-nav-dropdown-desc">Apple App Store · Microsoft Store · Google Play</span>
+                </a>
+                
+                <a class="mq-nav-dropdown-item" href="/ko/pricing.html#direct-purchase">
+                  <span class="mq-nav-dropdown-title">라이센스</span>
+                  <span class="mq-nav-dropdown-desc">독립 설치판 1회 구매 · Polar 시리얼 키</span>
+                </a>
+                
+
+                
+                <div class="mq-nav-dropdown-divider" role="separator"></div>
+                <a class="mq-nav-dl-link" href="/ko/download.html">
+                  <span>⬇️ 다운로드</span>
+                  <span class="mq-nav-dl-size">v1.0.4 →</span>
+                </a>
+                
+              </div>
             </li>
+            
+            
             
             <li class="nav-item">
               <a class="nav-link py-2 px-0 px-lg-2 active"
                 href="/ko/start/">사용자 매뉴얼</a>
             </li>
             
+            
+            
             <li class="nav-item">
               <a class="nav-link py-2 px-0 px-lg-2 "
                 href="/ko/syntax/">문법</a>
             </li>
+            
+            
             
             <li class="nav-item">
               <a class="nav-link py-2 px-0 px-lg-2 "
                 href="/ko/annotation/">판서 · 발표</a>
             </li>
             
+            
+            
             <li class="nav-item">
               <a class="nav-link py-2 px-0 px-lg-2 "
                 href="/ko/git/">Git</a>
             </li>
+            
+            
             
             <li class="nav-item">
               <a class="nav-link py-2 px-0 px-lg-2 "
                 href="/ko/ai/">AI 협업</a>
             </li>
             
+            
+            
             <li class="nav-item">
               <a class="nav-link py-2 px-0 px-lg-2 "
                 href="/ko/changelog.html">업데이트</a>
             </li>
+            
             
           </ul>
 
@@ -1440,6 +1639,26 @@
   </script>
   <script src="/assets/js/toc.js"></script>
   <script src="/assets/js/lang.js"></script>
+  <script>
+    (function () {
+      var offcanvasEl = document.getElementById('bdNavbar');
+      if (!offcanvasEl) return;
+      offcanvasEl.addEventListener('click', function (e) {
+        var link = e.target.closest('a.mq-nav-dropdown-item, a.mq-nav-dl-link');
+        if (!link) return;
+        // 데스크톱 드롭다운 & 모바일 오프캔버스에서 같은 페이지 앵커/다운로드 클릭 시 깔끔히 닫기
+        if (window.bootstrap) {
+          var oc = window.bootstrap.Offcanvas.getInstance(offcanvasEl);
+          if (oc) oc.hide();
+          var toggle = link.closest('.dropdown')?.querySelector('[data-bs-toggle="dropdown"]');
+          if (toggle) {
+            var dd = window.bootstrap.Dropdown.getInstance(toggle);
+            if (dd) dd.hide();
+          }
+        }
+      });
+    })();
+  </script>
 </body>
 
 </html>

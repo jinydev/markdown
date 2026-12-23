@@ -258,7 +258,7 @@ title: "Pricing & Plans — 30-Day Free Trial · Basic $9.99 · Pro $19.99 · Pr
 </section>
 
 <!-- Store-by-Store Billing Clarity -->
-<section class="mq-soft-band py-5">
+<section id="app-stores" class="mq-soft-band py-5" style="scroll-margin-top: 76px;">
   <div class="container">
     <div class="text-center mb-4">
       <span class="badge rounded-pill mb-2" style="background: #dbeafe; color: #1e40af;">PLATFORM STORE BILLING</span>
@@ -314,6 +314,8 @@ title: "Pricing & Plans — 30-Day Free Trial · Basic $9.99 · Pro $19.99 · Pr
     <div class="alert alert-light border mt-4 mb-0 small text-secondary">
       <strong>100% Cross-OS File Compatibility:</strong> Even when using MarkSketch on multiple operating systems, your <code>.md</code> files and <code>.mkink</code> annotation sidecars sync identically through iCloud Drive, OneDrive, Google Drive, or Git.
     </div>
+
+    {% include standalone_download.html %}
   </div>
 </section>
 

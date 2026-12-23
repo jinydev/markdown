@@ -1,0 +1,732 @@
+{% assign decoded_url = page.url | url_decode %}
+{% assign first_seg = decoded_url | split: '/' | slice: 1 | first %}
+{% assign site_lang = "en" %}
+{% assign lang_prefix = "" %}
+{% if first_seg == "ko" or first_seg == "jp" or first_seg == "fr" or first_seg == "de" or first_seg == "es" or first_seg == "zh" %}
+  {% assign site_lang = first_seg %}
+  {% assign lang_prefix = "/" | append: first_seg %}
+{% endif %}
+{% assign st = site.data.stores %}
+{% assign st_labels = st.status_labels[site_lang] | default: st.status_labels.en %}
+{% assign sd = st.standalone %}
+{% assign has_polar = false %}
+{% if sd.polar_checkout_url and sd.polar_checkout_url != "" %}
+  {% assign has_polar = true %}
+{% endif %}
+{% assign has_mac_dmg = false %}
+{% if sd.mac_dmg_url and sd.mac_dmg_url != "" %}
+  {% assign has_mac_dmg = true %}
+{% endif %}
+{% assign has_win_store = false %}
+{% if st.windows_url and st.windows_url != "" %}
+  {% assign has_win_store = true %}
+{% endif %}
+{% assign has_apple_store = false %}
+{% if st.apple_url and st.apple_url != "" %}
+  {% assign has_apple_store = true %}
+{% endif %}
+
+<style>
+/* 1. Editorial Full-Bleed Background Hero */
+.mq-dl-hero {
+  position: relative;
+  overflow: hidden;
+  background-color: #0b1120;
+  color: #f8fafc;
+  padding: 5.25rem 0 5.5rem;
+}
+
+.mq-dl-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: 76% center;
+  background-repeat: no-repeat;
+  opacity: 0.72;
+  transform: scale(1.02);
+  pointer-events: none;
+}
+
+.mq-dl-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(59, 130, 246, 0.16), transparent 45%),
+    linear-gradient(90deg,
+      rgba(11, 17, 32, 0.96) 0%,
+      rgba(15, 23, 42, 0.92) 45%,
+      rgba(22, 30, 58, 0.54) 72%,
+      rgba(15, 23, 42, 0.32) 100%);
+  pointer-events: none;
+}
+
+.mq-dl-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+}
+
+.mq-dl-hero h1,
+.mq-dl-hero p,
+.mq-dl-section h2,
+.mq-dl-section-tinted h2,
+.mq-dl-section p,
+.mq-dl-section-tinted p {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.mq-dl-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+}
+
+.mq-dl-hero-eyebrow {
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #fbbf24;
+}
+
+.mq-dl-hero-platforms {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  font-size: 0.82rem;
+  color: #94a3b8;
+}
+
+@media (max-width: 991.98px) {
+  .mq-dl-hero-bg {
+    background-position: center center;
+    opacity: 0.38;
+  }
+  .mq-dl-hero::after {
+    background: linear-gradient(180deg, rgba(11, 17, 32, 0.84) 0%, rgba(15, 23, 42, 0.92) 100%);
+  }
+}
+
+/* 2. Alternating Editorial Sections */
+.mq-dl-section {
+  padding: 4.25rem 0;
+  background: #ffffff;
+}
+
+.mq-dl-section-tinted {
+  padding: 4.25rem 0;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.mq-dl-container {
+  max-width: 1020px;
+}
+
+.mq-dl-sec-kicker {
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #2563eb;
+  margin-bottom: 0.4rem;
+}
+
+/* 3. Card-less Editorial Download List */
+.mq-dl-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid #e2e8f0;
+}
+
+.mq-dl-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding: 1.25rem 0.75rem;
+  border-bottom: 1px solid #e2e8f0;
+  transition: background 0.15s ease;
+}
+
+.mq-dl-row:hover {
+  background: rgba(241, 245, 249, 0.7);
+}
+
+.mq-dl-row-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.mq-dl-os-icon {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #0f172a;
+  color: #ffffff;
+  margin-top: 2px;
+}
+
+.mq-dl-os-icon.mac {
+  background: linear-gradient(135deg, #334155 0%, #0f172a 100%);
+}
+
+.mq-dl-os-icon.win {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
+}
+
+.mq-dl-row-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 1.03rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.2rem;
+}
+
+.mq-dl-row-meta {
+  font-size: 0.85rem;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.mq-dl-row-meta code {
+  font-size: 0.82rem;
+  color: #334155;
+  background: #f1f5f9;
+  padding: 0.1rem 0.4rem;
+  border-radius: 5px;
+}
+
+.mq-dl-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-shrink: 0;
+}
+
+.mq-dl-size {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #64748b;
+  min-width: 64px;
+  text-align: right;
+}
+
+.mq-dl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.56rem 1.2rem;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.mq-dl-btn:hover {
+  transform: translateY(-1px);
+}
+
+.mq-dl-btn-primary {
+  background: #0f172a;
+  color: #ffffff !important;
+  border: 1px solid #0f172a;
+}
+
+.mq-dl-btn-primary:hover {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff !important;
+}
+
+.mq-dl-btn-gold {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #0f172a !important;
+  border: none;
+  box-shadow: 0 10px 22px -10px rgba(245, 158, 11, 0.6);
+}
+
+.mq-dl-btn-gold:hover {
+  filter: brightness(1.06);
+  color: #0f172a !important;
+}
+
+.mq-dl-btn-polar {
+  background: linear-gradient(135deg, #2563eb 0%, #4338ca 100%);
+  color: #ffffff !important;
+  border: none;
+  box-shadow: 0 10px 22px -10px rgba(37, 99, 235, 0.55);
+}
+
+.mq-dl-btn-polar:hover {
+  filter: brightness(1.07);
+  color: #ffffff !important;
+}
+
+.mq-dl-btn-outline {
+  background: transparent;
+  color: #334155 !important;
+  border: 1px solid #cbd5e1;
+}
+
+.mq-dl-btn-outline:hover {
+  border-color: #0f172a;
+  color: #0f172a !important;
+}
+
+.mq-dl-btn-hero-ghost {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc !important;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.mq-dl-btn-hero-ghost:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff !important;
+}
+
+.mq-dl-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+}
+
+.mq-dl-pill-blue { background: #dbeafe; color: #1d4ed8; }
+.mq-dl-pill-amber { background: #fef3c7; color: #92400e; }
+.mq-dl-pill-green { background: #dcfce7; color: #166534; }
+.mq-dl-pill-slate { background: #e2e8f0; color: #475569; }
+
+/* 4. Polar License Section (Numbered List + Visual) */
+.mq-dl-visual-frame {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 18px 40px -22px rgba(15, 23, 42, 0.25);
+  background: #ffffff;
+}
+
+.mq-dl-visual-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.mq-dl-step-list {
+  list-style: none;
+  margin: 1.25rem 0 1.5rem;
+  padding: 0;
+  border-top: 1px solid #e2e8f0;
+}
+
+.mq-dl-step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.95rem 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.mq-dl-step-num {
+  flex: 0 0 30px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #2563eb;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  padding-top: 2px;
+}
+
+@media (max-width: 767.98px) {
+  .mq-dl-hero { padding: 3rem 0 3.25rem; }
+  .mq-dl-section, .mq-dl-section-tinted { padding: 3rem 0; }
+  .mq-dl-row { padding: 1.1rem 0.25rem; }
+  .mq-dl-row-actions { width: 100%; justify-content: space-between; padding-left: 58px; }
+  .mq-dl-size { text-align: left; }
+}
+</style>
+
+<!-- ═══════════════════════════════════════════════════════════
+     HERO SECTION (Full-Bleed Background Visual · Windows & macOS)
+     ═══════════════════════════════════════════════════════════ -->
+<section class="mq-dl-hero">
+  <div class="mq-dl-hero-bg"
+       style="background-image: url('{{ '/assets/img/download/download_hero_desktop.jpg' | relative_url }}');"
+       aria-hidden="true"></div>
+  <div class="container mq-dl-container">
+    <div class="mq-dl-hero-inner">
+      <div class="mq-dl-eyebrow mq-dl-hero-eyebrow mb-3">
+        MARKSKETCH v{{ sd.version }} · WINDOWS &amp; MACOS
+      </div>
+      <h1 class="fw-bold mb-3" style="font-size: clamp(2rem, 3.8vw, 2.95rem); letter-spacing: -0.025em; line-height: 1.24;">
+        {% if site_lang == "ko" %}
+          Windows와 Mac을 위한<br>순수 네이티브 MarkSketch
+        {% else %}
+          Pure Native MarkSketch<br>for Windows &amp; macOS
+        {% endif %}
+      </h1>
+      <p class="mb-4" style="color: #cbd5e1; font-size: 1.03rem; line-height: 1.75; max-width: 600px;">
+        {% if site_lang == "ko" %}
+          설치 즉시 <strong class="text-white">30일 전 기능 무료 체험</strong>이 시작됩니다.<br class="d-none d-sm-inline">
+          <strong class="text-white">직접 다운로드 설치판</strong>은 월·연 구독제 없이 <strong class="text-white">1회성 구매({{ sd.price }}) 영구 버전 전용</strong>이며,
+          구독제를 원하시면 공식 앱 스토어를 선택하세요.
+        {% else %}
+          Start immediately with a <strong class="text-white">30-day unrestricted free trial</strong>.<br class="d-none d-sm-inline">
+          <strong class="text-white">Direct Download installers</strong> are strictly <strong class="text-white">one-time lifetime licenses ({{ sd.price }}, no subscriptions)</strong>; use an official App Store for annual plans.
+        {% endif %}
+      </p>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="#direct-downloads" class="mq-dl-btn mq-dl-btn-gold">
+          {% if site_lang == "ko" %}직접 설치 파일 다운로드 ↓{% else %}Direct Installers ↓{% endif %}
+        </a>
+        <a href="#store-downloads" class="mq-dl-btn mq-dl-btn-hero-ghost">
+          {% if site_lang == "ko" %}공식 앱 스토어 (구독/평생){% else %}Official App Stores{% endif %}
+        </a>
+      </div>
+      <div class="mq-dl-hero-platforms">
+        <span>Windows 10/11 (x64 · ARM64)</span>
+        <span style="opacity: 0.45;">·</span>
+        <span>macOS 14+ (Apple Silicon · Intel)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 1: 직접 다운로드 목록 (Windows & macOS · 카드 없는 리스트)
+     ═══════════════════════════════════════════════════════════ -->
+<section id="direct-downloads" class="mq-dl-section" style="scroll-margin-top: 76px;">
+  <div class="container mq-dl-container">
+    <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-4">
+      <div>
+        <div class="mq-dl-sec-kicker">
+          {% if site_lang == "ko" %}OPTION 01 · DIRECT DOWNLOAD · 1회 구매 영구 버전 전용 (구독 없음){% else %}OPTION 01 · DIRECT DOWNLOAD · ONE-TIME LIFETIME ONLY (NO SUBSCRIPTION){% endif %}
+        </div>
+        <h2 class="h3 fw-bold text-dark mb-1">
+          {% if site_lang == "ko" %}데스크톱 직접 설치 파일 목록 (Windows · macOS){% else %}Desktop Direct Installers (Windows · macOS){% endif %}
+        </h2>
+        <p class="small text-secondary mb-0">
+          {% if site_lang == "ko" %}
+            사용 중인 PC 환경에 맞는 설치 파일을 선택해 바로 내려받으세요. 앱 스토어 버전과 기능은 100% 동일합니다.
+          {% else %}
+            Choose the installer matching your desktop OS and CPU architecture. Features are 100% identical to App Store builds.
+          {% endif %}
+        </p>
+      </div>
+      <span class="mq-dl-pill mq-dl-pill-amber">
+        {% if site_lang == "ko" %}최신 v{{ sd.version }} · 30일 무료 체험{% else %}Latest v{{ sd.version }} · 30-Day Free Trial{% endif %}
+      </span>
+    </div>
+
+    <ul class="mq-dl-list">
+      <!-- Row 1: Windows x64 -->
+      <li class="mq-dl-row">
+        <div class="mq-dl-row-main">
+          <span class="mq-dl-os-icon win" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <rect x="2" y="2" width="9.2" height="9.2" rx="1"/>
+              <rect x="12.8" y="2" width="9.2" height="9.2" rx="1"/>
+              <rect x="2" y="12.8" width="9.2" height="9.2" rx="1"/>
+              <rect x="12.8" y="12.8" width="9.2" height="9.2" rx="1"/>
+            </svg>
+          </span>
+          <div>
+            <div class="mq-dl-row-title">
+              <span>Windows 10 / 11 — x64</span>
+              <span class="mq-dl-pill mq-dl-pill-blue">{% if site_lang == "ko" %}일반 PC 권장{% else %}Recommended{% endif %}</span>
+            </div>
+            <div class="mq-dl-row-meta">
+              <code>{{ sd.win_x64_filename }}</code> ·
+              {% if site_lang == "ko" %}Intel / AMD 64비트 · 8개 국어 설치/제거 마법사 · <code>JinyDev\MarkSketch</code>{% else %}Intel / AMD 64-bit · 8-language Setup &amp; Uninstall Wizard{% endif %}
+            </div>
+          </div>
+        </div>
+        <div class="mq-dl-row-actions">
+          <span class="mq-dl-size">{{ sd.win_x64_size }}</span>
+          <a href="{{ sd.win_x64_url | relative_url }}" download="{{ sd.win_x64_filename }}" class="mq-dl-btn mq-dl-btn-primary">
+            ⬇️ {% if site_lang == "ko" %}다운로드{% else %}Download{% endif %}
+          </a>
+        </div>
+      </li>
+
+      <!-- Row 2: Windows ARM64 -->
+      <li class="mq-dl-row">
+        <div class="mq-dl-row-main">
+          <span class="mq-dl-os-icon win" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <rect x="2" y="2" width="9.2" height="9.2" rx="1"/>
+              <rect x="12.8" y="2" width="9.2" height="9.2" rx="1"/>
+              <rect x="2" y="12.8" width="9.2" height="9.2" rx="1"/>
+              <rect x="12.8" y="12.8" width="9.2" height="9.2" rx="1"/>
+            </svg>
+          </span>
+          <div>
+            <div class="mq-dl-row-title">
+              <span>Windows 10 / 11 — ARM64</span>
+              <span class="mq-dl-pill mq-dl-pill-slate">ARM Native</span>
+            </div>
+            <div class="mq-dl-row-meta">
+              <code>{{ sd.win_arm64_filename }}</code> ·
+              {% if site_lang == "ko" %}Surface Pro 11 · Snapdragon X · Apple Silicon 패러렐즈 Windows 11{% else %}Surface Pro 11 · Snapdragon X · Parallels on Apple Silicon{% endif %}
+            </div>
+          </div>
+        </div>
+        <div class="mq-dl-row-actions">
+          <span class="mq-dl-size">{{ sd.win_arm64_size }}</span>
+          <a href="{{ sd.win_arm64_url | relative_url }}" download="{{ sd.win_arm64_filename }}" class="mq-dl-btn mq-dl-btn-primary">
+            ⬇️ {% if site_lang == "ko" %}다운로드{% else %}Download{% endif %}
+          </a>
+        </div>
+      </li>
+
+      <!-- Row 3: macOS Universal DMG -->
+      <li class="mq-dl-row">
+        <div class="mq-dl-row-main">
+          <span class="mq-dl-os-icon mac" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.95 1.07.08 2.17-.54 2.83-1.33z"/>
+            </svg>
+          </span>
+          <div>
+            <div class="mq-dl-row-title">
+              <span>macOS 14+ (Sonoma 이상) — Universal</span>
+              {% if has_mac_dmg %}
+                <span class="mq-dl-pill mq-dl-pill-green">Apple Silicon · Intel</span>
+              {% else %}
+                <span class="mq-dl-pill mq-dl-pill-amber">{% if site_lang == "ko" %}직접 배포판 준비 중{% else %}DMG Preparing{% endif %}</span>
+              {% endif %}
+            </div>
+            <div class="mq-dl-row-meta">
+              <code>{{ sd.mac_dmg_filename }}</code> ·
+              {% if site_lang == "ko" %}Apple Silicon (M1~M4) &amp; Intel 네이티브 · SwiftUI 순수 네이티브 앱{% else %}Apple Silicon (M1–M4) &amp; Intel Universal · Pure Native SwiftUI{% endif %}
+            </div>
+          </div>
+        </div>
+        <div class="mq-dl-row-actions">
+          <span class="mq-dl-size">{{ sd.mac_dmg_size }}</span>
+          {% if has_mac_dmg %}
+            <a href="{{ sd.mac_dmg_url | relative_url }}" download="{{ sd.mac_dmg_filename }}" class="mq-dl-btn mq-dl-btn-primary">
+              ⬇️ {% if site_lang == "ko" %}다운로드{% else %}Download{% endif %}
+            </a>
+          {% else %}
+            <a href="#store-downloads" class="mq-dl-btn mq-dl-btn-outline">
+              {% if site_lang == "ko" %}Mac App Store 보기 →{% else %}View Mac App Store →{% endif %}
+            </a>
+          {% endif %}
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 2: 1회 구매 영구 라이선스 (Polar MoR · 생성형 이미지 + 번호 목록)
+     ═══════════════════════════════════════════════════════════ -->
+<section id="direct-purchase" class="mq-dl-section-tinted" style="scroll-margin-top: 76px;">
+  <div class="container mq-dl-container">
+    <div class="row align-items-center g-4 g-lg-5">
+      <div class="col-lg-5">
+        <div class="mq-dl-visual-frame">
+          <img src="{{ '/assets/img/download/download_license_key.jpg' | relative_url }}"
+               alt="{% if site_lang == 'ko' %}MarkSketch 1회 구매 영구 라이선스 키{% else %}MarkSketch one-time lifetime license key{% endif %}"
+               loading="lazy" />
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="mq-dl-sec-kicker" style="color: #b45309;">
+          {% if site_lang == "ko" %}ONE-TIME LIFETIME LICENSE · 구독제 미적용{% else %}ONE-TIME LIFETIME LICENSE · NO SUBSCRIPTIONS{% endif %}
+        </div>
+        <h2 class="h3 fw-bold text-dark mb-2">
+          {% if site_lang == "ko" %}
+            구독 없이 단 1회 구매({{ sd.price }})로<br>모든 Premium 기능을 평생 소유하세요
+          {% else %}
+            Pay Once ({{ sd.price }}) and Own Every<br>Premium Feature Forever
+          {% endif %}
+        </h2>
+        <p class="small text-secondary mb-0" style="line-height: 1.65;">
+          {% if site_lang == "ko" %}
+            직접 다운로드 설치판에는 월·연 구독제가 적용되지 않으며, <strong>1회성 영구 라이선스</strong>로만 인증됩니다.
+            글로벌 MoR 결제 플랫폼 <strong>Polar.sh</strong>를 통해 한국·해외 카드 결제 및 세금(VAT) 인보이스가 안전하게 처리됩니다.
+          {% else %}
+            Direct Download installers never use recurring subscriptions—they unlock permanently with a single one-time key.
+            Global card payments and VAT invoicing are handled securely by <strong>Polar.sh (Merchant of Record)</strong>.
+          {% endif %}
+        </p>
+
+        <ol class="mq-dl-step-list">
+          <li class="mq-dl-step-item">
+            <span class="mq-dl-step-num">01</span>
+            <div class="small text-secondary">
+              <strong class="text-dark">{% if site_lang == "ko" %}설치 및 30일 무료 체험{% else %}Install &amp; Try Free for 30 Days{% endif %}</strong> —
+              {% if site_lang == "ko" %}위 목록에서 설치 파일을 실행하면 카드 등록 없이 30일간 전 기능을 먼저 써볼 수 있습니다.{% else %}Run the installer above to enjoy 30 days of unrestricted Premium access with no card required.{% endif %}
+            </div>
+          </li>
+          <li class="mq-dl-step-item">
+            <span class="mq-dl-step-num">02</span>
+            <div class="small text-secondary">
+              <strong class="text-dark">{% if site_lang == "ko" %}Polar에서 1회 라이선스 구매{% else %}One-Time Purchase via Polar{% endif %}</strong> —
+              {% if site_lang == "ko" %}결제 완료 즉시 구매자 이메일로 전용 시리얼 키가 자동 발송됩니다 (기기 이전 가능).{% else %}Your personal license key is emailed immediately upon checkout and can be transferred between PCs.{% endif %}
+            </div>
+          </li>
+          <li class="mq-dl-step-item">
+            <span class="mq-dl-step-num">03</span>
+            <div class="small text-secondary">
+              <strong class="text-dark">{% if site_lang == "ko" %}앱에 시리얼 키 입력 → 영구 활성화{% else %}Paste Key in App → Unlocked Forever{% endif %}</strong> —
+              {% if site_lang == "ko" %}앱 우측 상단 배지에 시리얼 키(또는 오프라인 베타/지인 키 <code>MSK1-...</code>)를 입력하면 즉시 영구 해제됩니다.{% else %}Click the top-right license badge and paste your Polar key (or offline <code>MSK1-...</code> key) to unlock forever.{% endif %}
+            </div>
+          </li>
+        </ol>
+
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          {% if has_polar %}
+            <a href="{{ sd.polar_checkout_url }}" target="_blank" rel="noopener" class="mq-dl-btn mq-dl-btn-polar">
+              🔑 {% if site_lang == "ko" %}Polar에서 평생 라이선스 구매 ({{ sd.price }}){% else %}Buy Lifetime License via Polar ({{ sd.price }}){% endif %}
+            </a>
+          {% else %}
+            <a href="{% if site_lang == 'ko' %}{{ '/ko/start/01-설치-및-화면구성.html#install-direct' | relative_url }}{% else %}{{ '/start/getting-started/01-install.html#install-direct' | relative_url }}{% endif %}" class="mq-dl-btn mq-dl-btn-polar">
+              🔑 {% if site_lang == "ko" %}Polar 구매 · 시리얼 키 인증 가이드{% else %}Polar Purchase &amp; Activation Guide{% endif %}
+            </a>
+          {% endif %}
+          <a href="{{ lang_prefix | append: '/pricing.html' | relative_url }}" class="small fw-semibold text-decoration-none text-dark">
+            {% if site_lang == "ko" %}전체 요금제 비교 보기 →{% else %}Compare all plans →{% endif %}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 3: 공식 앱 스토어 목록 (Windows Microsoft Store · macOS App Store)
+     ═══════════════════════════════════════════════════════════ -->
+<section id="store-downloads" class="mq-dl-section" style="scroll-margin-top: 76px;">
+  <div class="container mq-dl-container">
+    <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-4">
+      <div>
+        <div class="mq-dl-sec-kicker">
+          {% if site_lang == "ko" %}OPTION 02 · OFFICIAL APP STORES · 구독제 &amp; 평생회원 선택{% else %}OPTION 02 · OFFICIAL APP STORES · SUBSCRIPTION OR LIFETIME{% endif %}
+        </div>
+        <h2 class="h3 fw-bold text-dark mb-1">
+          {% if site_lang == "ko" %}공식 앱 스토어에서 설치하기{% else %}Install from Official App Stores{% endif %}
+        </h2>
+        <p class="small text-secondary mb-0">
+          {% if site_lang == "ko" %}
+            연간 구독(Basic $9.99 · Pro $19.99 · Premium $29.99)이나 스토어 자동 업데이트를 원하시면 공식 앱 스토어를 이용하세요.
+          {% else %}
+            Prefer annual subscriptions (Basic $9.99 · Pro $19.99 · Premium $29.99) and store-managed automatic updates? Use an official App Store.
+          {% endif %}
+        </p>
+      </div>
+    </div>
+
+    <ul class="mq-dl-list">
+      <!-- Microsoft Store (Windows) -->
+      <li class="mq-dl-row">
+        <div class="mq-dl-row-main">
+          <span class="mq-dl-os-icon" style="background: #0f172a;" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20">
+              <rect x="2" y="2" width="9.3" height="9.3" rx="1.2" fill="#F25022"/>
+              <rect x="12.7" y="2" width="9.3" height="9.3" rx="1.2" fill="#7FBA00"/>
+              <rect x="2" y="12.7" width="9.3" height="9.3" rx="1.2" fill="#00A4EF"/>
+              <rect x="12.7" y="12.7" width="9.3" height="9.3" rx="1.2" fill="#FFB900"/>
+            </svg>
+          </span>
+          <div>
+            <div class="mq-dl-row-title">
+              <span>Microsoft Store — Windows 10 / 11</span>
+              {% if has_win_store %}
+                <span class="mq-dl-pill mq-dl-pill-green">{{ st_labels.live }}</span>
+              {% else %}
+                <span class="mq-dl-pill mq-dl-pill-blue">{{ st_labels[st.windows_status] | default: st_labels.review }}</span>
+              {% endif %}
+            </div>
+            <div class="mq-dl-row-meta">
+              {% if site_lang == "ko" %}공식 MSIX 패키지 · 자동 업데이트 · Microsoft 계정 연동 구독(Basic/Pro/Premium) 및 평생회원{% else %}Official MSIX · Auto updates · Subscriptions (Basic/Pro/Premium) &amp; Lifetime via Microsoft Account{% endif %}
+            </div>
+          </div>
+        </div>
+        <div class="mq-dl-row-actions">
+          {% if has_win_store %}
+            <a href="{{ st.windows_url }}" target="_blank" rel="noopener" class="mq-dl-btn mq-dl-btn-primary">
+              {% if site_lang == "ko" %}Microsoft Store 열기 →{% else %}Open Microsoft Store →{% endif %}
+            </a>
+          {% else %}
+            <a href="{% if site_lang == 'ko' %}{{ '/ko/start/01-설치-및-화면구성.html#install-windows' | relative_url }}{% else %}{{ '/start/getting-started/01-install.html#install-windows' | relative_url }}{% endif %}" class="mq-dl-btn mq-dl-btn-outline">
+              {% if site_lang == "ko" %}스토어 안내 보기 →{% else %}Store Details →{% endif %}
+            </a>
+          {% endif %}
+        </div>
+      </li>
+
+      <!-- Mac App Store (macOS) -->
+      <li class="mq-dl-row">
+        <div class="mq-dl-row-main">
+          <span class="mq-dl-os-icon mac" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="#ffffff">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.95 1.07.08 2.17-.54 2.83-1.33z"/>
+            </svg>
+          </span>
+          <div>
+            <div class="mq-dl-row-title">
+              <span>Mac App Store — macOS 14+</span>
+              {% if has_apple_store %}
+                <span class="mq-dl-pill mq-dl-pill-green">{{ st_labels.live }}</span>
+              {% else %}
+                <span class="mq-dl-pill mq-dl-pill-amber">{{ st_labels[st.apple_status] | default: st_labels.ready }}</span>
+              {% endif %}
+            </div>
+            <div class="mq-dl-row-meta">
+              {% if site_lang == "ko" %}Apple Universal Purchase · 1회 구매로 Mac · iPad · iPhone 통합 이용 · iCloud Drive 동기화{% else %}Apple Universal Purchase · Unlocks Mac, iPad &amp; iPhone together · iCloud Drive sync{% endif %}
+            </div>
+          </div>
+        </div>
+        <div class="mq-dl-row-actions">
+          {% if has_apple_store %}
+            <a href="{{ st.apple_url }}" target="_blank" rel="noopener" class="mq-dl-btn mq-dl-btn-primary">
+              {% if site_lang == "ko" %}App Store 열기 →{% else %}Open App Store →{% endif %}
+            </a>
+          {% else %}
+            <a href="{% if site_lang == 'ko' %}{{ '/ko/start/01-설치-및-화면구성.html#install-apple' | relative_url }}{% else %}{{ '/start/getting-started/01-install.html#install-apple' | relative_url }}{% endif %}" class="mq-dl-btn mq-dl-btn-outline">
+              {% if site_lang == "ko" %}스토어 안내 보기 →{% else %}Store Details →{% endif %}
+            </a>
+          {% endif %}
+        </div>
+      </li>
+    </ul>
+
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-4 small text-secondary">
+      <span>
+        {% if site_lang == "ko" %}모바일 앱(iPad · iPhone · Android) 안내도 설치 가이드에서 확인하실 수 있습니다.{% else %}Looking for iPad, iPhone, or Android apps? See our full installation guide.{% endif %}
+      </span>
+      <a href="{% if site_lang == 'ko' %}{{ '/ko/start/01-설치-및-화면구성.html' | relative_url }}{% else %}{{ '/start/getting-started/01-install.html' | relative_url }}{% endif %}" class="fw-semibold text-decoration-none text-dark">
+        {% if site_lang == "ko" %}전체 플랫폼 설치 가이드 →{% else %}Full installation guide →{% endif %}
+      </a>
+    </div>
+  </div>
+</section>

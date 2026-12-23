@@ -22,6 +22,8 @@
         '/index.html': '/',
         '/pricing': '/pricing.html',
         '/pricing.html': '/pricing.html',
+        '/download': '/download.html',
+        '/download.html': '/download.html',
         '/support': '/support.html',
         '/support.html': '/support.html',
         '/terms': '/terms.html',
@@ -127,6 +129,149 @@
     .bd-navbar .nav-link.active {
       color: #ffffff !important;
       font-weight: 700;
+    }
+
+    /* Top Navbar Dropdown (Desktop + Responsive Mobile Offcanvas) */
+    .bd-navbar .mq-nav-dropdown-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.32rem;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .bd-navbar .mq-nav-dropdown-toggle::after {
+      display: none !important;
+    }
+
+    .mq-nav-chevron {
+      flex: none;
+      width: 14px;
+      height: 14px;
+      opacity: 0.8;
+      transition: transform 0.2s ease, opacity 0.15s ease;
+    }
+
+    .bd-navbar .mq-nav-dropdown-toggle[aria-expanded="true"] .mq-nav-chevron {
+      transform: rotate(180deg);
+      opacity: 1;
+    }
+
+    .mq-nav-dropdown-menu {
+      min-width: 280px;
+      padding: 0.5rem;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: #0f172a;
+      box-shadow: 0 20px 44px -12px rgba(2, 6, 23, 0.6);
+      margin-top: 0.45rem !important;
+    }
+
+    .mq-nav-dropdown-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.12rem;
+      padding: 0.58rem 0.8rem;
+      border-radius: 10px;
+      color: #f8fafc !important;
+      text-decoration: none !important;
+      transition: background 0.15s ease;
+    }
+
+    .mq-nav-dropdown-item:hover,
+    .mq-nav-dropdown-item:focus-visible {
+      background: rgba(59, 130, 246, 0.18);
+      color: #ffffff !important;
+      outline: none;
+    }
+
+    .mq-nav-dropdown-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #f8fafc;
+    }
+
+    .mq-nav-dropdown-desc {
+      font-size: 0.74rem;
+      line-height: 1.35;
+      color: #94a3b8;
+    }
+
+    .mq-nav-dropdown-divider {
+      margin: 0.45rem 0.25rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .mq-nav-dl-header {
+      padding: 0.25rem 0.75rem 0.2rem;
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #60a5fa;
+    }
+
+    .mq-nav-dl-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.48rem 0.75rem;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #e2e8f0 !important;
+      text-decoration: none !important;
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      margin: 0.3rem 0.2rem 0;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .mq-nav-dl-link:hover,
+    .mq-nav-dl-link:focus-visible {
+      background: rgba(37, 99, 235, 0.26);
+      border-color: rgba(96, 165, 250, 0.55);
+      color: #ffffff !important;
+      outline: none;
+    }
+
+    .mq-nav-dl-size {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #94a3b8;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 992px) {
+      .bd-navbar .mq-nav-dropdown-toggle {
+        width: auto;
+      }
+    }
+
+    @media (max-width: 991.98px) {
+      .bd-navbar .mq-nav-dropdown-menu {
+        position: static !important;
+        transform: none !important;
+        float: none;
+        width: 100%;
+        min-width: 0;
+        margin: 0.2rem 0 0.6rem !important;
+        padding: 0.45rem 0.5rem;
+        background: rgba(15, 23, 42, 0.65);
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        border-left: 3px solid #3b82f6;
+        border-radius: 10px;
+        box-shadow: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mq-nav-chevron {
+        transition: none;
+      }
     }
 
     /* Language Switcher (Right Navbar) */
@@ -363,47 +508,101 @@
         <div class="offcanvas-body p-4 pt-0 p-lg-0">
           <hr class="d-lg-none text-white-50">
 
+          
           <ul class="navbar-nav flex-column flex-lg-row bd-navbar-nav">
+            
             
             <li class="nav-item">
               <a class="nav-link py-2 px-0 px-lg-2 "
                 href="/ko/feature.html">주요 기능</a>
             </li>
             
-            <li class="nav-item">
-              <a class="nav-link py-2 px-0 px-lg-2 "
-                href="/ko/pricing.html">가격 및 정책</a>
+            
+            
+            <li class="nav-item dropdown">
+              <a class="nav-link py-2 px-0 px-lg-2 mq-nav-dropdown-toggle "
+                href="/ko/pricing.html"
+                id="navDropdown-2"
+                role="button"
+                data-bs-toggle="dropdown"
+                data-bs-auto-close="outside"
+                aria-expanded="false">
+                <span>가격 및 정책</span>
+                <svg class="mq-nav-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 6l4 4 4-4" />
+                </svg>
+              </a>
+              <div class="dropdown-menu mq-nav-dropdown-menu" aria-labelledby="navDropdown-2">
+                
+                <a class="mq-nav-dropdown-item" href="/ko/pricing.html">
+                  <span class="mq-nav-dropdown-title">가격정책</span>
+                  <span class="mq-nav-dropdown-desc">30일 무료 체험 · 3단계 구독 & 평생회원</span>
+                </a>
+                
+                <a class="mq-nav-dropdown-item" href="/ko/pricing.html#app-stores">
+                  <span class="mq-nav-dropdown-title">앱스토어</span>
+                  <span class="mq-nav-dropdown-desc">Apple App Store · Microsoft Store · Google Play</span>
+                </a>
+                
+                <a class="mq-nav-dropdown-item" href="/ko/pricing.html#direct-purchase">
+                  <span class="mq-nav-dropdown-title">라이센스</span>
+                  <span class="mq-nav-dropdown-desc">독립 설치판 1회 구매 · Polar 시리얼 키</span>
+                </a>
+                
+
+                
+                <div class="mq-nav-dropdown-divider" role="separator"></div>
+                <a class="mq-nav-dl-link" href="/ko/download.html">
+                  <span>⬇️ 다운로드</span>
+                  <span class="mq-nav-dl-size">v1.0.4 →</span>
+                </a>
+                
+              </div>
             </li>
+            
+            
             
             <li class="nav-item">
               <a class="nav-link py-2 px-0 px-lg-2 active"
                 href="/ko/start/">사용자 매뉴얼</a>
             </li>
             
+            
+            
             <li class="nav-item">
               <a class="nav-link py-2 px-0 px-lg-2 "
                 href="/ko/syntax/">문법</a>
             </li>
+            
+            
             
             <li class="nav-item">
               <a class="nav-link py-2 px-0 px-lg-2 "
                 href="/ko/annotation/">판서 · 발표</a>
             </li>
             
+            
+            
             <li class="nav-item">
               <a class="nav-link py-2 px-0 px-lg-2 "
                 href="/ko/git/">Git</a>
             </li>
+            
+            
             
             <li class="nav-item">
               <a class="nav-link py-2 px-0 px-lg-2 "
                 href="/ko/ai/">AI 협업</a>
             </li>
             
+            
+            
             <li class="nav-item">
               <a class="nav-link py-2 px-0 px-lg-2 "
                 href="/ko/changelog.html">업데이트</a>
             </li>
+            
             
           </ul>
 
@@ -1017,7 +1216,48 @@
 
 <h1 id="11-설치-방법-및-화면-구성">1.1 설치 방법 및 화면 구성</h1>
 
-<p>MarkSketch는 별도의 런타임 설치 없이 <strong>Apple App Store · Microsoft Store · Google Play</strong> 공식 스토어에서 클릭 한 번으로 간편하게 다운로드하고 자동 업데이트를 받을 수 있는 순수 네이티브 로컬 마크다운 앱입니다.</p>
+<p>MarkSketch는 사용자의 환경과 선호하는 결제 방식에 맞춰 <strong>① 공식 앱 스토어 방식</strong>과 <strong>② 독립 설치판 직접 구매 방식(Standalone · Polar 1회 구매)</strong> 두 가지 설치 방법을 제공합니다. <strong>두 방식 모두 앱의 기능은 100% 동일</strong>하며, 라이선스 인증 및 업데이트 방식만 다릅니다.</p>
+
+<h2 id="두-가지-설치--구매-방식-비교">두 가지 설치 · 구매 방식 비교</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">구분</th>
+      <th style="text-align: left">방법 1 · 공식 앱 스토어 방식</th>
+      <th style="text-align: left">방법 2 · 직접 구매 방식 (Windows Standalone)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><strong>배포 채널</strong></td>
+      <td style="text-align: left"><strong>Apple App Store · Microsoft Store · Google Play</strong></td>
+      <td style="text-align: left">공식 웹사이트(<code class="language-plaintext highlighter-rouge">mark.jiny.app</code>)에서 <strong>설치 마법사(<code class="language-plaintext highlighter-rouge">.exe</code>) 직접 다운로드</strong></td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>기능 차이</strong></td>
+      <td style="text-align: left"><strong>100% 동일</strong> (편집·확장 여백 판서·칠판·16:9 발표·MP4 녹화·받아쓰기·Git·AI)</td>
+      <td style="text-align: left"><strong>100% 동일</strong></td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>결제 · 라이선스</strong></td>
+      <td style="text-align: left">스토어 인앱 결제 (<strong>구독제 Basic/Pro/Premium</strong> + 평생회원 선택 가능)</td>
+      <td style="text-align: left"><strong>구독제 미적용 · 1회성 구매 영구 버전 전용 (<code class="language-plaintext highlighter-rouge">$79.99</code>, Polar.sh MoR)</strong> → 시리얼 키 활성화 <em>(오프라인 키 <code class="language-plaintext highlighter-rouge">MSK1-...</code> 포함)</em></td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>자동 업데이트</strong></td>
+      <td style="text-align: left">각 공식 앱 스토어가 백그라운드 자동 업데이트</td>
+      <td style="text-align: left">새 버전 설치 마법사 실행 시 기존 설치 자동 감지(업데이트/제거 선택)</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>추천 대상</strong></td>
+      <td style="text-align: left">자동 업데이트·스토어 통합 계정을 선호하는 사용자</td>
+      <td style="text-align: left">구독 없이 1회 영구 구매를 원하거나 스토어 접근이 제한된 Windows PC·기관</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="방법-1--공식-앱-스토어-판매-승인-시-각-스토어-페이지로-바로-이동">방법 1 · 공식 앱 스토어 (판매 승인 시 각 스토어 페이지로 바로 이동)</h3>
 
 <style>
 .mq-store-grid {
@@ -1097,6 +1337,16 @@
   color: #fbbf24;
   border: 1px solid rgba(251, 191, 36, 0.45);
 }
+.mq-store-status-review {
+  background: rgba(56, 189, 248, 0.22);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+}
+.mq-store-status-live {
+  background: rgba(34, 197, 94, 0.22);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.45);
+}
 .mq-store-status-coming {
   background: rgba(148, 163, 184, 0.18);
   color: #cbd5e1;
@@ -1118,7 +1368,7 @@
     </span>
   </a>
 
-  <a href="#install-windows" class="mq-store-badge" aria-label="Microsoft Store">
+  <a href="https://apps.microsoft.com/detail/9NLJ1FL3M3QT" target="_blank" rel="noopener" class="mq-store-badge" aria-label="Microsoft Store">
     <span class="mq-store-icon" aria-hidden="true">
       <svg viewBox="0 0 24 24" width="30" height="30" xmlns="http://www.w3.org/2000/svg">
         <rect x="2" y="2" width="9.3" height="9.3" rx="1.2" fill="#F25022" />
@@ -1128,7 +1378,7 @@
       </svg>
     </span>
     <span class="mq-store-meta">
-      <span class="mq-store-eyebrow">Get it from<span class="mq-store-status mq-store-status-coming">출시 예정</span></span>
+      <span class="mq-store-eyebrow">Get it from<span class="mq-store-status mq-store-status-live">지금 다운로드</span></span>
       <span class="mq-store-name">Microsoft Store</span>
       <span class="mq-store-sub">Windows 10/11 · x64 · ARM64</span>
     </span>
@@ -1150,6 +1400,198 @@
     </span>
   </a>
 </div>
+
+<h3 id="방법-2--직접-다운로드--polar-1회-영구-라이선스-구매-windows-standalone"><a id="install-direct"></a>방법 2 · 직접 다운로드 &amp; Polar 1회 영구 라이선스 구매 (Windows Standalone)</h3>
+
+<style>
+.mq-direct-box {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 1.5rem 1.6rem;
+  box-shadow: 0 10px 26px -18px rgba(15, 23, 42, 0.25);
+}
+.mq-direct-dl-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.15rem;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  color: #0f172a !important;
+  text-decoration: none !important;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+.mq-direct-dl-btn:hover {
+  transform: translateY(-2px);
+  background: #eff6ff;
+  border-color: #2563eb;
+  color: #0f172a !important;
+}
+.mq-polar-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.35rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #2563eb 0%, #4338ca 100%);
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none !important;
+  box-shadow: 0 10px 22px -10px rgba(37, 99, 235, 0.55);
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+.mq-polar-cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  color: #ffffff !important;
+}
+.mq-direct-step {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  height: 100%;
+  font-size: 0.84rem;
+  color: #475569;
+  line-height: 1.55;
+}
+</style>
+
+<div id="direct-purchase" class="mq-direct-box mt-4" style="scroll-margin-top: 84px;">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <div>
+      <span class="badge rounded-pill mb-1" style="background: #dbeafe; color: #1e40af; font-weight: 700;">
+        직접 다운로드 · 1회성 구매 영구 버전 전용 (구독제 미적용 · v1.0.4)
+      </span>
+      <h3 class="h5 fw-bold text-dark mb-1">
+        
+          Windows 독립 설치 파일 다운로드 &amp; Polar 1회 영구 라이선스 구매
+        
+      </h3>
+      <p class="small text-secondary mb-0">
+        
+          앱 스토어와 <strong>100% 동일한 모든 Premium 기능</strong>을 제공합니다.
+          <strong>직접 다운로드 설치 방식에는 월·연 구독제가 적용되지 않으며, 30일 무료 체험 후 1회성 구매($79.99) 영구 시리얼 키로 평생 소유</strong>하는 전용 버전입니다.
+          (구독제를 원하시면 위 공식 앱 스토어 버전을 이용해 주세요.)
+        
+      </p>
+    </div>
+
+    <div>
+      
+        <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html#install-direct" class="mq-polar-cta">
+          🔑 Polar 직접 구매 · 인증 가이드 ($79.99)
+        </a>
+      
+    </div>
+  </div>
+
+  <!-- 실제 설치 마법사(.exe) 직접 다운로드 버튼 -->
+  <div class="row g-3 mb-3">
+    <div class="col-md-6">
+      <a href="/downloads/windows/MarkSketch_Setup_1.0.4_x64.exe" download="MarkSketch_Setup_1.0.4_x64.exe" class="mq-direct-dl-btn">
+        <div>
+          <div class="fw-bold text-dark" style="font-size: 0.95rem;">
+            ⬇️ Windows x64 설치 마법사
+          </div>
+          <div class="small text-secondary">
+            <code>MarkSketch_Setup_1.0.4_x64.exe</code> · 일반 Intel / AMD PC
+          </div>
+        </div>
+        <span class="badge text-bg-dark rounded-pill">51.2 MB</span>
+      </a>
+    </div>
+    <div class="col-md-6">
+      <a href="/downloads/windows/MarkSketch_Setup_1.0.4_ARM64.exe" download="MarkSketch_Setup_1.0.4_ARM64.exe" class="mq-direct-dl-btn">
+        <div>
+          <div class="fw-bold text-dark" style="font-size: 0.95rem;">
+            ⬇️ Windows ARM64 설치 마법사
+          </div>
+          <div class="small text-secondary">
+            <code>MarkSketch_Setup_1.0.4_ARM64.exe</code> · Surface Pro 11 · Snapdragon · 패러렐즈
+          </div>
+        </div>
+        <span class="badge text-bg-secondary rounded-pill">47.0 MB</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Polar 구매 및 시리얼 키 활성화 3단계 요약 -->
+  <div class="row g-2">
+    <div class="col-md-4">
+      <div class="mq-direct-step">
+        <strong class="text-dark d-block mb-1">
+          1. 설치 마법사 다운로드 및 설치
+        </strong>
+        
+          위 <code>Setup.exe</code>를 실행해 8개 국어 마법사로 간편 설치(<code>JinyDev\MarkSketch</code>)합니다. 설치 즉시 30일 전 기능 무료 체험이 시작됩니다.
+        
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="mq-direct-step">
+        <strong class="text-dark d-block mb-1">
+          2. Polar(MoR) 1회 라이선스 구매
+        </strong>
+        
+          글로벌 MoR 결제 플랫폼 <strong>Polar.sh</strong>에서 카드 결제(한국/해외 부가세 자동 처리) 완료 즉시 이메일로 시리얼 키가 자동 발송됩니다.
+        
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="mq-direct-step">
+        <strong class="text-dark d-block mb-1">
+          3. 시리얼 키 입력 → 영구 활성화
+        </strong>
+        
+          앱 우측 상단 배지 → <strong>시리얼 키 활성화</strong>에 Polar 키(또는 오프라인 베타/지인 키 <code>MSK1-...</code>)를 붙여넣으면 모든 Premium 기능이 영구 해제됩니다.
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr />
+
+<h3 id="windows-독립-설치판-직접-구매--polar-시리얼-키-연동-가이드">Windows 독립 설치판 직접 구매 · Polar 시리얼 키 연동 가이드</h3>
+
+<ol>
+  <li><strong>설치 파일 다운로드 &amp; 설치 마법사 실행</strong>
+    <ul>
+      <li>위 카드에서 PC 아키텍처에 맞는 설치 마법사를 내려받아 실행합니다:
+        <ul>
+          <li>일반 Intel / AMD 64비트 Windows PC: <a href="/downloads/windows/MarkSketch_Setup_1.0.4_x64.exe"><code class="language-plaintext highlighter-rouge">MarkSketch_Setup_1.0.4_x64.exe</code></a> (<code class="language-plaintext highlighter-rouge">51.2 MB</code>)</li>
+          <li>ARM64 Windows PC (Surface Pro 11 · Snapdragon X · 패러렐즈): <a href="/downloads/windows/MarkSketch_Setup_1.0.4_ARM64.exe"><code class="language-plaintext highlighter-rouge">MarkSketch_Setup_1.0.4_ARM64.exe</code></a> (<code class="language-plaintext highlighter-rouge">47.0 MB</code>)</li>
+        </ul>
+      </li>
+      <li>설치 마법사는 <strong>8개 국어</strong>를 지원하며 <code class="language-plaintext highlighter-rouge">JinyDev\MarkSketch</code> 경로에 설치되고 <code class="language-plaintext highlighter-rouge">.md</code>/<code class="language-plaintext highlighter-rouge">.markdown</code> 파일 연결과 제어판 제거가 자동 등록됩니다. 이미 설치된 PC에서 다시 실행하면 <strong>업데이트/재설치</strong> 또는 <strong>제거</strong> 모드를 선택할 수 있습니다.</li>
+      <li><em>(Windows SmartScreen 안내)</em> 직접 배포 <code class="language-plaintext highlighter-rouge">.exe</code> 최초 실행 시 Windows 보호 창이 뜨면 <strong><code class="language-plaintext highlighter-rouge">추가 정보 → 실행</code></strong> 을 클릭해 진행하세요.</li>
+    </ul>
+  </li>
+  <li><strong>30일 전 기능 무료 체험 시작</strong>
+    <ul>
+      <li>설치 직후 결제 카드 등록 없이 30일간 Premium 모든 기능을 자유롭게 체험할 수 있습니다.</li>
+    </ul>
+  </li>
+  <li><strong>Polar.sh (MoR)에서 1회 영구 라이선스 구매</strong>
+    <ul>
+      <li>상단의 <strong><code class="language-plaintext highlighter-rouge">Polar에서 평생 라이선스 구매</code></strong> 버튼(또는 앱 내 <strong><code class="language-plaintext highlighter-rouge">Polar에서 구매</code></strong> 버튼)을 통해 <strong>Polar.sh</strong> 결제 페이지로 이동합니다.</li>
+      <li>Polar는 공식 <strong>Merchant of Record (MoR)</strong> 로서 한국/해외 카드 결제 및 세금(VAT/GST) 인보이스를 안전하게 처리하며, 결제가 끝나면 <strong>이메일로 전용 시리얼 키가 즉시 자동 발송</strong>됩니다.</li>
+    </ul>
+  </li>
+  <li><strong>앱에서 시리얼 키 활성화 &amp; PC 이전(해제)</strong>
+    <ul>
+      <li>MarkSketch 우측 상단 체험 배지(또는 <code class="language-plaintext highlighter-rouge">⚙️ 설정 → 시리얼 키 입력 / 구매</code>)를 클릭해 <strong>Polar에서 받은 시리얼 키</strong>를 붙여넣고 <strong><code class="language-plaintext highlighter-rouge">[시리얼 키 활성화]</code></strong> 를 누르면 모든 Premium 기능이 영구 해제됩니다.</li>
+      <li><em>(베타 테스터 / 지인 / 기관 발급)</em> 개발자가 발급한 오프라인 서명 키(<code class="language-plaintext highlighter-rouge">MSK1-...</code>)도 동일한 입력창에서 인터넷 없이 즉시 인증됩니다.</li>
+      <li>새 PC로 옮길 때는 <strong><code class="language-plaintext highlighter-rouge">⚙️ 설정 → 라이선스 정보 / 해제 → 이 PC에서 라이선스 해제</code></strong> (또는 <strong>Polar 고객 포털</strong>)에서 기존 기기 활성화를 해제한 뒤 새 PC에서 다시 입력하면 됩니다.</li>
+    </ul>
+  </li>
+</ol>
 
 <hr />
 
@@ -1218,7 +1660,7 @@
 <ul>
   <li><strong>지원 OS</strong>: Windows 10 (19041+) / Windows 11 (<code class="language-plaintext highlighter-rouge">x64</code> · <code class="language-plaintext highlighter-rouge">ARM64</code> 네이티브)</li>
   <li><strong>네이티브 스택</strong>: WinUI 3 + Windows App SDK 1.6 + OS 내장 Edge WebView2 (Mica UI)</li>
-  <li><strong>배포 채널</strong>: <strong>Microsoft Store</strong> 공식 MSIX 패키지</li>
+  <li><strong>배포 채널</strong>: <strong>Microsoft Store</strong> 공식 MSIX 패키지 + <strong>독립 설치판(Standalone <code class="language-plaintext highlighter-rouge">.exe</code>) 직접 다운로드 &amp; Polar 1회 구매</strong></li>
 </ul>
 
 <h3 id="ipad--iphone">iPad · iPhone</h3>
@@ -1622,6 +2064,26 @@
   </script>
   <script src="/assets/js/toc.js"></script>
   <script src="/assets/js/lang.js"></script>
+  <script>
+    (function () {
+      var offcanvasEl = document.getElementById('bdNavbar');
+      if (!offcanvasEl) return;
+      offcanvasEl.addEventListener('click', function (e) {
+        var link = e.target.closest('a.mq-nav-dropdown-item, a.mq-nav-dl-link');
+        if (!link) return;
+        // 데스크톱 드롭다운 & 모바일 오프캔버스에서 같은 페이지 앵커/다운로드 클릭 시 깔끔히 닫기
+        if (window.bootstrap) {
+          var oc = window.bootstrap.Offcanvas.getInstance(offcanvasEl);
+          if (oc) oc.hide();
+          var toggle = link.closest('.dropdown')?.querySelector('[data-bs-toggle="dropdown"]');
+          if (toggle) {
+            var dd = window.bootstrap.Dropdown.getInstance(toggle);
+            if (dd) dd.hide();
+          }
+        }
+      });
+    })();
+  </script>
 </body>
 
 </html>
