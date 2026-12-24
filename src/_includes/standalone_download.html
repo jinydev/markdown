@@ -77,9 +77,9 @@
       </span>
       <h3 class="h5 fw-bold text-dark mb-1">
         {% if site_lang == "ko" %}
-          Windows 독립 설치 파일 다운로드 &amp; Polar 1회 영구 라이선스 구매
+          Windows · macOS 독립 설치 파일 다운로드 &amp; Polar 1회 영구 라이선스 구매
         {% else %}
-          Windows Standalone Installer &amp; One-Time Lifetime License via Polar
+          Windows &amp; macOS Standalone Installers &amp; One-Time Lifetime License via Polar
         {% endif %}
       </h3>
       <p class="small text-secondary mb-0">
@@ -107,7 +107,7 @@
     </div>
   </div>
 
-  <!-- 실제 설치 마법사(.exe) 직접 다운로드 버튼 -->
+  <!-- 실제 설치 파일(.exe / .dmg) 직접 다운로드 버튼 -->
   <div class="row g-3 mb-3">
     <div class="col-md-6">
       <a href="{{ sd.win_x64_url | relative_url }}" download="{{ sd.win_x64_filename }}" class="mq-direct-dl-btn">
@@ -135,6 +135,32 @@
         <span class="badge text-bg-secondary rounded-pill">{{ sd.win_arm64_size }}</span>
       </a>
     </div>
+    <div class="col-md-6">
+      <a href="{{ sd.mac_arm64_url | relative_url }}" download="{{ sd.mac_arm64_filename }}" class="mq-direct-dl-btn">
+        <div>
+          <div class="fw-bold text-dark" style="font-size: 0.95rem;">
+            ⬇️ {% if site_lang == "ko" %}macOS Apple Silicon (.dmg){% else %}macOS Apple Silicon (.dmg){% endif %}
+          </div>
+          <div class="small text-secondary">
+            <code>{{ sd.mac_arm64_filename }}</code> · {% if site_lang == "ko" %}M1 · M2 · M3 · M4 Mac (arm64){% else %}M1 · M2 · M3 · M4 Mac (arm64){% endif %}
+          </div>
+        </div>
+        <span class="badge text-bg-dark rounded-pill">{{ sd.mac_arm64_size }}</span>
+      </a>
+    </div>
+    <div class="col-md-6">
+      <a href="{{ sd.mac_x64_url | relative_url }}" download="{{ sd.mac_x64_filename }}" class="mq-direct-dl-btn">
+        <div>
+          <div class="fw-bold text-dark" style="font-size: 0.95rem;">
+            ⬇️ {% if site_lang == "ko" %}macOS Intel (.dmg){% else %}macOS Intel (.dmg){% endif %}
+          </div>
+          <div class="small text-secondary">
+            <code>{{ sd.mac_x64_filename }}</code> · {% if site_lang == "ko" %}Intel Mac (x86_64 · macOS 14+){% else %}Intel Mac (x86_64 · macOS 14+){% endif %}
+          </div>
+        </div>
+        <span class="badge text-bg-secondary rounded-pill">{{ sd.mac_x64_size }}</span>
+      </a>
+    </div>
   </div>
 
   <!-- Polar 구매 및 시리얼 키 활성화 3단계 요약 -->
@@ -145,9 +171,9 @@
           {% if site_lang == "ko" %}1. 설치 마법사 다운로드 및 설치{% else %}1. Download &amp; Install Wizard{% endif %}
         </strong>
         {% if site_lang == "ko" %}
-          위 <code>Setup.exe</code>를 실행해 8개 국어 마법사로 간편 설치(<code>JinyDev\MarkSketch</code>)합니다. 설치 즉시 30일 전 기능 무료 체험이 시작됩니다.
+          Windows는 <code>Setup.exe</code>, macOS는 <code>.dmg</code>를 열어 Applications로 드래그 설치합니다. 설치 즉시 30일 전 기능 무료 체험이 시작됩니다.
         {% else %}
-          Run <code>Setup.exe</code> (8-language installer with <code>.md</code> association &amp; built-in uninstaller). Enjoy a 30-day full free trial immediately.
+          Run <code>Setup.exe</code> on Windows or drag <code>MarkSketch.app</code> from the <code>.dmg</code> to Applications on macOS. Enjoy a 30-day full free trial immediately.
         {% endif %}
       </div>
     </div>

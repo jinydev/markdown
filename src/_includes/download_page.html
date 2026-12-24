@@ -13,9 +13,13 @@
 {% if sd.polar_checkout_url and sd.polar_checkout_url != "" %}
   {% assign has_polar = true %}
 {% endif %}
-{% assign has_mac_dmg = false %}
-{% if sd.mac_dmg_url and sd.mac_dmg_url != "" %}
-  {% assign has_mac_dmg = true %}
+{% assign has_mac_arm64 = false %}
+{% if sd.mac_arm64_url and sd.mac_arm64_url != "" %}
+  {% assign has_mac_arm64 = true %}
+{% endif %}
+{% assign has_mac_x64 = false %}
+{% if sd.mac_x64_url and sd.mac_x64_url != "" %}
+  {% assign has_mac_x64 = true %}
 {% endif %}
 {% assign has_win_store = false %}
 {% if st.windows_url and st.windows_url != "" %}
@@ -504,7 +508,7 @@
         </div>
       </li>
 
-      <!-- Row 3: macOS Universal DMG -->
+      <!-- Row 3: macOS Apple Silicon (arm64) DMG -->
       <li class="mq-dl-row">
         <div class="mq-dl-row-main">
           <span class="mq-dl-os-icon mac" aria-hidden="true">
@@ -514,23 +518,52 @@
           </span>
           <div>
             <div class="mq-dl-row-title">
-              <span>macOS 14+ (Sonoma 이상) — Universal</span>
-              {% if has_mac_dmg %}
-                <span class="mq-dl-pill mq-dl-pill-green">Apple Silicon · Intel</span>
-              {% else %}
-                <span class="mq-dl-pill mq-dl-pill-amber">{% if site_lang == "ko" %}직접 배포판 준비 중{% else %}DMG Preparing{% endif %}</span>
-              {% endif %}
+              <span>macOS 14+ — Apple Silicon (M1 · M2 · M3 · M4)</span>
+              <span class="mq-dl-pill mq-dl-pill-green">{% if site_lang == "ko" %}Apple Silicon 권장{% else %}Apple Silicon{% endif %}</span>
             </div>
             <div class="mq-dl-row-meta">
-              <code>{{ sd.mac_dmg_filename }}</code> ·
-              {% if site_lang == "ko" %}Apple Silicon (M1~M4) &amp; Intel 네이티브 · SwiftUI 순수 네이티브 앱{% else %}Apple Silicon (M1–M4) &amp; Intel Universal · Pure Native SwiftUI{% endif %}
+              <code>{{ sd.mac_arm64_filename }}</code> ·
+              {% if site_lang == "ko" %}Apple Silicon (arm64) 순수 네이티브 · SwiftUI + Finder/QuickLook 확장 · Polar / MSK1 키 지원{% else %}Apple Silicon (arm64) Pure Native · SwiftUI + Finder/QuickLook · Polar &amp; MSK1 Keys{% endif %}
             </div>
           </div>
         </div>
         <div class="mq-dl-row-actions">
-          <span class="mq-dl-size">{{ sd.mac_dmg_size }}</span>
-          {% if has_mac_dmg %}
-            <a href="{{ sd.mac_dmg_url | relative_url }}" download="{{ sd.mac_dmg_filename }}" class="mq-dl-btn mq-dl-btn-primary">
+          <span class="mq-dl-size">{{ sd.mac_arm64_size }}</span>
+          {% if has_mac_arm64 %}
+            <a href="{{ sd.mac_arm64_url | relative_url }}" download="{{ sd.mac_arm64_filename }}" class="mq-dl-btn mq-dl-btn-primary">
+              ⬇️ {% if site_lang == "ko" %}다운로드{% else %}Download{% endif %}
+            </a>
+          {% else %}
+            <a href="#store-downloads" class="mq-dl-btn mq-dl-btn-outline">
+              {% if site_lang == "ko" %}Mac App Store 보기 →{% else %}View Mac App Store →{% endif %}
+            </a>
+          {% endif %}
+        </div>
+      </li>
+
+      <!-- Row 4: macOS Intel (x86_64) DMG -->
+      <li class="mq-dl-row">
+        <div class="mq-dl-row-main">
+          <span class="mq-dl-os-icon mac" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.95 1.07.08 2.17-.54 2.83-1.33z"/>
+            </svg>
+          </span>
+          <div>
+            <div class="mq-dl-row-title">
+              <span>macOS 14+ — Intel (x86_64)</span>
+              <span class="mq-dl-pill mq-dl-pill-slate">Intel Mac</span>
+            </div>
+            <div class="mq-dl-row-meta">
+              <code>{{ sd.mac_x64_filename }}</code> ·
+              {% if site_lang == "ko" %}Intel Mac (x86_64) 네이티브 · macOS 14 Sonoma 이상 · Polar / MSK1 키 지원{% else %}Intel Mac (x86_64) Native · macOS 14 Sonoma+ · Polar &amp; MSK1 Keys{% endif %}
+            </div>
+          </div>
+        </div>
+        <div class="mq-dl-row-actions">
+          <span class="mq-dl-size">{{ sd.mac_x64_size }}</span>
+          {% if has_mac_x64 %}
+            <a href="{{ sd.mac_x64_url | relative_url }}" download="{{ sd.mac_x64_filename }}" class="mq-dl-btn mq-dl-btn-primary">
               ⬇️ {% if site_lang == "ko" %}다운로드{% else %}Download{% endif %}
             </a>
           {% else %}
