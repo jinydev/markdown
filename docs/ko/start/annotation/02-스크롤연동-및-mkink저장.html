@@ -555,7 +555,7 @@
                 <div class="mq-nav-dropdown-divider" role="separator"></div>
                 <a class="mq-nav-dl-link" href="/ko/download.html">
                   <span>⬇️ 다운로드</span>
-                  <span class="mq-nav-dl-size">v1.0.4 →</span>
+                  <span class="mq-nav-dl-size">v1.1.0 →</span>
                 </a>
                 
               </div>
@@ -1036,6 +1036,13 @@
                   </a>
                 </li>
                 
+                <li>
+                  <a href="/ko/start/annotation/05-PDF-%EC%9D%BD%EA%B8%B0-%ED%8C%90%EC%84%9C-%EB%B0%8F-%ED%94%84%EB%A0%88%EC%A0%A0%ED%85%8C%EC%9D%B4%EC%85%98.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    6.5 PDF 읽기 · .pdf.mkink 판서 · PDF 발표
+                  </a>
+                </li>
+                
               </ul>
             </div>
           
@@ -1163,7 +1170,7 @@
           
             <a href="/ko/changelog.html"
               class="bd-links-link d-inline-block rounded ">
-              버전 히스토리 · 변경 내역 (v1.0.4)
+              버전 히스토리 · 변경 내역 (v1.1.0)
             </a>
           
         </li>
@@ -1284,9 +1291,9 @@
 <ul>
   <li><strong>스크롤 연동</strong>: 문서를 위아래로 자유롭게 스크롤해도 밑줄, 화살표, 텍스트 메모가 해당 문장과 코드 위치에 정확히 붙어 함께 움직입니다.</li>
   <li><strong>확대·축소 연동</strong>: 강의 중 글자를 키우거나 줄여도(macOS <code class="language-plaintext highlighter-rouge">⌘+</code>/<code class="language-plaintext highlighter-rouge">⌘-</code>/<code class="language-plaintext highlighter-rouge">⌘0</code>, Windows 줌 버튼/<code class="language-plaintext highlighter-rouge">Ctrl+0</code>, 모바일 핀치 줌) 판서가 동일한 비율과 위치로 선명하게 유지됩니다.</li>
-  <li><strong>좌우 여백 확장 필기 &amp; 소형 화면 가로 스크롤 (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</strong>:
+  <li><strong>좌우 여백 확장 필기 &amp; 와이드 프리뷰 (<code class="language-plaintext highlighter-rouge">v1.0.4</code> → <code class="language-plaintext highlighter-rouge">v1.1.0</code>)</strong>:
     <ul>
-      <li>본문(<code class="language-plaintext highlighter-rouge">780px</code>) 위뿐만 아니라 <strong>문서 좌우 여백 전체가 필기 가능한 확장 영역</strong>으로 자동 개방됩니다. 데스크톱(Windows · macOS), <strong>iPad</strong>, <strong>Galaxy Tab</strong>, <strong>펼친 Galaxy Z Fold</strong>처럼 좌우 여백이 넓은 화면에서는 본문 옆 여백에 주석·화살표·보충 필기를 자유롭게 작성할 수 있습니다.</li>
+      <li>와이드 모니터·전체 화면에서 본문 가독 폭(<code class="language-plaintext highlighter-rouge">1020px</code>)을 넉넉하게 확장했으며, 본문 위뿐만 아니라 <strong>문서 좌우 여백 전체가 필기 가능한 확장 영역</strong>으로 자동 개방됩니다. 데스크톱(Windows · macOS), <strong>iPad</strong>, <strong>Galaxy Tab</strong>, <strong>펼친 Galaxy Z Fold</strong>처럼 좌우 여백이 넓은 화면에서는 본문 옆 여백에 주석·화살표·보충 필기를 자유롭게 작성할 수 있습니다.</li>
       <li>모든 좌표는 본문 좌상단 <code class="language-plaintext highlighter-rouge">(0, 0)</code> 원점 기준으로 저장(좌측 여백은 음수 <code class="language-plaintext highlighter-rouge">x</code>, 우측 여백은 본문 너비 초과 <code class="language-plaintext highlighter-rouge">x</code>)되므로 창 크기를 조절하거나 기기를 바꿔도 본문과 필기가 1:1 정렬됩니다.</li>
       <li>여백 필기가 포함된 문서를 <strong>작은 창, iPhone, Galaxy 폰, 접힌 Z Fold</strong>처럼 좁은 화면에서 열면 <strong>가로 스크롤</strong>이 자동 활성화되어 잘림 없이 전체 필기를 확인할 수 있으며, 여백 필기가 없는 일반 문서에서는 불필요한 가로 스크롤바가 생기지 않습니다.</li>
     </ul>
@@ -1300,8 +1307,10 @@
 <p>MarkSketch는 판서 데이터를 마크다운 파일(<code class="language-plaintext highlighter-rouge">.md</code>) 내부에 섞어 넣지 않습니다.</p>
 
 <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>내_강의_프로젝트/
-├── 01_아키텍처_소개.md       ← 순수 표준 마크다운 (판서로 절대 오염되지 않음)
-├── 01_아키텍처_소개.mkink    ← 판서 벡터 데이터 (사이드카 자동 관리)
+├── 01_아키텍처_소개.md        ← 순수 표준 마크다운 (판서로 절대 오염되지 않음)
+├── 01_아키텍처_소개.mkink     ← 마크다운 판서 벡터 데이터 (v1)
+├── 01_아키텍처_소개.pdf       ← 원본 PDF (읽기 전용 · v1.1.0)
+├── 01_아키텍처_소개.pdf.mkink ← PDF 멀티페이지 판서 벡터 데이터 (v2 · 충돌 없음)
 └── img/
     └── diagram.png
 </code></pre></div></div>
@@ -1428,7 +1437,7 @@
           
           <li class="mb-2">
             <a href="/ko/changelog.html" class="text-secondary text-decoration-none">
-              📜 버전 히스토리 · 변경 내역 (v1.0.4)
+              📜 버전 히스토리 · 변경 내역 (v1.1.0)
             </a>
           </li>
           

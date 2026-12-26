@@ -26,4 +26,4 @@ Insert a horizontal rule (`---`) between sections to create slide breaks. Headin
 
 ---
 
-Next: [7.1 Init Repository, Diff & Staging →]({{ '/start/git/01-init-diff-staging.html' | relative_url }})
+Next: [6.5 Read-Only PDF Viewer, .pdf.mkink Ink & PDF Presentation →]({{ '/start/annotation/05-pdf-viewer-ink.html' | relative_url }})

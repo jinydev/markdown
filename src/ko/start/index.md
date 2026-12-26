@@ -1,7 +1,7 @@
 ---
 title: MarkSketch 통합 사용자 매뉴얼
 section: 사용자 매뉴얼
-version: MarkSketch v1.0.3
+version: MarkSketch v1.1.0
 ---
 
 [홈](../index.md) > **사용자 매뉴얼**
@@ -182,6 +182,10 @@ version: MarkSketch v1.0.3
 ### 6.4 16:9 슬라이드 발표 (`⌥⌘P`) & MP4 강의 녹화 스튜디오 (`R` / `M`)
 - 원클릭 16:9 슬라이드 발표, 레이저 포인터·라이브 판서 단축키, 슬라이드별 MP4 녹화·부분 재녹화·단일 MP4 자동 병합까지 완결 가이드를 제공합니다.
 - 👉 [6.4 16:9 슬라이드 발표 & MP4 녹화 보기](./annotation/04-슬라이드-발표-및-강의-동영상-녹화.md) · [판서·발표·녹화 특집 소개 보기](../annotation/index.md)
+
+### 6.5 PDF 읽기 · `.pdf.mkink` 멀티페이지 판서 · 16:9 PDF 발표 (`v1.1.0`)
+- 원본 PDF를 수정하지 않는 읽기 전용 뷰어, `.md`와 충돌 없는 `.pdf.mkink` v2 멀티페이지 판서, 세로 논문 가로폭 맞춤 스크롤 16:9 PDF 프레젠테이션을 안내합니다.
+- 👉 [6.5 PDF 읽기 · `.pdf.mkink` 판서 · PDF 발표 보기](./annotation/05-PDF-읽기-판서-및-프레젠테이션.md)
 
 ---
 
