@@ -62,9 +62,9 @@
   </script>
 
   <!-- Begin Jekyll SEO tag v2.9.0 -->
-<title>7.3 リモート同期と PAT セキュリティ認証 | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
+<title>7.3 GitHub リモート連携と PAT トークン発行・設定ガイド | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
 <meta name="generator" content="Jekyll v4.4.1" />
-<meta property="og:title" content="7.3 リモート同期と PAT セキュリティ認証" />
+<meta property="og:title" content="7.3 GitHub リモート連携と PAT トークン発行・設定ガイド" />
 <meta name="author" content="JinyDev" />
 <meta property="og:locale" content="en" />
 <meta name="description" content="Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android." />
@@ -76,9 +76,9 @@
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://mark.jiny.app/assets/img/marksketch_logo.png" />
-<meta name="twitter:title" content="7.3 リモート同期と PAT セキュリティ認証" />
+<meta name="twitter:title" content="7.3 GitHub リモート連携と PAT トークン発行・設定ガイド" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"7.3 リモート同期と PAT セキュリティ認証","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/jp/start/git/03-remote-pat-security.html"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"7.3 GitHub リモート連携と PAT トークン発行・設定ガイド","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/jp/start/git/03-remote-pat-security.html"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -1212,7 +1212,7 @@
       
         
         
-          <li class="breadcrumb-item active" aria-current="page">7.3 リモート同期と PAT セキュリティ認証</li>
+          <li class="breadcrumb-item active" aria-current="page">7.3 GitHub リモート連携と PAT トークン発行・設定ガイド</li>
         
       
     
@@ -1220,13 +1220,11 @@
 </nav>
 
     <div class="bd-content ps-lg-4">
-      <h1 id="73-リモート同期と-pat-セキュリティ認証">7.3 リモート同期と PAT セキュリティ認証</h1>
+      <h1 id="73-github-リモート連携と-pat-トークン発行設定ガイド">7.3 GitHub リモート連携と PAT トークン発行・設定ガイド</h1>
 
-<p>GitHub や GitLab の HTTPS リポジトリ URL と Personal Access Token（PAT）を設定すると、ワンクリックで <strong>Pull / Push</strong> 同期できます。PAT は OS 標準の暗号化保管領域（Keychain・DPAPI・Keystore）にのみ保存されます。</p>
+<p>MarkSketch を GitHub と連携すると、<strong>macOS・Windows</strong> 間で Markdown 文書を安全にバックアップ・同期できます。初めて GitHub 連携を設定する方でも、以下の手順に沿って <strong>約 2 分</strong> で完了できます。</p>
 
 <hr />
-
-<p>次へ：<a href="/jp/start/ai/01-api-keys-security.html">8.1 API キーとローカル LLM の安全設定 →</a></p>
 
 <figure class="my-4 bg-white border rounded-4 shadow-sm overflow-hidden" style="border-color:#e2e8f0 !important;">
   <div class="px-3 px-md-4 py-3 border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2" style="background:#f8fafc;border-color:#e2e8f0 !important;">
@@ -1280,6 +1278,115 @@
   
 </figure>
 
+<h2 id="なぜパスワードではなく-patトークンが必要なのですか">なぜパスワードではなく PAT（トークン）が必要なのですか？</h2>
+
+<p>GitHub のセキュリティ方針により、通常のアカウントパスワードでは Git HTTPS の Push / Pull ができません。代わりにアプリ専用の鍵である <strong>Personal Access Token（PAT）</strong> を発行し、MarkSketch に一度だけ登録します。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">トークンの種類</th>
+      <th style="text-align: left">先頭文字列</th>
+      <th style="text-align: left">権限範囲</th>
+      <th style="text-align: left">おすすめの用途</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><strong>Classic トークン</strong> <em>（初心者おすすめ）</em></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">ghp_...</code></td>
+      <td style="text-align: left">すべてのリポジトリ（公開・非公開）</td>
+      <td style="text-align: left">複数の文書リポジトリを手軽に連携したい場合</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Fine-grained トークン</strong> <em>（最小権限）</em></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">github_pat_...</code></td>
+      <td style="text-align: left">指定したリポジトリのみ</td>
+      <td style="text-align: left">特定のリポジトリだけに権限を限定したい場合</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h2 id="step-1-github-で-pat-トークンを発行する">STEP 1. GitHub で PAT トークンを発行する</h2>
+
+<p>MarkSketch 左側の <strong>Git サイドバー</strong> を開き、上部の <strong>リモート / GitHub サインイン設定</strong> ボタンをクリックします。</p>
+
+<h3 id="方法-a初心者おすすめ--classic-トークンghp_">方法 A：初心者おすすめ — Classic トークン（<code class="language-plaintext highlighter-rouge">ghp_...</code>）</h3>
+
+<ol>
+  <li>設定画面の <strong><code class="language-plaintext highlighter-rouge">GitHub にサインインしてトークン作成 (repo)</code></strong> リンクをクリックします。
+    <ul>
+      <li>直接リンク：<a href="https://github.com/settings/tokens/new?description=MarkSketch&amp;scopes=repo">GitHub Classic トークン作成ページ</a></li>
+    </ul>
+  </li>
+  <li>ブラウザで GitHub にサインインします（2要素認証を含む）。</li>
+  <li><strong>Note</strong> と <strong><code class="language-plaintext highlighter-rouge">repo</code></strong> チェックボックスが自動入力されていることを確認します。</li>
+  <li><strong>Expiration（有効期限）</strong> を選択します（例：<code class="language-plaintext highlighter-rouge">90 days</code> または <code class="language-plaintext highlighter-rouge">No expiration</code>）。</li>
+  <li>ページ下部の緑色ボタン <strong><code class="language-plaintext highlighter-rouge">Generate token</code></strong> をクリックし、表示された <strong><code class="language-plaintext highlighter-rouge">ghp_...</code></strong> をすぐにコピーします。</li>
+</ol>
+
+<blockquote>
+  <p>⚠️ <strong>注意：</strong> トークンは<strong>発行直後の画面に一度だけ</strong>表示されます。ページを閉じると再表示できないため、必ずすぐにコピーして MarkSketch に貼り付けてください。</p>
+</blockquote>
+
+<h3 id="方法-b特定リポジトリ限定--fine-grained-トークンgithub_pat_">方法 B：特定リポジトリ限定 — Fine-grained トークン（<code class="language-plaintext highlighter-rouge">github_pat_...</code>）</h3>
+
+<ol>
+  <li>設定画面の <strong><code class="language-plaintext highlighter-rouge">Fine-grained トークン</code></strong> リンク（<a href="https://github.com/settings/personal-access-tokens/new">作成ページ</a>）を開きます。</li>
+  <li><strong>Token name</strong> と <strong>Expiration</strong>（初期値は <code class="language-plaintext highlighter-rouge">7 days</code> のため <code class="language-plaintext highlighter-rouge">90 days</code> 等を推奨）を設定し、<strong>Repository access</strong> で <strong><code class="language-plaintext highlighter-rouge">All repositories</code></strong> または <strong><code class="language-plaintext highlighter-rouge">Only select repositories</code></strong> を選びます。</li>
+  <li>下部の <strong>Permissions</strong> ボックス右上にある <strong><code class="language-plaintext highlighter-rouge">+ Add permissions</code></strong> ボタンをクリックします <em>（初期状態は <code class="language-plaintext highlighter-rouge">Repositories 0</code> のため必ず追加が必要です）</em>。</li>
+  <li>一覧から <strong><code class="language-plaintext highlighter-rouge">Contents</code></strong> にチェックを入れ、追加された <strong><code class="language-plaintext highlighter-rouge">Contents</code></strong> の権限を <strong><code class="language-plaintext highlighter-rouge">Read and write</code></strong> に変更します（<code class="language-plaintext highlighter-rouge">Metadata</code> は自動で <code class="language-plaintext highlighter-rouge">Read-only</code> になります）。</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">Generate token</code></strong> を押し、表示された <strong><code class="language-plaintext highlighter-rouge">github_pat_...</code></strong> をコピーします。</li>
+</ol>
+
+<hr />
+
+<h2 id="step-2-marksketch-でトークンを検証する">STEP 2. MarkSketch でトークンを検証する</h2>
+
+<ol>
+  <li>MarkSketch の設定画面に戻り、<strong>Personal Access Token (PAT)</strong> 欄にトークンを貼り付けます（ユーザー名欄は空欄のままで構いません）。</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">サインインして権限を確認</code></strong> ボタンをクリックします。</li>
+  <li>検証に成功すると、<strong>GitHub ユーザー名</strong>・<strong>コミット作成者情報</strong>・<strong>自分のリポジトリ一覧</strong> が自動で読み込まれます。</li>
+</ol>
+
+<hr />
+
+<h2 id="step-3-リモートリポジトリorigin接続と接続テスト">STEP 3. リモートリポジトリ（<code class="language-plaintext highlighter-rouge">origin</code>）接続と接続テスト</h2>
+
+<ol>
+  <li><strong>マイ GitHub リポジトリ</strong> のドロップダウンから接続先を選ぶか、<code class="language-plaintext highlighter-rouge">https://github.com/username/my-notes.git</code> のような <strong>HTTPS URL</strong> を貼り付けます。
+    <ul>
+      <li><em>（<code class="language-plaintext highlighter-rouge">git@github.com:...</code> の SSH URL を貼った場合は、表示される HTTPS 変換ボタンでワンクリック変換できます）</em></li>
+    </ul>
+  </li>
+  <li><strong><code class="language-plaintext highlighter-rouge">実際の接続テスト (HTTPS + 権限確認)</code></strong> をクリックして通信と書き込み権限を確認します。</li>
+  <li>右下の <strong><code class="language-plaintext highlighter-rouge">暗号化して保存</code></strong> をクリックして完了です。</li>
+</ol>
+
+<hr />
+
+<h2 id="step-4-日常の同期とセキュリティ">STEP 4. 日常の同期とセキュリティ</h2>
+
+<ul>
+  <li><strong>Pull / Push</strong>：Git パネル上部の <strong>Pull</strong>・<strong>Push</strong> ボタンで同期でき、ブランチバーの <strong><code class="language-plaintext highlighter-rouge">↑N</code> / <code class="language-plaintext highlighter-rouge">↓N</code></strong> バッジで未同期コミット数を確認できます。</li>
+  <li><strong>暗号化保管</strong>：PAT は作業フォルダや <code class="language-plaintext highlighter-rouge">.git/config</code> には一切平文保存されず、<strong>macOS は AES-256-GCM（権限 <code class="language-plaintext highlighter-rouge">0600</code>）</strong>、<strong>Windows はユーザー専用 DPAPI</strong> で安全に暗号化されます。</li>
+</ul>
+
+<hr />
+
+<h2 id="よくあるトラブルfaq">よくあるトラブル（FAQ）</h2>
+
+<ul>
+  <li><strong>401 認証エラー</strong>：通常パスワードではなく PAT を貼り付けたか、前後に空白が入っていないか、有効期限切れでないか確認してください。</li>
+  <li><strong>403 Push 拒否エラー</strong>：Classic は <strong><code class="language-plaintext highlighter-rouge">repo</code></strong> チェック、Fine-grained は対象リポジトリ選択と <strong><code class="language-plaintext highlighter-rouge">+ Add permissions</code> → <code class="language-plaintext highlighter-rouge">Contents: Read and write</code></strong> の追加が必要です（<code class="language-plaintext highlighter-rouge">Repositories 0</code> のままだと <code class="language-plaintext highlighter-rouge">403</code> になります）。</li>
+  <li><strong>トークンを忘れた場合</strong>：GitHub の <em>Settings → Developer settings → Personal access tokens</em> で古いトークンを削除し、新しく発行してください。</li>
+</ul>
+
+<hr />
+
+<p>次へ：<a href="/jp/start/ai/01-api-keys-security.html">8.1 API キーとローカル LLM の安全設定 →</a></p>
 
     </div>
 

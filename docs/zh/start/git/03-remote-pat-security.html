@@ -62,9 +62,9 @@
   </script>
 
   <!-- Begin Jekyll SEO tag v2.9.0 -->
-<title>7.3 远程同步与 PAT 安全认证 | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
+<title>7.3 GitHub 远程同步与 PAT 令牌获取配置指南 | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
 <meta name="generator" content="Jekyll v4.4.1" />
-<meta property="og:title" content="7.3 远程同步与 PAT 安全认证" />
+<meta property="og:title" content="7.3 GitHub 远程同步与 PAT 令牌获取配置指南" />
 <meta name="author" content="JinyDev" />
 <meta property="og:locale" content="en" />
 <meta name="description" content="Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android." />
@@ -76,9 +76,9 @@
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://mark.jiny.app/assets/img/marksketch_logo.png" />
-<meta name="twitter:title" content="7.3 远程同步与 PAT 安全认证" />
+<meta name="twitter:title" content="7.3 GitHub 远程同步与 PAT 令牌获取配置指南" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"7.3 远程同步与 PAT 安全认证","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/zh/start/git/03-remote-pat-security.html"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"7.3 GitHub 远程同步与 PAT 令牌获取配置指南","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/zh/start/git/03-remote-pat-security.html"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -1212,7 +1212,7 @@
       
         
         
-          <li class="breadcrumb-item active" aria-current="page">7.3 远程同步与 PAT 安全认证</li>
+          <li class="breadcrumb-item active" aria-current="page">7.3 GitHub 远程同步与 PAT 令牌获取配置指南</li>
         
       
     
@@ -1220,9 +1220,11 @@
 </nav>
 
     <div class="bd-content ps-lg-4">
-      <h1 id="73-远程同步与-pat-安全认证">7.3 远程同步与 PAT 安全认证</h1>
+      <h1 id="73-github-远程同步与-pat-令牌获取配置指南">7.3 GitHub 远程同步与 PAT 令牌获取配置指南</h1>
 
-<p>配置 GitHub/GitLab HTTPS 地址与系统密钥库加密保存的 PAT，即可一键 Pull / Push。</p>
+<p>将 MarkSketch 连接到 GitHub，即可在 <strong>macOS 和 Windows</strong> 之间通过加密 HTTPS 安全备份并同步 Markdown 文档。即使是首次配置的新手，按以下步骤也只需 <strong>2 分钟</strong> 即可完成。</p>
+
+<hr />
 
 <figure class="my-4 bg-white border rounded-4 shadow-sm overflow-hidden" style="border-color:#e2e8f0 !important;">
   <div class="px-3 px-md-4 py-3 border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2" style="background:#f8fafc;border-color:#e2e8f0 !important;">
@@ -1276,6 +1278,112 @@
   
 </figure>
 
+<h2 id="为什么需要-pat-令牌而不是账户密码">为什么需要 PAT 令牌而不是账户密码？</h2>
+
+<p>出于安全政策，GitHub 已停止在 Git HTTPS Push/Pull 中直接使用登录密码。您只需在 GitHub 生成一次专用的 <strong>Personal Access Token（个人访问令牌，PAT）</strong> 并填入 MarkSketch，即可安全同步。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">令牌类型</th>
+      <th style="text-align: left">前缀</th>
+      <th style="text-align: left">权限范围</th>
+      <th style="text-align: left">适用人群</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><strong>Classic 令牌</strong> <em>（新手推荐）</em></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">ghp_...</code></td>
+      <td style="text-align: left">您的全部仓库（公开与私有）</td>
+      <td style="text-align: left">希望快速同步多个文档仓库的用户</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Fine-grained 令牌</strong> <em>（最小权限）</em></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">github_pat_...</code></td>
+      <td style="text-align: left">仅限指定的特定仓库</td>
+      <td style="text-align: left">仅希望授权 1~2 个特定仓库的高级用户</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h2 id="第-1-步在-github-获取-pat-令牌">第 1 步：在 GitHub 获取 PAT 令牌</h2>
+
+<p>打开 MarkSketch 左侧 <strong>Git 面板</strong>，点击顶部的 <strong>远程 / GitHub 登录设置</strong> 按钮。</p>
+
+<h3 id="方式-a新手推荐--classic-令牌ghp_">方式 A：新手推荐 — Classic 令牌（<code class="language-plaintext highlighter-rouge">ghp_...</code>）</h3>
+
+<ol>
+  <li>点击设置窗口中的 <strong><code class="language-plaintext highlighter-rouge">在 GitHub 登录并创建令牌 (repo)</code></strong> 链接（直达：<a href="https://github.com/settings/tokens/new?description=MarkSketch&amp;scopes=repo">创建 Classic 令牌</a>）。</li>
+  <li>在浏览器中登录您的 GitHub 账号（含双重验证）。</li>
+  <li>页面已自动填好 <strong>Note（备注）</strong> 并勾选 <strong><code class="language-plaintext highlighter-rouge">repo</code></strong> 权限。</li>
+  <li>在 <strong>Expiration（有效期）</strong> 中选择期限（如 <code class="language-plaintext highlighter-rouge">90 days</code> 或 <code class="language-plaintext highlighter-rouge">No expiration</code>）。</li>
+  <li>滚动到底部点击绿色的 <strong><code class="language-plaintext highlighter-rouge">Generate token</code></strong>，立即复制显示的 <strong><code class="language-plaintext highlighter-rouge">ghp_...</code></strong> 字符串。</li>
+</ol>
+
+<blockquote>
+  <p>⚠️ <strong>重要提示：</strong> 令牌<strong>仅在创建后的当前页面显示一次</strong>。关闭页面后无法再次查看，请立刻复制并粘贴到 MarkSketch（如不慎遗失，删除旧令牌重新生成即可）。</p>
+</blockquote>
+
+<h3 id="方式-b按仓库精细授权--fine-grained-令牌github_pat_">方式 B：按仓库精细授权 — Fine-grained 令牌（<code class="language-plaintext highlighter-rouge">github_pat_...</code>）</h3>
+
+<ol>
+  <li>点击设置窗口中的 <strong><code class="language-plaintext highlighter-rouge">Fine-grained 令牌</code></strong> 链接（直达：<a href="https://github.com/settings/personal-access-tokens/new">创建 Fine-grained 令牌</a>）。</li>
+  <li>填写 <strong>Token name</strong> 与 <strong>Expiration</strong>（默认 <code class="language-plaintext highlighter-rouge">7 days</code>，建议改为 <code class="language-plaintext highlighter-rouge">90 days</code> 等），在 <strong>Repository access</strong> 中选择 <strong><code class="language-plaintext highlighter-rouge">All repositories</code></strong> 或 <strong><code class="language-plaintext highlighter-rouge">Only select repositories</code></strong>。</li>
+  <li>点击 <strong>Permissions</strong> 框右上角的 <strong><code class="language-plaintext highlighter-rouge">+ Add permissions</code></strong> 按钮 <em>（默认为 <code class="language-plaintext highlighter-rouge">Repositories 0</code>，必须手动添加写入权限）</em>。</li>
+  <li>勾选 <strong><code class="language-plaintext highlighter-rouge">Contents</code></strong>，并将新增的 <strong><code class="language-plaintext highlighter-rouge">Contents</code></strong> 权限下拉框改为 <strong><code class="language-plaintext highlighter-rouge">Read and write</code></strong>（<code class="language-plaintext highlighter-rouge">Metadata</code> 会自动设为 <code class="language-plaintext highlighter-rouge">Read-only</code>）。</li>
+  <li>点击 <strong><code class="language-plaintext highlighter-rouge">Generate token</code></strong> 并复制 <strong><code class="language-plaintext highlighter-rouge">github_pat_...</code></strong> 令牌。</li>
+</ol>
+
+<hr />
+
+<h2 id="第-2-步在-marksketch-中粘贴并验证">第 2 步：在 MarkSketch 中粘贴并验证</h2>
+
+<ol>
+  <li>返回 MarkSketch 的 <strong>GitHub 登录与远程仓库设置</strong> 窗口。</li>
+  <li>将复制的令牌粘贴到 <strong>Personal Access Token (PAT)</strong> 输入框中（<strong>GitHub 用户名</strong>可留空，验证后自动填入）。</li>
+  <li>点击 <strong><code class="language-plaintext highlighter-rouge">登录并验证权限</code></strong> 按钮。</li>
+  <li>验证通过后，系统会自动填入 <strong>GitHub 用户名</strong>、<strong>提交作者姓名/邮箱</strong>，并加载<strong>您的 GitHub 仓库列表</strong>。</li>
+</ol>
+
+<hr />
+
+<h2 id="第-3-步连接远程仓库origin并测试">第 3 步：连接远程仓库（<code class="language-plaintext highlighter-rouge">origin</code>）并测试</h2>
+
+<ol>
+  <li>从下拉菜单 <strong>我的 GitHub 仓库</strong> 中直接选择目标仓库，或手动粘贴 HTTPS 地址（例如 <code class="language-plaintext highlighter-rouge">https://github.com/username/my-notes.git</code>）。
+    <ul>
+      <li><em>（若粘贴了 <code class="language-plaintext highlighter-rouge">git@github.com:...</code> 格式的 SSH 地址，可点击下方按钮一键转换为 HTTPS）</em></li>
+    </ul>
+  </li>
+  <li>点击 <strong><code class="language-plaintext highlighter-rouge">实时连接测试 (HTTPS + 权限检查)</code></strong> 确认连接和写入权限正常。</li>
+  <li>点击右下角 <strong><code class="language-plaintext highlighter-rouge">加密保存</code></strong> 完成配置。</li>
+</ol>
+
+<hr />
+
+<h2 id="第-4-步日常-pull--push-与安全机制">第 4 步：日常 Pull / Push 与安全机制</h2>
+
+<ul>
+  <li><strong>一键同步</strong>：通过 Git 面板顶部的 <strong>Pull</strong>（拉取）和 <strong>Push</strong>（推送）按钮同步更改，分支栏中的 <strong><code class="language-plaintext highlighter-rouge">↑N</code> / <code class="language-plaintext highlighter-rouge">↓N</code></strong> 会实时显示领先/落后提交数。</li>
+  <li><strong>本地加密安全</strong>：PAT 绝不会以明文写入项目目录或 <code class="language-plaintext highlighter-rouge">.git/config</code>。<strong>macOS</strong> 使用 <code class="language-plaintext highlighter-rouge">0600</code> 权限的 <strong>AES-256-GCM</strong> 加密存储；<strong>Windows</strong> 使用绑定当前用户的 <strong>DPAPI</strong> 加密存储。</li>
+</ul>
+
+<hr />
+
+<h2 id="常见问题排查">常见问题排查</h2>
+
+<ul>
+  <li><strong>401 认证失败</strong>：请确认粘贴的是 PAT（而非账号密码）、前后没有多余空格且令牌未过期。</li>
+  <li><strong>403 推送被拒绝</strong>：Classic 令牌需勾选 <strong><code class="language-plaintext highlighter-rouge">repo</code></strong>；Fine-grained 令牌需选中目标仓库并通过 <strong><code class="language-plaintext highlighter-rouge">+ Add permissions</code></strong> 添加 <strong><code class="language-plaintext highlighter-rouge">Contents: Read and write</code></strong>（若显示 <code class="language-plaintext highlighter-rouge">Repositories 0</code> 则推送会报 <code class="language-plaintext highlighter-rouge">403</code>）。</li>
+  <li><strong>SSH 地址无法连接</strong>：MarkSketch 使用 HTTPS + PAT 认证，请改用 <code class="language-plaintext highlighter-rouge">https://github.com/user/repo.git</code>。</li>
+</ul>
+
+<hr />
+
+<p>下一步：<a href="/zh/start/ai/01-api-keys-security.html">8.1 API 密钥与本地 LLM 安全设置 →</a></p>
 
     </div>
 

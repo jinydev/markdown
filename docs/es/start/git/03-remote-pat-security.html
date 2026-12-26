@@ -62,9 +62,9 @@
   </script>
 
   <!-- Begin Jekyll SEO tag v2.9.0 -->
-<title>7.3 Sincronización remota y PAT seguro | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
+<title>7.3 Sincronización con GitHub y guía para crear tu token PAT | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
 <meta name="generator" content="Jekyll v4.4.1" />
-<meta property="og:title" content="7.3 Sincronización remota y PAT seguro" />
+<meta property="og:title" content="7.3 Sincronización con GitHub y guía para crear tu token PAT" />
 <meta name="author" content="JinyDev" />
 <meta property="og:locale" content="en" />
 <meta name="description" content="Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android." />
@@ -76,9 +76,9 @@
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://mark.jiny.app/assets/img/marksketch_logo.png" />
-<meta name="twitter:title" content="7.3 Sincronización remota y PAT seguro" />
+<meta name="twitter:title" content="7.3 Sincronización con GitHub y guía para crear tu token PAT" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"7.3 Sincronización remota y PAT seguro","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/es/start/git/03-remote-pat-security.html"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"7.3 Sincronización con GitHub y guía para crear tu token PAT","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/es/start/git/03-remote-pat-security.html"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -1212,7 +1212,7 @@
       
         
         
-          <li class="breadcrumb-item active" aria-current="page">7.3 Sincronización remota y PAT seguro</li>
+          <li class="breadcrumb-item active" aria-current="page">7.3 Sincronización con GitHub y guía para crear tu token PAT</li>
         
       
     
@@ -1220,9 +1220,11 @@
 </nav>
 
     <div class="bd-content ps-lg-4">
-      <h1 id="73-sincronización-remota-y-autenticación-pat">7.3 Sincronización remota y autenticación PAT</h1>
+      <h1 id="73-sincronización-con-github-y-guía-para-crear-tu-token-pat">7.3 Sincronización con GitHub y guía para crear tu token PAT</h1>
 
-<p>Conecta GitHub o GitLab por HTTPS con tu Personal Access Token cifrado en la bóveda del sistema para hacer Pull y Push en un clic.</p>
+<p>Conecta MarkSketch con GitHub para respaldar y sincronizar tus documentos Markdown entre <strong>macOS y Windows</strong> por HTTPS cifrado. Aunque sea tu primera vez configurando GitHub, completarás los pasos en <strong>menos de 2 minutos</strong>.</p>
+
+<hr />
 
 <figure class="my-4 bg-white border rounded-4 shadow-sm overflow-hidden" style="border-color:#e2e8f0 !important;">
   <div class="px-3 px-md-4 py-3 border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2" style="background:#f8fafc;border-color:#e2e8f0 !important;">
@@ -1276,6 +1278,112 @@
   
 </figure>
 
+<h2 id="por-qué-necesito-un-personal-access-token-pat-en-lugar-de-mi-contraseña">¿Por qué necesito un Personal Access Token (PAT) en lugar de mi contraseña?</h2>
+
+<p>Por seguridad, GitHub no permite usar tu contraseña normal de cuenta para operaciones Git por HTTPS (Push/Pull). En su lugar, generas un <strong>Personal Access Token (PAT)</strong> exclusivo para la app y lo guardas cifrado en MarkSketch.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Tipo de token</th>
+      <th style="text-align: left">Prefijo</th>
+      <th style="text-align: left">Alcance</th>
+      <th style="text-align: left">Recomendado para</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><strong>Classic PAT</strong> <em>(Recomendado para principiantes)</em></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">ghp_...</code></td>
+      <td style="text-align: left">Todos tus repositorios (públicos y privados)</td>
+      <td style="text-align: left">Configurar rápido varios repositorios de notas</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Fine-grained PAT</strong> <em>(Permiso mínimo)</em></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">github_pat_...</code></td>
+      <td style="text-align: left">Solo los repositorios que selecciones</td>
+      <td style="text-align: left">Restringir el acceso a 1 o 2 repositorios concretos</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h2 id="paso-1-generar-un-token-pat-en-github">PASO 1. Generar un token PAT en GitHub</h2>
+
+<p>Abre el <strong>panel Git</strong> en el lado izquierdo de MarkSketch y haz clic en <strong>Ajustes de remoto / Inicio de sesión en GitHub</strong>.</p>
+
+<h3 id="opción-a-recomendada-para-principiantes--classic-pat-ghp_">Opción A. Recomendada para principiantes — Classic PAT (<code class="language-plaintext highlighter-rouge">ghp_...</code>)</h3>
+
+<ol>
+  <li>Haz clic en <strong><code class="language-plaintext highlighter-rouge">Iniciar sesión en GitHub y crear token (repo)</code></strong> <em>(enlace directo: <a href="https://github.com/settings/tokens/new?description=MarkSketch&amp;scopes=repo">Crear Classic PAT</a>)</em>.</li>
+  <li>Inicia sesión en GitHub en tu navegador (incluyendo 2FA si está activo).</li>
+  <li>Comprueba que <strong>Note</strong> y la casilla <strong><code class="language-plaintext highlighter-rouge">repo</code></strong> ya aparecen marcadas automáticamente.</li>
+  <li>Elige una duración en <strong>Expiration</strong> (por ejemplo, <code class="language-plaintext highlighter-rouge">90 days</code> o <code class="language-plaintext highlighter-rouge">No expiration</code>).</li>
+  <li>Haz clic en el botón verde <strong><code class="language-plaintext highlighter-rouge">Generate token</code></strong> al final y copia de inmediato el token <strong><code class="language-plaintext highlighter-rouge">ghp_...</code></strong>.</li>
+</ol>
+
+<blockquote>
+  <p>⚠️ <strong>Importante:</strong> GitHub muestra el token <strong>una sola vez</strong>. Cópialo antes de cerrar la página (si lo pierdes, borra el anterior y genera uno nuevo).</p>
+</blockquote>
+
+<h3 id="opción-b-solo-repositorios-elegidos--fine-grained-pat-github_pat_">Opción B. Solo repositorios elegidos — Fine-grained PAT (<code class="language-plaintext highlighter-rouge">github_pat_...</code>)</h3>
+
+<ol>
+  <li>Haz clic en <strong><code class="language-plaintext highlighter-rouge">Token granular</code></strong> <em>(enlace directo: <a href="https://github.com/settings/personal-access-tokens/new">Crear Fine-grained PAT</a>)</em>.</li>
+  <li>Escribe un <strong>Token name</strong>, elige <strong>Expiration</strong> <em>(por defecto <code class="language-plaintext highlighter-rouge">7 days</code>; se recomienda <code class="language-plaintext highlighter-rouge">90 days</code>)</em> y selecciona <strong><code class="language-plaintext highlighter-rouge">All repositories</code></strong> u <strong><code class="language-plaintext highlighter-rouge">Only select repositories</code></strong> en <strong>Repository access</strong>.</li>
+  <li>En el cuadro <strong>Permissions</strong>, haz clic en <strong><code class="language-plaintext highlighter-rouge">+ Add permissions</code></strong> arriba a la derecha <em>(empieza en <code class="language-plaintext highlighter-rouge">Repositories 0</code>)</em>.</li>
+  <li>Marca <strong><code class="language-plaintext highlighter-rouge">Contents</code></strong> y cambia su acceso a <strong><code class="language-plaintext highlighter-rouge">Read and write</code></strong> (<code class="language-plaintext highlighter-rouge">Metadata</code> pasa automáticamente a <code class="language-plaintext highlighter-rouge">Read-only</code>).</li>
+  <li>Haz clic en <strong><code class="language-plaintext highlighter-rouge">Generate token</code></strong> y copia el token <strong><code class="language-plaintext highlighter-rouge">github_pat_...</code></strong>.</li>
+</ol>
+
+<hr />
+
+<h2 id="paso-2-pegar-el-token-y-verificar-en-marksketch">PASO 2. Pegar el token y verificar en MarkSketch</h2>
+
+<ol>
+  <li>Vuelve a la ventana <strong>Inicio de sesión en GitHub y repositorio remoto</strong> en MarkSketch.</li>
+  <li>Pega el token en <strong>Personal Access Token (PAT)</strong> <em>(deja vacío el usuario: se completará automáticamente)</em>.</li>
+  <li>Haz clic en <strong><code class="language-plaintext highlighter-rouge">Iniciar sesión y verificar permisos</code></strong>.</li>
+  <li>MarkSketch completará automáticamente tu <strong>usuario de GitHub</strong>, el <strong>autor de commit (nombre/email)</strong> y cargará la <strong>lista de tus repositorios</strong>.</li>
+</ol>
+
+<hr />
+
+<h2 id="paso-3-conectar-el-remoto-origin-y-probar-la-conexión">PASO 3. Conectar el remoto (<code class="language-plaintext highlighter-rouge">origin</code>) y probar la conexión</h2>
+
+<ol>
+  <li>Elige tu repositorio en el menú <strong>Mis repositorios de GitHub</strong>, o pega la URL <strong>HTTPS</strong> (ej. <code class="language-plaintext highlighter-rouge">https://github.com/usuario/mis-notas.git</code>).
+    <ul>
+      <li><em>(Si pegas una URL SSH <code class="language-plaintext highlighter-rouge">git@github.com:...</code>, haz clic en el botón automático para convertirla a HTTPS.)</em></li>
+    </ul>
+  </li>
+  <li>Haz clic en <strong><code class="language-plaintext highlighter-rouge">Probar conexión real (HTTPS + permisos)</code></strong>.</li>
+  <li>Pulsa <strong><code class="language-plaintext highlighter-rouge">Guardar cifrado</code></strong> para finalizar.</li>
+</ol>
+
+<hr />
+
+<h2 id="paso-4-sincronización-diaria-y-seguridad">PASO 4. Sincronización diaria y seguridad</h2>
+
+<ul>
+  <li><strong>Pull / Push</strong>: Sincroniza en un clic desde la barra superior de Git y consulta el estado con los indicadores <strong><code class="language-plaintext highlighter-rouge">↑N</code> / <code class="language-plaintext highlighter-rouge">↓N</code></strong>.</li>
+  <li><strong>Cifrado fuera del proyecto</strong>: El PAT nunca se guarda en texto plano en tu carpeta ni en <code class="language-plaintext highlighter-rouge">.git/config</code>: se cifra con <strong>AES-256-GCM (<code class="language-plaintext highlighter-rouge">0600</code>) en macOS</strong> y <strong>DPAPI de Windows</strong>.</li>
+</ul>
+
+<hr />
+
+<h2 id="solución-de-problemas-frecuentes-faq">Solución de problemas frecuentes (FAQ)</h2>
+
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">401 Bad credentials</code></strong>: Verifica que pegaste un PAT (no tu contraseña), sin espacios extra, y que no ha caducado.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">403 Permission denied</code> al hacer Push</strong>: En Classic verifica <strong><code class="language-plaintext highlighter-rouge">repo</code></strong>; en Fine-grained verifica la selección de repositorio y añade <strong><code class="language-plaintext highlighter-rouge">+ Add permissions</code> → <code class="language-plaintext highlighter-rouge">Contents: Read and write</code></strong> <em>(si aparece <code class="language-plaintext highlighter-rouge">Repositories 0</code>, el Push falla con <code class="language-plaintext highlighter-rouge">403</code>)</em>.</li>
+  <li><strong>URL SSH no conecta</strong>: MarkSketch usa HTTPS + PAT (<code class="language-plaintext highlighter-rouge">https://github.com/user/repo.git</code>).</li>
+</ul>
+
+<hr />
+
+<p>Siguiente: <a href="/es/start/ai/01-api-keys-security.html">8.1 Claves API y seguridad LLM local →</a></p>
 
     </div>
 

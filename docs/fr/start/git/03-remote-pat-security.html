@@ -62,9 +62,9 @@
   </script>
 
   <!-- Begin Jekyll SEO tag v2.9.0 -->
-<title>7.3 Synchro distante &amp; PAT sécurisé | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
+<title>7.3 Synchro GitHub &amp; Guide de création du jeton PAT | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
 <meta name="generator" content="Jekyll v4.4.1" />
-<meta property="og:title" content="7.3 Synchro distante &amp; PAT sécurisé" />
+<meta property="og:title" content="7.3 Synchro GitHub &amp; Guide de création du jeton PAT" />
 <meta name="author" content="JinyDev" />
 <meta property="og:locale" content="en" />
 <meta name="description" content="Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android." />
@@ -76,9 +76,9 @@
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://mark.jiny.app/assets/img/marksketch_logo.png" />
-<meta name="twitter:title" content="7.3 Synchro distante &amp; PAT sécurisé" />
+<meta name="twitter:title" content="7.3 Synchro GitHub &amp; Guide de création du jeton PAT" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"7.3 Synchro distante &amp; PAT sécurisé","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/fr/start/git/03-remote-pat-security.html"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"7.3 Synchro GitHub &amp; Guide de création du jeton PAT","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/fr/start/git/03-remote-pat-security.html"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -1212,7 +1212,7 @@
       
         
         
-          <li class="breadcrumb-item active" aria-current="page">7.3 Synchro distante & PAT sécurisé</li>
+          <li class="breadcrumb-item active" aria-current="page">7.3 Synchro GitHub & Guide de création du jeton PAT</li>
         
       
     
@@ -1220,9 +1220,11 @@
 </nav>
 
     <div class="bd-content ps-lg-4">
-      <h1 id="73-synchronisation-distante--pat-sécurisé">7.3 Synchronisation distante &amp; PAT sécurisé</h1>
+      <h1 id="73-synchro-github--guide-de-création-du-jeton-pat">7.3 Synchro GitHub &amp; Guide de création du jeton PAT</h1>
 
-<p>Connectez GitHub ou GitLab en HTTPS avec un Personal Access Token stocké dans le coffre chiffré de votre OS pour effectuer Pull et Push en un clic.</p>
+<p>Connectez MarkSketch à GitHub pour sauvegarder et synchroniser vos documents Markdown entre <strong>macOS et Windows</strong> via HTTPS chiffré. Même si vous débutez avec GitHub, la configuration prend <strong>moins de 2 minutes</strong>.</p>
+
+<hr />
 
 <figure class="my-4 bg-white border rounded-4 shadow-sm overflow-hidden" style="border-color:#e2e8f0 !important;">
   <div class="px-3 px-md-4 py-3 border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2" style="background:#f8fafc;border-color:#e2e8f0 !important;">
@@ -1276,6 +1278,112 @@
   
 </figure>
 
+<h2 id="pourquoi-utiliser-un-personal-access-token-pat-au-lieu-de-mon-mot-de-passe-">Pourquoi utiliser un Personal Access Token (PAT) au lieu de mon mot de passe ?</h2>
+
+<p>Par mesure de sécurité, GitHub n’accepte plus votre mot de passe habituel pour les opérations Git HTTPS (Push/Pull). Vous créez à la place un <strong>Personal Access Token (PAT)</strong> dédié, stocké de façon chiffrée dans MarkSketch.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Type de jeton</th>
+      <th style="text-align: left">Préfixe</th>
+      <th style="text-align: left">Portée</th>
+      <th style="text-align: left">Idéal pour</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><strong>Classic PAT</strong> <em>(Recommandé pour débuter)</em></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">ghp_...</code></td>
+      <td style="text-align: left">Tous vos dépôts GitHub (publics et privés)</td>
+      <td style="text-align: left">Configuration rapide sur plusieurs dépôts de notes</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Fine-grained PAT</strong> <em>(Accès minimal)</em></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">github_pat_...</code></td>
+      <td style="text-align: left">Uniquement les dépôts sélectionnés</td>
+      <td style="text-align: left">Limiter l’accès à 1 ou 2 dépôts précis</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h2 id="étape-1-créer-un-jeton-pat-sur-github">ÉTAPE 1. Créer un jeton PAT sur GitHub</h2>
+
+<p>Ouvrez le <strong>panneau Git</strong> à gauche dans MarkSketch puis cliquez sur <strong>Paramètres distant / Connexion GitHub</strong>.</p>
+
+<h3 id="option-a-recommandée-aux-débutants--classic-pat-ghp_">Option A. Recommandée aux débutants — Classic PAT (<code class="language-plaintext highlighter-rouge">ghp_...</code>)</h3>
+
+<ol>
+  <li>Cliquez sur le lien <strong><code class="language-plaintext highlighter-rouge">Se connecter sur GitHub et créer un jeton (repo)</code></strong> <em>(lien direct : <a href="https://github.com/settings/tokens/new?description=MarkSketch&amp;scopes=repo">Créer un Classic PAT</a>)</em>.</li>
+  <li>Connectez-vous à votre compte GitHub (avec 2FA si activée).</li>
+  <li>Vérifiez que <strong>Note</strong> et la case <strong><code class="language-plaintext highlighter-rouge">repo</code></strong> sont déjà pré-remplies.</li>
+  <li>Choisissez une durée <strong>Expiration</strong> (par ex. <code class="language-plaintext highlighter-rouge">90 days</code> ou <code class="language-plaintext highlighter-rouge">No expiration</code>).</li>
+  <li>Cliquez sur le bouton vert <strong><code class="language-plaintext highlighter-rouge">Generate token</code></strong> en bas de page et copiez immédiatement le jeton <strong><code class="language-plaintext highlighter-rouge">ghp_...</code></strong>.</li>
+</ol>
+
+<blockquote>
+  <p>⚠️ <strong>Important :</strong> GitHub n’affiche le jeton <strong>qu’une seule fois</strong>. Copiez-le tout de suite avant de fermer l’onglet (en cas de perte, supprimez l’ancien et générez-en un nouveau).</p>
+</blockquote>
+
+<h3 id="option-b-par-dépôt--fine-grained-pat-github_pat_">Option B. Par dépôt — Fine-grained PAT (<code class="language-plaintext highlighter-rouge">github_pat_...</code>)</h3>
+
+<ol>
+  <li>Cliquez sur <strong><code class="language-plaintext highlighter-rouge">Jeton granulaire</code></strong> <em>(lien direct : <a href="https://github.com/settings/personal-access-tokens/new">Créer un Fine-grained PAT</a>)</em>.</li>
+  <li>Saisissez un <strong>Token name</strong>, choisissez <strong>Expiration</strong> <em>(par défaut <code class="language-plaintext highlighter-rouge">7 days</code> ; préférez <code class="language-plaintext highlighter-rouge">90 days</code>)</em>, puis sélectionnez <strong><code class="language-plaintext highlighter-rouge">All repositories</code></strong> ou <strong><code class="language-plaintext highlighter-rouge">Only select repositories</code></strong> sous <strong>Repository access</strong>.</li>
+  <li>Dans l’encadré <strong>Permissions</strong>, cliquez sur <strong><code class="language-plaintext highlighter-rouge">+ Add permissions</code></strong> en haut à droite <em>(la liste démarre à <code class="language-plaintext highlighter-rouge">Repositories 0</code>)</em>.</li>
+  <li>Cochez <strong><code class="language-plaintext highlighter-rouge">Contents</code></strong>, puis changez son niveau d’accès en <strong><code class="language-plaintext highlighter-rouge">Read and write</code></strong> (<code class="language-plaintext highlighter-rouge">Metadata</code> passe automatiquement en <code class="language-plaintext highlighter-rouge">Read-only</code>).</li>
+  <li>Cliquez sur <strong><code class="language-plaintext highlighter-rouge">Generate token</code></strong> et copiez le jeton <strong><code class="language-plaintext highlighter-rouge">github_pat_...</code></strong>.</li>
+</ol>
+
+<hr />
+
+<h2 id="étape-2-coller-et-vérifier-le-jeton-dans-marksketch">ÉTAPE 2. Coller et vérifier le jeton dans MarkSketch</h2>
+
+<ol>
+  <li>Revenez dans la fenêtre <strong>Connexion GitHub &amp; Dépôt distant</strong> de MarkSketch.</li>
+  <li>Collez le jeton dans <strong>Personal Access Token (PAT)</strong> <em>(laissez le nom d’utilisateur vide : il se remplit automatiquement)</em>.</li>
+  <li>Cliquez sur <strong><code class="language-plaintext highlighter-rouge">Se connecter et vérifier les autorisations</code></strong>.</li>
+  <li>MarkSketch remplit automatiquement votre <strong>nom d’utilisateur GitHub</strong>, vos <strong>informations d’auteur de commit</strong> et charge la <strong>liste de vos dépôts</strong>.</li>
+</ol>
+
+<hr />
+
+<h2 id="étape-3-associer-le-dépôt-origin-et-tester-la-connexion">ÉTAPE 3. Associer le dépôt (<code class="language-plaintext highlighter-rouge">origin</code>) et tester la connexion</h2>
+
+<ol>
+  <li>Choisissez votre dépôt dans le menu <strong>Mes dépôts GitHub</strong>, ou collez son URL <strong>HTTPS</strong> (ex. <code class="language-plaintext highlighter-rouge">https://github.com/utilisateur/mes-notes.git</code>).
+    <ul>
+      <li><em>(Si vous collez une URL SSH <code class="language-plaintext highlighter-rouge">git@github.com:...</code>, cliquez sur le bouton de conversion automatique vers HTTPS.)</em></li>
+    </ul>
+  </li>
+  <li>Cliquez sur <strong><code class="language-plaintext highlighter-rouge">Tester la connexion réelle (HTTPS + autorisations)</code></strong>.</li>
+  <li>Cliquez sur <strong><code class="language-plaintext highlighter-rouge">Enregistrer chiffré</code></strong> pour terminer.</li>
+</ol>
+
+<hr />
+
+<h2 id="étape-4-synchronisation-quotidienne--sécurité">ÉTAPE 4. Synchronisation quotidienne &amp; Sécurité</h2>
+
+<ul>
+  <li><strong>Pull / Push</strong> : Synchronisez en un clic depuis la barre Git et surveillez les compteurs <strong><code class="language-plaintext highlighter-rouge">↑N</code> / <code class="language-plaintext highlighter-rouge">↓N</code></strong>.</li>
+  <li><strong>Stockage chiffré hors projet</strong> : Le PAT n’est jamais écrit en clair dans votre dossier ni dans <code class="language-plaintext highlighter-rouge">.git/config</code>. Il est chiffré en <strong>AES-256-GCM (<code class="language-plaintext highlighter-rouge">0600</code>) sur macOS</strong> et via <strong>DPAPI sur Windows</strong>.</li>
+</ul>
+
+<hr />
+
+<h2 id="dépannage-rapide-faq">Dépannage rapide (FAQ)</h2>
+
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">401 Bad credentials</code></strong> : Vérifiez que vous avez collé un PAT (pas votre mot de passe), sans espace superflu, et qu’il n’est pas expiré.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">403 Permission denied</code> lors du Push</strong> : Vérifiez la case <strong><code class="language-plaintext highlighter-rouge">repo</code></strong> (Classic) ou cliquez sur <strong><code class="language-plaintext highlighter-rouge">+ Add permissions</code> → <code class="language-plaintext highlighter-rouge">Contents: Read and write</code></strong> + sélection du dépôt (Fine-grained, sinon <code class="language-plaintext highlighter-rouge">Repositories 0</code> provoque <code class="language-plaintext highlighter-rouge">403</code>).</li>
+  <li><strong>URL SSH refusée</strong> : Utilisez le format HTTPS <code class="language-plaintext highlighter-rouge">https://github.com/user/repo.git</code>.</li>
+</ul>
+
+<hr />
+
+<p>Suivant : <a href="/fr/start/ai/01-api-keys-security.html">8.1 Clés API &amp; Sécurité LLM local →</a></p>
 
     </div>
 
