@@ -1,0 +1,536 @@
+{% assign decoded_url = page.url | url_decode %}
+{% assign first_seg = decoded_url | split: '/' | slice: 1 | first %}
+{% assign site_lang = "en" %}
+{% if first_seg == "ko" or first_seg == "jp" or first_seg == "fr" or first_seg == "de" or first_seg == "es" or first_seg == "zh" %}
+  {% assign site_lang = first_seg %}
+{% endif %}
+{% assign pp_key = "pricing_page_" | append: site_lang %}
+{% assign pp = site.data[pp_key] | default: site.data.pricing_page_en %}
+{% assign st = site.data.stores %}
+{% assign sd = st.standalone %}
+
+<style>
+  .msp-page {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  .msp-hero {
+    background: radial-gradient(circle at 82% 18%, rgba(245, 158, 11, 0.16) 0%, transparent 42%),
+                radial-gradient(circle at 14% 80%, rgba(99, 102, 241, 0.22) 0%, transparent 45%),
+                linear-gradient(135deg, #0b1120 0%, #1e293b 52%, #28286b 100%);
+    color: #f8fafc;
+    padding: 4.25rem 0 5.5rem;
+  }
+  .msp-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.34rem 0.95rem;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.16);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    color: #fcd34d;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .msp-jump {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid #e2e8f0;
+    position: sticky;
+    top: 56px;
+    z-index: 20;
+  }
+  .msp-jump-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.36rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #334155;
+    background: #f1f5f9;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .msp-jump-pill:hover {
+    background: #e0e7ff;
+    color: #1d4ed8;
+  }
+
+  /* Alternating Section Bands */
+  .msp-sec {
+    padding: 4.5rem 0;
+    scroll-margin-top: 108px;
+  }
+  .msp-sec-white { background: #ffffff; }
+  .msp-sec-slate {
+    background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .msp-sec-ivory {
+    background: linear-gradient(135deg, #fffdf7 0%, #fef9c3 38%, #fff7ed 100%);
+    border-top: 1px solid #fde68a;
+    border-bottom: 1px solid #fde68a;
+  }
+
+  /* Annual Plan Cards */
+  .msp-cards-lift {
+    margin-top: -3.2rem;
+    position: relative;
+    z-index: 5;
+  }
+  .msp-plan-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 1.75rem 1.55rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 14px 32px -18px rgba(15, 23, 42, 0.18);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .msp-plan-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 22px 42px -18px rgba(15, 23, 42, 0.24);
+  }
+  .msp-plan-card.featured {
+    border: 2px solid #28286b;
+    box-shadow: 0 24px 48px -18px rgba(40, 40, 107, 0.28);
+    position: relative;
+  }
+  .msp-plan-ribbon {
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #28286b 0%, #4338ca 100%);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 0.24rem 0.9rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .msp-price-num {
+    font-size: 2.35rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #0f172a;
+    line-height: 1.1;
+  }
+  .msp-check-list {
+    list-style: none;
+    padding: 0;
+    margin: 1.05rem 0 1.35rem;
+    flex-grow: 1;
+  }
+  .msp-check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    margin-bottom: 0.55rem;
+    font-size: 0.87rem;
+    color: #334155;
+    line-height: 1.48;
+  }
+  .msp-check-dot {
+    flex-shrink: 0;
+    width: 19px;
+    height: 19px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 800;
+    margin-top: 2px;
+  }
+
+  /* Visual Frame */
+  .msp-frame {
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #dbe4f0;
+    background: #ffffff;
+    box-shadow: 0 20px 44px -22px rgba(15, 23, 42, 0.22);
+  }
+  .msp-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Platform Store Cards */
+  .msp-store-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 6px 20px -12px rgba(15, 23, 42, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .msp-store-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 32px -14px rgba(15, 23, 42, 0.16);
+  }
+  .msp-store-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-bottom: 1px solid #eef2f6;
+    background: #f1f5f9;
+  }
+  .msp-store-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .msp-btn-gold {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: #0f172a !important;
+    font-weight: 800;
+    border: none;
+    box-shadow: 0 10px 22px -8px rgba(217, 119, 6, 0.55);
+  }
+  .msp-btn-gold:hover {
+    filter: brightness(1.06);
+  }
+  .msp-policy-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 1.35rem 1.4rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 6px 20px -14px rgba(15, 23, 42, 0.1);
+  }
+  .msp-policy-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .msp-legal-bar {
+    background: #ffffff;
+    border: 1px solid #dbe4f0;
+    border-radius: 18px;
+    padding: 1.4rem 1.6rem;
+    box-shadow: 0 8px 24px -16px rgba(15, 23, 42, 0.12);
+  }
+  .msp-faq-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    margin-bottom: 0.8rem;
+    overflow: hidden;
+  }
+  .msp-faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 1.05rem 1.3rem;
+    font-weight: 700;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .msp-faq-item summary::-webkit-details-marker { display: none; }
+  .msp-faq-item summary::after { content: "+"; font-size: 1.2rem; color: #64748b; }
+  .msp-faq-item[open] summary::after { content: "−"; color: #28286b; }
+  .msp-faq-body {
+    padding: 0 1.3rem 1.15rem;
+    color: #475569;
+    font-size: 0.9rem;
+    line-height: 1.64;
+  }
+</style>
+
+<div class="msp-page">
+  <!-- 1. PRICING HERO -->
+  <section class="msp-hero text-center">
+    <div class="container">
+      <div class="msp-hero-badge mb-3">{{ pp.hero.badge }}</div>
+      <h1 class="fw-bold display-5 text-white mb-3" style="letter-spacing: -0.025em;">
+        {{ pp.hero.title }}
+      </h1>
+      <p class="lead text-white-50 mx-auto mb-0" style="max-width: 720px; font-size: 1.03rem;">
+        {{ pp.hero.subtitle }}
+      </p>
+    </div>
+  </section>
+
+  <!-- STICKY JUMP BAR -->
+  <nav class="msp-jump py-2" aria-label="Pricing Sections">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-start justify-content-lg-center gap-2 overflow-auto py-1">
+        {% for nav in pp.jump_nav %}
+        <a href="#{{ nav.id }}" class="msp-jump-pill">{{ nav.label }}</a>
+        {% endfor %}
+      </div>
+    </div>
+  </nav>
+
+  <!-- 2. SECTION: 3-TIER ANNUAL SUBSCRIPTION PLANS -->
+  <section id="plans" class="msp-sec msp-sec-white pt-5" style="scroll-margin-top: 108px;">
+    <div class="container">
+      <div class="text-center mb-4">
+        <span class="mq-pill-tag mb-2" style="background: #eef2ff; color: #3730a3;">{{ pp.plans_section.pill }}</span>
+        <h2 class="fw-bold text-dark mb-1">{{ pp.plans_section.title }}</h2>
+        <p class="text-secondary small mb-0">{{ pp.plans_section.subtitle }}</p>
+      </div>
+
+      <div class="row g-4 align-items-stretch">
+        {% for plan in pp.plans %}
+        <div class="col-lg-4">
+          <div class="msp-plan-card {% if plan.featured %}featured{% endif %}">
+            {% if plan.ribbon %}<div class="msp-plan-ribbon">{{ plan.ribbon }}</div>{% endif %}
+            <div class="mb-2 {% if plan.ribbon %}mt-1{% endif %}">
+              <span class="mq-pill-tag" style="background: {{ plan.pill_bg }}; color: {{ plan.pill_fg }};">{{ plan.pill }}</span>
+            </div>
+            <h3 class="fw-bold text-dark h4 mb-1">{{ plan.name }}</h3>
+            <p class="small text-secondary mb-3">{{ plan.tagline }}</p>
+            <div class="d-flex align-items-baseline gap-2 mb-1">
+              <span class="msp-price-num" {% if plan.featured %}style="color:#28286b;"{% endif %}>{{ plan.price }}</span>
+              <span class="small fw-semibold text-secondary">{{ plan.unit }}</span>
+            </div>
+            <div class="small text-muted mb-3">{{ plan.sub_note }}</div>
+            <ul class="msp-check-list">
+              {% for item in plan.items %}
+              <li>
+                <span class="msp-check-dot" style="background: {{ plan.pill_bg }}; color: {{ plan.pill_fg }};">✓</span>
+                <span>{{ item }}</span>
+              </li>
+              {% endfor %}
+            </ul>
+            <a href="{{ plan.cta_url | relative_url }}"
+               class="btn rounded-pill py-2 fw-semibold {% if plan.featured %}btn-dark{% else %}btn-outline-dark{% endif %}"
+               {% if plan.featured %}style="background:#28286b; border-color:#28286b;"{% endif %}>
+              {{ plan.cta_text }}
+            </a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SECTION: LIFETIME ALL-IN-ONE ($79.99) WITH BESPOKE VISUAL -->
+  <section id="lifetime" class="msp-sec msp-sec-ivory">
+    <div class="container">
+      <div class="row g-4 g-lg-5 align-items-center">
+        <div class="col-lg-5">
+          <div class="msp-frame" style="border-color: #fcd34d;">
+            <img src="{{ '/assets/img/features/pricing_lifetime_pass.jpg' | relative_url }}" alt="{{ pp.lifetime.title | strip_html | escape }}" loading="lazy">
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="d-flex flex-wrap gap-2 mb-2">
+            <span class="mq-pill-tag" style="background: #d97706; color: #ffffff;">{{ pp.lifetime.pill }}</span>
+            <span class="mq-pill-tag" style="background: #ffffff; color: #92400e; border: 1px solid #fcd34d;">{{ pp.lifetime.sub_pill }}</span>
+          </div>
+          <h2 class="fw-bold text-dark mb-2">{{ pp.lifetime.title }}</h2>
+          <p class="text-secondary mb-3" style="line-height: 1.65;">{{ pp.lifetime.desc }}</p>
+
+          <div class="d-flex flex-wrap align-items-center gap-4 p-3 p-md-4 rounded-4 bg-white border mb-3" style="border-color: #fcd34d !important;">
+            <div>
+              <div class="small fw-bold text-uppercase" style="color: #b45309; letter-spacing: 0.06em;">{{ pp.lifetime.price_label }}</div>
+              <div class="msp-price-num" style="color: #b45309;">{{ sd.price }}</div>
+              <div class="small text-secondary">{{ pp.lifetime.price_sub }}</div>
+            </div>
+            <div class="flex-grow-1">
+              <ul class="list-unstyled small fw-semibold mb-0" style="color: #78350f;">
+                {% for b in pp.lifetime.bullets %}
+                <li class="mb-1">✓ {{ b }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2">
+            <a href="#polar-direct" class="btn msp-btn-gold rounded-pill px-4 py-2">{{ pp.lifetime.cta_primary }}</a>
+            <a href="{{ pp.lifetime.cta_secondary_url | relative_url }}" class="btn btn-outline-dark rounded-pill px-4 py-2 bg-white">{{ pp.lifetime.cta_secondary }}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SECTION: 30-DAY FREE TRIAL & FOREVER LOCAL OWNERSHIP WITH BESPOKE VISUAL -->
+  <section id="trial" class="msp-sec msp-sec-white">
+    <div class="container">
+      <div class="row g-4 g-lg-5 align-items-center">
+        <div class="col-lg-6 order-lg-2">
+          <div class="msp-frame">
+            <img src="{{ '/assets/img/features/pricing_trial_ownership.jpg' | relative_url }}" alt="{{ pp.trial.title | strip_html | escape }}" loading="lazy">
+          </div>
+        </div>
+        <div class="col-lg-6 order-lg-1">
+          <span class="mq-pill-tag mb-2" style="background: #dcfce7; color: #166534;">{{ pp.trial.pill }}</span>
+          <h2 class="fw-bold text-dark mb-2">{{ pp.trial.title }}</h2>
+          <p class="text-secondary mb-4">{{ pp.trial.subtitle }}</p>
+
+          <div class="d-flex flex-column gap-3">
+            {% for card in pp.trial.cards %}
+            <div class="p-3 p-md-4 rounded-4 border" style="background: {{ card.bg }}; border-color: {{ card.border }} !important;">
+              <span class="mq-pill-tag mb-2" style="background: {{ card.pill_bg }}; color: {{ card.pill_fg }};">{{ card.pill }}</span>
+              <h3 class="h6 fw-bold text-dark mb-1">{{ card.title }}</h3>
+              <p class="small text-secondary mb-0 lh-base">{{ card.desc }}</p>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SECTION: PLATFORM STORE BILLING (APPLE / MICROSOFT / GOOGLE) -->
+  <section id="app-stores" class="msp-sec msp-sec-slate">
+    <div class="container">
+      <div class="text-center mb-4">
+        <span class="mq-pill-tag mb-2" style="background: #fee2e2; color: #b91c1c;">{{ pp.stores_section.pill }}</span>
+        <h2 class="fw-bold text-dark mb-2">{{ pp.stores_section.title }}</h2>
+        <p class="text-secondary mx-auto mb-0" style="max-width: 720px;">{{ pp.stores_section.subtitle }}</p>
+      </div>
+
+      <div class="row g-4">
+        {% for sc in pp.stores_section.cards %}
+        <div class="col-md-4">
+          <div class="msp-store-card">
+            <div class="msp-store-thumb">
+              <img src="{{ sc.image | relative_url }}" alt="{{ sc.name | strip_html | escape }}" loading="lazy">
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                <span class="fw-bold text-dark fs-5">{{ sc.name }}</span>
+                <span class="badge rounded-pill" style="background: {{ sc.badge_bg }}; color: {{ sc.badge_fg }};">{{ sc.badge }}</span>
+              </div>
+              <p class="small text-secondary mb-3 flex-grow-1 lh-base">{{ sc.desc }}</p>
+              <div class="small text-muted border-top pt-2 d-flex align-items-center justify-content-between gap-2">
+                <span>{{ sc.foot }}</span>
+                {% if sc.is_windows and st.windows_url and st.windows_url != "" %}
+                <a href="{{ st.windows_url }}" target="_blank" rel="noopener" class="fw-bold text-decoration-none text-primary text-nowrap">Store ↗</a>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="mt-4 p-3 p-md-4 rounded-4 bg-white border d-flex flex-column flex-md-row align-items-start gap-3">
+        <div class="fw-bold text-nowrap" style="color: #b45309;">💡 {{ pp.stores_section.notice_title }}</div>
+        <div class="small text-secondary lh-base">{{ pp.stores_section.notice_desc }}</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SECTION: POLAR DIRECT PURCHASE & STANDALONE INSTALLERS (SEPARATE SECTION!) -->
+  <section id="polar-direct" class="msp-sec msp-sec-white">
+    <div class="container">
+      <div class="row g-4 g-lg-5 align-items-center mb-4 pb-2">
+        <div class="col-lg-5">
+          <div class="msp-frame">
+            <img src="{{ '/assets/img/features/pricing_polar_license.jpg' | relative_url }}" alt="{{ pp.polar_section.title | strip_html | escape }}" loading="lazy">
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <span class="mq-pill-tag mb-2" style="background: #dbeafe; color: #1e40af;">{{ pp.polar_section.pill }}</span>
+          <h2 class="fw-bold text-dark mb-2">{{ pp.polar_section.title }}</h2>
+          <p class="text-secondary mb-3" style="line-height: 1.65;">{{ pp.polar_section.desc }}</p>
+          <div class="row g-2">
+            {% for pt in pp.polar_section.highlights %}
+            <div class="col-sm-6">
+              <div class="p-3 rounded-3 border bg-light h-100">
+                <div class="fw-bold text-dark small mb-1">{{ pt.title }}</div>
+                <div class="small text-secondary">{{ pt.desc }}</div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      {% include standalone_download.html %}
+    </div>
+  </section>
+
+  <!-- 7. SECTION: TRANSPARENT BILLING POLICY & LEGAL SUPPORT -->
+  <section id="policy" class="msp-sec msp-sec-slate">
+    <div class="container">
+      <div class="text-center mb-4">
+        <span class="mq-pill-tag mb-2" style="background: #ffffff; color: #334155; border: 1px solid #cbd5e1;">{{ pp.policy.pill }}</span>
+        <h2 class="fw-bold text-dark mb-2">{{ pp.policy.title }}</h2>
+        <p class="text-secondary mx-auto mb-0" style="max-width: 680px;">{{ pp.policy.subtitle }}</p>
+      </div>
+
+      <div class="row g-3 g-md-4 mb-4">
+        {% for pc in pp.policy.cards %}
+        <div class="col-md-6">
+          <div class="msp-policy-card">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+              <div class="d-flex align-items-center gap-2">
+                <span class="msp-policy-icon" style="background: {{ pc.icon_bg }}; color: {{ pc.icon_fg }};">{{ pc.icon }}</span>
+                <h3 class="h6 fw-bold text-dark mb-0">{{ pc.title }}</h3>
+              </div>
+              <span class="badge rounded-pill" style="background: {{ pc.icon_bg }}; color: {{ pc.icon_fg }}; font-weight: 700;">{{ pc.tag }}</span>
+            </div>
+            <p class="small text-secondary mb-0 lh-base">{{ pc.desc }}</p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="msp-legal-bar">
+        <div class="row g-3 align-items-center">
+          <div class="col-lg-6">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+              <h3 class="h6 fw-bold text-dark mb-0">{{ pp.policy.box_title }}</h3>
+              <a href="mailto:support@jiny.app" class="badge rounded-pill text-decoration-none" style="background: #eef2ff; color: #3730a3; font-weight: 700;">✉ support@jiny.app</a>
+            </div>
+            <p class="small text-muted mb-0">{{ pp.policy.currency_note }}</p>
+          </div>
+          <div class="col-lg-6">
+            <div class="row g-2">
+              {% for lk in pp.policy.links %}
+              <div class="col-6">
+                <a href="{{ lk.url | relative_url }}" class="btn btn-sm w-100 rounded-pill py-2 fw-semibold {% if forloop.first %}btn-dark{% else %}btn-outline-secondary{% endif %}">{{ lk.text }}</a>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. SECTION: FAQ (PURE WHITE FOR CLEAN CONTRAST WITH GRAY FOOTER) -->
+  <section id="faq" class="msp-sec msp-sec-white pb-2">
+    <div class="container" style="max-width: 860px;">
+      <div class="text-center mb-4">
+        <span class="mq-pill-tag mb-2" style="background: #fef3c7; color: #b45309;">FAQ</span>
+        <h2 class="fw-bold text-dark mb-2">{{ pp.faq_title }}</h2>
+      </div>
+      {% for q in pp.faqs %}
+      <details class="msp-faq-item" {% if forloop.first %}open{% endif %}>
+        <summary>{{ q.q }}</summary>
+        <div class="msp-faq-body">{{ q.a }}</div>
+      </details>
+      {% endfor %}
+    </div>
+  </section>
+</div>

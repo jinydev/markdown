@@ -719,7 +719,8 @@
   <div class="w-100 pb-5">
   
 <style>
-.ms-g-hero { background: linear-gradient(135deg, #090f1e 0%, #0f1d3a 50%, #172554 100%); color: #f8fafc; padding: 4.5rem 1.5rem 4rem; position: relative; overflow: hidden; }
+.ms-g-hero { background: linear-gradient(135deg, #090f1e 0%, #0f1d3a 50%, #172554 100%); color: #f8fafc; padding: 4.5rem 1.5rem 4rem; position: relative; overflow: hidden; word-break: keep-all; }
+.ms-g-band-w, .ms-g-band-s { word-break: keep-all; overflow-wrap: break-word; }
 .ms-g-hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.16) 0%, transparent 42%), radial-gradient(circle at 18% 82%, rgba(59, 130, 246, 0.18) 0%, transparent 45%); pointer-events: none; }
 .ms-g-hero .container { position: relative; z-index: 1; }
 .ms-g-kicker { display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(52, 211, 153, 0.45); color: #6ee7b7; padding: 0.35rem 1rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.03em; }
@@ -736,6 +737,7 @@
 .ms-g-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 1.1rem; padding: 1.4rem; height: 100%; box-shadow: 0 10px 24px -18px rgba(15, 23, 42, 0.14); }
 .ms-g-stat { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 1rem; padding: 1rem 1.2rem; height: 100%; }
 .ms-g-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 999px; background: #047857; color: #ffffff; font-size: 0.8rem; font-weight: 800; flex-shrink: 0; }
+.ms-g-badge-pill { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; padding: 0 0.45rem; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; font-weight: 800; }
 </style>
 
 <!-- 1. HERO -->
@@ -945,8 +947,255 @@
   </div>
 </section>
 
-<!-- 5. MANUAL CHAPTERS -->
+<!-- 5. NEW v1.1.1: SHARED GITHUB PAT VAULT & EXTERNAL BROWSER LAUNCH -->
+
 <section class="ms-g-band-s">
+  <div class="container">
+    <div class="row align-items-center g-5 flex-lg-row-reverse">
+      <div class="col-lg-6">
+        <span class="ms-g-eyebrow" style="background: #d1fae5; color: #047857;">v1.1.1 NEW · 共有 GITHUB PAT 金庫 &amp; 外部ブラウザ即時オープン</span>
+        <h2 class="fw-bold text-dark mb-3" style="font-size: clamp(1.6rem, 2.9vw, 2.25rem);">共有 GitHub トークンを一度登録するだけ。全リポジトリを安全に同期・Web表示</h2>
+        <p class="text-secondary mb-4" style="line-height: 1.74;">設定の専用「GitHub・Git」タブに PAT を一度だけ暗号化登録すれば、すべてのワークスペースで即座に Push・Pull 可能。リモートURLのクリックやルートフォルダの右クリックから外部ブラウザで GitHub をすぐ開けます。</p>
+        <div class="row g-3 mb-4">
+          
+          <div class="col-sm-6">
+            <div class="ms-g-card p-3">
+              <div class="fw-bold text-dark small mb-1">🔐 共有 PAT セキュリティ金庫</div>
+              <p class="small text-secondary mb-0">OS 金庫（Keychain / DPAPI / Keystore）に一度保存したトークンを全リポジトリで安全に共有します。</p>
+            </div>
+          </div>
+          
+          <div class="col-sm-6">
+            <div class="ms-g-card p-3">
+              <div class="fw-bold text-dark small mb-1">🌐 外部ブラウザで GitHub をワンクリック表示</div>
+              <p class="small text-secondary mb-0">リモートURLクリックまたはフォルダ右クリックから既定の外部ブラウザでリポジトリページを開きます。</p>
+            </div>
+          </div>
+          
+          <div class="col-sm-6">
+            <div class="ms-g-card p-3">
+              <div class="fw-bold text-dark small mb-1">🛡️ 403 権限エラー対策ガイド</div>
+              <p class="small text-secondary mb-0">Fine-grained PAT（Contents: Read &amp; Write）と Classic PAT の権限設定手順をわかりやすく解説します。</p>
+            </div>
+          </div>
+          
+          <div class="col-sm-6">
+            <div class="ms-g-card p-3">
+              <div class="fw-bold text-dark small mb-1">🔄 5大プラットフォーム双方向同期</div>
+              <p class="small text-secondary mb-0">Mac・Windows・iPad・iPhone・Android 間で .md と .mkink を標準 Git で同期します。</p>
+            </div>
+          </div>
+          
+        </div>
+        <a href="/jp/start/git/03-remote-pat-security.html" class="btn btn-dark rounded-pill px-4 fw-semibold">GitHub トークン・リモート設定ガイド →</a>
+      </div>
+      <div class="col-lg-6">
+        <div class="ms-g-frame" style="background: #ffffff;">
+          <img src="/assets/img/git/promo_git_github_sync.jpg" alt="共有 GitHub トークンを一度登録するだけ。全リポジトリを安全に同期・Web表示" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. DEEP DIVE: 4-STEP VISUAL GIT LIFECYCLE & STATUS BADGES -->
+
+<section class="ms-g-band-w">
+  <div class="container">
+    <div class="text-center mb-4">
+      <span class="ms-g-eyebrow" style="background: #d1fae5; color: #047857;">4-STEP VISUAL GIT PIPELINE</span>
+      <h2 class="fw-bold text-dark mb-2" style="font-size: clamp(1.6rem, 2.9vw, 2.25rem);">Master Full Git Version Control in 4 Clicks — Zero Terminal Commands</h2>
+      <p class="text-secondary mx-auto mb-0" style="max-width: 760px; line-height: 1.7;">Never memorize git init, add, commit, or push flags. Open Source Control (⌃⌘3) beside your live Markdown canvas to track, review, commit, and sync visually.</p>
+    </div>
+
+    <div class="row g-4 mb-4">
+      
+      <div class="col-md-6 col-lg-3">
+        <div class="ms-g-card p-4">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="ms-g-num">1</span>
+            <h3 class="h6 fw-bold text-dark mb-0">One-Click Repo Init</h3>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">Turn any local workspace folder into a standard .git repository with one click, choosing whether to track or ignore .mkink ink sidecars.</p>
+        </div>
+      </div>
+      
+      <div class="col-md-6 col-lg-3">
+        <div class="ms-g-card p-4">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="ms-g-num">2</span>
+            <h3 class="h6 fw-bold text-dark mb-0">Color Badges &amp; Line Diff</h3>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">See M/A/U/D badges immediately, inspect green additions and red deletions visually, and discard unintended edits per file with ↩.</p>
+        </div>
+      </div>
+      
+      <div class="col-md-6 col-lg-3">
+        <div class="ms-g-card p-4">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="ms-g-num">3</span>
+            <h3 class="h6 fw-bold text-dark mb-0">AI Summary &amp; Snapshot</h3>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">Write a note or tap ✨ to auto-draft a commit message, creating a permanent 1-click rollback snapshot of both .md prose and .mkink ink.</p>
+        </div>
+      </div>
+      
+      <div class="col-md-6 col-lg-3">
+        <div class="ms-g-card p-4">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="ms-g-num">4</span>
+            <h3 class="h6 fw-bold text-dark mb-0">Shared PAT &amp; Remote Sync</h3>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">Push (↑) and Pull (↓) via your encrypted Settings PAT vault, and jump straight to GitHub in your external browser in one click.</p>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="p-4 rounded-4 border" style="background: #f8fafc;">
+      <div class="fw-bold text-dark small mb-3">Visual Git Status Badges at a Glance</div>
+      <div class="row g-2">
+        
+        <div class="col-sm-6 col-lg-4">
+          <div class="d-flex align-items-center gap-2 p-2 px-3 rounded-3 bg-white border">
+            <span class="ms-g-badge-pill" style="background: #fef3c7; color: #92400e;">M</span>
+            <div class="small text-secondary">Modified — Existing document edited</div>
+          </div>
+        </div>
+        
+        <div class="col-sm-6 col-lg-4">
+          <div class="d-flex align-items-center gap-2 p-2 px-3 rounded-3 bg-white border">
+            <span class="ms-g-badge-pill" style="background: #dcfce7; color: #166534;">A</span>
+            <div class="small text-secondary">Added — New staged document</div>
+          </div>
+        </div>
+        
+        <div class="col-sm-6 col-lg-4">
+          <div class="d-flex align-items-center gap-2 p-2 px-3 rounded-3 bg-white border">
+            <span class="ms-g-badge-pill" style="background: #dbeafe; color: #1d4ed8;">U</span>
+            <div class="small text-secondary">Untracked — Fresh file not yet committed</div>
+          </div>
+        </div>
+        
+        <div class="col-sm-6 col-lg-4">
+          <div class="d-flex align-items-center gap-2 p-2 px-3 rounded-3 bg-white border">
+            <span class="ms-g-badge-pill" style="background: #fee2e2; color: #b91c1c;">D</span>
+            <div class="small text-secondary">Deleted — Removed from workspace</div>
+          </div>
+        </div>
+        
+        <div class="col-sm-6 col-lg-4">
+          <div class="d-flex align-items-center gap-2 p-2 px-3 rounded-3 bg-white border">
+            <span class="ms-g-badge-pill" style="background: #e0e7ff; color: #3730a3;">↑N</span>
+            <div class="small text-secondary">Ahead — Local commits ready to Push</div>
+          </div>
+        </div>
+        
+        <div class="col-sm-6 col-lg-4">
+          <div class="d-flex align-items-center gap-2 p-2 px-3 rounded-3 bg-white border">
+            <span class="ms-g-badge-pill" style="background: #f3e8ff; color: #7e22ce;">↓N</span>
+            <div class="small text-secondary">Behind — Remote commits ready to Pull</div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. DEEP DIVE: REAL-WORLD USE CASES & OS SECURITY VAULT -->
+
+<section class="ms-g-band-s">
+  <div class="container">
+    <div class="text-center mb-4">
+      <span class="ms-g-eyebrow" style="background: #dbeafe; color: #1d4ed8;">REAL-WORLD USE CASES &amp; ZERO-PLAINTEXT SECURITY</span>
+      <h2 class="fw-bold text-dark mb-2" style="font-size: clamp(1.6rem, 2.9vw, 2.25rem);">4 Practical Git Workflows for Writers, Educators &amp; Engineering Teams</h2>
+      <p class="text-secondary mx-auto mb-0" style="max-width: 760px; line-height: 1.7;">100% standard .git format means full interoperability with GitHub, GitLab, VS Code, and Xcode.</p>
+    </div>
+
+    <div class="row g-4 mb-4">
+      
+      <div class="col-md-6">
+        <div class="ms-g-card p-4">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+            <h3 class="h5 fw-bold text-dark mb-0">📚 Book &amp; Paper Revision Time Machine</h3>
+            <span class="badge rounded-pill" style="background: #d1fae5; color: #065f46;">Writers</span>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">Create a milestone commit before major restructuring. Even weeks later, inspect exact diffs or restore a single file in one click.</p>
+        </div>
+      </div>
+      
+      <div class="col-md-6">
+        <div class="ms-g-card p-4">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+            <h3 class="h5 fw-bold text-dark mb-0">🌿 Semester &amp; Edition Branching</h3>
+            <span class="badge rounded-pill" style="background: #d1fae5; color: #065f46;">Educators</span>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">Draft next semester's curriculum on a clean branch without touching your active live main lecture notes.</p>
+        </div>
+      </div>
+      
+      <div class="col-md-6">
+        <div class="ms-g-card p-4">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+            <h3 class="h5 fw-bold text-dark mb-0">📱 Mac ↔ Windows ↔ iPad Sync via GitHub</h3>
+            <span class="badge rounded-pill" style="background: #d1fae5; color: #065f46;">Cross-OS</span>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">Use a private GitHub repo as a rock-solid sync hub across desktop and mobile without cloud conflict duplicates.</p>
+        </div>
+      </div>
+      
+      <div class="col-md-6">
+        <div class="ms-g-card p-4">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+            <h3 class="h5 fw-bold text-dark mb-0">👥 Team Docs &amp; Instant Browser PRs</h3>
+            <span class="badge rounded-pill" style="background: #d1fae5; color: #065f46;">Teams</span>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">Edit technical docs visually in MarkSketch, Push cleanly, and right-click the workspace root to open GitHub directly in your browser.</p>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="p-4 rounded-4 bg-white border">
+      <div class="row g-3 align-items-center">
+        <div class="col-lg-4">
+          <div class="fw-bold text-dark mb-1">🔐 Zero Plaintext Storage — OS-Level Encryption</div>
+          <div class="small text-secondary">Your GitHub/GitLab PAT is never written to plaintext config files and is injected only in memory over HTTPS.</div>
+        </div>
+        <div class="col-lg-8">
+          <div class="row g-2">
+            
+            <div class="col-sm-4">
+              <div class="p-3 rounded-3 bg-light border h-100">
+                <div class="fw-bold text-dark small mb-1">macOS · iPadOS · iOS</div>
+                <div class="small text-secondary">Apple Keychain &amp; CryptoKit AES-256-GCM</div>
+              </div>
+            </div>
+            
+            <div class="col-sm-4">
+              <div class="p-3 rounded-3 bg-light border h-100">
+                <div class="fw-bold text-dark small mb-1">Windows 10 / 11</div>
+                <div class="small text-secondary">Native Windows DPAPI User Key Vault</div>
+              </div>
+            </div>
+            
+            <div class="col-sm-4">
+              <div class="p-3 rounded-3 bg-light border h-100">
+                <div class="fw-bold text-dark small mb-1">Android 8.0+</div>
+                <div class="small text-secondary">Hardware-Backed Android Keystore AES-256-GCM</div>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. MANUAL CHAPTERS (PURE WHITE ABOVE GRAY FOOTER) -->
+<section class="ms-g-band-w pb-4">
   <div class="container text-center">
     <span class="ms-g-eyebrow" style="background: #d1fae5; color: #047857;">ステップ別 Git マニュアル</span>
     <h2 class="fw-bold text-dark mb-4">3つのガイドで内蔵 Git をマスター</h2>
@@ -994,190 +1243,268 @@
 
 
 
-<footer class="border-top mt-5 pt-5 pb-4 bg-light text-secondary">
+
+
+
+
+
+
+
+
+<style>
+  .mq-footer {
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    color: #64748b;
+  }
+  .mq-footer-heading {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #0f172a;
+    margin-bottom: 0.85rem;
+  }
+  .mq-footer-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.84rem;
+    transition: color 0.14s ease;
+  }
+  .mq-footer-link:hover {
+    color: #2563eb;
+  }
+  .mq-footer-stores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 0.9rem;
+  }
+  .mq-footer-store-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 11px;
+    border-radius: 10px;
+    background: #0f172a;
+    color: #f8fafc !important;
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    border: 1px solid rgba(15, 23, 42, 0.18);
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .mq-footer-store-btn:hover {
+    transform: translateY(-1px);
+    background: #1e293b;
+    border-color: #2563eb;
+    color: #ffffff !important;
+  }
+  .mq-footer-store-btn.is-live {
+    background: linear-gradient(135deg, #0f172a 0%, #172554 100%);
+    border-color: rgba(56, 189, 248, 0.55);
+  }
+  .mq-footer-live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #4ade80;
+    display: inline-block;
+  }
+  .mq-footer-mail {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #334155;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    padding: 4px 12px;
+    text-decoration: none;
+    transition: border-color 0.14s ease, color 0.14s ease;
+  }
+  .mq-footer-mail:hover {
+    border-color: #2563eb;
+    color: #2563eb;
+  }
+  .mq-footer-bottom {
+    border-top: 1px solid #e2e8f0;
+    font-size: 0.79rem;
+  }
+  .mq-footer-gray-logo {
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    filter: grayscale(100%) contrast(0.95);
+    opacity: 0.55;
+    transition: opacity 0.2s ease, filter 0.2s ease;
+  }
+  .mq-footer-gray-brand:hover .mq-footer-gray-logo {
+    filter: grayscale(0%);
+    opacity: 0.95;
+  }
+</style>
+
+<footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 mb-4">
-      <div class="col-lg-5">
-        <div class="d-flex align-items-center mb-3">
-          <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="32" height="32" class="me-2" style="border-radius: 7px;">
+    <div class="row g-4 pb-4 align-items-start">
+      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
+      <div class="col-lg-4">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
+          <span class="badge rounded-pill text-bg-light border text-secondary" style="font-size: 0.7rem;">v1.1.1</span>
         </div>
-        <p class="small text-secondary mb-3 pe-lg-4 lh-base">
-          独自のクラウドDBに縛られず、ローカルの純粋な .md フォルダをそのまま管理できる5大プラットフォーム対応の純粋ネイティブMarkdownアプリ（macOS・Windows・iPad・iPhone・Android）。30日間の全機能無料体験後、Basic($9.99/年)・Pro($19.99/年)・Premium($29.99/年)または買い切り($79.99)から選べます。
+        <p class="small text-secondary mb-3 pe-lg-3" style="line-height: 1.58;">
+          ローカル .md 執筆から板書・16:9 発表・チャート・Git・書き出しまで完結する 5 プラットフォーム純粋ネイティブアプリ。
         </p>
-        <div class="d-flex flex-wrap gap-2 mb-3">
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#LocalFirst</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#MarkSketch</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#macOS_Windows</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#iPad_iPhone</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Android</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Markdown2</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#講義板書</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#内蔵Git</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#BYOK_AI</span>
-          
+
+        <!-- Apple / Microsoft / Google 스토어 콤팩트 로고 버튼 -->
+        <div class="mq-footer-stores">
+          <a href="https://apps.microsoft.com/detail/9NLJ1FL3M3QT" target="_blank" rel="noopener" class="mq-footer-store-btn is-live" aria-label="Microsoft Store">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <rect x="2" y="2" width="9.3" height="9.3" rx="1.2" fill="#F25022"/>
+              <rect x="12.7" y="2" width="9.3" height="9.3" rx="1.2" fill="#7FBA00"/>
+              <rect x="2" y="12.7" width="9.3" height="9.3" rx="1.2" fill="#00A4EF"/>
+              <rect x="12.7" y="12.7" width="9.3" height="9.3" rx="1.2" fill="#FFB900"/>
+            </svg>
+            <span>Microsoft</span>
+            <span class="mq-footer-live-dot" aria-hidden="true"></span>
+          </a>
+
+          <a href="/jp/start/getting-started/01-install.html#install-apple" class="mq-footer-store-btn " aria-label="Apple App Store">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="#ffffff" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.95 1.07.08 2.17-.54 2.83-1.33z"/>
+            </svg>
+            <span>App Store</span>
+          </a>
+
+          <a href="/jp/start/getting-started/01-install.html#install-android" class="mq-footer-store-btn " aria-label="Google Play">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <path d="M3.61 1.814L13.793 12 3.61 22.186a1.5 1.5 0 0 1-.61-1.21V3.024c0-.5.245-.942.61-1.21z" fill="#00D2FF"/>
+              <path d="M17.217 8.576L13.793 12l3.424 3.424 3.87-2.203c.727-.414.727-1.464 0-1.878l-3.87-2.767z" fill="#FFD400"/>
+              <path d="M3.61 1.814c.385-.276.9-.31 1.356-.05l12.25 6.812L13.793 12 3.61 1.814z" fill="#00F076"/>
+              <path d="M13.793 12l3.424 3.424-12.25 6.812a1.33 1.33 0 0 1-1.356-.05L13.793 12z" fill="#FF3A44"/>
+            </svg>
+            <span>Google Play</span>
+          </a>
         </div>
+
+        <a href="mailto:support@jiny.app" class="mq-footer-mail">
+          <i class="bi bi-envelope"></i>
+          <span>support@jiny.app</span>
+        </a>
       </div>
 
-      <div class="col-6 col-lg-3">
-        <h6 class="fw-bold text-dark mb-3">ユーザーマニュアル</h6>
-        <ul class="list-unstyled small mb-0">
+      <!-- 2열: 제품 -->
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="mq-footer-heading">製品</div>
+        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
           
-          <li class="mb-2">
-            <a href="/jp/feature.html" class="text-secondary text-decoration-none">
-              ✨ 主な特徴・機能紹介
-            </a>
+          <li>
+            <a href="/jp/feature.html" class="mq-footer-link">主な機能</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/jp/changelog.html" class="text-secondary text-decoration-none">
-              📜 バージョン履歴・リリースノート (v1.1.0)
-            </a>
+          <li>
+            <a href="/jp/pricing.html" class="mq-footer-link">料金プラン</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/jp/start/" class="text-secondary text-decoration-none">
-              ユーザーマニュアル（導入・編集・応用）
-            </a>
+          <li>
+            <a href="/jp/download.html" class="mq-footer-link">ダウンロード</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/jp/syntax/" class="text-secondary text-decoration-none">
-              Markdown 記法（標準・Markdown2）
-            </a>
+          <li>
+            <a href="/jp/start/getting-started/01-install.html" class="mq-footer-link">インストールガイド</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/jp/annotation/" class="text-secondary text-decoration-none">
-              板書・スライド発表・MP4録画
-            </a>
-          </li>
-          
-          <li class="mb-2">
-            <a href="/jp/git/" class="text-secondary text-decoration-none">
-              内蔵 Git バージョン管理
-            </a>
-          </li>
-          
-          <li class="mb-2">
-            <a href="/jp/ai/" class="text-secondary text-decoration-none">
-              BYOK AI 執筆・画像スタジオ
-            </a>
+          <li>
+            <a href="/jp/changelog.html" class="mq-footer-link">更新履歴 (v1.1.1)</a>
           </li>
           
         </ul>
       </div>
 
-      <div class="col-6 col-lg-4">
-        <h6 class="fw-bold text-dark mb-3">主要ドキュメント・リソース</h6>
-        <ul class="list-unstyled small mb-0">
+      <!-- 3열: 매뉴얼 -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="mq-footer-heading">ドキュメント</div>
+        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
           
-          <li class="mb-2">
-            <a href="/jp/start/getting-started/02-layout.html"
+          <li>
+            <a href="/jp/start/"
                
-               class="text-secondary text-decoration-none">
-              メニュー構造と6つの画面エリア
-            </a>
+               class="mq-footer-link">ユーザーマニュアル</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/jp/syntax/standard/"
+          <li>
+            <a href="/jp/syntax/"
                
-               class="text-secondary text-decoration-none">
-              ① 標準 Markdown 記法
-            </a>
+               class="mq-footer-link">標準・拡張記法</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/jp/syntax/extended/"
+          <li>
+            <a href="/jp/syntax/extended/07-charts-collapse.html"
                
-               class="text-secondary text-decoration-none">
-              ② 拡張 Markdown2 記法
-            </a>
+               class="mq-footer-link">8種チャート・折りたたみ</a>
           </li>
           
-          <li class="mb-2">
+          <li>
             <a href="/jp/start/export/01-export-formats.html"
                
-               class="text-secondary text-decoration-none">
-              5種類のエクスポート（PDF・HTML・MD）
-            </a>
+               class="mq-footer-link">7種文書書き出し (PPTX·DOCX)</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/jp/start/productivity/03-settings-shortcuts.html"
+          <li>
+            <a href="/jp/start/workspace/01-workspace-explorer.html"
                
-               class="text-secondary text-decoration-none">
-              環境設定・8言語対応・ショートカット
-            </a>
+               class="mq-footer-link">ワークスペース管理</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/jp/pricing.html"
-               
-               class="text-secondary text-decoration-none">
-              料金・プラン（30日無料・$9.99/年〜）
-            </a>
+        </ul>
+      </div>
+
+      <!-- 4열: 특화 기능 · 지원 -->
+      <div class="col-12 col-md-4 col-lg-3">
+        <div class="mq-footer-heading">特化機能・サポート</div>
+        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+          
+          <li>
+            <a href="/jp/annotation/" class="mq-footer-link">板書・スライド・MP4</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/jp/support.html"
-               
-               class="text-secondary text-decoration-none">
-              サポートセンター（FAQ・お問い合わせ）
-            </a>
+          <li>
+            <a href="/jp/git/" class="mq-footer-link">内蔵 Git 管理</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/jp/start/getting-started/03-plans-restore.html"
-               
-               class="text-secondary text-decoration-none">
-              無料体験・プランと購入の復元
-            </a>
+          <li>
+            <a href="/jp/ai/" class="mq-footer-link">BYOK AI スタジオ</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/jp/terms.html"
-               
-               class="text-secondary text-decoration-none">
-              利用規約（Terms of Use）
-            </a>
+          <li>
+            <a href="/jp/support.html" class="mq-footer-link">サポート・FAQ</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/jp/privacy.html"
-               
-               class="text-secondary text-decoration-none">
-              プライバシーポリシー（Privacy Policy）
-            </a>
+          <li>
+            <a href="/jp/privacy.html" class="mq-footer-link">利用規約・プライバシー</a>
           </li>
           
         </ul>
       </div>
     </div>
 
-    <hr class="my-3 text-muted">
-    <div class="row align-items-center small">
-      <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
-        <p class="mb-0 text-secondary">
-          Copyright &copy; 2026 <strong>JinyDev</strong>. All Rights Reserved.
-        </p>
+    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+        <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
+        <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. All Rights Reserved.</span>
+        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
       </div>
-      <div class="col-md-6 text-center text-md-end">
-        <a href="mailto:support@jiny.app" class="text-decoration-none text-secondary me-3"><i class="bi bi-envelope me-1"></i>support@jiny.app</a>
-        <a href="/jp/support.html" class="text-decoration-none text-secondary me-3">サポート</a>
-        <a href="/jp/terms.html" class="text-decoration-none text-secondary me-3">利用規約</a>
-        <a href="/jp/privacy.html" class="text-decoration-none text-secondary me-3">プライバシーポリシー</a>
-        <a href="#" class="text-decoration-none text-secondary" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+      <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
+        <a href="/jp/support.html" class="mq-footer-link" style="font-size: 0.79rem;">サポート</a>
+        <a href="/jp/terms.html" class="mq-footer-link" style="font-size: 0.79rem;">利用規約</a>
+        <a href="/jp/privacy.html" class="mq-footer-link" style="font-size: 0.79rem;">プライバシーポリシー</a>
+        <a href="#" class="mq-footer-link" style="font-size: 0.79rem;" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
           トップへ戻る ↑
         </a>
       </div>

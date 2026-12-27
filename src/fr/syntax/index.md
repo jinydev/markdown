@@ -1,9 +1,8 @@
 ---
 layout: docs
-title: "Guide de syntaxe Markdown"
+title: "Guide de Syntaxe Markdown MarkSketch"
+section: "Syntaxe"
+version: MarkSketch v1.1.1
 ---
 
-# Guide de syntaxe MarkSketch
-
-- [① Markdown standard (GFM)]({{ '/fr/syntax/standard/' | relative_url }})
-- [② Markdown2 étendu (Colonnes, Encadrés, Mermaid hors ligne, YouTube)]({{ '/fr/syntax/extended/' | relative_url }})
+{% include syntax_hub_page.html %}

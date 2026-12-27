@@ -725,6 +725,50 @@
   padding: 4.25rem 1.5rem 3.5rem;
   position: relative;
   overflow: hidden;
+  word-break: keep-all;
+}
+.ms-cl-body, .ms-cl-cta-sec { word-break: keep-all; overflow-wrap: break-word; }
+.ms-cl-hero-frame {
+  border-radius: 1.2rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 28px 60px -22px rgba(0, 0, 0, 0.55);
+  background: #0b1120;
+}
+.ms-cl-hero-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ms-cl-visual-grid-card {
+  border-radius: 0.95rem;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  height: 100%;
+  box-shadow: 0 8px 20px -14px rgba(15, 23, 42, 0.14);
+}
+.ms-cl-visual-grid-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  border-bottom: 1px solid #eef2f6;
+}
+.ms-cl-visual-banner {
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid #dbe4f0;
+  background: #f8fafc;
+  max-height: 310px;
+  box-shadow: 0 14px 32px -20px rgba(15, 23, 42, 0.18);
+}
+.ms-cl-visual-banner img {
+  width: 100%;
+  height: 100%;
+  max-height: 310px;
+  object-fit: cover;
+  display: block;
 }
 .ms-cl-hero::after {
   content: "";
@@ -795,6 +839,23 @@
 .ms-cl-jump-pill.is-latest:hover {
   background: #3730a3;
   border-color: #3730a3;
+}
+.ms-cl-pillar-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.05rem;
+  padding: 1.35rem 1.4rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 24px -18px rgba(15, 23, 42, 0.14);
+}
+.ms-cl-os-card {
+  background: #ffffff;
+  border: 1px solid #dbe4f0;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  height: 100%;
 }
 .ms-cl-body {
   background: linear-gradient(180deg, #f8fafc 0%, #ffffff 18%, #f8fafc 100%);
@@ -907,6 +968,9 @@
           Explore Key Features
         </a>
       </div>
+      <div class="ms-cl-hero-frame mb-4">
+        <img src="/assets/img/changelog/changelog_v111_hero.jpg" alt="MarkSketch Version History &amp; Changelog" loading="eager" />
+      </div>
       <div class="row g-2 g-md-3 text-center mt-2">
         
         <div class="col-6 col-md-3">
@@ -980,6 +1044,128 @@
   </div>
 </nav>
 
+<!-- v1.1.1 FLAGSHIP 6-PILLAR EXECUTIVE DEEP DIVE -->
+<section class="bg-white border-bottom py-5" style="word-break: keep-all;">
+  <div class="container" style="max-width: 1040px;">
+    <div class="text-center mb-4">
+      <span class="ms-group-title ms-group-new mb-2">✨ v1.1.1 FLAGSHIP HIGHLIGHTS</span>
+      <h2 class="h3 fw-bold text-dark mb-2">
+        What Makes v1.1.1 MarkSketch's Biggest Release Yet
+      </h2>
+      <p class="small text-secondary mx-auto mb-0" style="max-width: 720px; line-height: 1.65;">
+        Explore the six headline engineering breakthroughs shipped simultaneously across macOS, Windows, iOS/iPadOS, and Android in v1.1.1.
+      </p>
+    </div>
+
+    <div class="row g-3 g-md-4 mb-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="ms-cl-pillar-card">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <span class="fw-bold text-dark">📊 8 Offline Vector Charts</span>
+            <span class="ms-plat-badge is-all">Zero-CDN</span>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">
+            Render Bar, HBar, Line, Area, Pie, Donut, Radar, and Scatter charts as crisp offline SVGs with a dedicated Chart toolbar and inline Preview Edit/Apply/Delete.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="ms-cl-pillar-card">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <span class="fw-bold text-dark">🗂️ :::collapse &amp; 8-Color Quotes</span>
+            <span class="ms-plat-badge is-all">Markdown2</span>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">
+            Fold walkthroughs with WYSIWYG :::collapse accordions and mix 8 semantic colored &gt; blockquotes seamlessly—all auto-exported to GitHub-native syntax.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="ms-cl-pillar-card">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <span class="fw-bold text-dark">🎬 Unified ![]() Media Engine</span>
+            <span class="ms-plat-badge is-all">MP4 · MP3</span>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">
+            Embed YouTube, local/remote MP4 videos, and MP3/WAV audio through standard ![]() syntax with smooth local Byte-Range seeking.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="ms-cl-pillar-card">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <span class="fw-bold text-dark">📑 Offline .pptx &amp; .docx Export</span>
+            <span class="ms-plat-badge is-all">OpenXML</span>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">
+            Generate native 16:9 PowerPoint (.pptx) decks and outline-styled Microsoft Word (.docx) documents completely offline with zero external dependencies.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="ms-cl-pillar-card">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <span class="fw-bold text-dark">📄 Multi-Page PDF .pdf.mkink</span>
+            <span class="ms-plat-badge is-all">v1.1.0+</span>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">
+            Read PDFs safely while saving page-anchored vector ink in .pdf.mkink sidecars and presenting in crisp width-fit vertical scroll mode.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="ms-cl-pillar-card">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <span class="fw-bold text-dark">🧭 Explorer Pro, PAT &amp; Updates</span>
+            <span class="ms-plat-badge is-all">UX Polish</span>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">
+            Cross-workspace drag-drop moves, non-overwrite numbering, Excel/CSV tables, external browser GitHub links, and blinking update notifications.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5-PLATFORM NATIVE ARCHITECTURE PARITY STRIP -->
+    <div class="p-4 rounded-4 border" style="background: #f8fafc;">
+      <div class="fw-bold text-dark mb-3">
+        🖥️ Pure Native Evolution Across All 5 Platforms (v1.1.1 Full File Parity)
+      </div>
+      <div class="row g-3">
+        <div class="col-sm-6 col-lg-3">
+          <div class="ms-cl-os-card">
+            <div class="fw-bold text-dark small mb-1">macOS (SwiftUI · AppKit)</div>
+            <div class="small text-secondary">Notarized arm64/x86_64 .dmg · Quick Look · 16:9 Slides &amp; MP4 Studio</div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="ms-cl-os-card">
+            <div class="fw-bold text-dark small mb-1">Windows 10/11 (WinUI 3)</div>
+            <div class="small text-secondary">Live on MS Store &amp; x64/ARM64 .exe · Surface Pen · DPAPI PAT Vault</div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="ms-cl-os-card">
+            <div class="fw-bold text-dark small mb-1">iPadOS · iOS (SwiftUI)</div>
+            <div class="small text-secondary">120Hz ProMotion smooth scroll · Apple Pencil · iPhone Duo adaptive UI</div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="ms-cl-os-card">
+            <div class="fw-bold text-dark small mb-1">Android (Pure Java · M3)</div>
+            <div class="small text-secondary">Phone, Foldable &amp; 14" DeX · S-Pen · Local Ollama &amp; Built-in Git</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="ms-cl-body">
   <div class="container" style="max-width: 980px;">
     
@@ -1007,6 +1193,35 @@
 
       <h2 class="h4 fw-bold text-dark mb-3">8-Type Offline Vector Charts · Collapsible Accordions (:::collapse) · Unified ![]() Media (YouTube · MP4 · MP3) · Offline PowerPoint (.pptx) &amp; Word (.docx) Export · Multi-Color Quotes · Excel/CSV Tables</h2>
       <div class="ms-release-summary mb-4">Unifies v1.1.1 across macOS, Windows, iOS, and Android with 5 major authoring &amp; export upgrades: 8-type 100% offline vector SVG charts (```chart / ```graph) with Chart toolbar menu and inline Edit/Apply, Markdown2 collapsible accordions (:::collapse / :::details) with WYSIWYG toggle and GitHub &lt;details&gt;&lt;summary&gt; export, unified ![]() media embeds for YouTube, video (MP4/WebM/MOV), and audio (MP3/WAV/M4A/FLAC) with local Byte-Range streaming, and pure offline OpenXML PowerPoint 16:9 (.pptx) &amp; Microsoft Word (.docx) exports — alongside 8-color &gt; blockquotes, offline Excel/CSV table import, Explorer Pro, overwrite-safe auto-numbering, one-click GitHub launch, and live update alerts.</div>
+
+      
+      <div class="row g-3 mb-4">
+        <div class="col-md-4">
+          <div class="ms-cl-visual-grid-card">
+            <img src="/assets/img/features/strength_04_charts_media.jpg" alt="v1.1.1 Offline Vector Charts &amp; Unified Media" loading="lazy" />
+            <div class="p-2 px-3 small fw-semibold text-dark text-center">
+              8 Offline Charts · Collapse · Unified Media
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="ms-cl-visual-grid-card">
+            <img src="/assets/img/features/feat_showcase_office_export.jpg" alt="v1.1.1 Native PowerPoint PPTX &amp; Word DOCX Export" loading="lazy" />
+            <div class="p-2 px-3 small fw-semibold text-dark text-center">
+              Native PowerPoint (.pptx) &amp; Word (.docx)
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="ms-cl-visual-grid-card">
+            <img src="/assets/img/git/promo_git_github_sync.jpg" alt="v1.1.1 Shared GitHub PAT Vault &amp; Explorer Pro" loading="lazy" />
+            <div class="p-2 px-3 small fw-semibold text-dark text-center">
+              Shared GitHub PAT · Browser Jump · Explorer Pro
+            </div>
+          </div>
+        </div>
+      </div>
+      
 
       
       <div class="mb-4">
@@ -1352,6 +1567,14 @@
       <div class="ms-release-summary mb-4">Open research papers and textbook PDFs directly inside MarkSketch without modifying the original file, annotate across pages with cross-platform .pdf.mkink v2 sidecars, and present portrait papers width-fit with smooth vertical scroll in 16:9 Presentation Mode. Also adds 1020px wide reading width, one-time workspace auto-registration prompts, 120Hz ProMotion scroll optimization, iPhone Duo foldable layout support, and friendly 8-language GitHub 403 PAT guidance.</div>
 
       
+        
+        
+      <div class="ms-cl-visual-banner mb-4">
+        <img src="/assets/img/features/feat_showcase_pdf_ink.jpg" alt="v1.1.0 — Read-Only PDF Viewer · .pdf.mkink v2 Multi-Page Ink · Width-Fit Scrollable 16:9 PDF Presentation · 120Hz iOS Scroll" loading="lazy" />
+      </div>
+      
+
+      
       <div class="mb-4">
         <div class="ms-group-title ms-group-new">
           <span>✨</span>
@@ -1437,7 +1660,7 @@
             <p class="small text-secondary lh-base mb-0">Expanded desktop/tablet preview and slide width to 1020px, added one-time parent folder registration prompts when opening standalone files, eliminated 120Hz ProMotion scroll jank on iOS with iPhone Duo fold/unfold continuity, and added friendly 8-language GitHub PAT 403/401 troubleshooting messages.</p>
             
             <div class="mt-2">
-              <a href="/start/git/03-remote-pat-auth.html" class="small fw-semibold text-decoration-none">
+              <a href="/start/git/03-remote-pat-security.html" class="small fw-semibold text-decoration-none">
                 📖 Read 7.3 GitHub PAT Setup Guide →
               </a>
             </div>
@@ -1471,6 +1694,14 @@
 
       <h2 class="h4 fw-bold text-dark mb-3">Zero-CDN Offline LaTeX→MathML Engine · Multi-Tab Workflow Upgrade · Cloud Relative Links &amp; Auto Permission Recovery</h2>
       <div class="ms-release-summary mb-4">Unifies a brand-new 100% offline LaTeX-to-MathML Core equation engine across all 4 codebases with zero external CDN dependencies. Adds one-click '+' instant writable new tabs from reading mode, drag-and-drop tab reordering, universal hardware keyboard tab &amp; scroll navigation, and resilient relative/cloud Markdown link opening.</div>
+
+      
+        
+        
+      <div class="ms-cl-visual-banner mb-4">
+        <img src="/assets/img/features/strength_01_local_tabs.jpg" alt="v1.0.4 — Zero-CDN Offline LaTeX→MathML Engine · Multi-Tab Workflow Upgrade · Cloud Relative Links &amp; Auto Permission Recovery" loading="lazy" />
+      </div>
+      
 
       
       <div class="mb-4">
@@ -1697,6 +1928,14 @@
       <div class="ms-release-summary mb-4">Launched the integrated 16:9 slide presentation &amp; per-slide MP4 lecture recording studio and reached full native parity across macOS, iPad/iPhone, Windows WinUI 3, and pure-Java Android.</div>
 
       
+        
+        
+      <div class="ms-cl-visual-banner mb-4">
+        <img src="/assets/img/features/feat_showcase_slides_studio.jpg" alt="v1.0.3 — 16:9 Slide Presentation · Per-Slide MP4 Lecture Recording Studio · 3-Tier Plans &amp; 8 Live UI Languages" loading="lazy" />
+      </div>
+      
+
+      
       <div class="mb-4">
         <div class="ms-group-title ms-group-new">
           <span>✨</span>
@@ -1798,6 +2037,14 @@
 
       <h2 class="h4 fw-bold text-dark mb-3">Offline 6-Type Mermaid Diagrams · Built-in Visual Git · BYOK AI Studio &amp; 5 Export Formats</h2>
       <div class="ms-release-summary mb-4">Added 100% offline Mermaid diagram rendering, zero-CLI visual Git version control, BYOK multi-provider AI with Confirm Diff, and 5 export formats.</div>
+
+      
+        
+        
+      <div class="ms-cl-visual-banner mb-4">
+        <img src="/assets/img/git/promo_git_hero.jpg" alt="v1.0.2 — Offline 6-Type Mermaid Diagrams · Built-in Visual Git · BYOK AI Studio &amp; 5 Export Formats" loading="lazy" />
+      </div>
+      
 
       
       <div class="mb-4">
@@ -1920,6 +2167,14 @@
       <div class="ms-release-summary mb-4">Initial release of MarkSketch's pure-native local-first .md workspace with direct WYSIWYG Preview editing, Markdown2 syntax extensions, and non-destructive .mkink vector ink.</div>
 
       
+        
+        
+      <div class="ms-cl-visual-banner mb-4">
+        <img src="/assets/img/features/strength_02_live_preview.jpg" alt="v1.0.0 – v1.0.1 — MarkSketch Official Launch — Local-First Pure Native Markdown, Direct Preview Editing &amp; .mkink Ink" loading="lazy" />
+      </div>
+      
+
+      
       <div class="mb-4">
         <div class="ms-group-title ms-group-new">
           <span>🚀</span>
@@ -1995,23 +2250,26 @@
       
     </article>
     
-
-    <div class="text-center mt-4 pt-3">
-      <div class="p-4 rounded-4 border bg-white shadow-sm">
-        <h3 class="h5 fw-bold text-dark mb-2">Get the Most Out of MarkSketch v1.1.0</h3>
-        <p class="small text-secondary mb-3">Every new feature and shortcut is documented step by step in the User Manual.</p>
-        <div class="d-flex flex-wrap justify-content-center gap-2">
-          <a href="/start/" class="btn btn-primary rounded-pill px-4 fw-semibold">
-            Open User Manual →
-          </a>
-          <a href="/feature.html" class="btn btn-outline-secondary rounded-pill px-4 fw-semibold">
-            Explore Key Features
-          </a>
-        </div>
-      </div>
-    </div>
   &lt;/div&gt;
 &lt;/section&gt;
+
+<!-- PURE WHITE FINAL CTA BAND ABOVE GRAY FOOTER -->
+<section class="ms-cl-cta-sec bg-white border-top py-5">
+  <div class="container" style="max-width: 820px;">
+    <div class="text-center p-4 p-md-5 rounded-4 border bg-white shadow-sm">
+      <h3 class="h4 fw-bold text-dark mb-2">Get the Most Out of MarkSketch v1.1.0</h3>
+      <p class="text-secondary mb-4">Every new feature and shortcut is documented step by step in the User Manual.</p>
+      <div class="d-flex flex-wrap justify-content-center gap-2">
+        <a href="/start/" class="btn btn-dark rounded-pill px-4 py-2 fw-semibold">
+          Open User Manual →
+        </a>
+        <a href="/feature.html" class="btn btn-outline-secondary rounded-pill px-4 py-2 fw-semibold">
+          Explore Key Features
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
 
 </file></p></div></div></div></article></div></section>
 
@@ -2025,190 +2283,268 @@
 
 
 
-<footer class="border-top mt-5 pt-5 pb-4 bg-light text-secondary">
+
+
+
+
+
+
+
+
+<style>
+  .mq-footer {
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    color: #64748b;
+  }
+  .mq-footer-heading {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #0f172a;
+    margin-bottom: 0.85rem;
+  }
+  .mq-footer-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.84rem;
+    transition: color 0.14s ease;
+  }
+  .mq-footer-link:hover {
+    color: #2563eb;
+  }
+  .mq-footer-stores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 0.9rem;
+  }
+  .mq-footer-store-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 11px;
+    border-radius: 10px;
+    background: #0f172a;
+    color: #f8fafc !important;
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    border: 1px solid rgba(15, 23, 42, 0.18);
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .mq-footer-store-btn:hover {
+    transform: translateY(-1px);
+    background: #1e293b;
+    border-color: #2563eb;
+    color: #ffffff !important;
+  }
+  .mq-footer-store-btn.is-live {
+    background: linear-gradient(135deg, #0f172a 0%, #172554 100%);
+    border-color: rgba(56, 189, 248, 0.55);
+  }
+  .mq-footer-live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #4ade80;
+    display: inline-block;
+  }
+  .mq-footer-mail {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #334155;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    padding: 4px 12px;
+    text-decoration: none;
+    transition: border-color 0.14s ease, color 0.14s ease;
+  }
+  .mq-footer-mail:hover {
+    border-color: #2563eb;
+    color: #2563eb;
+  }
+  .mq-footer-bottom {
+    border-top: 1px solid #e2e8f0;
+    font-size: 0.79rem;
+  }
+  .mq-footer-gray-logo {
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    filter: grayscale(100%) contrast(0.95);
+    opacity: 0.55;
+    transition: opacity 0.2s ease, filter 0.2s ease;
+  }
+  .mq-footer-gray-brand:hover .mq-footer-gray-logo {
+    filter: grayscale(0%);
+    opacity: 0.95;
+  }
+</style>
+
+<footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 mb-4">
-      <div class="col-lg-5">
-        <div class="d-flex align-items-center mb-3">
-          <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="32" height="32" class="me-2" style="border-radius: 7px;">
+    <div class="row g-4 pb-4 align-items-start">
+      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
+      <div class="col-lg-4">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
+          <span class="badge rounded-pill text-bg-light border text-secondary" style="font-size: 0.7rem;">v1.1.1</span>
         </div>
-        <p class="small text-secondary mb-3 pe-lg-4 lh-base">
-          A pure native local-first Markdown app for macOS, Windows, iPad, iPhone, and Android. Manage plain .md folders with zero lock-in, edit directly in Preview, sketch lectures (.mkink), present 16:9 slides, and record MP4 videos. Start with a 30-day full Premium trial, then choose Basic ($9.99/yr), Pro ($19.99/yr), Premium ($29.99/yr), or Lifetime ($79.99).
+        <p class="small text-secondary mb-3 pe-lg-3" style="line-height: 1.58;">
+          Pure native local-first Markdown app across macOS, Windows, iPad, iPhone, and Android—for writing, live ink, slides, charts, Git, and export.
         </p>
-        <div class="d-flex flex-wrap gap-2 mb-3">
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#LocalFirst</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#MarkSketch</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#macOS_Windows</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#iPad_iPhone</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Android</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Markdown2</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#LiveAnnotation</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#BuiltInGit</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#BYOK_AI</span>
-          
+
+        <!-- Apple / Microsoft / Google 스토어 콤팩트 로고 버튼 -->
+        <div class="mq-footer-stores">
+          <a href="https://apps.microsoft.com/detail/9NLJ1FL3M3QT" target="_blank" rel="noopener" class="mq-footer-store-btn is-live" aria-label="Microsoft Store">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <rect x="2" y="2" width="9.3" height="9.3" rx="1.2" fill="#F25022"/>
+              <rect x="12.7" y="2" width="9.3" height="9.3" rx="1.2" fill="#7FBA00"/>
+              <rect x="2" y="12.7" width="9.3" height="9.3" rx="1.2" fill="#00A4EF"/>
+              <rect x="12.7" y="12.7" width="9.3" height="9.3" rx="1.2" fill="#FFB900"/>
+            </svg>
+            <span>Microsoft</span>
+            <span class="mq-footer-live-dot" aria-hidden="true"></span>
+          </a>
+
+          <a href="/start/getting-started/01-install.html#install-apple" class="mq-footer-store-btn " aria-label="Apple App Store">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="#ffffff" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.95 1.07.08 2.17-.54 2.83-1.33z"/>
+            </svg>
+            <span>App Store</span>
+          </a>
+
+          <a href="/start/getting-started/01-install.html#install-android" class="mq-footer-store-btn " aria-label="Google Play">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <path d="M3.61 1.814L13.793 12 3.61 22.186a1.5 1.5 0 0 1-.61-1.21V3.024c0-.5.245-.942.61-1.21z" fill="#00D2FF"/>
+              <path d="M17.217 8.576L13.793 12l3.424 3.424 3.87-2.203c.727-.414.727-1.464 0-1.878l-3.87-2.767z" fill="#FFD400"/>
+              <path d="M3.61 1.814c.385-.276.9-.31 1.356-.05l12.25 6.812L13.793 12 3.61 1.814z" fill="#00F076"/>
+              <path d="M13.793 12l3.424 3.424-12.25 6.812a1.33 1.33 0 0 1-1.356-.05L13.793 12z" fill="#FF3A44"/>
+            </svg>
+            <span>Google Play</span>
+          </a>
         </div>
+
+        <a href="mailto:support@jiny.app" class="mq-footer-mail">
+          <i class="bi bi-envelope"></i>
+          <span>support@jiny.app</span>
+        </a>
       </div>
 
-      <div class="col-6 col-lg-3">
-        <h6 class="fw-bold text-dark mb-3">User Manual</h6>
-        <ul class="list-unstyled small mb-0">
+      <!-- 2열: 제품 -->
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="mq-footer-heading">Product</div>
+        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
           
-          <li class="mb-2">
-            <a href="/feature.html" class="text-secondary text-decoration-none">
-              ✨ Core Features Showcase
-            </a>
+          <li>
+            <a href="/feature.html" class="mq-footer-link">Features</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/changelog.html" class="text-secondary text-decoration-none">
-              📜 Version History & Changelog (v1.1.0)
-            </a>
+          <li>
+            <a href="/pricing.html" class="mq-footer-link">Pricing & Plans</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/start/" class="text-secondary text-decoration-none">
-              User Manual (Start · Edit · Master)
-            </a>
+          <li>
+            <a href="/download.html" class="mq-footer-link">Download Center</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/syntax/" class="text-secondary text-decoration-none">
-              Markdown Syntax (Standard · Markdown2)
-            </a>
+          <li>
+            <a href="/start/getting-started/01-install.html" class="mq-footer-link">Install & Setup</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/annotation/" class="text-secondary text-decoration-none">
-              Annotation & Lecture Recording
-            </a>
-          </li>
-          
-          <li class="mb-2">
-            <a href="/git/" class="text-secondary text-decoration-none">
-              Built-in Visual Git
-            </a>
-          </li>
-          
-          <li class="mb-2">
-            <a href="/ai/" class="text-secondary text-decoration-none">
-              BYOK AI Writing & Image Studio
-            </a>
+          <li>
+            <a href="/changelog.html" class="mq-footer-link">Changelog (v1.1.1)</a>
           </li>
           
         </ul>
       </div>
 
-      <div class="col-6 col-lg-4">
-        <h6 class="fw-bold text-dark mb-3">Key Docs & Resources</h6>
-        <ul class="list-unstyled small mb-0">
+      <!-- 3열: 매뉴얼 -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="mq-footer-heading">Documentation</div>
+        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
           
-          <li class="mb-2">
-            <a href="/start/getting-started/02-layout.html"
+          <li>
+            <a href="/start/"
                
-               class="text-secondary text-decoration-none">
-              Menu Structure & 6 Workspace Areas
-            </a>
+               class="mq-footer-link">User Manual</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/syntax/standard/"
+          <li>
+            <a href="/syntax/"
                
-               class="text-secondary text-decoration-none">
-              ① Standard Markdown Syntax
-            </a>
+               class="mq-footer-link">Standard & Extended Syntax</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/syntax/extended/"
+          <li>
+            <a href="/syntax/extended/07-charts-collapse.html"
                
-               class="text-secondary text-decoration-none">
-              ② Extended Markdown2 Syntax
-            </a>
+               class="mq-footer-link">8-Type Charts & Collapse</a>
           </li>
           
-          <li class="mb-2">
+          <li>
             <a href="/start/export/01-export-formats.html"
                
-               class="text-secondary text-decoration-none">
-              5 Export Formats (PDF · HTML · MD)
-            </a>
+               class="mq-footer-link">7 Export Formats (PPTX·DOCX)</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/start/productivity/03-settings-shortcuts.html"
+          <li>
+            <a href="/start/workspace/01-workspace-explorer.html"
                
-               class="text-secondary text-decoration-none">
-              Settings · 8 Languages · Shortcuts
-            </a>
+               class="mq-footer-link">Workspaces & Explorer</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/pricing.html"
-               
-               class="text-secondary text-decoration-none">
-              Pricing & Plans (30-Day Trial · $9.99/yr~)
-            </a>
+        </ul>
+      </div>
+
+      <!-- 4열: 특화 기능 · 지원 -->
+      <div class="col-12 col-md-4 col-lg-3">
+        <div class="mq-footer-heading">Tools & Support</div>
+        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+          
+          <li>
+            <a href="/annotation/" class="mq-footer-link">Ink, Slides & MP4 Studio</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/support.html"
-               
-               class="text-secondary text-decoration-none">
-              Support Center (FAQ · Contact)
-            </a>
+          <li>
+            <a href="/git/" class="mq-footer-link">Built-in Visual Git</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/start/getting-started/03-plans-restore.html"
-               
-               class="text-secondary text-decoration-none">
-              Trial, Subscriptions & Restore Purchase
-            </a>
+          <li>
+            <a href="/ai/" class="mq-footer-link">BYOK AI Studio</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/terms.html"
-               
-               class="text-secondary text-decoration-none">
-              Terms of Use
-            </a>
+          <li>
+            <a href="/support.html" class="mq-footer-link">Support & FAQ</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/privacy.html"
-               
-               class="text-secondary text-decoration-none">
-              Privacy Policy
-            </a>
+          <li>
+            <a href="/privacy.html" class="mq-footer-link">Terms & Privacy</a>
           </li>
           
         </ul>
       </div>
     </div>
 
-    <hr class="my-3 text-muted">
-    <div class="row align-items-center small">
-      <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
-        <p class="mb-0 text-secondary">
-          Copyright &copy; 2026 <strong>JinyDev</strong>. All Rights Reserved.
-        </p>
+    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+        <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
+        <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. All Rights Reserved.</span>
+        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
       </div>
-      <div class="col-md-6 text-center text-md-end">
-        <a href="mailto:support@jiny.app" class="text-decoration-none text-secondary me-3"><i class="bi bi-envelope me-1"></i>support@jiny.app</a>
-        <a href="/support.html" class="text-decoration-none text-secondary me-3">Support</a>
-        <a href="/terms.html" class="text-decoration-none text-secondary me-3">Terms of Use</a>
-        <a href="/privacy.html" class="text-decoration-none text-secondary me-3">Privacy Policy</a>
-        <a href="#" class="text-decoration-none text-secondary" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+      <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
+        <a href="/support.html" class="mq-footer-link" style="font-size: 0.79rem;">Support</a>
+        <a href="/terms.html" class="mq-footer-link" style="font-size: 0.79rem;">Terms of Use</a>
+        <a href="/privacy.html" class="mq-footer-link" style="font-size: 0.79rem;">Privacy Policy</a>
+        <a href="#" class="mq-footer-link" style="font-size: 0.79rem;" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
           Back to top ↑
         </a>
       </div>

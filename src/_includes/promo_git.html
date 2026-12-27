@@ -9,7 +9,8 @@
 {% assign shot_both = "/assets/img/screenshots/" | append: site_lang | append: "/git-ai-studio.png" %}
 
 <style>
-.ms-g-hero { background: linear-gradient(135deg, #090f1e 0%, #0f1d3a 50%, #172554 100%); color: #f8fafc; padding: 4.5rem 1.5rem 4rem; position: relative; overflow: hidden; }
+.ms-g-hero { background: linear-gradient(135deg, #090f1e 0%, #0f1d3a 50%, #172554 100%); color: #f8fafc; padding: 4.5rem 1.5rem 4rem; position: relative; overflow: hidden; word-break: keep-all; }
+.ms-g-band-w, .ms-g-band-s { word-break: keep-all; overflow-wrap: break-word; }
 .ms-g-hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.16) 0%, transparent 42%), radial-gradient(circle at 18% 82%, rgba(59, 130, 246, 0.18) 0%, transparent 45%); pointer-events: none; }
 .ms-g-hero .container { position: relative; z-index: 1; }
 .ms-g-kicker { display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(52, 211, 153, 0.45); color: #6ee7b7; padding: 0.35rem 1rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.03em; }
@@ -26,6 +27,7 @@
 .ms-g-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 1.1rem; padding: 1.4rem; height: 100%; box-shadow: 0 10px 24px -18px rgba(15, 23, 42, 0.14); }
 .ms-g-stat { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 1rem; padding: 1rem 1.2rem; height: 100%; }
 .ms-g-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 999px; background: #047857; color: #ffffff; font-size: 0.8rem; font-weight: 800; flex-shrink: 0; }
+.ms-g-badge-pill { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; padding: 0 0.45rem; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; font-weight: 800; }
 </style>
 
 <!-- 1. HERO -->
@@ -41,7 +43,7 @@
     <div class="row justify-content-center mb-4">
       <div class="col-xl-11">
         <div class="ms-g-frame" style="border-color: rgba(255,255,255,0.2);">
-          <img src="{{ '/assets/img/git/promo_git_hero.jpg' | relative_url }}" alt="{{ d.hero.title }}" loading="eager">
+          <img src="{{ '/assets/img/git/promo_git_hero.jpg' | relative_url }}" alt="{{ d.hero.title | strip_html | escape }}" loading="eager">
         </div>
       </div>
     </div>
@@ -70,7 +72,7 @@
     <div class="row justify-content-center mb-4">
       <div class="col-xl-11">
         <div class="ms-g-frame">
-          <img src="{{ shot_git | relative_url }}" alt="{{ d.screen_git.title }}" loading="lazy">
+          <img src="{{ shot_git | relative_url }}" alt="{{ d.screen_git.title | strip_html | escape }}" loading="lazy">
         </div>
       </div>
     </div>
@@ -112,7 +114,7 @@
       </div>
       <div class="col-lg-6">
         <div class="ms-g-frame">
-          <img src="{{ '/assets/img/git/promo_git_snapshot_time.jpg' | relative_url }}" alt="{{ d.snapshots.title }}" loading="lazy">
+          <img src="{{ '/assets/img/git/promo_git_snapshot_time.jpg' | relative_url }}" alt="{{ d.snapshots.title | strip_html | escape }}" loading="lazy">
         </div>
       </div>
     </div>
@@ -131,7 +133,7 @@
     <div class="row justify-content-center mb-4">
       <div class="col-xl-11">
         <div class="ms-g-frame">
-          <img src="{{ shot_both | relative_url }}" alt="{{ d.screen_combo.title }}" loading="lazy">
+          <img src="{{ shot_both | relative_url }}" alt="{{ d.screen_combo.title | strip_html | escape }}" loading="lazy">
         </div>
       </div>
     </div>
@@ -149,8 +151,128 @@
   </div>
 </section>
 
-<!-- 5. MANUAL CHAPTERS -->
+<!-- 5. NEW v1.1.1: SHARED GITHUB PAT VAULT & EXTERNAL BROWSER LAUNCH -->
+{% if d.remote_sync %}
 <section class="ms-g-band-s">
+  <div class="container">
+    <div class="row align-items-center g-5 flex-lg-row-reverse">
+      <div class="col-lg-6">
+        <span class="ms-g-eyebrow" style="background: #d1fae5; color: #047857;">{{ d.remote_sync.eyebrow }}</span>
+        <h2 class="fw-bold text-dark mb-3" style="font-size: clamp(1.6rem, 2.9vw, 2.25rem);">{{ d.remote_sync.title }}</h2>
+        <p class="text-secondary mb-4" style="line-height: 1.74;">{{ d.remote_sync.lead }}</p>
+        <div class="row g-3 mb-4">
+          {% for item in d.remote_sync.cards %}
+          <div class="col-sm-6">
+            <div class="ms-g-card p-3">
+              <div class="fw-bold text-dark small mb-1">{{ item.title }}</div>
+              <p class="small text-secondary mb-0">{{ item.desc }}</p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        <a href="{{ d.remote_sync.cta_url | relative_url }}" class="btn btn-dark rounded-pill px-4 fw-semibold">{{ d.remote_sync.cta_text }}</a>
+      </div>
+      <div class="col-lg-6">
+        <div class="ms-g-frame" style="background: #ffffff;">
+          <img src="{{ '/assets/img/git/promo_git_github_sync.jpg' | relative_url }}" alt="{{ d.remote_sync.title | strip_html | escape }}" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- 6. DEEP DIVE: 4-STEP VISUAL GIT LIFECYCLE & STATUS BADGES -->
+{% if d.lifecycle %}
+<section class="ms-g-band-w">
+  <div class="container">
+    <div class="text-center mb-4">
+      <span class="ms-g-eyebrow" style="background: #d1fae5; color: #047857;">{{ d.lifecycle.eyebrow }}</span>
+      <h2 class="fw-bold text-dark mb-2" style="font-size: clamp(1.6rem, 2.9vw, 2.25rem);">{{ d.lifecycle.title }}</h2>
+      <p class="text-secondary mx-auto mb-0" style="max-width: 760px; line-height: 1.7;">{{ d.lifecycle.lead }}</p>
+    </div>
+
+    <div class="row g-4 mb-4">
+      {% for st in d.lifecycle.steps %}
+      <div class="col-md-6 col-lg-3">
+        <div class="ms-g-card p-4">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="ms-g-num">{{ forloop.index }}</span>
+            <h3 class="h6 fw-bold text-dark mb-0">{{ st.title }}</h3>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">{{ st.desc }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="p-4 rounded-4 border" style="background: #f8fafc;">
+      <div class="fw-bold text-dark small mb-3">{{ d.lifecycle.badges_title }}</div>
+      <div class="row g-2">
+        {% for b in d.lifecycle.badges %}
+        <div class="col-sm-6 col-lg-4">
+          <div class="d-flex align-items-center gap-2 p-2 px-3 rounded-3 bg-white border">
+            <span class="ms-g-badge-pill" style="background: {{ b.bg }}; color: {{ b.fg }};">{{ b.code }}</span>
+            <div class="small text-secondary">{{ b.desc }}</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- 7. DEEP DIVE: REAL-WORLD USE CASES & OS SECURITY VAULT -->
+{% if d.use_cases %}
+<section class="ms-g-band-s">
+  <div class="container">
+    <div class="text-center mb-4">
+      <span class="ms-g-eyebrow" style="background: #dbeafe; color: #1d4ed8;">{{ d.use_cases.eyebrow }}</span>
+      <h2 class="fw-bold text-dark mb-2" style="font-size: clamp(1.6rem, 2.9vw, 2.25rem);">{{ d.use_cases.title }}</h2>
+      <p class="text-secondary mx-auto mb-0" style="max-width: 760px; line-height: 1.7;">{{ d.use_cases.lead }}</p>
+    </div>
+
+    <div class="row g-4 mb-4">
+      {% for uc in d.use_cases.cards %}
+      <div class="col-md-6">
+        <div class="ms-g-card p-4">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+            <h3 class="h5 fw-bold text-dark mb-0">{{ uc.title }}</h3>
+            <span class="badge rounded-pill" style="background: #d1fae5; color: #065f46;">{{ uc.tag }}</span>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">{{ uc.desc }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="p-4 rounded-4 bg-white border">
+      <div class="row g-3 align-items-center">
+        <div class="col-lg-4">
+          <div class="fw-bold text-dark mb-1">{{ d.use_cases.sec_title }}</div>
+          <div class="small text-secondary">{{ d.use_cases.sec_sub }}</div>
+        </div>
+        <div class="col-lg-8">
+          <div class="row g-2">
+            {% for sp in d.use_cases.sec_items %}
+            <div class="col-sm-4">
+              <div class="p-3 rounded-3 bg-light border h-100">
+                <div class="fw-bold text-dark small mb-1">{{ sp.os }}</div>
+                <div class="small text-secondary">{{ sp.tech }}</div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- 8. MANUAL CHAPTERS (PURE WHITE ABOVE GRAY FOOTER) -->
+<section class="ms-g-band-w pb-4">
   <div class="container text-center">
     <span class="ms-g-eyebrow" style="background: #d1fae5; color: #047857;">{{ d.manual.eyebrow }}</span>
     <h2 class="fw-bold text-dark mb-4">{{ d.manual.title }}</h2>

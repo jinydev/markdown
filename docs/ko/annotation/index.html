@@ -719,7 +719,8 @@
   <div class="w-100 pb-5">
   
 <style>
-.ms-p-hero { background: linear-gradient(135deg, #090f1e 0%, #131c38 48%, #1e1b4b 100%); color: #f8fafc; padding: 4.5rem 1.5rem 4rem; position: relative; overflow: hidden; }
+.ms-p-hero { background: linear-gradient(135deg, #090f1e 0%, #131c38 48%, #1e1b4b 100%); color: #f8fafc; padding: 4.5rem 1.5rem 4rem; position: relative; overflow: hidden; word-break: keep-all; }
+.ms-p-band-w, .ms-p-band-s, .ms-p-band-i { word-break: keep-all; overflow-wrap: break-word; }
 .ms-p-hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 80% 18%, rgba(244, 63, 94, 0.16) 0%, transparent 42%), radial-gradient(circle at 18% 82%, rgba(251, 191, 36, 0.14) 0%, transparent 45%); pointer-events: none; }
 .ms-p-hero .container { position: relative; z-index: 1; }
 .ms-p-kicker { display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(244, 63, 94, 0.16); border: 1px solid rgba(251, 113, 133, 0.45); color: #fda4af; padding: 0.35rem 1rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.03em; }
@@ -737,6 +738,9 @@
 .ms-p-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 1.1rem; padding: 1.4rem; height: 100%; box-shadow: 0 10px 24px -18px rgba(15, 23, 42, 0.14); }
 .ms-p-stat { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 1rem; padding: 1rem 1.2rem; height: 100%; }
 .ms-p-step-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 999px; background: #1e293b; color: #ffffff; font-size: 0.8rem; font-weight: 800; flex-shrink: 0; }
+.ms-p-kbd { display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; font-weight: 700; padding: 0.2rem 0.52rem; border-radius: 6px; background: #ffffff; border: 1px solid #cbd5e1; box-shadow: 0 1px 0 #cbd5e1; color: #0f172a; white-space: nowrap; }
+.ms-p-compare-old { background: #fff7f7; border: 1px solid #fecaca; border-radius: 1.15rem; padding: 1.6rem; height: 100%; }
+.ms-p-compare-new { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 1.15rem; padding: 1.6rem; height: 100%; }
 </style>
 
 <!-- 1. HERO -->
@@ -1021,8 +1025,266 @@
   </div>
 </section>
 
-<!-- 6. MANUAL CHAPTER CARDS -->
+<!-- 6. NEW v1.1.1: MULTI-PAGE PDF INK (.pdf.mkink) & POWERPOINT (.pptx) EXPORT -->
+
 <section class="ms-p-band-i">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="ms-p-eyebrow" style="background: #ffe4e6; color: #be123c;">v1.1.1 NEW · PDF 다중 페이지 판서 &amp; POWERPOINT(.pptx) 출력</span>
+        <h2 class="fw-bold text-dark mb-3" style="font-size: clamp(1.6rem, 2.9vw, 2.25rem);">PDF 교재 위 페이지별 벡터 판서부터 네이티브 PowerPoint(.pptx) 출력까지</h2>
+        <p class="text-secondary mb-4" style="line-height: 1.74;">이제 마크다운뿐 아니라 기존 PDF 논문·강의 교재도 MarkSketch에서 바로 열어 8종 벡터 도구로 판서할 수 있습니다. 원본 PDF를 손상시키지 않는 .pdf.mkink 사이드카 저장과 가로폭 맞춤 스크롤 발표, 그리고 외부 변환기 없는 16:9 PowerPoint(.pptx) 오프라인 출력을 하나로 연결했습니다.</p>
+        <div class="row g-3 mb-4">
+          
+          <div class="col-sm-6">
+            <div class="ms-p-card p-3">
+              <div class="fw-bold text-dark small mb-1">📄 비파괴 .pdf.mkink 다중 페이지 판서</div>
+              <p class="small text-secondary mb-0">페이지별 벡터 필기를 원본 PDF 옆 .pdf.mkink로 분리 저장해 4대 플랫폼에서 100% 그대로 이어서 봅니다.</p>
+            </div>
+          </div>
+          
+          <div class="col-sm-6">
+            <div class="ms-p-card p-3">
+              <div class="fw-bold text-dark small mb-1">🖥️ 가로폭 맞춤 PDF 발표 모드</div>
+              <p class="small text-secondary mb-0">프레젠테이션 진입 시 화면 가로폭에 맞춰 선명하게 확대되며 상하 스크롤과 라이브 판서가 동시에 동작합니다.</p>
+            </div>
+          </div>
+          
+          <div class="col-sm-6">
+            <div class="ms-p-card p-3">
+              <div class="fw-bold text-dark small mb-1">📊 발표 HUD 원클릭 .pptx 출력</div>
+              <p class="small text-secondary mb-0">16:9 발표 모드 하단 HUD의 PPTX 버튼 한 번으로 표·차트·이미지·발표자 노트가 포함된 PowerPoint를 생성합니다.</p>
+            </div>
+          </div>
+          
+          <div class="col-sm-6">
+            <div class="ms-p-card p-3">
+              <div class="fw-bold text-dark small mb-1">⚡ 외부 도구 불필요 100% 오프라인</div>
+              <p class="small text-secondary mb-0">LibreOffice나 pandoc 설치 없이 순수 내장 OpenXML 엔진으로 수 초 만에 .pptx와 .docx를 완성합니다.</p>
+            </div>
+          </div>
+          
+        </div>
+        <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html" class="btn btn-outline-dark rounded-pill px-4 fw-semibold bg-white">PPTX · DOCX 내보내기 가이드 보기 →</a>
+      </div>
+      <div class="col-lg-6">
+        <div class="ms-p-frame" style="background: #ffffff;">
+          <img src="/assets/img/annotation/promo_annotation_pdf_pptx.jpg" alt="PDF 교재 위 페이지별 벡터 판서부터 네이티브 PowerPoint(.pptx) 출력까지" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. DEEP DIVE: REAL-WORLD SCENARIOS & STAGE SHORTCUTS -->
+
+<section class="ms-p-band-w">
+  <div class="container">
+    <div class="text-center mb-4">
+      <span class="ms-p-eyebrow" style="background: #dbeafe; color: #1d4ed8;">REAL-WORLD WORKFLOWS &amp; STAGE SHORTCUTS</span>
+      <h2 class="fw-bold text-dark mb-2" style="font-size: clamp(1.6rem, 2.9vw, 2.25rem);">강의실 · 유튜브 녹화 · 논문 리뷰 · 코드 리뷰까지 4대 실전 활용법</h2>
+      <p class="text-secondary mx-auto mb-0" style="max-width: 760px; line-height: 1.7;">단순히 선을 긋는 그림판이 아닙니다. 교육자, 개발자, 연구자, 크리에이터가 실제 현장에서 MarkSketch 판서·발표·녹화 파이프라인을 어떻게 활용하는지 확인해 보세요.</p>
+    </div>
+
+    <div class="row g-4 mb-5">
+      
+      <div class="col-md-6">
+        <div class="ms-p-card p-4">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+            <h3 class="h5 fw-bold text-dark mb-0">🎓 대학 강의 · 세미나 라이브 전자칠판</h3>
+            <span class="badge rounded-pill" style="background: #eef2ff; color: #3730a3;">강사 · 교수</span>
+          </div>
+          <p class="small text-secondary mb-3 lh-base">강의안을 마크다운으로 작성한 뒤 수업 직전 ⌥⌘P로 16:9 발표 무대를 엽니다. iPad Apple Pencil이나 맥북 트랙패드로 핵심 수식과 다이어그램에 실시간 밑줄·화살표를 긋고, 수업이 끝나자마자 판서가 담긴 복습 PDF를 학생들에게 배포합니다.</p>
+          <div class="small fw-semibold text-dark bg-light border rounded-3 px-3 py-2">.md 강의안 → ⌥⌘P 16:9 발표 → 라이브 판서(.mkink) → 복습 PDF 즉시 배포</div>
+        </div>
+      </div>
+      
+      <div class="col-md-6">
+        <div class="ms-p-card p-4">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+            <h3 class="h5 fw-bold text-dark mb-0">🎬 유튜브 · 온라인 강좌(인프런·Udemy) 제작</h3>
+            <span class="badge rounded-pill" style="background: #eef2ff; color: #3730a3;">크리에이터</span>
+          </div>
+          <p class="small text-secondary mb-3 lh-base">슬라이드마다 개별 MP4로 녹화하므로 15번째 슬라이드에서 발음이 꼬여도 처음부터 다시 녹화할 필요가 없습니다. 해당 슬라이드만 R 키로 20초 재녹화한 뒤 M 키 한 번으로 1080p HD 강의 영상으로 자동 병합합니다.</p>
+          <div class="small fw-semibold text-dark bg-light border rounded-3 px-3 py-2">슬라이드별 R 녹화 → 실수 슬라이드만 재녹화 → M 원클릭 HD MP4 병합</div>
+        </div>
+      </div>
+      
+      <div class="col-md-6">
+        <div class="ms-p-card p-4">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+            <h3 class="h5 fw-bold text-dark mb-0">📄 대학원 논문 · PDF 교재 멀티페이지 필기</h3>
+            <span class="badge rounded-pill" style="background: #eef2ff; color: #3730a3;">연구자 · 학생</span>
+          </div>
+          <p class="small text-secondary mb-3 lh-base">기존 PDF 논문을 MarkSketch에서 열어 원본을 건드리지 않는 .pdf.mkink 사이드카에 페이지별 형광펜·메모를 남깁니다. 발표 모드에서는 화면 가로폭에 맞춰 선명하게 확대된 채 위아래로 스크롤하며 세미나 발표까지 바로 진행합니다.</p>
+          <div class="small fw-semibold text-dark bg-light border rounded-3 px-3 py-2">PDF 열기 → 페이지별 8종 벡터 판서(.pdf.mkink) → 가로폭 맞춤 세미나 발표</div>
+        </div>
+      </div>
+      
+      <div class="col-md-6">
+        <div class="ms-p-card p-4">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+            <h3 class="h5 fw-bold text-dark mb-0">💻 아키텍처 설계 · 팀 코드 리뷰 &amp; PPTX 전달</h3>
+            <span class="badge rounded-pill" style="background: #eef2ff; color: #3730a3;">개발자 · 기획자</span>
+          </div>
+          <p class="small text-secondary mb-3 lh-base">오프라인 Mermaid 6종 다이어그램과 8종 벡터 차트가 담긴 기술 문서를 화면에 띄워 화살표·박스로 병목 지점을 짚으며 회의하고, 경영진 보고용으로 발표 HUD의 PPTX 버튼을 눌러 편집 가능한 PowerPoint 파일까지 즉시 전달합니다.</p>
+          <div class="small fw-semibold text-dark bg-light border rounded-3 px-3 py-2">Mermaid·차트 문서 → 라이브 화살표 리뷰 → HUD PPTX 버튼으로 보고서 전달</div>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="p-4 rounded-4 border" style="background: #f8fafc;">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div>
+          <div class="fw-bold text-dark">무대 위에서 손이 기억하는 판서 · 발표 핵심 단축키</div>
+          <div class="small text-secondary">한글·일본어·중국어 IME 입력 상태에서도 단일 키가 오작동 없이 정확히 동작합니다.</div>
+        </div>
+      </div>
+      <div class="row g-2">
+        
+        <div class="col-sm-6 col-lg-3">
+          <div class="d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-3 bg-white border">
+            <span class="small text-secondary">문서 판서 토글</span>
+            <span class="ms-p-kbd">⌥⌘D / Ctrl+D</span>
+          </div>
+        </div>
+        
+        <div class="col-sm-6 col-lg-3">
+          <div class="d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-3 bg-white border">
+            <span class="small text-secondary">판서 레이어 숨김/표시</span>
+            <span class="ms-p-kbd">⌥⌘H</span>
+          </div>
+        </div>
+        
+        <div class="col-sm-6 col-lg-3">
+          <div class="d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-3 bg-white border">
+            <span class="small text-secondary">16:9 슬라이드 발표</span>
+            <span class="ms-p-kbd">⌥⌘P / Ctrl+Alt+P</span>
+          </div>
+        </div>
+        
+        <div class="col-sm-6 col-lg-3">
+          <div class="d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-3 bg-white border">
+            <span class="small text-secondary">레이저 포인터</span>
+            <span class="ms-p-kbd">L</span>
+          </div>
+        </div>
+        
+        <div class="col-sm-6 col-lg-3">
+          <div class="d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-3 bg-white border">
+            <span class="small text-secondary">펜 / 형광펜 / 지우개</span>
+            <span class="ms-p-kbd">P · H · E</span>
+          </div>
+        </div>
+        
+        <div class="col-sm-6 col-lg-3">
+          <div class="d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-3 bg-white border">
+            <span class="small text-secondary">화살표 / 색상 1~6</span>
+            <span class="ms-p-kbd">A · 1~6</span>
+          </div>
+        </div>
+        
+        <div class="col-sm-6 col-lg-3">
+          <div class="d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-3 bg-white border">
+            <span class="small text-secondary">현재 슬라이드 녹화 / 병합</span>
+            <span class="ms-p-kbd">R · M</span>
+          </div>
+        </div>
+        
+        <div class="col-sm-6 col-lg-3">
+          <div class="d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-3 bg-white border">
+            <span class="small text-secondary">오버뷰 / 노트 / 암전</span>
+            <span class="ms-p-kbd">G · N · B</span>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. DEEP DIVE: TRADITIONAL WORKFLOW VS MARKSKETCH ALL-IN-ONE -->
+
+<section class="ms-p-band-s">
+  <div class="container">
+    <div class="text-center mb-4">
+      <span class="ms-p-eyebrow" style="background: #fef3c7; color: #92400e;">BEFORE vs AFTER · ALL-IN-ONE EFFICIENCY</span>
+      <h2 class="fw-bold text-dark mb-2" style="font-size: clamp(1.6rem, 2.9vw, 2.25rem);">왜 PowerPoint + OBS + 영상 편집기를 MarkSketch 하나로 대체할까요?</h2>
+      <p class="text-secondary mx-auto mb-0" style="max-width: 760px;">문서 작성부터 판서, 발표, 영상 제작, PowerPoint 출력까지 4~5개 앱을 오가며 발생하던 복사·붙여넣기와 파일 파편화를 완전히 없앱니다.</p>
+    </div>
+
+    <div class="row g-4 mb-4">
+      <div class="col-lg-6">
+        <div class="ms-p-compare-old">
+          <h3 class="h5 fw-bold mb-3" style="color: #991b1b;">❌ 기존 방식 (앱 4~5개 왕복 · 이중 관리)</h3>
+          <ul class="small text-secondary lh-lg mb-0 ps-3">
+            
+            <li class="mb-1">마크다운 원고를 PowerPoint 슬라이드로 매번 수작업 복사·디자인 수정</li>
+            
+            <li class="mb-1">수업 중 판서하려면 별도 화면 드로잉 유틸리티 설치 필요 (스크롤 시 판서 이탈)</li>
+            
+            <li class="mb-1">OBS로 30분 원테이크 녹화 중 한 번 실수하면 프리미어/파이널컷에서 수동 컷 편집</li>
+            
+            <li class="mb-1">강의안 텍스트를 고치면 슬라이드 파일과 PDF 배포본을 따로 다시 만들어야 함</li>
+            
+          </ul>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="ms-p-compare-new">
+          <h3 class="h5 fw-bold mb-3" style="color: #166534;">✅ MarkSketch 올인원 (순수 .md 하나로 끝까지)</h3>
+          <ul class="small text-dark lh-lg mb-0 ps-3">
+            
+            <li class="mb-1">--- 구분선만으로 .md 문서가 즉시 16:9 슬라이드 발표 및 네이티브 .pptx로 변환</li>
+            
+            <li class="mb-1">본문 좌표에 고정되는 .mkink 벡터 판서 — 스크롤·확대해도 어긋남 0%</li>
+            
+            <li class="mb-1">슬라이드별 개별 MP4 녹화 &amp; 실수한 1장만 부분 재녹화 후 M 키로 자동 병합</li>
+            
+            <li class="mb-1">원본 .md 한 번 수정으로 문서 · 슬라이드 · .pptx · 판서 PDF까지 항상 최신 동기화</li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-3">
+      
+      <div class="col-6 col-lg-3">
+        <div class="ms-p-card p-3 text-center">
+          <div class="fw-bold text-dark mb-1">벡터 JSON (.mkink)</div>
+          <div class="small text-secondary">4K 확대해도 깨짐 없는 초경량 파일</div>
+        </div>
+      </div>
+      
+      <div class="col-6 col-lg-3">
+        <div class="ms-p-card p-3 text-center">
+          <div class="fw-bold text-dark mb-1">1080p / 720p MP4</div>
+          <div class="small text-secondary">화면 + 라이브 판서 + 마이크 자동 합성</div>
+        </div>
+      </div>
+      
+      <div class="col-6 col-lg-3">
+        <div class="ms-p-card p-3 text-center">
+          <div class="fw-bold text-dark mb-1">100% 오프라인 .pptx</div>
+          <div class="small text-secondary">외부 변환기 없는 순수 OpenXML</div>
+        </div>
+      </div>
+      
+      <div class="col-6 col-lg-3">
+        <div class="ms-p-card p-3 text-center">
+          <div class="fw-bold text-dark mb-1">5대 OS 완벽 호환</div>
+          <div class="small text-secondary">Mac · Win · iPad · iPhone · Android</div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<!-- 9. MANUAL CHAPTER CARDS (PURE WHITE ABOVE GRAY FOOTER) -->
+<section class="ms-p-band-w pb-4">
   <div class="container text-center">
     <span class="ms-p-eyebrow" style="background: #dbeafe; color: #1d4ed8;">단계별 상세 사용자 매뉴얼</span>
     <h2 class="fw-bold text-dark mb-4">판서 · 발표 · MP4 녹화 완벽 마스터하기</h2>
@@ -1079,190 +1341,268 @@
 
 
 
-<footer class="border-top mt-5 pt-5 pb-4 bg-light text-secondary">
+
+
+
+
+
+
+
+
+<style>
+  .mq-footer {
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    color: #64748b;
+  }
+  .mq-footer-heading {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #0f172a;
+    margin-bottom: 0.85rem;
+  }
+  .mq-footer-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.84rem;
+    transition: color 0.14s ease;
+  }
+  .mq-footer-link:hover {
+    color: #2563eb;
+  }
+  .mq-footer-stores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 0.9rem;
+  }
+  .mq-footer-store-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 11px;
+    border-radius: 10px;
+    background: #0f172a;
+    color: #f8fafc !important;
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    border: 1px solid rgba(15, 23, 42, 0.18);
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .mq-footer-store-btn:hover {
+    transform: translateY(-1px);
+    background: #1e293b;
+    border-color: #2563eb;
+    color: #ffffff !important;
+  }
+  .mq-footer-store-btn.is-live {
+    background: linear-gradient(135deg, #0f172a 0%, #172554 100%);
+    border-color: rgba(56, 189, 248, 0.55);
+  }
+  .mq-footer-live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #4ade80;
+    display: inline-block;
+  }
+  .mq-footer-mail {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #334155;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    padding: 4px 12px;
+    text-decoration: none;
+    transition: border-color 0.14s ease, color 0.14s ease;
+  }
+  .mq-footer-mail:hover {
+    border-color: #2563eb;
+    color: #2563eb;
+  }
+  .mq-footer-bottom {
+    border-top: 1px solid #e2e8f0;
+    font-size: 0.79rem;
+  }
+  .mq-footer-gray-logo {
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    filter: grayscale(100%) contrast(0.95);
+    opacity: 0.55;
+    transition: opacity 0.2s ease, filter 0.2s ease;
+  }
+  .mq-footer-gray-brand:hover .mq-footer-gray-logo {
+    filter: grayscale(0%);
+    opacity: 0.95;
+  }
+</style>
+
+<footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 mb-4">
-      <div class="col-lg-5">
-        <div class="d-flex align-items-center mb-3">
-          <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="32" height="32" class="me-2" style="border-radius: 7px;">
+    <div class="row g-4 pb-4 align-items-start">
+      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
+      <div class="col-lg-4">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
+          <span class="badge rounded-pill text-bg-light border text-secondary" style="font-size: 0.7rem;">v1.1.1</span>
         </div>
-        <p class="small text-secondary mb-3 pe-lg-4 lh-base">
-          종속 없는 순수 .md 로컬 마크다운 문서를 가장 쉽게 관리하는 5대 플랫폼 순수 네이티브 앱(macOS · Windows · iPad · iPhone · Android)입니다. 설치 후 30일 전 기능 무료 체험 후 Basic($9.99/년) · Pro($19.99/년) · Premium($29.99/년) 또는 평생회원($79.99)으로 이용할 수 있습니다.
+        <p class="small text-secondary mb-3 pe-lg-3" style="line-height: 1.58;">
+          로컬 .md 마크다운 작성부터 판서·발표·시각화·Git·문서 출판까지 하나로 끝내는 5대 플랫폼 순수 네이티브 앱.
         </p>
-        <div class="d-flex flex-wrap gap-2 mb-3">
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#LocalFirst</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#MarkSketch</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#macOS_Windows</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#iPad_iPhone</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Android</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Markdown2</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#강의판서</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Git통합</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#AI협업</span>
-          
+
+        <!-- Apple / Microsoft / Google 스토어 콤팩트 로고 버튼 -->
+        <div class="mq-footer-stores">
+          <a href="https://apps.microsoft.com/detail/9NLJ1FL3M3QT" target="_blank" rel="noopener" class="mq-footer-store-btn is-live" aria-label="Microsoft Store">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <rect x="2" y="2" width="9.3" height="9.3" rx="1.2" fill="#F25022"/>
+              <rect x="12.7" y="2" width="9.3" height="9.3" rx="1.2" fill="#7FBA00"/>
+              <rect x="2" y="12.7" width="9.3" height="9.3" rx="1.2" fill="#00A4EF"/>
+              <rect x="12.7" y="12.7" width="9.3" height="9.3" rx="1.2" fill="#FFB900"/>
+            </svg>
+            <span>Microsoft</span>
+            <span class="mq-footer-live-dot" aria-hidden="true"></span>
+          </a>
+
+          <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html#install-apple" class="mq-footer-store-btn " aria-label="Apple App Store">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="#ffffff" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.95 1.07.08 2.17-.54 2.83-1.33z"/>
+            </svg>
+            <span>App Store</span>
+          </a>
+
+          <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html#install-android" class="mq-footer-store-btn " aria-label="Google Play">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <path d="M3.61 1.814L13.793 12 3.61 22.186a1.5 1.5 0 0 1-.61-1.21V3.024c0-.5.245-.942.61-1.21z" fill="#00D2FF"/>
+              <path d="M17.217 8.576L13.793 12l3.424 3.424 3.87-2.203c.727-.414.727-1.464 0-1.878l-3.87-2.767z" fill="#FFD400"/>
+              <path d="M3.61 1.814c.385-.276.9-.31 1.356-.05l12.25 6.812L13.793 12 3.61 1.814z" fill="#00F076"/>
+              <path d="M13.793 12l3.424 3.424-12.25 6.812a1.33 1.33 0 0 1-1.356-.05L13.793 12z" fill="#FF3A44"/>
+            </svg>
+            <span>Google Play</span>
+          </a>
         </div>
+
+        <a href="mailto:support@jiny.app" class="mq-footer-mail">
+          <i class="bi bi-envelope"></i>
+          <span>support@jiny.app</span>
+        </a>
       </div>
 
-      <div class="col-6 col-lg-3">
-        <h6 class="fw-bold text-dark mb-3">사용자 매뉴얼</h6>
-        <ul class="list-unstyled small mb-0">
+      <!-- 2열: 제품 -->
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="mq-footer-heading">제품</div>
+        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
           
-          <li class="mb-2">
-            <a href="/ko/feature.html" class="text-secondary text-decoration-none">
-              ✨ 핵심 주요 기능 소개
-            </a>
+          <li>
+            <a href="/ko/feature.html" class="mq-footer-link">주요 기능 소개</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/changelog.html" class="text-secondary text-decoration-none">
-              📜 버전 히스토리 · 변경 내역 (v1.1.0)
-            </a>
+          <li>
+            <a href="/ko/pricing.html" class="mq-footer-link">가격 및 플랜</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/start/" class="text-secondary text-decoration-none">
-              사용자 매뉴얼 (시작 · 기본 · 활용)
-            </a>
+          <li>
+            <a href="/ko/download.html" class="mq-footer-link">다운로드 센터</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/syntax/" class="text-secondary text-decoration-none">
-              문법 (기본 · 확장)
-            </a>
+          <li>
+            <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html" class="mq-footer-link">설치 및 화면 구성</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/annotation/" class="text-secondary text-decoration-none">
-              특화 판서 기능 (.mkink)
-            </a>
-          </li>
-          
-          <li class="mb-2">
-            <a href="/ko/git/" class="text-secondary text-decoration-none">
-              내장 Git 소스 제어
-            </a>
-          </li>
-          
-          <li class="mb-2">
-            <a href="/ko/ai/" class="text-secondary text-decoration-none">
-              AI 협업 문서 작성
-            </a>
+          <li>
+            <a href="/ko/changelog.html" class="mq-footer-link">업데이트 (v1.1.1)</a>
           </li>
           
         </ul>
       </div>
 
-      <div class="col-6 col-lg-4">
-        <h6 class="fw-bold text-dark mb-3">핵심 문서 및 참고</h6>
-        <ul class="list-unstyled small mb-0">
+      <!-- 3열: 매뉴얼 -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="mq-footer-heading">매뉴얼</div>
+        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
           
-          <li class="mb-2">
-            <a href="/ko/start/getting-started/02-%EB%A9%94%EB%89%B4-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html"
+          <li>
+            <a href="/ko/start/"
                
-               class="text-secondary text-decoration-none">
-              메뉴 구조 및 6대 화면 구성
-            </a>
+               class="mq-footer-link">사용자 매뉴얼 홈</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/syntax/standard/"
+          <li>
+            <a href="/ko/syntax/"
                
-               class="text-secondary text-decoration-none">
-              ① 기본 문법 (표준 Markdown)
-            </a>
+               class="mq-footer-link">표준 · 확장 문법</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/syntax/extended/"
+          <li>
+            <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html"
                
-               class="text-secondary text-decoration-none">
-              ② 확장 문법 (MarkSketch Markdown2)
-            </a>
+               class="mq-footer-link">8종 차트 · 접기 문법</a>
           </li>
           
-          <li class="mb-2">
+          <li>
             <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html"
                
-               class="text-secondary text-decoration-none">
-              문서 내보내기 5종 (Export) 매뉴얼
-            </a>
+               class="mq-footer-link">7종 문서 내보내기 (PPTX·DOCX)</a>
           </li>
           
-          <li class="mb-2">
+          <li>
             <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html"
                
-               class="text-secondary text-decoration-none">
-              환경 설정 · 8개국어 · 전체 단축키
-            </a>
+               class="mq-footer-link">환경 설정 · 단축키</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/pricing.html"
-               
-               class="text-secondary text-decoration-none">
-              가격 및 플랜 안내 (30일 무료 · $9.99/년~ · 평생회원)
-            </a>
+        </ul>
+      </div>
+
+      <!-- 4열: 특화 기능 · 지원 -->
+      <div class="col-12 col-md-4 col-lg-3">
+        <div class="mq-footer-heading">특화 기능 · 지원</div>
+        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+          
+          <li>
+            <a href="/ko/annotation/" class="mq-footer-link">판서 · 발표 · MP4 녹화</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/support.html"
-               
-               class="text-secondary text-decoration-none">
-              고객 지원 센터 (Support · FAQ)
-            </a>
+          <li>
+            <a href="/ko/git/" class="mq-footer-link">내장 Git 소스 제어</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/start/04-%EB%AC%B4%EB%A3%8C-Pro-%EB%B0%8F-%EA%B5%AC%EB%A7%A4%EB%B3%B5%EC%9B%90.html"
-               
-               class="text-secondary text-decoration-none">
-              구독 시작 및 구매 복원 안내
-            </a>
+          <li>
+            <a href="/ko/ai/" class="mq-footer-link">BYOK AI · 이미지 생성</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/terms.html"
-               
-               class="text-secondary text-decoration-none">
-              이용약관 (Terms of Use)
-            </a>
+          <li>
+            <a href="/ko/support.html" class="mq-footer-link">고객 지원 · FAQ</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/privacy.html"
-               
-               class="text-secondary text-decoration-none">
-              개인정보 처리방침 (Privacy Policy)
-            </a>
+          <li>
+            <a href="/ko/privacy.html" class="mq-footer-link">이용약관 · 개인정보방침</a>
           </li>
           
         </ul>
       </div>
     </div>
 
-    <hr class="my-3 text-muted">
-    <div class="row align-items-center small">
-      <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
-        <p class="mb-0 text-secondary">
-          Copyright &copy; 2026 <strong>JinyDev</strong>. All Rights Reserved.
-        </p>
+    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+        <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
+        <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. All Rights Reserved.</span>
+        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
       </div>
-      <div class="col-md-6 text-center text-md-end">
-        <a href="mailto:support@jiny.app" class="text-decoration-none text-secondary me-3"><i class="bi bi-envelope me-1"></i>support@jiny.app</a>
-        <a href="/ko/support.html" class="text-decoration-none text-secondary me-3">고객 지원</a>
-        <a href="/ko/terms.html" class="text-decoration-none text-secondary me-3">이용약관</a>
-        <a href="/ko/privacy.html" class="text-decoration-none text-secondary me-3">개인정보 처리방침</a>
-        <a href="#" class="text-decoration-none text-secondary" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+      <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
+        <a href="/ko/support.html" class="mq-footer-link" style="font-size: 0.79rem;">고객 지원</a>
+        <a href="/ko/terms.html" class="mq-footer-link" style="font-size: 0.79rem;">이용약관</a>
+        <a href="/ko/privacy.html" class="mq-footer-link" style="font-size: 0.79rem;">개인정보 처리방침</a>
+        <a href="#" class="mq-footer-link" style="font-size: 0.79rem;" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
           맨 위로 ↑
         </a>
       </div>

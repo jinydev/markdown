@@ -717,246 +717,1098 @@
   </header>
 
   <div class="w-100 pb-5">
-  <style>
-.mq-pricing-hero { background: linear-gradient(135deg, #0f172a 0%, #1e293b 52%, #28286b 100%); color: #f8fafc; padding: 4.25rem 1.5rem 5.5rem; }
-.mq-pricing-badge { display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.45); color: #fbbf24; padding: 0.35rem 0.95rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.03em; }
-.mq-pricing-cards-wrap { margin-top: -3.25rem; margin-bottom: 3rem; }
-.mq-plan-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 1.25rem; padding: 1.85rem 1.65rem; height: 100%; display: flex; flex-direction: column; box-shadow: 0 14px 32px -16px rgba(15, 23, 42, 0.16); transition: transform 0.22s ease, box-shadow 0.22s ease; }
-.mq-plan-card:hover { transform: translateY(-4px); box-shadow: 0 22px 40px -16px rgba(15, 23, 42, 0.22); }
-.mq-plan-card.featured { border: 2px solid #28286b; box-shadow: 0 24px 48px -16px rgba(40, 40, 107, 0.28); position: relative; }
-.mq-plan-ribbon { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #28286b 0%, #4338ca 100%); color: #ffffff; font-size: 0.76rem; font-weight: 800; padding: 0.25rem 0.95rem; border-radius: 999px; white-space: nowrap; box-shadow: 0 6px 14px -4px rgba(40, 40, 107, 0.45); }
-.mq-lifetime-banner { background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 55%, #fff7ed 100%); border: 2px solid #f59e0b; border-radius: 1.35rem; box-shadow: 0 18px 36px -18px rgba(217, 119, 6, 0.35); }
-.mq-price-num { font-size: 2.45rem; font-weight: 800; letter-spacing: -0.03em; color: #0f172a; line-height: 1.1; }
-.mq-price-unit { font-size: 0.92rem; font-weight: 600; color: #64748b; }
-.mq-check-list { list-style: none; padding: 0; margin: 1.15rem 0 1.45rem; flex-grow: 1; }
-.mq-check-list li { display: flex; align-items: flex-start; gap: 0.55rem; margin-bottom: 0.62rem; font-size: 0.91rem; color: #334155; line-height: 1.48; }
-.mq-check-icon { flex-shrink: 0; width: 20px; height: 20px; border-radius: 999px; background: #dbeafe; color: #1d4ed8; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800; margin-top: 2px; }
-.mq-check-icon.indigo { background: #e0e7ff; color: #3730a3; }
-.mq-check-icon.purple { background: #f3e8ff; color: #7e22ce; }
-.mq-soft-band { background: #f8fafc; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
-.mq-info-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 1rem; padding: 1.5rem; height: 100%; }
+  
+<style>
+  .msp-page {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  .msp-hero {
+    background: radial-gradient(circle at 82% 18%, rgba(245, 158, 11, 0.16) 0%, transparent 42%),
+                radial-gradient(circle at 14% 80%, rgba(99, 102, 241, 0.22) 0%, transparent 45%),
+                linear-gradient(135deg, #0b1120 0%, #1e293b 52%, #28286b 100%);
+    color: #f8fafc;
+    padding: 4.25rem 0 5.5rem;
+  }
+  .msp-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.34rem 0.95rem;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.16);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    color: #fcd34d;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .msp-jump {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid #e2e8f0;
+    position: sticky;
+    top: 56px;
+    z-index: 20;
+  }
+  .msp-jump-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.36rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #334155;
+    background: #f1f5f9;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .msp-jump-pill:hover {
+    background: #e0e7ff;
+    color: #1d4ed8;
+  }
+
+  /* Alternating Section Bands */
+  .msp-sec {
+    padding: 4.5rem 0;
+    scroll-margin-top: 108px;
+  }
+  .msp-sec-white { background: #ffffff; }
+  .msp-sec-slate {
+    background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .msp-sec-ivory {
+    background: linear-gradient(135deg, #fffdf7 0%, #fef9c3 38%, #fff7ed 100%);
+    border-top: 1px solid #fde68a;
+    border-bottom: 1px solid #fde68a;
+  }
+
+  /* Annual Plan Cards */
+  .msp-cards-lift {
+    margin-top: -3.2rem;
+    position: relative;
+    z-index: 5;
+  }
+  .msp-plan-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 1.75rem 1.55rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 14px 32px -18px rgba(15, 23, 42, 0.18);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .msp-plan-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 22px 42px -18px rgba(15, 23, 42, 0.24);
+  }
+  .msp-plan-card.featured {
+    border: 2px solid #28286b;
+    box-shadow: 0 24px 48px -18px rgba(40, 40, 107, 0.28);
+    position: relative;
+  }
+  .msp-plan-ribbon {
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #28286b 0%, #4338ca 100%);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 0.24rem 0.9rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .msp-price-num {
+    font-size: 2.35rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #0f172a;
+    line-height: 1.1;
+  }
+  .msp-check-list {
+    list-style: none;
+    padding: 0;
+    margin: 1.05rem 0 1.35rem;
+    flex-grow: 1;
+  }
+  .msp-check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    margin-bottom: 0.55rem;
+    font-size: 0.87rem;
+    color: #334155;
+    line-height: 1.48;
+  }
+  .msp-check-dot {
+    flex-shrink: 0;
+    width: 19px;
+    height: 19px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 800;
+    margin-top: 2px;
+  }
+
+  /* Visual Frame */
+  .msp-frame {
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #dbe4f0;
+    background: #ffffff;
+    box-shadow: 0 20px 44px -22px rgba(15, 23, 42, 0.22);
+  }
+  .msp-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Platform Store Cards */
+  .msp-store-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 6px 20px -12px rgba(15, 23, 42, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .msp-store-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 32px -14px rgba(15, 23, 42, 0.16);
+  }
+  .msp-store-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-bottom: 1px solid #eef2f6;
+    background: #f1f5f9;
+  }
+  .msp-store-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .msp-btn-gold {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: #0f172a !important;
+    font-weight: 800;
+    border: none;
+    box-shadow: 0 10px 22px -8px rgba(217, 119, 6, 0.55);
+  }
+  .msp-btn-gold:hover {
+    filter: brightness(1.06);
+  }
+  .msp-policy-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 1.35rem 1.4rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 6px 20px -14px rgba(15, 23, 42, 0.1);
+  }
+  .msp-policy-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .msp-legal-bar {
+    background: #ffffff;
+    border: 1px solid #dbe4f0;
+    border-radius: 18px;
+    padding: 1.4rem 1.6rem;
+    box-shadow: 0 8px 24px -16px rgba(15, 23, 42, 0.12);
+  }
+  .msp-faq-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    margin-bottom: 0.8rem;
+    overflow: hidden;
+  }
+  .msp-faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 1.05rem 1.3rem;
+    font-weight: 700;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .msp-faq-item summary::-webkit-details-marker { display: none; }
+  .msp-faq-item summary::after { content: "+"; font-size: 1.2rem; color: #64748b; }
+  .msp-faq-item[open] summary::after { content: "−"; color: #28286b; }
+  .msp-faq-body {
+    padding: 0 1.3rem 1.15rem;
+    color: #475569;
+    font-size: 0.9rem;
+    line-height: 1.64;
+  }
 </style>
 
-<section class="mq-pricing-hero text-center">
-  <div class="container">
-    <div class="mq-pricing-badge mb-3">
-      30日間 全機能無料体験 · 3段階プラン + 買い切り
+<div class="msp-page">
+  <!-- 1. PRICING HERO -->
+  <section class="msp-hero text-center">
+    <div class="container">
+      <div class="msp-hero-badge mb-3">30日間 Premium 全機能無料体験 · 3段階プラン + 買い切り</div>
+      <h1 class="fw-bold display-5 text-white mb-3" style="letter-spacing: -0.025em;">
+        まずは30日間すべて無料で体験。<br class="d-none d-md-inline" />必要なプランだけを選べます
+      </h1>
+      <p class="lead text-white-50 mx-auto mb-0" style="max-width: 720px; font-size: 1.03rem;">
+        クレジットカード登録なし・自動課金なしで30日間 Premium 全機能を体験。その後は年間プラン（Basic $9.99 · Pro $19.99 · Premium $29.99）または1回買い切り永続版（$79.99）を自由に選べます。
+      </p>
     </div>
-    <h1 class="fw-bold mb-3" style="font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.025em;">
-      まずは 30 日間、すべての機能を無料で体験。<br />その後、必要なプランだけを無駄なく選択。
-    </h1>
-    <p class="mx-auto mb-0" style="max-width: 720px; color: #cbd5e1; font-size: 1.06rem; line-height: 1.72;">
-      クレジットカード登録不要・自動課金なしで<strong>30日間 Premium 全機能</strong>をご利用いただけます。
-      体験後は <strong>Basic（$9.99/年）</strong>・<strong>Pro（$19.99/年）</strong>・<strong>Premium（$29.99/年）</strong>、
-      または更新不要の<strong>買い切り（$79.99 一回払い）</strong>から選択可能。
-      期間終了後もローカルの <code>.md</code> 文書と4種の基本エクスポートは永久無料でご利用いただけます。
-    </p>
-  </div>
-</section>
+  </section>
 
-<section class="container mq-pricing-cards-wrap">
-  <div class="row g-4 align-items-stretch">
-    <div class="col-lg-4">
-      <div class="mq-plan-card">
-        <div class="d-flex justify-content-between align-items-center mb-2">
-          <span class="badge rounded-pill" style="background: #dbeafe; color: #1e40af;">BASIC · 執筆特化</span>
-          <span class="small text-muted">月あたり約 $0.83</span>
-        </div>
-        <h3 class="fw-bold text-dark mb-1">Basic 年額プラン</h3>
-        <div class="mb-2">
-          <span class="mq-price-num">$9.99</span>
-          <span class="mq-price-unit">/ 年</span>
-        </div>
-        <p class="small text-secondary mb-0">
-          純粋ネイティブの高速ローカル Markdown エディタを求める開発者・ライター・研究者向け。
-        </p>
-        <ul class="mq-check-list">
-          <li><span class="mq-check-icon">✓</span><span><strong>Preview 直接編集・Code・1:1 分割同期</strong></span></li>
-          <li><span class="mq-check-icon">✓</span><span><strong>Markdown2 拡張レイアウト</strong>（多段・コールアウト・YAML・文書結合）</span></li>
-          <li><span class="mq-check-icon">✓</span><span><strong>オフライン Mermaid 6種</strong> ＆ YouTube インライン再生</span></li>
-          <li><span class="mq-check-icon">✓</span><span>マルチタブ・クイックオープン・コマンドパレット・<strong>Finder Quick Look</strong></span></li>
-          <li><span class="mq-check-icon">✓</span><span><strong>内蔵 Git</strong>（Diff・コミット・スナップショット復元・Push/Pull）</span></li>
-          <li><span class="mq-check-icon">✓</span><span>無制限ワークスペース ＆ 4種基本エクスポート（PDF・HTML・GitHub MD・結合 MD）</span></li>
-        </ul>
-        <a href="/jp/start/getting-started/01-install.html" class="btn btn-outline-dark rounded-pill w-100 fw-semibold">
-          30日間無料体験を始める
-        </a>
+  <!-- STICKY JUMP BAR -->
+  <nav class="msp-jump py-2" aria-label="Pricing Sections">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-start justify-content-lg-center gap-2 overflow-auto py-1">
+        
+        <a href="#plans" class="msp-jump-pill">年間3段階プラン</a>
+        
+        <a href="#lifetime" class="msp-jump-pill">買い切り永続版 ($79.99)</a>
+        
+        <a href="#trial" class="msp-jump-pill">30日無料・データ所有権</a>
+        
+        <a href="#app-stores" class="msp-jump-pill">ストア別ライセンス</a>
+        
+        <a href="#polar-direct" class="msp-jump-pill">Polar 直接購入</a>
+        
+        <a href="#policy" class="msp-jump-pill">課金・返金ポリシー</a>
+        
+        <a href="#faq" class="msp-jump-pill">よくある質問</a>
+        
       </div>
     </div>
+  </nav>
 
-    <div class="col-lg-4">
-      <div class="mq-plan-card featured">
-        <div class="mq-plan-ribbon">一番人気 · 講師・プレゼンター向け</div>
-        <div class="d-flex justify-content-between align-items-center mb-2 mt-1">
-          <span class="badge rounded-pill" style="background: #e0e7ff; color: #3730a3;">PRO · 板書 &amp; スライド</span>
-          <span class="small text-muted">月あたり約 $1.67</span>
+  <!-- 2. SECTION: 3-TIER ANNUAL SUBSCRIPTION PLANS -->
+  <section id="plans" class="msp-sec msp-sec-white pt-5" style="scroll-margin-top: 108px;">
+    <div class="container">
+      <div class="text-center mb-4">
+        <span class="mq-pill-tag mb-2" style="background: #eef2ff; color: #3730a3;">ANNUAL SUBSCRIPTION · 3 TIERS</span>
+        <h2 class="fw-bold text-dark mb-1">用途に合わせて選べる3段階の年間プラン</h2>
+        <p class="text-secondary small mb-0">上位プランには下位プランの全機能が含まれ、アプリストアからいつでもアップグレードできます。</p>
+      </div>
+
+      <div class="row g-4 align-items-stretch">
+        
+        <div class="col-lg-4">
+          <div class="msp-plan-card ">
+            
+            <div class="mb-2 ">
+              <span class="mq-pill-tag" style="background: #dbeafe; color: #1d4ed8;">BASIC · 執筆・ローカル管理</span>
+            </div>
+            <h3 class="fw-bold text-dark h4 mb-1">Basic</h3>
+            <p class="small text-secondary mb-3">開発者・ライター・学生向けの超高速ネイティブ Markdown 作業環境</p>
+            <div class="d-flex align-items-baseline gap-2 mb-1">
+              <span class="msp-price-num">$9.99</span>
+              <span class="small fw-semibold text-secondary">/ 年</span>
+            </div>
+            <div class="small text-muted mb-3">月あたり約 $0.83 · 30日無料体験後に選択</div>
+            <ul class="msp-check-list">
+              
+              <li>
+                <span class="msp-check-dot" style="background: #dbeafe; color: #1d4ed8;">✓</span>
+                <span>Preview直接編集 · Code · 1:1分割同期 &amp; マルチタブ</span>
+              </li>
+              
+              <li>
+                <span class="msp-check-dot" style="background: #dbeafe; color: #1d4ed8;">✓</span>
+                <span>Markdown2拡張構文（<code>:::columns</code> · 折りたたみ <code>:::collapse</code> · 色付き引用 · 数式）</span>
+              </li>
+              
+              <li>
+                <span class="msp-check-dot" style="background: #dbeafe; color: #1d4ed8;">✓</span>
+                <span><strong>オフライン8種ベクトルチャート</strong> · Mermaid 6種 · 統合 <code>![]()</code> メディア（YouTube·MP4·MP3）</span>
+              </li>
+              
+              <li>
+                <span class="msp-check-dot" style="background: #dbeafe; color: #1d4ed8;">✓</span>
+                <span>CSV/Excel表の自動挿入 · ドラッグ移動 · Finder Quick Look</span>
+              </li>
+              
+              <li>
+                <span class="msp-check-dot" style="background: #dbeafe; color: #1d4ed8;">✓</span>
+                <span>無制限ローカルワークスペース &amp; <strong>内蔵ビジュアル Git ソース管理</strong></span>
+              </li>
+              
+              <li>
+                <span class="msp-check-dot" style="background: #dbeafe; color: #1d4ed8;">✓</span>
+                <span>基本4種エクスポート（文書PDF · 単体HTML · GitHub <code>.md</code> · 結合 <code>.md</code>）</span>
+              </li>
+              
+            </ul>
+            <a href="/jp/start/getting-started/01-install.html" class="btn rounded-pill py-2 fw-semibold btn-outline-dark">
+              30日間無料で体験して開始
+            </a>
+          </div>
         </div>
-        <h3 class="fw-bold text-dark mb-1">Pro 年額プラン</h3>
-        <div class="mb-2">
-          <span class="mq-price-num">$19.99</span>
-          <span class="mq-price-unit">/ 年</span>
+        
+        <div class="col-lg-4">
+          <div class="msp-plan-card featured">
+            <div class="msp-plan-ribbon">★ 一番人気 · 講師・発表者におすすめ</div>
+            <div class="mb-2 mt-1">
+              <span class="mq-pill-tag" style="background: #e0e7ff; color: #3730a3;">PRO · 板書・16:9発表・Office出力</span>
+            </div>
+            <h3 class="fw-bold text-dark h4 mb-1">Pro</h3>
+            <p class="small text-secondary mb-3">文書・PDFへのライブ板書、ワンクリック16:9発表、PPTX/DOCX出力まで</p>
+            <div class="d-flex align-items-baseline gap-2 mb-1">
+              <span class="msp-price-num" style="color:#28286b;">$19.99</span>
+              <span class="small fw-semibold text-secondary">/ 年</span>
+            </div>
+            <div class="small text-muted mb-3">月あたり約 $1.67 · Basicの全機能を含む</div>
+            <ul class="msp-check-list">
+              
+              <li>
+                <span class="msp-check-dot" style="background: #e0e7ff; color: #3730a3;">✓</span>
+                <span><strong>Basicの全機能を含む</strong></span>
+              </li>
+              
+              <li>
+                <span class="msp-check-dot" style="background: #e0e7ff; color: #3730a3;">✓</span>
+                <span>スクロール同期板書（<code>.mkink</code>） &amp; <strong>複数ページ PDF 板書（<code>.pdf.mkink</code>）</strong></span>
+              </li>
+              
+              <li>
+                <span class="msp-check-dot" style="background: #e0e7ff; color: #3730a3;">✓</span>
+                <span>Apple Pencil · Surface Pen · S-Pen パームリジェクション &amp; 8種板書ツール</span>
+              </li>
+              
+              <li>
+                <span class="msp-check-dot" style="background: #e0e7ff; color: #3730a3;">✓</span>
+                <span>ワンクリック <strong>16:9 スライド発表（<code>⌥⌘P</code>）</strong> · レーザーポインター · 発表者ノート</span>
+              </li>
+              
+              <li>
+                <span class="msp-check-dot" style="background: #e0e7ff; color: #3730a3;">✓</span>
+                <span>2x高解像度PNG保存 &amp; <strong>16:9スライド PDF</strong> 出力</span>
+              </li>
+              
+              <li>
+                <span class="msp-check-dot" style="background: #e0e7ff; color: #3730a3;">✓</span>
+                <span><strong>PowerPoint（<code>.pptx</code>） &amp; Word（<code>.docx</code>）</strong> オフラインネイティブ出力</span>
+              </li>
+              
+            </ul>
+            <a href="/jp/start/getting-started/01-install.html" class="btn rounded-pill py-2 fw-semibold btn-dark" style="background:#28286b; border-color:#28286b;">
+              30日間無料で体験して開始
+            </a>
+          </div>
         </div>
-        <p class="small text-secondary mb-0">
-          Markdown 上へのライブ板書と 16:9 スライド発表を行う講師・教員・登壇者向け。
-        </p>
-        <ul class="mq-check-list">
-          <li><span class="mq-check-icon indigo">✓</span><span><strong>Basic の全機能</strong>をすべて含む</span></li>
-          <li><span class="mq-check-icon indigo">✓</span><span><strong>スクロール連動 8種ベクター板書</strong>（非破壊 <code>.mkink</code> サイドカー）</span></li>
-          <li><span class="mq-check-icon indigo">✓</span><span><strong>ワンクリック 16:9 スライド発表（<code>⌥⌘P</code>）</strong>＆スライド上ライブ板書</span></li>
-          <li><span class="mq-check-icon indigo">✓</span><span><strong>板書付き文書 PDF ＆ 16:9 スライド PDF</strong> 書き出し</span></li>
-          <li><span class="mq-check-icon indigo">✓</span><span>Apple Pencil・Surface Pen・S-Pen パームリジェクション対応</span></li>
-          <li><span class="mq-check-icon indigo">✓</span><span>iCloud・OneDrive・Google Drive での <code>.mkink</code> 自動同期</span></li>
-        </ul>
-        <a href="/jp/start/getting-started/01-install.html" class="btn btn-dark rounded-pill w-100 fw-semibold">
-          30日間無料体験を始める
-        </a>
+        
+        <div class="col-lg-4">
+          <div class="msp-plan-card ">
+            
+            <div class="mb-2 ">
+              <span class="mq-pill-tag" style="background: #f3e8ff; color: #7e22ce;">PREMIUM · 講義MP4録画 + BYOK AI</span>
+            </div>
+            <h3 class="fw-bold text-dark h4 mb-1">Premium</h3>
+            <p class="small text-secondary mb-3">スライド別MP4講義録画スタジオと BYOK ストリーミング AI を完全解放</p>
+            <div class="d-flex align-items-baseline gap-2 mb-1">
+              <span class="msp-price-num">$29.99</span>
+              <span class="small fw-semibold text-secondary">/ 年</span>
+            </div>
+            <div class="small text-muted mb-3">月あたり約 $2.50 · Proの全機能を含む</div>
+            <ul class="msp-check-list">
+              
+              <li>
+                <span class="msp-check-dot" style="background: #f3e8ff; color: #7e22ce;">✓</span>
+                <span><strong>Proの全機能を含む</strong></span>
+              </li>
+              
+              <li>
+                <span class="msp-check-dot" style="background: #f3e8ff; color: #7e22ce;">✓</span>
+                <span><strong>スライド別 MP4 講義録画</strong>（画面 + ライブ板書 + マイク音声合成）</span>
+              </li>
+              
+              <li>
+                <span class="msp-check-dot" style="background: #f3e8ff; color: #7e22ce;">✓</span>
+                <span>特定スライドの部分再録画 &amp; <strong>単一MP4動画への自動結合</strong></span>
+              </li>
+              
+              <li>
+                <span class="msp-check-dot" style="background: #f3e8ff; color: #7e22ce;">✓</span>
+                <span><strong>BYOK ストリーミング AI 執筆</strong>（Gemini · OpenAI · 無料ローカル Ollama/LM Studio）</span>
+              </li>
+              
+              <li>
+                <span class="msp-check-dot" style="background: #f3e8ff; color: #7e22ce;">✓</span>
+                <span>ライブモデル切替 · 5種専門ロール · 参照 <code>.md</code> · 行単位 Confirm Diff</span>
+              </li>
+              
+              <li>
+                <span class="msp-check-dot" style="background: #f3e8ff; color: #7e22ce;">✓</span>
+                <span>クラウド画像 + オフラインSVGデュアル生成 &amp; AI Git コミット文作成</span>
+              </li>
+              
+            </ul>
+            <a href="/jp/start/getting-started/01-install.html" class="btn rounded-pill py-2 fw-semibold btn-outline-dark">
+              30日間無料で体験して開始
+            </a>
+          </div>
+        </div>
+        
       </div>
     </div>
+  </section>
 
-    <div class="col-lg-4">
-      <div class="mq-plan-card">
-        <div class="d-flex justify-content-between align-items-center mb-2">
-          <span class="badge rounded-pill" style="background: #f3e8ff; color: #7e22ce;">PREMIUM · オールインワン</span>
-          <span class="small text-muted">月あたり約 $2.50</span>
+  <!-- 3. SECTION: LIFETIME ALL-IN-ONE ($79.99) WITH BESPOKE VISUAL -->
+  <section id="lifetime" class="msp-sec msp-sec-ivory">
+    <div class="container">
+      <div class="row g-4 g-lg-5 align-items-center">
+        <div class="col-lg-5">
+          <div class="msp-frame" style="border-color: #fcd34d;">
+            <img src="/assets/img/features/pricing_lifetime_pass.jpg" alt="👑 MarkSketch 永続ライセンス — Premium 全機能をずっと手元に" loading="lazy" />
+          </div>
         </div>
-        <h3 class="fw-bold text-dark mb-1">Premium 年額プラン</h3>
-        <div class="mb-2">
-          <span class="mq-price-num">$29.99</span>
-          <span class="mq-price-unit">/ 年</span>
+        <div class="col-lg-7">
+          <div class="d-flex flex-wrap gap-2 mb-2">
+            <span class="mq-pill-tag" style="background: #d97706; color: #ffffff;">LIFETIME ALL-IN-ONE</span>
+            <span class="mq-pill-tag" style="background: #ffffff; color: #92400e; border: 1px solid #fcd34d;">サブスク不要 · 1回買い切り永続所有</span>
+          </div>
+          <h2 class="fw-bold text-dark mb-2">👑 MarkSketch 永続ライセンス — Premium 全機能をずっと手元に</h2>
+          <p class="text-secondary mb-3" style="line-height: 1.65;">毎年の更新を気にせず使い続けたい方へ。たった1回の買い切りで Basic · Pro · Premium の全機能（8種チャート、文書・PDF板書、16:9発表、PPTX/DOCX出力、MP4講義録画、BYOK AI）を永続利用できます。</p>
+
+          <div class="d-flex flex-wrap align-items-center gap-4 p-3 p-md-4 rounded-4 bg-white border mb-3" style="border-color: #fcd34d !important;">
+            <div>
+              <div class="small fw-bold text-uppercase" style="color: #b45309; letter-spacing: 0.06em;">ONE-TIME PURCHASE</div>
+              <div class="msp-price-num" style="color: #b45309;">$79.99</div>
+              <div class="small text-secondary">1回買い切り · 自動更新なし · 永続利用</div>
+            </div>
+            <div class="flex-grow-1">
+              <ul class="list-unstyled small fw-semibold mb-0" style="color: #78350f;">
+                
+                <li class="mb-1">✓ 自動更新・追加料金なしの完全買い切り</li>
+                
+                <li class="mb-1">✓ Premium 年間約2.6年分の費用で永続所有</li>
+                
+                <li class="mb-1">✓ Apple ストア版（Mac·iPad·iPhone統合）または Polar スタンドアロン版（Win/Mac）から選択可能</li>
+                
+              </ul>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2">
+            <a href="#polar-direct" class="btn msp-btn-gold rounded-pill px-4 py-2">Polar 直接購入 ($79.99) を見る ↓</a>
+            <a href="/jp/start/getting-started/03-plans-restore.html" class="btn btn-outline-dark rounded-pill px-4 py-2 bg-white">ストア購入・復元ガイド</a>
+          </div>
         </div>
-        <p class="small text-secondary mb-0">
-          オンライン講義の MP4 収録と BYOK AI 執筆・画像生成まで1本で完結させたい方向け。
-        </p>
-        <ul class="mq-check-list">
-          <li><span class="mq-check-icon purple">✓</span><span><strong>Pro の全機能</strong>をすべて含む</span></li>
-          <li><span class="mq-check-icon purple">✓</span><span><strong>スライド別 MP4 講義録画・ピンポイント再録画・1本自動結合</strong></span></li>
-          <li><span class="mq-check-icon purple">✓</span><span><strong>BYOK AI 執筆スタジオ</strong>（Gemini・OpenAI・ローカル Ollama 対応、追加課金なし）</span></li>
-          <li><span class="mq-check-icon purple">✓</span><span>5種の専門家ロール・複数 <code>.md</code> 参照・安全な <strong>Confirm Diff</strong> 置換</span></li>
-          <li><span class="mq-check-icon purple">✓</span><span><strong>クラウド画像＋ベクター SVG デュアル生成</strong>（6種アートスタイル）</span></li>
-          <li><span class="mq-check-icon purple">✓</span><span>今後追加されるすべての Premium 機能へのアクセス</span></li>
-        </ul>
-        <a href="/jp/start/getting-started/01-install.html" class="btn btn-outline-dark rounded-pill w-100 fw-semibold">
-          30日間無料体験を始める
-        </a>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- Lifetime Banner -->
-  <div class="mq-lifetime-banner p-4 p-md-5 mt-4">
-    <div class="row align-items-center g-4">
-      <div class="col-lg-8">
-        <span class="badge rounded-pill mb-2" style="background: #f59e0b; color: #0f172a; font-weight: 800;">
-          買い切りプラン · 更新料永久ゼロ
-        </span>
-        <h2 class="fw-bold text-dark mb-2">オールインワン買い切り（Lifetime）— $79.99 一回払い</h2>
-        <p class="text-secondary mb-0" style="line-height: 1.7;">
-          毎年の更新を気にせず長く使いたい方へ。一回のお支払いで <strong>Premium の全機能（編集・板書・16:9 スライド・MP4 講義録画・内蔵 Git・BYOK AI）を永久に解放</strong>します。
-          Apple App Store では1回の買い切り購入で <strong>Mac・iPad・iPhone の3機種すべて</strong>でそのまま復元してご利用いただけます。
-        </p>
-      </div>
-      <div class="col-lg-4 text-lg-end">
-        <div class="fw-bold text-dark" style="font-size: 2.6rem; line-height: 1;">$79.99</div>
-        <div class="small text-secondary mb-3">一回払い · Premium 約 2.7 年分相当</div>
-        <a href="/jp/start/getting-started/03-plans-restore.html" class="btn btn-dark rounded-pill px-4 py-2 fw-semibold">
-          購入・復元の手順を見る →
-        </a>
+  <!-- 4. SECTION: 30-DAY FREE TRIAL & FOREVER LOCAL OWNERSHIP WITH BESPOKE VISUAL -->
+  <section id="trial" class="msp-sec msp-sec-white">
+    <div class="container">
+      <div class="row g-4 g-lg-5 align-items-center">
+        <div class="col-lg-6 order-lg-2">
+          <div class="msp-frame">
+            <img src="/assets/img/features/pricing_trial_ownership.jpg" alt="カード不要の30日間無料体験、終了後もローカル文書は永続閲覧" loading="lazy" />
+          </div>
+        </div>
+        <div class="col-lg-6 order-lg-1">
+          <span class="mq-pill-tag mb-2" style="background: #dcfce7; color: #166534;">NO LOCK-IN · RISK-FREE START</span>
+          <h2 class="fw-bold text-dark mb-2">カード不要の30日間無料体験、<br class="d-none d-md-inline" />終了後もローカル文書は永続閲覧</h2>
+          <p class="text-secondary mb-4">MarkSketch はあなたのドキュメントを独自クラウドに閉じ込めません。安心して30日間お試しください。</p>
+
+          <div class="d-flex flex-column gap-3">
+            
+            <div class="p-3 p-md-4 rounded-4 border" style="background: #fffbeb; border-color: #fde68a !important;">
+              <span class="mq-pill-tag mb-2" style="background: #fef3c7; color: #92400e;">30-DAY FULL PREMIUM TRIAL</span>
+              <h3 class="h6 fw-bold text-dark mb-1">インストール直後から30日間 Premium 全機能を無料体験</h3>
+              <p class="small text-secondary mb-0 lh-base">支払い情報の登録は不要です。板書、16:9スライド発表、PPTX/DOCX出力、MP4録画、BYOK AIまですべて制限なくお試しいただけます。30日経過後に自動課金されることは一切ありません。</p>
+            </div>
+            
+            <div class="p-3 p-md-4 rounded-4 border" style="background: #ecfdf5; border-color: #a7f3d0 !important;">
+              <span class="mq-pill-tag mb-2" style="background: #d1fae5; color: #065f46;">FOREVER LOCAL DATA OWNERSHIP</span>
+              <h3 class="h6 fw-bold text-dark mb-1">体験・契約終了後も .md / .mkink は永続無料で閲覧・出力</h3>
+              <p class="small text-secondary mb-0 lh-base">体験やサブスク終了後も無料閲覧モードへ安全に移行し、すべての <code>.md</code> 文書と <code>.mkink</code> 板書の閲覧および基本4種エクスポート（PDF・HTML・GitHub MD・結合 MD）がずっと無料で利用できます。</p>
+            </div>
+            
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- Store-by-Store Billing Clarity -->
-<section class="mq-soft-band py-5">
-  <div class="container">
-    <div class="text-center mb-4">
-      <span class="badge rounded-pill mb-2" style="background: #dbeafe; color: #1e40af;">ストア別の独立課金ポリシー</span>
-      <h2 class="fw-bold text-dark mb-2">プラットフォームストアごとの明快なライセンス</h2>
-      <p class="text-secondary mx-auto mb-0" style="max-width: 740px;">
-        <strong>Apple App Store・Microsoft Store・Google Play はそれぞれ独立した決済システム</strong>のため、
-        <strong>異なる OS ストア間で購入ライセンスは共有されません</strong>。
-        同じストア内であれば、1回の購入で同一アカウントの対応端末すべてに自動復元できます。
+  <!-- 5. SECTION: PLATFORM STORE BILLING (APPLE / MICROSOFT / GOOGLE) -->
+  <section id="app-stores" class="msp-sec msp-sec-slate">
+    <div class="container">
+      <div class="text-center mb-4">
+        <span class="mq-pill-tag mb-2" style="background: #fee2e2; color: #b91c1c;">PLATFORM STORE BILLING · ストア別独立課金</span>
+        <h2 class="fw-bold text-dark mb-2">プラットフォーム（ストア）別ライセンスのご案内</h2>
+        <p class="text-secondary mx-auto mb-0" style="max-width: 720px;">Apple App Store・Microsoft Store・Google Play は決済システムが独立しているため、異なる OS ストア間での購入共有はできません。同一ストアアカウント内では複数端末で共有されます。</p>
+      </div>
+
+      <div class="row g-4">
+        
+        <div class="col-md-4">
+          <div class="msp-store-card">
+            <div class="msp-store-thumb">
+              <img src="/assets/img/features/platform_01_mac.jpg" alt="Apple App Store" loading="lazy" />
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                <span class="fw-bold text-dark fs-5">Apple App Store</span>
+                <span class="badge rounded-pill" style="background: #0f172a; color: #ffffff;">Apple ユニバーサル購入</span>
+              </div>
+              <p class="small text-secondary mb-3 flex-grow-1 lh-base">同一 Apple Account の1回購入で <strong>Mac · iPad · iPhone の3機種すべて</strong>を統合利用できます。（Windows・Androidとは別購入）</p>
+              <div class="small text-muted border-top pt-2 d-flex align-items-center justify-content-between gap-2">
+                <span>StoreKit 2 · iCloud Drive</span>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4">
+          <div class="msp-store-card">
+            <div class="msp-store-thumb">
+              <img src="/assets/img/features/platform_02_windows.jpg" alt="Microsoft Store" loading="lazy" />
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                <span class="fw-bold text-dark fs-5">Microsoft Store</span>
+                <span class="badge rounded-pill" style="background: #2563eb; color: #ffffff;">Windows 配信中</span>
+              </div>
+              <p class="small text-secondary mb-3 flex-grow-1 lh-base">同一 Microsoft アカウントの購入で、すべての <strong>Windows 10/11 PC（x64 · ARM64）</strong>でネイティブ WinUI 3 アプリを利用できます。</p>
+              <div class="small text-muted border-top pt-2 d-flex align-items-center justify-content-between gap-2">
+                <span>MS Store · OneDrive 自動検出</span>
+                
+                <a href="https://apps.microsoft.com/detail/9NLJ1FL3M3QT" target="_blank" rel="noopener" class="fw-bold text-decoration-none text-primary text-nowrap">Store ↗</a>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4">
+          <div class="msp-store-card">
+            <div class="msp-store-thumb">
+              <img src="/assets/img/features/platform_04_android.jpg" alt="Google Play" loading="lazy" />
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                <span class="fw-bold text-dark fs-5">Google Play</span>
+                <span class="badge rounded-pill" style="background: #15803d; color: #ffffff;">Android 3フォームファクタ</span>
+              </div>
+              <p class="small text-secondary mb-3 flex-grow-1 lh-base">同一 Google アカウントの購入で <strong>Android スマホ・折りたたみ端末・14インチタブレット（DeX）</strong>全体で利用できます。</p>
+              <div class="small text-muted border-top pt-2 d-flex align-items-center justify-content-between gap-2">
+                <span>Play Billing · Google Drive</span>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+
+      <div class="mt-4 p-3 p-md-4 rounded-4 bg-white border d-flex flex-column flex-md-row align-items-start gap-3">
+        <div class="fw-bold text-nowrap" style="color: #b45309;">💡 ご確認ください</div>
+        <div class="small text-secondary lh-base">MarkSketch は独自の会員サーバーを持たず、各公式ストアの決済を直接使用します。異なる OS（例：Mac と Windows）を併用される場合は各ストアで個別購入が必要ですが、作成した <code>.md</code>・<code>.mkink</code> ファイルは iCloud・OneDrive・Google Drive・Git 経由で全プラットフォーム100%完全互換です。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SECTION: POLAR DIRECT PURCHASE & STANDALONE INSTALLERS (SEPARATE SECTION!) -->
+  <section id="polar-direct" class="msp-sec msp-sec-white">
+    <div class="container">
+      <div class="row g-4 g-lg-5 align-items-center mb-4 pb-2">
+        <div class="col-lg-5">
+          <div class="msp-frame">
+            <img src="/assets/img/features/pricing_polar_license.jpg" alt="ストア不要の直接インストール版 &amp;amp; Polar 買い切りライセンス" loading="lazy" />
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <span class="mq-pill-tag mb-2" style="background: #dbeafe; color: #1e40af;">POLAR DIRECT LICENSE · 直接ダウンロード永続版</span>
+          <h2 class="fw-bold text-dark mb-2">ストア不要の直接インストール版 &amp; Polar 買い切りライセンス</h2>
+          <p class="text-secondary mb-3" style="line-height: 1.65;">社内制限でアプリストアを利用できない環境や、サブスクリプションなしで Windows（.exe）・Apple 公証済み macOS（.dmg）の買い切り版（$79.99）を利用したい場合は、グローバル決済プラットフォーム Polar.sh から即時シリアルキーを取得できます。</p>
+          <div class="row g-2">
+            
+            <div class="col-sm-6">
+              <div class="p-3 rounded-3 border bg-light h-100">
+                <div class="fw-bold text-dark small mb-1">1. Polar.sh（グローバル MoR）安心決済</div>
+                <div class="small text-secondary">海外消費税・インボイス処理まで自動対応する安全な1回買い切り決済です。</div>
+              </div>
+            </div>
+            
+            <div class="col-sm-6">
+              <div class="p-3 rounded-3 border bg-light h-100">
+                <div class="fw-bold text-dark small mb-1">2. 決済直後にシリアルキーをメール送付</div>
+                <div class="small text-secondary">購入完了と同時に個人用永続キーが届き、アプリ右上のライセンスバッジに入力するだけで即時有効化されます。</div>
+              </div>
+            </div>
+            
+            <div class="col-sm-6">
+              <div class="p-3 rounded-3 border bg-light h-100">
+                <div class="fw-bold text-dark small mb-1">3. Windows .exe / Apple 公証 macOS .dmg</div>
+                <div class="small text-secondary">アプリストア版と100%同一の v1.1.1 Premium 全機能をストアログイン不要で利用できます。</div>
+              </div>
+            </div>
+            
+            <div class="col-sm-6">
+              <div class="p-3 rounded-3 border bg-light h-100">
+                <div class="fw-bold text-dark small mb-1">4. オフライン認証キー（MSK1）対応</div>
+                <div class="small text-secondary">ネットワークが制限された講義室や社内環境でもオフライン検証キーに対応します。</div>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+
+      
+
+
+
+
+
+
+
+
+<style>
+.mq-direct-box {
+  background: #ffffff;
+  border: 1px solid #dbe4f0;
+  border-radius: 20px;
+  padding: 2rem 2rem 1.85rem;
+  box-shadow: 0 12px 32px -20px rgba(15, 23, 42, 0.2);
+}
+@media (max-width: 767.98px) {
+  .mq-direct-box {
+    padding: 1.35rem 1.15rem;
+  }
+}
+.mq-os-group {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1.15rem 1.2rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.mq-os-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+.mq-os-group-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+.mq-direct-dl-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #0f172a !important;
+  text-decoration: none !important;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+.mq-direct-dl-btn:hover {
+  transform: translateY(-2px);
+  background: #eff6ff;
+  border-color: #2563eb;
+  box-shadow: 0 8px 18px -12px rgba(37, 99, 235, 0.45);
+  color: #0f172a !important;
+}
+.mq-direct-dl-file {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.74rem;
+  color: #64748b;
+  word-break: break-all;
+}
+.mq-polar-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.4rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #2563eb 0%, #4338ca 100%);
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none !important;
+  box-shadow: 0 10px 22px -10px rgba(37, 99, 235, 0.55);
+  transition: transform 0.16s ease, filter 0.16s ease;
+  white-space: nowrap;
+}
+.mq-polar-cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  color: #ffffff !important;
+}
+.mq-direct-step {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  height: 100%;
+  font-size: 0.83rem;
+  color: #475569;
+  line-height: 1.55;
+}
+.mq-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-right: 6px;
+}
+</style>
+
+<div id="direct-purchase" class="mq-direct-box" style="scroll-margin-top: 84px;">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+    <div style="max-width: 680px;">
+      <span class="mq-pill-tag mb-2" style="background: #eef2ff; color: #3730a3;">
+        DIRECT DOWNLOAD · ONE-TIME LIFETIME · v1.1.1
+      </span>
+      <h3 class="h4 fw-bold text-dark mb-1">
+        
+          Direct Standalone Installers &amp; Lifetime License
+        
+      </h3>
+      <p class="small text-secondary mb-0">
+        
+          Standalone edition with <strong>all Premium features</strong>—try free for 30 days, then unlock forever with a single <strong>$79.99 lifetime key</strong> (no subscription).
+        
       </p>
     </div>
 
-    <div class="row g-4">
-      <div class="col-md-4">
-        <div class="mq-info-card">
-          <div class="d-flex justify-content-between align-items-center mb-2">
-            <h5 class="fw-bold text-dark mb-0">Apple App Store</h5>
-            <span class="badge bg-dark">Apple 3機種統合</span>
-          </div>
-          <p class="small text-secondary mb-3" style="line-height: 1.65;">
-            同一 Apple Account での1回の購入により、<strong>macOS・iPadOS・iOS（Mac・iPad・iPhone）すべて</strong>で「購入を復元」から統合利用できます。
-          </p>
-          <div class="small text-muted border-top pt-2">macOS · iPad · iPhone · iCloud Drive</div>
-        </div>
-      </div>
-
-      <div class="col-md-4">
-        <div class="mq-info-card">
-          <div class="d-flex justify-content-between align-items-center mb-2">
-            <h5 class="fw-bold text-dark mb-0">Microsoft Store</h5>
-            <span class="badge bg-primary">Windows PC</span>
-          </div>
-          <p class="small text-secondary mb-3" style="line-height: 1.65;">
-            Microsoft Store での購入は、同一 Microsoft アカウントの <strong>Windows 10/11 PC（x64・ARM64）</strong>で利用できます（Apple / Google ストアとは別購入）。
-          </p>
-          <div class="small text-muted border-top pt-2">Windows 10/11 · OneDrive · ローカルフォルダ</div>
-        </div>
-      </div>
-
-      <div class="col-md-4">
-        <div class="mq-info-card">
-          <div class="d-flex justify-content-between align-items-center mb-2">
-            <h5 class="fw-bold text-dark mb-0">Google Play</h5>
-            <span class="badge bg-success">Android 3フォームファクター</span>
-          </div>
-          <p class="small text-secondary mb-3" style="line-height: 1.65;">
-            Google Play での購入は、同一 Google アカウントの <strong>Android スマホ・折りたたみ・14インチタブレット（DeX）</strong>で利用できます（Apple / Microsoft ストアとは別購入）。
-          </p>
-          <div class="small text-muted border-top pt-2">Android スマホ · 折りたたみ · タブレット</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="alert alert-light border mt-4 mb-0 small text-secondary">
-      <strong>OS をまたいだ 100% ファイル互換：</strong> 複数 OS でご利用になる場合も、すべての <code>.md</code> 原文と <code>.mkink</code> 板書ファイルは iCloud Drive・OneDrive・Google Drive・Git 経由で完全に同じ形式で同期できます。
+    <div>
+      
+        <a href="https://buy.polar.sh/polar_cl_lwf3SoOrVx4tmietsM6ivzFrf6Nyl6mIk7lSB18kvFl" target="_blank" rel="noopener" class="mq-polar-cta">
+          🔑 Buy Lifetime Key via Polar ($79.99) ↗
+        </a>
+      
     </div>
   </div>
-</section>
 
-<section class="container py-5">
-  <div class="row g-4 mb-5">
+  <!-- OS별 2컬럼 그룹화: 좌측 Windows(.exe) / 우측 macOS(.dmg) -->
+  <div class="row g-3 mb-4">
+    <!-- Windows Standalone -->
     <div class="col-lg-6">
-      <div class="mq-info-card" style="background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%); border-color: #bbf7d0;">
-        <span class="badge rounded-pill mb-2" style="background: #dcfce7; color: #166534;">ロックインゼロ保証</span>
-        <h4 class="fw-bold text-dark mb-2">体験や購読が終わっても、ローカル文書は永久に自由</h4>
-        <p class="small text-secondary mb-0" style="line-height: 1.7;">
-          すべての文書はローカルの純粋な <code>.md</code> テキストと JSON 形式の <code>.mkink</code> として保存されます。
-          無料期間やサブスクリプション終了後も <strong>無料閲覧モード</strong> で引き続き閲覧でき、<strong>4種の基本エクスポート（結合 MD・GitHub MD・単体 HTML・文書 PDF）</strong>を永久無料でご利用いただけます。
-        </p>
+      <div class="mq-os-group">
+        <div class="mq-os-group-head">
+          <span class="mq-os-group-title">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <rect x="2" y="2" width="9.3" height="9.3" rx="1.2" fill="#F25022" />
+              <rect x="12.7" y="2" width="9.3" height="9.3" rx="1.2" fill="#7FBA00" />
+              <rect x="2" y="12.7" width="9.3" height="9.3" rx="1.2" fill="#00A4EF" />
+              <rect x="12.7" y="12.7" width="9.3" height="9.3" rx="1.2" fill="#FFB900" />
+            </svg>
+            Windows 10 / 11 (.exe)
+          </span>
+          <span class="badge rounded-pill text-bg-light border text-secondary">v1.1.1</span>
+        </div>
+
+        <div class="d-flex flex-column gap-2 flex-grow-1">
+          <a href="/downloads/windows/MarkSketch_Setup_1.1.1_x64.exe" download="MarkSketch_Setup_1.1.1_x64.exe" class="mq-direct-dl-btn">
+            <div class="min-w-0">
+              <div class="fw-bold text-dark" style="font-size: 0.9rem;">
+                Windows x64 Installer
+                <span class="fw-normal text-secondary small">· Intel / AMD</span>
+              </div>
+              <div class="mq-direct-dl-file">MarkSketch_Setup_1.1.1_x64.exe</div>
+            </div>
+            <span class="badge text-bg-dark rounded-pill flex-shrink-0">↓ 51.6 MB</span>
+          </a>
+
+          <a href="/downloads/windows/MarkSketch_Setup_1.1.1_ARM64.exe" download="MarkSketch_Setup_1.1.1_ARM64.exe" class="mq-direct-dl-btn">
+            <div class="min-w-0">
+              <div class="fw-bold text-dark" style="font-size: 0.9rem;">
+                Windows ARM64 Installer
+                <span class="fw-normal text-secondary small">· Surface / Snapdragon</span>
+              </div>
+              <div class="mq-direct-dl-file">MarkSketch_Setup_1.1.1_ARM64.exe</div>
+            </div>
+            <span class="badge text-bg-secondary rounded-pill flex-shrink-0">↓ 47.4 MB</span>
+          </a>
+        </div>
+
+        
+        <div class="mt-3 pt-2 border-top d-flex align-items-center justify-content-between small">
+          <span class="text-secondary">
+            Prefer automatic updates &amp; plans?
+          </span>
+          <a href="https://apps.microsoft.com/detail/9NLJ1FL3M3QT" target="_blank" rel="noopener" class="fw-semibold text-decoration-none">
+            Install from Microsoft Store ↗
+          </a>
+        </div>
+        
       </div>
     </div>
+
+    <!-- macOS Standalone -->
     <div class="col-lg-6">
-      <div class="mq-info-card">
-        <span class="badge rounded-pill mb-2" style="background: #fef3c7; color: #92400e;">FAQ</span>
-        <h4 class="fw-bold text-dark mb-3">料金に関するよくある質問</h4>
-        <div class="small text-secondary" style="line-height: 1.65;">
-          <p class="mb-2"><strong>30日後に自動で課金されますか？</strong><br />いいえ。体験開始時にカード登録は不要で、期間終了後も自動課金は一切発生しません。</p>
-          <p class="mb-2"><strong>Basic から Pro・Premium・買い切りへ後から変更できますか？</strong><br />はい。各公式ストアの購読管理からいつでもアップグレードできます。</p>
-          <p class="mb-0"><strong>BYOK AI の利用に MarkSketch への追加トークン料金はかかりますか？</strong><br />かかりません。ご自身の Gemini / OpenAI API キー、または無料のローカル Ollama に直接接続します。</p>
+      <div class="mq-os-group">
+        <div class="mq-os-group-head">
+          <span class="mq-os-group-title">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="#0f172a" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.95 1.07.08 2.17-.54 2.83-1.33z" />
+            </svg>
+            macOS 14+ (.dmg)
+          </span>
+          <span class="badge rounded-pill" style="background: #dcfce7; color: #166534;">
+            Apple Notarized
+          </span>
+        </div>
+
+        <div class="d-flex flex-column gap-2 flex-grow-1">
+          <a href="/downloads/macos/MarkSketch-1.1.1-Standalone-arm64.dmg" download="MarkSketch-1.1.1-Standalone-arm64.dmg" class="mq-direct-dl-btn">
+            <div class="min-w-0">
+              <div class="fw-bold text-dark" style="font-size: 0.9rem;">
+                Apple Silicon (.dmg)
+                <span class="fw-normal text-secondary small">· M1 · M2 · M3 · M4</span>
+              </div>
+              <div class="mq-direct-dl-file">MarkSketch-1.1.1-Standalone-arm64.dmg</div>
+            </div>
+            <span class="badge text-bg-dark rounded-pill flex-shrink-0">↓ 7.8 MB</span>
+          </a>
+
+          <a href="/downloads/macos/MarkSketch-1.1.1-Standalone-x86_64.dmg" download="MarkSketch-1.1.1-Standalone-x86_64.dmg" class="mq-direct-dl-btn">
+            <div class="min-w-0">
+              <div class="fw-bold text-dark" style="font-size: 0.9rem;">
+                Intel Mac (.dmg)
+                <span class="fw-normal text-secondary small">· x86_64</span>
+              </div>
+              <div class="mq-direct-dl-file">MarkSketch-1.1.1-Standalone-x86_64.dmg</div>
+            </div>
+            <span class="badge text-bg-secondary rounded-pill flex-shrink-0">↓ 8.2 MB</span>
+          </a>
+        </div>
+
+        <div class="mt-3 pt-2 border-top d-flex align-items-center justify-content-between small">
+          <span class="text-secondary">
+            Open .dmg and drag MarkSketch to Applications
+          </span>
+          <span class="text-muted">v1.1.1</span>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="text-center">
-    <a href="/jp/support.html" class="btn btn-outline-secondary rounded-pill px-4 me-2">サポートセンター・FAQ</a>
-    <a href="/jp/terms.html" class="btn btn-outline-secondary rounded-pill px-4 me-2">利用規約</a>
-    <a href="/jp/privacy.html" class="btn btn-outline-secondary rounded-pill px-4">プライバシーポリシー</a>
+  <!-- 3단계 간결 가이드 -->
+  <div class="row g-2">
+    <div class="col-md-4">
+      <div class="mq-direct-step">
+        <div class="fw-bold text-dark mb-1">
+          <span class="mq-step-num">1</span>Install &amp; 30-Day Free Trial
+        </div>
+        
+          Install via <code>.exe</code> or <code>.dmg</code> and start a 30-day full-featured trial—no card required.
+        
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="mq-direct-step">
+        <div class="fw-bold text-dark mb-1">
+          <span class="mq-step-num">2</span>One-Time Purchase ($79.99)
+        </div>
+        
+          Pay once via <strong>Polar.sh</strong> (tax/VAT included) and receive your lifetime license key instantly by email.
+        
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="mq-direct-step">
+        <div class="fw-bold text-dark mb-1">
+          <span class="mq-step-num">3</span>Enter Key → Unlocked Forever
+        </div>
+        
+          Paste your key (or offline <code>MSK1-...</code> key) in the app license badge to unlock permanently.
+        
+      </div>
+    </div>
   </div>
-</section>
+</div>
+
+    </div>
+  </section>
+
+  <!-- 7. SECTION: TRANSPARENT BILLING POLICY & LEGAL SUPPORT -->
+  <section id="policy" class="msp-sec msp-sec-slate">
+    <div class="container">
+      <div class="text-center mb-4">
+        <span class="mq-pill-tag mb-2" style="background: #ffffff; color: #334155; border: 1px solid #cbd5e1;">TRANSPARENT BILLING POLICY</span>
+        <h2 class="fw-bold text-dark mb-2">わかりやすい課金・自動更新・解約および返金ポリシー</h2>
+        <p class="text-secondary mx-auto mb-0" style="max-width: 680px;">無料体験から年間プラン、買い切り永続版、アップグレード・返金ルールまで明確にご案内します。</p>
+      </div>
+
+      <div class="row g-3 g-md-4 mb-4">
+        
+        <div class="col-md-6">
+          <div class="msp-policy-card">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+              <div class="d-flex align-items-center gap-2">
+                <span class="msp-policy-icon" style="background: #dcfce7; color: #166534;">🛡️</span>
+                <h3 class="h6 fw-bold text-dark mb-0">自動課金なしの30日間無料体験</h3>
+              </div>
+              <span class="badge rounded-pill" style="background: #dcfce7; color: #166534; font-weight: 700;">自動課金 0%</span>
+            </div>
+            <p class="small text-secondary mb-0 lh-base">開始時にカード情報は不要です。30日終了後に自動請求されることはなく、無料閲覧モードへ安全に移行します。</p>
+          </div>
+        </div>
+        
+        <div class="col-md-6">
+          <div class="msp-policy-card">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+              <div class="d-flex align-items-center gap-2">
+                <span class="msp-policy-icon" style="background: #e0e7ff; color: #3730a3;">🔄</span>
+                <h3 class="h6 fw-bold text-dark mb-0">年間サブスクの自動更新と簡単解約</h3>
+              </div>
+              <span class="badge rounded-pill" style="background: #e0e7ff; color: #3730a3; font-weight: 700;">24時間前まで解約可</span>
+            </div>
+            <p class="small text-secondary mb-0 lh-base">Basic・Pro・Premium の年間プランは各ストアアカウントに請求され、期限終了の<strong>24時間前まで</strong>いつでも解約できます。</p>
+          </div>
+        </div>
+        
+        <div class="col-md-6">
+          <div class="msp-policy-card">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+              <div class="d-flex align-items-center gap-2">
+                <span class="msp-policy-icon" style="background: #fef3c7; color: #b45309;">👑</span>
+                <h3 class="h6 fw-bold text-dark mb-0">永続ライセンス（自動更新なし）</h3>
+              </div>
+              <span class="badge rounded-pill" style="background: #fef3c7; color: #b45309; font-weight: 700;">1回買い切り永続</span>
+            </div>
+            <p class="small text-secondary mb-0 lh-base">App Store 永続版（<code>com.marksketch.premium.lifetime</code>）および Polar スタンドアロン版（$79.99）は自動更新のない1回買い切りです。</p>
+          </div>
+        </div>
+        
+        <div class="col-md-6">
+          <div class="msp-policy-card">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+              <div class="d-flex align-items-center gap-2">
+                <span class="msp-policy-icon" style="background: #e0f2fe; color: #0369a1;">⚖️</span>
+                <h3 class="h6 fw-bold text-dark mb-0">アップグレードと返金について</h3>
+              </div>
+              <span class="badge rounded-pill" style="background: #e0f2fe; color: #0369a1; font-weight: 700;">残期間精算・公式返金</span>
+            </div>
+            <p class="small text-secondary mb-0 lh-base">同一ストア内での上位プラン変更は残期間が自動精算され、返金は Apple・Microsoft・Google・Polar の各公式規定に従います。</p>
+          </div>
+        </div>
+        
+      </div>
+
+      <div class="msp-legal-bar">
+        <div class="row g-3 align-items-center">
+          <div class="col-lg-6">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+              <h3 class="h6 fw-bold text-dark mb-0">法務情報・サポート</h3>
+              <a href="mailto:support@jiny.app" class="badge rounded-pill text-decoration-none" style="background: #eef2ff; color: #3730a3; font-weight: 700;">✉ support@jiny.app</a>
+            </div>
+            <p class="small text-muted mb-0">表示価格は米ドル（USD）基準で、決済時に各ストア・Polar の為替レートにて現地通貨で正確に請求されます。</p>
+          </div>
+          <div class="col-lg-6">
+            <div class="row g-2">
+              
+              <div class="col-6">
+                <a href="/jp/support.html" class="btn btn-sm w-100 rounded-pill py-2 fw-semibold btn-dark">サポートセンター</a>
+              </div>
+              
+              <div class="col-6">
+                <a href="/jp/start/getting-started/03-plans-restore.html" class="btn btn-sm w-100 rounded-pill py-2 fw-semibold btn-outline-secondary">購入復元ガイド</a>
+              </div>
+              
+              <div class="col-6">
+                <a href="/jp/terms.html" class="btn btn-sm w-100 rounded-pill py-2 fw-semibold btn-outline-secondary">利用規約</a>
+              </div>
+              
+              <div class="col-6">
+                <a href="/jp/privacy.html" class="btn btn-sm w-100 rounded-pill py-2 fw-semibold btn-outline-secondary">プライバシーポリシー</a>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. SECTION: FAQ (PURE WHITE FOR CLEAN CONTRAST WITH GRAY FOOTER) -->
+  <section id="faq" class="msp-sec msp-sec-white pb-2">
+    <div class="container" style="max-width: 860px;">
+      <div class="text-center mb-4">
+        <span class="mq-pill-tag mb-2" style="background: #fef3c7; color: #b45309;">FAQ</span>
+        <h2 class="fw-bold text-dark mb-2">よくある質問</h2>
+      </div>
+      
+      <details class="msp-faq-item" open="">
+        <summary>30日間の無料体験後、自動的に課金されますか？</summary>
+        <div class="msp-faq-body"><strong>一切課金されません。</strong> 開始時に支払い情報の登録は不要で、30日間 Premium 全機能を自由にお試しいただけます。継続して編集・発表・録画を使いたい場合のみご希望のプランをお選びください。</div>
+      </details>
+      
+      <details class="msp-faq-item">
+        <summary>Basic から始めて後から Pro・Premium・永続版へ変更できますか？</summary>
+        <div class="msp-faq-body"><strong>はい、いつでもアップグレードできます。</strong> 同一ストア内でのプラン変更は残期間が自動精算されます。永続版（$79.99）へ切り替えた後は、ストア設定から旧年間サブスクを解約してください。</div>
+      </details>
+      
+      <details class="msp-faq-item">
+        <summary>1回の購入で Apple・Windows・Android すべて使えますか？</summary>
+        <div class="msp-faq-body"><strong>いいえ、異なる OS ストア間では決済が共有されません。</strong> Apple App Store は Mac・iPad・iPhone 統合、Microsoft Store は Windows 10/11 PC 統合、Google Play は Android 全フォームファクタ統合となります。</div>
+      </details>
+      
+      <details class="msp-faq-item">
+        <summary>ストア版と Polar 直接ダウンロード版に機能差はありますか？</summary>
+        <div class="msp-faq-body"><strong>機能は100%同じです。</strong> ストア版は自動アップデートと年間プラン／買い切りの両方に対応し、直接ダウンロード版（Windows <code>.exe</code> / macOS <code>.dmg</code>）はサブスクなしの30日体験＋Polar買い切り（$79.99）専用パッケージです。</div>
+      </details>
+      
+      <details class="msp-faq-item">
+        <summary>BYOK AI に追加の月額料金はかかりますか？</summary>
+        <div class="msp-faq-body">MarkSketch への AI 中継手数料は<strong>0円</strong>です。ご自身の Gemini / OpenAI API キー、または無料のローカル Ollama / LM Studio を直接接続してご利用いただけます。</div>
+      </details>
+      
+    </div>
+  </section>
+</div>
+
 
 </div>
 
@@ -968,190 +1820,268 @@
 
 
 
-<footer class="border-top mt-5 pt-5 pb-4 bg-light text-secondary">
+
+
+
+
+
+
+
+
+<style>
+  .mq-footer {
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    color: #64748b;
+  }
+  .mq-footer-heading {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #0f172a;
+    margin-bottom: 0.85rem;
+  }
+  .mq-footer-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.84rem;
+    transition: color 0.14s ease;
+  }
+  .mq-footer-link:hover {
+    color: #2563eb;
+  }
+  .mq-footer-stores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 0.9rem;
+  }
+  .mq-footer-store-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 11px;
+    border-radius: 10px;
+    background: #0f172a;
+    color: #f8fafc !important;
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    border: 1px solid rgba(15, 23, 42, 0.18);
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .mq-footer-store-btn:hover {
+    transform: translateY(-1px);
+    background: #1e293b;
+    border-color: #2563eb;
+    color: #ffffff !important;
+  }
+  .mq-footer-store-btn.is-live {
+    background: linear-gradient(135deg, #0f172a 0%, #172554 100%);
+    border-color: rgba(56, 189, 248, 0.55);
+  }
+  .mq-footer-live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #4ade80;
+    display: inline-block;
+  }
+  .mq-footer-mail {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #334155;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    padding: 4px 12px;
+    text-decoration: none;
+    transition: border-color 0.14s ease, color 0.14s ease;
+  }
+  .mq-footer-mail:hover {
+    border-color: #2563eb;
+    color: #2563eb;
+  }
+  .mq-footer-bottom {
+    border-top: 1px solid #e2e8f0;
+    font-size: 0.79rem;
+  }
+  .mq-footer-gray-logo {
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    filter: grayscale(100%) contrast(0.95);
+    opacity: 0.55;
+    transition: opacity 0.2s ease, filter 0.2s ease;
+  }
+  .mq-footer-gray-brand:hover .mq-footer-gray-logo {
+    filter: grayscale(0%);
+    opacity: 0.95;
+  }
+</style>
+
+<footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 mb-4">
-      <div class="col-lg-5">
-        <div class="d-flex align-items-center mb-3">
-          <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="32" height="32" class="me-2" style="border-radius: 7px;">
+    <div class="row g-4 pb-4 align-items-start">
+      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
+      <div class="col-lg-4">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
+          <span class="badge rounded-pill text-bg-light border text-secondary" style="font-size: 0.7rem;">v1.1.1</span>
         </div>
-        <p class="small text-secondary mb-3 pe-lg-4 lh-base">
-          独自のクラウドDBに縛られず、ローカルの純粋な .md フォルダをそのまま管理できる5大プラットフォーム対応の純粋ネイティブMarkdownアプリ（macOS・Windows・iPad・iPhone・Android）。30日間の全機能無料体験後、Basic($9.99/年)・Pro($19.99/年)・Premium($29.99/年)または買い切り($79.99)から選べます。
+        <p class="small text-secondary mb-3 pe-lg-3" style="line-height: 1.58;">
+          ローカル .md 執筆から板書・16:9 発表・チャート・Git・書き出しまで完結する 5 プラットフォーム純粋ネイティブアプリ。
         </p>
-        <div class="d-flex flex-wrap gap-2 mb-3">
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#LocalFirst</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#MarkSketch</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#macOS_Windows</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#iPad_iPhone</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Android</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Markdown2</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#講義板書</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#内蔵Git</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#BYOK_AI</span>
-          
+
+        <!-- Apple / Microsoft / Google 스토어 콤팩트 로고 버튼 -->
+        <div class="mq-footer-stores">
+          <a href="https://apps.microsoft.com/detail/9NLJ1FL3M3QT" target="_blank" rel="noopener" class="mq-footer-store-btn is-live" aria-label="Microsoft Store">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <rect x="2" y="2" width="9.3" height="9.3" rx="1.2" fill="#F25022"/>
+              <rect x="12.7" y="2" width="9.3" height="9.3" rx="1.2" fill="#7FBA00"/>
+              <rect x="2" y="12.7" width="9.3" height="9.3" rx="1.2" fill="#00A4EF"/>
+              <rect x="12.7" y="12.7" width="9.3" height="9.3" rx="1.2" fill="#FFB900"/>
+            </svg>
+            <span>Microsoft</span>
+            <span class="mq-footer-live-dot" aria-hidden="true"></span>
+          </a>
+
+          <a href="/jp/start/getting-started/01-install.html#install-apple" class="mq-footer-store-btn " aria-label="Apple App Store">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="#ffffff" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.95 1.07.08 2.17-.54 2.83-1.33z"/>
+            </svg>
+            <span>App Store</span>
+          </a>
+
+          <a href="/jp/start/getting-started/01-install.html#install-android" class="mq-footer-store-btn " aria-label="Google Play">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <path d="M3.61 1.814L13.793 12 3.61 22.186a1.5 1.5 0 0 1-.61-1.21V3.024c0-.5.245-.942.61-1.21z" fill="#00D2FF"/>
+              <path d="M17.217 8.576L13.793 12l3.424 3.424 3.87-2.203c.727-.414.727-1.464 0-1.878l-3.87-2.767z" fill="#FFD400"/>
+              <path d="M3.61 1.814c.385-.276.9-.31 1.356-.05l12.25 6.812L13.793 12 3.61 1.814z" fill="#00F076"/>
+              <path d="M13.793 12l3.424 3.424-12.25 6.812a1.33 1.33 0 0 1-1.356-.05L13.793 12z" fill="#FF3A44"/>
+            </svg>
+            <span>Google Play</span>
+          </a>
         </div>
+
+        <a href="mailto:support@jiny.app" class="mq-footer-mail">
+          <i class="bi bi-envelope"></i>
+          <span>support@jiny.app</span>
+        </a>
       </div>
 
-      <div class="col-6 col-lg-3">
-        <h6 class="fw-bold text-dark mb-3">ユーザーマニュアル</h6>
-        <ul class="list-unstyled small mb-0">
+      <!-- 2열: 제품 -->
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="mq-footer-heading">製品</div>
+        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
           
-          <li class="mb-2">
-            <a href="/jp/feature.html" class="text-secondary text-decoration-none">
-              ✨ 主な特徴・機能紹介
-            </a>
+          <li>
+            <a href="/jp/feature.html" class="mq-footer-link">主な機能</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/jp/changelog.html" class="text-secondary text-decoration-none">
-              📜 バージョン履歴・リリースノート (v1.1.0)
-            </a>
+          <li>
+            <a href="/jp/pricing.html" class="mq-footer-link">料金プラン</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/jp/start/" class="text-secondary text-decoration-none">
-              ユーザーマニュアル（導入・編集・応用）
-            </a>
+          <li>
+            <a href="/jp/download.html" class="mq-footer-link">ダウンロード</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/jp/syntax/" class="text-secondary text-decoration-none">
-              Markdown 記法（標準・Markdown2）
-            </a>
+          <li>
+            <a href="/jp/start/getting-started/01-install.html" class="mq-footer-link">インストールガイド</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/jp/annotation/" class="text-secondary text-decoration-none">
-              板書・スライド発表・MP4録画
-            </a>
-          </li>
-          
-          <li class="mb-2">
-            <a href="/jp/git/" class="text-secondary text-decoration-none">
-              内蔵 Git バージョン管理
-            </a>
-          </li>
-          
-          <li class="mb-2">
-            <a href="/jp/ai/" class="text-secondary text-decoration-none">
-              BYOK AI 執筆・画像スタジオ
-            </a>
+          <li>
+            <a href="/jp/changelog.html" class="mq-footer-link">更新履歴 (v1.1.1)</a>
           </li>
           
         </ul>
       </div>
 
-      <div class="col-6 col-lg-4">
-        <h6 class="fw-bold text-dark mb-3">主要ドキュメント・リソース</h6>
-        <ul class="list-unstyled small mb-0">
+      <!-- 3열: 매뉴얼 -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="mq-footer-heading">ドキュメント</div>
+        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
           
-          <li class="mb-2">
-            <a href="/jp/start/getting-started/02-layout.html"
+          <li>
+            <a href="/jp/start/"
                
-               class="text-secondary text-decoration-none">
-              メニュー構造と6つの画面エリア
-            </a>
+               class="mq-footer-link">ユーザーマニュアル</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/jp/syntax/standard/"
+          <li>
+            <a href="/jp/syntax/"
                
-               class="text-secondary text-decoration-none">
-              ① 標準 Markdown 記法
-            </a>
+               class="mq-footer-link">標準・拡張記法</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/jp/syntax/extended/"
+          <li>
+            <a href="/jp/syntax/extended/07-charts-collapse.html"
                
-               class="text-secondary text-decoration-none">
-              ② 拡張 Markdown2 記法
-            </a>
+               class="mq-footer-link">8種チャート・折りたたみ</a>
           </li>
           
-          <li class="mb-2">
+          <li>
             <a href="/jp/start/export/01-export-formats.html"
                
-               class="text-secondary text-decoration-none">
-              5種類のエクスポート（PDF・HTML・MD）
-            </a>
+               class="mq-footer-link">7種文書書き出し (PPTX·DOCX)</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/jp/start/productivity/03-settings-shortcuts.html"
+          <li>
+            <a href="/jp/start/workspace/01-workspace-explorer.html"
                
-               class="text-secondary text-decoration-none">
-              環境設定・8言語対応・ショートカット
-            </a>
+               class="mq-footer-link">ワークスペース管理</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/jp/pricing.html"
-               
-               class="text-secondary text-decoration-none">
-              料金・プラン（30日無料・$9.99/年〜）
-            </a>
+        </ul>
+      </div>
+
+      <!-- 4열: 특화 기능 · 지원 -->
+      <div class="col-12 col-md-4 col-lg-3">
+        <div class="mq-footer-heading">特化機能・サポート</div>
+        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+          
+          <li>
+            <a href="/jp/annotation/" class="mq-footer-link">板書・スライド・MP4</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/jp/support.html"
-               
-               class="text-secondary text-decoration-none">
-              サポートセンター（FAQ・お問い合わせ）
-            </a>
+          <li>
+            <a href="/jp/git/" class="mq-footer-link">内蔵 Git 管理</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/jp/start/getting-started/03-plans-restore.html"
-               
-               class="text-secondary text-decoration-none">
-              無料体験・プランと購入の復元
-            </a>
+          <li>
+            <a href="/jp/ai/" class="mq-footer-link">BYOK AI スタジオ</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/jp/terms.html"
-               
-               class="text-secondary text-decoration-none">
-              利用規約（Terms of Use）
-            </a>
+          <li>
+            <a href="/jp/support.html" class="mq-footer-link">サポート・FAQ</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/jp/privacy.html"
-               
-               class="text-secondary text-decoration-none">
-              プライバシーポリシー（Privacy Policy）
-            </a>
+          <li>
+            <a href="/jp/privacy.html" class="mq-footer-link">利用規約・プライバシー</a>
           </li>
           
         </ul>
       </div>
     </div>
 
-    <hr class="my-3 text-muted">
-    <div class="row align-items-center small">
-      <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
-        <p class="mb-0 text-secondary">
-          Copyright &copy; 2026 <strong>JinyDev</strong>. All Rights Reserved.
-        </p>
+    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+        <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
+        <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. All Rights Reserved.</span>
+        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
       </div>
-      <div class="col-md-6 text-center text-md-end">
-        <a href="mailto:support@jiny.app" class="text-decoration-none text-secondary me-3"><i class="bi bi-envelope me-1"></i>support@jiny.app</a>
-        <a href="/jp/support.html" class="text-decoration-none text-secondary me-3">サポート</a>
-        <a href="/jp/terms.html" class="text-decoration-none text-secondary me-3">利用規約</a>
-        <a href="/jp/privacy.html" class="text-decoration-none text-secondary me-3">プライバシーポリシー</a>
-        <a href="#" class="text-decoration-none text-secondary" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+      <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
+        <a href="/jp/support.html" class="mq-footer-link" style="font-size: 0.79rem;">サポート</a>
+        <a href="/jp/terms.html" class="mq-footer-link" style="font-size: 0.79rem;">利用規約</a>
+        <a href="/jp/privacy.html" class="mq-footer-link" style="font-size: 0.79rem;">プライバシーポリシー</a>
+        <a href="#" class="mq-footer-link" style="font-size: 0.79rem;" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
           トップへ戻る ↑
         </a>
       </div>

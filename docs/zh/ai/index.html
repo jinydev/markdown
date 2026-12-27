@@ -719,7 +719,8 @@
   <div class="w-100 pb-5">
   
 <style>
-.ms-a-hero { background: linear-gradient(135deg, #0b1024 0%, #1a1540 50%, #28286b 100%); color: #f8fafc; padding: 4.5rem 1.5rem 4rem; position: relative; overflow: hidden; }
+.ms-a-hero { background: linear-gradient(135deg, #0b1024 0%, #1a1540 50%, #28286b 100%); color: #f8fafc; padding: 4.5rem 1.5rem 4rem; position: relative; overflow: hidden; word-break: keep-all; }
+.ms-a-band-w, .ms-a-band-l { word-break: keep-all; overflow-wrap: break-word; }
 .ms-a-hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 82% 20%, rgba(167, 139, 250, 0.22) 0%, transparent 44%), radial-gradient(circle at 16% 84%, rgba(251, 191, 36, 0.14) 0%, transparent 44%); pointer-events: none; }
 .ms-a-hero .container { position: relative; z-index: 1; }
 .ms-a-kicker { display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(167, 139, 250, 0.16); border: 1px solid rgba(196, 181, 253, 0.45); color: #ddd6fe; padding: 0.35rem 1rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.03em; }
@@ -736,6 +737,9 @@
 .ms-a-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 1.1rem; padding: 1.4rem; height: 100%; box-shadow: 0 10px 24px -18px rgba(15, 23, 42, 0.14); }
 .ms-a-stat { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 1rem; padding: 1rem 1.2rem; height: 100%; }
 .ms-a-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 999px; background: #6d28d9; color: #ffffff; font-size: 0.8rem; font-weight: 800; flex-shrink: 0; }
+.ms-a-chip { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.85rem; border-radius: 999px; background: #ffffff; border: 1px solid #ddd6fe; color: #4c1d95; font-size: 0.82rem; font-weight: 700; }
+.ms-a-cmp-old { background: #fff7f7; border: 1px solid #fecaca; border-radius: 1.15rem; padding: 1.6rem; height: 100%; }
+.ms-a-cmp-new { background: #f5f3ff; border: 1.5px solid #a78bfa; border-radius: 1.15rem; padding: 1.6rem; height: 100%; }
 </style>
 
 <!-- 1. HERO -->
@@ -945,8 +949,240 @@
   </div>
 </section>
 
-<!-- 5. MANUAL CHAPTERS -->
+<!-- 5. NEW: BYOK CLOUD + 100% PRIVATE LOCAL OLLAMA ARCHITECTURE -->
+
 <section class="ms-a-band-l">
+  <div class="container">
+    <div class="row align-items-center g-5 flex-lg-row-reverse">
+      <div class="col-lg-6">
+        <span class="ms-a-eyebrow" style="background: #ede9fe; color: #5b21b6;">BYOK CLOUD + 100% OFFLINE LOCAL LLM ARCHITECTURE</span>
+        <h2 class="fw-bold text-dark mb-3" style="font-size: clamp(1.6rem, 2.9vw, 2.25rem);">一键切换直连云端大模型与 100% 离线隐私本地 LLM</h2>
+        <p class="text-secondary mb-4" style="line-height: 1.74;">MarkSketch 绝不经过任何中转代理服务器。需要前沿推理时直连自己的 Gemini / OpenAI 密钥，处理机密文档或零成本离线写作时瞬间切换至本地 Ollama / LM Studio。</p>
+        <div class="row g-3 mb-4">
+          
+          <div class="col-sm-6">
+            <div class="ms-a-card p-3">
+              <div class="fw-bold text-dark small mb-1">🔑 零加价直连 BYOK 架构</div>
+              <p class="small text-secondary mb-0">由本机直接连接 Google 或 OpenAI，无需向 MarkSketch 支付任何额外 AI 月费。</p>
+            </div>
+          </div>
+          
+          <div class="col-sm-6">
+            <div class="ms-a-card p-3">
+              <div class="fw-bold text-dark small mb-1">🖥️ 100% 离线本地 Ollama / LM Studio</div>
+              <p class="small text-secondary mb-0">敏感技术规范或无网环境下数据 0 字节外传，免费畅享本地大模型协作。</p>
+            </div>
+          </div>
+          
+          <div class="col-sm-6">
+            <div class="ms-a-card p-3">
+              <div class="fw-bold text-dark small mb-1">🎭 5 种专家角色与多文件 .md 引用</div>
+              <p class="small text-secondary mb-0">自由切换编辑、代码评审、讲师与翻译角色，并附加多份参考 .md 上下文。</p>
+            </div>
+          </div>
+          
+          <div class="col-sm-6">
+            <div class="ms-a-card p-3">
+              <div class="fw-bold text-dark small mb-1">✅ 逐行 Confirm Diff 安全审批</div>
+              <p class="small text-secondary mb-0">替换或追加前逐行预览增删差异，确保您的文字主权 100% 掌握在手中。</p>
+            </div>
+          </div>
+          
+        </div>
+        <a href="/zh/start/ai/01-api-keys-security.html" class="btn btn-dark rounded-pill px-4 fw-semibold">查看 API 密钥与本地 Ollama 配置指南 →</a>
+      </div>
+      <div class="col-lg-6">
+        <div class="ms-a-frame" style="background: #ffffff;">
+          <img src="/assets/img/ai/promo_ai_byok_ollama.jpg" alt="一键切换直连云端大模型与 100% 离线隐私本地 LLM" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. DEEP DIVE: 5 EXPERT PERSONAS & 9 ONE-CLICK QUICK PROMPTS -->
+
+<section class="ms-a-band-w">
+  <div class="container">
+    <div class="text-center mb-4">
+      <span class="ms-a-eyebrow" style="background: #f3e8ff; color: #6d28d9;">5 EXPERT PERSONAS · 9 QUICK PROMPTS · MULTI-FILE CONTEXT</span>
+      <h2 class="fw-bold text-dark mb-2" style="font-size: clamp(1.6rem, 2.9vw, 2.25rem);">Stop Repeating Long Prompts — 5 Expert Roles &amp; 9 One-Click Actions</h2>
+      <p class="text-secondary mx-auto mb-0" style="max-width: 760px; line-height: 1.7;">Pick a tuned specialist persona, attach extra .md glossaries or specs via + Reference, and trigger instant editorial actions on any selected paragraph or entire document.</p>
+    </div>
+
+    <div class="row g-3 mb-4">
+      
+      <div class="col-md-6 col-lg-4">
+        <div class="ms-a-card p-3 p-md-4">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+            <h3 class="h6 fw-bold text-dark mb-0">✍️ Senior Editor</h3>
+            <span class="badge rounded-pill" style="background: #ede9fe; color: #5b21b6;">Clarity &amp; Flow</span>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">Polishes phrasing, tightens structure, and improves readability while preserving your voice and Markdown formatting.</p>
+        </div>
+      </div>
+      
+      <div class="col-md-6 col-lg-4">
+        <div class="ms-a-card p-3 p-md-4">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+            <h3 class="h6 fw-bold text-dark mb-0">💻 Code Reviewer</h3>
+            <span class="badge rounded-pill" style="background: #ede9fe; color: #5b21b6;">Engineering</span>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">Audits embedded code blocks for bugs, edge cases, and clearer explanations with ready-to-paste improvements.</p>
+        </div>
+      </div>
+      
+      <div class="col-md-6 col-lg-4">
+        <div class="ms-a-card p-3 p-md-4">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+            <h3 class="h6 fw-bold text-dark mb-0">🎓 Instructional Designer</h3>
+            <span class="badge rounded-pill" style="background: #ede9fe; color: #5b21b6;">Lectures &amp; Slides</span>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">Transforms long prose into digestible teaching modules, --- 16:9 slide decks, quizzes, and :::collapse study answers.</p>
+        </div>
+      </div>
+      
+      <div class="col-md-6 col-lg-4">
+        <div class="ms-a-card p-3 p-md-4">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+            <h3 class="h6 fw-bold text-dark mb-0">🌐 Technical Translator</h3>
+            <span class="badge rounded-pill" style="background: #ede9fe; color: #5b21b6;">Localization</span>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">Translates cleanly across languages without breaking code fences, LaTeX math, links, or Markdown2 attributes.</p>
+        </div>
+      </div>
+      
+      <div class="col-md-6 col-lg-4">
+        <div class="ms-a-card p-3 p-md-4">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+            <h3 class="h6 fw-bold text-dark mb-0">📐 Docs Architect</h3>
+            <span class="badge rounded-pill" style="background: #ede9fe; color: #5b21b6;">Diagrams &amp; Data</span>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">Converts dense specs into structured GFM tables, :::columns cards, offline Mermaid diagrams, and 8-type vector charts.</p>
+        </div>
+      </div>
+      
+      <div class="col-md-6 col-lg-4">
+        <div class="ms-a-card p-3 p-md-4">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+            <h3 class="h6 fw-bold text-dark mb-0">📎 Multi-File Context (+ Reference)</h3>
+            <span class="badge rounded-pill" style="background: #ede9fe; color: #5b21b6;">Consistency</span>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">Attach sibling .md chapters or glossaries from your workspace so AI respects your book's exact terminology.</p>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="p-4 rounded-4 border" style="background: #faf5ff; border-color: #e9d5ff !important;">
+      <div class="fw-bold text-dark mb-1">⚡ 9 One-Click Quick Prompt Chips</div>
+      <p class="small text-secondary mb-3">Highlight any block to switch automatically into Selected Block mode for surgical edits.</p>
+      <div class="d-flex flex-wrap gap-2">
+        
+        <span class="ms-a-chip">✨ Polish</span>
+        
+        <span class="ms-a-chip">🔍 Proofread</span>
+        
+        <span class="ms-a-chip">📝 Summarize</span>
+        
+        <span class="ms-a-chip">🌐 Translate</span>
+        
+        <span class="ms-a-chip">📊 Convert to Table</span>
+        
+        <span class="ms-a-chip">📈 Expand</span>
+        
+        <span class="ms-a-chip">🧱 2-Col Card</span>
+        
+        <span class="ms-a-chip">🎨 Colored Quote</span>
+        
+        <span class="ms-a-chip">🔀 Text → Mermaid</span>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. DEEP DIVE: MONTHLY AI SAAS VS MARKSKETCH BYOK & LOCAL OLLAMA -->
+
+<section class="ms-a-band-l">
+  <div class="container">
+    <div class="text-center mb-4">
+      <span class="ms-a-eyebrow" style="background: #dcfce7; color: #166534;">COST &amp; PRIVACY COMPARISON · ZERO MARKUP</span>
+      <h2 class="fw-bold text-dark mb-2" style="font-size: clamp(1.6rem, 2.9vw, 2.25rem);">Monthly AI Add-on Apps vs MarkSketch BYOK &amp; Local Ollama</h2>
+      <p class="text-secondary mx-auto mb-0" style="max-width: 760px; line-height: 1.7;">Never pay inflated recurring AI markups or funnel confidential specs through third-party proxy servers.</p>
+    </div>
+
+    <div class="row g-4 mb-4">
+      <div class="col-lg-6">
+        <div class="ms-a-cmp-old">
+          <h3 class="h5 fw-bold mb-3" style="color: #991b1b;">❌ Typical Monthly AI Add-On Editors</h3>
+          <ul class="small text-secondary lh-lg mb-0 ps-3">
+            
+            <li class="mb-1">Forces $10–$20/month extra AI subscriptions on top of your editor plan</li>
+            
+            <li class="mb-1">Routes private drafts through opaque vendor proxy servers</li>
+            
+            <li class="mb-1">Locks you into fixed models with no offline local LLM support</li>
+            
+            <li class="mb-1">Links generated art to expiring cloud URLs that break later</li>
+            
+          </ul>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="ms-a-cmp-new">
+          <h3 class="h5 fw-bold mb-3" style="color: #4c1d95;">✅ MarkSketch BYOK + Local Ollama Studio</h3>
+          <ul class="small text-dark lh-lg mb-0 ps-3">
+            
+            <li class="mb-1">$0 MarkSketch AI markup — pay only raw API usage or $0 with local Ollama</li>
+            
+            <li class="mb-1">Direct device-to-API connection or 100% offline local LLM (0 bytes outbound)</li>
+            
+            <li class="mb-1">Live model fetcher switches between Gemini, OpenAI &amp; Ollama even mid-chat</li>
+            
+            <li class="mb-1">Saves Cloud Images &amp; automatic Vector SVG fallbacks permanently to ./img/</li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-3">
+      
+      <div class="col-6 col-lg-3">
+        <div class="ms-a-card p-3 text-center">
+          <div class="fw-bold text-dark mb-1">$0 AI Markup</div>
+          <div class="small text-secondary">Direct BYOK or Free Local Ollama</div>
+        </div>
+      </div>
+      
+      <div class="col-6 col-lg-3">
+        <div class="ms-a-card p-3 text-center">
+          <div class="fw-bold text-dark mb-1">0 Bytes Outbound</div>
+          <div class="small text-secondary">Air-gapped privacy in Local Mode</div>
+        </div>
+      </div>
+      
+      <div class="col-6 col-lg-3">
+        <div class="ms-a-card p-3 text-center">
+          <div class="fw-bold text-dark mb-1">6 Styles + SVG</div>
+          <div class="small text-secondary">Unstoppable Vector SVG fallback</div>
+        </div>
+      </div>
+      
+      <div class="col-6 col-lg-3">
+        <div class="ms-a-card p-3 text-center">
+          <div class="fw-bold text-dark mb-1">Confirm Diff + ⌘Z</div>
+          <div class="small text-secondary">Line-by-line approval + Git safety</div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<!-- 8. MANUAL CHAPTERS (PURE WHITE ABOVE GRAY FOOTER) -->
+<section class="ms-a-band-w pb-4">
   <div class="container text-center">
     <span class="ms-a-eyebrow" style="background: #e0e7ff; color: #3730a3;">详细 AI 手册</span>
     <h2 class="fw-bold text-dark mb-4">3 步快速精通 BYOK AI</h2>
@@ -994,182 +1230,268 @@
 
 
 
-<footer class="border-top mt-5 pt-5 pb-4 bg-light text-secondary">
+
+
+
+
+
+
+
+
+<style>
+  .mq-footer {
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    color: #64748b;
+  }
+  .mq-footer-heading {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #0f172a;
+    margin-bottom: 0.85rem;
+  }
+  .mq-footer-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.84rem;
+    transition: color 0.14s ease;
+  }
+  .mq-footer-link:hover {
+    color: #2563eb;
+  }
+  .mq-footer-stores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 0.9rem;
+  }
+  .mq-footer-store-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 11px;
+    border-radius: 10px;
+    background: #0f172a;
+    color: #f8fafc !important;
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    border: 1px solid rgba(15, 23, 42, 0.18);
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .mq-footer-store-btn:hover {
+    transform: translateY(-1px);
+    background: #1e293b;
+    border-color: #2563eb;
+    color: #ffffff !important;
+  }
+  .mq-footer-store-btn.is-live {
+    background: linear-gradient(135deg, #0f172a 0%, #172554 100%);
+    border-color: rgba(56, 189, 248, 0.55);
+  }
+  .mq-footer-live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #4ade80;
+    display: inline-block;
+  }
+  .mq-footer-mail {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #334155;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    padding: 4px 12px;
+    text-decoration: none;
+    transition: border-color 0.14s ease, color 0.14s ease;
+  }
+  .mq-footer-mail:hover {
+    border-color: #2563eb;
+    color: #2563eb;
+  }
+  .mq-footer-bottom {
+    border-top: 1px solid #e2e8f0;
+    font-size: 0.79rem;
+  }
+  .mq-footer-gray-logo {
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    filter: grayscale(100%) contrast(0.95);
+    opacity: 0.55;
+    transition: opacity 0.2s ease, filter 0.2s ease;
+  }
+  .mq-footer-gray-brand:hover .mq-footer-gray-logo {
+    filter: grayscale(0%);
+    opacity: 0.95;
+  }
+</style>
+
+<footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 mb-4">
-      <div class="col-lg-5">
-        <div class="d-flex align-items-center mb-3">
-          <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="32" height="32" class="me-2" style="border-radius: 7px;">
+    <div class="row g-4 pb-4 align-items-start">
+      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
+      <div class="col-lg-4">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
+          <span class="badge rounded-pill text-bg-light border text-secondary" style="font-size: 0.7rem;">v1.1.1</span>
         </div>
-        <p class="small text-secondary mb-3 pe-lg-4 lh-base">
-          支持 macOS、Windows、iPad、iPhone 与 Android 五大平台的纯原生本地优先 Markdown 应用。直接管理纯 .md 文件夹，零云端锁定；集成预览直接编辑、手写批注 (.mkink)、16:9 幻灯片演示、MP4 课程录制、离线 Mermaid、内置 Git 与 BYOK AI。30 天全功能免费试用，后续可按需选择 Basic ($9.99/年)、Pro ($19.99/年)、Premium ($29.99/年) 或买断版 ($79.99)。
+        <p class="small text-secondary mb-3 pe-lg-3" style="line-height: 1.58;">
+          面向 macOS、Windows、iPad、iPhone 与 Android 的本地优先纯原生 Markdown 应用，集成批注、演示、图表、Git 与导出。
         </p>
-        <div class="d-flex flex-wrap gap-2 mb-3">
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#本地优先</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#MarkSketch</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#macOS_Windows</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#iPad_iPhone</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Android</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Markdown2</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#课程批注</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#内置Git</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#BYOK_AI</span>
-          
+
+        <!-- Apple / Microsoft / Google 스토어 콤팩트 로고 버튼 -->
+        <div class="mq-footer-stores">
+          <a href="https://apps.microsoft.com/detail/9NLJ1FL3M3QT" target="_blank" rel="noopener" class="mq-footer-store-btn is-live" aria-label="Microsoft Store">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <rect x="2" y="2" width="9.3" height="9.3" rx="1.2" fill="#F25022"/>
+              <rect x="12.7" y="2" width="9.3" height="9.3" rx="1.2" fill="#7FBA00"/>
+              <rect x="2" y="12.7" width="9.3" height="9.3" rx="1.2" fill="#00A4EF"/>
+              <rect x="12.7" y="12.7" width="9.3" height="9.3" rx="1.2" fill="#FFB900"/>
+            </svg>
+            <span>Microsoft</span>
+            <span class="mq-footer-live-dot" aria-hidden="true"></span>
+          </a>
+
+          <a href="/zh/start/getting-started/01-install.html#install-apple" class="mq-footer-store-btn " aria-label="Apple App Store">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="#ffffff" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.95 1.07.08 2.17-.54 2.83-1.33z"/>
+            </svg>
+            <span>App Store</span>
+          </a>
+
+          <a href="/zh/start/getting-started/01-install.html#install-android" class="mq-footer-store-btn " aria-label="Google Play">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <path d="M3.61 1.814L13.793 12 3.61 22.186a1.5 1.5 0 0 1-.61-1.21V3.024c0-.5.245-.942.61-1.21z" fill="#00D2FF"/>
+              <path d="M17.217 8.576L13.793 12l3.424 3.424 3.87-2.203c.727-.414.727-1.464 0-1.878l-3.87-2.767z" fill="#FFD400"/>
+              <path d="M3.61 1.814c.385-.276.9-.31 1.356-.05l12.25 6.812L13.793 12 3.61 1.814z" fill="#00F076"/>
+              <path d="M13.793 12l3.424 3.424-12.25 6.812a1.33 1.33 0 0 1-1.356-.05L13.793 12z" fill="#FF3A44"/>
+            </svg>
+            <span>Google Play</span>
+          </a>
         </div>
+
+        <a href="mailto:support@jiny.app" class="mq-footer-mail">
+          <i class="bi bi-envelope"></i>
+          <span>support@jiny.app</span>
+        </a>
       </div>
 
-      <div class="col-6 col-lg-3">
-        <h6 class="fw-bold text-dark mb-3">用户手册</h6>
-        <ul class="list-unstyled small mb-0">
+      <!-- 2열: 제품 -->
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="mq-footer-heading">产品</div>
+        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
           
-          <li class="mb-2">
-            <a href="/zh/feature.html" class="text-secondary text-decoration-none">
-              ✨ 核心功能亮点
-            </a>
+          <li>
+            <a href="/zh/feature.html" class="mq-footer-link">核心功能</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/zh/changelog.html" class="text-secondary text-decoration-none">
-              📜 版本历史与更新日志 (v1.1.0)
-            </a>
+          <li>
+            <a href="/zh/pricing.html" class="mq-footer-link">价格与方案</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/zh/start/" class="text-secondary text-decoration-none">
-              完整用户手册
-            </a>
+          <li>
+            <a href="/zh/download.html" class="mq-footer-link">下载中心</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/zh/syntax/" class="text-secondary text-decoration-none">
-              语法指南（标准 · Markdown2）
-            </a>
+          <li>
+            <a href="/zh/start/getting-started/01-install.html" class="mq-footer-link">安装与上手</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/zh/annotation/" class="text-secondary text-decoration-none">
-              批注 · 幻灯片与 MP4 录课
-            </a>
-          </li>
-          
-          <li class="mb-2">
-            <a href="/zh/git/" class="text-secondary text-decoration-none">
-              内置可视化 Git
-            </a>
-          </li>
-          
-          <li class="mb-2">
-            <a href="/zh/ai/" class="text-secondary text-decoration-none">
-              BYOK AI 写作与绘图
-            </a>
+          <li>
+            <a href="/zh/changelog.html" class="mq-footer-link">更新日志 (v1.1.1)</a>
           </li>
           
         </ul>
       </div>
 
-      <div class="col-6 col-lg-4">
-        <h6 class="fw-bold text-dark mb-3">核心文档与资源</h6>
-        <ul class="list-unstyled small mb-0">
+      <!-- 3열: 매뉴얼 -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="mq-footer-heading">使用文档</div>
+        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
           
-          <li class="mb-2">
-            <a href="/zh/start/getting-started/02-layout.html"
+          <li>
+            <a href="/zh/start/"
                
-               class="text-secondary text-decoration-none">
-              菜单结构与 6 大工作区
-            </a>
+               class="mq-footer-link">用户手册</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/zh/syntax/standard/"
+          <li>
+            <a href="/zh/syntax/"
                
-               class="text-secondary text-decoration-none">
-              ① 标准 Markdown 语法
-            </a>
+               class="mq-footer-link">标准与扩展语法</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/zh/syntax/extended/"
+          <li>
+            <a href="/zh/syntax/extended/07-charts-collapse.html"
                
-               class="text-secondary text-decoration-none">
-              ② 扩展 Markdown2 语法
-            </a>
+               class="mq-footer-link">8 类离线图表与折叠块</a>
           </li>
           
-          <li class="mb-2">
+          <li>
             <a href="/zh/start/export/01-export-formats.html"
                
-               class="text-secondary text-decoration-none">
-              5 种导出格式（PDF · HTML · MD）
-            </a>
+               class="mq-footer-link">7 种文档导出 (PPTX·DOCX)</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/zh/start/productivity/03-settings-shortcuts.html"
+          <li>
+            <a href="/zh/start/workspace/01-workspace-explorer.html"
                
-               class="text-secondary text-decoration-none">
-              设置 · 8 种语言 · 快捷键
-            </a>
+               class="mq-footer-link">工作区与文件管理</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/zh/pricing.html"
-               
-               class="text-secondary text-decoration-none">
-              价格与 30 天免费试用
-            </a>
+        </ul>
+      </div>
+
+      <!-- 4열: 특화 기능 · 지원 -->
+      <div class="col-12 col-md-4 col-lg-3">
+        <div class="mq-footer-heading">特色工具 · 支持</div>
+        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+          
+          <li>
+            <a href="/zh/annotation/" class="mq-footer-link">批注 · 演示 · MP4 录课</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/zh/support.html"
-               
-               class="text-secondary text-decoration-none">
-              支持中心（FAQ）
-            </a>
+          <li>
+            <a href="/zh/git/" class="mq-footer-link">内置可视化 Git</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/zh/terms.html"
-               
-               class="text-secondary text-decoration-none">
-              使用条款
-            </a>
+          <li>
+            <a href="/zh/ai/" class="mq-footer-link">BYOK AI 工作室</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/zh/privacy.html"
-               
-               class="text-secondary text-decoration-none">
-              隐私政策
-            </a>
+          <li>
+            <a href="/zh/support.html" class="mq-footer-link">技术支持 · FAQ</a>
+          </li>
+          
+          <li>
+            <a href="/zh/privacy.html" class="mq-footer-link">条款与隐私政策</a>
           </li>
           
         </ul>
       </div>
     </div>
 
-    <hr class="my-3 text-muted">
-    <div class="row align-items-center small">
-      <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
-        <p class="mb-0 text-secondary">
-          Copyright &copy; 2026 <strong>JinyDev</strong>. 保留所有权利。
-        </p>
+    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+        <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
+        <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. 保留所有权利。</span>
+        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
       </div>
-      <div class="col-md-6 text-center text-md-end">
-        <a href="mailto:support@jiny.app" class="text-decoration-none text-secondary me-3"><i class="bi bi-envelope me-1"></i>support@jiny.app</a>
-        <a href="/zh/support.html" class="text-decoration-none text-secondary me-3">技术支持</a>
-        <a href="/zh/terms.html" class="text-decoration-none text-secondary me-3">使用条款</a>
-        <a href="/zh/privacy.html" class="text-decoration-none text-secondary me-3">隐私政策</a>
-        <a href="#" class="text-decoration-none text-secondary" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+      <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
+        <a href="/zh/support.html" class="mq-footer-link" style="font-size: 0.79rem;">技术支持</a>
+        <a href="/zh/terms.html" class="mq-footer-link" style="font-size: 0.79rem;">使用条款</a>
+        <a href="/zh/privacy.html" class="mq-footer-link" style="font-size: 0.79rem;">隐私政策</a>
+        <a href="#" class="mq-footer-link" style="font-size: 0.79rem;" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
           返回顶部 ↑
         </a>
       </div>

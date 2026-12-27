@@ -9,7 +9,8 @@
 {% assign shot_slide = "/assets/img/screenshots/" | append: site_lang | append: "/slide-presentation.png" %}
 
 <style>
-.ms-p-hero { background: linear-gradient(135deg, #090f1e 0%, #131c38 48%, #1e1b4b 100%); color: #f8fafc; padding: 4.5rem 1.5rem 4rem; position: relative; overflow: hidden; }
+.ms-p-hero { background: linear-gradient(135deg, #090f1e 0%, #131c38 48%, #1e1b4b 100%); color: #f8fafc; padding: 4.5rem 1.5rem 4rem; position: relative; overflow: hidden; word-break: keep-all; }
+.ms-p-band-w, .ms-p-band-s, .ms-p-band-i { word-break: keep-all; overflow-wrap: break-word; }
 .ms-p-hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 80% 18%, rgba(244, 63, 94, 0.16) 0%, transparent 42%), radial-gradient(circle at 18% 82%, rgba(251, 191, 36, 0.14) 0%, transparent 45%); pointer-events: none; }
 .ms-p-hero .container { position: relative; z-index: 1; }
 .ms-p-kicker { display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(244, 63, 94, 0.16); border: 1px solid rgba(251, 113, 133, 0.45); color: #fda4af; padding: 0.35rem 1rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.03em; }
@@ -27,6 +28,9 @@
 .ms-p-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 1.1rem; padding: 1.4rem; height: 100%; box-shadow: 0 10px 24px -18px rgba(15, 23, 42, 0.14); }
 .ms-p-stat { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 1rem; padding: 1rem 1.2rem; height: 100%; }
 .ms-p-step-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 999px; background: #1e293b; color: #ffffff; font-size: 0.8rem; font-weight: 800; flex-shrink: 0; }
+.ms-p-kbd { display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; font-weight: 700; padding: 0.2rem 0.52rem; border-radius: 6px; background: #ffffff; border: 1px solid #cbd5e1; box-shadow: 0 1px 0 #cbd5e1; color: #0f172a; white-space: nowrap; }
+.ms-p-compare-old { background: #fff7f7; border: 1px solid #fecaca; border-radius: 1.15rem; padding: 1.6rem; height: 100%; }
+.ms-p-compare-new { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 1.15rem; padding: 1.6rem; height: 100%; }
 </style>
 
 <!-- 1. HERO -->
@@ -43,7 +47,7 @@
       <div class="row justify-content-center mb-4">
         <div class="col-xl-11">
           <div class="ms-p-frame" style="border-color: rgba(255,255,255,0.2);">
-            <img src="{{ '/assets/img/annotation/promo_annotation_hero.jpg' | relative_url }}" alt="{{ d.hero.title }}" loading="eager">
+            <img src="{{ '/assets/img/annotation/promo_annotation_hero.jpg' | relative_url }}" alt="{{ d.hero.title | strip_html | escape }}" loading="eager">
           </div>
         </div>
       </div>
@@ -73,7 +77,7 @@
     <div class="row justify-content-center mb-4">
       <div class="col-xl-11">
         <div class="ms-p-frame">
-          <img src="{{ shot_ink | relative_url }}" alt="{{ d.screen_ink.title }}" loading="lazy">
+          <img src="{{ shot_ink | relative_url }}" alt="{{ d.screen_ink.title | strip_html | escape }}" loading="lazy">
         </div>
       </div>
     </div>
@@ -115,7 +119,7 @@
       </div>
       <div class="col-lg-6">
         <div class="ms-p-frame">
-          <img src="{{ '/assets/img/annotation/promo_8tools_palm_rejection.jpg' | relative_url }}" alt="{{ d.tools.title }}" loading="lazy">
+          <img src="{{ '/assets/img/annotation/promo_8tools_palm_rejection.jpg' | relative_url }}" alt="{{ d.tools.title | strip_html | escape }}" loading="lazy">
         </div>
       </div>
     </div>
@@ -134,7 +138,7 @@
     <div class="row justify-content-center mb-4">
       <div class="col-xl-11">
         <div class="ms-p-frame">
-          <img src="{{ shot_slide | relative_url }}" alt="{{ d.screen_slide.title }}" loading="lazy">
+          <img src="{{ shot_slide | relative_url }}" alt="{{ d.screen_slide.title | strip_html | escape }}" loading="lazy">
         </div>
       </div>
     </div>
@@ -178,15 +182,140 @@
       </div>
       <div class="col-lg-6">
         <div class="ms-p-frame">
-          <img src="{{ '/assets/img/annotation/promo_rerecord_merge_workflow.jpg' | relative_url }}" alt="{{ d.mp4.title }}" loading="lazy">
+          <img src="{{ '/assets/img/annotation/promo_rerecord_merge_workflow.jpg' | relative_url }}" alt="{{ d.mp4.title | strip_html | escape }}" loading="lazy">
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 6. MANUAL CHAPTER CARDS -->
+<!-- 6. NEW v1.1.1: MULTI-PAGE PDF INK (.pdf.mkink) & POWERPOINT (.pptx) EXPORT -->
+{% if d.pdf_pptx %}
 <section class="ms-p-band-i">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="ms-p-eyebrow" style="background: #ffe4e6; color: #be123c;">{{ d.pdf_pptx.eyebrow }}</span>
+        <h2 class="fw-bold text-dark mb-3" style="font-size: clamp(1.6rem, 2.9vw, 2.25rem);">{{ d.pdf_pptx.title }}</h2>
+        <p class="text-secondary mb-4" style="line-height: 1.74;">{{ d.pdf_pptx.lead }}</p>
+        <div class="row g-3 mb-4">
+          {% for item in d.pdf_pptx.cards %}
+          <div class="col-sm-6">
+            <div class="ms-p-card p-3">
+              <div class="fw-bold text-dark small mb-1">{{ item.title }}</div>
+              <p class="small text-secondary mb-0">{{ item.desc }}</p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        <a href="{{ d.pdf_pptx.cta_url | relative_url }}" class="btn btn-outline-dark rounded-pill px-4 fw-semibold bg-white">{{ d.pdf_pptx.cta_text }}</a>
+      </div>
+      <div class="col-lg-6">
+        <div class="ms-p-frame" style="background: #ffffff;">
+          <img src="{{ '/assets/img/annotation/promo_annotation_pdf_pptx.jpg' | relative_url }}" alt="{{ d.pdf_pptx.title | strip_html | escape }}" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- 7. DEEP DIVE: REAL-WORLD SCENARIOS & STAGE SHORTCUTS -->
+{% if d.deep_scenarios %}
+<section class="ms-p-band-w">
+  <div class="container">
+    <div class="text-center mb-4">
+      <span class="ms-p-eyebrow" style="background: #dbeafe; color: #1d4ed8;">{{ d.deep_scenarios.eyebrow }}</span>
+      <h2 class="fw-bold text-dark mb-2" style="font-size: clamp(1.6rem, 2.9vw, 2.25rem);">{{ d.deep_scenarios.title }}</h2>
+      <p class="text-secondary mx-auto mb-0" style="max-width: 760px; line-height: 1.7;">{{ d.deep_scenarios.lead }}</p>
+    </div>
+
+    <div class="row g-4 mb-5">
+      {% for sc in d.deep_scenarios.cards %}
+      <div class="col-md-6">
+        <div class="ms-p-card p-4">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+            <h3 class="h5 fw-bold text-dark mb-0">{{ sc.title }}</h3>
+            <span class="badge rounded-pill" style="background: #eef2ff; color: #3730a3;">{{ sc.tag }}</span>
+          </div>
+          <p class="small text-secondary mb-3 lh-base">{{ sc.desc }}</p>
+          <div class="small fw-semibold text-dark bg-light border rounded-3 px-3 py-2">{{ sc.flow }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="p-4 rounded-4 border" style="background: #f8fafc;">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div>
+          <div class="fw-bold text-dark">{{ d.deep_scenarios.keys_title }}</div>
+          <div class="small text-secondary">{{ d.deep_scenarios.keys_sub }}</div>
+        </div>
+      </div>
+      <div class="row g-2">
+        {% for k in d.deep_scenarios.keys %}
+        <div class="col-sm-6 col-lg-3">
+          <div class="d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-3 bg-white border">
+            <span class="small text-secondary">{{ k.label }}</span>
+            <span class="ms-p-kbd">{{ k.key }}</span>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- 8. DEEP DIVE: TRADITIONAL WORKFLOW VS MARKSKETCH ALL-IN-ONE -->
+{% if d.comparison %}
+<section class="ms-p-band-s">
+  <div class="container">
+    <div class="text-center mb-4">
+      <span class="ms-p-eyebrow" style="background: #fef3c7; color: #92400e;">{{ d.comparison.eyebrow }}</span>
+      <h2 class="fw-bold text-dark mb-2" style="font-size: clamp(1.6rem, 2.9vw, 2.25rem);">{{ d.comparison.title }}</h2>
+      <p class="text-secondary mx-auto mb-0" style="max-width: 760px;">{{ d.comparison.lead }}</p>
+    </div>
+
+    <div class="row g-4 mb-4">
+      <div class="col-lg-6">
+        <div class="ms-p-compare-old">
+          <h3 class="h5 fw-bold mb-3" style="color: #991b1b;">{{ d.comparison.old_title }}</h3>
+          <ul class="small text-secondary lh-lg mb-0 ps-3">
+            {% for item in d.comparison.old_items %}
+            <li class="mb-1">{{ item }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="ms-p-compare-new">
+          <h3 class="h5 fw-bold mb-3" style="color: #166534;">{{ d.comparison.new_title }}</h3>
+          <ul class="small text-dark lh-lg mb-0 ps-3">
+            {% for item in d.comparison.new_items %}
+            <li class="mb-1">{{ item }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-3">
+      {% for sp in d.comparison.specs %}
+      <div class="col-6 col-lg-3">
+        <div class="ms-p-card p-3 text-center">
+          <div class="fw-bold text-dark mb-1">{{ sp.val }}</div>
+          <div class="small text-secondary">{{ sp.label }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- 9. MANUAL CHAPTER CARDS (PURE WHITE ABOVE GRAY FOOTER) -->
+<section class="ms-p-band-w pb-4">
   <div class="container text-center">
     <span class="ms-p-eyebrow" style="background: #dbeafe; color: #1d4ed8;">{{ d.manual.eyebrow }}</span>
     <h2 class="fw-bold text-dark mb-4">{{ d.manual.title }}</h2>

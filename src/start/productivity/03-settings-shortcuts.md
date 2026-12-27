@@ -21,6 +21,17 @@ Switch the MarkSketch app interface live without restarting across **English, Ko
 
 ## Essential Desktop Keyboard Shortcuts
 
+<figure class="my-4 bg-white border rounded-4 shadow-sm overflow-hidden">
+  <img src="{{ '/assets/img/features/manual_shortcuts_hero.jpg' | relative_url }}" alt="MarkSketch Keyboard Shortcuts and Productivity Illustration" class="img-fluid w-100" style="display:block; max-height: 280px; object-fit: cover;" loading="lazy">
+  <figcaption class="px-3 px-md-4 py-2 small text-secondary bg-light border-top">
+    Master both macOS (<code>⌘</code>) and Windows (<code>Ctrl</code>) shortcuts to write, annotate, and present effortlessly. Hover any toolbar icon for an instant tooltip hint.
+  </figcaption>
+</figure>
+
+{% include manual_figure.html lang="en" key="command_palette" %}
+
+{% include manual_figure.html lang="en" key="quick_open" %}
+
 ### Navigation & Workspace
 - **`+` tab bar button** *(all platforms, even in Read-Only; always visible on iPhone/iPad)* · `⌘T` / `Ctrl+T` — Create fresh unlocked draft tab (`⌘W` / `Ctrl+W` to close) (`v1.0.4`)
 - **Drag-and-drop tabs** *(iOS/iPadOS long-press drag · Windows mouse drag + right-click Move Left/Right/Close Others · Android drag)* — Reorder open tabs (`v1.0.4`)
@@ -31,18 +42,23 @@ Switch the MarkSketch app interface live without restarting across **English, Ko
 - `⇧⌘F` / `Ctrl+Shift+F` — Global workspace search
 - `⌃⌘1` / `⌃⌘2` / `⌃⌘3` / `⌃⌘4` — Switch sidebar (Files / Outline / Git / Recents)
 
-### Editing & Formatting
-- `⌘E` — Toggle Edit Lock
-- `⌘S` — Save document
-- `⌥⌘C` — Rich Copy (formatted HTML)
-- `⇧⌥⌘V` — Smart Paste (HTML to Markdown)
+### Editing, Formatting & v1.1.1 Visual Tools
+- `⌘B` / `⌘I` / `⌘E` / `⇧⌘X` *(Windows: `Ctrl+B` / `I` / `E`)* — Bold, Italic, Inline Code & Strikethrough
+- `⌘1` ~ `⌘6` *(Windows: `Ctrl+1` ~ `Ctrl+6`)* — Headings H1 through H6
+- `⌘K` / `⇧⌘I` / `⌥⌘K` — Insert Link, Image/Media `![]()` & Code Block
+- `⌘/` *(Windows: `Ctrl+/`)* · `⌥⌘1` / `⌥⌘2` / `⌥⌘3` — Toggle Preview/Code or switch Preview · Code · 1:1 Split Sync
+- `⌘S` / `⇧⌘R` — Save document / Reload external changes from disk
+- `⌥⌘C` / `⇧⌥⌘V` — Rich Copy (formatted HTML/RTF) & Smart Paste (HTML → Markdown)
+- **v1.1.1 Toolbar Menus** — Dedicated **Chart** toolbar (8 offline SVG charts), **8-Color `>` Quote** dropdown, **`:::collapse`** accordion insert, and offline **Excel (`.xlsx`)/CSV** table import
 
-### Annotation, Slides & AI
-- `⌥⌘D` — Toggle Live Vector Ink Annotation (`.mkink`)
-- `⌥⌘P` — Launch 16:9 Slide Presentation Mode
-- `R` / `M` *(in Slide Mode)* — Record current slide / Merge all clips into one MP4
-- `⌥⌘A` — Toggle BYOK AI Studio Drawer
+### Annotation, 16:9 Slides, PDF & 7 Offline Exports
+- `⌥⌘D` / `⌥⌘H` *(Windows: `Ctrl+D`)* — Toggle Live Vector Ink Annotation (`.mkink` & `.pdf.mkink`) / Show or Hide Ink Layer
+- `⌥⌘P` *(Windows: `Ctrl+Alt+P`)* — Launch 16:9 Slide Presentation Mode (or Width-Fit PDF Presentation)
+- `R` / `M` / **HUD `PPTX` button** *(in Slide Mode)* — Record current slide / Merge all clips into one MP4 / Export native 16:9 PowerPoint (`.pptx`) offline
+- `L` / `P` / `H` / `E` / `G` / `N` / `T` / `B` — Laser, Pen, Highlighter, Eraser, Overview Grid, Notes, Timer, Blackout
+- `⌥⌘A` *(Windows: `Ctrl+Shift+A`)* — Toggle BYOK AI Studio Drawer
+- `⇧⌘M` / `⇧⌘E` / `⇧⌘P` & **File → Export** — All **7 Offline Export Formats** (PowerPoint `.pptx`, Word `.docx`, Document PDF, 16:9 Slide PDF, Standalone HTML, GitHub `.md`, Merged `.md`)
 
 ---
 
-Next: [5.1 5 Export Formats (PDF, HTML, MD) →]({{ '/start/export/01-export-formats.html' | relative_url }})
+Next: [5.1 7 Export Formats (PPTX, DOCX, PDF, HTML, MD) →]({{ '/start/export/01-export-formats.html' | relative_url }})

@@ -879,7 +879,7 @@
         
         
         <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3">
-          <a href="/#download" class="btn mq-btn-gold btn-lg px-4 py-2 rounded-pill">
+          <a href="/jp/pricing.html" class="btn mq-btn-gold btn-lg px-4 py-2 rounded-pill">
             30日間無料で開始・ダウンロード ↓
           </a>
           <a href="/jp/feature.html" class="btn mq-btn-ghost btn-lg px-4 py-2 rounded-pill">
@@ -1084,78 +1084,294 @@
 })();
 </script>
 
+<style>
+  .mq-strength-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  }
+  .mq-strength-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.09);
+    border-color: #cbd5e1;
+  }
+  .mq-strength-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #f1f5f9;
+    border-bottom: 1px solid #eef2f6;
+  }
+  .mq-strength-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+  .mq-strength-card:hover .mq-strength-media img {
+    transform: scale(1.035);
+  }
+  .mq-strength-num {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #ffffff;
+    background: rgba(15, 23, 42, 0.74);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .mq-strength-body {
+    padding: 1.25rem 1.35rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+  }
+  .mq-strength-title {
+    font-size: 1.06rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.38;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+  }
+  .mq-strength-desc {
+    font-size: 0.88rem;
+    color: #475569;
+    line-height: 1.58;
+    margin-bottom: 0.95rem;
+  }
+  .mq-strength-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 1.05rem;
+  }
+  .mq-strength-tag {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #334155;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    padding: 3px 10px;
+    white-space: nowrap;
+  }
+  .mq-strength-link {
+    margin-top: auto;
+    padding-top: 0.8rem;
+    border-top: 1px solid #f1f5f9;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #2563eb;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: color 0.15s ease, gap 0.15s ease;
+  }
+  .mq-strength-link:hover {
+    color: #1d4ed8;
+    gap: 7px;
+  }
+</style>
+
 <section class="container mb-5">
-  <div class="text-center mb-4">
+  <div class="text-center mb-4 pb-1">
     <span class="mq-pill-tag mb-2" style="background: #eef2ff; color: #3730a3;">WHY MARKSKETCH</span>
     <h2 class="fw-bold text-dark">MarkSketch が選ばれる 6 つの核心機能</h2>
-    <p class="text-secondary">ロックインのないローカル管理から、直接編集・板書・スライド発表・MP4録画・オフライン図解・AI協業まで一気に解決します。</p>
+    <p class="text-secondary mx-auto" style="max-width: 680px;">ローカル Markdown 執筆から板書・16:9 発表・チャート可視化・Git・各種書き出しまで 1 つのアプリで完結。</p>
   </div>
 
   <div class="row g-4">
     
     <div class="col-md-6 col-lg-4">
-      <div class="mq-card p-4 d-flex flex-column">
-        <div class="fs-2 mb-3">📂</div>
-        <h5 class="fw-bold text-dark mb-2">1. ローカル管理・マルチタブ・Finder 統合</h5>
-        <p class="small text-secondary flex-grow-1 lh-base">独自DBなしで端末の<strong>純粋な <code>.md</code> フォルダを100%オフライン管理</strong>。 <strong>マルチタブ（<code>⌘T</code>）・クイックオープン（<code>⌘P</code>）・コマンドパレット（<code>⇧⌘K</code>）・最近の履歴（<code>⌃⌘4</code>）</strong>に加え、 macOS <strong>Finder Quick Look・右クリック新規作成</strong>まで完備しています。</p>
-        <a href="/jp/start/workspace/01-workspace-explorer.html" class="small fw-semibold text-decoration-none mt-2">
-          ワークスペース・ローカル管理を見る →
+      <div class="mq-strength-card">
+        
+        <a href="/jp/start/workspace/01-workspace-explorer.html" class="mq-strength-media d-block" tabindex="-1" aria-hidden="true">
+          <img src="/assets/img/features/strength_01_local_tabs.jpg" alt="ローカル管理・マルチタブ・Quick Look" loading="lazy" />
+          <span class="mq-strength-num">01</span>
         </a>
+        
+        <div class="mq-strength-body">
+          <h5 class="mq-strength-title">ローカル管理・マルチタブ・Quick Look</h5>
+          <p class="mq-strength-desc">独自 DB なしで純粋な .md フォルダを完全オフライン管理。マルチタブ・クイック起動・Finder 連携を備えます。</p>
+          
+          <div class="mq-strength-tags">
+            
+            <span class="mq-strength-tag">完全オフライン .md</span>
+            
+            <span class="mq-strength-tag">マルチタブ・⌘P</span>
+            
+            <span class="mq-strength-tag">Finder Quick Look</span>
+            
+          </div>
+          
+          <a href="/jp/start/workspace/01-workspace-explorer.html" class="mq-strength-link">
+            ワークスペース管理を見る →
+          </a>
+        </div>
       </div>
     </div>
     
     <div class="col-md-6 col-lg-4">
-      <div class="mq-card p-4 d-flex flex-column">
-        <div class="fs-2 mb-3">✍️</div>
-        <h5 class="fw-bold text-dark mb-2">2. Preview 直接編集・書式コピー・<code>⌘+クリック</code></h5>
-        <p class="small text-secondary flex-grow-1 lh-base">整った書式を見ながらそのまま入力でき、<strong>標準の編集ロック</strong>で発表・閲覧中の誤入力を防止します。 <strong>書式付きコピー（<code>⌥⌘C</code>）・スマート貼り付け（<code>⇧⌥⌘V</code>）</strong>と 外部URL・見出し・相対パス <code>.md</code> を開く <strong><code>⌘+クリック</code> 移動</strong>に対応します。</p>
-        <a href="/jp/start/editing/01-editing-modes.html" class="small fw-semibold text-decoration-none mt-2">
-          編集モード・集中ツールを見る →
+      <div class="mq-strength-card">
+        
+        <a href="/jp/start/editing/01-editing-modes.html" class="mq-strength-media d-block" tabindex="-1" aria-hidden="true">
+          <img src="/assets/img/features/strength_02_live_preview.jpg" alt="Preview 直接編集・書式コピー・⌘+クリック" loading="lazy" />
+          <span class="mq-strength-num">02</span>
         </a>
+        
+        <div class="mq-strength-body">
+          <h5 class="mq-strength-title">Preview 直接編集・書式コピー・⌘+クリック</h5>
+          <p class="mq-strength-desc">完成レイアウトのまま直接入力。編集ロック保護、書式付きコピー、⌘+クリックでの文書遷移に対応します。</p>
+          
+          <div class="mq-strength-tags">
+            
+            <span class="mq-strength-tag">WYSIWYG 直接編集</span>
+            
+            <span class="mq-strength-tag">誤入力防止ロック</span>
+            
+            <span class="mq-strength-tag">書式コピー・⌘+クリック</span>
+            
+          </div>
+          
+          <a href="/jp/start/editing/01-editing-modes.html" class="mq-strength-link">
+            編集モード・集中ツールを見る →
+          </a>
+        </div>
       </div>
     </div>
     
     <div class="col-md-6 col-lg-4">
-      <div class="mq-card p-4 d-flex flex-column">
-        <div class="fs-2 mb-3">🎬</div>
-        <h5 class="fw-bold text-dark mb-2">3. 板書（<code>.mkink</code>）・16:9 スライド・MP4 録画</h5>
-        <p class="small text-secondary flex-grow-1 lh-base">スクロール連動の<strong>講義板書（<code>⌥⌘D</code>）</strong>に加え、 <strong><code>⌥⌘P</code> 一発で 16:9 スライド発表</strong>を開始し、ライブ板書を行えます。 <strong>スライド別 MP4 録画・ピンポイント再録画・1本への自動結合（<code>R</code>/<code>M</code>）</strong>まで内蔵しています。</p>
-        <a href="/jp/annotation/" class="small fw-semibold text-decoration-none mt-2">
-          板書・スライド発表・MP4 録画を見る →
+      <div class="mq-strength-card">
+        
+        <a href="/jp/annotation/" class="mq-strength-media d-block" tabindex="-1" aria-hidden="true">
+          <img src="/assets/img/features/strength_03_ink_slides.jpg" alt="ライブ板書・16:9 スライド・MP4 録画" loading="lazy" />
+          <span class="mq-strength-num">03</span>
         </a>
+        
+        <div class="mq-strength-body">
+          <h5 class="mq-strength-title">ライブ板書・16:9 スライド・MP4 録画</h5>
+          <p class="mq-strength-desc">文書や 16:9 スライド上へ .mkink ベクター板書を描画し、スライドごとの録画と単一 MP4 結合まで完結します。</p>
+          
+          <div class="mq-strength-tags">
+            
+            <span class="mq-strength-tag">.mkink 板書</span>
+            
+            <span class="mq-strength-tag">16:9 スライド (⌥⌘P)</span>
+            
+            <span class="mq-strength-tag">スライド別 MP4 録画</span>
+            
+          </div>
+          
+          <a href="/jp/annotation/" class="mq-strength-link">
+            板書・スライド発表を見る →
+          </a>
+        </div>
       </div>
     </div>
     
     <div class="col-md-6 col-lg-4">
-      <div class="mq-card p-4 d-flex flex-column">
-        <div class="fs-2 mb-3">📊</div>
-        <h5 class="fw-bold text-dark mb-2">4. オフライン Mermaid 6種・YouTube・Markdown2</h5>
-        <p class="small text-secondary flex-grow-1 lh-base">ネット不要で描画される<strong>オフライン Mermaid 6種（フローチャート・シーケンス・状態・マインドマップ・円・ER図）</strong>、 ドキュメント＆スライド内での <strong>YouTube 再生</strong>、 画像サイズ調整・<code>:::columns</code>・<code>:::tip</code> コールアウト・文書結合に対応します。</p>
-        <a href="/jp/syntax/extended/06-mermaid-youtube.html" class="small fw-semibold text-decoration-none mt-2">
-          Mermaid・YouTube・拡張記法を見る →
+      <div class="mq-strength-card">
+        
+        <a href="/jp/syntax/extended/07-charts-collapse.html" class="mq-strength-media d-block" tabindex="-1" aria-hidden="true">
+          <img src="/assets/img/features/strength_04_charts_media.jpg" alt="オフライン 8種チャート・折りたたみ・統合メディア" loading="lazy" />
+          <span class="mq-strength-num">04</span>
         </a>
+        
+        <div class="mq-strength-body">
+          <h5 class="mq-strength-title">オフライン 8種チャート・折りたたみ・統合メディア</h5>
+          <p class="mq-strength-desc">8種のベクターチャート、Mermaid、LaTeX 数式、:::collapse 折りたたみ、YouTube・MP4・MP3 を共通記法で表示します。</p>
+          
+          <div class="mq-strength-tags">
+            
+            <span class="mq-strength-tag">8種オフラインチャート</span>
+            
+            <span class="mq-strength-tag">:::collapse 折りたたみ</span>
+            
+            <span class="mq-strength-tag">YouTube・MP4・MP3</span>
+            
+          </div>
+          
+          <a href="/jp/syntax/extended/07-charts-collapse.html" class="mq-strength-link">
+            チャート・折りたたみ記法を見る →
+          </a>
+        </div>
       </div>
     </div>
     
     <div class="col-md-6 col-lg-4">
-      <div class="mq-card p-4 d-flex flex-column">
-        <div class="fs-2 mb-3">🔀</div>
-        <h5 class="fw-bold text-dark mb-2">5. 内蔵 Git バージョン管理・5種エクスポート</h5>
-        <p class="small text-secondary flex-grow-1 lh-base">追加設定なしの<strong>内蔵 Git</strong>で Diff・コミット・スナップショット復元・ブランチ・Push/Pull を視覚的に管理。 <strong>結合 <code>.md</code>・GitHub <code>.md</code>・単体 HTML・文書 PDF</strong> の4種エクスポートは永久無料、さらに <strong>16:9 スライド PDF</strong> にも対応します。</p>
-        <a href="/jp/start/export/01-export-formats.html" class="small fw-semibold text-decoration-none mt-2">
-          5種エクスポート・内蔵 Git を見る →
+      <div class="mq-strength-card">
+        
+        <a href="/jp/start/export/01-export-formats.html" class="mq-strength-media d-block" tabindex="-1" aria-hidden="true">
+          <img src="/assets/img/features/strength_05_git_export.jpg" alt="内蔵 Git・7種オフライン文書書き出し" loading="lazy" />
+          <span class="mq-strength-num">05</span>
         </a>
+        
+        <div class="mq-strength-body">
+          <h5 class="mq-strength-title">内蔵 Git・7種オフライン文書書き出し</h5>
+          <p class="mq-strength-desc">内蔵 Git で Diff・コミット・Push/Pull を管理し、PowerPoint(.pptx)・Word(.docx)・PDF など 7 形式で書き出せます。</p>
+          
+          <div class="mq-strength-tags">
+            
+            <span class="mq-strength-tag">内蔵 Git・Diff</span>
+            
+            <span class="mq-strength-tag">PPTX・DOCX 出力</span>
+            
+            <span class="mq-strength-tag">PDF・HTML・GitHub MD</span>
+            
+          </div>
+          
+          <a href="/jp/start/export/01-export-formats.html" class="mq-strength-link">
+            7種の書き出し形式を見る →
+          </a>
+        </div>
       </div>
     </div>
     
     <div class="col-md-6 col-lg-4">
-      <div class="mq-card p-4 d-flex flex-column">
-        <div class="fs-2 mb-3">🤖</div>
-        <h5 class="fw-bold text-dark mb-2">6. BYOK AI・デュアル画像/SVG・8言語対応</h5>
-        <p class="small text-secondary flex-grow-1 lh-base"><strong>Gemini・OpenAI・ローカル LLM（Ollama）</strong>のリアルタイム切替、5種の専門家ロール、複数ファイル参照、安全な Confirm Diff 置換を搭載。 <strong>クラウド画像＋ベクター SVG デュアルエンジン</strong>で上限時も止まらず、UI は <strong>8言語</strong>に即座に切り替わります。</p>
-        <a href="/jp/ai/" class="small fw-semibold text-decoration-none mt-2">
-          BYOK AI・画像スタジオを見る →
+      <div class="mq-strength-card">
+        
+        <a href="/jp/ai/" class="mq-strength-media d-block" tabindex="-1" aria-hidden="true">
+          <img src="/assets/img/features/strength_06_ai_global.jpg" alt="BYOK AI・画像/SVG デュアル・8言語" loading="lazy" />
+          <span class="mq-strength-num">06</span>
         </a>
+        
+        <div class="mq-strength-body">
+          <h5 class="mq-strength-title">BYOK AI・画像/SVG デュアル・8言語</h5>
+          <p class="mq-strength-desc">Gemini・OpenAI・ローカル Ollama を追加料金なしで接続。Confirm Diff 反映と画像/SVG 生成、8 言語に対応します。</p>
+          
+          <div class="mq-strength-tags">
+            
+            <span class="mq-strength-tag">Gemini・OpenAI・Ollama</span>
+            
+            <span class="mq-strength-tag">画像 + SVG デュアル</span>
+            
+            <span class="mq-strength-tag">8言語リアルタイム切替</span>
+            
+          </div>
+          
+          <a href="/jp/ai/" class="mq-strength-link">
+            BYOK AI スタジオを見る →
+          </a>
+        </div>
       </div>
     </div>
     
@@ -1594,48 +1810,193 @@
   </div>
 </section>
 
+<style>
+  .mq-platform-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  }
+  .mq-platform-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 34px rgba(15, 23, 42, 0.09);
+    border-color: #cbd5e1;
+  }
+  .mq-platform-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #f1f5f9;
+    border-bottom: 1px solid #eef2f6;
+  }
+  .mq-platform-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+  .mq-platform-card:hover .mq-platform-media img {
+    transform: scale(1.04);
+  }
+  .mq-platform-body {
+    padding: 1.15rem 1.2rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+  }
+  .mq-platform-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.32;
+    margin-bottom: 0.45rem;
+    letter-spacing: -0.01em;
+  }
+  .mq-platform-desc {
+    font-size: 0.84rem;
+    color: #475569;
+    line-height: 1.55;
+    margin-bottom: 0.85rem;
+  }
+  .mq-platform-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid #f1f5f9;
+  }
+  .mq-platform-tag {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.71rem;
+    font-weight: 600;
+    color: #334155;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    padding: 2px 9px;
+    white-space: nowrap;
+  }
+</style>
+
 <section class="container my-5">
-  <div class="text-center mb-4">
+  <div class="text-center mb-4 pb-1">
     <span class="mq-pill-tag mb-2" style="background: #ecfeff; color: #0e7490;">ALL-PLATFORM NATIVE ECOSYSTEM</span>
     <h2 class="fw-bold text-dark">Windows・macOS・iOS・Android どこでもひとつの体験</h2>
-    <p class="text-secondary">各 OS 公式の純粋ネイティブ技術で軽快な起動と滑らかな描画を実現しながら、 <strong><code>.md</code> 原文・Markdown2 記法・<code>.mkink</code> 板書</strong>を 5 大プラットフォーム間で 100% そのまま共有できます。</p>
+    <p class="text-secondary mx-auto" style="max-width: 720px;">各 OS 公式の純粋ネイティブ技術で軽快な起動と滑らかな描画を実現しながら、 <strong><code>.md</code> 原文・Markdown2 記法・<code>.mkink</code> 板書</strong>を 5 大プラットフォーム間で 100% そのまま共有できます。</p>
   </div>
 
   <div class="row g-4 mb-5">
     
     <div class="col-md-6 col-lg-3">
-      <div class="mq-card p-4 d-flex flex-column">
-        <span class="mq-pill-tag mb-2 align-self-start" style="background: #f1f5f9; color: #0f172a;">macOS 14+ · App Store</span>
-        <h5 class="fw-bold text-dark mb-2">MarkSketch for Mac</h5>
-        <p class="small text-secondary flex-grow-1 lh-base mb-2"><strong>macOS 純粋ネイティブ</strong>設計。 16:9 スライド発表（<code>⌥⌘P</code>）・<strong>MP4 講義録画スタジオ</strong>、オフライン Mermaid 6種・YouTube、 <strong>Finder Quick Look</strong>、マルチタブ・コマンドパレット、内蔵 Git、BYOK AI、<strong>8言語</strong>・5種エクスポートに対応。</p>
-        <div class="small text-muted">Apple 統合利用 · Quick Look · MP4 録画 · 8言語</div>
+      <div class="mq-platform-card">
+        
+        <div class="mq-platform-media">
+          <img src="/assets/img/features/platform_01_mac.jpg" alt="MarkSketch for Mac" loading="lazy" />
+        </div>
+        
+        <div class="mq-platform-body">
+          <span class="mq-pill-tag mb-2 align-self-start" style="background: #f1f5f9; color: #0f172a; font-size: 0.72rem;">macOS 14+ · App Store · DMG</span>
+          <h5 class="mq-platform-title">MarkSketch for Mac</h5>
+          <p class="mq-platform-desc">macOS 純粋ネイティブ設計。16:9 発表・MP4 録画、8種オフラインチャート、PPTX/DOCX 書き出し、Finder Quick Look に対応。</p>
+          
+          <div class="mq-platform-tags">
+            
+            <span class="mq-platform-tag">Finder Quick Look</span>
+            
+            <span class="mq-platform-tag">16:9・MP4 録画</span>
+            
+            <span class="mq-platform-tag">PPTX・DOCX</span>
+            
+          </div>
+          
+        </div>
       </div>
     </div>
     
     <div class="col-md-6 col-lg-3">
-      <div class="mq-card p-4 d-flex flex-column">
-        <span class="mq-pill-tag mb-2 align-self-start" style="background: #dbeafe; color: #1d4ed8;">Windows 10/11 · MS Store</span>
-        <h5 class="fw-bold text-dark mb-2">MarkSketch for Windows</h5>
-        <p class="small text-secondary flex-grow-1 lh-base mb-2"><strong>純粋ネイティブ WinUI 3</strong> MSIX（<code>x64</code>・<code>ARM64</code>）。<strong>16:9 スライド発表・スライド別録画</strong>、オフライン Mermaid 6種・YouTube、Surface Pen 板書、コマンドパレット、内蔵 Git、BYOK AI・ローカル Ollama、OneDrive 自動検出、<strong>8言語</strong>対応。</p>
-        <div class="small text-muted">Microsoft Store · 16:9 発表 · Surface Pen · Git · ローカル AI</div>
+      <div class="mq-platform-card">
+        
+        <div class="mq-platform-media">
+          <img src="/assets/img/features/platform_02_windows.jpg" alt="MarkSketch for Windows" loading="lazy" />
+        </div>
+        
+        <div class="mq-platform-body">
+          <span class="mq-pill-tag mb-2 align-self-start" style="background: #dbeafe; color: #1d4ed8; font-size: 0.72rem;">Windows 10/11 · MS Store · EXE</span>
+          <h5 class="mq-platform-title">MarkSketch for Windows</h5>
+          <p class="mq-platform-desc">Windows 純粋ネイティブ (x64・ARM64)。Surface Pen 板書、スライド録画、内蔵 Git、ローカル Ollama AI、OneDrive 連携に対応。</p>
+          
+          <div class="mq-platform-tags">
+            
+            <span class="mq-platform-tag">Surface Pen 板書</span>
+            
+            <span class="mq-platform-tag">x64・ARM64</span>
+            
+            <span class="mq-platform-tag">内蔵 Git・AI</span>
+            
+          </div>
+          
+        </div>
       </div>
     </div>
     
     <div class="col-md-6 col-lg-3">
-      <div class="mq-card p-4 d-flex flex-column">
-        <span class="mq-pill-tag mb-2 align-self-start" style="background: #f3e8ff; color: #7e22ce;">iPadOS / iOS 17+ · App Store</span>
-        <h5 class="fw-bold text-dark mb-2">MarkSketch for iPad・iPhone</h5>
-        <p class="small text-secondary flex-grow-1 lh-base mb-2"><strong>iPadOS・iOS 純粋ネイティブ</strong>設計。 Apple Pencil パームリジェクション、16:9 スライド発表・MP4 録画、左スワイプ新規作成、ファイル移動、編集ロック、内蔵 Git、iCloud Drive 同期に対応。</p>
-        <div class="small text-muted">Mac と Apple ストア統合利用 · Universal</div>
+      <div class="mq-platform-card">
+        
+        <div class="mq-platform-media">
+          <img src="/assets/img/features/platform_03_ios.jpg" alt="MarkSketch for iPad · iPhone" loading="lazy" />
+        </div>
+        
+        <div class="mq-platform-body">
+          <span class="mq-pill-tag mb-2 align-self-start" style="background: #f3e8ff; color: #7e22ce; font-size: 0.72rem;">iPadOS / iOS 17+ · App Store</span>
+          <h5 class="mq-platform-title">MarkSketch for iPad · iPhone</h5>
+          <p class="mq-platform-desc">Apple Pencil パームリジェクションと 120Hz ProMotion 最適化。16:9 発表、PDF 板書、iCloud 連携で Mac とシームレスに同期。</p>
+          
+          <div class="mq-platform-tags">
+            
+            <span class="mq-platform-tag">Apple Pencil</span>
+            
+            <span class="mq-platform-tag">iCloud 同期</span>
+            
+            <span class="mq-platform-tag">Apple 統合利用</span>
+            
+          </div>
+          
+        </div>
       </div>
     </div>
     
     <div class="col-md-6 col-lg-3">
-      <div class="mq-card p-4 d-flex flex-column">
-        <span class="mq-pill-tag mb-2 align-self-start" style="background: #dcfce7; color: #15803d;">Android 8.0+ · Google Play</span>
-        <h5 class="fw-bold text-dark mb-2">MarkSketch for Android</h5>
-        <p class="small text-secondary flex-grow-1 lh-base mb-2"><strong>100% 純粋 Java ネイティブ</strong>（Material 3）。スマホ・折りたたみ・14インチタブレット(DeX)対応。<strong>16:9 スライド発表・スライド別音声収録</strong>、オフライン Mermaid 6種・YouTube、S-Pen 板書、コマンドパレット、BYOK AI・ローカル Ollama、Drive/OneDrive 連携。</p>
-        <div class="small text-muted">Google Play · 16:9 発表 · S-Pen · DeX · ローカル AI</div>
+      <div class="mq-platform-card">
+        
+        <div class="mq-platform-media">
+          <img src="/assets/img/features/platform_04_android.jpg" alt="MarkSketch for Android" loading="lazy" />
+        </div>
+        
+        <div class="mq-platform-body">
+          <span class="mq-pill-tag mb-2 align-self-start" style="background: #dcfce7; color: #15803d; font-size: 0.72rem;">Android 8.0+ · Google Play</span>
+          <h5 class="mq-platform-title">MarkSketch for Android</h5>
+          <p class="mq-platform-desc">100% 純粋 Java ネイティブ (Material 3)。スマホ・折りたたみ・DeX タブレットで S-Pen 板書、チャート、発表、クラウド連携を実現。</p>
+          
+          <div class="mq-platform-tags">
+            
+            <span class="mq-platform-tag">S-Pen・DeX</span>
+            
+            <span class="mq-platform-tag">折りたたみ対応</span>
+            
+            <span class="mq-platform-tag">チャート・Git</span>
+            
+          </div>
+          
+        </div>
       </div>
     </div>
     
@@ -1670,21 +2031,17 @@
   </div>
 </section>
 
+<!-- SECTION 1: 공식 앱 스토어 설치 -->
 <section id="download" class="container my-5" style="scroll-margin-top: 84px;">
-  <div class="p-4 p-md-5 rounded-4 border" style="background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);">
+  <div class="p-4 p-md-5 rounded-4 border" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);">
     <div class="text-center mb-4">
       <span class="mq-pill-tag mb-2" style="background: #dbeafe; color: #1e40af;">EASY OFFICIAL STORE DOWNLOAD</span>
       <h2 class="fw-bold text-dark mb-2">公式アプリストアからワンクリックで簡単インストール</h2>
-      <p class="text-secondary mx-auto mb-0" style="max-width: 680px;">面倒なランタイム導入や手動アップデートは不要です。<strong>Apple App Store・Microsoft Store・Google Play</strong> で <strong>MarkSketch</strong> を検索してすぐに入手でき、安全に自動更新されます。 インストール直後から<strong>30日間、カード登録なしで Premium 全機能を無料体験</strong>できます。</p>
-    </div>
-
-    <div class="mb-2 d-flex align-items-center justify-content-between flex-wrap gap-2">
-      <span class="small fw-bold text-uppercase" style="color: #334155; letter-spacing: 0.04em;">
-        Option 1 · Official App Stores (Apple · Microsoft · Google)
-      </span>
-      <span class="small text-muted">
-        Links open each official store page directly once approved
-      </span>
+      <p class="text-secondary mx-auto mb-0" style="max-width: 660px;">
+        
+          Install with one click from official app stores for verified security and automatic updates. <strong>Windows (Microsoft Store) is live now</strong>—every install starts with a 30-day full Premium free trial.
+        
+      </p>
     </div>
 
     
@@ -1707,27 +2064,41 @@
 .mq-store-badge {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
-  padding: 0.95rem 1.2rem;
-  border-radius: 14px;
+  gap: 0.95rem;
+  padding: 1.05rem 1.25rem;
+  border-radius: 16px;
   background: #0f172a;
   color: #ffffff !important;
   text-decoration: none !important;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.45);
+  box-shadow: 0 10px 24px -14px rgba(15, 23, 42, 0.45);
   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 .mq-store-badge:hover {
   transform: translateY(-3px);
   background: #1e293b;
-  border-color: rgba(251, 191, 36, 0.55);
-  box-shadow: 0 16px 30px -12px rgba(15, 23, 42, 0.55);
+  border-color: rgba(148, 163, 184, 0.5);
+  box-shadow: 0 16px 30px -14px rgba(15, 23, 42, 0.55);
   color: #ffffff !important;
 }
+.mq-store-badge-live {
+  background: linear-gradient(135deg, #0f172a 0%, #172554 100%);
+  border: 1.5px solid rgba(56, 189, 248, 0.55);
+  box-shadow: 0 12px 28px -12px rgba(37, 99, 235, 0.45);
+}
+.mq-store-badge-live:hover {
+  background: linear-gradient(135deg, #1e293b 0%, #1d4ed8 100%);
+  border-color: rgba(125, 211, 252, 0.9);
+  box-shadow: 0 18px 34px -12px rgba(37, 99, 235, 0.6);
+}
+.mq-store-badge-muted {
+  background: #1e293b;
+  opacity: 0.92;
+}
 .mq-store-icon {
-  flex: 0 0 36px;
-  width: 36px;
-  height: 36px;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1735,51 +2106,67 @@
 .mq-store-meta {
   display: flex;
   flex-direction: column;
-  line-height: 1.2;
+  line-height: 1.25;
   text-align: left;
   min-width: 0;
+  flex: 1 1 auto;
 }
 .mq-store-eyebrow {
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 500;
   color: #cbd5e1;
   letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 .mq-store-name {
-  font-size: 1.08rem;
+  font-size: 1.1rem;
   font-weight: 700;
   color: #ffffff;
-  margin-top: 2px;
+  margin-top: 3px;
 }
 .mq-store-sub {
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   color: #94a3b8;
   margin-top: 3px;
 }
-.mq-store-status {
-  display: inline-block;
-  margin-left: 0.4rem;
-  padding: 0.1rem 0.45rem;
-  border-radius: 999px;
-  font-size: 0.65rem;
+.mq-store-arrow {
+  flex: 0 0 auto;
+  font-size: 0.95rem;
   font-weight: 700;
-  vertical-align: middle;
+  color: rgba(255, 255, 255, 0.55);
+  transition: transform 0.16s ease, color 0.16s ease;
+}
+.mq-store-badge:hover .mq-store-arrow {
+  color: #ffffff;
+  transform: translate(2px, -1px);
+}
+.mq-store-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 700;
   letter-spacing: 0.02em;
 }
 .mq-store-status-ready {
-  background: rgba(251, 191, 36, 0.22);
+  background: rgba(251, 191, 36, 0.2);
   color: #fbbf24;
   border: 1px solid rgba(251, 191, 36, 0.45);
 }
 .mq-store-status-review {
-  background: rgba(56, 189, 248, 0.22);
+  background: rgba(56, 189, 248, 0.2);
   color: #38bdf8;
   border: 1px solid rgba(56, 189, 248, 0.45);
 }
 .mq-store-status-live {
   background: rgba(34, 197, 94, 0.22);
   color: #4ade80;
-  border: 1px solid rgba(34, 197, 94, 0.45);
+  border: 1px solid rgba(34, 197, 94, 0.55);
 }
 .mq-store-status-coming {
   background: rgba(148, 163, 184, 0.18);
@@ -1799,20 +2186,8 @@
 
 
 <div class="mq-store-grid my-3">
-  <a href="/jp/start/getting-started/01-install.html#install-apple" class="mq-store-badge" aria-label="Apple App Store">
-    <span class="mq-store-icon" aria-hidden="true">
-      <svg viewBox="0 0 24 24" width="32" height="32" fill="#ffffff" xmlns="http://www.w3.org/2000/svg">
-        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.95 1.07.08 2.17-.54 2.83-1.33z" />
-      </svg>
-    </span>
-    <span class="mq-store-meta">
-      <span class="mq-store-eyebrow">Download on the<span class="mq-store-status mq-store-status-ready">まもなく公開</span></span>
-      <span class="mq-store-name">App Store</span>
-      <span class="mq-store-sub">macOS · iPad · iPhone 統合</span>
-    </span>
-  </a>
-
-  <a href="https://apps.microsoft.com/detail/9NLJ1FL3M3QT" target="_blank" rel="noopener" class="mq-store-badge" aria-label="Microsoft Store">
+  <!-- Windows Microsoft Store (LIVE) -->
+  <a href="https://apps.microsoft.com/detail/9NLJ1FL3M3QT" target="_blank" rel="noopener" class="mq-store-badge mq-store-badge-live" aria-label="Microsoft Store">
     <span class="mq-store-icon" aria-hidden="true">
       <svg viewBox="0 0 24 24" width="30" height="30" xmlns="http://www.w3.org/2000/svg">
         <rect x="2" y="2" width="9.3" height="9.3" rx="1.2" fill="#F25022" />
@@ -1822,13 +2197,40 @@
       </svg>
     </span>
     <span class="mq-store-meta">
-      <span class="mq-store-eyebrow">Get it from<span class="mq-store-status mq-store-status-live">今すぐ入手</span></span>
+      <span class="mq-store-eyebrow">
+        <span>Get it from</span>
+        
+          <span class="mq-store-status mq-store-status-live">● 今すぐ入手</span>
+        
+      </span>
       <span class="mq-store-name">Microsoft Store</span>
       <span class="mq-store-sub">Windows 10/11 · x64 · ARM64</span>
     </span>
+    <span class="mq-store-arrow" aria-hidden="true">↗</span>
   </a>
 
-  <a href="/jp/start/getting-started/01-install.html#install-android" class="mq-store-badge" aria-label="Google Play">
+  <!-- Apple App Store -->
+  <a href="/jp/start/getting-started/01-install.html#install-apple" class="mq-store-badge mq-store-badge-muted" aria-label="Apple App Store">
+    <span class="mq-store-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="32" height="32" fill="#ffffff" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.95 1.07.08 2.17-.54 2.83-1.33z" />
+      </svg>
+    </span>
+    <span class="mq-store-meta">
+      <span class="mq-store-eyebrow">
+        <span>Download on the</span>
+        
+          <span class="mq-store-status mq-store-status-ready">まもなく公開</span>
+        
+      </span>
+      <span class="mq-store-name">App Store</span>
+      <span class="mq-store-sub">macOS · iPad · iPhone 統合</span>
+    </span>
+    <span class="mq-store-arrow" aria-hidden="true">→</span>
+  </a>
+
+  <!-- Google Play -->
+  <a href="/jp/start/getting-started/01-install.html#install-android" class="mq-store-badge mq-store-badge-muted" aria-label="Google Play">
     <span class="mq-store-icon" aria-hidden="true">
       <svg viewBox="0 0 24 24" width="30" height="30" xmlns="http://www.w3.org/2000/svg">
         <path d="M3.61 1.814L13.793 12 3.61 22.186a1.5 1.5 0 0 1-.61-1.21V3.024c0-.5.245-.942.61-1.21z" fill="#00D2FF" />
@@ -1838,21 +2240,45 @@
       </svg>
     </span>
     <span class="mq-store-meta">
-      <span class="mq-store-eyebrow">GET IT ON<span class="mq-store-status mq-store-status-coming">近日公開</span></span>
+      <span class="mq-store-eyebrow">
+        <span>GET IT ON</span>
+        
+          <span class="mq-store-status mq-store-status-coming">近日公開</span>
+        
+      </span>
       <span class="mq-store-name">Google Play</span>
       <span class="mq-store-sub">Android スマホ · 折りたたみ · 14" タブレット</span>
     </span>
+    <span class="mq-store-arrow" aria-hidden="true">→</span>
   </a>
 </div>
 
 
-    <div class="mt-4 mb-1 d-flex align-items-center justify-content-between flex-wrap gap-2">
-      <span class="small fw-bold text-uppercase" style="color: #1e40af; letter-spacing: 0.04em;">
-        Option 2 · Direct Download &amp; One-Time License Purchase (Windows Standalone · Polar)
-      </span>
+    <div class="row g-3 mt-4 pt-3 border-top text-center small text-secondary">
+      
+      <div class="col-md-4">
+        <strong class="text-dark d-block mb-1">🔒 ストア審査済み・自動アップデート</strong>
+        各 OS 公式ストアの署名とサンドボックス検証を経て安心して導入できます。
+      </div>
+      
+      <div class="col-md-4">
+        <strong class="text-dark d-block mb-1">⚡ 起動 1 秒の軽快な動作</strong>
+        純粋ネイティブアプリとして即座に立ち上がり、ローカルの <code>.md</code> フォルダをすぐ開けます。
+      </div>
+      
+      <div class="col-md-4">
+        <strong class="text-dark d-block mb-1">📖 プラットフォーム別導入ガイド</strong>
+        上のストアバッジをクリックするか、<a href="/jp/start/getting-started/01-install.html" class="fw-semibold text-decoration-none">インストール手順ガイド →</a>をご覧ください。
+      </div>
+      
     </div>
+  </div>
+</section>
 
-    
+<!-- SECTION 2: 독립 설치 파일 직접 다운로드 & 1회 영구 라이선스 -->
+<section id="direct-download" class="container my-5" style="scroll-margin-top: 84px;">
+  
+
 
 
 
@@ -1863,44 +2289,83 @@
 <style>
 .mq-direct-box {
   background: #ffffff;
-  border: 1.5px solid #cbd5e1;
+  border: 1px solid #dbe4f0;
+  border-radius: 20px;
+  padding: 2rem 2rem 1.85rem;
+  box-shadow: 0 12px 32px -20px rgba(15, 23, 42, 0.2);
+}
+@media (max-width: 767.98px) {
+  .mq-direct-box {
+    padding: 1.35rem 1.15rem;
+  }
+}
+.mq-os-group {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
   border-radius: 16px;
-  padding: 1.5rem 1.6rem;
-  box-shadow: 0 10px 26px -18px rgba(15, 23, 42, 0.25);
+  padding: 1.15rem 1.2rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.mq-os-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+.mq-os-group-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #0f172a;
 }
 .mq-direct-dl-btn {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.85rem 1.15rem;
+  padding: 0.8rem 1rem;
   border-radius: 12px;
-  background: #f8fafc;
+  background: #ffffff;
   border: 1px solid #cbd5e1;
   color: #0f172a !important;
   text-decoration: none !important;
-  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
 }
 .mq-direct-dl-btn:hover {
   transform: translateY(-2px);
   background: #eff6ff;
   border-color: #2563eb;
+  box-shadow: 0 8px 18px -12px rgba(37, 99, 235, 0.45);
   color: #0f172a !important;
+}
+.mq-direct-dl-file {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.74rem;
+  color: #64748b;
+  word-break: break-all;
 }
 .mq-polar-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.78rem 1.35rem;
+  padding: 0.78rem 1.4rem;
   border-radius: 999px;
   background: linear-gradient(135deg, #2563eb 0%, #4338ca 100%);
   color: #ffffff !important;
   font-weight: 700;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   text-decoration: none !important;
   box-shadow: 0 10px 22px -10px rgba(37, 99, 235, 0.55);
   transition: transform 0.16s ease, filter 0.16s ease;
+  white-space: nowrap;
 }
 .mq-polar-cta:hover {
   transform: translateY(-2px);
@@ -1910,30 +2375,43 @@
 .mq-direct-step {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
   height: 100%;
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   color: #475569;
   line-height: 1.55;
 }
+.mq-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-right: 6px;
+}
 </style>
 
-<div id="direct-purchase" class="mq-direct-box mt-4" style="scroll-margin-top: 84px;">
-  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-    <div>
-      <span class="badge rounded-pill mb-1" style="background: #dbeafe; color: #1e40af; font-weight: 700;">
-        DIRECT DOWNLOAD · ONE-TIME LIFETIME ONLY (NO SUBSCRIPTION · v1.1.1)
+<div id="direct-purchase" class="mq-direct-box" style="scroll-margin-top: 84px;">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+    <div style="max-width: 680px;">
+      <span class="mq-pill-tag mb-2" style="background: #eef2ff; color: #3730a3;">
+        DIRECT DOWNLOAD · ONE-TIME LIFETIME · v1.1.1
       </span>
-      <h3 class="h5 fw-bold text-dark mb-1">
+      <h3 class="h4 fw-bold text-dark mb-1">
         
-          Windows &amp; macOS Standalone Installers &amp; One-Time Lifetime License via Polar
+          Direct Standalone Installers &amp; Lifetime License
         
       </h3>
       <p class="small text-secondary mb-0">
         
-          Includes <strong>100% identical Premium features</strong> as the Store edition.
-          <strong>Direct Download installers do not support monthly/annual subscriptions—this edition is strictly a one-time $79.99 lifetime purchase</strong> (after your 30-day free trial). For subscription tiers, use an official App Store above.
+          Standalone edition with <strong>all Premium features</strong>—try free for 30 days, then unlock forever with a single <strong>$79.99 lifetime key</strong> (no subscription).
         
       </p>
     </div>
@@ -1941,127 +2419,261 @@
     <div>
       
         <a href="https://buy.polar.sh/polar_cl_lwf3SoOrVx4tmietsM6ivzFrf6Nyl6mIk7lSB18kvFl" target="_blank" rel="noopener" class="mq-polar-cta">
-          🔑 Buy Lifetime Key via Polar ($79.99)
+          🔑 Buy Lifetime Key via Polar ($79.99) ↗
         </a>
       
     </div>
   </div>
 
-  <!-- 실제 설치 파일(.exe / .dmg) 직접 다운로드 버튼 -->
-  <div class="row g-3 mb-3">
-    <div class="col-md-6">
-      <a href="/downloads/windows/MarkSketch_Setup_1.1.1_x64.exe" download="MarkSketch_Setup_1.1.1_x64.exe" class="mq-direct-dl-btn">
-        <div>
-          <div class="fw-bold text-dark" style="font-size: 0.95rem;">
-            ⬇️ Windows x64 Installer
-          </div>
-          <div class="small text-secondary">
-            <code>MarkSketch_Setup_1.1.1_x64.exe</code> · Standard Intel / AMD PC
-          </div>
+  <!-- OS별 2컬럼 그룹화: 좌측 Windows(.exe) / 우측 macOS(.dmg) -->
+  <div class="row g-3 mb-4">
+    <!-- Windows Standalone -->
+    <div class="col-lg-6">
+      <div class="mq-os-group">
+        <div class="mq-os-group-head">
+          <span class="mq-os-group-title">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <rect x="2" y="2" width="9.3" height="9.3" rx="1.2" fill="#F25022" />
+              <rect x="12.7" y="2" width="9.3" height="9.3" rx="1.2" fill="#7FBA00" />
+              <rect x="2" y="12.7" width="9.3" height="9.3" rx="1.2" fill="#00A4EF" />
+              <rect x="12.7" y="12.7" width="9.3" height="9.3" rx="1.2" fill="#FFB900" />
+            </svg>
+            Windows 10 / 11 (.exe)
+          </span>
+          <span class="badge rounded-pill text-bg-light border text-secondary">v1.1.1</span>
         </div>
-        <span class="badge text-bg-dark rounded-pill">51.6 MB</span>
-      </a>
+
+        <div class="d-flex flex-column gap-2 flex-grow-1">
+          <a href="/downloads/windows/MarkSketch_Setup_1.1.1_x64.exe" download="MarkSketch_Setup_1.1.1_x64.exe" class="mq-direct-dl-btn">
+            <div class="min-w-0">
+              <div class="fw-bold text-dark" style="font-size: 0.9rem;">
+                Windows x64 Installer
+                <span class="fw-normal text-secondary small">· Intel / AMD</span>
+              </div>
+              <div class="mq-direct-dl-file">MarkSketch_Setup_1.1.1_x64.exe</div>
+            </div>
+            <span class="badge text-bg-dark rounded-pill flex-shrink-0">↓ 51.6 MB</span>
+          </a>
+
+          <a href="/downloads/windows/MarkSketch_Setup_1.1.1_ARM64.exe" download="MarkSketch_Setup_1.1.1_ARM64.exe" class="mq-direct-dl-btn">
+            <div class="min-w-0">
+              <div class="fw-bold text-dark" style="font-size: 0.9rem;">
+                Windows ARM64 Installer
+                <span class="fw-normal text-secondary small">· Surface / Snapdragon</span>
+              </div>
+              <div class="mq-direct-dl-file">MarkSketch_Setup_1.1.1_ARM64.exe</div>
+            </div>
+            <span class="badge text-bg-secondary rounded-pill flex-shrink-0">↓ 47.4 MB</span>
+          </a>
+        </div>
+
+        
+        <div class="mt-3 pt-2 border-top d-flex align-items-center justify-content-between small">
+          <span class="text-secondary">
+            Prefer automatic updates &amp; plans?
+          </span>
+          <a href="https://apps.microsoft.com/detail/9NLJ1FL3M3QT" target="_blank" rel="noopener" class="fw-semibold text-decoration-none">
+            Install from Microsoft Store ↗
+          </a>
+        </div>
+        
+      </div>
     </div>
-    <div class="col-md-6">
-      <a href="/downloads/windows/MarkSketch_Setup_1.1.1_ARM64.exe" download="MarkSketch_Setup_1.1.1_ARM64.exe" class="mq-direct-dl-btn">
-        <div>
-          <div class="fw-bold text-dark" style="font-size: 0.95rem;">
-            ⬇️ Windows ARM64 Installer
-          </div>
-          <div class="small text-secondary">
-            <code>MarkSketch_Setup_1.1.1_ARM64.exe</code> · Surface Pro 11 · Snapdragon · Parallels
-          </div>
+
+    <!-- macOS Standalone -->
+    <div class="col-lg-6">
+      <div class="mq-os-group">
+        <div class="mq-os-group-head">
+          <span class="mq-os-group-title">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="#0f172a" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.95 1.07.08 2.17-.54 2.83-1.33z" />
+            </svg>
+            macOS 14+ (.dmg)
+          </span>
+          <span class="badge rounded-pill" style="background: #dcfce7; color: #166534;">
+            Apple Notarized
+          </span>
         </div>
-        <span class="badge text-bg-secondary rounded-pill">47.4 MB</span>
-      </a>
-    </div>
-    <div class="col-md-6">
-      <a href="/downloads/macos/MarkSketch-1.1.1-Standalone-arm64.dmg" download="MarkSketch-1.1.1-Standalone-arm64.dmg" class="mq-direct-dl-btn">
-        <div>
-          <div class="fw-bold text-dark" style="font-size: 0.95rem;">
-            ⬇️ macOS Apple Silicon (.dmg)
-          </div>
-          <div class="small text-secondary">
-            <code>MarkSketch-1.1.1-Standalone-arm64.dmg</code> · M1 · M2 · M3 · M4 Mac (arm64)
-          </div>
+
+        <div class="d-flex flex-column gap-2 flex-grow-1">
+          <a href="/downloads/macos/MarkSketch-1.1.1-Standalone-arm64.dmg" download="MarkSketch-1.1.1-Standalone-arm64.dmg" class="mq-direct-dl-btn">
+            <div class="min-w-0">
+              <div class="fw-bold text-dark" style="font-size: 0.9rem;">
+                Apple Silicon (.dmg)
+                <span class="fw-normal text-secondary small">· M1 · M2 · M3 · M4</span>
+              </div>
+              <div class="mq-direct-dl-file">MarkSketch-1.1.1-Standalone-arm64.dmg</div>
+            </div>
+            <span class="badge text-bg-dark rounded-pill flex-shrink-0">↓ 7.8 MB</span>
+          </a>
+
+          <a href="/downloads/macos/MarkSketch-1.1.1-Standalone-x86_64.dmg" download="MarkSketch-1.1.1-Standalone-x86_64.dmg" class="mq-direct-dl-btn">
+            <div class="min-w-0">
+              <div class="fw-bold text-dark" style="font-size: 0.9rem;">
+                Intel Mac (.dmg)
+                <span class="fw-normal text-secondary small">· x86_64</span>
+              </div>
+              <div class="mq-direct-dl-file">MarkSketch-1.1.1-Standalone-x86_64.dmg</div>
+            </div>
+            <span class="badge text-bg-secondary rounded-pill flex-shrink-0">↓ 8.2 MB</span>
+          </a>
         </div>
-        <span class="badge text-bg-dark rounded-pill">7.8 MB</span>
-      </a>
-    </div>
-    <div class="col-md-6">
-      <a href="/downloads/macos/MarkSketch-1.1.1-Standalone-x86_64.dmg" download="MarkSketch-1.1.1-Standalone-x86_64.dmg" class="mq-direct-dl-btn">
-        <div>
-          <div class="fw-bold text-dark" style="font-size: 0.95rem;">
-            ⬇️ macOS Intel (.dmg)
-          </div>
-          <div class="small text-secondary">
-            <code>MarkSketch-1.1.1-Standalone-x86_64.dmg</code> · Intel Mac (x86_64 · macOS 14+)
-          </div>
+
+        <div class="mt-3 pt-2 border-top d-flex align-items-center justify-content-between small">
+          <span class="text-secondary">
+            Open .dmg and drag MarkSketch to Applications
+          </span>
+          <span class="text-muted">v1.1.1</span>
         </div>
-        <span class="badge text-bg-secondary rounded-pill">8.2 MB</span>
-      </a>
+      </div>
     </div>
   </div>
 
-  <!-- Polar 구매 및 시리얼 키 활성화 3단계 요약 -->
+  <!-- 3단계 간결 가이드 -->
   <div class="row g-2">
     <div class="col-md-4">
       <div class="mq-direct-step">
-        <strong class="text-dark d-block mb-1">
-          1. Download &amp; Install Wizard
-        </strong>
+        <div class="fw-bold text-dark mb-1">
+          <span class="mq-step-num">1</span>Install &amp; 30-Day Free Trial
+        </div>
         
-          Run <code>Setup.exe</code> on Windows or drag <code>MarkSketch.app</code> from the <code>.dmg</code> to Applications on macOS. Enjoy a 30-day full free trial immediately.
-        
-      </div>
-    </div>
-    <div class="col-md-4">
-      <div class="mq-direct-step">
-        <strong class="text-dark d-block mb-1">
-          2. Buy One-Time Key via Polar
-        </strong>
-        
-          Checkout securely through <strong>Polar.sh (MoR)</strong> with automatic tax/VAT invoicing. Your personal license key arrives by email immediately.
+          Install via <code>.exe</code> or <code>.dmg</code> and start a 30-day full-featured trial—no card required.
         
       </div>
     </div>
     <div class="col-md-4">
       <div class="mq-direct-step">
-        <strong class="text-dark d-block mb-1">
-          3. Enter Key → Unlocked Forever
-        </strong>
+        <div class="fw-bold text-dark mb-1">
+          <span class="mq-step-num">2</span>One-Time Purchase ($79.99)
+        </div>
         
-          Click the license badge in MarkSketch and paste your Polar key (or offline <code>MSK1-...</code> key) to unlock all Premium features permanently.
+          Pay once via <strong>Polar.sh</strong> (tax/VAT included) and receive your lifetime license key instantly by email.
+        
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="mq-direct-step">
+        <div class="fw-bold text-dark mb-1">
+          <span class="mq-step-num">3</span>Enter Key → Unlocked Forever
+        </div>
+        
+          Paste your key (or offline <code>MSK1-...</code> key) in the app license badge to unlock permanently.
         
       </div>
     </div>
   </div>
 </div>
 
-
-    <div class="row g-3 mt-4 text-center small text-secondary">
-      
-      <div class="col-md-4">
-        <strong class="text-dark">🔒 ストア審査済み・自動アップデート</strong><br />
-        各 OS 公式ストアの署名とサンドボックス検証を経て安心して導入できます。
-      </div>
-      
-      <div class="col-md-4">
-        <strong class="text-dark">⚡ 起動 1 秒の軽快な動作</strong><br />
-        純粋ネイティブアプリとして即座に立ち上がり、ローカルの <code>.md</code> フォルダをすぐ開けます。
-      </div>
-      
-      <div class="col-md-4">
-        <strong class="text-dark">📖 プラットフォーム別導入ガイド</strong><br />
-        上のストアバッジをクリックするか、<a href="/jp/start/getting-started/01-install.html" class="fw-semibold text-decoration-none">インストール手順ガイド →</a>をご覧ください。
-      </div>
-      
-    </div>
-  </div>
 </section>
 
+<style>
+  .mq-guide-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  }
+  .mq-guide-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 34px rgba(15, 23, 42, 0.09);
+    border-color: #cbd5e1;
+  }
+  .mq-guide-media {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #f1f5f9;
+    border-bottom: 1px solid #eef2f6;
+  }
+  .mq-guide-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+  .mq-guide-card:hover .mq-guide-media img {
+    transform: scale(1.04);
+  }
+  .mq-guide-body {
+    padding: 1.15rem 1.2rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+  }
+  .mq-guide-title {
+    font-size: 1.04rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 0.7rem;
+    letter-spacing: -0.01em;
+  }
+  .mq-guide-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem 0;
+    flex: 1 1 auto;
+  }
+  .mq-guide-list li {
+    margin-bottom: 0.42rem;
+    line-height: 1.45;
+  }
+  .mq-guide-list a {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 0.82rem;
+    color: #475569;
+    text-decoration: none;
+    padding: 3px 6px;
+    margin: 0 -6px;
+    border-radius: 7px;
+    transition: background 0.14s ease, color 0.14s ease;
+  }
+  .mq-guide-list a::before {
+    content: "›";
+    color: #94a3b8;
+    font-weight: 700;
+    flex-shrink: 0;
+    transition: transform 0.14s ease, color 0.14s ease;
+  }
+  .mq-guide-list a:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+  }
+  .mq-guide-list a:hover::before {
+    color: #2563eb;
+    transform: translateX(2px);
+  }
+  .mq-guide-btn {
+    margin-top: auto;
+    font-size: 0.83rem;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  }
+  .mq-guide-btn:hover {
+    background: #0f172a;
+    border-color: #0f172a;
+    color: #ffffff;
+  }
+</style>
+
 <section class="container my-5">
-  <div class="text-center mb-4">
+  <div class="text-center mb-4 pb-1">
     <span class="mq-pill-tag mb-2" style="background: #f0fdf4; color: #166534;">USER GUIDE</span>
     <h2 class="fw-bold text-dark">体系的なユーザーマニュアル</h2>
     <p class="text-secondary">導入からプロの活用術まで、目的のテーマを段階的に学べます。</p>
@@ -2069,83 +2681,115 @@
 
   <div class="row g-4">
     
+    
     <div class="col-md-6 col-lg-3">
-      <div class="mq-card p-4 d-flex flex-column">
-        <span class="mq-pill-tag mb-2 align-self-start" style="background: #e0f2fe; color: #0369a1;">START &amp; WORKSPACE</span>
-        <h5 class="fw-bold text-dark mb-2">導入・画面・ワークスペース</h5>
-        <ul class="list-unstyled small text-secondary mb-3 flex-grow-1">
-          
-          <li class="mb-1"><a href="/jp/start/getting-started/01-install.html" class="text-decoration-none text-secondary">1.1 インストールと初回起動（5プラットフォーム）</a></li>
-          
-          <li class="mb-1"><a href="/jp/start/getting-started/02-layout.html" class="text-decoration-none text-secondary">1.2 メニュー構造と6つの画面エリア</a></li>
-          
-          <li class="mb-1"><a href="/jp/start/workspace/02-multitab-quickopen.html" class="text-decoration-none text-secondary">2.2 マルチタブ・最近の履歴・クイックオープン</a></li>
-          
-          <li class="mb-1"><a href="/jp/start/getting-started/03-plans-restore.html" class="text-decoration-none text-secondary">1.3 30日無料体験・プランと復元</a></li>
-          
-        </ul>
-        <a href="/jp/start/" class="btn btn-sm btn-outline-dark rounded-pill">統合マニュアルを開く</a>
+      <div class="mq-guide-card">
+        
+        <a href="/jp/start/" class="mq-guide-media" tabindex="-1" aria-hidden="true">
+          <img src="/assets/img/features/manual_01_start.jpg" alt="導入・画面・ワークスペース" loading="lazy" />
+        </a>
+        
+        <div class="mq-guide-body">
+          <span class="mq-pill-tag mb-2 align-self-start" style="background: #e0f2fe; color: #0369a1; font-size: 0.72rem;">START &amp; WORKSPACE</span>
+          <h5 class="mq-guide-title">導入・画面・ワークスペース</h5>
+          <ul class="mq-guide-list">
+            
+            <li><a href="/jp/start/getting-started/01-install.html">1.1 インストールと初回起動（5プラットフォーム）</a></li>
+            
+            <li><a href="/jp/start/getting-started/02-layout.html">1.2 メニュー構造と6つの画面エリア</a></li>
+            
+            <li><a href="/jp/start/workspace/02-multitab-quickopen.html">2.2 マルチタブ・最近の履歴・クイックオープン</a></li>
+            
+            <li><a href="/jp/start/getting-started/03-plans-restore.html">1.3 30日無料体験・プランと復元</a></li>
+            
+          </ul>
+          <a href="/jp/start/" class="mq-guide-btn">統合マニュアルを開く →</a>
+        </div>
       </div>
     </div>
     
+    
     <div class="col-md-6 col-lg-3">
-      <div class="mq-card p-4 d-flex flex-column">
-        <span class="mq-pill-tag mb-2 align-self-start" style="background: #f3e8ff; color: #7e22ce;">EDITING &amp; EXPORT</span>
-        <h5 class="fw-bold text-dark mb-2">編集・生産性・エクスポート</h5>
-        <ul class="list-unstyled small text-secondary mb-3 flex-grow-1">
-          
-          <li class="mb-1"><a href="/jp/start/editing/01-editing-modes.html" class="text-decoration-none text-secondary">3.1 Preview 直接編集・1:1 分割同期</a></li>
-          
-          <li class="mb-1"><a href="/jp/start/editing/04-rich-copy-links.html" class="text-decoration-none text-secondary">3.4 書式付きコピー・スマート貼り付け</a></li>
-          
-          <li class="mb-1"><a href="/jp/start/productivity/02-os-quicklook.html" class="text-decoration-none text-secondary">4.2 Finder Quick Look と OS 連携</a></li>
-          
-          <li class="mb-1"><a href="/jp/start/export/01-export-formats.html" class="text-decoration-none text-secondary">5.1 5種類のエクスポート（PDF・HTML・MD）</a></li>
-          
-        </ul>
-        <a href="/jp/start/editing/01-editing-modes.html" class="btn btn-sm btn-outline-dark rounded-pill">編集ガイドを開く</a>
+      <div class="mq-guide-card">
+        
+        <a href="/jp/start/editing/01-editing-modes.html" class="mq-guide-media" tabindex="-1" aria-hidden="true">
+          <img src="/assets/img/features/manual_02_editing.jpg" alt="編集・生産性・エクスポート" loading="lazy" />
+        </a>
+        
+        <div class="mq-guide-body">
+          <span class="mq-pill-tag mb-2 align-self-start" style="background: #f3e8ff; color: #7e22ce; font-size: 0.72rem;">EDITING &amp; EXPORT</span>
+          <h5 class="mq-guide-title">編集・生産性・エクスポート</h5>
+          <ul class="mq-guide-list">
+            
+            <li><a href="/jp/start/editing/01-editing-modes.html">3.1 Preview 直接編集・1:1 分割同期</a></li>
+            
+            <li><a href="/jp/start/editing/04-rich-copy-links.html">3.4 書式付きコピー・スマート貼り付け</a></li>
+            
+            <li><a href="/jp/start/productivity/02-os-quicklook.html">4.2 Finder Quick Look と OS 連携</a></li>
+            
+            <li><a href="/jp/start/export/01-export-formats.html">5.1 5種類のエクスポート（PDF・HTML・MD）</a></li>
+            
+          </ul>
+          <a href="/jp/start/editing/01-editing-modes.html" class="mq-guide-btn">編集ガイドを開く →</a>
+        </div>
       </div>
     </div>
     
+    
     <div class="col-md-6 col-lg-3">
-      <div class="mq-card p-4 d-flex flex-column">
-        <span class="mq-pill-tag mb-2 align-self-start" style="background: #dcfce7; color: #15803d;">SYNTAX · 2トラック</span>
-        <h5 class="fw-bold text-dark mb-2">Markdown・Markdown2 記法</h5>
-        <ul class="list-unstyled small text-secondary mb-3 flex-grow-1">
-          
-          <li class="mb-1"><a href="/jp/syntax/standard/" class="text-decoration-none text-secondary"><strong>① 標準 Markdown 記法</strong>（GFM）</a></li>
-          
-          <li class="mb-1"><a href="/jp/syntax/extended/" class="text-decoration-none text-secondary"><strong>② 拡張 Markdown2 記法</strong>（MarkSketch 独自）</a></li>
-          
-          <li class="mb-1"><a href="/jp/syntax/extended/01-image-layout.html" class="text-decoration-none text-secondary">· 画像サイズ・配置・キャプション</a></li>
-          
-          <li class="mb-1"><a href="/jp/syntax/extended/02-columns.html" class="text-decoration-none text-secondary">· マルチカラム（:::columns）＆コールアウト</a></li>
-          
-          <li class="mb-1"><a href="/jp/syntax/extended/04-includes.html" class="text-decoration-none text-secondary">· 文書分割とインライン結合</a></li>
-          
-          <li class="mb-1"><a href="/jp/syntax/extended/06-mermaid-youtube.html" class="text-decoration-none text-secondary">· オフライン Mermaid・YouTube 埋め込み</a></li>
-          
-        </ul>
-        <a href="/jp/syntax/" class="btn btn-sm btn-outline-dark rounded-pill">記法ガイドを開く</a>
+      <div class="mq-guide-card">
+        
+        <a href="/jp/syntax/" class="mq-guide-media" tabindex="-1" aria-hidden="true">
+          <img src="/assets/img/features/manual_03_syntax.jpg" alt="Markdown・Markdown2 記法" loading="lazy" />
+        </a>
+        
+        <div class="mq-guide-body">
+          <span class="mq-pill-tag mb-2 align-self-start" style="background: #dcfce7; color: #15803d; font-size: 0.72rem;">SYNTAX · 2トラック</span>
+          <h5 class="mq-guide-title">Markdown・Markdown2 記法</h5>
+          <ul class="mq-guide-list">
+            
+            <li><a href="/jp/syntax/standard/"><strong>① 標準 Markdown 記法</strong>（GFM）</a></li>
+            
+            <li><a href="/jp/syntax/extended/"><strong>② 拡張 Markdown2 記法</strong>（MarkSketch 独自）</a></li>
+            
+            <li><a href="/jp/syntax/extended/01-image-layout.html">· 画像サイズ・配置・キャプション</a></li>
+            
+            <li><a href="/jp/syntax/extended/02-columns.html">· マルチカラム（:::columns）＆コールアウト</a></li>
+            
+            <li><a href="/jp/syntax/extended/04-includes.html">· 文書分割とインライン結合</a></li>
+            
+            <li><a href="/jp/syntax/extended/06-mermaid-youtube.html">· オフライン Mermaid・YouTube 埋め込み</a></li>
+            
+          </ul>
+          <a href="/jp/syntax/" class="mq-guide-btn">記法ガイドを開く →</a>
+        </div>
       </div>
     </div>
     
+    
     <div class="col-md-6 col-lg-3">
-      <div class="mq-card p-4 d-flex flex-column">
-        <span class="mq-pill-tag mb-2 align-self-start" style="background: #fef3c7; color: #b45309;">SPECIAL TOOLS</span>
-        <h5 class="fw-bold text-dark mb-2">板書・Git・AI スタジオ</h5>
-        <ul class="list-unstyled small text-secondary mb-3 flex-grow-1">
-          
-          <li class="mb-1"><a href="/jp/annotation/" class="text-decoration-none text-secondary"><strong>板書・発表・MP4 録画特集</strong></a></li>
-          
-          <li class="mb-1"><a href="/jp/start/annotation/04-slides-mp4.html" class="text-decoration-none text-secondary"><strong>16:9 スライド＆MP4 録画マニュアル</strong></a></li>
-          
-          <li class="mb-1"><a href="/jp/git/" class="text-decoration-none text-secondary"><strong>内蔵 Git バージョン管理</strong></a></li>
-          
-          <li class="mb-1"><a href="/jp/ai/" class="text-decoration-none text-secondary"><strong>BYOK AI・デュアル画像スタジオ</strong></a></li>
-          
-        </ul>
-        <a href="/jp/annotation/" class="btn btn-sm btn-outline-dark rounded-pill">特化機能を見る</a>
+      <div class="mq-guide-card">
+        
+        <a href="/jp/annotation/" class="mq-guide-media" tabindex="-1" aria-hidden="true">
+          <img src="/assets/img/features/manual_04_special.jpg" alt="板書・Git・AI スタジオ" loading="lazy" />
+        </a>
+        
+        <div class="mq-guide-body">
+          <span class="mq-pill-tag mb-2 align-self-start" style="background: #fef3c7; color: #b45309; font-size: 0.72rem;">SPECIAL TOOLS</span>
+          <h5 class="mq-guide-title">板書・Git・AI スタジオ</h5>
+          <ul class="mq-guide-list">
+            
+            <li><a href="/jp/annotation/"><strong>板書・発表・MP4 録画特集</strong></a></li>
+            
+            <li><a href="/jp/start/annotation/04-slides-mp4.html"><strong>16:9 スライド＆MP4 録画マニュアル</strong></a></li>
+            
+            <li><a href="/jp/git/"><strong>内蔵 Git バージョン管理</strong></a></li>
+            
+            <li><a href="/jp/ai/"><strong>BYOK AI・デュアル画像スタジオ</strong></a></li>
+            
+          </ul>
+          <a href="/jp/annotation/" class="mq-guide-btn">特化機能を見る →</a>
+        </div>
       </div>
     </div>
     
@@ -2186,190 +2830,268 @@
 
 
 
-<footer class="border-top mt-5 pt-5 pb-4 bg-light text-secondary">
+
+
+
+
+
+
+
+
+<style>
+  .mq-footer {
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    color: #64748b;
+  }
+  .mq-footer-heading {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #0f172a;
+    margin-bottom: 0.85rem;
+  }
+  .mq-footer-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.84rem;
+    transition: color 0.14s ease;
+  }
+  .mq-footer-link:hover {
+    color: #2563eb;
+  }
+  .mq-footer-stores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 0.9rem;
+  }
+  .mq-footer-store-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 11px;
+    border-radius: 10px;
+    background: #0f172a;
+    color: #f8fafc !important;
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    border: 1px solid rgba(15, 23, 42, 0.18);
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .mq-footer-store-btn:hover {
+    transform: translateY(-1px);
+    background: #1e293b;
+    border-color: #2563eb;
+    color: #ffffff !important;
+  }
+  .mq-footer-store-btn.is-live {
+    background: linear-gradient(135deg, #0f172a 0%, #172554 100%);
+    border-color: rgba(56, 189, 248, 0.55);
+  }
+  .mq-footer-live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #4ade80;
+    display: inline-block;
+  }
+  .mq-footer-mail {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #334155;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    padding: 4px 12px;
+    text-decoration: none;
+    transition: border-color 0.14s ease, color 0.14s ease;
+  }
+  .mq-footer-mail:hover {
+    border-color: #2563eb;
+    color: #2563eb;
+  }
+  .mq-footer-bottom {
+    border-top: 1px solid #e2e8f0;
+    font-size: 0.79rem;
+  }
+  .mq-footer-gray-logo {
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    filter: grayscale(100%) contrast(0.95);
+    opacity: 0.55;
+    transition: opacity 0.2s ease, filter 0.2s ease;
+  }
+  .mq-footer-gray-brand:hover .mq-footer-gray-logo {
+    filter: grayscale(0%);
+    opacity: 0.95;
+  }
+</style>
+
+<footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 mb-4">
-      <div class="col-lg-5">
-        <div class="d-flex align-items-center mb-3">
-          <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="32" height="32" class="me-2" style="border-radius: 7px;">
+    <div class="row g-4 pb-4 align-items-start">
+      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
+      <div class="col-lg-4">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
+          <span class="badge rounded-pill text-bg-light border text-secondary" style="font-size: 0.7rem;">v1.1.1</span>
         </div>
-        <p class="small text-secondary mb-3 pe-lg-4 lh-base">
-          独自のクラウドDBに縛られず、ローカルの純粋な .md フォルダをそのまま管理できる5大プラットフォーム対応の純粋ネイティブMarkdownアプリ（macOS・Windows・iPad・iPhone・Android）。30日間の全機能無料体験後、Basic($9.99/年)・Pro($19.99/年)・Premium($29.99/年)または買い切り($79.99)から選べます。
+        <p class="small text-secondary mb-3 pe-lg-3" style="line-height: 1.58;">
+          ローカル .md 執筆から板書・16:9 発表・チャート・Git・書き出しまで完結する 5 プラットフォーム純粋ネイティブアプリ。
         </p>
-        <div class="d-flex flex-wrap gap-2 mb-3">
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#LocalFirst</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#MarkSketch</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#macOS_Windows</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#iPad_iPhone</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Android</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Markdown2</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#講義板書</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#内蔵Git</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#BYOK_AI</span>
-          
+
+        <!-- Apple / Microsoft / Google 스토어 콤팩트 로고 버튼 -->
+        <div class="mq-footer-stores">
+          <a href="https://apps.microsoft.com/detail/9NLJ1FL3M3QT" target="_blank" rel="noopener" class="mq-footer-store-btn is-live" aria-label="Microsoft Store">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <rect x="2" y="2" width="9.3" height="9.3" rx="1.2" fill="#F25022"/>
+              <rect x="12.7" y="2" width="9.3" height="9.3" rx="1.2" fill="#7FBA00"/>
+              <rect x="2" y="12.7" width="9.3" height="9.3" rx="1.2" fill="#00A4EF"/>
+              <rect x="12.7" y="12.7" width="9.3" height="9.3" rx="1.2" fill="#FFB900"/>
+            </svg>
+            <span>Microsoft</span>
+            <span class="mq-footer-live-dot" aria-hidden="true"></span>
+          </a>
+
+          <a href="/jp/start/getting-started/01-install.html#install-apple" class="mq-footer-store-btn " aria-label="Apple App Store">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="#ffffff" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.95 1.07.08 2.17-.54 2.83-1.33z"/>
+            </svg>
+            <span>App Store</span>
+          </a>
+
+          <a href="/jp/start/getting-started/01-install.html#install-android" class="mq-footer-store-btn " aria-label="Google Play">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <path d="M3.61 1.814L13.793 12 3.61 22.186a1.5 1.5 0 0 1-.61-1.21V3.024c0-.5.245-.942.61-1.21z" fill="#00D2FF"/>
+              <path d="M17.217 8.576L13.793 12l3.424 3.424 3.87-2.203c.727-.414.727-1.464 0-1.878l-3.87-2.767z" fill="#FFD400"/>
+              <path d="M3.61 1.814c.385-.276.9-.31 1.356-.05l12.25 6.812L13.793 12 3.61 1.814z" fill="#00F076"/>
+              <path d="M13.793 12l3.424 3.424-12.25 6.812a1.33 1.33 0 0 1-1.356-.05L13.793 12z" fill="#FF3A44"/>
+            </svg>
+            <span>Google Play</span>
+          </a>
         </div>
+
+        <a href="mailto:support@jiny.app" class="mq-footer-mail">
+          <i class="bi bi-envelope"></i>
+          <span>support@jiny.app</span>
+        </a>
       </div>
 
-      <div class="col-6 col-lg-3">
-        <h6 class="fw-bold text-dark mb-3">ユーザーマニュアル</h6>
-        <ul class="list-unstyled small mb-0">
+      <!-- 2열: 제품 -->
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="mq-footer-heading">製品</div>
+        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
           
-          <li class="mb-2">
-            <a href="/jp/feature.html" class="text-secondary text-decoration-none">
-              ✨ 主な特徴・機能紹介
-            </a>
+          <li>
+            <a href="/jp/feature.html" class="mq-footer-link">主な機能</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/jp/changelog.html" class="text-secondary text-decoration-none">
-              📜 バージョン履歴・リリースノート (v1.1.0)
-            </a>
+          <li>
+            <a href="/jp/pricing.html" class="mq-footer-link">料金プラン</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/jp/start/" class="text-secondary text-decoration-none">
-              ユーザーマニュアル（導入・編集・応用）
-            </a>
+          <li>
+            <a href="/jp/download.html" class="mq-footer-link">ダウンロード</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/jp/syntax/" class="text-secondary text-decoration-none">
-              Markdown 記法（標準・Markdown2）
-            </a>
+          <li>
+            <a href="/jp/start/getting-started/01-install.html" class="mq-footer-link">インストールガイド</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/jp/annotation/" class="text-secondary text-decoration-none">
-              板書・スライド発表・MP4録画
-            </a>
-          </li>
-          
-          <li class="mb-2">
-            <a href="/jp/git/" class="text-secondary text-decoration-none">
-              内蔵 Git バージョン管理
-            </a>
-          </li>
-          
-          <li class="mb-2">
-            <a href="/jp/ai/" class="text-secondary text-decoration-none">
-              BYOK AI 執筆・画像スタジオ
-            </a>
+          <li>
+            <a href="/jp/changelog.html" class="mq-footer-link">更新履歴 (v1.1.1)</a>
           </li>
           
         </ul>
       </div>
 
-      <div class="col-6 col-lg-4">
-        <h6 class="fw-bold text-dark mb-3">主要ドキュメント・リソース</h6>
-        <ul class="list-unstyled small mb-0">
+      <!-- 3열: 매뉴얼 -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="mq-footer-heading">ドキュメント</div>
+        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
           
-          <li class="mb-2">
-            <a href="/jp/start/getting-started/02-layout.html"
+          <li>
+            <a href="/jp/start/"
                
-               class="text-secondary text-decoration-none">
-              メニュー構造と6つの画面エリア
-            </a>
+               class="mq-footer-link">ユーザーマニュアル</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/jp/syntax/standard/"
+          <li>
+            <a href="/jp/syntax/"
                
-               class="text-secondary text-decoration-none">
-              ① 標準 Markdown 記法
-            </a>
+               class="mq-footer-link">標準・拡張記法</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/jp/syntax/extended/"
+          <li>
+            <a href="/jp/syntax/extended/07-charts-collapse.html"
                
-               class="text-secondary text-decoration-none">
-              ② 拡張 Markdown2 記法
-            </a>
+               class="mq-footer-link">8種チャート・折りたたみ</a>
           </li>
           
-          <li class="mb-2">
+          <li>
             <a href="/jp/start/export/01-export-formats.html"
                
-               class="text-secondary text-decoration-none">
-              5種類のエクスポート（PDF・HTML・MD）
-            </a>
+               class="mq-footer-link">7種文書書き出し (PPTX·DOCX)</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/jp/start/productivity/03-settings-shortcuts.html"
+          <li>
+            <a href="/jp/start/workspace/01-workspace-explorer.html"
                
-               class="text-secondary text-decoration-none">
-              環境設定・8言語対応・ショートカット
-            </a>
+               class="mq-footer-link">ワークスペース管理</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/jp/pricing.html"
-               
-               class="text-secondary text-decoration-none">
-              料金・プラン（30日無料・$9.99/年〜）
-            </a>
+        </ul>
+      </div>
+
+      <!-- 4열: 특화 기능 · 지원 -->
+      <div class="col-12 col-md-4 col-lg-3">
+        <div class="mq-footer-heading">特化機能・サポート</div>
+        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+          
+          <li>
+            <a href="/jp/annotation/" class="mq-footer-link">板書・スライド・MP4</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/jp/support.html"
-               
-               class="text-secondary text-decoration-none">
-              サポートセンター（FAQ・お問い合わせ）
-            </a>
+          <li>
+            <a href="/jp/git/" class="mq-footer-link">内蔵 Git 管理</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/jp/start/getting-started/03-plans-restore.html"
-               
-               class="text-secondary text-decoration-none">
-              無料体験・プランと購入の復元
-            </a>
+          <li>
+            <a href="/jp/ai/" class="mq-footer-link">BYOK AI スタジオ</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/jp/terms.html"
-               
-               class="text-secondary text-decoration-none">
-              利用規約（Terms of Use）
-            </a>
+          <li>
+            <a href="/jp/support.html" class="mq-footer-link">サポート・FAQ</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/jp/privacy.html"
-               
-               class="text-secondary text-decoration-none">
-              プライバシーポリシー（Privacy Policy）
-            </a>
+          <li>
+            <a href="/jp/privacy.html" class="mq-footer-link">利用規約・プライバシー</a>
           </li>
           
         </ul>
       </div>
     </div>
 
-    <hr class="my-3 text-muted">
-    <div class="row align-items-center small">
-      <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
-        <p class="mb-0 text-secondary">
-          Copyright &copy; 2026 <strong>JinyDev</strong>. All Rights Reserved.
-        </p>
+    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+        <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
+        <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. All Rights Reserved.</span>
+        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
       </div>
-      <div class="col-md-6 text-center text-md-end">
-        <a href="mailto:support@jiny.app" class="text-decoration-none text-secondary me-3"><i class="bi bi-envelope me-1"></i>support@jiny.app</a>
-        <a href="/jp/support.html" class="text-decoration-none text-secondary me-3">サポート</a>
-        <a href="/jp/terms.html" class="text-decoration-none text-secondary me-3">利用規約</a>
-        <a href="/jp/privacy.html" class="text-decoration-none text-secondary me-3">プライバシーポリシー</a>
-        <a href="#" class="text-decoration-none text-secondary" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+      <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
+        <a href="/jp/support.html" class="mq-footer-link" style="font-size: 0.79rem;">サポート</a>
+        <a href="/jp/terms.html" class="mq-footer-link" style="font-size: 0.79rem;">利用規約</a>
+        <a href="/jp/privacy.html" class="mq-footer-link" style="font-size: 0.79rem;">プライバシーポリシー</a>
+        <a href="#" class="mq-footer-link" style="font-size: 0.79rem;" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
           トップへ戻る ↑
         </a>
       </div>

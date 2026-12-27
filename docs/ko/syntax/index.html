@@ -943,186 +943,450 @@
 </nav>
 
     <div class="bd-content ps-lg-4">
-      <p><a href="../">홈</a> &gt; <strong>문법 가이드</strong></p>
+      
+<style>
+  .ms-sh { word-break: keep-all; overflow-wrap: break-word; }
+  .ms-sh-hero {
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #dbe4f0;
+    background: #ffffff;
+    box-shadow: 0 16px 36px -22px rgba(15, 23, 42, 0.2);
+    margin-bottom: 2rem;
+  }
+  .ms-sh-hero-img {
+    width: 100%;
+    aspect-ratio: 16 / 8;
+    object-fit: cover;
+    display: block;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .ms-sh-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.24rem 0.72rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .ms-sh-demo-card {
+    border-radius: 16px;
+    border: 1px solid #dbe4f0;
+    background: #ffffff;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 22px -16px rgba(15, 23, 42, 0.14);
+  }
+  .ms-sh-code-bar {
+    background: #0f172a;
+    color: #e2e8f0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    padding: 0.85rem 1rem;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    border-bottom: 1px solid #1e293b;
+  }
+  .ms-sh-preview-box {
+    padding: 0.95rem 1rem;
+    background: #ffffff;
+    flex-grow: 1;
+    font-size: 0.85rem;
+    color: #334155;
+  }
+  .ms-sh-chapter-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.05rem 1.15rem;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    text-decoration: none;
+    color: #0f172a;
+    height: 100%;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .ms-sh-chapter-card:hover {
+    transform: translateY(-2px);
+    border-color: #6366f1;
+    box-shadow: 0 12px 24px -16px rgba(67, 56, 202, 0.28);
+    color: #1d4ed8;
+  }
+  .ms-sh-key {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 0.18rem 0.5rem;
+    border-radius: 6px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 1px 0 #cbd5e1;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+</style>
 
-<h1 id="marksketch-마크다운-문법-가이드">MarkSketch 마크다운 문법 가이드</h1>
-
-<p>MarkSketch의 문법 체계는 목적에 따라 크게 <strong>2가지 줄기</strong>로 나뉩니다.</p>
-
-<div class="row g-4 my-3">
-  <div class="col-md-6">
-    <div class="p-4 border rounded-4 h-100" style="background: #f8fafc;">
-      <span class="badge rounded-pill mb-2" style="background: #e0f2fe; color: #0369a1;">줄기 1 · 표준 공용 문법</span>
-      <h3 class="h5 fw-bold text-dark mt-1">1. 기본 문법 (Standard Markdown)</h3>
-      <p class="small text-secondary mb-3">
-        GitHub, Notion, 블로그, 기술 문서 등 <strong>어디서나 공통으로 사용하는 표준 마크다운(CommonMark / GFM)</strong> 문법입니다.
-        MarkSketch는 표준 문법을 빠르고 정확하게 렌더링하며, Preview 화면에서 직접 편집할 수 있습니다.
-      </p>
-      <a href="./standard/" class="btn btn-sm btn-dark rounded-pill px-3">기본 문법 자세히 보기 →</a>
+<div class="ms-sh">
+  <!-- 1. ILLUSTRATED SYNTAX HERO -->
+  <div class="ms-sh-hero">
+    <img src="/assets/img/features/syntax_hub_hero.jpg" alt="MarkSketch 마크다운 문법 가이드" class="ms-sh-hero-img" loading="eager" />
+    <div class="p-4">
+      <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+        <span class="ms-sh-pill" style="background: #ede9fe; color: #5b21b6;">VISUAL MARKDOWN &amp; MARKDOWN2 SYNTAX GUIDE</span>
+        <span class="ms-sh-pill" style="background: #dcfce7; color: #166534;">v1.1.1</span>
+      </div>
+      <h1 class="h2 fw-bold text-dark mb-2" style="letter-spacing: -0.02em;">MarkSketch 마크다운 문법 가이드</h1>
+      <p class="text-secondary mb-3" style="line-height: 1.68;">외워야 하는 딱딱한 문법 사전이 아닙니다. 표준 마크다운(CommonMark/GFM)부터 v1.1.1 오프라인 8종 벡터 차트, 접기 아코디언(:::collapse), 8종 색상 인용구, 통합 ![]() 미디어까지 실제 화면 예시와 단축키로 쉽게 익히세요.</p>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="#syntax-standard" class="btn btn-dark btn-sm rounded-pill px-3 py-2 fw-semibold">① 기본 문법 (GFM) ↓</a>
+        <a href="#syntax-extended" class="btn btn-primary btn-sm rounded-pill px-3 py-2 fw-semibold">② Markdown2 확장 문법 ↓</a>
+        <a href="#syntax-shortcuts" class="btn btn-outline-dark btn-sm rounded-pill px-3 py-2 fw-semibold">작성 단축키 ↓</a>
+      </div>
     </div>
   </div>
-  <div class="col-md-6">
-    <div class="p-4 border rounded-4 h-100" style="background: #f5f3ff;">
-      <span class="badge rounded-pill mb-2" style="background: #ede9fe; color: #5b21b6;">줄기 2 · MarkSketch 고유 확장</span>
-      <h3 class="h5 fw-bold text-dark mt-1">2. 확장 문법 (MarkSketch Markdown2)</h3>
-      <p class="small text-secondary mb-3">
-        표준 마크다운의 한계를 보완하기 위해 <strong>MarkSketch가 고유하게 제공하는 확장 문법</strong>입니다.
-        이미지 크기·배치, 2~4단 레이아웃, 콜아웃 박스, 문서 분할·인라인 결합까지 지원하며, GitHub 호환 변환도 자동 제공합니다.
-      </p>
-      <a href="./extended/" class="btn btn-sm btn-primary rounded-pill px-3">확장 문법 자세히 보기 →</a>
+
+  <!-- 2. TWO-TRACK VISUAL OVERVIEW -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-6">
+      <div class="p-4 rounded-4 border h-100" style="background: #f8fafc;">
+        <span class="ms-sh-pill mb-2" style="background: #e0f2fe; color: #0369a1;">줄기 1 · 표준 공용 문법</span>
+        <h2 class="h5 fw-bold text-dark mb-2">1. 기본 문법 (Standard Markdown · GFM)</h2>
+        <p class="small text-secondary mb-3 lh-base">GitHub · Notion · 블로그 어디서나 100% 공용으로 쓰이는 표준 문법입니다. 8종 다중 색상 &gt; 주석문과 오프라인 Excel/CSV 표 자동 삽입까지 Preview 화면에서 바로 편집합니다.</p>
+        <a href="/ko/syntax/standard/index.html" class="btn btn-sm btn-dark rounded-pill px-3 fw-semibold">기본 문법 개요 보기 →</a>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="p-4 rounded-4 border h-100" style="background: #f5f3ff; border-color: #ddd6fe !important;">
+        <span class="ms-sh-pill mb-2" style="background: #ede9fe; color: #5b21b6;">줄기 2 · MarkSketch v1.1.1 확장</span>
+        <h2 class="h5 fw-bold text-dark mb-2">2. 확장 문법 (MarkSketch Markdown2)</h2>
+        <p class="small text-secondary mb-3 lh-base">이미지 리사이즈·캡션, :::columns 다단 카드, :::collapse 접기 아코디언, 오프라인 8종 벡터 차트, Mermaid 6종, 통합 ![]() 미디어(YouTube·MP4·MP3)까지 지원하며 GitHub 호환 변환도 영구 무료입니다.</p>
+        <a href="/ko/syntax/extended/index.html" class="btn btn-sm btn-primary rounded-pill px-3 fw-semibold">확장 문법 개요 보기 →</a>
+      </div>
     </div>
   </div>
-</div>
 
-<hr />
+  <!-- 3. REAL APP SPLIT-SYNC SCREENSHOT: CODE <-> PREVIEW -->
+  <div class="rounded-4 overflow-hidden border bg-white shadow-sm mb-5">
+    <div class="px-3 px-md-4 py-3 border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2" style="background: #f8fafc;">
+      <div>
+        <span class="ms-sh-pill mb-1" style="background: #e0e7ff; color: #3730a3;">REAL APP SCREEN · CODE ↔ PREVIEW 1:1 SYNC</span>
+        <div class="fw-bold text-dark">왼쪽에 문법을 쓰면 오른쪽에서 즉시 출판 품질로 완성됩니다</div>
+      </div>
+      <span class="ms-sh-key">⌥⌘3 / Ctrl+Alt+3</span>
+    </div>
+    <div class="p-2 p-md-3" style="background: #f1f5f9;">
+      <img src="/assets/img/screenshots/ko/split-sync.png" alt="왼쪽에 문법을 쓰면 오른쪽에서 즉시 출판 품질로 완성됩니다" class="img-fluid rounded-3 border w-100" style="display: block; border-color: #cbd5e1 !important;" loading="lazy" />
+    </div>
+    <div class="px-3 px-md-4 py-3 small text-secondary bg-white border-top">
+      1:1 분할 모드(⌥⌘3 / Ctrl+Alt+3)에서는 마크다운 원문과 렌더링 결과가 줄 단위로 실시간 동기화되며, 서식 툴바 버튼에 마우스를 올리면 문법 예시와 단축키가 툴팁으로 즉시 안내됩니다.
+    </div>
+  </div>
 
-<h2 id="기본-문법-vs-확장-문법-구조-비교">기본 문법 vs 확장 문법 구조 비교</h2>
+  <!-- 4. INTERACTIVE "INPUT -> VISUAL RESULT" v1.1.1 HIGHLIGHTS -->
+  <div class="mb-5">
+    <span class="ms-sh-pill mb-2" style="background: #fef3c7; color: #92400e;">v1.1.1 INSTANT VISUAL EXAMPLES</span>
+    <h2 class="h4 fw-bold text-dark mb-1">자주 쓰는 핵심 문법 4가지 한눈에 보기</h2>
+    <p class="small text-secondary mb-3">아래 짧은 텍스트만 입력하면 MarkSketch가 즉시 깔끔한 시각 요소로 그려 줍니다.</p>
 
-<div class="my-4 p-3 p-md-4 bg-white border rounded-4 shadow-sm">
-  <svg viewBox="0 0 880 184" width="100%" role="img" aria-label="표준 마크다운 기본 문법과 MarkSketch Markdown2 확장 문법, 그리고 GitHub 호환 내보내기 관계도" xmlns="http://www.w3.org/2000/svg" style="display:block;height:auto;">
-    <defs>
-      <marker id="synArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-        <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
-      </marker>
-    </defs>
-    <!-- Left: Standard -->
-    <rect x="12" y="18" width="256" height="148" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
-    <text x="32" y="46" font-size="11" font-weight="700" fill="#0369a1">BRANCH 1 · STANDARD</text>
-    <text x="32" y="70" font-size="15" font-weight="800" fill="#0f172a">표준 마크다운 (CommonMark/GFM)</text>
-    <text x="32" y="96" font-size="12" fill="#475569">• 제목 · 문단 · 강조 · 목록 · 체크박스</text>
-    <text x="32" y="116" font-size="12" fill="#475569">• 링크 · 이미지 · GFM 표 · 코드 블록</text>
-    <text x="32" y="140" font-size="11" font-weight="600" fill="#0369a1">→ 모든 도구·플랫폼 100% 공용</text>
+    <div class="row g-3">
+      
+      <div class="col-md-6">
+        <div class="ms-sh-demo-card">
+          <div class="px-3 py-2 border-bottom d-flex align-items-center justify-content-between" style="background: #f8fafc;">
+            <span class="fw-bold text-dark small">① 8종 다중 색상 &gt; 주석문 (인용구)</span>
+            <span class="badge rounded-pill" style="background: #dbeafe; color: #1d4ed8;">v1.1.1 NEW</span>
+          </div>
+          <div class="ms-sh-code-bar">&gt; [!info] 핵심 개념 요약
+&gt; 빈 줄 없이 색상을 섞어 쓸 수 있습니다.
+&gt; [!warning] 주의할 점
+&gt; primary · success · danger 등 8종 지원!</div>
+          <div class="ms-sh-preview-box">
+            <div class="small text-secondary mb-2">서식 툴바의 인용구 컬러 메뉴로 1클릭 삽입되며, GitHub Alerts 표준으로 자동 호환됩니다.</div>
+            <a href="/ko/syntax/standard/02-%EB%AA%A9%EB%A1%9D-%EC%B2%B4%ED%81%AC%EB%B0%95%EC%8A%A4-%EC%9D%B8%EC%9A%A9%EA%B5%AC.html" class="small fw-semibold text-decoration-none">1.2 다중 색상 인용구 자세히 보기 →</a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-6">
+        <div class="ms-sh-demo-card">
+          <div class="px-3 py-2 border-bottom d-flex align-items-center justify-content-between" style="background: #f8fafc;">
+            <span class="fw-bold text-dark small">② 오프라인 8종 순수 벡터 차트</span>
+            <span class="badge rounded-pill" style="background: #ede9fe; color: #5b21b6;">Zero-CDN SVG</span>
+          </div>
+          <div class="ms-sh-code-bar">```chart
+type: bar
+title: 분기별 수강생 추이
+labels: Q1, Q2, Q3, Q4
+series: 120, 185, 240, 310
+```</div>
+          <div class="ms-sh-preview-box">
+            <div class="small text-secondary mb-2">Bar · HBar · Line · Area · Pie · Donut · Radar · Scatter 8종을 전용 Chart 툴바에서 삽입하고 Preview에서 인라인 수정·삭제합니다.</div>
+            <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html" class="small fw-semibold text-decoration-none">2.7 오프라인 8종 벡터 차트 보기 →</a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-6">
+        <div class="ms-sh-demo-card">
+          <div class="px-3 py-2 border-bottom d-flex align-items-center justify-content-between" style="background: #f8fafc;">
+            <span class="fw-bold text-dark small">③ 접기 아코디언 (:::collapse)</span>
+            <span class="badge rounded-pill" style="background: #dcfce7; color: #15803d;">WYSIWYG 토글</span>
+          </div>
+          <div class="ms-sh-code-bar">:::collapse 정답 및 해설 보기
+긴 풀이 과정이나 참고 자료를 깔끔하게
+접어 두고 클릭해서 펼칠 수 있습니다.
+:::</div>
+          <div class="ms-sh-preview-box">
+            <div class="small text-secondary mb-2">Preview에서 클릭해 접고 펼치며, GitHub 내보내기 시 표준 <details><summary>로 자동 변환됩니다.&lt;/div&gt;
+            <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html" class="small fw-semibold text-decoration-none">2.7 접기 아코디언 가이드 보기 →</a>
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      
+      <div class="col-md-6">
+        <div class="ms-sh-demo-card">
+          <div class="px-3 py-2 border-bottom d-flex align-items-center justify-content-between" style="background: #f8fafc;">
+            <span class="fw-bold text-dark small">④ 통합 ![]() 미디어 (YouTube · MP4 · MP3)</span>
+            <span class="badge rounded-pill" style="background: #fef3c7; color: #b45309;">단일 문법</span>
+          </div>
+          <div class="ms-sh-code-bar">![강의 요약 영상](https://youtu.be/VIDEO_ID)
+![로컬 시연](./media/demo.mp4)
+![영어 발음](./audio/lesson01.mp3)</div>
+          <div class="ms-sh-preview-box">
+            <div class="small text-secondary mb-2">이미지와 동일한 ![]() 문법 하나로 YouTube, 동영상, 음성 파일까지 인라인 HTML5 플레이어로 즉시 재생합니다.</div>
+            <a href="/ko/syntax/extended/06-Mermaid-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8-%EB%B0%8F-YouTube-%EC%9E%84%EB%B2%A0%EB%93%9C.html" class="small fw-semibold text-decoration-none">2.6 통합 미디어 &amp; Mermaid 보기 →</a>
+          </div>
+        </div>
+      </div>
+      
+    &lt;/div&gt;
+  &lt;/div&gt;
 
-    <!-- Plus -->
-    <circle cx="294" cy="92" r="16" fill="#e0e7ff" />
-    <text x="294" y="98" text-anchor="middle" font-size="18" font-weight="800" fill="#4338ca">+</text>
+  <!-- 5. BRANCH 1: STANDARD MARKDOWN CHAPTERS -->
+  <div id="syntax-standard" class="mb-5" style="scroll-margin-top: 84px;">
+    <span class="ms-sh-pill mb-2" style="background: #e0f2fe; color: #0369a1;">BRANCH 1 · STANDARD MARKDOWN (GFM)</span>
+    <h2 class="h4 fw-bold text-dark mb-1">줄기 1. 기본 문법 챕터</h2>
+    <p class="small text-secondary mb-3">모든 플랫폼에서 100% 호환되는 표준 마크다운 작성법과 Excel/CSV 표 자동 삽입을 다룹니다.</p>
 
-    <!-- Center: Markdown2 -->
-    <rect x="322" y="18" width="276" height="148" rx="16" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5" />
-    <text x="342" y="46" font-size="11" font-weight="700" fill="#6d28d9">BRANCH 2 · MARKSKETCH MARKDOWN2</text>
-    <text x="342" y="70" font-size="15" font-weight="800" fill="#0f172a">MarkSketch 고유 확장 문법</text>
-    <text x="342" y="96" font-size="12" fill="#475569">• 이미지 {w=, center, shadow, caption}</text>
-    <text x="342" y="116" font-size="12" fill="#475569">• :::columns 다단 · :::callout 5종</text>
-    <text x="342" y="136" font-size="12" fill="#475569">• ![제목](./sub.md) 분할 · ==형광== · $$</text>
+    <div class="row g-3">
+      
+      <div class="col-md-6">
+        <a href="/ko/syntax/standard/01-%EC%A0%9C%EB%AA%A9-%EB%AC%B8%EB%8B%A8-%EA%B0%95%EC%A1%B0.html" class="ms-sh-chapter-card">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+            <span class="fw-bold small">1.1 제목 · 문단 · 텍스트 강조</span>
+            <span class="small fw-bold text-primary">→</span>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">H1~H6 제목, 굵게/기울임/취소선, 인라인 코드, 백슬래시 이스케이프 17종</p>
+        </a>
+      </div>
+      
+      <div class="col-md-6">
+        <a href="/ko/syntax/standard/02-%EB%AA%A9%EB%A1%9D-%EC%B2%B4%ED%81%AC%EB%B0%95%EC%8A%A4-%EC%9D%B8%EC%9A%A9%EA%B5%AC.html" class="ms-sh-chapter-card">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+            <span class="fw-bold small">1.2 목록 · 체크리스트 · 8종 색상 인용구</span>
+            <span class="small fw-bold text-primary">→</span>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">양방향 클릭 체크박스, 8종 다중 색상 &gt; 주석문([!primary]~[!danger]), 구분선</p>
+        </a>
+      </div>
+      
+      <div class="col-md-6">
+        <a href="/ko/syntax/standard/03-%EB%A7%81%ED%81%AC-%EC%9D%B4%EB%AF%B8%EC%A7%80-%ED%91%9C.html" class="ms-sh-chapter-card">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+            <span class="fw-bold small">1.3 링크 · 이미지 · 표 &amp; Excel/CSV 삽입</span>
+            <span class="small fw-bold text-primary">→</span>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">표준 링크·이미지, GFM 표 정렬, 오프라인 Excel(.xlsx)/CSV 자동 표 변환</p>
+        </a>
+      </div>
+      
+      <div class="col-md-6">
+        <a href="/ko/syntax/standard/04-%EC%BD%94%EB%93%9C%EB%B8%94%EB%A1%9D-HTML.html" class="ms-sh-chapter-card">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+            <span class="fw-bold small">1.4 코드 블록 · Raw HTML</span>
+            <span class="small fw-bold text-primary">→</span>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">언어별 구문 강조 코드 블록, 코드 접기, 안전한 인라인 HTML(<kbd>, <details>)&lt;/p&gt;
+        &lt;/a&gt;
+      &lt;/div&gt;
+      
+    &lt;/div&gt;
+  &lt;/div&gt;
 
-    <!-- Arrow -->
-    <line x1="600" y1="92" x2="634" y2="92" stroke="#475569" stroke-width="2" marker-end="url(#synArr)" />
+  <!-- 6. BRANCH 2: EXTENDED MARKDOWN2 CHAPTERS -->
+  <div id="syntax-extended" class="mb-5" style="scroll-margin-top: 84px;">
+    <span class="ms-sh-pill mb-2" style="background: #ede9fe; color: #5b21b6;">BRANCH 2 · MARKSKETCH MARKDOWN2</span>
+    <h2 class="h4 fw-bold text-dark mb-1">줄기 2. 확장 문법 챕터</h2>
+    <p class="small text-secondary mb-3">전자책·기술 문서·강의 슬라이드를 한 단계 끌어올리는 MarkSketch 고유 확장 문법입니다.</p>
 
-    <!-- Right: Export -->
-    <rect x="638" y="18" width="230" height="148" rx="16" fill="#0f172a" />
-    <text x="658" y="46" font-size="11" font-weight="700" fill="#fbbf24">NO VENDOR LOCK-IN</text>
-    <text x="658" y="70" font-size="15" font-weight="800" fill="#ffffff">영구 무료 호환 내보내기</text>
-    <text x="658" y="96" font-size="12" fill="#cbd5e1">• GitHub 호환 표준 .md</text>
-    <text x="658" y="116" font-size="12" fill="#cbd5e1">• 테마 포함 단독 .html</text>
-    <text x="658" y="136" font-size="12" fill="#cbd5e1">• 강의 판서 연동 .pdf</text>
-  </svg>
-</div>
+    <div class="row g-3">
+      
+      <div class="col-md-6">
+        <a href="/ko/syntax/extended/01-%EC%9D%B4%EB%AF%B8%EC%A7%80-%ED%81%AC%EA%B8%B0-%EB%B0%B0%EC%B9%98.html" class="ms-sh-chapter-card">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+            <span class="fw-bold small">2.1 이미지 크기 · 배치 · 비율 · 캡션</span>
+            
+            <span class="small fw-bold text-primary">→</span>
+            
+          </div>
+          <p class="small text-secondary mb-0 lh-base">{w=60% center ratio=16:9 shadow caption=...} 속성 및 Preview 드래그 리사이즈</p>
+        </a>
+      </div>
+      
+      <div class="col-md-6">
+        <a href="/ko/syntax/extended/02-%EB%8B%A4%EB%8B%A8-%EB%A0%88%EC%9D%B4%EC%95%84%EC%9B%83.html" class="ms-sh-chapter-card">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+            <span class="fw-bold small">2.2 다단 레이아웃 (:::columns)</span>
+            
+            <span class="small fw-bold text-primary">→</span>
+            
+          </div>
+          <p class="small text-secondary mb-0 lh-base">:::columns{ratio=4:6 card} + ||| 2~4단 카드 레이아웃 구성</p>
+        </a>
+      </div>
+      
+      <div class="col-md-6">
+        <a href="/ko/syntax/extended/04-%EB%AC%B8%EC%84%9C%EB%B6%84%ED%95%A0-%EB%B0%8F-%EC%9D%B8%EB%9D%BC%EC%9D%B8%EA%B2%B0%ED%95%A9.html" class="ms-sh-chapter-card">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+            <span class="fw-bold small">2.4 모듈형 문서 분할 &amp; 인라인 결합</span>
+            
+            <span class="small fw-bold text-primary">→</span>
+            
+          </div>
+          <p class="small text-secondary mb-0 lh-base">![제목](./sub.md) 인라인 결합, 선택 블록 분리(⌥⌘E), 순환 참조 방지</p>
+        </a>
+      </div>
+      
+      <div class="col-md-6">
+        <a href="/ko/syntax/extended/05-%ED%98%95%EA%B4%91%ED%8E%9C-%EC%88%98%EC%8B%9D-Frontmatter-%ED%98%B8%ED%99%98.html" class="ms-sh-chapter-card">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+            <span class="fw-bold small">2.5 형광펜 · LaTeX 수식 · Frontmatter</span>
+            
+            <span class="small fw-bold text-primary">→</span>
+            
+          </div>
+          <p class="small text-secondary mb-0 lh-base">==형광펜==, 오프라인 LaTeX→MathML 수식, YAML 카드, GitHub 호환 변환</p>
+        </a>
+      </div>
+      
+      <div class="col-md-6">
+        <a href="/ko/syntax/extended/06-Mermaid-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8-%EB%B0%8F-YouTube-%EC%9E%84%EB%B2%A0%EB%93%9C.html" class="ms-sh-chapter-card">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+            <span class="fw-bold small">2.6 오프라인 Mermaid 6종 &amp; 통합 ![]() 미디어</span>
+            
+            <span class="badge rounded-pill" style="background: #fef3c7; color: #92400e; font-size: 0.68rem;">v1.1.1</span>
+            
+          </div>
+          <p class="small text-secondary mb-0 lh-base">6종 Mermaid 벡터 다이어그램 + YouTube · MP4 · MP3 단일 문법 임베드</p>
+        </a>
+      </div>
+      
+      <div class="col-md-6">
+        <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html" class="ms-sh-chapter-card">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+            <span class="fw-bold small">2.7 오프라인 8종 벡터 차트 &amp; 접기 (:::collapse)</span>
+            
+            <span class="badge rounded-pill" style="background: #fef3c7; color: #92400e; font-size: 0.68rem;">v1.1.1</span>
+            
+          </div>
+          <p class="small text-secondary mb-0 lh-base">8종 SVG 차트 전용 툴바/인라인 편집 + WYSIWYG 접기 아코디언</p>
+        </a>
+      </div>
+      
+      <div class="col-md-6">
+        <a href="/ko/syntax/extended/03-%EC%BD%9C%EC%95%84%EC%9B%83-%EA%B0%95%EC%A1%B0%EB%B0%95%EC%8A%A4.html" class="ms-sh-chapter-card">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+            <span class="fw-bold small">2.3 콜아웃 (:::callout · 하위 호환 안내)</span>
+            
+            <span class="badge rounded-pill" style="background: #fef3c7; color: #92400e; font-size: 0.68rem;">하위 호환</span>
+            
+          </div>
+          <p class="small text-secondary mb-0 lh-base">v1.1.1부터 1.2 다중 색상 &gt; 주석문으로 통합 (기존 문서 하위 호환 유지)</p>
+        </a>
+      </div>
+      
+    </div>
+  </div>
 
-<blockquote>
-  <p><strong>4개 플랫폼 문법 호환성 요약</strong>:</p>
-  <ul>
-    <li><strong>표준 마크다운(CommonMark/GFM) · 형광펜 · 수식 · YAML Frontmatter · 핵심 Markdown2(<code class="language-plaintext highlighter-rouge">:::columns</code>, <code class="language-plaintext highlighter-rouge">:::callout</code>, 이미지 <code class="language-plaintext highlighter-rouge">{w=, center, shadow, caption=}</code>)</strong> 및 <strong>GitHub 호환 내보내기</strong>는 <strong>macOS · Windows · iPad/iPhone · Android 4개 플랫폼 모두</strong> 지원합니다.</li>
-    <li><strong>하위 문서 포함(<code class="language-plaintext highlighter-rouge">![제목](./sub.md)</code>)</strong>은 <strong>macOS · iPad/iPhone · Windows</strong>에서 지원하며(Android는 추후 예정), Preview 마우스 드래그 리사이즈·다단 플로팅 바·자동 분할(<code class="language-plaintext highlighter-rouge">⌥⌘E</code>)은 <strong>macOS 데스크톱</strong> 특화 기능입니다.</li>
-  </ul>
-</blockquote>
+  <!-- 7. WRITING & SYNTAX SHORTCUTS CHEAT-SHEET -->
+  <div id="syntax-shortcuts" class="mb-4" style="scroll-margin-top: 84px;">
+    <div class="p-4 rounded-4 border" style="background: #f8fafc;">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div>
+          <span class="ms-sh-pill mb-1" style="background: #fef3c7; color: #92400e;">WRITING &amp; SYNTAX SHORTCUTS</span>
+          <h2 class="h5 fw-bold text-dark mb-0">문법 입력이 빨라지는 서식 단축키</h2>
+        </div>
+        <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html" class="btn btn-sm btn-outline-dark rounded-pill px-3 bg-white fw-semibold">전체 단축키 일람표 →</a>
+      </div>
+      <div class="row g-2">
+        
+        <div class="col-md-6">
+          <div class="d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-3 bg-white border">
+            <span class="small text-dark fw-medium">굵게 (**text**) / 기울임 (*text*)</span>
+            <span class="ms-sh-key">⌘B · ⌘I / Ctrl+B · I</span>
+          </div>
+        </div>
+        
+        <div class="col-md-6">
+          <div class="d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-3 bg-white border">
+            <span class="small text-dark fw-medium">제목 1~6 (# ~ ######)</span>
+            <span class="ms-sh-key">⌘1~6 / Ctrl+1~6</span>
+          </div>
+        </div>
+        
+        <div class="col-md-6">
+          <div class="d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-3 bg-white border">
+            <span class="small text-dark fw-medium">인라인 코드 (`code`) / 취소선 (~~)</span>
+            <span class="ms-sh-key">⌘E · ⇧⌘X / Ctrl+E</span>
+          </div>
+        </div>
+        
+        <div class="col-md-6">
+          <div class="d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-3 bg-white border">
+            <span class="small text-dark fw-medium">링크 삽입 [text](url)</span>
+            <span class="ms-sh-key">⌘K / Ctrl+K</span>
+          </div>
+        </div>
+        
+        <div class="col-md-6">
+          <div class="d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-3 bg-white border">
+            <span class="small text-dark fw-medium">이미지 삽입 ![]() / 코드 블록 ```</span>
+            <span class="ms-sh-key">⇧⌘I / ⌥⌘K</span>
+          </div>
+        </div>
+        
+        <div class="col-md-6">
+          <div class="d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-3 bg-white border">
+            <span class="small text-dark fw-medium">Preview ↔ Code 전환 / 1:1 분할</span>
+            <span class="ms-sh-key">⌘/ · ⌥⌘3 / Ctrl+/</span>
+          </div>
+        </div>
+        
+        <div class="col-md-6">
+          <div class="d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-3 bg-white border">
+            <span class="small text-dark fw-medium">선택 블록 별도 .md 파일 분리</span>
+            <span class="ms-sh-key">⌥⌘E</span>
+          </div>
+        </div>
+        
+        <div class="col-md-6">
+          <div class="d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-3 bg-white border">
+            <span class="small text-dark fw-medium">서식 유지 복사 / 스마트 붙여넣기</span>
+            <span class="ms-sh-key">⌥⌘C / ⇧⌥⌘V</span>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+&lt;/div&gt;
 
-<hr />
-
-<h2 id="줄기-1-기본-문법-commonmark--gfm">줄기 1. 기본 문법 (CommonMark / GFM)</h2>
-
-<h3 id="기본-문법-개요-및-지원-검증">기본 문법 개요 및 지원 검증</h3>
-<ul>
-  <li>MarkSketch 4개 플랫폼 네이티브 엔진의 표준 마크다운 지원 현황을 항목별로 정리했습니다.</li>
-  <li>👉 <a href="./standard/">기본 문법 개요 및 지원 현황</a></li>
-</ul>
-
-<h3 id="11-제목--문단--텍스트-강조">1.1 제목 · 문단 · 텍스트 강조</h3>
-<ul>
-  <li>제목(<code class="language-plaintext highlighter-rouge">#</code>~<code class="language-plaintext highlighter-rouge">######</code>), 문단·줄바꿈, 굵게·기울임·취소선·인라인 코드, 백슬래시 이스케이프 17종</li>
-  <li>👉 <a href="./standard/01-제목-문단-강조.html">1.1 제목 · 문단 · 텍스트 강조</a></li>
-</ul>
-
-<h3 id="12-목록--체크리스트--인용구--구분선">1.2 목록 · 체크리스트 · 인용구 · 구분선</h3>
-<ul>
-  <li>비순서/순서 목록, Preview 클릭 양방향 체크리스트(<code class="language-plaintext highlighter-rouge">- [ ]</code>), 중첩 인용구(<code class="language-plaintext highlighter-rouge">&gt;</code>), 수평 구분선(<code class="language-plaintext highlighter-rouge">---</code>)</li>
-  <li>👉 <a href="./standard/02-목록-체크박스-인용구.html">1.2 목록 · 체크리스트 · 인용구 · 구분선</a></li>
-</ul>
-
-<h3 id="13-링크--이미지--표gfm-table">1.3 링크 · 이미지 · 표(GFM Table)</h3>
-<ul>
-  <li>인라인 링크, 표준 이미지 및 빈 <code class="language-plaintext highlighter-rouge">![]()</code> 삽입, GFM 표 및 좌/중앙/우 정렬 문법</li>
-  <li>👉 <a href="./standard/03-링크-이미지-표.html">1.3 링크 · 이미지 · 표(GFM Table)</a></li>
-</ul>
-
-<h3 id="14-코드-블록--raw-html">1.4 코드 블록 · Raw HTML</h3>
-<ul>
-  <li>펜스 코드 블록(<code class="language-plaintext highlighter-rouge">```</code>) 구문 강조·접기 및 안전한 인라인/블록 HTML(<code class="language-plaintext highlighter-rouge">&lt;kbd&gt;</code>, <code class="language-plaintext highlighter-rouge">&lt;details&gt;</code>)</li>
-  <li>👉 <a href="./standard/04-코드블록-HTML.html">1.4 코드 블록 · Raw HTML</a></li>
-</ul>
-
-<hr />
-
-<h2 id="줄기-2-확장-문법-marksketch-고유--markdown2">줄기 2. 확장 문법 (MarkSketch 고유 · Markdown2)</h2>
-
-<h3 id="확장-문법-개요-및-플랫폼-지원-범위">확장 문법 개요 및 플랫폼 지원 범위</h3>
-<ul>
-  <li>Markdown2 설계 3대 원칙과 macOS · Windows · iPad/iPhone · Android 플랫폼별 확장 기능 지원 범위를 안내합니다.</li>
-  <li>👉 <a href="./extended/">확장 문법 개요 및 설계 원칙</a></li>
-</ul>
-
-<h3 id="21-이미지-크기--배치--비율--캡션">2.1 이미지 크기 · 배치 · 비율 · 캡션</h3>
-<ul>
-  <li><code class="language-plaintext highlighter-rouge">![alt](url){w=60% center ratio=16:9 shadow caption="..."}</code> 확장 속성, 나란히 배치, macOS Preview 드래그 리사이즈</li>
-  <li>👉 <a href="./extended/01-이미지-크기-배치.html">2.1 이미지 크기 · 배치 · 비율 · 캡션</a></li>
-</ul>
-
-<h3 id="22-다단-레이아웃-columns">2.2 다단 레이아웃 (<code class="language-plaintext highlighter-rouge">:::columns</code>)</h3>
-<ul>
-  <li><code class="language-plaintext highlighter-rouge">:::columns{ratio=4:6 middle divider card}</code> + <code class="language-plaintext highlighter-rouge">|||</code> 2~4단 구성과 macOS Preview 플로팅 바 조작</li>
-  <li>👉 <a href="./extended/02-다단-레이아웃.html">2.2 다단 레이아웃 (<code class="language-plaintext highlighter-rouge">:::columns</code>)</a></li>
-</ul>
-
-<h3 id="23-콜아웃-강조-박스-callout">2.3 콜아웃 강조 박스 (<code class="language-plaintext highlighter-rouge">:::callout</code>)</h3>
-<ul>
-  <li><code class="language-plaintext highlighter-rouge">note</code>, <code class="language-plaintext highlighter-rouge">info</code>, <code class="language-plaintext highlighter-rouge">tip</code>, <code class="language-plaintext highlighter-rouge">warning</code>, <code class="language-plaintext highlighter-rouge">danger</code> 5종 강조 박스 및 GitHub Alerts 자동 변환</li>
-  <li>👉 <a href="./extended/03-콜아웃-강조박스.html">2.3 콜아웃 강조 박스 (<code class="language-plaintext highlighter-rouge">:::callout</code>)</a></li>
-</ul>
-
-<h3 id="24-모듈형-문서-분할-및-인라인-결합">2.4 모듈형 문서 분할 및 인라인 결합</h3>
-<ul>
-  <li><code class="language-plaintext highlighter-rouge">![제목](./파일.md)</code> 인라인 결합, macOS 선택 블록 분리(<code class="language-plaintext highlighter-rouge">⌥⌘E</code>)·자동 분할, 순환 참조 방지 안전장치</li>
-  <li>👉 <a href="./extended/04-문서분할-및-인라인결합.html">2.4 모듈형 문서 분할 및 인라인 결합</a></li>
-</ul>
-
-<h3 id="25-형광펜--latex-수식--frontmatter--github-호환">2.5 형광펜 · LaTeX 수식 · Frontmatter · GitHub 호환</h3>
-<ul>
-  <li><code class="language-plaintext highlighter-rouge">==형광펜==</code>, <code class="language-plaintext highlighter-rouge">$...$</code>/<code class="language-plaintext highlighter-rouge">$$...$$</code> 수식, <code class="language-plaintext highlighter-rouge">---</code> YAML 카드, 전 플랫폼 영구 무료 GitHub 호환 변환 규칙</li>
-  <li>👉 <a href="./extended/05-형광펜-수식-Frontmatter-호환.html">2.5 형광펜 · LaTeX 수식 · Frontmatter · GitHub 호환</a></li>
-</ul>
-
-<h3 id="26-오프라인-mermaid-6종--통합--미디어-임베드-youtube--mp4--mp3">2.6 오프라인 Mermaid (6종) &amp; 통합 <code class="language-plaintext highlighter-rouge">![]()</code> 미디어 임베드 (YouTube · MP4 · MP3)</h3>
-<ul>
-  <li>오프라인 6종 Mermaid 벡터 다이어그램과 표준 <code class="language-plaintext highlighter-rouge">![]()</code> 문법으로 삽입하는 YouTube · 동영상(<code class="language-plaintext highlighter-rouge">.mp4</code> 등) · 오디오(<code class="language-plaintext highlighter-rouge">.mp3</code> 등) 인라인 재생 및 로컬 Byte-Range 스트리밍</li>
-  <li>👉 <a href="./extended/06-Mermaid-다이어그램-및-YouTube-임베드.html">2.6 오프라인 Mermaid &amp; 통합 미디어 임베드</a></li>
-</ul>
-
-<h3 id="27-오프라인-8종-벡터-차트-chartgraph--접기-아코디언-collapse">2.7 오프라인 8종 벡터 차트 (<code class="language-plaintext highlighter-rouge">chart</code>/<code class="language-plaintext highlighter-rouge">graph</code>) &amp; 접기 아코디언 (<code class="language-plaintext highlighter-rouge">:::collapse</code>)</h3>
-<ul>
-  <li>Bar · Horizontal Bar · Line · Area · Pie · Donut · Radar · Scatter 8종 순수 SVG 차트와 WYSIWYG 접기 아코디언(<code class="language-plaintext highlighter-rouge">:::collapse</code> / <code class="language-plaintext highlighter-rouge">:::details</code>)</li>
-  <li>👉 <a href="./extended/07-오프라인-차트-및-접기-아코디언.html">2.7 오프라인 8종 벡터 차트 &amp; 접기 아코디언</a></li>
-</ul>
-
-<hr />
-
-<table>
-  <tbody>
-    <tr>
-      <td><a href="../">← 전체 홈</a></td>
-      <td><a href="./standard/">줄기 1: 기본 문법 시작 →</a></td>
-      <td><a href="./extended/">줄기 2: 확장 문법 시작 →</a></td>
-    </tr>
-  </tbody>
-</table>
+</details></kbd></p></a></div></div></div></summary></details></div></div></div></div></div></div></div>
 
     </div>
 
@@ -1155,190 +1419,268 @@
 
 
 
-<footer class="border-top mt-5 pt-5 pb-4 bg-light text-secondary">
+
+
+
+
+
+
+
+
+<style>
+  .mq-footer {
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    color: #64748b;
+  }
+  .mq-footer-heading {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #0f172a;
+    margin-bottom: 0.85rem;
+  }
+  .mq-footer-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.84rem;
+    transition: color 0.14s ease;
+  }
+  .mq-footer-link:hover {
+    color: #2563eb;
+  }
+  .mq-footer-stores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 0.9rem;
+  }
+  .mq-footer-store-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 11px;
+    border-radius: 10px;
+    background: #0f172a;
+    color: #f8fafc !important;
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    border: 1px solid rgba(15, 23, 42, 0.18);
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .mq-footer-store-btn:hover {
+    transform: translateY(-1px);
+    background: #1e293b;
+    border-color: #2563eb;
+    color: #ffffff !important;
+  }
+  .mq-footer-store-btn.is-live {
+    background: linear-gradient(135deg, #0f172a 0%, #172554 100%);
+    border-color: rgba(56, 189, 248, 0.55);
+  }
+  .mq-footer-live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #4ade80;
+    display: inline-block;
+  }
+  .mq-footer-mail {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #334155;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    padding: 4px 12px;
+    text-decoration: none;
+    transition: border-color 0.14s ease, color 0.14s ease;
+  }
+  .mq-footer-mail:hover {
+    border-color: #2563eb;
+    color: #2563eb;
+  }
+  .mq-footer-bottom {
+    border-top: 1px solid #e2e8f0;
+    font-size: 0.79rem;
+  }
+  .mq-footer-gray-logo {
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    filter: grayscale(100%) contrast(0.95);
+    opacity: 0.55;
+    transition: opacity 0.2s ease, filter 0.2s ease;
+  }
+  .mq-footer-gray-brand:hover .mq-footer-gray-logo {
+    filter: grayscale(0%);
+    opacity: 0.95;
+  }
+</style>
+
+<footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 mb-4">
-      <div class="col-lg-5">
-        <div class="d-flex align-items-center mb-3">
-          <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="32" height="32" class="me-2" style="border-radius: 7px;">
+    <div class="row g-4 pb-4 align-items-start">
+      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
+      <div class="col-lg-4">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
+          <span class="badge rounded-pill text-bg-light border text-secondary" style="font-size: 0.7rem;">v1.1.1</span>
         </div>
-        <p class="small text-secondary mb-3 pe-lg-4 lh-base">
-          종속 없는 순수 .md 로컬 마크다운 문서를 가장 쉽게 관리하는 5대 플랫폼 순수 네이티브 앱(macOS · Windows · iPad · iPhone · Android)입니다. 설치 후 30일 전 기능 무료 체험 후 Basic($9.99/년) · Pro($19.99/년) · Premium($29.99/년) 또는 평생회원($79.99)으로 이용할 수 있습니다.
+        <p class="small text-secondary mb-3 pe-lg-3" style="line-height: 1.58;">
+          로컬 .md 마크다운 작성부터 판서·발표·시각화·Git·문서 출판까지 하나로 끝내는 5대 플랫폼 순수 네이티브 앱.
         </p>
-        <div class="d-flex flex-wrap gap-2 mb-3">
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#LocalFirst</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#MarkSketch</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#macOS_Windows</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#iPad_iPhone</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Android</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Markdown2</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#강의판서</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Git통합</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#AI협업</span>
-          
+
+        <!-- Apple / Microsoft / Google 스토어 콤팩트 로고 버튼 -->
+        <div class="mq-footer-stores">
+          <a href="https://apps.microsoft.com/detail/9NLJ1FL3M3QT" target="_blank" rel="noopener" class="mq-footer-store-btn is-live" aria-label="Microsoft Store">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <rect x="2" y="2" width="9.3" height="9.3" rx="1.2" fill="#F25022"/>
+              <rect x="12.7" y="2" width="9.3" height="9.3" rx="1.2" fill="#7FBA00"/>
+              <rect x="2" y="12.7" width="9.3" height="9.3" rx="1.2" fill="#00A4EF"/>
+              <rect x="12.7" y="12.7" width="9.3" height="9.3" rx="1.2" fill="#FFB900"/>
+            </svg>
+            <span>Microsoft</span>
+            <span class="mq-footer-live-dot" aria-hidden="true"></span>
+          </a>
+
+          <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html#install-apple" class="mq-footer-store-btn " aria-label="Apple App Store">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="#ffffff" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.95 1.07.08 2.17-.54 2.83-1.33z"/>
+            </svg>
+            <span>App Store</span>
+          </a>
+
+          <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html#install-android" class="mq-footer-store-btn " aria-label="Google Play">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <path d="M3.61 1.814L13.793 12 3.61 22.186a1.5 1.5 0 0 1-.61-1.21V3.024c0-.5.245-.942.61-1.21z" fill="#00D2FF"/>
+              <path d="M17.217 8.576L13.793 12l3.424 3.424 3.87-2.203c.727-.414.727-1.464 0-1.878l-3.87-2.767z" fill="#FFD400"/>
+              <path d="M3.61 1.814c.385-.276.9-.31 1.356-.05l12.25 6.812L13.793 12 3.61 1.814z" fill="#00F076"/>
+              <path d="M13.793 12l3.424 3.424-12.25 6.812a1.33 1.33 0 0 1-1.356-.05L13.793 12z" fill="#FF3A44"/>
+            </svg>
+            <span>Google Play</span>
+          </a>
         </div>
+
+        <a href="mailto:support@jiny.app" class="mq-footer-mail">
+          <i class="bi bi-envelope"></i>
+          <span>support@jiny.app</span>
+        </a>
       </div>
 
-      <div class="col-6 col-lg-3">
-        <h6 class="fw-bold text-dark mb-3">사용자 매뉴얼</h6>
-        <ul class="list-unstyled small mb-0">
+      <!-- 2열: 제품 -->
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="mq-footer-heading">제품</div>
+        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
           
-          <li class="mb-2">
-            <a href="/ko/feature.html" class="text-secondary text-decoration-none">
-              ✨ 핵심 주요 기능 소개
-            </a>
+          <li>
+            <a href="/ko/feature.html" class="mq-footer-link">주요 기능 소개</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/changelog.html" class="text-secondary text-decoration-none">
-              📜 버전 히스토리 · 변경 내역 (v1.1.0)
-            </a>
+          <li>
+            <a href="/ko/pricing.html" class="mq-footer-link">가격 및 플랜</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/start/" class="text-secondary text-decoration-none">
-              사용자 매뉴얼 (시작 · 기본 · 활용)
-            </a>
+          <li>
+            <a href="/ko/download.html" class="mq-footer-link">다운로드 센터</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/syntax/" class="text-secondary text-decoration-none">
-              문법 (기본 · 확장)
-            </a>
+          <li>
+            <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html" class="mq-footer-link">설치 및 화면 구성</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/annotation/" class="text-secondary text-decoration-none">
-              특화 판서 기능 (.mkink)
-            </a>
-          </li>
-          
-          <li class="mb-2">
-            <a href="/ko/git/" class="text-secondary text-decoration-none">
-              내장 Git 소스 제어
-            </a>
-          </li>
-          
-          <li class="mb-2">
-            <a href="/ko/ai/" class="text-secondary text-decoration-none">
-              AI 협업 문서 작성
-            </a>
+          <li>
+            <a href="/ko/changelog.html" class="mq-footer-link">업데이트 (v1.1.1)</a>
           </li>
           
         </ul>
       </div>
 
-      <div class="col-6 col-lg-4">
-        <h6 class="fw-bold text-dark mb-3">핵심 문서 및 참고</h6>
-        <ul class="list-unstyled small mb-0">
+      <!-- 3열: 매뉴얼 -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="mq-footer-heading">매뉴얼</div>
+        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
           
-          <li class="mb-2">
-            <a href="/ko/start/getting-started/02-%EB%A9%94%EB%89%B4-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html"
+          <li>
+            <a href="/ko/start/"
                
-               class="text-secondary text-decoration-none">
-              메뉴 구조 및 6대 화면 구성
-            </a>
+               class="mq-footer-link">사용자 매뉴얼 홈</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/syntax/standard/"
+          <li>
+            <a href="/ko/syntax/"
                
-               class="text-secondary text-decoration-none">
-              ① 기본 문법 (표준 Markdown)
-            </a>
+               class="mq-footer-link">표준 · 확장 문법</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/syntax/extended/"
+          <li>
+            <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html"
                
-               class="text-secondary text-decoration-none">
-              ② 확장 문법 (MarkSketch Markdown2)
-            </a>
+               class="mq-footer-link">8종 차트 · 접기 문법</a>
           </li>
           
-          <li class="mb-2">
+          <li>
             <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html"
                
-               class="text-secondary text-decoration-none">
-              문서 내보내기 5종 (Export) 매뉴얼
-            </a>
+               class="mq-footer-link">7종 문서 내보내기 (PPTX·DOCX)</a>
           </li>
           
-          <li class="mb-2">
+          <li>
             <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html"
                
-               class="text-secondary text-decoration-none">
-              환경 설정 · 8개국어 · 전체 단축키
-            </a>
+               class="mq-footer-link">환경 설정 · 단축키</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/pricing.html"
-               
-               class="text-secondary text-decoration-none">
-              가격 및 플랜 안내 (30일 무료 · $9.99/년~ · 평생회원)
-            </a>
+        </ul>
+      </div>
+
+      <!-- 4열: 특화 기능 · 지원 -->
+      <div class="col-12 col-md-4 col-lg-3">
+        <div class="mq-footer-heading">특화 기능 · 지원</div>
+        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+          
+          <li>
+            <a href="/ko/annotation/" class="mq-footer-link">판서 · 발표 · MP4 녹화</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/support.html"
-               
-               class="text-secondary text-decoration-none">
-              고객 지원 센터 (Support · FAQ)
-            </a>
+          <li>
+            <a href="/ko/git/" class="mq-footer-link">내장 Git 소스 제어</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/start/04-%EB%AC%B4%EB%A3%8C-Pro-%EB%B0%8F-%EA%B5%AC%EB%A7%A4%EB%B3%B5%EC%9B%90.html"
-               
-               class="text-secondary text-decoration-none">
-              구독 시작 및 구매 복원 안내
-            </a>
+          <li>
+            <a href="/ko/ai/" class="mq-footer-link">BYOK AI · 이미지 생성</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/terms.html"
-               
-               class="text-secondary text-decoration-none">
-              이용약관 (Terms of Use)
-            </a>
+          <li>
+            <a href="/ko/support.html" class="mq-footer-link">고객 지원 · FAQ</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/privacy.html"
-               
-               class="text-secondary text-decoration-none">
-              개인정보 처리방침 (Privacy Policy)
-            </a>
+          <li>
+            <a href="/ko/privacy.html" class="mq-footer-link">이용약관 · 개인정보방침</a>
           </li>
           
         </ul>
       </div>
     </div>
 
-    <hr class="my-3 text-muted">
-    <div class="row align-items-center small">
-      <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
-        <p class="mb-0 text-secondary">
-          Copyright &copy; 2026 <strong>JinyDev</strong>. All Rights Reserved.
-        </p>
+    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+        <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
+        <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. All Rights Reserved.</span>
+        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
       </div>
-      <div class="col-md-6 text-center text-md-end">
-        <a href="mailto:support@jiny.app" class="text-decoration-none text-secondary me-3"><i class="bi bi-envelope me-1"></i>support@jiny.app</a>
-        <a href="/ko/support.html" class="text-decoration-none text-secondary me-3">고객 지원</a>
-        <a href="/ko/terms.html" class="text-decoration-none text-secondary me-3">이용약관</a>
-        <a href="/ko/privacy.html" class="text-decoration-none text-secondary me-3">개인정보 처리방침</a>
-        <a href="#" class="text-decoration-none text-secondary" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+      <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
+        <a href="/ko/support.html" class="mq-footer-link" style="font-size: 0.79rem;">고객 지원</a>
+        <a href="/ko/terms.html" class="mq-footer-link" style="font-size: 0.79rem;">이용약관</a>
+        <a href="/ko/privacy.html" class="mq-footer-link" style="font-size: 0.79rem;">개인정보 처리방침</a>
+        <a href="#" class="mq-footer-link" style="font-size: 0.79rem;" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
           맨 위로 ↑
         </a>
       </div>

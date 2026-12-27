@@ -14,6 +14,50 @@
   padding: 4.25rem 1.5rem 3.5rem;
   position: relative;
   overflow: hidden;
+  word-break: keep-all;
+}
+.ms-cl-body, .ms-cl-cta-sec { word-break: keep-all; overflow-wrap: break-word; }
+.ms-cl-hero-frame {
+  border-radius: 1.2rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 28px 60px -22px rgba(0, 0, 0, 0.55);
+  background: #0b1120;
+}
+.ms-cl-hero-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ms-cl-visual-grid-card {
+  border-radius: 0.95rem;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  height: 100%;
+  box-shadow: 0 8px 20px -14px rgba(15, 23, 42, 0.14);
+}
+.ms-cl-visual-grid-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  border-bottom: 1px solid #eef2f6;
+}
+.ms-cl-visual-banner {
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid #dbe4f0;
+  background: #f8fafc;
+  max-height: 310px;
+  box-shadow: 0 14px 32px -20px rgba(15, 23, 42, 0.18);
+}
+.ms-cl-visual-banner img {
+  width: 100%;
+  height: 100%;
+  max-height: 310px;
+  object-fit: cover;
+  display: block;
 }
 .ms-cl-hero::after {
   content: "";
@@ -84,6 +128,23 @@
 .ms-cl-jump-pill.is-latest:hover {
   background: #3730a3;
   border-color: #3730a3;
+}
+.ms-cl-pillar-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.05rem;
+  padding: 1.35rem 1.4rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 24px -18px rgba(15, 23, 42, 0.14);
+}
+.ms-cl-os-card {
+  background: #ffffff;
+  border: 1px solid #dbe4f0;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  height: 100%;
 }
 .ms-cl-body {
   background: linear-gradient(180deg, #f8fafc 0%, #ffffff 18%, #f8fafc 100%);
@@ -196,6 +257,9 @@
           {{ cl.hero.secondary_text }}
         </a>
       </div>
+      <div class="ms-cl-hero-frame mb-4">
+        <img src="{{ '/assets/img/changelog/changelog_v111_hero.jpg' | relative_url }}" alt="{{ cl.hero.title | strip_html | escape }}" loading="eager">
+      </div>
       <div class="row g-2 g-md-3 text-center mt-2">
         {% for stat in cl.hero.stats %}
         <div class="col-6 col-md-3">
@@ -223,6 +287,128 @@
   </div>
 </nav>
 
+<!-- v1.1.1 FLAGSHIP 6-PILLAR EXECUTIVE DEEP DIVE -->
+<section class="bg-white border-bottom py-5" style="word-break: keep-all;">
+  <div class="container" style="max-width: 1040px;">
+    <div class="text-center mb-4">
+      <span class="ms-group-title ms-group-new mb-2">✨ v1.1.1 FLAGSHIP HIGHLIGHTS</span>
+      <h2 class="h3 fw-bold text-dark mb-2">
+        {% if site_lang == "ko" %}v1.1.1 최신 통합 업데이트 — 왜 가장 큰 도약인가요?{% else %}What Makes v1.1.1 MarkSketch's Biggest Release Yet{% endif %}
+      </h2>
+      <p class="small text-secondary mx-auto mb-0" style="max-width: 720px; line-height: 1.65;">
+        {% if site_lang == "ko" %}오프라인 데이터 시각화부터 문서 출판(.pptx·.docx), 다중 페이지 PDF 판서, 파일 탐색기 Pro, 공용 GitHub PAT 연동까지 Mac · Windows · iOS · Android 4대 네이티브 앱에 동시 탑재된 6대 핵심 진화를 한눈에 살펴보세요.{% else %}Explore the six headline engineering breakthroughs shipped simultaneously across macOS, Windows, iOS/iPadOS, and Android in v1.1.1.{% endif %}
+      </p>
+    </div>
+
+    <div class="row g-3 g-md-4 mb-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="ms-cl-pillar-card">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <span class="fw-bold text-dark">{% if site_lang == "ko" %}📊 오프라인 8종 벡터 차트{% else %}📊 8 Offline Vector Charts{% endif %}</span>
+            <span class="ms-plat-badge is-all">Zero-CDN</span>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">
+            {% if site_lang == "ko" %}Bar·HBar·Line·Area·Pie·Donut·Radar·Scatter 8종을 순수 벡터 SVG로 오프라인 렌더링하고, 전용 Chart 툴바 삽입 및 Preview 인라인 편집·적용·삭제까지 완결합니다.{% else %}Render Bar, HBar, Line, Area, Pie, Donut, Radar, and Scatter charts as crisp offline SVGs with a dedicated Chart toolbar and inline Preview Edit/Apply/Delete.{% endif %}
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="ms-cl-pillar-card">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <span class="fw-bold text-dark">{% if site_lang == "ko" %}🗂️ 접기(::collapse) &amp; 8색 인용{% else %}🗂️ :::collapse &amp; 8-Color Quotes{% endif %}</span>
+            <span class="ms-plat-badge is-all">Markdown2</span>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">
+            {% if site_lang == "ko" %}긴 해설·FAQ를 접고 펼치는 :::collapse와 빈 줄 없이 혼합 가능한 8종 다중 색상 &gt; 주석문을 지원하며, 중복되던 콜아웃 문법을 깔끔하게 통합했습니다.{% else %}Fold walkthroughs with WYSIWYG :::collapse accordions and mix 8 semantic colored &gt; blockquotes seamlessly—all auto-exported to GitHub-native syntax.{% endif %}
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="ms-cl-pillar-card">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <span class="fw-bold text-dark">{% if site_lang == "ko" %}🎬 통합 ![]() 미디어 스트리밍{% else %}🎬 Unified ![]() Media Engine{% endif %}</span>
+            <span class="ms-plat-badge is-all">MP4 · MP3</span>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">
+            {% if site_lang == "ko" %}이미지와 똑같은 ![]() 문법 하나로 YouTube, MP4/WebM 동영상, MP3/WAV 오디오를 인라인 HTML5 플레이어와 로컬 Byte-Range 구간 탐색으로 즉시 재생합니다.{% else %}Embed YouTube, local/remote MP4 videos, and MP3/WAV audio through standard ![]() syntax with smooth local Byte-Range seeking.{% endif %}
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="ms-cl-pillar-card">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <span class="fw-bold text-dark">{% if site_lang == "ko" %}📑 순수 오프라인 .pptx · .docx{% else %}📑 Offline .pptx &amp; .docx Export{% endif %}</span>
+            <span class="ms-plat-badge is-all">OpenXML</span>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">
+            {% if site_lang == "ko" %}pandoc·LibreOffice 없이 내장 OpenXML 엔진으로 16:9 PowerPoint(.pptx)와 네이티브 개요 스타일이 적용된 Microsoft Word(.docx)를 수 초 만에 생성합니다.{% else %}Generate native 16:9 PowerPoint (.pptx) decks and outline-styled Microsoft Word (.docx) documents completely offline with zero external dependencies.{% endif %}
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="ms-cl-pillar-card">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <span class="fw-bold text-dark">{% if site_lang == "ko" %}📄 다중 페이지 PDF 판서{% else %}📄 Multi-Page PDF .pdf.mkink{% endif %}</span>
+            <span class="ms-plat-badge is-all">v1.1.0+</span>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">
+            {% if site_lang == "ko" %}원본 PDF를 손상시키지 않는 .pdf.mkink 사이드카 판서와 가로폭 기준 세로 스크롤 PDF 프레젠테이션으로 논문·교재 강의까지 완벽 지원합니다.{% else %}Read PDFs safely while saving page-anchored vector ink in .pdf.mkink sidecars and presenting in crisp width-fit vertical scroll mode.{% endif %}
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="ms-cl-pillar-card">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <span class="fw-bold text-dark">{% if site_lang == "ko" %}🧭 탐색기 Pro · 공용 PAT · 알림{% else %}🧭 Explorer Pro, PAT &amp; Updates{% endif %}</span>
+            <span class="ms-plat-badge is-all">UX Polish</span>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">
+            {% if site_lang == "ko" %}작업 영역 간 드래그 이동, 덮어쓰기 방지 자동 번호 저장, Excel/CSV 표 자동 삽입, 외부 브라우저 GitHub 열기, 빨간 점멸 업데이트 알림 배지를 통합했습니다.{% else %}Cross-workspace drag-drop moves, non-overwrite numbering, Excel/CSV tables, external browser GitHub links, and blinking update notifications.{% endif %}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5-PLATFORM NATIVE ARCHITECTURE PARITY STRIP -->
+    <div class="p-4 rounded-4 border" style="background: #f8fafc;">
+      <div class="fw-bold text-dark mb-3">
+        {% if site_lang == "ko" %}🖥️ 5대 플랫폼 순수 네이티브 동시 진화 (v1.1.1 100% 파일 호환){% else %}🖥️ Pure Native Evolution Across All 5 Platforms (v1.1.1 Full File Parity){% endif %}
+      </div>
+      <div class="row g-3">
+        <div class="col-sm-6 col-lg-3">
+          <div class="ms-cl-os-card">
+            <div class="fw-bold text-dark small mb-1">macOS (SwiftUI · AppKit)</div>
+            <div class="small text-secondary">{% if site_lang == "ko" %}Apple Silicon/Intel 공증 .dmg · Finder Quick Look · 16:9 발표 &amp; MP4 녹화{% else %}Notarized arm64/x86_64 .dmg · Quick Look · 16:9 Slides &amp; MP4 Studio{% endif %}</div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="ms-cl-os-card">
+            <div class="fw-bold text-dark small mb-1">Windows 10/11 (WinUI 3)</div>
+            <div class="small text-secondary">{% if site_lang == "ko" %}MS Store 정식 출시 &amp; x64/ARM64 .exe · Surface Pen · DPAPI PAT 금고{% else %}Live on MS Store &amp; x64/ARM64 .exe · Surface Pen · DPAPI PAT Vault{% endif %}</div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="ms-cl-os-card">
+            <div class="fw-bold text-dark small mb-1">iPadOS · iOS (SwiftUI)</div>
+            <div class="small text-secondary">{% if site_lang == "ko" %}120Hz ProMotion 부드러운 스크롤 · Apple Pencil · iPhone Duo 멀티태스킹{% else %}120Hz ProMotion smooth scroll · Apple Pencil · iPhone Duo adaptive UI{% endif %}</div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="ms-cl-os-card">
+            <div class="fw-bold text-dark small mb-1">Android (Pure Java · M3)</div>
+            <div class="small text-secondary">{% if site_lang == "ko" %}스마트폰·폴더블·14" DeX 3폼팩터 · S-Pen · 로컬 Ollama &amp; 내장 Git{% else %}Phone, Foldable &amp; 14" DeX · S-Pen · Local Ollama &amp; Built-in Git{% endif %}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="ms-cl-body">
   <div class="container" style="max-width: 980px;">
     {% for rel in cl.releases %}
@@ -244,6 +430,49 @@
 
       <h2 class="h4 fw-bold text-dark mb-3">{{ rel.title }}</h2>
       <div class="ms-release-summary mb-4">{{ rel.summary }}</div>
+
+      {% if rel.anchor == "v1-1-1" %}
+      <div class="row g-3 mb-4">
+        <div class="col-md-4">
+          <div class="ms-cl-visual-grid-card">
+            <img src="{{ '/assets/img/features/strength_04_charts_media.jpg' | relative_url }}" alt="v1.1.1 Offline Vector Charts & Unified Media" loading="lazy">
+            <div class="p-2 px-3 small fw-semibold text-dark text-center">
+              {% if site_lang == "ko" %}8종 오프라인 차트 · 접기 · 통합 미디어{% elsif site_lang == "jp" %}8種オフラインチャート・統合メディア{% elsif site_lang == "zh" %}8种离线图表 · 折叠块 · 统一媒体{% elsif site_lang == "de" %}8 Offline-Charts · Collapse · Medien{% elsif site_lang == "es" %}8 Gráficos Offline · Collapse · Media{% elsif site_lang == "fr" %}8 Graphiques Hors Ligne · Médias{% else %}8 Offline Charts · Collapse · Unified Media{% endif %}
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="ms-cl-visual-grid-card">
+            <img src="{{ '/assets/img/features/feat_showcase_office_export.jpg' | relative_url }}" alt="v1.1.1 Native PowerPoint PPTX & Word DOCX Export" loading="lazy">
+            <div class="p-2 px-3 small fw-semibold text-dark text-center">
+              {% if site_lang == "ko" %}PowerPoint(.pptx) · Word(.docx) 오프라인 출력{% elsif site_lang == "jp" %}PowerPoint(.pptx)・Word(.docx)出力{% elsif site_lang == "zh" %}PowerPoint(.pptx) · Word(.docx)导出{% elsif site_lang == "de" %}PowerPoint (.pptx) & Word (.docx){% elsif site_lang == "es" %}Exportación PowerPoint (.pptx) y Word (.docx){% elsif site_lang == "fr" %}Export PowerPoint (.pptx) & Word (.docx){% else %}Native PowerPoint (.pptx) & Word (.docx){% endif %}
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="ms-cl-visual-grid-card">
+            <img src="{{ '/assets/img/git/promo_git_github_sync.jpg' | relative_url }}" alt="v1.1.1 Shared GitHub PAT Vault & Explorer Pro" loading="lazy">
+            <div class="p-2 px-3 small fw-semibold text-dark text-center">
+              {% if site_lang == "ko" %}공용 GitHub PAT · 외부 브라우저 · 탐색기 Pro{% elsif site_lang == "jp" %}共有GitHub PAT・外部ブラウザ・Explorer Pro{% elsif site_lang == "zh" %}全局 GitHub PAT · 外部浏览器 · 资源管理器 Pro{% elsif site_lang == "de" %}Geteilter GitHub-PAT & Explorer Pro{% elsif site_lang == "es" %}PAT GitHub Compartido y Explorador Pro{% elsif site_lang == "fr" %}PAT GitHub Partagé & Explorateur Pro{% else %}Shared GitHub PAT · Browser Jump · Explorer Pro{% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+      {% else %}
+        {% assign rel_banner = "/assets/img/features/strength_02_live_preview.jpg" %}
+        {% if rel.anchor == "v1-1-0" %}
+          {% assign rel_banner = "/assets/img/features/feat_showcase_pdf_ink.jpg" %}
+        {% elsif rel.anchor == "v1-0-4" %}
+          {% assign rel_banner = "/assets/img/features/strength_01_local_tabs.jpg" %}
+        {% elsif rel.anchor == "v1-0-3" %}
+          {% assign rel_banner = "/assets/img/features/feat_showcase_slides_studio.jpg" %}
+        {% elsif rel.anchor == "v1-0-2" %}
+          {% assign rel_banner = "/assets/img/git/promo_git_hero.jpg" %}
+        {% endif %}
+      <div class="ms-cl-visual-banner mb-4">
+        <img src="{{ rel_banner | relative_url }}" alt="{{ rel.version | strip_html | escape }} — {{ rel.title | strip_html | escape }}" loading="lazy">
+      </div>
+      {% endif %}
 
       {% for grp in rel.groups %}
       <div class="mb-4">
@@ -279,19 +508,22 @@
       {% endfor %}
     </article>
     {% endfor %}
+  </div>
+</section>
 
-    <div class="text-center mt-4 pt-3">
-      <div class="p-4 rounded-4 border bg-white shadow-sm">
-        <h3 class="h5 fw-bold text-dark mb-2">{{ cl.cta.title }}</h3>
-        <p class="small text-secondary mb-3">{{ cl.cta.subtitle }}</p>
-        <div class="d-flex flex-wrap justify-content-center gap-2">
-          <a href="{{ cl.cta.manual_url | relative_url }}" class="btn btn-primary rounded-pill px-4 fw-semibold">
-            {{ cl.cta.manual_text }}
-          </a>
-          <a href="{{ cl.cta.feature_url | relative_url }}" class="btn btn-outline-secondary rounded-pill px-4 fw-semibold">
-            {{ cl.cta.feature_text }}
-          </a>
-        </div>
+<!-- PURE WHITE FINAL CTA BAND ABOVE GRAY FOOTER -->
+<section class="ms-cl-cta-sec bg-white border-top py-5">
+  <div class="container" style="max-width: 820px;">
+    <div class="text-center p-4 p-md-5 rounded-4 border bg-white shadow-sm">
+      <h3 class="h4 fw-bold text-dark mb-2">{{ cl.cta.title }}</h3>
+      <p class="text-secondary mb-4">{{ cl.cta.subtitle }}</p>
+      <div class="d-flex flex-wrap justify-content-center gap-2">
+        <a href="{{ cl.cta.manual_url | relative_url }}" class="btn btn-dark rounded-pill px-4 py-2 fw-semibold">
+          {{ cl.cta.manual_text }}
+        </a>
+        <a href="{{ cl.cta.feature_url | relative_url }}" class="btn btn-outline-secondary rounded-pill px-4 py-2 fw-semibold">
+          {{ cl.cta.feature_text }}
+        </a>
       </div>
     </div>
   </div>

@@ -8,8 +8,114 @@
 {% assign mg = site.data[home_key].manual_grid %}
 {% assign bc = mg.bottom_cta %}
 
+<style>
+  .mq-guide-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  }
+  .mq-guide-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 34px rgba(15, 23, 42, 0.09);
+    border-color: #cbd5e1;
+  }
+  .mq-guide-media {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #f1f5f9;
+    border-bottom: 1px solid #eef2f6;
+  }
+  .mq-guide-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+  .mq-guide-card:hover .mq-guide-media img {
+    transform: scale(1.04);
+  }
+  .mq-guide-body {
+    padding: 1.15rem 1.2rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+  }
+  .mq-guide-title {
+    font-size: 1.04rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 0.7rem;
+    letter-spacing: -0.01em;
+  }
+  .mq-guide-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem 0;
+    flex: 1 1 auto;
+  }
+  .mq-guide-list li {
+    margin-bottom: 0.42rem;
+    line-height: 1.45;
+  }
+  .mq-guide-list a {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 0.82rem;
+    color: #475569;
+    text-decoration: none;
+    padding: 3px 6px;
+    margin: 0 -6px;
+    border-radius: 7px;
+    transition: background 0.14s ease, color 0.14s ease;
+  }
+  .mq-guide-list a::before {
+    content: "›";
+    color: #94a3b8;
+    font-weight: 700;
+    flex-shrink: 0;
+    transition: transform 0.14s ease, color 0.14s ease;
+  }
+  .mq-guide-list a:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+  }
+  .mq-guide-list a:hover::before {
+    color: #2563eb;
+    transform: translateX(2px);
+  }
+  .mq-guide-btn {
+    margin-top: auto;
+    font-size: 0.83rem;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  }
+  .mq-guide-btn:hover {
+    background: #0f172a;
+    border-color: #0f172a;
+    color: #ffffff;
+  }
+</style>
+
 <section class="container my-5">
-  <div class="text-center mb-4">
+  <div class="text-center mb-4 pb-1">
     <span class="mq-pill-tag mb-2" style="background: #f0fdf4; color: #166534;">{{ mg.pill }}</span>
     <h2 class="fw-bold text-dark">{{ mg.title }}</h2>
     <p class="text-secondary">{{ mg.subtitle }}</p>
@@ -17,16 +123,30 @@
 
   <div class="row g-4">
     {% for card in mg.cards %}
+    {% case forloop.index %}
+      {% when 1 %}{% assign guide_img = '/assets/img/features/manual_01_start.jpg' %}
+      {% when 2 %}{% assign guide_img = '/assets/img/features/manual_02_editing.jpg' %}
+      {% when 3 %}{% assign guide_img = '/assets/img/features/manual_03_syntax.jpg' %}
+      {% when 4 %}{% assign guide_img = '/assets/img/features/manual_04_special.jpg' %}
+      {% else %}{% assign guide_img = '' %}
+    {% endcase %}
     <div class="col-md-6 col-lg-3">
-      <div class="mq-card p-4 d-flex flex-column">
-        <span class="mq-pill-tag mb-2 align-self-start" style="background: {{ card.pill_bg }}; color: {{ card.pill_fg }};">{{ card.pill }}</span>
-        <h5 class="fw-bold text-dark mb-2">{{ card.title }}</h5>
-        <ul class="list-unstyled small text-secondary mb-3 flex-grow-1">
-          {% for lk in card.links %}
-          <li class="mb-1"><a href="{{ lk.url | relative_url }}" class="text-decoration-none text-secondary">{{ lk.text }}</a></li>
-          {% endfor %}
-        </ul>
-        <a href="{{ card.btn_url | relative_url }}" class="btn btn-sm btn-outline-dark rounded-pill">{{ card.btn_text }}</a>
+      <div class="mq-guide-card">
+        {% if guide_img != '' %}
+        <a href="{{ card.btn_url | relative_url }}" class="mq-guide-media" tabindex="-1" aria-hidden="true">
+          <img src="{{ guide_img | relative_url }}" alt="{{ card.title }}" loading="lazy">
+        </a>
+        {% endif %}
+        <div class="mq-guide-body">
+          <span class="mq-pill-tag mb-2 align-self-start" style="background: {{ card.pill_bg }}; color: {{ card.pill_fg }}; font-size: 0.72rem;">{{ card.pill }}</span>
+          <h5 class="mq-guide-title">{{ card.title }}</h5>
+          <ul class="mq-guide-list">
+            {% for lk in card.links %}
+            <li><a href="{{ lk.url | relative_url }}">{{ lk.text }}</a></li>
+            {% endfor %}
+          </ul>
+          <a href="{{ card.btn_url | relative_url }}" class="mq-guide-btn">{{ card.btn_text }} →</a>
+        </div>
       </div>
     </div>
     {% endfor %}

@@ -719,7 +719,8 @@
   <div class="w-100 pb-5">
   
 <style>
-.ms-g-hero { background: linear-gradient(135deg, #090f1e 0%, #0f1d3a 50%, #172554 100%); color: #f8fafc; padding: 4.5rem 1.5rem 4rem; position: relative; overflow: hidden; }
+.ms-g-hero { background: linear-gradient(135deg, #090f1e 0%, #0f1d3a 50%, #172554 100%); color: #f8fafc; padding: 4.5rem 1.5rem 4rem; position: relative; overflow: hidden; word-break: keep-all; }
+.ms-g-band-w, .ms-g-band-s { word-break: keep-all; overflow-wrap: break-word; }
 .ms-g-hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.16) 0%, transparent 42%), radial-gradient(circle at 18% 82%, rgba(59, 130, 246, 0.18) 0%, transparent 45%); pointer-events: none; }
 .ms-g-hero .container { position: relative; z-index: 1; }
 .ms-g-kicker { display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(52, 211, 153, 0.45); color: #6ee7b7; padding: 0.35rem 1rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.03em; }
@@ -736,6 +737,7 @@
 .ms-g-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 1.1rem; padding: 1.4rem; height: 100%; box-shadow: 0 10px 24px -18px rgba(15, 23, 42, 0.14); }
 .ms-g-stat { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 1rem; padding: 1rem 1.2rem; height: 100%; }
 .ms-g-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 999px; background: #047857; color: #ffffff; font-size: 0.8rem; font-weight: 800; flex-shrink: 0; }
+.ms-g-badge-pill { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; padding: 0 0.45rem; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; font-weight: 800; }
 </style>
 
 <!-- 1. HERO -->
@@ -945,8 +947,255 @@
   </div>
 </section>
 
-<!-- 5. MANUAL CHAPTERS -->
+<!-- 5. NEW v1.1.1: SHARED GITHUB PAT VAULT & EXTERNAL BROWSER LAUNCH -->
+
 <section class="ms-g-band-s">
+  <div class="container">
+    <div class="row align-items-center g-5 flex-lg-row-reverse">
+      <div class="col-lg-6">
+        <span class="ms-g-eyebrow" style="background: #d1fae5; color: #047857;">v1.1.1 NEW · 공용 GITHUB PAT 금고 &amp; 외부 브라우저 바로 열기</span>
+        <h2 class="fw-bold text-dark mb-3" style="font-size: clamp(1.6rem, 2.9vw, 2.25rem);">공용 GitHub 토큰 한 번 설정으로 모든 저장소 안전 동기화 &amp; 원클릭 웹 이동</h2>
+        <p class="text-secondary mb-4" style="line-height: 1.74;">매번 저장소마다 토큰을 다시 입력할 필요가 없습니다. 환경설정의 공용 GitHub·Git 탭에 개인 액세스 토큰(PAT)을 한 번만 암호화 등록하면 모든 작업 영역에서 즉시 Push·Pull이 동작하며, 원격 주소 클릭이나 루트 폴더 우클릭으로 기본 외부 브라우저에서 GitHub 저장소를 바로 열 수 있습니다.</p>
+        <div class="row g-3 mb-4">
+          
+          <div class="col-sm-6">
+            <div class="ms-g-card p-3">
+              <div class="fw-bold text-dark small mb-1">🔐 환경설정 공용 PAT 보안 금고</div>
+              <p class="small text-secondary mb-0">Keychain · Windows DPAPI · Android Keystore에 한 번 저장한 토큰을 모든 Git 작업 영역에서 공유합니다.</p>
+            </div>
+          </div>
+          
+          <div class="col-sm-6">
+            <div class="ms-g-card p-3">
+              <div class="fw-bold text-dark small mb-1">🌐 클릭 한 번으로 외부 브라우저 GitHub 이동</div>
+              <p class="small text-secondary mb-0">소스 제어 원격 URL 클릭 또는 작업 영역 루트 폴더 우클릭으로 기본 웹 브라우저에서 저장소 페이지를 즉시 엽니다.</p>
+            </div>
+          </div>
+          
+          <div class="col-sm-6">
+            <div class="ms-g-card p-3">
+              <div class="fw-bold text-dark small mb-1">🛡️ 403 권한 오류 예방 초보자 가이드</div>
+              <p class="small text-secondary mb-0">Fine-grained PAT의 Contents(Read and write) 설정과 Classic PAT(repo) 발급 단계를 그림과 함께 상세 안내합니다.</p>
+            </div>
+          </div>
+          
+          <div class="col-sm-6">
+            <div class="ms-g-card p-3">
+              <div class="fw-bold text-dark small mb-1">🔄 5대 플랫폼 양방향 Push · Pull</div>
+              <p class="small text-secondary mb-0">Mac · Windows · iPad · iPhone · Android 어디서나 동일한 .md와 .mkink 판서를 표준 Git으로 동기화합니다.</p>
+            </div>
+          </div>
+          
+        </div>
+        <a href="/ko/start/git/03-%EC%9B%90%EA%B2%A9%EC%97%B0%EB%8F%99-%EB%B0%8F-PAT%EB%B3%B4%EC%95%88%EC%9D%B8%EC%A6%9D.html" class="btn btn-dark rounded-pill px-4 fw-semibold">GitHub 토큰 발급 · 원격 연결 가이드 →</a>
+      </div>
+      <div class="col-lg-6">
+        <div class="ms-g-frame" style="background: #ffffff;">
+          <img src="/assets/img/git/promo_git_github_sync.jpg" alt="공용 GitHub 토큰 한 번 설정으로 모든 저장소 안전 동기화 &amp; 원클릭 웹 이동" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. DEEP DIVE: 4-STEP VISUAL GIT LIFECYCLE & STATUS BADGES -->
+
+<section class="ms-g-band-w">
+  <div class="container">
+    <div class="text-center mb-4">
+      <span class="ms-g-eyebrow" style="background: #d1fae5; color: #047857;">4-STEP VISUAL GIT PIPELINE</span>
+      <h2 class="fw-bold text-dark mb-2" style="font-size: clamp(1.6rem, 2.9vw, 2.25rem);">터미널 명령어 0줄로 끝내는 4단계 시각적 Git 워크플로우</h2>
+      <p class="text-secondary mx-auto mb-0" style="max-width: 760px; line-height: 1.7;">git init, git add, git commit, git push 같은 명령어를 외울 필요가 없습니다. 좌측 소스 제어 패널(⌃⌘3)에서 클릭 네 번으로 안전하게 이력을 쌓고 공유합니다.</p>
+    </div>
+
+    <div class="row g-4 mb-4">
+      
+      <div class="col-md-6 col-lg-3">
+        <div class="ms-g-card p-4">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="ms-g-num">1</span>
+            <h3 class="h6 fw-bold text-dark mb-0">원클릭 저장소 초기화</h3>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">일반 로컬 폴더에서 '저장소 초기화' 버튼을 누르면 표준 .git 저장소가 즉시 생성되며 .mkink 판서 파일 포함/제외 여부도 옵션으로 고를 수 있습니다.</p>
+        </div>
+      </div>
+      
+      <div class="col-md-6 col-lg-3">
+        <div class="ms-g-card p-4">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="ms-g-num">2</span>
+            <h3 class="h6 fw-bold text-dark mb-0">색상 배지 &amp; 줄 단위 Diff</h3>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">수정된 문서마다 M/A/U/D 배지가 자동 표시되고, 파일 클릭만으로 추가(초록)·삭제(빨강) 줄을 시각적으로 확인하며 원치 않는 변경은 ↩ 한 번으로 되돌립니다.</p>
+        </div>
+      </div>
+      
+      <div class="col-md-6 col-lg-3">
+        <div class="ms-g-card p-4">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="ms-g-num">3</span>
+            <h3 class="h6 fw-bold text-dark mb-0">AI 커밋 요약 &amp; 스냅샷 기록</h3>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">직접 커밋 메시지를 적거나 ✨ 버튼을 눌러 변경 요약 문구를 자동 완성한 뒤 커밋합니다. 모든 커밋은 1초 만에 과거 시점으로 복원 가능한 안전 스냅샷이 됩니다.</p>
+        </div>
+      </div>
+      
+      <div class="col-md-6 col-lg-3">
+        <div class="ms-g-card p-4">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="ms-g-num">4</span>
+            <h3 class="h6 fw-bold text-dark mb-0">공용 PAT 암호화 &amp; 원격 Push·Pull</h3>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">환경설정에 한 번 등록한 암호화 GitHub PAT로 ↑ Push · ↓ Pull을 즉시 실행하고, 원격 주소 클릭으로 외부 웹 브라우저에서 GitHub 페이지를 바로 엽니다.</p>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="p-4 rounded-4 border" style="background: #f8fafc;">
+      <div class="fw-bold text-dark small mb-3">한눈에 알아보는 Git 상태 배지 안내</div>
+      <div class="row g-2">
+        
+        <div class="col-sm-6 col-lg-4">
+          <div class="d-flex align-items-center gap-2 p-2 px-3 rounded-3 bg-white border">
+            <span class="ms-g-badge-pill" style="background: #fef3c7; color: #92400e;">M</span>
+            <div class="small text-secondary">Modified — 기존 파일 내용이 수정됨</div>
+          </div>
+        </div>
+        
+        <div class="col-sm-6 col-lg-4">
+          <div class="d-flex align-items-center gap-2 p-2 px-3 rounded-3 bg-white border">
+            <span class="ms-g-badge-pill" style="background: #dcfce7; color: #166534;">A</span>
+            <div class="small text-secondary">Added — 새로 스테이징된 문서</div>
+          </div>
+        </div>
+        
+        <div class="col-sm-6 col-lg-4">
+          <div class="d-flex align-items-center gap-2 p-2 px-3 rounded-3 bg-white border">
+            <span class="ms-g-badge-pill" style="background: #dbeafe; color: #1d4ed8;">U</span>
+            <div class="small text-secondary">Untracked — 아직 커밋되지 않은 새 파일</div>
+          </div>
+        </div>
+        
+        <div class="col-sm-6 col-lg-4">
+          <div class="d-flex align-items-center gap-2 p-2 px-3 rounded-3 bg-white border">
+            <span class="ms-g-badge-pill" style="background: #fee2e2; color: #b91c1c;">D</span>
+            <div class="small text-secondary">Deleted — 작업 폴더에서 삭제된 파일</div>
+          </div>
+        </div>
+        
+        <div class="col-sm-6 col-lg-4">
+          <div class="d-flex align-items-center gap-2 p-2 px-3 rounded-3 bg-white border">
+            <span class="ms-g-badge-pill" style="background: #e0e7ff; color: #3730a3;">↑N</span>
+            <div class="small text-secondary">Ahead — 원격 GitHub로 Push할 커밋 수</div>
+          </div>
+        </div>
+        
+        <div class="col-sm-6 col-lg-4">
+          <div class="d-flex align-items-center gap-2 p-2 px-3 rounded-3 bg-white border">
+            <span class="ms-g-badge-pill" style="background: #f3e8ff; color: #7e22ce;">↓N</span>
+            <div class="small text-secondary">Behind — 원격에서 Pull 받을 새 커밋 수</div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. DEEP DIVE: REAL-WORLD USE CASES & OS SECURITY VAULT -->
+
+<section class="ms-g-band-s">
+  <div class="container">
+    <div class="text-center mb-4">
+      <span class="ms-g-eyebrow" style="background: #dbeafe; color: #1d4ed8;">REAL-WORLD USE CASES &amp; ZERO-PLAINTEXT SECURITY</span>
+      <h2 class="fw-bold text-dark mb-2" style="font-size: clamp(1.6rem, 2.9vw, 2.25rem);">개발자뿐 아니라 작가 · 교수 · 팀원 모두를 위한 4가지 Git 실전 활용</h2>
+      <p class="text-secondary mx-auto mb-0" style="max-width: 760px; line-height: 1.7;">로컬 폴더 그대로 100% 표준 .git 구조를 유지하므로 GitHub·GitLab·VS Code와 완벽하게 공존합니다.</p>
+    </div>
+
+    <div class="row g-4 mb-4">
+      
+      <div class="col-md-6">
+        <div class="ms-g-card p-4">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+            <h3 class="h5 fw-bold text-dark mb-0">📚 집필 원고 · 논문 퇴고 타임머신</h3>
+            <span class="badge rounded-pill" style="background: #d1fae5; color: #065f46;">작가 · 연구자</span>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">목차를 대대적으로 고치거나 챕터를 삭제하기 전에 커밋을 한 번 눌러 두세요. 며칠 뒤 예전 문장이 그리워져도 커밋 히스토리에서 해당 파일만 1클릭으로 복원할 수 있습니다.</p>
+        </div>
+      </div>
+      
+      <div class="col-md-6">
+        <div class="ms-g-card p-4">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+            <h3 class="h5 fw-bold text-dark mb-0">🌿 학기별 · 버전별 강의안 브랜치 분기</h3>
+            <span class="badge rounded-pill" style="background: #d1fae5; color: #065f46;">교수 · 강사</span>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">2026-fall 브랜치를 만들어 다음 학기 커리큘럼을 마음껏 개편하세요. 현재 진행 중인 main 학기 강의안은 단 한 글자도 흔들리지 않습니다.</p>
+        </div>
+      </div>
+      
+      <div class="col-md-6">
+        <div class="ms-g-card p-4">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+            <h3 class="h5 fw-bold text-dark mb-0">📱 Mac ↔ Windows ↔ iPad GitHub 자동 동기화</h3>
+            <span class="badge rounded-pill" style="background: #d1fae5; color: #065f46;">크로스 플랫폼</span>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">클라우드 드라이브 대신 GitHub 비공개 저장소를 동기화 허브로 쓰면, 회사 Windows PC에서 작성하고 집 Mac과 이동 중 iPad에서 충돌 없이 깔끔하게 이어서 작업할 수 있습니다.</p>
+        </div>
+      </div>
+      
+      <div class="col-md-6">
+        <div class="ms-g-card p-4">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+            <h3 class="h5 fw-bold text-dark mb-0">👥 팀 기술 문서 · 위키 협업 &amp; 외부 브라우저 리뷰</h3>
+            <span class="badge rounded-pill" style="background: #d1fae5; color: #065f46;">개발팀</span>
+          </div>
+          <p class="small text-secondary mb-0 lh-base">팀 저장소를 MarkSketch에서 WYSIWYG로 빠르게 수정하고 Push한 뒤, 폴더 우클릭 → 'GitHub 페이지 열기'로 외부 브라우저에서 바로 Pull Request를 생성하세요.</p>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="p-4 rounded-4 bg-white border">
+      <div class="row g-3 align-items-center">
+        <div class="col-lg-4">
+          <div class="fw-bold text-dark mb-1">🔐 평문 저장 0% — OS 보안 금고 암호화</div>
+          <div class="small text-secondary">GitHub/GitLab 토큰(PAT)은 일반 텍스트 설정 파일에 절대 저장되지 않고 인메모리 HTTPS 인증으로만 사용됩니다.</div>
+        </div>
+        <div class="col-lg-8">
+          <div class="row g-2">
+            
+            <div class="col-sm-4">
+              <div class="p-3 rounded-3 bg-light border h-100">
+                <div class="fw-bold text-dark small mb-1">macOS · iPadOS · iOS</div>
+                <div class="small text-secondary">Apple Keychain &amp; CryptoKit AES-256-GCM 암호화 저장</div>
+              </div>
+            </div>
+            
+            <div class="col-sm-4">
+              <div class="p-3 rounded-3 bg-light border h-100">
+                <div class="fw-bold text-dark small mb-1">Windows 10 / 11</div>
+                <div class="small text-secondary">Windows 네이티브 DPAPI 사용자 계정 키 암호화</div>
+              </div>
+            </div>
+            
+            <div class="col-sm-4">
+              <div class="p-3 rounded-3 bg-light border h-100">
+                <div class="fw-bold text-dark small mb-1">Android 8.0+</div>
+                <div class="small text-secondary">Android Keystore 하드웨어 지원 AES-256-GCM</div>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. MANUAL CHAPTERS (PURE WHITE ABOVE GRAY FOOTER) -->
+<section class="ms-g-band-w pb-4">
   <div class="container text-center">
     <span class="ms-g-eyebrow" style="background: #d1fae5; color: #047857;">단계별 상세 Git 매뉴얼</span>
     <h2 class="fw-bold text-dark mb-4">3편의 가이드로 내장 Git 완벽 익히기</h2>
@@ -994,190 +1243,268 @@
 
 
 
-<footer class="border-top mt-5 pt-5 pb-4 bg-light text-secondary">
+
+
+
+
+
+
+
+
+<style>
+  .mq-footer {
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    color: #64748b;
+  }
+  .mq-footer-heading {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #0f172a;
+    margin-bottom: 0.85rem;
+  }
+  .mq-footer-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.84rem;
+    transition: color 0.14s ease;
+  }
+  .mq-footer-link:hover {
+    color: #2563eb;
+  }
+  .mq-footer-stores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 0.9rem;
+  }
+  .mq-footer-store-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 11px;
+    border-radius: 10px;
+    background: #0f172a;
+    color: #f8fafc !important;
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    border: 1px solid rgba(15, 23, 42, 0.18);
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .mq-footer-store-btn:hover {
+    transform: translateY(-1px);
+    background: #1e293b;
+    border-color: #2563eb;
+    color: #ffffff !important;
+  }
+  .mq-footer-store-btn.is-live {
+    background: linear-gradient(135deg, #0f172a 0%, #172554 100%);
+    border-color: rgba(56, 189, 248, 0.55);
+  }
+  .mq-footer-live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #4ade80;
+    display: inline-block;
+  }
+  .mq-footer-mail {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #334155;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    padding: 4px 12px;
+    text-decoration: none;
+    transition: border-color 0.14s ease, color 0.14s ease;
+  }
+  .mq-footer-mail:hover {
+    border-color: #2563eb;
+    color: #2563eb;
+  }
+  .mq-footer-bottom {
+    border-top: 1px solid #e2e8f0;
+    font-size: 0.79rem;
+  }
+  .mq-footer-gray-logo {
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    filter: grayscale(100%) contrast(0.95);
+    opacity: 0.55;
+    transition: opacity 0.2s ease, filter 0.2s ease;
+  }
+  .mq-footer-gray-brand:hover .mq-footer-gray-logo {
+    filter: grayscale(0%);
+    opacity: 0.95;
+  }
+</style>
+
+<footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 mb-4">
-      <div class="col-lg-5">
-        <div class="d-flex align-items-center mb-3">
-          <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="32" height="32" class="me-2" style="border-radius: 7px;">
+    <div class="row g-4 pb-4 align-items-start">
+      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
+      <div class="col-lg-4">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
+          <span class="badge rounded-pill text-bg-light border text-secondary" style="font-size: 0.7rem;">v1.1.1</span>
         </div>
-        <p class="small text-secondary mb-3 pe-lg-4 lh-base">
-          종속 없는 순수 .md 로컬 마크다운 문서를 가장 쉽게 관리하는 5대 플랫폼 순수 네이티브 앱(macOS · Windows · iPad · iPhone · Android)입니다. 설치 후 30일 전 기능 무료 체험 후 Basic($9.99/년) · Pro($19.99/년) · Premium($29.99/년) 또는 평생회원($79.99)으로 이용할 수 있습니다.
+        <p class="small text-secondary mb-3 pe-lg-3" style="line-height: 1.58;">
+          로컬 .md 마크다운 작성부터 판서·발표·시각화·Git·문서 출판까지 하나로 끝내는 5대 플랫폼 순수 네이티브 앱.
         </p>
-        <div class="d-flex flex-wrap gap-2 mb-3">
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#LocalFirst</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#MarkSketch</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#macOS_Windows</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#iPad_iPhone</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Android</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Markdown2</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#강의판서</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Git통합</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#AI협업</span>
-          
+
+        <!-- Apple / Microsoft / Google 스토어 콤팩트 로고 버튼 -->
+        <div class="mq-footer-stores">
+          <a href="https://apps.microsoft.com/detail/9NLJ1FL3M3QT" target="_blank" rel="noopener" class="mq-footer-store-btn is-live" aria-label="Microsoft Store">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <rect x="2" y="2" width="9.3" height="9.3" rx="1.2" fill="#F25022"/>
+              <rect x="12.7" y="2" width="9.3" height="9.3" rx="1.2" fill="#7FBA00"/>
+              <rect x="2" y="12.7" width="9.3" height="9.3" rx="1.2" fill="#00A4EF"/>
+              <rect x="12.7" y="12.7" width="9.3" height="9.3" rx="1.2" fill="#FFB900"/>
+            </svg>
+            <span>Microsoft</span>
+            <span class="mq-footer-live-dot" aria-hidden="true"></span>
+          </a>
+
+          <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html#install-apple" class="mq-footer-store-btn " aria-label="Apple App Store">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="#ffffff" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.95 1.07.08 2.17-.54 2.83-1.33z"/>
+            </svg>
+            <span>App Store</span>
+          </a>
+
+          <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html#install-android" class="mq-footer-store-btn " aria-label="Google Play">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <path d="M3.61 1.814L13.793 12 3.61 22.186a1.5 1.5 0 0 1-.61-1.21V3.024c0-.5.245-.942.61-1.21z" fill="#00D2FF"/>
+              <path d="M17.217 8.576L13.793 12l3.424 3.424 3.87-2.203c.727-.414.727-1.464 0-1.878l-3.87-2.767z" fill="#FFD400"/>
+              <path d="M3.61 1.814c.385-.276.9-.31 1.356-.05l12.25 6.812L13.793 12 3.61 1.814z" fill="#00F076"/>
+              <path d="M13.793 12l3.424 3.424-12.25 6.812a1.33 1.33 0 0 1-1.356-.05L13.793 12z" fill="#FF3A44"/>
+            </svg>
+            <span>Google Play</span>
+          </a>
         </div>
+
+        <a href="mailto:support@jiny.app" class="mq-footer-mail">
+          <i class="bi bi-envelope"></i>
+          <span>support@jiny.app</span>
+        </a>
       </div>
 
-      <div class="col-6 col-lg-3">
-        <h6 class="fw-bold text-dark mb-3">사용자 매뉴얼</h6>
-        <ul class="list-unstyled small mb-0">
+      <!-- 2열: 제품 -->
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="mq-footer-heading">제품</div>
+        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
           
-          <li class="mb-2">
-            <a href="/ko/feature.html" class="text-secondary text-decoration-none">
-              ✨ 핵심 주요 기능 소개
-            </a>
+          <li>
+            <a href="/ko/feature.html" class="mq-footer-link">주요 기능 소개</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/changelog.html" class="text-secondary text-decoration-none">
-              📜 버전 히스토리 · 변경 내역 (v1.1.0)
-            </a>
+          <li>
+            <a href="/ko/pricing.html" class="mq-footer-link">가격 및 플랜</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/start/" class="text-secondary text-decoration-none">
-              사용자 매뉴얼 (시작 · 기본 · 활용)
-            </a>
+          <li>
+            <a href="/ko/download.html" class="mq-footer-link">다운로드 센터</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/syntax/" class="text-secondary text-decoration-none">
-              문법 (기본 · 확장)
-            </a>
+          <li>
+            <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html" class="mq-footer-link">설치 및 화면 구성</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/annotation/" class="text-secondary text-decoration-none">
-              특화 판서 기능 (.mkink)
-            </a>
-          </li>
-          
-          <li class="mb-2">
-            <a href="/ko/git/" class="text-secondary text-decoration-none">
-              내장 Git 소스 제어
-            </a>
-          </li>
-          
-          <li class="mb-2">
-            <a href="/ko/ai/" class="text-secondary text-decoration-none">
-              AI 협업 문서 작성
-            </a>
+          <li>
+            <a href="/ko/changelog.html" class="mq-footer-link">업데이트 (v1.1.1)</a>
           </li>
           
         </ul>
       </div>
 
-      <div class="col-6 col-lg-4">
-        <h6 class="fw-bold text-dark mb-3">핵심 문서 및 참고</h6>
-        <ul class="list-unstyled small mb-0">
+      <!-- 3열: 매뉴얼 -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="mq-footer-heading">매뉴얼</div>
+        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
           
-          <li class="mb-2">
-            <a href="/ko/start/getting-started/02-%EB%A9%94%EB%89%B4-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html"
+          <li>
+            <a href="/ko/start/"
                
-               class="text-secondary text-decoration-none">
-              메뉴 구조 및 6대 화면 구성
-            </a>
+               class="mq-footer-link">사용자 매뉴얼 홈</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/syntax/standard/"
+          <li>
+            <a href="/ko/syntax/"
                
-               class="text-secondary text-decoration-none">
-              ① 기본 문법 (표준 Markdown)
-            </a>
+               class="mq-footer-link">표준 · 확장 문법</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/syntax/extended/"
+          <li>
+            <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html"
                
-               class="text-secondary text-decoration-none">
-              ② 확장 문법 (MarkSketch Markdown2)
-            </a>
+               class="mq-footer-link">8종 차트 · 접기 문법</a>
           </li>
           
-          <li class="mb-2">
+          <li>
             <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html"
                
-               class="text-secondary text-decoration-none">
-              문서 내보내기 5종 (Export) 매뉴얼
-            </a>
+               class="mq-footer-link">7종 문서 내보내기 (PPTX·DOCX)</a>
           </li>
           
-          <li class="mb-2">
+          <li>
             <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html"
                
-               class="text-secondary text-decoration-none">
-              환경 설정 · 8개국어 · 전체 단축키
-            </a>
+               class="mq-footer-link">환경 설정 · 단축키</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/pricing.html"
-               
-               class="text-secondary text-decoration-none">
-              가격 및 플랜 안내 (30일 무료 · $9.99/년~ · 평생회원)
-            </a>
+        </ul>
+      </div>
+
+      <!-- 4열: 특화 기능 · 지원 -->
+      <div class="col-12 col-md-4 col-lg-3">
+        <div class="mq-footer-heading">특화 기능 · 지원</div>
+        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+          
+          <li>
+            <a href="/ko/annotation/" class="mq-footer-link">판서 · 발표 · MP4 녹화</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/support.html"
-               
-               class="text-secondary text-decoration-none">
-              고객 지원 센터 (Support · FAQ)
-            </a>
+          <li>
+            <a href="/ko/git/" class="mq-footer-link">내장 Git 소스 제어</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/start/04-%EB%AC%B4%EB%A3%8C-Pro-%EB%B0%8F-%EA%B5%AC%EB%A7%A4%EB%B3%B5%EC%9B%90.html"
-               
-               class="text-secondary text-decoration-none">
-              구독 시작 및 구매 복원 안내
-            </a>
+          <li>
+            <a href="/ko/ai/" class="mq-footer-link">BYOK AI · 이미지 생성</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/terms.html"
-               
-               class="text-secondary text-decoration-none">
-              이용약관 (Terms of Use)
-            </a>
+          <li>
+            <a href="/ko/support.html" class="mq-footer-link">고객 지원 · FAQ</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/privacy.html"
-               
-               class="text-secondary text-decoration-none">
-              개인정보 처리방침 (Privacy Policy)
-            </a>
+          <li>
+            <a href="/ko/privacy.html" class="mq-footer-link">이용약관 · 개인정보방침</a>
           </li>
           
         </ul>
       </div>
     </div>
 
-    <hr class="my-3 text-muted">
-    <div class="row align-items-center small">
-      <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
-        <p class="mb-0 text-secondary">
-          Copyright &copy; 2026 <strong>JinyDev</strong>. All Rights Reserved.
-        </p>
+    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+        <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
+        <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. All Rights Reserved.</span>
+        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
       </div>
-      <div class="col-md-6 text-center text-md-end">
-        <a href="mailto:support@jiny.app" class="text-decoration-none text-secondary me-3"><i class="bi bi-envelope me-1"></i>support@jiny.app</a>
-        <a href="/ko/support.html" class="text-decoration-none text-secondary me-3">고객 지원</a>
-        <a href="/ko/terms.html" class="text-decoration-none text-secondary me-3">이용약관</a>
-        <a href="/ko/privacy.html" class="text-decoration-none text-secondary me-3">개인정보 처리방침</a>
-        <a href="#" class="text-decoration-none text-secondary" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+      <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
+        <a href="/ko/support.html" class="mq-footer-link" style="font-size: 0.79rem;">고객 지원</a>
+        <a href="/ko/terms.html" class="mq-footer-link" style="font-size: 0.79rem;">이용약관</a>
+        <a href="/ko/privacy.html" class="mq-footer-link" style="font-size: 0.79rem;">개인정보 처리방침</a>
+        <a href="#" class="mq-footer-link" style="font-size: 0.79rem;" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
           맨 위로 ↑
         </a>
       </div>

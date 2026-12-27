@@ -1280,27 +1280,41 @@
 .mq-store-badge {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
-  padding: 0.95rem 1.2rem;
-  border-radius: 14px;
+  gap: 0.95rem;
+  padding: 1.05rem 1.25rem;
+  border-radius: 16px;
   background: #0f172a;
   color: #ffffff !important;
   text-decoration: none !important;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.45);
+  box-shadow: 0 10px 24px -14px rgba(15, 23, 42, 0.45);
   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 .mq-store-badge:hover {
   transform: translateY(-3px);
   background: #1e293b;
-  border-color: rgba(251, 191, 36, 0.55);
-  box-shadow: 0 16px 30px -12px rgba(15, 23, 42, 0.55);
+  border-color: rgba(148, 163, 184, 0.5);
+  box-shadow: 0 16px 30px -14px rgba(15, 23, 42, 0.55);
   color: #ffffff !important;
 }
+.mq-store-badge-live {
+  background: linear-gradient(135deg, #0f172a 0%, #172554 100%);
+  border: 1.5px solid rgba(56, 189, 248, 0.55);
+  box-shadow: 0 12px 28px -12px rgba(37, 99, 235, 0.45);
+}
+.mq-store-badge-live:hover {
+  background: linear-gradient(135deg, #1e293b 0%, #1d4ed8 100%);
+  border-color: rgba(125, 211, 252, 0.9);
+  box-shadow: 0 18px 34px -12px rgba(37, 99, 235, 0.6);
+}
+.mq-store-badge-muted {
+  background: #1e293b;
+  opacity: 0.92;
+}
 .mq-store-icon {
-  flex: 0 0 36px;
-  width: 36px;
-  height: 36px;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1308,51 +1322,67 @@
 .mq-store-meta {
   display: flex;
   flex-direction: column;
-  line-height: 1.2;
+  line-height: 1.25;
   text-align: left;
   min-width: 0;
+  flex: 1 1 auto;
 }
 .mq-store-eyebrow {
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 500;
   color: #cbd5e1;
   letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 .mq-store-name {
-  font-size: 1.08rem;
+  font-size: 1.1rem;
   font-weight: 700;
   color: #ffffff;
-  margin-top: 2px;
+  margin-top: 3px;
 }
 .mq-store-sub {
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   color: #94a3b8;
   margin-top: 3px;
 }
-.mq-store-status {
-  display: inline-block;
-  margin-left: 0.4rem;
-  padding: 0.1rem 0.45rem;
-  border-radius: 999px;
-  font-size: 0.65rem;
+.mq-store-arrow {
+  flex: 0 0 auto;
+  font-size: 0.95rem;
   font-weight: 700;
-  vertical-align: middle;
+  color: rgba(255, 255, 255, 0.55);
+  transition: transform 0.16s ease, color 0.16s ease;
+}
+.mq-store-badge:hover .mq-store-arrow {
+  color: #ffffff;
+  transform: translate(2px, -1px);
+}
+.mq-store-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 700;
   letter-spacing: 0.02em;
 }
 .mq-store-status-ready {
-  background: rgba(251, 191, 36, 0.22);
+  background: rgba(251, 191, 36, 0.2);
   color: #fbbf24;
   border: 1px solid rgba(251, 191, 36, 0.45);
 }
 .mq-store-status-review {
-  background: rgba(56, 189, 248, 0.22);
+  background: rgba(56, 189, 248, 0.2);
   color: #38bdf8;
   border: 1px solid rgba(56, 189, 248, 0.45);
 }
 .mq-store-status-live {
   background: rgba(34, 197, 94, 0.22);
   color: #4ade80;
-  border: 1px solid rgba(34, 197, 94, 0.45);
+  border: 1px solid rgba(34, 197, 94, 0.55);
 }
 .mq-store-status-coming {
   background: rgba(148, 163, 184, 0.18);
@@ -1362,20 +1392,8 @@
 </style>
 
 <div class="mq-store-grid my-3">
-  <a href="#install-apple" class="mq-store-badge" aria-label="Apple App Store">
-    <span class="mq-store-icon" aria-hidden="true">
-      <svg viewBox="0 0 24 24" width="32" height="32" fill="#ffffff" xmlns="http://www.w3.org/2000/svg">
-        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.95 1.07.08 2.17-.54 2.83-1.33z" />
-      </svg>
-    </span>
-    <span class="mq-store-meta">
-      <span class="mq-store-eyebrow">Download on the<span class="mq-store-status mq-store-status-ready">출시 임박</span></span>
-      <span class="mq-store-name">App Store</span>
-      <span class="mq-store-sub">macOS · iPad · iPhone 통합</span>
-    </span>
-  </a>
-
-  <a href="https://apps.microsoft.com/detail/9NLJ1FL3M3QT" target="_blank" rel="noopener" class="mq-store-badge" aria-label="Microsoft Store">
+  <!-- Windows Microsoft Store (LIVE) -->
+  <a href="https://apps.microsoft.com/detail/9NLJ1FL3M3QT" target="_blank" rel="noopener" class="mq-store-badge mq-store-badge-live" aria-label="Microsoft Store">
     <span class="mq-store-icon" aria-hidden="true">
       <svg viewBox="0 0 24 24" width="30" height="30" xmlns="http://www.w3.org/2000/svg">
         <rect x="2" y="2" width="9.3" height="9.3" rx="1.2" fill="#F25022" />
@@ -1385,13 +1403,40 @@
       </svg>
     </span>
     <span class="mq-store-meta">
-      <span class="mq-store-eyebrow">Get it from<span class="mq-store-status mq-store-status-live">지금 다운로드</span></span>
+      <span class="mq-store-eyebrow">
+        <span>Get it from</span>
+        
+          <span class="mq-store-status mq-store-status-live">● 지금 다운로드</span>
+        
+      </span>
       <span class="mq-store-name">Microsoft Store</span>
       <span class="mq-store-sub">Windows 10/11 · x64 · ARM64</span>
     </span>
+    <span class="mq-store-arrow" aria-hidden="true">↗</span>
   </a>
 
-  <a href="#install-android" class="mq-store-badge" aria-label="Google Play">
+  <!-- Apple App Store -->
+  <a href="#install-apple" class="mq-store-badge mq-store-badge-muted" aria-label="Apple App Store">
+    <span class="mq-store-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="32" height="32" fill="#ffffff" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.95 1.07.08 2.17-.54 2.83-1.33z" />
+      </svg>
+    </span>
+    <span class="mq-store-meta">
+      <span class="mq-store-eyebrow">
+        <span>Download on the</span>
+        
+          <span class="mq-store-status mq-store-status-ready">출시 임박</span>
+        
+      </span>
+      <span class="mq-store-name">App Store</span>
+      <span class="mq-store-sub">macOS · iPad · iPhone 통합</span>
+    </span>
+    <span class="mq-store-arrow" aria-hidden="true">→</span>
+  </a>
+
+  <!-- Google Play -->
+  <a href="#install-android" class="mq-store-badge mq-store-badge-muted" aria-label="Google Play">
     <span class="mq-store-icon" aria-hidden="true">
       <svg viewBox="0 0 24 24" width="30" height="30" xmlns="http://www.w3.org/2000/svg">
         <path d="M3.61 1.814L13.793 12 3.61 22.186a1.5 1.5 0 0 1-.61-1.21V3.024c0-.5.245-.942.61-1.21z" fill="#00D2FF" />
@@ -1401,10 +1446,16 @@
       </svg>
     </span>
     <span class="mq-store-meta">
-      <span class="mq-store-eyebrow">GET IT ON<span class="mq-store-status mq-store-status-coming">출시 예정</span></span>
+      <span class="mq-store-eyebrow">
+        <span>GET IT ON</span>
+        
+          <span class="mq-store-status mq-store-status-coming">출시 예정</span>
+        
+      </span>
       <span class="mq-store-name">Google Play</span>
       <span class="mq-store-sub">Android 폰 · 폴더블 · 14" 태블릿</span>
     </span>
+    <span class="mq-store-arrow" aria-hidden="true">→</span>
   </a>
 </div>
 
@@ -1413,44 +1464,83 @@
 <style>
 .mq-direct-box {
   background: #ffffff;
-  border: 1.5px solid #cbd5e1;
+  border: 1px solid #dbe4f0;
+  border-radius: 20px;
+  padding: 2rem 2rem 1.85rem;
+  box-shadow: 0 12px 32px -20px rgba(15, 23, 42, 0.2);
+}
+@media (max-width: 767.98px) {
+  .mq-direct-box {
+    padding: 1.35rem 1.15rem;
+  }
+}
+.mq-os-group {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
   border-radius: 16px;
-  padding: 1.5rem 1.6rem;
-  box-shadow: 0 10px 26px -18px rgba(15, 23, 42, 0.25);
+  padding: 1.15rem 1.2rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.mq-os-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+.mq-os-group-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #0f172a;
 }
 .mq-direct-dl-btn {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.85rem 1.15rem;
+  padding: 0.8rem 1rem;
   border-radius: 12px;
-  background: #f8fafc;
+  background: #ffffff;
   border: 1px solid #cbd5e1;
   color: #0f172a !important;
   text-decoration: none !important;
-  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
 }
 .mq-direct-dl-btn:hover {
   transform: translateY(-2px);
   background: #eff6ff;
   border-color: #2563eb;
+  box-shadow: 0 8px 18px -12px rgba(37, 99, 235, 0.45);
   color: #0f172a !important;
+}
+.mq-direct-dl-file {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.74rem;
+  color: #64748b;
+  word-break: break-all;
 }
 .mq-polar-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.78rem 1.35rem;
+  padding: 0.78rem 1.4rem;
   border-radius: 999px;
   background: linear-gradient(135deg, #2563eb 0%, #4338ca 100%);
   color: #ffffff !important;
   font-weight: 700;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   text-decoration: none !important;
   box-shadow: 0 10px 22px -10px rgba(37, 99, 235, 0.55);
   transition: transform 0.16s ease, filter 0.16s ease;
+  white-space: nowrap;
 }
 .mq-polar-cta:hover {
   transform: translateY(-2px);
@@ -1460,31 +1550,43 @@
 .mq-direct-step {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
   height: 100%;
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   color: #475569;
   line-height: 1.55;
 }
+.mq-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-right: 6px;
+}
 </style>
 
-<div id="direct-purchase" class="mq-direct-box mt-4" style="scroll-margin-top: 84px;">
-  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-    <div>
-      <span class="badge rounded-pill mb-1" style="background: #dbeafe; color: #1e40af; font-weight: 700;">
-        직접 다운로드 · 1회성 구매 영구 버전 전용 (구독제 미적용 · v1.1.1)
+<div id="direct-purchase" class="mq-direct-box" style="scroll-margin-top: 84px;">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+    <div style="max-width: 680px;">
+      <span class="mq-pill-tag mb-2" style="background: #eef2ff; color: #3730a3;">
+        DIRECT DOWNLOAD · 1회 구매 영구 버전 · v1.1.1
       </span>
-      <h3 class="h5 fw-bold text-dark mb-1">
+      <h3 class="h4 fw-bold text-dark mb-1">
         
-          Windows · macOS 독립 설치 파일 다운로드 &amp; Polar 1회 영구 라이선스 구매
+          독립 설치 파일 직접 다운로드 &amp; 평생 라이선스
         
       </h3>
       <p class="small text-secondary mb-0">
         
-          앱 스토어와 <strong>100% 동일한 모든 Premium 기능</strong>을 제공합니다.
-          <strong>직접 다운로드 설치 방식에는 월·연 구독제가 적용되지 않으며, 30일 무료 체험 후 1회성 구매($79.99) 영구 시리얼 키로 평생 소유</strong>하는 전용 버전입니다.
-          (구독제를 원하시면 위 공식 앱 스토어 버전을 이용해 주세요.)
+          구독 없이 <strong>30일 무료 체험 후 1회 구매($79.99)</strong>로 평생 소유하는 독립 설치판입니다. 앱 스토어와 100% 동일한 모든 Premium 기능을 제공합니다.
         
       </p>
     </div>
@@ -1492,97 +1594,145 @@
     <div>
       
         <a href="https://buy.polar.sh/polar_cl_lwf3SoOrVx4tmietsM6ivzFrf6Nyl6mIk7lSB18kvFl" target="_blank" rel="noopener" class="mq-polar-cta">
-          🔑 Polar에서 평생 라이선스 구매 ($79.99)
+          🔑 Polar 평생 라이선스 구매 ($79.99) ↗
         </a>
       
     </div>
   </div>
 
-  <!-- 실제 설치 파일(.exe / .dmg) 직접 다운로드 버튼 -->
-  <div class="row g-3 mb-3">
-    <div class="col-md-6">
-      <a href="/downloads/windows/MarkSketch_Setup_1.1.1_x64.exe" download="MarkSketch_Setup_1.1.1_x64.exe" class="mq-direct-dl-btn">
-        <div>
-          <div class="fw-bold text-dark" style="font-size: 0.95rem;">
-            ⬇️ Windows x64 설치 마법사
-          </div>
-          <div class="small text-secondary">
-            <code>MarkSketch_Setup_1.1.1_x64.exe</code> · 일반 Intel / AMD PC
-          </div>
+  <!-- OS별 2컬럼 그룹화: 좌측 Windows(.exe) / 우측 macOS(.dmg) -->
+  <div class="row g-3 mb-4">
+    <!-- Windows Standalone -->
+    <div class="col-lg-6">
+      <div class="mq-os-group">
+        <div class="mq-os-group-head">
+          <span class="mq-os-group-title">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <rect x="2" y="2" width="9.3" height="9.3" rx="1.2" fill="#F25022" />
+              <rect x="12.7" y="2" width="9.3" height="9.3" rx="1.2" fill="#7FBA00" />
+              <rect x="2" y="12.7" width="9.3" height="9.3" rx="1.2" fill="#00A4EF" />
+              <rect x="12.7" y="12.7" width="9.3" height="9.3" rx="1.2" fill="#FFB900" />
+            </svg>
+            Windows 10 / 11 (.exe)
+          </span>
+          <span class="badge rounded-pill text-bg-light border text-secondary">v1.1.1</span>
         </div>
-        <span class="badge text-bg-dark rounded-pill">51.6 MB</span>
-      </a>
+
+        <div class="d-flex flex-column gap-2 flex-grow-1">
+          <a href="/downloads/windows/MarkSketch_Setup_1.1.1_x64.exe" download="MarkSketch_Setup_1.1.1_x64.exe" class="mq-direct-dl-btn">
+            <div class="min-w-0">
+              <div class="fw-bold text-dark" style="font-size: 0.9rem;">
+                Windows x64 설치 마법사
+                <span class="fw-normal text-secondary small">· Intel / AMD</span>
+              </div>
+              <div class="mq-direct-dl-file">MarkSketch_Setup_1.1.1_x64.exe</div>
+            </div>
+            <span class="badge text-bg-dark rounded-pill flex-shrink-0">↓ 51.6 MB</span>
+          </a>
+
+          <a href="/downloads/windows/MarkSketch_Setup_1.1.1_ARM64.exe" download="MarkSketch_Setup_1.1.1_ARM64.exe" class="mq-direct-dl-btn">
+            <div class="min-w-0">
+              <div class="fw-bold text-dark" style="font-size: 0.9rem;">
+                Windows ARM64 설치 마법사
+                <span class="fw-normal text-secondary small">· Surface / Snapdragon</span>
+              </div>
+              <div class="mq-direct-dl-file">MarkSketch_Setup_1.1.1_ARM64.exe</div>
+            </div>
+            <span class="badge text-bg-secondary rounded-pill flex-shrink-0">↓ 47.4 MB</span>
+          </a>
+        </div>
+
+        
+        <div class="mt-3 pt-2 border-top d-flex align-items-center justify-content-between small">
+          <span class="text-secondary">
+            자동 업데이트·구독을 원하시나요?
+          </span>
+          <a href="https://apps.microsoft.com/detail/9NLJ1FL3M3QT" target="_blank" rel="noopener" class="fw-semibold text-decoration-none">
+            Microsoft Store에서 설치 ↗
+          </a>
+        </div>
+        
+      </div>
     </div>
-    <div class="col-md-6">
-      <a href="/downloads/windows/MarkSketch_Setup_1.1.1_ARM64.exe" download="MarkSketch_Setup_1.1.1_ARM64.exe" class="mq-direct-dl-btn">
-        <div>
-          <div class="fw-bold text-dark" style="font-size: 0.95rem;">
-            ⬇️ Windows ARM64 설치 마법사
-          </div>
-          <div class="small text-secondary">
-            <code>MarkSketch_Setup_1.1.1_ARM64.exe</code> · Surface Pro 11 · Snapdragon · 패러렐즈
-          </div>
+
+    <!-- macOS Standalone -->
+    <div class="col-lg-6">
+      <div class="mq-os-group">
+        <div class="mq-os-group-head">
+          <span class="mq-os-group-title">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="#0f172a" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.95 1.07.08 2.17-.54 2.83-1.33z" />
+            </svg>
+            macOS 14+ (.dmg)
+          </span>
+          <span class="badge rounded-pill" style="background: #dcfce7; color: #166534;">
+            Apple 공증 완료
+          </span>
         </div>
-        <span class="badge text-bg-secondary rounded-pill">47.4 MB</span>
-      </a>
-    </div>
-    <div class="col-md-6">
-      <a href="/downloads/macos/MarkSketch-1.1.1-Standalone-arm64.dmg" download="MarkSketch-1.1.1-Standalone-arm64.dmg" class="mq-direct-dl-btn">
-        <div>
-          <div class="fw-bold text-dark" style="font-size: 0.95rem;">
-            ⬇️ macOS Apple Silicon (.dmg)
-          </div>
-          <div class="small text-secondary">
-            <code>MarkSketch-1.1.1-Standalone-arm64.dmg</code> · M1 · M2 · M3 · M4 Mac (arm64)
-          </div>
+
+        <div class="d-flex flex-column gap-2 flex-grow-1">
+          <a href="/downloads/macos/MarkSketch-1.1.1-Standalone-arm64.dmg" download="MarkSketch-1.1.1-Standalone-arm64.dmg" class="mq-direct-dl-btn">
+            <div class="min-w-0">
+              <div class="fw-bold text-dark" style="font-size: 0.9rem;">
+                Apple Silicon (.dmg)
+                <span class="fw-normal text-secondary small">· M1 · M2 · M3 · M4</span>
+              </div>
+              <div class="mq-direct-dl-file">MarkSketch-1.1.1-Standalone-arm64.dmg</div>
+            </div>
+            <span class="badge text-bg-dark rounded-pill flex-shrink-0">↓ 7.8 MB</span>
+          </a>
+
+          <a href="/downloads/macos/MarkSketch-1.1.1-Standalone-x86_64.dmg" download="MarkSketch-1.1.1-Standalone-x86_64.dmg" class="mq-direct-dl-btn">
+            <div class="min-w-0">
+              <div class="fw-bold text-dark" style="font-size: 0.9rem;">
+                Intel Mac (.dmg)
+                <span class="fw-normal text-secondary small">· x86_64</span>
+              </div>
+              <div class="mq-direct-dl-file">MarkSketch-1.1.1-Standalone-x86_64.dmg</div>
+            </div>
+            <span class="badge text-bg-secondary rounded-pill flex-shrink-0">↓ 8.2 MB</span>
+          </a>
         </div>
-        <span class="badge text-bg-dark rounded-pill">7.8 MB</span>
-      </a>
-    </div>
-    <div class="col-md-6">
-      <a href="/downloads/macos/MarkSketch-1.1.1-Standalone-x86_64.dmg" download="MarkSketch-1.1.1-Standalone-x86_64.dmg" class="mq-direct-dl-btn">
-        <div>
-          <div class="fw-bold text-dark" style="font-size: 0.95rem;">
-            ⬇️ macOS Intel (.dmg)
-          </div>
-          <div class="small text-secondary">
-            <code>MarkSketch-1.1.1-Standalone-x86_64.dmg</code> · Intel Mac (x86_64 · macOS 14+)
-          </div>
+
+        <div class="mt-3 pt-2 border-top d-flex align-items-center justify-content-between small">
+          <span class="text-secondary">
+            .dmg 실행 후 Applications 폴더로 드래그 설치
+          </span>
+          <span class="text-muted">v1.1.1</span>
         </div>
-        <span class="badge text-bg-secondary rounded-pill">8.2 MB</span>
-      </a>
+      </div>
     </div>
   </div>
 
-  <!-- Polar 구매 및 시리얼 키 활성화 3단계 요약 -->
+  <!-- 3단계 간결 가이드 -->
   <div class="row g-2">
     <div class="col-md-4">
       <div class="mq-direct-step">
-        <strong class="text-dark d-block mb-1">
-          1. 설치 마법사 다운로드 및 설치
-        </strong>
+        <div class="fw-bold text-dark mb-1">
+          <span class="mq-step-num">1</span>설치 및 30일 무료 체험
+        </div>
         
-          Windows는 <code>Setup.exe</code>, macOS는 <code>.dmg</code>를 열어 Applications로 드래그 설치합니다. 설치 즉시 30일 전 기능 무료 체험이 시작됩니다.
-        
-      </div>
-    </div>
-    <div class="col-md-4">
-      <div class="mq-direct-step">
-        <strong class="text-dark d-block mb-1">
-          2. Polar(MoR) 1회 라이선스 구매
-        </strong>
-        
-          글로벌 MoR 결제 플랫폼 <strong>Polar.sh</strong>에서 카드 결제(한국/해외 부가세 자동 처리) 완료 즉시 이메일로 시리얼 키가 자동 발송됩니다.
+          <code>.exe</code> 또는 <code>.dmg</code>로 설치하면 카드 등록 없이 30일간 전 기능을 바로 체험합니다.
         
       </div>
     </div>
     <div class="col-md-4">
       <div class="mq-direct-step">
-        <strong class="text-dark d-block mb-1">
-          3. 시리얼 키 입력 → 영구 활성화
-        </strong>
+        <div class="fw-bold text-dark mb-1">
+          <span class="mq-step-num">2</span>Polar 1회 결제 ($79.99)
+        </div>
         
-          앱 우측 상단 배지 → <strong>시리얼 키 활성화</strong>에 Polar 키(또는 오프라인 베타/지인 키 <code>MSK1-...</code>)를 붙여넣으면 모든 Premium 기능이 영구 해제됩니다.
+          <strong>Polar.sh</strong> 결제 완료 즉시 이메일로 개인 영구 시리얼 키가 자동 발송됩니다.
+        
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="mq-direct-step">
+        <div class="fw-bold text-dark mb-1">
+          <span class="mq-step-num">3</span>시리얼 키 입력 → 영구 해제
+        </div>
+        
+          앱 우측 상단 라이선스 배지에 시리얼 키(또는 <code>MSK1-...</code>)를 입력하면 평생 활성화됩니다.
         
       </div>
     </div>
@@ -1876,190 +2026,268 @@
 
 
 
-<footer class="border-top mt-5 pt-5 pb-4 bg-light text-secondary">
+
+
+
+
+
+
+
+
+<style>
+  .mq-footer {
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    color: #64748b;
+  }
+  .mq-footer-heading {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #0f172a;
+    margin-bottom: 0.85rem;
+  }
+  .mq-footer-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.84rem;
+    transition: color 0.14s ease;
+  }
+  .mq-footer-link:hover {
+    color: #2563eb;
+  }
+  .mq-footer-stores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 0.9rem;
+  }
+  .mq-footer-store-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 11px;
+    border-radius: 10px;
+    background: #0f172a;
+    color: #f8fafc !important;
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    border: 1px solid rgba(15, 23, 42, 0.18);
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .mq-footer-store-btn:hover {
+    transform: translateY(-1px);
+    background: #1e293b;
+    border-color: #2563eb;
+    color: #ffffff !important;
+  }
+  .mq-footer-store-btn.is-live {
+    background: linear-gradient(135deg, #0f172a 0%, #172554 100%);
+    border-color: rgba(56, 189, 248, 0.55);
+  }
+  .mq-footer-live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #4ade80;
+    display: inline-block;
+  }
+  .mq-footer-mail {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #334155;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    padding: 4px 12px;
+    text-decoration: none;
+    transition: border-color 0.14s ease, color 0.14s ease;
+  }
+  .mq-footer-mail:hover {
+    border-color: #2563eb;
+    color: #2563eb;
+  }
+  .mq-footer-bottom {
+    border-top: 1px solid #e2e8f0;
+    font-size: 0.79rem;
+  }
+  .mq-footer-gray-logo {
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    filter: grayscale(100%) contrast(0.95);
+    opacity: 0.55;
+    transition: opacity 0.2s ease, filter 0.2s ease;
+  }
+  .mq-footer-gray-brand:hover .mq-footer-gray-logo {
+    filter: grayscale(0%);
+    opacity: 0.95;
+  }
+</style>
+
+<footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 mb-4">
-      <div class="col-lg-5">
-        <div class="d-flex align-items-center mb-3">
-          <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="32" height="32" class="me-2" style="border-radius: 7px;">
+    <div class="row g-4 pb-4 align-items-start">
+      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
+      <div class="col-lg-4">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
+          <span class="badge rounded-pill text-bg-light border text-secondary" style="font-size: 0.7rem;">v1.1.1</span>
         </div>
-        <p class="small text-secondary mb-3 pe-lg-4 lh-base">
-          종속 없는 순수 .md 로컬 마크다운 문서를 가장 쉽게 관리하는 5대 플랫폼 순수 네이티브 앱(macOS · Windows · iPad · iPhone · Android)입니다. 설치 후 30일 전 기능 무료 체험 후 Basic($9.99/년) · Pro($19.99/년) · Premium($29.99/년) 또는 평생회원($79.99)으로 이용할 수 있습니다.
+        <p class="small text-secondary mb-3 pe-lg-3" style="line-height: 1.58;">
+          로컬 .md 마크다운 작성부터 판서·발표·시각화·Git·문서 출판까지 하나로 끝내는 5대 플랫폼 순수 네이티브 앱.
         </p>
-        <div class="d-flex flex-wrap gap-2 mb-3">
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#LocalFirst</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#MarkSketch</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#macOS_Windows</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#iPad_iPhone</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Android</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Markdown2</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#강의판서</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#Git통합</span>
-          
-          <span class="badge rounded-pill bg-white text-dark border px-2 py-1 small">#AI협업</span>
-          
+
+        <!-- Apple / Microsoft / Google 스토어 콤팩트 로고 버튼 -->
+        <div class="mq-footer-stores">
+          <a href="https://apps.microsoft.com/detail/9NLJ1FL3M3QT" target="_blank" rel="noopener" class="mq-footer-store-btn is-live" aria-label="Microsoft Store">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <rect x="2" y="2" width="9.3" height="9.3" rx="1.2" fill="#F25022"/>
+              <rect x="12.7" y="2" width="9.3" height="9.3" rx="1.2" fill="#7FBA00"/>
+              <rect x="2" y="12.7" width="9.3" height="9.3" rx="1.2" fill="#00A4EF"/>
+              <rect x="12.7" y="12.7" width="9.3" height="9.3" rx="1.2" fill="#FFB900"/>
+            </svg>
+            <span>Microsoft</span>
+            <span class="mq-footer-live-dot" aria-hidden="true"></span>
+          </a>
+
+          <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html#install-apple" class="mq-footer-store-btn " aria-label="Apple App Store">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="#ffffff" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.95 1.07.08 2.17-.54 2.83-1.33z"/>
+            </svg>
+            <span>App Store</span>
+          </a>
+
+          <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html#install-android" class="mq-footer-store-btn " aria-label="Google Play">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <path d="M3.61 1.814L13.793 12 3.61 22.186a1.5 1.5 0 0 1-.61-1.21V3.024c0-.5.245-.942.61-1.21z" fill="#00D2FF"/>
+              <path d="M17.217 8.576L13.793 12l3.424 3.424 3.87-2.203c.727-.414.727-1.464 0-1.878l-3.87-2.767z" fill="#FFD400"/>
+              <path d="M3.61 1.814c.385-.276.9-.31 1.356-.05l12.25 6.812L13.793 12 3.61 1.814z" fill="#00F076"/>
+              <path d="M13.793 12l3.424 3.424-12.25 6.812a1.33 1.33 0 0 1-1.356-.05L13.793 12z" fill="#FF3A44"/>
+            </svg>
+            <span>Google Play</span>
+          </a>
         </div>
+
+        <a href="mailto:support@jiny.app" class="mq-footer-mail">
+          <i class="bi bi-envelope"></i>
+          <span>support@jiny.app</span>
+        </a>
       </div>
 
-      <div class="col-6 col-lg-3">
-        <h6 class="fw-bold text-dark mb-3">사용자 매뉴얼</h6>
-        <ul class="list-unstyled small mb-0">
+      <!-- 2열: 제품 -->
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="mq-footer-heading">제품</div>
+        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
           
-          <li class="mb-2">
-            <a href="/ko/feature.html" class="text-secondary text-decoration-none">
-              ✨ 핵심 주요 기능 소개
-            </a>
+          <li>
+            <a href="/ko/feature.html" class="mq-footer-link">주요 기능 소개</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/changelog.html" class="text-secondary text-decoration-none">
-              📜 버전 히스토리 · 변경 내역 (v1.1.0)
-            </a>
+          <li>
+            <a href="/ko/pricing.html" class="mq-footer-link">가격 및 플랜</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/start/" class="text-secondary text-decoration-none">
-              사용자 매뉴얼 (시작 · 기본 · 활용)
-            </a>
+          <li>
+            <a href="/ko/download.html" class="mq-footer-link">다운로드 센터</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/syntax/" class="text-secondary text-decoration-none">
-              문법 (기본 · 확장)
-            </a>
+          <li>
+            <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html" class="mq-footer-link">설치 및 화면 구성</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/annotation/" class="text-secondary text-decoration-none">
-              특화 판서 기능 (.mkink)
-            </a>
-          </li>
-          
-          <li class="mb-2">
-            <a href="/ko/git/" class="text-secondary text-decoration-none">
-              내장 Git 소스 제어
-            </a>
-          </li>
-          
-          <li class="mb-2">
-            <a href="/ko/ai/" class="text-secondary text-decoration-none">
-              AI 협업 문서 작성
-            </a>
+          <li>
+            <a href="/ko/changelog.html" class="mq-footer-link">업데이트 (v1.1.1)</a>
           </li>
           
         </ul>
       </div>
 
-      <div class="col-6 col-lg-4">
-        <h6 class="fw-bold text-dark mb-3">핵심 문서 및 참고</h6>
-        <ul class="list-unstyled small mb-0">
+      <!-- 3열: 매뉴얼 -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="mq-footer-heading">매뉴얼</div>
+        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
           
-          <li class="mb-2">
-            <a href="/ko/start/getting-started/02-%EB%A9%94%EB%89%B4-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html"
+          <li>
+            <a href="/ko/start/"
                
-               class="text-secondary text-decoration-none">
-              메뉴 구조 및 6대 화면 구성
-            </a>
+               class="mq-footer-link">사용자 매뉴얼 홈</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/syntax/standard/"
+          <li>
+            <a href="/ko/syntax/"
                
-               class="text-secondary text-decoration-none">
-              ① 기본 문법 (표준 Markdown)
-            </a>
+               class="mq-footer-link">표준 · 확장 문법</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/syntax/extended/"
+          <li>
+            <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html"
                
-               class="text-secondary text-decoration-none">
-              ② 확장 문법 (MarkSketch Markdown2)
-            </a>
+               class="mq-footer-link">8종 차트 · 접기 문법</a>
           </li>
           
-          <li class="mb-2">
+          <li>
             <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html"
                
-               class="text-secondary text-decoration-none">
-              문서 내보내기 5종 (Export) 매뉴얼
-            </a>
+               class="mq-footer-link">7종 문서 내보내기 (PPTX·DOCX)</a>
           </li>
           
-          <li class="mb-2">
+          <li>
             <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html"
                
-               class="text-secondary text-decoration-none">
-              환경 설정 · 8개국어 · 전체 단축키
-            </a>
+               class="mq-footer-link">환경 설정 · 단축키</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/pricing.html"
-               
-               class="text-secondary text-decoration-none">
-              가격 및 플랜 안내 (30일 무료 · $9.99/년~ · 평생회원)
-            </a>
+        </ul>
+      </div>
+
+      <!-- 4열: 특화 기능 · 지원 -->
+      <div class="col-12 col-md-4 col-lg-3">
+        <div class="mq-footer-heading">특화 기능 · 지원</div>
+        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+          
+          <li>
+            <a href="/ko/annotation/" class="mq-footer-link">판서 · 발표 · MP4 녹화</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/support.html"
-               
-               class="text-secondary text-decoration-none">
-              고객 지원 센터 (Support · FAQ)
-            </a>
+          <li>
+            <a href="/ko/git/" class="mq-footer-link">내장 Git 소스 제어</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/start/04-%EB%AC%B4%EB%A3%8C-Pro-%EB%B0%8F-%EA%B5%AC%EB%A7%A4%EB%B3%B5%EC%9B%90.html"
-               
-               class="text-secondary text-decoration-none">
-              구독 시작 및 구매 복원 안내
-            </a>
+          <li>
+            <a href="/ko/ai/" class="mq-footer-link">BYOK AI · 이미지 생성</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/terms.html"
-               
-               class="text-secondary text-decoration-none">
-              이용약관 (Terms of Use)
-            </a>
+          <li>
+            <a href="/ko/support.html" class="mq-footer-link">고객 지원 · FAQ</a>
           </li>
           
-          <li class="mb-2">
-            <a href="/ko/privacy.html"
-               
-               class="text-secondary text-decoration-none">
-              개인정보 처리방침 (Privacy Policy)
-            </a>
+          <li>
+            <a href="/ko/privacy.html" class="mq-footer-link">이용약관 · 개인정보방침</a>
           </li>
           
         </ul>
       </div>
     </div>
 
-    <hr class="my-3 text-muted">
-    <div class="row align-items-center small">
-      <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
-        <p class="mb-0 text-secondary">
-          Copyright &copy; 2026 <strong>JinyDev</strong>. All Rights Reserved.
-        </p>
+    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+        <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
+        <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. All Rights Reserved.</span>
+        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
       </div>
-      <div class="col-md-6 text-center text-md-end">
-        <a href="mailto:support@jiny.app" class="text-decoration-none text-secondary me-3"><i class="bi bi-envelope me-1"></i>support@jiny.app</a>
-        <a href="/ko/support.html" class="text-decoration-none text-secondary me-3">고객 지원</a>
-        <a href="/ko/terms.html" class="text-decoration-none text-secondary me-3">이용약관</a>
-        <a href="/ko/privacy.html" class="text-decoration-none text-secondary me-3">개인정보 처리방침</a>
-        <a href="#" class="text-decoration-none text-secondary" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+      <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
+        <a href="/ko/support.html" class="mq-footer-link" style="font-size: 0.79rem;">고객 지원</a>
+        <a href="/ko/terms.html" class="mq-footer-link" style="font-size: 0.79rem;">이용약관</a>
+        <a href="/ko/privacy.html" class="mq-footer-link" style="font-size: 0.79rem;">개인정보 처리방침</a>
+        <a href="#" class="mq-footer-link" style="font-size: 0.79rem;" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
           맨 위로 ↑
         </a>
       </div>

@@ -7,23 +7,145 @@
 {% assign home_key = "home_" | append: site_lang %}
 {% assign f = site.data[home_key].features %}
 
+<style>
+  .mq-strength-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  }
+  .mq-strength-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.09);
+    border-color: #cbd5e1;
+  }
+  .mq-strength-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #f1f5f9;
+    border-bottom: 1px solid #eef2f6;
+  }
+  .mq-strength-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+  .mq-strength-card:hover .mq-strength-media img {
+    transform: scale(1.035);
+  }
+  .mq-strength-num {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #ffffff;
+    background: rgba(15, 23, 42, 0.74);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .mq-strength-body {
+    padding: 1.25rem 1.35rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+  }
+  .mq-strength-title {
+    font-size: 1.06rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.38;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+  }
+  .mq-strength-desc {
+    font-size: 0.88rem;
+    color: #475569;
+    line-height: 1.58;
+    margin-bottom: 0.95rem;
+  }
+  .mq-strength-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 1.05rem;
+  }
+  .mq-strength-tag {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #334155;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    padding: 3px 10px;
+    white-space: nowrap;
+  }
+  .mq-strength-link {
+    margin-top: auto;
+    padding-top: 0.8rem;
+    border-top: 1px solid #f1f5f9;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #2563eb;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: color 0.15s ease, gap 0.15s ease;
+  }
+  .mq-strength-link:hover {
+    color: #1d4ed8;
+    gap: 7px;
+  }
+</style>
+
 <section class="container mb-5">
-  <div class="text-center mb-4">
+  <div class="text-center mb-4 pb-1">
     <span class="mq-pill-tag mb-2" style="background: #eef2ff; color: #3730a3;">{{ f.pill }}</span>
     <h2 class="fw-bold text-dark">{{ f.title }}</h2>
-    <p class="text-secondary">{{ f.subtitle }}</p>
+    <p class="text-secondary mx-auto" style="max-width: 680px;">{{ f.subtitle }}</p>
   </div>
 
   <div class="row g-4">
     {% for c in f.cards %}
     <div class="col-md-6 col-lg-4">
-      <div class="mq-card p-4 d-flex flex-column">
-        <div class="fs-2 mb-3">{{ c.icon }}</div>
-        <h5 class="fw-bold text-dark mb-2">{{ c.title }}</h5>
-        <p class="small text-secondary flex-grow-1 lh-base">{{ c.desc }}</p>
-        <a href="{{ c.link_url | relative_url }}" class="small fw-semibold text-decoration-none mt-2">
-          {{ c.link_text }}
+      <div class="mq-strength-card">
+        {% if c.image %}
+        <a href="{{ c.link_url | relative_url }}" class="mq-strength-media d-block" tabindex="-1" aria-hidden="true">
+          <img src="{{ c.image | relative_url }}" alt="{{ c.title | strip_html }}" loading="lazy">
+          <span class="mq-strength-num">0{{ forloop.index }}</span>
         </a>
+        {% endif %}
+        <div class="mq-strength-body">
+          <h5 class="mq-strength-title">{{ c.title }}</h5>
+          <p class="mq-strength-desc">{{ c.desc }}</p>
+          {% if c.tags %}
+          <div class="mq-strength-tags">
+            {% for tag in c.tags %}
+            <span class="mq-strength-tag">{{ tag }}</span>
+            {% endfor %}
+          </div>
+          {% endif %}
+          <a href="{{ c.link_url | relative_url }}" class="mq-strength-link">
+            {{ c.link_text }}
+          </a>
+        </div>
       </div>
     </div>
     {% endfor %}

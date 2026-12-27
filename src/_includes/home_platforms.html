@@ -8,21 +8,113 @@
 {% assign pl = site.data[home_key].platforms %}
 {% assign desktop_shot = "/assets/img/screenshots/" | append: site_lang | append: "/split-sync.png" %}
 
+<style>
+  .mq-platform-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  }
+  .mq-platform-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 34px rgba(15, 23, 42, 0.09);
+    border-color: #cbd5e1;
+  }
+  .mq-platform-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #f1f5f9;
+    border-bottom: 1px solid #eef2f6;
+  }
+  .mq-platform-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+  .mq-platform-card:hover .mq-platform-media img {
+    transform: scale(1.04);
+  }
+  .mq-platform-body {
+    padding: 1.15rem 1.2rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+  }
+  .mq-platform-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.32;
+    margin-bottom: 0.45rem;
+    letter-spacing: -0.01em;
+  }
+  .mq-platform-desc {
+    font-size: 0.84rem;
+    color: #475569;
+    line-height: 1.55;
+    margin-bottom: 0.85rem;
+  }
+  .mq-platform-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid #f1f5f9;
+  }
+  .mq-platform-tag {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.71rem;
+    font-weight: 600;
+    color: #334155;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    padding: 2px 9px;
+    white-space: nowrap;
+  }
+</style>
+
 <section class="container my-5">
-  <div class="text-center mb-4">
+  <div class="text-center mb-4 pb-1">
     <span class="mq-pill-tag mb-2" style="background: #ecfeff; color: #0e7490;">{{ pl.pill }}</span>
     <h2 class="fw-bold text-dark">{{ pl.title }}</h2>
-    <p class="text-secondary">{{ pl.subtitle }}</p>
+    <p class="text-secondary mx-auto" style="max-width: 720px;">{{ pl.subtitle }}</p>
   </div>
 
   <div class="row g-4 mb-5">
     {% for card in pl.cards %}
     <div class="col-md-6 col-lg-3">
-      <div class="mq-card p-4 d-flex flex-column">
-        <span class="mq-pill-tag mb-2 align-self-start" style="background: {{ card.pill_bg }}; color: {{ card.pill_fg }};">{{ card.pill }}</span>
-        <h5 class="fw-bold text-dark mb-2">{{ card.title }}</h5>
-        <p class="small text-secondary flex-grow-1 lh-base mb-2">{{ card.desc }}</p>
-        <div class="small text-muted">{{ card.foot }}</div>
+      <div class="mq-platform-card">
+        {% if card.image %}
+        <div class="mq-platform-media">
+          <img src="{{ card.image | relative_url }}" alt="{{ card.title }}" loading="lazy">
+        </div>
+        {% endif %}
+        <div class="mq-platform-body">
+          <span class="mq-pill-tag mb-2 align-self-start" style="background: {{ card.pill_bg }}; color: {{ card.pill_fg }}; font-size: 0.72rem;">{{ card.pill }}</span>
+          <h5 class="mq-platform-title">{{ card.title }}</h5>
+          <p class="mq-platform-desc">{{ card.desc }}</p>
+          {% if card.tags %}
+          <div class="mq-platform-tags">
+            {% for tag in card.tags %}
+            <span class="mq-platform-tag">{{ tag }}</span>
+            {% endfor %}
+          </div>
+          {% elsif card.foot %}
+          <div class="small text-muted mt-auto pt-2 border-top">{{ card.foot }}</div>
+          {% endif %}
+        </div>
       </div>
     </div>
     {% endfor %}
