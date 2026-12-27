@@ -42,4 +42,4 @@ MarkSketch requests OS permissions strictly when needed for the corresponding fe
 ---
 
 ## 5. Contact
-If you have any questions about privacy or data handling, contact [info@jinyphp.com](mailto:info@jinyphp.com) or visit our [Support Center]({{ '/support.html' | relative_url }}).
+If you have any questions about privacy or data handling, contact [support@jiny.app](mailto:support@jiny.app) or visit our [Support Center]({{ '/support.html' | relative_url }}).

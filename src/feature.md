@@ -115,7 +115,7 @@ title: "MarkSketch Features — Write Markdown, Sketch Live, Present 16:9 Slides
           Start 30-Day Free Trial →
         </a>
         <a href="{{ '/changelog.html' | relative_url }}" class="btn ms-btn-outline-light btn-lg rounded-pill px-4">
-          ✨ What's New (v1.0.4)
+          ✨ What's New (v1.1.1)
         </a>
         <a href="{{ '/start/' | relative_url }}" class="btn ms-btn-outline-light btn-lg rounded-pill px-4">
           Read User Manual
@@ -163,7 +163,7 @@ title: "MarkSketch Features — Write Markdown, Sketch Live, Present 16:9 Slides
 <!-- STICKY JUMP BAR -->
 <nav class="ms-jump-bar py-2" aria-label="Feature sections">
   <div class="container d-flex gap-2 overflow-auto">
-    <a href="#whats-new-v104" class="ms-jump-pill" style="background: #fef3c7; color: #92400e; border-color: #f59e0b55;">✨ New in v1.0.4</a>
+    <a href="#whats-new-v104" class="ms-jump-pill" style="background: #fef3c7; color: #92400e; border-color: #f59e0b55;">✨ New in v1.1.1</a>
     <a href="#preview-edit" class="ms-jump-pill">✍️ Direct Preview</a>
     <a href="#ink-annotation" class="ms-jump-pill">🖍️ Vector Ink (.mkink)</a>
     <a href="#slide-studio" class="ms-jump-pill">🎬 16:9 Slides &amp; MP4</a>
@@ -277,9 +277,9 @@ title: "MarkSketch Features — Write Markdown, Sketch Live, Present 16:9 Slides
     <div class="row align-items-center g-5 flex-lg-row-reverse">
       <div class="col-lg-6">
         <span class="ms-eyebrow" style="background: #dcfce7; color: #166534;">04 · VISUAL DOCUMENTATION</span>
-        <h2 class="ms-sec-title mb-3">Offline 6-Type Mermaid Diagrams, Inline YouTube &amp; Markdown2 Layouts</h2>
+        <h2 class="ms-sec-title mb-3">8-Type Offline Charts, Mermaid, Collapsible Accordions &amp; Unified Media</h2>
         <p class="ms-sec-sub mb-4">
-          Create textbook-quality documents without touching CSS. MarkSketch renders <strong>Flowchart, Sequence, State, Mindmap, Pie, and ER</strong> Mermaid diagrams <strong>100% offline</strong>, embeds playable YouTube videos directly in documents and slides, and extends standard Markdown with intuitive <code>:::columns</code>, 5-type <code>:::callout</code> blocks, interactive image resizing, and modular document includes.
+          Create textbook-quality documents without touching CSS. MarkSketch renders <strong>8-type vector SVG charts (<code>```chart</code>)</strong> and <strong>6-type Mermaid diagrams 100% offline</strong>, plays <strong>YouTube, MP4 video &amp; MP3 audio via unified <code>![]()</code> syntax</strong> with local Byte-Range streaming, and extends Markdown with <code>:::collapse</code> accordions, <code>:::columns</code>, 8-color <code>&gt;</code> blockquotes, and pure offline <strong>PowerPoint (<code>.pptx</code>) &amp; Word (<code>.docx</code>)</strong> export.
         </p>
         <a href="{{ '/syntax/' | relative_url }}" class="fw-bold text-decoration-none">Browse Standard &amp; Markdown2 Syntax Guide →</a>
       </div>

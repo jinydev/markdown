@@ -34,4 +34,4 @@ BYOK AI 用の API キーおよび Git 用の Personal Access Token（PAT）は�
 ---
 
 ## 4. お問い合わせ
-プライバシーに関するご質問は [info@jinyphp.com](mailto:info@jinyphp.com) または [サポートセンター]({{ '/jp/support.html' | relative_url }}) までご連絡ください。
+プライバシーに関するご質問は [support@jiny.app](mailto:support@jiny.app) または [サポートセンター]({{ '/jp/support.html' | relative_url }}) までご連絡ください。

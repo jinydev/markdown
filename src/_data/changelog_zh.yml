@@ -1,7 +1,7 @@
 ui:
   latest_badge: 最新版本
 hero:
-  kicker: RELEASE NOTES & VERSION HISTORY · v1.0.0 → v1.1.0
+  kicker: RELEASE NOTES & VERSION HISTORY · v1.0.0 → v1.1.1
   title: MarkSketch 版本历史与更新日志
   subtitle: 一站式查看 macOS · iPad · iPhone · Windows · Android 五大原生平台的新增功能、性能升级与稳定性改进。
   primary_text: 查看用户手册 →
@@ -9,7 +9,7 @@ hero:
   secondary_text: 浏览核心功能
   secondary_url: /zh/feature.html
   stats:
-  - val: v1.1.0
+  - val: v1.1.1
     label: 最新统一版本
   - val: 5 大平台
     label: macOS · Win · iOS · Android
@@ -18,8 +18,8 @@ hero:
   - val: 8 种语言
     label: 实时无重启切换
 releases:
-- version: v1.1.0
-  anchor: v1-1-0
+- version: v1.1.1
+  anchor: v1-1-1
   date: '2026-12-27'
   latest: true
   platforms:
@@ -27,9 +27,95 @@ releases:
   - Windows
   - iPadOS · iOS
   - Android
+  title: 8 类离线矢量图表 · 折叠手风琴(:::collapse) · 统一 ![]() 媒体嵌入(YouTube·MP4·MP3) · 离线 PowerPoint(.pptx) 与 Word(.docx) 导出 · 8 色引用 · Excel/CSV 表格导入
+  summary: 全四大平台（macOS · Windows · iOS · Android）重磅升级：新增 8 类 100% 纯离线 SVG 矢量图表（```chart/```graph）、Markdown2 折叠手风琴（:::collapse/:::details）、标准 ![]() 统一嵌入 YouTube/视频(MP4)/音频(MP3) 并支持本地 Byte-Range 流式播放，以及纯离线 OpenXML 导出 PowerPoint 16:9 演示文稿（.pptx）与 Microsoft Word（.docx）；同步包含 8 色 > 注释混排、离线 Excel/CSV 表格导入、文件浏览器 Pro、防覆盖自动编号与更新提醒。
+  groups:
+  - kind: new
+    icon: ✨
+    label: 新增功能 (New)
+    entries:
+    - title: 8 类纯离线矢量 SVG 图表 (```chart / ```graph) 与折叠手风琴 (:::collapse / :::details)
+      platforms:
+      - macOS
+      - Windows
+      - iPadOS · iOS
+      - Android
+      desc: '原生离线渲染柱状、横向条形、折线、面积、饼图、环形、雷达与散点 8 类图表（专属图表工具栏与预览内联 Edit/Apply）。:::collapse / :::collapse{title="..." open} / :::details 支持预览点击展开、无损往返编辑与 GitHub &lt;details&gt;&lt;summary&gt; 自动导出。'
+      manual_text: 📖 查看 2.7 图表与折叠指南 →
+      manual_url: /zh/syntax/extended/07-charts-collapse.html
+    - title: 统一 ![]() 媒体嵌入 (YouTube · 视频 MP4 · 音频 MP3) 与本地 Byte-Range 流式播放
+      platforms:
+      - macOS
+      - Windows
+      - iPadOS · iOS
+      - Android
+      desc: 沿用标准 ![]() 语法即可直接嵌入图片、YouTube、外部/本地视频（.mp4, .webm, .mov, .m4v, .ogv）和音频（.mp3, .wav, .m4a, .ogg, .aac, .flac, .opus），支持原生 HTML5 播放与本地 Byte-Range 拖动定位。
+      manual_text: 📖 查看 2.6 统一媒体嵌入指南 →
+      manual_url: /zh/syntax/extended/06-mermaid-youtube.html
+    - title: 纯离线 PowerPoint 16:9 (.pptx) 与 Microsoft Word (.docx) 导出
+      platforms:
+      - macOS
+      - Windows
+      - iPadOS · iOS
+      - Android
+      desc: 无需外部转换器，纯离线 OpenXML 生成 .pptx（文件→导出、命令面板、演示 HUD PPTX 按钮，保留表格、多色引用、图表、折叠块、图片与演讲者备注）与 .docx（原生 Heading1–Heading6 大纲样式、表格、超链接、多色引用、图表数据表、多栏布局与嵌入图片）。
+      manual_text: 📖 查看 5.1 导出格式指南 →
+      manual_url: /zh/start/export/01-export-formats.html
+    - title: 8 色 > 注释块连续混排 & 工具栏颜色下拉菜单
+      platforms:
+      - macOS
+      - Windows
+      - iPadOS · iOS
+      - Android
+      desc: 支持 > [!primary]、[!secondary]、[!info]、[!success]、[!warning]、[!danger]、[!tip]、[!note]（及 warn/caution/error/important
+        别名）无需空行连续混排，统一渲染于预览、16:9 演示与 HTML 导出。
+      manual_text: 📖 查看列表与引用语法 →
+      manual_url: /zh/syntax/standard/02-lists-quotes.html
+    - title: 纯离线 Excel(.xlsx) / CSV / TSV → Markdown 表格自动插入
+      platforms:
+      - macOS
+      - Windows
+      - iPadOS · iOS
+      - Android
+      desc: 无需联网即可解析多工作表 .xlsx 与 UTF-8/CP949 编码的 CSV/TSV，自动处理数字右对齐与特殊字符转义并支持实时预览插入。
+      manual_text: 📖 查看表格语法指南 →
+      manual_url: /zh/syntax/standard/03-links-images-tables.html
+    - title: 文件浏览器 Pro · 默认浏览器直开 GitHub · 共享 GitHub·Git 设置
+      platforms:
+      - macOS
+      - Windows
+      - iPadOS · iOS
+      - Android
+      desc: 支持在选中目录直接新建子文件夹/文件、跨工作区移动(.mkink 同步跟随)、自动保留 .md 后缀重命名、4 种排序与快速筛选；点击工作区右键或 Git 远程地址即可在应用内打开
+        GitHub 仓库页，并新增跨工作区共享 PAT 设置页。
+      manual_text: 📖 查看工作区管理指南 →
+      manual_url: /zh/start/workspace/01-workspace-explorer.html
+  - kind: improved
+    icon: ⚡
+    label: 功能优化 (Improved)
+    entries:
+    - title: 新建文档重名自动编号防覆盖 · 网站联动红闪更新徽章 · 工具栏提示 · support@jiny.app
+      platforms:
+      - macOS
+      - Windows
+      - iPadOS · iOS
+      - Android
+      desc: 新建文档保存遇到同名文件时自动递增编号（如「文档 2.md」）绝不覆盖原文件；接入 version.json 发现新版本时版本徽章红底白字闪烁提醒；全工具栏按钮支持悬停提示并统一展示支持邮箱
+        support@jiny.app。
+      manual_text: 📖 访问支持中心 →
+      manual_url: /zh/support.html
+- version: v1.1.0
+  anchor: v1-1-0
+  date: '2026-12-27'
+  latest: false
+  platforms:
+  - macOS
+  - Windows
+  - iPadOS · iOS
+  - Android
   title: 只读 PDF 阅读器 · .pdf.mkink v2 多页板书 · 16:9 宽幅滚动 PDF 演示 · iOS 120Hz 滚动优化
-  summary: 支持在 macOS 与 Windows 中直接以只读模式打开论文/讲义 PDF，使用跨平台 .pdf.mkink v2 多页非破坏板书与 16:9
-    宽幅纵向滚动 PDF 演示；同步升级 1020px 宽屏阅读、自动工作区注册提示与 iOS 120Hz 流畅滚动。
+  summary: 支持在 macOS 与 Windows 中直接以只读模式打开论文/讲义 PDF，使用跨平台 .pdf.mkink v2 多页非破坏板书与 16:9 宽幅纵向滚动 PDF 演示；同步升级
+    1020px 宽屏阅读、自动工作区注册提示与 iOS 120Hz 流畅滚动。
   groups:
   - kind: new
     icon: ✨
@@ -41,8 +127,7 @@ releases:
       - Windows
       - iPadOS · iOS
       - Android
-      desc: 不修改原 PDF 文件，按页归一化保存 8 种矢量板书至 .pdf.mkink，支持纵向论文按屏幕宽度放大并同步滚动板书，且可随时导出含板书
-        PDF 副本。
+      desc: 不修改原 PDF 文件，按页归一化保存 8 种矢量板书至 .pdf.mkink，支持纵向论文按屏幕宽度放大并同步滚动板书，且可随时导出含板书 PDF 副本。
       manual_text: 📖 查看 6.5 PDF 阅读与板书指南 →
       manual_url: /zh/start/annotation/05-pdf-viewer-ink.html
 - version: v1.0.4
@@ -55,8 +140,8 @@ releases:
   - Windows
   - Android
   title: 零 CDN 离线 LaTeX→MathML 引擎 · 多标签工作流全面升级 · 相对/云端 .md 链接与权限自动恢复
-  summary: 全平台统一内置 100% 离线原生 MathML Core 公式渲染引擎。新增阅读模式 '+' 一键新建可写文档标签、拖放调整标签顺序、外接键盘标签切换与滚动，以及跨云端相对路径
-    .md 链接自动恢复。
+  summary: 全平台统一内置 100% 离线原生 MathML Core 公式渲染引擎。新增阅读模式 '+' 一键新建可写文档标签、拖放调整标签顺序、外接键盘标签切换与滚动，以及跨云端相对路径 .md
+    链接自动恢复。
   groups:
   - kind: new
     icon: ✨
@@ -72,15 +157,14 @@ releases:
     - title: 阅读模式 '+' 一键新建标签 · iPhone/iPad 常驻标签栏 · 拖放排序
       platforms:
       - 全平台
-      desc: 即使处于只读锁定状态，点击顶部 '+' 也可立即创建已解锁的新文档标签并开始输入；支持 iOS/iPadOS、Windows、Android
-        拖放排序与右键菜单。
+      desc: 即使处于只读锁定状态，点击顶部 '+' 也可立即创建已解锁的新文档标签并开始输入；支持 iOS/iPadOS、Windows、Android 拖放排序与右键菜单。
       manual_text: 📖 查看 2.2 多标签与快速打开手册 →
       manual_url: /zh/start/workspace/02-multitab-quickopen.html
     - title: 全平台硬件键盘标签切换与平滑滚动统一
       platforms:
       - 全平台
-      desc: 支持 ⌘+←/→ (macOS/iPad) 与 Ctrl+←/→ (Windows/Android) 快速切换标签，只读/批注模式支持方向键/PageUp/Down/Space
-        滚动，编辑模式支持 Ctrl/⌘+↑/↓ 滚动及移动端双指滑动切标签。
+      desc: 支持 ⌘+←/→ (macOS/iPad) 与 Ctrl+←/→ (Windows/Android) 快速切换标签，只读/批注模式支持方向键/PageUp/Down/Space 滚动，编辑模式支持
+        Ctrl/⌘+↑/↓ 滚动及移动端双指滑动切标签。
       manual_text: 📖 查看 4.3 完整快捷键参考 →
       manual_url: /zh/start/productivity/03-settings-shortcuts.html
     - title: 扩展边距批注 (.mkink) · 手写笔/触控分离 · 黑板模式 · 系统免费语音听写
@@ -89,8 +173,7 @@ releases:
       - iPadOS · iOS
       - Windows
       - Android
-      desc: 支持文档左右扩展留白自由批注、Apple Pencil / Surface Pen / S-Pen 与手指滚动分离、黑板/白板模式，以及标准
-        ![](YouTube URL) 内联嵌入。
+      desc: 支持文档左右扩展留白自由批注、Apple Pencil / Surface Pen / S-Pen 与手指滚动分离、黑板/白板模式，以及标准 ![](YouTube URL) 内联嵌入。
       manual_text: 📖 查看批注、演示与 MP4 录课手册 →
       manual_url: /zh/annotation/
   - kind: improved
@@ -100,8 +183,8 @@ releases:
     - title: 相对/子目录 .md 链接新标签打开 · 云端文件夹权限自动恢复 · 多编码自动识别
       platforms:
       - 全平台
-      desc: 只读模式下单击即可在新标签打开相对路径 .md 链接，自动触发 iCloud (.icloud) 下载、Android SAF 权限重授权、Windows
-        OneDrive 重试，并支持 NFC/NFD 匹配与 UTF-8/UTF-16/CP949/Shift-JIS 自动解码。
+      desc: 只读模式下单击即可在新标签打开相对路径 .md 链接，自动触发 iCloud (.icloud) 下载、Android SAF 权限重授权、Windows OneDrive 重试，并支持
+        NFC/NFD 匹配与 UTF-8/UTF-16/CP949/Shift-JIS 自动解码。
       manual_text: 📖 查看 3.4 富文本复制与链接导航 →
       manual_url: /zh/start/editing/04-rich-copy-links.html
 - version: v1.0.3
@@ -114,8 +197,7 @@ releases:
   - Windows
   - Android
   title: 16:9 幻灯片演示 · 分页 MP4 录课工作室 · 三档订阅/终身版与 8 语言实时切换
-  summary: 推出一键 16:9 演示与分页录音批注 MP4 自动合成工作室，并完成 macOS、iOS、Windows WinUI 3 与 Android
-    原生全功能同步。
+  summary: 推出一键 16:9 演示与分页录音批注 MP4 自动合成工作室，并完成 macOS、iOS、Windows WinUI 3 与 Android 原生全功能同步。
   groups:
   - kind: new
     icon: ✨
@@ -132,8 +214,7 @@ releases:
     - title: 30 天全功能免费试用 · 三档订阅/终身会员 · 8 语言实时切换
       platforms:
       - 全平台
-      desc: 免绑卡 30 天体验，之后可选 Basic ($9.99/年)、Pro ($19.99/年)、Premium ($29.99/年) 或终身版
-        ($79.99)，并支持 8 种界面语言实时切换。
+      desc: 免绑卡 30 天体验，之后可选 Basic ($9.99/年)、Pro ($19.99/年)、Premium ($29.99/年) 或终身版 ($79.99)，并支持 8 种界面语言实时切换。
       manual_text: 📖 查看价格与方案 →
       manual_url: /zh/pricing.html
 - version: v1.0.2
@@ -146,8 +227,7 @@ releases:
   - iPadOS · iOS
   - Android
   title: 离线 6 类 Mermaid 图表 · 内置可视化 Git · BYOK AI 工作室与 5 种导出
-  summary: 集成完全离线的 Mermaid 图表引擎、免命令行可视化 Git、支持 Gemini/OpenAI/本地 Ollama 的 BYOK AI 以及
-    5 种导出格式。
+  summary: 集成完全离线的 Mermaid 图表引擎、免命令行可视化 Git、支持 Gemini/OpenAI/本地 Ollama 的 BYOK AI 以及 5 种导出格式。
   groups:
   - kind: new
     icon: ✨

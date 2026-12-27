@@ -11,7 +11,7 @@ title: "サポートセンター・FAQ"
 
 ## 1. お問い合わせ窓口
 
-- **サポートメール**：[info@jinyphp.com](mailto:info@jinyphp.com)
+- **サポートメール**：[support@jiny.app](mailto:support@jiny.app)
 - **公式ドキュメント**：[ユーザーマニュアル]({{ '/jp/start/' | relative_url }}) · [Markdown 記法ガイド]({{ '/jp/syntax/' | relative_url }})
 - **対応環境**：macOS 14+ · iPadOS / iOS 17+ · Windows 10/11（x64 / ARM64）· Android 8.0+
 

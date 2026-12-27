@@ -48,7 +48,7 @@ version: MarkSketch v1.1.0
     <text x="554" y="42" font-size="10.5" font-weight="800" fill="#b45309">PART 4 · 5</text>
     <text x="554" y="66" font-size="14" font-weight="800" fill="#0f172a">생산성 · 내보내기</text>
     <text x="554" y="88" font-size="11" fill="#475569">⇧⌘K 팔레트 · Quick Look</text>
-    <text x="554" y="106" font-size="11" fill="#475569">5종 Export · 8개국어</text>
+    <text x="554" y="106" font-size="11" fill="#475569">7종 Export · 8개국어</text>
 
     <line x1="698" y1="78" x2="714" y2="78" stroke="#64748b" stroke-width="1.8" marker-end="url(#manualArrow)"/>
 
@@ -159,9 +159,9 @@ version: MarkSketch v1.1.0
 
 ## 5. 문서 내보내기 및 공유
 
-### 5.1 5종 문서 내보내기 (PDF · 16:9 슬라이드 PDF · HTML · GitHub `.md` · 결합 `.md`)
-- 판서 포함/제외 PDF, 16:9 발표 자료 PDF, 테마 내장 HTML, GitHub 호환 자동 변환 `.md`, 모듈 결합 `.md` 사용법과 FAQ를 정리합니다.
-- 👉 [5.1 5종 문서 내보내기 보기](./export/01-문서-내보내기-5종.md)
+### 5.1 7종 문서 내보내기 (PDF · PPTX · DOCX · 슬라이드 PDF · HTML · GitHub `.md` · 결합 `.md`)
+- 순수 오프라인 PowerPoint 16:9(`.pptx`) · Microsoft Word(`.docx`), 판서 포함/제외 PDF, 16:9 발표 자료 PDF, 테마 내장 HTML, GitHub 호환 자동 변환 `.md`, 모듈 결합 `.md` 사용법과 FAQ를 정리합니다.
+- 👉 [5.1 7종 문서 내보내기 보기](./export/01-문서-내보내기-5종.md)
 
 ---
 

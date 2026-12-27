@@ -1,11 +1,11 @@
 ---
 layout: docs
-title: "2.6 オフライン Mermaid・YouTube 埋め込み"
+title: "2.6 オフライン Mermaid & 統合 ![]() メディア埋め込み"
 ---
 
-# 2.6 オフライン Mermaid 6 種・YouTube インライン埋め込み
+# 2.6 オフライン Mermaid 6 種 & 統合 `![]()` メディア埋め込み（YouTube・動画・音声）
 
-## オフライン Mermaid 6 種
+## 1. オフライン Mermaid 6 種
 インターネット不要で **フローチャート・シーケンス図・状態遷移図・マインドマップ・円グラフ・ER 図** を鮮明なベクターで描画します。
 
 ````markdown
@@ -17,5 +17,13 @@ flowchart LR
 ```
 ````
 
-## YouTube インライン埋め込み
-文書や 16:9 スライド内に YouTube 動画を埋め込み、別アプリへ切り替えずにその場で再生しながら解説できます。
+## 2. 統合 `![]()` メディア埋め込み（YouTube・動画 MP4・音声 MP3 · `v1.1.1`）
+標準の画像記法 `![]()` のまま、YouTube URL・外部/ローカル動画（`.mp4`, `.webm`, `.mov`, `.m4v`, `.ogv`）・音声（`.mp3`, `.wav`, `.m4a`, `.ogg`, `.aac`, `.flac`, `.opus`）をネイティブ HTML5 プレイヤー（ローカル Byte-Range ストリーミング対応）で直接再生できます。
+
+```markdown
+![解説動画](https://youtu.be/dQw4w9WgXcQ)
+![デモ録画](./videos/demo.mp4)
+![音声ガイド](./audio/guide.mp3)
+```
+
+次へ：[2.7 オフライン8種チャート & 折りたたみ (:::collapse) →](./07-charts-collapse.html)

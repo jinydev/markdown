@@ -5,7 +5,7 @@ title: "Support-Center & FAQ"
 
 # MarkSketch Support-Center
 
-- **Support-E-Mail**: [info@jinyphp.com](mailto:info@jinyphp.com)
+- **Support-E-Mail**: [support@jiny.app](mailto:support@jiny.app)
 - **Dokumentation**: [Benutzerhandbuch]({{ '/de/start/' | relative_url }}) · [Syntax]({{ '/de/syntax/' | relative_url }})
 
 ## Häufige Fragen

@@ -11,8 +11,13 @@ Tailor MarkSketch to your writing habits and preferred language.
 
 {% include manual_figure.html lang="en" key="settings" %}
 
-## Real-Time 8-Language Interface
+## Real-Time 8-Language Interface & Shared `GitHub · Git` Tab (`v1.1.1`)
 Switch the MarkSketch app interface live without restarting across **English, Korean, Japanese, Simplified Chinese, Traditional Chinese, German, French, and Spanish** via **Settings → Appearance / Language**.
+
+- **Shared `GitHub · Git` Settings Tab (`v1.1.1`)**: Store your encrypted GitHub PAT and default Git author once for all workspaces.
+- **Website-Linked Auto-Update Alerts (`v1.1.1`)**: Automatically checks `mark.jiny.app/version.json` and switches the status bar version badge from gray to a **blinking red badge with white text** when a newer release is available (manual **Check for Updates** also available in About/Settings).
+- **Formatting Toolbar Tooltips (`v1.1.1`)**: Hover (or long-press on mobile) over any formatting toolbar button for an instant localized description and shortcut hint.
+- **Official Support Email**: Reach us anytime at [support@jiny.app](mailto:support@jiny.app) (also linked inside About & Settings).
 
 ## Essential Desktop Keyboard Shortcuts
 

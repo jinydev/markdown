@@ -1,6 +1,6 @@
 ---
 title: MarkSketch 마크다운 문법 가이드
-version: MarkSketch v1.0.3
+version: MarkSketch v1.1.1
 ---
 
 [홈](../index.md) > **문법 가이드**
@@ -133,6 +133,14 @@ MarkSketch의 문법 체계는 목적에 따라 크게 **2가지 줄기**로 나
 ### 2.5 형광펜 · LaTeX 수식 · Frontmatter · GitHub 호환
 - `==형광펜==`, `$...$`/`$$...$$` 수식, `---` YAML 카드, 전 플랫폼 영구 무료 GitHub 호환 변환 규칙
 - 👉 [2.5 형광펜 · LaTeX 수식 · Frontmatter · GitHub 호환](./extended/05-형광펜-수식-Frontmatter-호환.md)
+
+### 2.6 오프라인 Mermaid (6종) & 통합 `![]()` 미디어 임베드 (YouTube · MP4 · MP3)
+- 오프라인 6종 Mermaid 벡터 다이어그램과 표준 `![]()` 문법으로 삽입하는 YouTube · 동영상(`.mp4` 등) · 오디오(`.mp3` 등) 인라인 재생 및 로컬 Byte-Range 스트리밍
+- 👉 [2.6 오프라인 Mermaid & 통합 미디어 임베드](./extended/06-Mermaid-다이어그램-및-YouTube-임베드.md)
+
+### 2.7 오프라인 8종 벡터 차트 (`chart`/`graph`) & 접기 아코디언 (`:::collapse`)
+- Bar · Horizontal Bar · Line · Area · Pie · Donut · Radar · Scatter 8종 순수 SVG 차트와 WYSIWYG 접기 아코디언(`:::collapse` / `:::details`)
+- 👉 [2.7 오프라인 8종 벡터 차트 & 접기 아코디언](./extended/07-오프라인-차트-및-접기-아코디언.md)
 
 ---
 

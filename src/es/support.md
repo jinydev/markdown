@@ -5,7 +5,7 @@ title: "Centro de soporte y FAQ"
 
 # Centro de soporte de MarkSketch
 
-- **Correo de soporte**: [info@jinyphp.com](mailto:info@jinyphp.com)
+- **Correo de soporte**: [support@jiny.app](mailto:support@jiny.app)
 - **Documentación**: [Manual de usuario]({{ '/es/start/' | relative_url }}) · [Sintaxis]({{ '/es/syntax/' | relative_url }})
 
 ## Preguntas frecuentes

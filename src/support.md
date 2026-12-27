@@ -12,7 +12,7 @@ If you encounter an issue, need help restoring a purchase, or want to suggest a 
 
 ## 1. Contact Support
 
-- **Support Email**: [info@jinyphp.com](mailto:info@jinyphp.com)
+- **Support Email**: [support@jiny.app](mailto:support@jiny.app)
 - **Official Documentation**: [User Manual]({{ '/start/' | relative_url }}) · [Syntax Reference]({{ '/syntax/' | relative_url }})
 - **Supported Platforms**: macOS 14+, iPadOS / iOS 17+, Windows 10/11 (x64 · ARM64), Android 8.0+
 

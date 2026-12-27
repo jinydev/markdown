@@ -1,13 +1,13 @@
 ---
-title: 2.6 오프라인 Mermaid 다이어그램 & YouTube 동영상 임베드
-version: MarkSketch v1.0.3
+title: 2.6 오프라인 Mermaid 다이어그램 & 통합 ![]() 미디어 임베드 (YouTube · 동영상 · 오디오)
+version: MarkSketch v1.1.1
 ---
 
-[홈](../../index.md) > [문법](../index.md) > [확장 문법 (Markdown2)](./index.md) > **2.6 Mermaid 다이어그램 & YouTube 임베드**
+[홈](../../index.md) > [문법](../index.md) > [확장 문법 (Markdown2)](./index.md) > **2.6 Mermaid 다이어그램 & 통합 미디어 임베드**
 
-# 2.6 오프라인 Mermaid 다이어그램 (6종) & YouTube 동영상 임베드
+# 2.6 오프라인 Mermaid 다이어그램 (6종) & 통합 `![]()` 미디어 임베드 (YouTube · MP4 · MP3)
 
-기술 문서와 강의 교안을 작성할 때 아키텍처 다이어그램과 참고 영상은 필수입니다. MarkSketch는 **외부 인터넷이나 CDN 없이 100% 오프라인으로 렌더링되는 Pure-Swift Mermaid 벡터 엔진**과, **문서 본문 및 슬라이드 발표에서 바로 재생되는 YouTube 임베드**를 기본 내장했습니다.
+기술 문서와 강의 교안을 작성할 때 아키텍처 다이어그램과 참고 영상·음성 자료는 필수입니다. MarkSketch는 **외부 인터넷이나 CDN 없이 100% 오프라인으로 렌더링되는 Pure Native Mermaid 벡터 엔진**과, **표준 `![]()` 문법 하나로 이미지·YouTube·동영상(MP4)·오디오(MP3)를 모두 인라인 재생하는 통합 미디어 임베드**를 기본 내장했습니다.
 
 ---
 
@@ -110,40 +110,53 @@ erDiagram
 
 ---
 
-## 2. YouTube 동영상 임베드 & 문서·슬라이드 인라인 재생
+## 2. 통합 `![]()` 미디어 임베드 — YouTube · 동영상(MP4) · 오디오(MP3) (`v1.1.1`)
 
-강의 참고 영상이나 데모 클립을 마크다운 문서에 자연스럽게 삽입하고, 별도 브라우저로 나가지 않고 **문서 본문과 16:9 슬라이드 발표 화면 안에서 바로 재생**할 수 있습니다.
+`v1.1.1`부터 별도의 특수 문법을 외울 필요 없이 **표준 마크다운 이미지 문법 `![]()` 하나로 이미지, YouTube 링크, 외부/로컬 동영상, 외부/로컬 오디오를 모두 임베드**할 수 있습니다 *(macOS · Windows · iOS · Android 전 플랫폼 지원)*.
+
+### 한 문법으로 통일되는 4종 미디어
+
+```markdown
+<!-- ① 표준 이미지 -->
+![아키텍처 다이어그램](./img/architecture.png)
+
+<!-- ② YouTube 동영상 (16:9 포스터 카드 → 인라인 재생) -->
+![](https://youtu.be/dQw4w9WgXcQ)
+![시스템 아키텍처 핵심 데모](https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=90)
+
+<!-- ③ 로컬 / 외부 동영상 (네이티브 HTML5 <video> 플레이어 + 로컬 Byte-Range 스트리밍) -->
+![강의 데모 클립](./videos/demo.mp4)
+![발표 녹화본](https://example.com/lecture.webm)
+
+<!-- ④ 로컬 / 외부 오디오 (네이티브 HTML5 <audio> 플레이어 + 로컬 Byte-Range 스트리밍) -->
+![영어 발음 해설](./audio/pronunciation.mp3)
+![세미나 음성 녹음](./audio/session01.m4a)
+```
+
+### 지원하는 미디어 확장자 및 로컬 스트리밍
+- **동영상 (`<video controls>`)**: `.mp4`, `.webm`, `.mov`, `.m4v`, `.ogv` (외부 `https://` URL 및 로컬 상대경로 `./videos/...` 모두 지원)
+- **오디오 (`<audio controls>`)**: `.mp3`, `.wav`, `.m4a`, `.ogg`, `.aac`, `.flac`, `.opus` (외부 URL 및 로컬 상대경로 `./audio/...` 모두 지원)
+- **로컬 Byte-Range 스트리밍**: 로컬 동영상·오디오 파일을 재생할 때 HTTP `206 Partial Content` Byte-Range 스트리밍으로 공급하므로, **대용량 MP4·MP3에서도 구간 탐색(시크 바 이동)과 즉시 재생이 끊김 없이 매끄럽게 동작**합니다.
+- **Preview & 16:9 슬라이드 발표 인라인 재생**: 별도 플레이어 앱이나 브라우저로 전환하지 않고 문서 본문과 16:9 발표 화면 안에서 바로 재생할 수 있습니다.
 
 ### 빠른 삽입 대화상자 (`▶` 버튼 · `서식 → YouTube 동영상 삽입...`)
 1. 상단 서식 툴바의 **`▶` (YouTube 삽입)** 버튼, 메뉴 **서식 → YouTube 동영상 삽입...**, 또는 커맨드 팔레트(`⇧⌘K`)에서 실행합니다.
 2. 클립보드에 YouTube 링크가 복사되어 있으면 URL 입력란에 **자동으로 채워집니다**.
 3. 선택적으로 표시 제목과 **시작 시간(`?t=90`, `1m30s` 등)**을 지정해 삽입하면 문서에 깔끔한 16:9 포스터 카드가 생성됩니다.
 
-### 지원하는 3가지 마크다운 문법
-
-#### ① 표준 이미지 문법 `![]()` 자동 인식 (권장 · `v1.0.4`)
-일반 마크다운 이미지 삽입 문법 그대로 `![]()` 안에 YouTube 링크를 넣으면 자동으로 16:9 포스터 플레이어 카드가 삽입되며, Preview 직접 편집 중 입력·붙여넣기해도 즉시 변환되어 클릭 한 번으로 바로 재생할 수 있습니다.
-
-```markdown
-![](https://youtu.be/dQw4w9WgXcQ)
-![시스템 아키텍처 핵심 데모](https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=90)
-```
-
-#### ② 기존 MarkSketch 지시어 문법 (하위 호환)
+### 기존 하위 호환 문법
 ```markdown
 @[youtube](https://youtu.be/dQw4w9WgXcQ)
 @[youtube: 시스템 아키텍처 핵심 데모](https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=90)
 @youtube(https://youtu.be/dQw4w9WgXcQ)
 ```
-
-#### ③ 표준 HTML `<iframe>` 임베드
 ```html
 <iframe src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ" title="YouTube video"></iframe>
 ```
 
 ### 프라이버시 인라인 재생 & GitHub 호환 자동 변환
-- **문서·슬라이드 인라인 재생**: 16:9 포스터 카드를 클릭하면 프라이버시 강화 도메인(`youtube-nocookie.com`)으로 문서 안 또는 16:9 슬라이드 발표 화면 안에서 즉시 재생됩니다.
-- **GitHub 호환 표준 마크다운 자동 변환**: **파일 → 내보내기 → GitHub 호환 표준 마크다운 (`.md`)**을 실행하면 YouTube 임베드가 GitHub README에서도 바로 클릭해 볼 수 있는 썸네일 링크 형식으로 자동 변환됩니다.
+- **문서·슬라이드 인라인 재생**: YouTube 16:9 포스터 카드를 클릭하면 프라이버시 강화 도메인(`youtube-nocookie.com`)으로 문서 안 또는 16:9 슬라이드 발표 화면 안에서 즉시 재생됩니다.
+- **GitHub 호환 표준 마크다운 자동 변환**: **파일 → 내보내기 → GitHub 호환 표준 마크다운 (`.md`)**을 실행하면 YouTube 임베드는 클릭 가능한 썸네일 링크로, 동영상/오디오 임베드는 호환 링크 형식으로 자동 정리됩니다.
 
 ```markdown
 [![시스템 아키텍처 핵심 데모](https://img.youtube.com/vi/dQw4w9WgXcQ/hqdefault.jpg)](https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=90)
@@ -151,4 +164,4 @@ erDiagram
 
 ---
 
-[← 이전: 2.5 형광펜 · 수식 · Frontmatter · 호환](./05-형광펜-수식-Frontmatter-호환.md) | [확장 문법 개요](./index.md) | [다음: 특화 판서 기능 (.mkink) →](../../annotation/index.md)
+[← 이전: 2.5 형광펜 · 수식 · Frontmatter · 호환](./05-형광펜-수식-Frontmatter-호환.md) | [확장 문법 개요](./index.md) | [다음: 2.7 오프라인 8종 벡터 차트 & 접기 아코디언 →](./07-오프라인-차트-및-접기-아코디언.md)

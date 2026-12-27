@@ -1,6 +1,6 @@
 ---
 title: 2. 확장 문법 (MarkSketch 고유 · Markdown2) 개요
-version: MarkSketch v1.0.3
+version: MarkSketch v1.1.1
 compatibility: CommonMark/GFM 100% 하위 호환 + GitHub 표준 마크다운 자동 변환 지원
 ---
 
@@ -35,11 +35,12 @@ compatibility: CommonMark/GFM 100% 하위 호환 + GitHub 표준 마크다운 �
 ### ⑤ 형광펜 · LaTeX 수식 · YAML Frontmatter
 - `==강조할 내용==` 노란 형광펜, `$E=mc^2$` / `$$ ... $$` 수식, 문서 최상단 `--- ... ---` 회색 메타데이터 카드를 지원합니다.
 
-### ⑥ 오프라인 Pure-Swift Mermaid 6종 & YouTube 인라인 재생
-- 외부 인터넷 없이 `flowchart` · `sequenceDiagram` · `stateDiagram-v2` · `mindmap` · `pie` · `erDiagram` 6종을 선명한 벡터 SVG로 렌더링하고, 표준 이미지 문법(`![](YouTube URL)` · `![제목](URL)`)으로 넣은 YouTube 영상을 문서와 16:9 슬라이드 안에서 클릭 한 번으로 즉시 재생합니다.
+### ⑥ 오프라인 Mermaid 6종 & 통합 `![]()` 미디어 임베드 (YouTube · MP4 · MP3)
+- 외부 인터넷 없이 `flowchart` · `sequenceDiagram` · `stateDiagram-v2` · `mindmap` · `pie` · `erDiagram` 6종을 선명한 벡터 SVG로 렌더링하고, 표준 `![]()` 문법 하나로 이미지·YouTube·외부/로컬 동영상(`.mp4`, `.webm`, `.mov`, `.m4v`, `.ogv`)·오디오(`.mp3`, `.wav`, `.m4a`, `.ogg`, `.aac`, `.flac`, `.opus`)를 네이티브 HTML5 플레이어와 로컬 Byte-Range 스트리밍으로 즉시 재생합니다.
 
-### ⑦ 단축 문법 (`:::columns ratio=4:6` · `:::tip`) & 즉시 이미지 피규어
-- 중괄호 없이 `:::columns ratio=4:6 divider` 또는 `:::tip 제목` · `:::warning` · `:::caution` · `:::info` · `:::note` 단축 문법을 지원하며, 붙여넣거나 삽입한 모든 이미지가 즉시 정렬·캡션 가능한 피규어 블록으로 구성됩니다.
+### ⑦ 오프라인 8종 벡터 차트 (` ```chart ` / ` ```graph `) & 접기 아코디언 (`:::collapse`)
+- 막대(`bar`)·가로 막대(`hbar`)·선(`line`)·영역(`area`)·파이(`pie`)·도넛(`donut`)·레이더(`radar`)·산점도(`scatter`) 8종 차트를 100% 오프라인 순수 벡터 SVG로 렌더링하며 전용 Chart 툴바 메뉴와 Preview 인라인 편집(Edit/Apply)을 제공합니다.
+- `:::collapse 제목`, `:::collapse{title="제목" open}`, `:::details` 접기 아코디언은 Preview 클릭 토글·무손실 왕복 편집과 GitHub `<details><summary>` 자동 내보내기를 지원합니다.
 
 ---
 
@@ -64,7 +65,8 @@ compatibility: CommonMark/GFM 100% 하위 호환 + GitHub 표준 마크다운 �
 3. [2.3 콜아웃 강조 박스 (`:::callout`)](./03-콜아웃-강조박스.md)
 4. [2.4 모듈형 문서 분할 및 인라인 결합](./04-문서분할-및-인라인결합.md) (`![제목](./파일.md)`)
 5. [2.5 형광펜 · LaTeX 수식 · Frontmatter · GitHub 호환 변환](./05-형광펜-수식-Frontmatter-호환.md)
-6. [2.6 오프라인 Mermaid 다이어그램 (6종) & YouTube 동영상 임베드](./06-Mermaid-다이어그램-및-YouTube-임베드.md)
+6. [2.6 오프라인 Mermaid 다이어그램 (6종) & 통합 `![]()` 미디어 임베드](./06-Mermaid-다이어그램-및-YouTube-임베드.md)
+7. [2.7 오프라인 8종 벡터 차트 (`chart`/`graph`) & 접기 아코디언 (`:::collapse`)](./07-오프라인-차트-및-접기-아코디언.md)
 
 ---
 

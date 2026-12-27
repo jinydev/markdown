@@ -1,0 +1,88 @@
+---
+layout: null
+permalink: /version.json
+---
+{%- assign m = site.data.release_manifest -%}
+{%- assign s = site.data.stores -%}
+{%- assign sd = s.standalone -%}
+{%- assign base = site.url -%}
+{
+  "schemaVersion": {{ m.schema_version | default: 1 }},
+  "updatedAt": {{ m.updated_at | jsonify }},
+  "platforms": {
+    "macos": {
+      "standalone": {
+        "version": {{ m.macos.standalone.version | jsonify }},
+        "build": {{ m.macos.standalone.build }},
+        "releasedAt": {{ m.macos.standalone.released_at | jsonify }},
+        "minOS": {{ m.macos.standalone.min_os | jsonify }},
+        "downloadArm64": {{ base | append: sd.mac_arm64_url | jsonify }},
+        "downloadX64": {{ base | append: sd.mac_x64_url | jsonify }},
+        "downloadPage": {{ base | append: "/download.html" | jsonify }},
+        "downloadPageKo": {{ base | append: "/ko/download.html" | jsonify }},
+        "changelogUrl": {{ base | append: "/changelog.html" | jsonify }},
+        "changelogUrlKo": {{ base | append: "/ko/changelog.html" | jsonify }},
+        "notes": {{ m.macos.standalone.notes | jsonify }}
+      },
+      "appstore": {
+        "version": {{ m.macos.appstore.version | jsonify }},
+        "build": {{ m.macos.appstore.build }},
+        "releasedAt": {{ m.macos.appstore.released_at | jsonify }},
+        "minOS": {{ m.macos.appstore.min_os | jsonify }},
+        "storeUrl": {{ s.apple_url | jsonify }},
+        "changelogUrl": {{ base | append: "/changelog.html" | jsonify }},
+        "changelogUrlKo": {{ base | append: "/ko/changelog.html" | jsonify }},
+        "notes": {{ m.macos.appstore.notes | jsonify }}
+      }
+    },
+    "windows": {
+      "standalone": {
+        "version": {{ m.windows.standalone.version | jsonify }},
+        "build": {{ m.windows.standalone.build }},
+        "releasedAt": {{ m.windows.standalone.released_at | jsonify }},
+        "minOS": {{ m.windows.standalone.min_os | jsonify }},
+        "downloadX64": {{ base | append: sd.win_x64_url | jsonify }},
+        "downloadArm64": {{ base | append: sd.win_arm64_url | jsonify }},
+        "downloadPage": {{ base | append: "/download.html" | jsonify }},
+        "downloadPageKo": {{ base | append: "/ko/download.html" | jsonify }},
+        "changelogUrl": {{ base | append: "/changelog.html" | jsonify }},
+        "changelogUrlKo": {{ base | append: "/ko/changelog.html" | jsonify }},
+        "notes": {{ m.windows.standalone.notes | jsonify }}
+      },
+      "store": {
+        "version": {{ m.windows.store.version | jsonify }},
+        "build": {{ m.windows.store.build }},
+        "releasedAt": {{ m.windows.store.released_at | jsonify }},
+        "minOS": {{ m.windows.store.min_os | jsonify }},
+        "storeUrl": {{ s.windows_url | jsonify }},
+        "changelogUrl": {{ base | append: "/changelog.html" | jsonify }},
+        "changelogUrlKo": {{ base | append: "/ko/changelog.html" | jsonify }},
+        "notes": {{ m.windows.store.notes | jsonify }}
+      }
+    },
+    "ios": {
+      "appstore": {
+        "version": {{ m.ios.appstore.version | jsonify }},
+        "build": {{ m.ios.appstore.build }},
+        "releasedAt": {{ m.ios.appstore.released_at | jsonify }},
+        "minOS": {{ m.ios.appstore.min_os | jsonify }},
+        "storeUrl": {{ s.apple_url | jsonify }},
+        "changelogUrl": {{ base | append: "/changelog.html" | jsonify }},
+        "changelogUrlKo": {{ base | append: "/ko/changelog.html" | jsonify }},
+        "notes": {{ m.ios.appstore.notes | jsonify }}
+      }
+    },
+    "android": {
+      "playstore": {
+        "version": {{ m.android.playstore.version | jsonify }},
+        "build": {{ m.android.playstore.build }},
+        "releasedAt": {{ m.android.playstore.released_at | jsonify }},
+        "minOS": {{ m.android.playstore.min_os | jsonify }},
+        "storeUrl": {{ s.android_url | jsonify }},
+        "changelogUrl": {{ base | append: "/changelog.html" | jsonify }},
+        "changelogUrlKo": {{ base | append: "/ko/changelog.html" | jsonify }},
+        "notes": {{ m.android.playstore.notes | jsonify }}
+      }
+    }
+  }
+}

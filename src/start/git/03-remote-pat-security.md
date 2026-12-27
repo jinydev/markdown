@@ -26,7 +26,9 @@ For security, GitHub does not allow your regular account password for Git HTTPS 
 
 ## STEP 1. Generate a GitHub Personal Access Token (PAT)
 
-Open the **Git Sidebar** in MarkSketch and click the **Remote / GitHub Sign-In Settings** button at the top.
+Open **Settings (`⌘,` / `⚙️`) → `GitHub · Git` Shared Tab (`v1.1.1`)**, or click the **Remote Link icon (🔗)** at the top of the Git Sidebar.
+
+> 💡 **Shared `GitHub · Git` Settings Tab (`v1.1.1`)**: Configure your encrypted PAT and default Git commit author once in Settings to share credentials cleanly across all registered workspaces.
 
 ### Option A. Recommended for Beginners — Classic PAT (`ghp_...`)
 
@@ -85,6 +87,7 @@ If you don't have a GitHub repository yet, create an empty one first at [github.
 - **Pull**: Fetch and apply the latest commits from `origin` before editing.
 - **Commit & Push**: Stage changed files, enter a commit message, click **Commit**, then click **Push** to upload to GitHub.
 - Track sync status at a glance via the **`↑N`** (ahead) and **`↓N`** (behind) badges in the Git branch bar.
+- **Open GitHub Repository in Default Browser (`v1.1.1`)**: Click the **`github.com/...` remote URL** inside the Git sidebar — or right-click a GitHub-connected workspace root → **GitHub — Open in Default Browser** — to open commits, branches, and PRs directly in your system browser (with full private repository session support).
 
 ---
 

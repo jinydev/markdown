@@ -66,7 +66,7 @@ Master fast mobile gestures on iPhone, iPad, and Android: swipe left from the fi
 
 ## Chapter 5 · Export & Publishing
 
-- [5.1 5 Export Formats (Merged MD, GitHub MD, HTML, Document PDF, Slide PDF)]({{ '/start/export/01-export-formats.html' | relative_url }})
+- [5.1 7 Export Formats (Merged MD, GitHub MD, HTML, Document PDF, PowerPoint PPTX, Word DOCX, Slide PDF)]({{ '/start/export/01-export-formats.html' | relative_url }})
 
 ---
 

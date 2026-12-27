@@ -555,7 +555,7 @@
                 <div class="mq-nav-dropdown-divider" role="separator"></div>
                 <a class="mq-nav-dl-link" href="/ko/download.html">
                   <span>⬇️ 다운로드</span>
-                  <span class="mq-nav-dl-size">v1.1.0 →</span>
+                  <span class="mq-nav-dl-size">v1.1.1 →</span>
                 </a>
                 
               </div>
@@ -891,7 +891,14 @@
                 <li>
                   <a href="/ko/syntax/extended/06-Mermaid-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8-%EB%B0%8F-YouTube-%EC%9E%84%EB%B2%A0%EB%93%9C.html"
                     class="bd-links-link d-inline-block rounded ">
-                    2.6 Mermaid · YouTube 임베드
+                    2.6 Mermaid · 통합 ![]() 미디어 임베드
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html"
+                    class="bd-links-link d-inline-block rounded ">
+                    2.7 오프라인 8종 차트 · 접기 (:::collapse)
                   </a>
                 </li>
                 
@@ -954,7 +961,11 @@
     <div class="bd-content ps-lg-4">
       <p><a href="../../">홈</a> &gt; <a href="../">문법</a> &gt; <a href="./">확장 문법</a> &gt; <strong>2.3 콜아웃 강조 박스 (<code class="language-plaintext highlighter-rouge">:::callout</code>)</strong></p>
 
-<h1 id="23-콜아웃-강조-박스-callout">2.3 콜아웃 강조 박스 (<code class="language-plaintext highlighter-rouge">:::callout{...}</code>)</h1>
+<h1 id="23-콜아웃-강조-박스-callout-하위-호환-전용--v111-이후--색상-권장">2.3 콜아웃 강조 박스 (<code class="language-plaintext highlighter-rouge">:::callout{...}</code>) <em>(하위 호환 전용 · <code class="language-plaintext highlighter-rouge">v1.1.1</code> 이후 <code class="language-plaintext highlighter-rouge">&gt; [!색상]</code> 권장)</em></h1>
+
+<blockquote>
+  <p>💡 <strong><code class="language-plaintext highlighter-rouge">v1.1.1</code> 변경 안내</strong>: <code class="language-plaintext highlighter-rouge">:::callout</code>은 표준 마크다운 문법이 아니고 인용문과 역할이 중복되어 <strong>서식 툴바·메뉴 삽입 항목에서 제거</strong>되었습니다. 새 문서에서는 GitHub·Obsidian과 호환되는 표준 <strong><a href="../standard/02-목록-체크박스-인용구.md">1.2 다중 색상 <code class="language-plaintext highlighter-rouge">&gt;</code> 주석문 (<code class="language-plaintext highlighter-rouge">&gt; [!primary]</code> ~ <code class="language-plaintext highlighter-rouge">&gt; [!note]</code>)</a></strong>을 사용해 주세요. 기존에 작성한 <code class="language-plaintext highlighter-rouge">:::callout</code> 문서는 하위 호환을 위해 계속 정상 렌더링됩니다.</p>
+</blockquote>
 
 <p>강의 팁, 핵심 안내, 주의사항, 위험 경고 메시지를 색상과 아이콘이 적용된 <strong>시각적 강조 박스</strong>로 표현하는 MarkSketch 확장 문법입니다.</p>
 
@@ -1027,6 +1038,7 @@ API 키나 Personal Access Token(PAT)은 절대 마크다운 본문에 직접 �
 <ul>
   <li><strong>직접 편집</strong>: Preview 모드에서 콜아웃 박스 내부를 클릭해 바로 내용을 수정할 수 있습니다.</li>
   <li><strong>GitHub 호환 자동 변환</strong>: <strong>파일 → 내보내기 → GitHub 호환 표준 마크다운 (<code class="language-plaintext highlighter-rouge">.md</code>)</strong> 실행 시 GitHub 공식 Alerts 문법(<code class="language-plaintext highlighter-rouge">&gt; [!TIP]</code>, <code class="language-plaintext highlighter-rouge">&gt; [!WARNING]</code>, <code class="language-plaintext highlighter-rouge">&gt; [!CAUTION]</code>)으로 자동 변환됩니다.</li>
+  <li><strong>경량 다중 색상 <code class="language-plaintext highlighter-rouge">&gt;</code> 주석문 (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</strong>: 제목 블록 대신 표준 <code class="language-plaintext highlighter-rouge">&gt;</code> 인용구만으로 <code class="language-plaintext highlighter-rouge">primary</code>, <code class="language-plaintext highlighter-rouge">secondary</code>, <code class="language-plaintext highlighter-rouge">info</code>, <code class="language-plaintext highlighter-rouge">success</code>, <code class="language-plaintext highlighter-rouge">warning</code>, <code class="language-plaintext highlighter-rouge">danger</code>, <code class="language-plaintext highlighter-rouge">tip</code>, <code class="language-plaintext highlighter-rouge">note</code> 8가지 색상을 연속 혼합하고 싶다면 <a href="../standard/02-목록-체크박스-인용구.html">1.2 다중 색상 <code class="language-plaintext highlighter-rouge">&gt;</code> 주석문</a>을 참고하세요.</li>
 </ul>
 
 <hr />
@@ -1251,6 +1263,7 @@ API 키나 Personal Access Token(PAT)은 절대 마크다운 본문에 직접 �
         </p>
       </div>
       <div class="col-md-6 text-center text-md-end">
+        <a href="mailto:support@jiny.app" class="text-decoration-none text-secondary me-3"><i class="bi bi-envelope me-1"></i>support@jiny.app</a>
         <a href="/ko/support.html" class="text-decoration-none text-secondary me-3">고객 지원</a>
         <a href="/ko/terms.html" class="text-decoration-none text-secondary me-3">이용약관</a>
         <a href="/ko/privacy.html" class="text-decoration-none text-secondary me-3">개인정보 처리방침</a>

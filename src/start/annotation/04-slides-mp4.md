@@ -14,10 +14,11 @@ Turn any Markdown document into a full-screen 16:9 presentation and record studi
 ## 1. Authoring Slides in Markdown
 Insert a horizontal rule (`---`) between sections to create slide breaks. Headings, Markdown2 columns, callouts, offline Mermaid diagrams, and embedded YouTube clips automatically scale into balanced 16:9 slides.
 
-## 2. Launching 16:9 Slide Mode (`⌥⌘P`)
+## 2. Launching 16:9 Slide Mode (`⌥⌘P`) & One-Click `.pptx` Export
 - Press `⌥⌘P` to enter full-screen 16:9 Presentation Mode.
 - Navigate slides with Left/Right arrow keys or Spacebar.
 - Draw live on any slide using your vector ink tools — slide ink saves cleanly per slide.
+- Click the **`PPTX`** button in the Presentation HUD (or use **File → Export** / Command Palette) to export a 100% offline OpenXML 16:9 PowerPoint (`.pptx`) deck preserving tables, multi-color blockquotes, offline charts, collapse blocks, images, and speaker notes.
 
 ## 3. Per-Slide MP4 Recording, Partial Re-Record & Auto-Merge
 1. Press **`R`** on any slide to start recording your voice narration and live ink strokes for that slide; press **`R`** again to stop.

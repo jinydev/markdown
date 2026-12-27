@@ -5,7 +5,7 @@ title: "技术支持中心与 FAQ"
 
 # MarkSketch 技术支持中心
 
-- **支持邮箱**：[info@jinyphp.com](mailto:info@jinyphp.com)
+- **支持邮箱**：[support@jiny.app](mailto:support@jiny.app)
 - **官方文档**：[用户手册]({{ '/zh/start/' | relative_url }}) · [语法指南]({{ '/zh/syntax/' | relative_url }})
 
 ## 常见问题

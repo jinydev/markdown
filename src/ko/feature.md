@@ -339,7 +339,7 @@ title: "MarkSketch 핵심 주요 기능 — 마크다운 작성 · 판서 · 슬
           30일 전 기능 무료 체험 시작 →
         </a>
         <a href="{{ '/ko/changelog.html' | relative_url }}" class="btn ms-btn-outline-light btn-lg rounded-pill px-4 py-2">
-          ✨ v1.0.4 새 기능 · 버전 히스토리
+          ✨ v1.1.1 새 기능 · 버전 히스토리
         </a>
         <a href="{{ '/ko/pricing.html' | relative_url }}" class="btn ms-btn-outline-light btn-lg rounded-pill px-4 py-2">
           3단계 플랜 · 평생회원 보기
@@ -391,7 +391,7 @@ title: "MarkSketch 핵심 주요 기능 — 마크다운 작성 · 판서 · 슬
 <nav class="ms-jump-bar py-2" aria-label="핵심 기능 빠른 이동">
   <div class="container">
     <div class="d-flex gap-2 overflow-auto py-1 align-items-center justify-content-lg-center">
-      <a href="#whats-new-v104" class="ms-jump-pill" style="background: #fef3c7; color: #92400e; border-color: #f59e0b55;">✨ v1.0.4 최신 개선</a>
+      <a href="#whats-new-v104" class="ms-jump-pill" style="background: #fef3c7; color: #92400e; border-color: #f59e0b55;">✨ v1.1.1 최신 기능</a>
       <a href="#why-different" class="ms-jump-pill">🔥 왜 다른가</a>
       <a href="#preview-edit" class="ms-jump-pill">✍️ Preview 직접 편집</a>
       <a href="#ink-annotation" class="ms-jump-pill">🖍️ .mkink 강의 판서</a>
@@ -713,15 +713,15 @@ title: "MarkSketch 핵심 주요 기능 — 마크다운 작성 · 판서 · 슬
         <ul class="ms-detail-list mb-4">
           <li>
             <span class="ms-dot-check" style="background:#dcfce7; color:#15803d;">✓</span>
-            <span><strong>100% 오프라인 Mermaid 6종 벡터 다이어그램</strong>: Flowchart, Sequence, State, Mindmap, Pie, ER/Class 다이어그램을 외부 CDN 없이 오프라인에서 즉시 선명한 SVG로 렌더링합니다. Preview, 슬라이드 발표, Finder Quick Look, HTML/PDF 출력까지 똑같이 완벽하게 나옵니다.</span>
+            <span><strong>100% 오프라인 8종 벡터 차트 (<code>```chart</code>) &amp; Mermaid 6종</strong>: 막대·가로 막대·선·영역·파이·도넛·레이더·산점도 8종 차트와 Flowchart·Sequence·State·Mindmap·Pie·ER 다이어그램을 외부 CDN 없이 순수 벡터 SVG로 즉시 렌더링하고 Preview에서 인라인 Edit/Apply로 바로 수정합니다.</span>
           </li>
           <li>
             <span class="ms-dot-check" style="background:#dcfce7; color:#15803d;">✓</span>
-            <span><strong>YouTube 인라인 동영상 임베드</strong>: 유튜브 URL만 넣으면 문서 본문과 16:9 슬라이드 안에서 즉시 재생 카드가 렌더링되어 강의 중 브라우저 탭을 오갈 필요가 없습니다.</span>
+            <span><strong>통합 <code>![]()</code> 미디어 임베드 (YouTube · MP4 · MP3)</strong>: 이미지와 동일한 표준 <code>![]()</code> 문법 하나로 YouTube 링크, 외부/로컬 동영상(<code>.mp4</code>·<code>.webm</code>·<code>.mov</code> 등), 오디오(<code>.mp3</code>·<code>.wav</code>·<code>.m4a</code>·<code>.flac</code> 등)를 네이티브 HTML5 플레이어와 로컬 Byte-Range 스트리밍으로 문서·슬라이드 안에서 바로 재생합니다.</span>
           </li>
           <li>
             <span class="ms-dot-check" style="background:#dcfce7; color:#15803d;">✓</span>
-            <span><strong>다단 레이아웃 · 콜아웃 · 이미지 드래그 리사이즈</strong>: <code>:::columns</code> 2단/3단 비교 카드, <code>:::tip</code>·<code>:::warning</code> 강조 박스, 이미지 크기/정렬/캡션(<code>{w=70% center}</code>)과 마우스 드래그 리사이즈, <code>==형광펜==</code>, KaTeX 수식(<code>$$...$$</code>)을 지원합니다.</span>
+            <span><strong>접기 아코디언 (<code>:::collapse</code>) · 다단 레이아웃 · 다중 색상 주석문 · 이미지 리사이즈</strong>: <code>:::collapse</code>/<code>:::details</code> WYSIWYG 접기 블록(GitHub <code>&lt;details&gt;&lt;summary&gt;</code> 자동 변환), <code>:::columns</code> 다단 카드, 8색 <code>&gt; [!color]</code> 주석문, 오프라인 Excel/CSV 표 삽입, <code>==형광펜==</code>, 오프라인 MathML 수식(<code>$$...$$</code>)을 지원합니다.</span>
           </li>
           <li>
             <span class="ms-dot-check" style="background:#dcfce7; color:#15803d;">✓</span>
@@ -910,7 +910,7 @@ title: "MarkSketch 핵심 주요 기능 — 마크다운 작성 · 판서 · 슬
           </li>
           <li>
             <span class="ms-dot-check" style="background:#dbeafe; color:#1d4ed8;">✓</span>
-            <span><strong>목적에 맞는 5종 고품질 내보내기</strong>: <strong>문서 PDF · 단독 HTML · GitHub 호환 <code>.md</code> · 단일 결합 <code>.md</code></strong> (4종 기본 내보내기 영구 무료) + <strong>16:9 슬라이드 멀티페이지 PDF</strong> (Pro 이상)를 지원합니다.</span>
+            <span><strong>목적에 맞는 7종 오프라인 고품질 내보내기</strong>: 영구 무료 4종(<strong>문서 PDF · 단독 HTML · GitHub 호환 <code>.md</code> · 단일 결합 <code>.md</code></strong>)에 더해, 외부 변환기 없는 순수 오프라인 OpenXML <strong>PowerPoint 16:9 슬라이드(<code>.pptx</code> · 발표 HUD <code>PPTX</code> 버튼)</strong> · <strong>Microsoft Word(<code>.docx</code> · 네이티브 <code>Heading1</code>–<code>Heading6</code> 스타일)</strong> · <strong>16:9 슬라이드 PDF</strong>까지 지원합니다.</span>
           </li>
           <li>
             <span class="ms-dot-check" style="background:#dbeafe; color:#1d4ed8;">✓</span>
@@ -923,7 +923,7 @@ title: "MarkSketch 핵심 주요 기능 — 마크다운 작성 · 판서 · 슬
             내장 Git 가이드 →
           </a>
           <a href="{{ '/ko/start/export/01-문서-내보내기-5종.html' | relative_url }}" class="btn btn-outline-dark rounded-pill px-4 fw-semibold">
-            5종 문서 내보내기 안내
+            7종 문서 내보내기(PPTX·DOCX·PDF) 안내
           </a>
         </div>
       </div>

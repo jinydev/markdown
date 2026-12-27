@@ -12,5 +12,5 @@ MarkSketch supports two clean, fully compatible syntax tracks:
 → [Explore Standard Markdown]({{ '/syntax/standard/' | relative_url }})
 
 ## ② Extended Markdown2 (MarkSketch Visual Extensions)
-Thoughtful, plain-text extensions designed for books, documentation, and lecture slides — image sizing & captions, multi-column cards (`:::columns`), 5 semantic callouts (`:::callout`), modular document includes, inline highlighting, LaTeX math, **offline 6-type Mermaid diagrams**, and **inline YouTube embeds**.  
+Thoughtful, plain-text extensions designed for books, documentation, and lecture slides — image sizing & captions, multi-column cards (`:::columns`), collapsible accordions (`:::collapse`), modular document includes, inline highlighting, offline LaTeX → MathML math, **offline 6-type Mermaid diagrams**, **8-type offline vector charts (`chart`/`graph`)**, and **unified `![]()` media embeds (YouTube · Video MP4 · Audio MP3)**.  
 → [Explore Extended Markdown2]({{ '/syntax/extended/' | relative_url }})

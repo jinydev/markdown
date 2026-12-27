@@ -10,4 +10,5 @@ title: "② Markdown2 étendu"
 - [2.3 Encadrés]({{ '/fr/syntax/extended/03-callouts.html' | relative_url }})
 - [2.4 Inclusions]({{ '/fr/syntax/extended/04-includes.html' | relative_url }})
 - [2.5 Surlignage & Maths]({{ '/fr/syntax/extended/05-highlight-math-yaml.html' | relative_url }})
-- [2.6 Mermaid & YouTube]({{ '/fr/syntax/extended/06-mermaid-youtube.html' | relative_url }})
+- [2.6 Mermaid & Médias `![]()` unifiés]({{ '/fr/syntax/extended/06-mermaid-youtube.html' | relative_url }})
+- [2.7 8 Graphiques Vectoriels Hors Ligne & Accordéon (`:::collapse`)]({{ '/fr/syntax/extended/07-charts-collapse.html' | relative_url }})

@@ -1,7 +1,7 @@
 ui:
   latest_badge: 最新
 hero:
-  kicker: RELEASE NOTES & VERSION HISTORY · v1.0.0 → v1.1.0
+  kicker: RELEASE NOTES & VERSION HISTORY · v1.0.0 → v1.1.1
   title: MarkSketch バージョン履歴・リリースノート
   subtitle: macOS・iPad・iPhone・Windows・Android の5大プラットフォームにおける新機能・性能改善・安定性向上の履歴をご確認いただけます。
   primary_text: ユーザーマニュアルを見る →
@@ -9,7 +9,7 @@ hero:
   secondary_text: 主な機能を見る
   secondary_url: /jp/feature.html
   stats:
-  - val: v1.1.0
+  - val: v1.1.1
     label: 最新統合リリース
   - val: 5プラットフォーム
     label: macOS・Win・iOS・Android
@@ -18,10 +18,96 @@ hero:
   - val: 8言語対応
     label: リアルタイム切替
 releases:
+- version: v1.1.1
+  anchor: v1-1-1
+  date: '2026-12-27'
+  latest: true
+  platforms:
+  - macOS
+  - Windows
+  - iPadOS · iOS
+  - Android
+  title: オフライン8種チャート · 折りたたみ(:::collapse) · 統合 ![]() メディア(YouTube·MP4·MP3) · PowerPoint(.pptx) & Word(.docx) オフライン書き出し · 多色引用 · Excel/CSV 表挿入
+  summary: 全4プラットフォーム（macOS・Windows・iOS・Android）で 8種の完全オフライン SVG ベクターチャート（```chart/```graph）、Markdown2 折りたたみアコーディオン（:::collapse/:::details）、標準 ![]() で統一された YouTube・動画(MP4)・音声(MP3) 埋め込み（ローカル Byte-Range ストリーミング対応）、純粋オフライン OpenXML による PowerPoint 16:9（.pptx）および Microsoft Word（.docx）エクスポートを搭載。多色 > 引用ノート 8種、Excel/CSV 表挿入、エクスプローラー Pro、自動連番保存、外部ブラウザ GitHub 直結、更新通知も統合しました。
+  groups:
+  - kind: new
+    icon: ✨
+    label: 新機能 (New)
+    entries:
+    - title: 100% オフライン 8種ベクターチャート (```chart / ```graph) & 折りたたみアコーディオン (:::collapse)
+      platforms:
+      - macOS
+      - Windows
+      - iPadOS · iOS
+      - Android
+      desc: '棒・横棒・折れ線・面・円・ドーナツ・レーダー・散布図の8種を完全オフライン SVG で描画（専用チャートメニュー・プレビュー内インライン Edit/Apply 対応）。:::collapse / :::collapse{title="..." open} / :::details は WYSIWYG 開閉とロスレス往復編集、GitHub &lt;details&gt;&lt;summary&gt; 変換に対応します。'
+      manual_text: 📖 2.7 8種チャート & 折りたたみガイドを見る →
+      manual_url: /jp/syntax/extended/07-charts-collapse.html
+    - title: 統合 ![]() メディア埋め込み (YouTube · 動画 MP4 · 音声 MP3) & Byte-Range ストリーミング
+      platforms:
+      - macOS
+      - Windows
+      - iPadOS · iOS
+      - Android
+      desc: 画像と同じ標準 ![]() 記法で YouTube、外部/ローカル動画（.mp4, .webm, .mov, .m4v, .ogv）、音声（.mp3, .wav, .m4a, .ogg, .aac, .flac, .opus）をネイティブ HTML5 再生。ローカル Byte-Range ストリーミングでシークも滑らかです。
+      manual_text: 📖 2.6 統合メディア埋め込みガイドを見る →
+      manual_url: /jp/syntax/extended/06-mermaid-youtube.html
+    - title: PowerPoint 16:9 スライド (.pptx) & Microsoft Word (.docx) 純粋オフライン書き出し
+      platforms:
+      - macOS
+      - Windows
+      - iPadOS · iOS
+      - Android
+      desc: 外部ツール不要の純粋オフライン OpenXML エンジンで .pptx（ファイル→書き出し・コマンドパレット・発表 HUD の PPTX ボタン／表・多色引用・チャート・折りたたみ・画像・発表者ノート保持）と .docx（Heading1–Heading6 見出しスタイル・表・ハイパーリンク・多色引用・チャート表・多段・画像保持）を出力できます。
+      manual_text: 📖 5.1 7種類のエクスポートガイドを見る →
+      manual_url: /jp/start/export/01-export-formats.html
+    - title: 多色 > 引用ノート 8種連続混在 & カラーメニュー
+      platforms:
+      - macOS
+      - Windows
+      - iPadOS · iOS
+      - Android
+      desc: '> [!primary], [!secondary], [!info], [!success], [!warning], [!danger], [!tip], [!note] を空行なしで連続混在でき、ライト/ダーク・16:9
+        スライド・HTML エクスポートに一貫反映されます。'
+      manual_text: 📖 基本文法・引用ガイドを見る →
+      manual_url: /jp/syntax/standard/02-lists-quotes.html
+    - title: オフライン Excel(.xlsx) / CSV / TSV → Markdown 表自動変換挿入
+      platforms:
+      - macOS
+      - Windows
+      - iPadOS · iOS
+      - Android
+      desc: マルチシート .xlsx や CSV/TSV を完全オフラインで解析し、数値列の右揃えやエスケープを自動処理して Markdown 表として挿入します。
+      manual_text: 📖 リンク・画像・表ガイドを見る →
+      manual_url: /jp/syntax/standard/03-links-images-tables.html
+    - title: エクスプローラー Pro · 外部ブラウザ GitHub 直結 · 共有 GitHub·Git 設定
+      platforms:
+      - macOS
+      - Windows
+      - iPadOS · iOS
+      - Android
+      desc: 選択フォルダ内でのサブフォルダ/ファイル作成、ワークスペース間ドラッグ移動(.mkink 連動)、.md 自動保持リネーム、4種ソート・フィルタ、さらにリモート URL クリックで開くアプリ内
+        GitHub ウェブタブと共有 PAT 設定タブを追加しました。
+      manual_text: 📖 ワークスペースガイドを見る →
+      manual_url: /jp/start/workspace/01-workspace-explorer.html
+  - kind: improved
+    icon: ⚡
+    label: 機能改善 (Improved)
+    entries:
+    - title: 新規保存時の自動連番(上書き防止) · 赤点滅アップデート通知 · ツールバーヒント · support@jiny.app
+      platforms:
+      - macOS
+      - Windows
+      - iPadOS · iOS
+      - Android
+      desc: 同名ファイルが存在する場合は自動的に「名前 2.md」へ連番付与して既存ファイルを保護。mark.jiny.app/version.json 連動の赤点滅更新バッジ、全書式ボタンのホバーヒント、公式サポートメール
+        support@jiny.app を全アプリとサイトに統一表示しました。
+      manual_text: 📖 サポートセンターを見る →
+      manual_url: /jp/support.html
 - version: v1.1.0
   anchor: v1-1-0
   date: '2026-12-27'
-  latest: true
+  latest: false
   platforms:
   - macOS
   - Windows
@@ -64,8 +150,8 @@ releases:
     - title: Zero-CDN 100%オフライン LaTeX → ネイティブ MathML Core 数式エンジン
       platforms:
       - 全プラットフォーム
-      desc: インターネット不要でインライン($...$)・ブロック($$...$$)数式を高速描画。分数・根号・行列・ギリシャ文字・\mathbb/\mathcal
-        に対応し、リッチコピー・HTML/PDF 出力・16:9 スライドでもそのまま保持されます。
+      desc: インターネット不要でインライン($...$)・ブロック($$...$$)数式を高速描画。分数・根号・行列・ギリシャ文字・\mathbb/\mathcal に対応し、リッチコピー・HTML/PDF
+        出力・16:9 スライドでもそのまま保持されます。
       manual_text: 📖 2.5 数式・MathML マニュアルを見る →
       manual_url: /jp/syntax/extended/05-highlight-math-yaml.html
     - title: 閲覧モード '+' 即時新規タブ・iPhone/iPad 常時タブバー・ドラッグ並び替え
@@ -77,8 +163,8 @@ releases:
     - title: 全プラットフォーム外付けキーボード タブ切替＆ドキュメントスクロール統一
       platforms:
       - 全プラットフォーム
-      desc: ⌘+←/→ (macOS/iPad)・Ctrl+←/→ (Windows/Android) での高速タブ切替、閲覧/板書時の矢印・PageUp/Down・Space
-        スクロール、編集中の Ctrl/⌘+↑/↓ スクロールおよびモバイル2本指スワイプに対応しました。
+      desc: ⌘+←/→ (macOS/iPad)・Ctrl+←/→ (Windows/Android) での高速タブ切替、閲覧/板書時の矢印・PageUp/Down・Space スクロール、編集中の
+        Ctrl/⌘+↑/↓ スクロールおよびモバイル2本指スワイプに対応しました。
       manual_text: 📖 4.3 ショートカット一覧を見る →
       manual_url: /jp/start/productivity/03-settings-shortcuts.html
     - title: 拡張余白板書(.mkink)・スタイラス分離・黒板モード・OS標準無料音声入力
@@ -87,8 +173,8 @@ releases:
       - iPadOS · iOS
       - Windows
       - Android
-      desc: 左右拡張余白への自由な書き込み、Apple Pencil / Surface Pen / S-Pen と指スクロールの分離、黒板/ホワイトボードモード、標準
-        ![](YouTube URL) 埋め込みを追加しました。
+      desc: 左右拡張余白への自由な書き込み、Apple Pencil / Surface Pen / S-Pen と指スクロールの分離、黒板/ホワイトボードモード、標準 ![](YouTube
+        URL) 埋め込みを追加しました。
       manual_text: 📖 板書・16:9発表・MP4録画マニュアルを見る →
       manual_url: /jp/annotation/
   - kind: improved
@@ -98,8 +184,8 @@ releases:
     - title: 相対/サブフォルダ .md リンクのタブ起動・クラウド権限自動復旧・NFC/NFD & 多文字コード対応
       platforms:
       - 全プラットフォーム
-      desc: 相対パスの .md リンクをクリック/タップで新規タブ起動。iCloud(.icloud)・Android SAF・Windows OneDrive
-        の権限/ダウンロード自動復旧と UTF-8/UTF-16/CP949/Shift-JIS 自動判定に対応しました。
+      desc: 相対パスの .md リンクをクリック/タップで新規タブ起動。iCloud(.icloud)・Android SAF・Windows OneDrive の権限/ダウンロード自動復旧と
+        UTF-8/UTF-16/CP949/Shift-JIS 自動判定に対応しました。
       manual_text: 📖 3.4 リッチコピー＆リンク探索を見る →
       manual_url: /jp/start/editing/04-rich-copy-links.html
 - version: v1.0.3
@@ -142,8 +228,7 @@ releases:
   - iPadOS · iOS
   - Android
   title: オフライン Mermaid 6種・内蔵 Git・BYOK AI スタジオ＆5形式エクスポート
-  summary: 完全オフラインの Mermaid 図表、CLI 不要の内蔵 Git、Gemini・OpenAI・ローカル Ollama 対応の BYOK AI
-    と5形式エクスポートを搭載しました。
+  summary: 完全オフラインの Mermaid 図表、CLI 不要の内蔵 Git、Gemini・OpenAI・ローカル Ollama 対応の BYOK AI と5形式エクスポートを搭載しました。
   groups:
   - kind: new
     icon: ✨
@@ -171,8 +256,7 @@ releases:
   - Windows
   - Android
   title: MarkSketch 正式リリース — ローカル優先ネイティブ Markdown・Preview 直接編集・.mkink 板書
-  summary: 独自 DB に依存しない純粋ローカル .md ワークスペース、WYSIWYG プレビュー編集、Markdown2 拡張構文、スクロール連動 .mkink
-    ベクター板書を公開しました。
+  summary: 独自 DB に依存しない純粋ローカル .md ワークスペース、WYSIWYG プレビュー編集、Markdown2 拡張構文、スクロール連動 .mkink ベクター板書を公開しました。
   groups:
   - kind: new
     icon: 🚀

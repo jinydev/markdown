@@ -46,4 +46,4 @@ For versions downloaded from the Apple App Store, Apple's Licensed Application E
 ## 5. Limitation of Liability & Contact
 MarkSketch is provided "as is" without warranties of any kind. Users are encouraged to maintain regular backups (such as built-in Git or cloud drive sync) of important documents.
 
-For questions regarding these Terms, please contact [info@jinyphp.com](mailto:info@jinyphp.com) or visit our [Support Center]({{ '/support.html' | relative_url }}).
+For questions regarding these Terms, please contact [support@jiny.app](mailto:support@jiny.app) or visit our [Support Center]({{ '/support.html' | relative_url }}).

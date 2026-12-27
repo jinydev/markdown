@@ -74,7 +74,7 @@ MarkSketch(macOS · iPad · iPhone · Windows · Android) 사용 중 궁금한 �
 앱 사용 중 해결되지 않는 문제, 버그 제보, 기능 제안 또는 기업·교육기관 도입 문의는 아래 공식 채널로 접수해 주세요.
 문의 시 앱의 **설정 → 앱 정보 → 버전 정보 복사** 내용을 함께 보내주시면 더욱 빠르게 확인해 드립니다.
 
-- **이메일 기술 지원**: [info@jinyphp.com](mailto:info@jinyphp.com)
+- **이메일 기술 지원**: [support@jiny.app](mailto:support@jiny.app)
 - **공식 웹사이트**: [https://mark.jiny.app/ko/](https://mark.jiny.app/ko/)
 - **운영자**: JinyDev (Hojin Lee)
 - **응답 안내**: 접수된 문의는 영업일 기준 48시간 이내 확인 및 답변을 목표로 합니다.

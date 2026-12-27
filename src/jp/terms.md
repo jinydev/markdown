@@ -40,4 +40,4 @@ Apple App Store から入手したアプリには、App Store 規定に基づき
 ---
 
 ## 5. お問い合わせ
-本規約に関するご質問は [info@jinyphp.com](mailto:info@jinyphp.com) または [サポートセンター]({{ '/jp/support.html' | relative_url }}) までご連絡ください。
+本規約に関するご質問は [support@jiny.app](mailto:support@jiny.app) または [サポートセンター]({{ '/jp/support.html' | relative_url }}) までご連絡ください。

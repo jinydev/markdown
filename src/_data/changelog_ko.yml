@@ -1,16 +1,16 @@
 ui:
   latest_badge: 최신 버전
 hero:
-  kicker: RELEASE NOTES & VERSION HISTORY · v1.0.0 → v1.1.0
+  kicker: RELEASE NOTES & VERSION HISTORY · v1.0.0 → v1.1.1
   title: MarkSketch 버전 히스토리 및 개선 내역
-  subtitle: macOS · iPad · iPhone · Windows · Android 5대 플랫폼 순수 네이티브 앱의 주요 신기능, 성능
-    최적화, 안정성 개선 이력을 한눈에 확인하세요.
+  subtitle: macOS · iPad · iPhone · Windows · Android 5대 플랫폼 순수 네이티브 앱의 주요 신기능, 성능 최적화, 안정성 개선 이력을 한눈에
+    확인하세요.
   primary_text: 사용자 매뉴얼 전체 보기 →
   primary_url: /ko/start/
   secondary_text: 핵심 기능 한눈에 보기
   secondary_url: /ko/feature.html
   stats:
-  - val: v1.1.0
+  - val: v1.1.1
     label: 최신 통합 릴리즈
   - val: 5대 플랫폼
     label: macOS · Win · iOS · Android
@@ -19,8 +19,8 @@ hero:
   - val: 8개 언어
     label: 실시간 UI · 가이드 전환
 releases:
-- version: v1.1.0
-  anchor: v1-1-0
+- version: v1.1.1
+  anchor: v1-1-1
   date: '2026-12-27'
   latest: true
   platforms:
@@ -28,11 +28,139 @@ releases:
   - Windows
   - iPadOS · iOS
   - Android
-  title: PDF 읽기 전용 뷰어 · .pdf.mkink v2 멀티페이지 비파괴 판서 · 16:9 가로폭 스크롤 PDF 발표 · 와이드 가독
-    폭 개선
-  summary: 원본 PDF를 전혀 수정하지 않고 앱 안에서 논문·교재 PDF를 열어 읽고, 페이지별 정규화 좌표(.pdf.mkink v2)로
-    판서하고, 세로 논문도 가로폭에 맞춰 크게 스크롤하며 16:9 프레젠테이션할 수 있습니다. 아울러 와이드 프리뷰(1020px), 자동 작업
-    영역 등록 제안, iOS 120Hz ProMotion 스크롤 최적화 및 iPhone Duo 폴더블 대응을 함께 반영했습니다.
+  title: 오프라인 8종 벡터 차트 · 접기 아코디언(:::collapse) · 통합 ![]() 미디어(YouTube·MP4·MP3) · PowerPoint(.pptx) & Word(.docx) 오프라인 내보내기 · 다중 색상 > 주석문 · Excel/CSV 표 삽입
+  summary: 전 4대 플랫폼(macOS · Windows · iOS · Android)에서 100% 오프라인 순수 벡터 SVG 8종 차트(```chart/```graph), Markdown2 접기 아코디언(:::collapse/:::details), 표준 ![]() 하나로 통일된 YouTube·동영상(MP4)·오디오(MP3) 인라인 재생 및 로컬 Byte-Range 스트리밍, 외부 변환기 없는 순수 OpenXML PowerPoint 16:9 슬라이드(.pptx) 및 Microsoft Word(.docx) 내보내기를 지원합니다. 아울러 다중 색상 > 주석문 8종 연속 혼합, 오프라인 Excel(.xlsx)/CSV/TSV 표 자동 삽입, 파일 탐색기 Pro, 새 문서 덮어쓰기 방지 자동 번호 저장, 외부 브라우저 GitHub 바로 열기, 웹사이트 연동 자동 업데이트(빨간 점멸 배지) 및 공식 문의 이메일(support@jiny.app)을 통합 반영했습니다.
+  groups:
+  - kind: new
+    icon: ✨
+    label: 신규 기능 (New)
+    entries:
+    - title: 100% 오프라인 8종 순수 벡터 SVG 차트 (```chart / ```graph) & 전용 Chart 툴바
+      platforms:
+      - macOS
+      - Windows
+      - iPadOS · iOS
+      - Android
+      desc: 막대(bar)·가로 막대(hbar)·선(line)·영역(area)·파이(pie)·도넛(donut)·레이더(radar)·산점도(scatter) 8종 차트를 외부 CDN 없이 순수 벡터 SVG로 즉시 렌더링합니다. 전용 Chart 툴바 메뉴에서 1클릭 삽입하고 Preview에서 인라인 Edit/Apply로 데이터를 즉시 수정할 수 있습니다.
+      manual_text: 📖 2.7 오프라인 8종 벡터 차트 가이드 보기 →
+      manual_url: /ko/syntax/extended/07-오프라인-차트-및-접기-아코디언.html
+    - title: Markdown2 접기 아코디언 (:::collapse / :::details) · WYSIWYG 토글 & GitHub 자동 변환
+      platforms:
+      - macOS
+      - Windows
+      - iPadOS · iOS
+      - Android
+      desc: ':::collapse 제목, :::collapse{title="제목" open}, :::details 문법으로 긴 해설·정답·FAQ를 깔끔하게 접고 펼칩니다. Preview 클릭 토글 및 WYSIWYG 직접 편집 시 원문을 무손실 왕복(Round-Trip) 보존하며, GitHub 호환 내보내기 시 표준 &lt;details&gt;&lt;summary&gt;로 자동 변환됩니다.'
+      manual_text: 📖 2.7 접기 아코디언 (:::collapse) 가이드 보기 →
+      manual_url: /ko/syntax/extended/07-오프라인-차트-및-접기-아코디언.html
+    - title: 통합 ![]() 미디어 임베드 (YouTube · 동영상 MP4 · 오디오 MP3) & 로컬 Byte-Range 스트리밍
+      platforms:
+      - macOS
+      - Windows
+      - iPadOS · iOS
+      - Android
+      desc: 이미지와 동일한 표준 ![]() 문법 하나로 YouTube 링크, 외부/로컬 동영상(.mp4, .webm, .mov, .m4v, .ogv), 외부/로컬 오디오(.mp3, .wav, .m4a, .ogg, .aac, .flac, .opus)를 네이티브 HTML5 플레이어로 인라인 재생합니다. 로컬 Byte-Range 스트리밍 지원으로 대용량 영상·음성도 끊김 없이 구간 탐색할 수 있습니다.
+      manual_text: 📖 2.6 통합 ![]() 미디어 임베드 가이드 보기 →
+      manual_url: /ko/syntax/extended/06-Mermaid-다이어그램-및-YouTube-임베드.html
+    - title: PowerPoint 16:9 슬라이드 순수 오프라인 내보내기 (.pptx · 발표 HUD PPTX 버튼)
+      platforms:
+      - macOS
+      - Windows
+      - iPadOS · iOS
+      - Android
+      desc: 외부 변환기(pandoc·LibreOffice) 없이 100% 오프라인 OpenXML 엔진으로 PowerPoint 16:9 슬라이드(.pptx)를 생성합니다. 파일 → 내보내기, 커맨드 팔레트, 16:9 발표 모드 HUD의 PPTX 버튼에서 즉시 실행하며 표·다중 색상 주석문·차트·접기 블록·로컬 이미지·발표자 노트를 완벽 보존합니다.
+      manual_text: 📖 5.1 PowerPoint(.pptx) 내보내기 가이드 보기 →
+      manual_url: /ko/start/export/01-문서-내보내기-5종.html
+    - title: Microsoft Word 순수 오프라인 내보내기 (.docx · 네이티브 Word 제목 개요 스타일)
+      platforms:
+      - macOS
+      - Windows
+      - iPadOS · iOS
+      - Android
+      desc: 파일 → 내보내기 및 커맨드 팔레트에서 100% 오프라인 OpenXML .docx 문서를 생성합니다. 네이티브 Word 제목 스타일(Heading1–Heading6)을 자동 매핑해 탐색 창·자동 목차가 바로 동작하며, 표·클릭 가능한 하이퍼링크·다중 색상 주석문·차트 데이터 표·다단 레이아웃·임베디드 이미지를 그대로 유지합니다.
+      manual_text: 📖 5.1 Microsoft Word(.docx) 내보내기 가이드 보기 →
+      manual_url: /ko/start/export/01-문서-내보내기-5종.html
+    - title: 다중 색상 > 주석문(인용구) 8종 연속 혼합 지원 & 툴바 컬러 메뉴
+      platforms:
+      - macOS
+      - Windows
+      - iPadOS · iOS
+      - Android
+      desc: '> [!primary], > [!secondary], > [!info], > [!success], > [!warning], > [!danger], > [!tip],
+        > [!note](및 warn·caution·error·important 별칭)를 빈 줄 없이 연속으로 섞어 작성해도 각각 색상 배지와 테두리 박스로 분리 렌더링됩니다.
+        서식 툴바 인용구 드롭다운 컬러 메뉴, 코드 모드 색상 하이라이팅, Preview WYSIWYG 직접 편집, 16:9 슬라이드 및 HTML 내보내기까지 100% 일관 적용됩니다.'
+      manual_text: 📖 1.2 다중 색상 > 주석문 가이드 보기 →
+      manual_url: /ko/syntax/standard/02-목록-체크박스-인용구.html
+    - title: 오프라인 Excel(.xlsx) · CSV · TSV → 마크다운 표 자동 변환 삽입
+      platforms:
+      - macOS
+      - Windows
+      - iPadOS · iOS
+      - Android
+      desc: 외부 라이브러리나 인터넷 없이 순수 네이티브로 .xlsx(멀티시트 선택 지원)·CSV·TSV(UTF-8/CP949 자동 인식) 파일을 파싱해 마크다운 표로 변환
+        삽입합니다. 첫 행 헤더 옵션, 숫자 열 자동 우측 정렬(---:), 파이프(|)/줄바꿈(<br>) 자동 이스케이프, 실시간 미리보기를 서식 툴바 표 메뉴와 파일 탐색기에서
+        바로 사용할 수 있습니다.
+      manual_text: 📖 1.3 Excel / CSV 표 자동 삽입 매뉴얼 보기 →
+      manual_url: /ko/syntax/standard/03-링크-이미지-표.html
+    - title: 작업 영역 · 파일 탐색기 Pro (서브폴더 생성 · 작업 영역 간 드래그 이동 · 정렬 · 필터)
+      platforms:
+      - macOS
+      - Windows
+      - iPadOS · iOS
+      - Android
+      desc: 선택한 작업 영역/서브폴더 안에서 새 파일·서브폴더를 바로 생성하고, 같은 작업 영역 내는 물론 다른 작업 영역으로도 파일과 폴더를 드래그 또는 이동 메뉴로 안전하게
+        옮길 수 있습니다(순환 이동 차단, .mkink/.pdf.mkink 사이드카 동반 이동). 복제, 4종 정렬, 파일명 빠른 필터, 숨김 파일 토글, 경로 복사를 함께 제공합니다.
+      manual_text: 📖 1.2 작업 영역 & 파일 탐색기 Pro 보기 →
+      manual_url: /ko/start/02-작업영역-및-파일탐색기.html
+    - title: 외부 브라우저 GitHub 저장소 바로 열기 · 클릭 가능한 원격 URL · 공용 GitHub·Git 설정 탭
+      platforms:
+      - macOS
+      - Windows
+      - iPadOS · iOS
+      - Android
+      desc: Git 연결된 작업 영역 루트 우클릭 또는 Git 사이드바 원격 주소 클릭 한 번으로 인앱 웹 탭(뒤로/앞으로/새로고침/URL 복사/브라우저 열기)에서 GitHub
+        저장소를 바로 열 수 있습니다. Git 인증 아이콘을 리모트 연결 아이콘으로 직관화하고, 모든 작업 영역이 공유하는 암호화 PAT·작성자 전용 'GitHub · Git'
+        환경설정 탭을 신설했습니다.
+      manual_text: 📖 7.3 GitHub 원격 연동 & 공용 설정 탭 보기 →
+      manual_url: /ko/start/git/03-원격연동-및-PAT보안인증.html
+  - kind: improved
+    icon: ⚡
+    label: 기능 개선 및 최적화 (Improved)
+    entries:
+    - title: 새 문서 저장 시 중복 파일명 자동 번호 부여 (덮어쓰기 방지) & .md 자동 보호 이름 변경
+      platforms:
+      - macOS
+      - Windows
+      - iPadOS · iOS
+      - Android
+      desc: 새 문서를 생성하거나 처음 저장(⌘S/제목바 이름 입력/탐색기 새 파일)할 때 동일 이름의 파일이 이미 존재하면 기존 파일을 절대 덮어쓰지 않고 '이름 2.md',
+        '이름 3.md'로 자동 번호를 붙여 저장합니다. 마크다운 파일 이름 변경 시에는 .md 확장자를 숨기고 자동 유지해 확장자 실수를 원천 방지합니다.
+      manual_text: 📖 3.2 저장 · 덮어쓰기 방지 · 이름 변경 보기 →
+      manual_url: /ko/start/editing/02-저장-자동저장-다시읽기.html
+    - title: 웹사이트 연동 자동 업데이트 알림(빨간 점멸 배지) · 서식 툴바 호버 팁 · 문의 이메일(support@jiny.app)
+      platforms:
+      - macOS
+      - Windows
+      - iPadOS · iOS
+      - Android
+      desc: 공식 사이트(mark.jiny.app/version.json)와 연동해 최신 버전이 출시되면 상태바 버전 배지가 빨간색 배경·흰색 글씨로 점멸하며 상단 업데이트
+        배너와 수동 확인을 제공합니다. 서식 툴바 모든 버튼에 즉시 호버/롱프레스 툴팁을 추가하고, 앱 정보 및 웹사이트 전반에 공식 문의 이메일 support@jiny.app을
+        통합 표시했습니다.
+      manual_text: 📖 1.3 환경 설정 및 업데이트 안내 보기 →
+      manual_url: /ko/start/03-환경설정-및-단축키.html
+- version: v1.1.0
+  anchor: v1-1-0
+  date: '2026-12-27'
+  latest: false
+  platforms:
+  - macOS
+  - Windows
+  - iPadOS · iOS
+  - Android
+  title: PDF 읽기 전용 뷰어 · .pdf.mkink v2 멀티페이지 비파괴 판서 · 16:9 가로폭 스크롤 PDF 발표 · 와이드 가독 폭 개선
+  summary: 원본 PDF를 전혀 수정하지 않고 앱 안에서 논문·교재 PDF를 열어 읽고, 페이지별 정규화 좌표(.pdf.mkink v2)로 판서하고, 세로 논문도 가로폭에 맞춰
+    크게 스크롤하며 16:9 프레젠테이션할 수 있습니다. 아울러 와이드 프리뷰(1020px), 자동 작업 영역 등록 제안, iOS 120Hz ProMotion 스크롤 최적화 및 iPhone
+    Duo 폴더블 대응을 함께 반영했습니다.
   groups:
   - kind: new
     icon: ✨
@@ -44,16 +172,16 @@ releases:
       - Windows
       - iPadOS · iOS
       - Android
-      desc: 작업 영역 파일 트리·내부 마크다운 링크·⌘O/Ctrl+O로 .pdf 파일을 읽기 전용으로 바로 엽니다. 원본 PDF는 절대
-        수정하지 않으며, .md의 .mkink와 충돌하지 않는 <파일명>.pdf.mkink v2 포맷에 페이지별 0.0~1.0 정규화 좌표로
-        8종 벡터 판서를 저장합니다(전 4대 플랫폼 100% 호환, 판서 포함 PDF 사본 내보내기·목차 Outline·⌘F 검색 지원).
+      desc: 작업 영역 파일 트리·내부 마크다운 링크·⌘O/Ctrl+O로 .pdf 파일을 읽기 전용으로 바로 엽니다. 원본 PDF는 절대 수정하지 않으며, .md의 .mkink와
+        충돌하지 않는 <파일명>.pdf.mkink v2 포맷에 페이지별 0.0~1.0 정규화 좌표로 8종 벡터 판서를 저장합니다(전 4대 플랫폼 100% 호환, 판서 포함 PDF
+        사본 내보내기·목차 Outline·⌘F 검색 지원).
       manual_text: 📖 6.5 PDF 읽기 · .pdf.mkink 판서 · PDF 발표 매뉴얼 보기 →
       manual_url: /ko/start/annotation/05-PDF-읽기-판서-및-프레젠테이션.html
     - title: 16:9 PDF 프레젠테이션 모드 (가로폭 기준 상하 스크롤 · 칠판 · MP4 녹화)
       platforms: *id001
-      desc: PDF에서도 1페이지=1슬라이드로 16:9 발표를 즉시 시작합니다. 세로형 A4 논문·교재 PDF는 16:9 가로폭에 100%
-        맞춰 크게 확대하고 부드럽게 상하 스크롤하며(기존 .pdf.mkink 배경 판서와 라이브 판서 모두 스크롤 동기화), 16:9 가로
-        PDF는 중앙 맞춤으로 표시합니다. 칠판(K)·페이지 썸네일 그리드(G)·macOS 1080p/4K MP4 녹화를 함께 지원합니다.
+      desc: PDF에서도 1페이지=1슬라이드로 16:9 발표를 즉시 시작합니다. 세로형 A4 논문·교재 PDF는 16:9 가로폭에 100% 맞춰 크게 확대하고 부드럽게 상하
+        스크롤하며(기존 .pdf.mkink 배경 판서와 라이브 판서 모두 스크롤 동기화), 16:9 가로 PDF는 중앙 맞춤으로 표시합니다. 칠판(K)·페이지 썸네일 그리드(G)·macOS
+        1080p/4K MP4 녹화를 함께 지원합니다.
       manual_text: 📖 6.5 PDF 16:9 발표 모드 안내 보기 →
       manual_url: /ko/start/annotation/05-PDF-읽기-판서-및-프레젠테이션.html
   - kind: improved
@@ -65,8 +193,8 @@ releases:
       - macOS
       - Windows
       - Android
-      desc: 전체 화면 및 대형 모니터에서 본문 프리뷰와 16:9 슬라이드 가로폭을 여유 있게 확장했습니다. Finder·탐색기에서 단독
-        파일을 열 때 상위 폴더를 작업 영역에 자동 등록할지 1회만 제안해 같은 폴더 문서를 사이드바에서 자연스럽게 탐색할 수 있습니다.
+      desc: 전체 화면 및 대형 모니터에서 본문 프리뷰와 16:9 슬라이드 가로폭을 여유 있게 확장했습니다. Finder·탐색기에서 단독 파일을 열 때 상위 폴더를 작업 영역에
+        자동 등록할지 1회만 제안해 같은 폴더 문서를 사이드바에서 자연스럽게 탐색할 수 있습니다.
       manual_text: 📖 2.1 작업 영역 & 파일 탐색기 보기 →
       manual_url: /ko/start/02-작업영역-및-파일탐색기.html
     - title: iOS 120Hz ProMotion 스크롤 끊김 해소 · iPhone Duo 폴더블 대응 · GitHub 403 친절 안내
@@ -75,9 +203,8 @@ releases:
       - macOS
       - Windows
       - Android
-      desc: iOS 120Hz 고주사율 기기에서 스크롤 중 불필요한 상태 재렌더링과 빈 SVG 레이어를 제거해 네이티브 120fps 스크롤을
-        구현하고 iPhone Duo 펼침/접힘 화면 전환을 최적화했습니다. GitHub Fine-grained PAT 권한 누락(403/401)
-        시 8개 국어 해결 안내를 표시합니다.
+      desc: iOS 120Hz 고주사율 기기에서 스크롤 중 불필요한 상태 재렌더링과 빈 SVG 레이어를 제거해 네이티브 120fps 스크롤을 구현하고 iPhone Duo 펼침/접힘
+        화면 전환을 최적화했습니다. GitHub Fine-grained PAT 권한 누락(403/401) 시 8개 국어 해결 안내를 표시합니다.
       manual_text: 📖 7.3 GitHub 원격 연동 & PAT 설정 보기 →
       manual_url: /ko/start/git/03-원격연동-및-PAT보안인증.html
 - version: v1.0.4
@@ -90,9 +217,8 @@ releases:
   - Windows
   - Android
   title: Zero-CDN 오프라인 LaTeX→MathML 수식 엔진 · 멀티 탭 대폭 강화 · 클라우드 상대경로 링크 & 권한 자동 복구
-  summary: 외부 CDN 없이 100% 오프라인에서 선명하게 렌더링되는 네이티브 MathML Core 수식 엔진을 전 4대 플랫폼에 통합했습니다.
-    읽기 모드 '+' 새 문서 탭 즉시 생성, 드래그 앤 드롭 탭 순서 변경, 외장 키보드 탭 전환·스크롤, 상대/하위 폴더 .md 링크 탭 열기
-    및 클라우드 권한 자동 복구까지 실무·연구 워크플로우를 대폭 고도화했습니다.
+  summary: 외부 CDN 없이 100% 오프라인에서 선명하게 렌더링되는 네이티브 MathML Core 수식 엔진을 전 4대 플랫폼에 통합했습니다. 읽기 모드 '+' 새 문서 탭
+    즉시 생성, 드래그 앤 드롭 탭 순서 변경, 외장 키보드 탭 전환·스크롤, 상대/하위 폴더 .md 링크 탭 열기 및 클라우드 권한 자동 복구까지 실무·연구 워크플로우를 대폭 고도화했습니다.
   groups:
   - kind: new
     icon: ✨
@@ -101,18 +227,16 @@ releases:
     - title: Zero-CDN 100% 오프라인 LaTeX → 네이티브 MathML Core 수식 엔진
       platforms:
       - 전 플랫폼 (macOS · iOS · Windows · Android)
-      desc: 인터넷이나 외부 CDN(KaTeX/MathJax) 없이 인라인 수식($...$)과 블록 수식($$...$$)을 브라우저 네이티브
-        W3C MathML Core로 즉시 렌더링합니다. 분수(\frac), 제곱근(\sqrt), 위/아래 첨자, 그리스 문자, 칠판/필기체(\mathbb·\mathcal),
-        행렬(pmatrix/bmatrix), 장식 기호(\hat·\bar·\vec)를 완벽 지원하며 서식 복사·HTML/PDF 내보내기·16:9
-        슬라이드에서도 그대로 유지됩니다.
+      desc: 인터넷이나 외부 CDN(KaTeX/MathJax) 없이 인라인 수식($...$)과 블록 수식($$...$$)을 브라우저 네이티브 W3C MathML Core로 즉시
+        렌더링합니다. 분수(\frac), 제곱근(\sqrt), 위/아래 첨자, 그리스 문자, 칠판/필기체(\mathbb·\mathcal), 행렬(pmatrix/bmatrix),
+        장식 기호(\hat·\bar·\vec)를 완벽 지원하며 서식 복사·HTML/PDF 내보내기·16:9 슬라이드에서도 그대로 유지됩니다.
       manual_text: 📖 2.5 오프라인 LaTeX → MathML 수식 매뉴얼 보기 →
       manual_url: /ko/syntax/extended/05-형광펜-수식-Frontmatter-호환.html
     - title: 읽기 모드 '+' 원클릭 새 문서 탭 생성 & iPhone·iPad 상시 탭 바
       platforms:
       - 전 플랫폼 (iPhone · iPad · Windows · Android · macOS)
-      desc: 문서가 열려 있지 않거나 읽기 전용(잠금) 상태에서도 상단 탭 바의 '+' 버튼을 누르면 즉시 수정 잠금이 해제된 빈 새 문서
-        탭을 생성하고 바로 타이핑할 수 있습니다. iPhone과 iPad에서도 탭 바가 항상 표시되며, 기존 미저장 변경 사항이 있으면 안전하게
-        보호합니다.
+      desc: 문서가 열려 있지 않거나 읽기 전용(잠금) 상태에서도 상단 탭 바의 '+' 버튼을 누르면 즉시 수정 잠금이 해제된 빈 새 문서 탭을 생성하고 바로 타이핑할 수 있습니다.
+        iPhone과 iPad에서도 탭 바가 항상 표시되며, 기존 미저장 변경 사항이 있으면 안전하게 보호합니다.
       manual_text: 📖 2.2 멀티 탭 · 새 문서 · 순서 변경 매뉴얼 보기 →
       manual_url: /ko/start/workspace/02-멀티탭-최근기록-빠른열기.html
     - title: 드래그 앤 드롭 탭 순서 변경 & 탭 컨텍스트 메뉴
@@ -120,18 +244,16 @@ releases:
       - iPadOS · iOS
       - Windows
       - Android
-      desc: 열려 있는 여러 문서 탭을 마우스 드래그(Windows) 또는 길게 눌러 드래그(iOS/iPadOS · Android)하여 원하는
-        순서로 자유롭게 재배치할 수 있습니다. Windows에서는 탭 우클릭 메뉴(왼쪽/오른쪽 이동 · 다른 탭 모두 닫기)와 자동 탭 바
-        스크롤도 함께 제공합니다.
+      desc: 열려 있는 여러 문서 탭을 마우스 드래그(Windows) 또는 길게 눌러 드래그(iOS/iPadOS · Android)하여 원하는 순서로 자유롭게 재배치할 수 있습니다.
+        Windows에서는 탭 우클릭 메뉴(왼쪽/오른쪽 이동 · 다른 탭 모두 닫기)와 자동 탭 바 스크롤도 함께 제공합니다.
       manual_text: 📖 2.2 탭 순서 변경 상세 안내 보기 →
       manual_url: /ko/start/workspace/02-멀티탭-최근기록-빠른열기.html
     - title: 전 플랫폼 하드웨어 키보드 탭 전환 & 문서 스크롤 통일
       platforms:
       - 전 플랫폼 (macOS · iPad · Windows · Android)
-      desc: ⌘+←/→(macOS·iPad) 및 Ctrl+←/→(Windows·Android)로 열린 탭을 빠르게 전환하고, 읽기·판서 모드에서는
-        ↑/↓/←/→ · PageUp/Down · Home/End · Space로 부드럽게 스크롤합니다. 편집 중에도 Code·Preview·분할
-        모드 구분 없이 Ctrl+↑/↓(Windows·Android) 또는 ⌘/⌥⌘+↑/↓(macOS·iPad)로 커서를 잃지 않고 스크롤하며,
-        모바일에서는 두 손가락 좌/우 스와이프 탭 전환을 지원합니다.
+      desc: ⌘+←/→(macOS·iPad) 및 Ctrl+←/→(Windows·Android)로 열린 탭을 빠르게 전환하고, 읽기·판서 모드에서는 ↑/↓/←/→ · PageUp/Down
+        · Home/End · Space로 부드럽게 스크롤합니다. 편집 중에도 Code·Preview·분할 모드 구분 없이 Ctrl+↑/↓(Windows·Android) 또는
+        ⌘/⌥⌘+↑/↓(macOS·iPad)로 커서를 잃지 않고 스크롤하며, 모바일에서는 두 손가락 좌/우 스와이프 탭 전환을 지원합니다.
       manual_text: 📖 1.3 전체 단축키 일람표 보기 →
       manual_url: /ko/start/03-환경설정-및-단축키.html
     - title: 확장 여백 판서(.mkink) · 스타일러스/손가락 분리 · 칠판 모드 · OS 무료 음성 받아쓰기
@@ -140,9 +262,8 @@ releases:
       - iPadOS · iOS
       - Windows
       - Android
-      desc: 문서 좌우 여백을 확장해 가로 스크롤하며 넓은 필기 공간을 확보할 수 있습니다. Apple Pencil · Surface Pen
-        · S-Pen 입력과 손가락 스크롤을 깔끔하게 분리했으며, 칠판/화이트보드 테마, OS 내장 무료 음성 받아쓰기, 표준 마크다운 ![](YouTube
-        URL) 인라인 유튜브 임베드를 추가했습니다.
+      desc: 문서 좌우 여백을 확장해 가로 스크롤하며 넓은 필기 공간을 확보할 수 있습니다. Apple Pencil · Surface Pen · S-Pen 입력과 손가락 스크롤을
+        깔끔하게 분리했으며, 칠판/화이트보드 테마, OS 내장 무료 음성 받아쓰기, 표준 마크다운 ![](YouTube URL) 인라인 유튜브 임베드를 추가했습니다.
       manual_text: 📖 특화 판서 · 슬라이드 발표 매뉴얼 보기 →
       manual_url: /ko/annotation/
   - kind: improved
@@ -152,17 +273,16 @@ releases:
     - title: 상대/하위 폴더 .md 링크 탭 열기 & 클라우드 폴더 권한 자동 복구
       platforms:
       - 전 플랫폼
-      desc: 읽기 전용 모드에서 ./sub/doc.md 같은 상대 경로 마크다운 링크를 일반 클릭/탭만으로 새 탭에서 즉시 열 수 있습니다.
-        iCloud 미다운로드 파일(.icloud) 자동 다운로드 트리거, macOS 샌드박스 권한 안내, Android SAF 트리 권한
-        재요청 후 자동 재시도, Windows OneDrive Files On-Demand 재시도를 지원합니다.
+      desc: 읽기 전용 모드에서 ./sub/doc.md 같은 상대 경로 마크다운 링크를 일반 클릭/탭만으로 새 탭에서 즉시 열 수 있습니다. iCloud 미다운로드 파일(.icloud)
+        자동 다운로드 트리거, macOS 샌드박스 권한 안내, Android SAF 트리 권한 재요청 후 자동 재시도, Windows OneDrive Files On-Demand
+        재시도를 지원합니다.
       manual_text: 📖 3.4 문서 링크 탐색 · 인코딩 복구 매뉴얼 보기 →
       manual_url: /ko/start/editing/04-서식복사-및-스마트붙여넣기.html
     - title: 한글 NFC/NFD 자소 분리 파일명 자동 매칭 & 다국어 인코딩 자동 감지
       platforms:
       - 전 플랫폼
-      desc: macOS(NFD)와 Windows/Android(NFC) 간 클라우드 동기화 시 한글 파일명이 깨지거나 링크가 열리지 않던
-        문제를 정규화 매칭으로 해결했습니다. UTF-8뿐 아니라 UTF-16, CP949, EUC-KR, Shift-JIS 문서도 깨짐 없이
-        자동 디코딩합니다.
+      desc: macOS(NFD)와 Windows/Android(NFC) 간 클라우드 동기화 시 한글 파일명이 깨지거나 링크가 열리지 않던 문제를 정규화 매칭으로 해결했습니다.
+        UTF-8뿐 아니라 UTF-16, CP949, EUC-KR, Shift-JIS 문서도 깨짐 없이 자동 디코딩합니다.
   - kind: fixed
     icon: 🔧
     label: 안정성 수정 (Fixed)
@@ -171,8 +291,8 @@ releases:
       platforms:
       - iPadOS · iOS
       - Windows
-      desc: 외장 키보드 탭 전환 시 포커스 버블링으로 두 칸 건너뛰던 현상을 디바운스 처리로 수정하고, iPad Apple Pencil
-        Scribble 자동 간섭 억제 및 수식 내 밑줄(_)·중첩 첨자 파싱 정확도를 대폭 개선했습니다.
+      desc: 외장 키보드 탭 전환 시 포커스 버블링으로 두 칸 건너뛰던 현상을 디바운스 처리로 수정하고, iPad Apple Pencil Scribble 자동 간섭 억제 및
+        수식 내 밑줄(_)·중첩 첨자 파싱 정확도를 대폭 개선했습니다.
 - version: v1.0.3
   anchor: v1-0-3
   date: '2026-12-10'
@@ -183,8 +303,8 @@ releases:
   - Windows
   - Android
   title: 16:9 슬라이드 발표 · 슬라이드별 MP4 강의 녹화 스튜디오 · 3단계 플랜 & 8개 언어 실시간 전환
-  summary: 마크다운 문서 하나로 16:9 슬라이드 발표와 슬라이드별 음성+판서 MP4 강의 녹화·재녹화·자동 병합까지 완성하는 강의 스튜디오를
-    출시하고, Windows WinUI 3 · Android 순수 Java 네이티브 앱의 전 기능 동기화를 달성했습니다.
+  summary: 마크다운 문서 하나로 16:9 슬라이드 발표와 슬라이드별 음성+판서 MP4 강의 녹화·재녹화·자동 병합까지 완성하는 강의 스튜디오를 출시하고, Windows WinUI
+    3 · Android 순수 Java 네이티브 앱의 전 기능 동기화를 달성했습니다.
   groups:
   - kind: new
     icon: ✨
@@ -195,23 +315,22 @@ releases:
       - macOS
       - Windows
       - iPadOS
-      desc: 구분선(---)으로 작성한 마크다운을 ⌥⌘P 한 번으로 16:9 발표 모드로 전환합니다. 슬라이드별 개별 녹화(R), 틀린 장만
-        골라 재녹화, 클릭 한 번의 단일 MP4 자동 병합(M)과 한글 입력기에서도 오작동 없는 발표 단축키를 제공합니다.
+      desc: 구분선(---)으로 작성한 마크다운을 ⌥⌘P 한 번으로 16:9 발표 모드로 전환합니다. 슬라이드별 개별 녹화(R), 틀린 장만 골라 재녹화, 클릭 한 번의 단일
+        MP4 자동 병합(M)과 한글 입력기에서도 오작동 없는 발표 단축키를 제공합니다.
       manual_text: 📖 슬라이드 발표 & MP4 녹화 매뉴얼 보기 →
       manual_url: /ko/annotation/
     - title: 8개 언어 앱 재시작 없는 실시간 전환
       platforms:
       - 전 플랫폼
-      desc: 한국어 · 영어 · 일본어 · 중국어 간체 · 중국어 번체 · 독일어 · 프랑스어 · 스페인어를 설정에서 즉시 전환하며, 웰컴
-        가이드와 macOS Finder 확장 메뉴까지 동시에 반영됩니다.
+      desc: 한국어 · 영어 · 일본어 · 중국어 간체 · 중국어 번체 · 독일어 · 프랑스어 · 스페인어를 설정에서 즉시 전환하며, 웰컴 가이드와 macOS Finder 확장
+        메뉴까지 동시에 반영됩니다.
       manual_text: 📖 1.3 환경 설정 · 8개 언어 보기 →
       manual_url: /ko/start/03-환경설정-및-단축키.html
     - title: 30일 무료 체험 · 3단계 통합 플랜(Basic·Pro·Premium) & 평생회원
       platforms:
       - 전 플랫폼
-      desc: 카드 등록 없는 30일 전 기능 무료 체험 이후 Basic($9.99/년) · Pro($19.99/년) · Premium($29.99/년)
-        · 평생회원($79.99) 중 필요에 맞게 선택할 수 있도록 App Store(StoreKit 2) · Microsoft Store
-        · Google Play 정책을 통일했습니다.
+      desc: 카드 등록 없는 30일 전 기능 무료 체험 이후 Basic($9.99/년) · Pro($19.99/년) · Premium($29.99/년) · 평생회원($79.99)
+        중 필요에 맞게 선택할 수 있도록 App Store(StoreKit 2) · Microsoft Store · Google Play 정책을 통일했습니다.
       manual_text: 📖 가격 및 플랜 정책 보기 →
       manual_url: /ko/pricing.html
 - version: v1.0.2
@@ -224,8 +343,8 @@ releases:
   - iPadOS · iOS
   - Android
   title: 오프라인 Mermaid 6종 다이어그램 · 내장 Git 소스 제어 · BYOK AI 스튜디오 & 5종 내보내기
-  summary: 인터넷 없이 그려지는 6종 Mermaid 다이어그램, CLI 설치가 필요 없는 시각적 내장 Git, 그리고 Gemini·OpenAI·로컬
-    Ollama를 자유롭게 전환하는 BYOK AI 스튜디오를 통합했습니다.
+  summary: 인터넷 없이 그려지는 6종 Mermaid 다이어그램, CLI 설치가 필요 없는 시각적 내장 Git, 그리고 Gemini·OpenAI·로컬 Ollama를 자유롭게 전환하는
+    BYOK AI 스튜디오를 통합했습니다.
   groups:
   - kind: new
     icon: ✨
@@ -249,8 +368,8 @@ releases:
     - title: BYOK AI 협업 스튜디오 (Gemini · OpenAI · 로컬 Ollama) & 듀얼 이미지/SVG 엔진
       platforms:
       - 전 플랫폼
-      desc: 내 API 키를 OS 네이티브 암호화로 안전하게 보관하고, 5종 전문가 역할·추가 .md 컨텍스트 참조·Confirm Diff
-        안전 교체·클라우드 이미지 + 오프라인 벡터 SVG 듀얼 생성을 지원합니다.
+      desc: 내 API 키를 OS 네이티브 암호화로 안전하게 보관하고, 5종 전문가 역할·추가 .md 컨텍스트 참조·Confirm Diff 안전 교체·클라우드 이미지 + 오프라인
+        벡터 SVG 듀얼 생성을 지원합니다.
       manual_text: 📖 AI 협업 스튜디오 매뉴얼 보기 →
       manual_url: /ko/ai/
     - title: 문서 내보내기 5종 (단일 결합 MD · GitHub MD · 단독 HTML · 문서 PDF · 16:9 슬라이드 PDF)
@@ -278,22 +397,21 @@ releases:
     - title: Preview 직접 편집 · Code · 1:1 분할 동기화 & 기본 수정 잠금
       platforms:
       - 전 플랫폼
-      desc: 완성된 레이아웃 위에서 바로 타이핑하는 WYSIWYG Preview 편집, 양방향 스크롤 1:1 분할 동기화, 열람·발표 중
-        오입력을 막는 기본 수정 잠금과 4종 에디토리얼 테마를 제공합니다.
+      desc: 완성된 레이아웃 위에서 바로 타이핑하는 WYSIWYG Preview 편집, 양방향 스크롤 1:1 분할 동기화, 열람·발표 중 오입력을 막는 기본 수정 잠금과 4종
+        에디토리얼 테마를 제공합니다.
       manual_text: 📖 3.1 편집 모드 & 분할 동기화 보기 →
       manual_url: /ko/start/editing/01-편집모드-및-분할동기화.html
     - title: Markdown2 확장 문법 & 문서 스크롤 연동 .mkink 벡터 판서
       platforms:
       - 전 플랫폼
-      desc: 이미지 크기/정렬/캡션, :::columns 다단 배치, :::callout 강조 박스, 하위 .md 인라인 결합과 원본 .md를
-        건드리지 않는 독립 .mkink 벡터 판서 사이드카를 선보였습니다.
+      desc: 이미지 크기/정렬/캡션, :::columns 다단 배치, :::callout 강조 박스, 하위 .md 인라인 결합과 원본 .md를 건드리지 않는 독립 .mkink
+        벡터 판서 사이드카를 선보였습니다.
       manual_text: 📖 Markdown2 확장 문법 전체 보기 →
       manual_url: /ko/syntax/extended/
     - title: macOS Finder Quick Look · 우클릭 새 문서 & 퍼지 빠른 열기(⌘P)
       platforms:
       - macOS
-      desc: Finder에서 스페이스바만으로 확장 문법이 적용된 문서를 미리 보고, 어느 폴더에서나 우클릭으로 새 .md 문서를 생성할 수
-        있습니다.
+      desc: Finder에서 스페이스바만으로 확장 문법이 적용된 문서를 미리 보고, 어느 폴더에서나 우클릭으로 새 .md 문서를 생성할 수 있습니다.
       manual_text: 📖 4.2 Finder Quick Look & OS 통합 보기 →
       manual_url: /ko/start/productivity/02-Finder-QuickLook-OS통합.html
 cta:
