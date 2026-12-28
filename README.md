@@ -8,10 +8,10 @@ MarkSketch(macOS · Windows · iPad · iPhone · Android) 7개 언어(`en`, `ko`
 
 ```mermaid
 flowchart LR
-    User["글로벌 방문자 & 앱 업데이트 체크"] --> Edge["Cloudflare DNS · DNSSEC · Edge SSL"]
-    Edge -->|"웹페이지 · 7개국 매뉴얼 · /version.json"| Workers["Cloudflare Workers Static Assets<br/>marksketch-www → mark.jiny.app<br/>(무제한 정적 요청 · docs/ 자동 배포)"]
-    Edge -->|"설치파일 .exe(52MB) · .dmg(8MB)"| R2["Cloudflare R2<br/>marksketch-downloads → dl.mark.jiny.app<br/>(Egress $0 · 무료 10GB/월1,000만회)"]
-    Edge -->|"support@jiny.app"| Mail["Cloudflare Email Routing<br/>→ 수신 Gmail 포워딩 (무료)"]
+    User["글로벌 방문자 및 앱 업데이트 체크"] --> Edge["Cloudflare DNS · DNSSEC · SSL"]
+    Edge -->|"웹페이지 · 7개국 매뉴얼 · version.json"| Workers["Cloudflare Workers (mark.jiny.app · 무제한)"]
+    Edge -->|"설치파일 .exe · .dmg"| R2["Cloudflare R2 (dl.mark.jiny.app · 송신 $0)"]
+    Edge -->|"support@jiny.app"| Mail["Cloudflare Email Routing (무료 포워딩)"]
     GitHub["GitHub: jinydev/markdown (master)"] -->|"git push 자동 배포"| Workers
 ```
 
@@ -55,7 +55,16 @@ MarkSketch_www/
 
 ---
 
-## 3. 로컬 개발 · 빌드 · 배포 방법
+## 3. 일반 콘텐츠 수정 · 자동 배포 흐름도
+
+```mermaid
+flowchart LR
+    A["1. src/ 내용 수정 (문서·디자인·번역)"] --> B["2. 로컬 미리보기 (jekyll serve :4000)"]
+    B --> C["3. 정적 빌드 (bundle exec jekyll build → docs/)"]
+    C --> D["4. Git 커밋 & 푸시 (git push origin master)"]
+    D --> E["5. Cloudflare 자동 감지 및 빌드 (약 1분)"]
+    E --> F["6. mark.jiny.app 전 세계 무중단 반영 (sitemap.xml 자동 갱신)"]
+```
 
 ### 3.1 로컬 미리보기 (Hot Reload)
 ```bash
@@ -65,7 +74,7 @@ bundle exec jekyll serve --livereload --port 4000 --host 127.0.0.1
 - 접속: http://localhost:4000/ko/
 
 ### 3.2 프로덕션 배포 (`git push`만으로 자동 반영)
-Cloudflare Workers는 GitHub `jinydev/markdown`의 `master` 브랜치에 푸시될 때마다 `wrangler.jsonc`를 읽어 **`docs/` 폴더를 전 세계 엣지에 자동 배포**(약 1분 소요)합니다.
+Cloudflare Workers는 GitHub `jinydev/markdown`의 `master` 브랜치에 푸시될 때마다 `wrangler.jsonc`를 읽어 **`docs/` 폴더를 전 세계 엣지에 자동 배포**(약 1분 소요)합니다. *(Cloudflare 대시보드 접속 불필요)*
 
 ```bash
 cd /Users/hojin9/dev/solutions/JinyMark/MarkSketch_www
@@ -77,16 +86,27 @@ git push origin master
 
 ---
 
-## 4. 새 버전 출시(릴리스) 체크리스트
+## 4. 새 앱 버전 출시(릴리스) · 자동 업데이트 흐름도
 
-예를 들어 `v1.2.0`을 출시할 때는 아래 **4단계**만 순서대로 실행하면 됩니다.
+```mermaid
+flowchart TD
+    R1["1. 새 설치파일 빌드 (.exe 2종 · .dmg 2종)"] --> R2["2. Cloudflare R2 업로드 (marksketch-downloads → downloads/windows, macos)"]
+    R2 --> R3["3. 중앙 설정 파일 2개 수정 (stores.yml · release_manifest.yml)"]
+    R3 --> R4["4. 7개 언어 changelog.md 업데이트 (선택)"]
+    R4 --> R5["5. bundle exec jekyll build & git push origin master"]
+    R5 --> R6["6. Cloudflare 자동 배포 (약 1분)"]
+    R6 --> R7["7. 7개국 다운로드 페이지가 새 R2 링크로 자동 전환"]
+    R6 --> R8["8. /version.json 갱신 (5분 TTL → 사용자 앱에 빨간 업데이트 배지 점멸)"]
+```
+
+### 4.1 릴리스 체크리스트 (예: `v1.2.0`)
 
 1. **Cloudflare R2에 새 설치파일 업로드**
    - Cloudflare 대시보드 → `스토리지 및 데이터베이스 > R2 Object Storage > marksketch-downloads`
    - `downloads/windows/`에 새 `.exe` 2종(`x64`, `ARM64`), `downloads/macos/`에 새 `.dmg` 2종(`arm64`, `x86_64`) 업로드.
 2. **중앙 데이터 파일 2개 수정**
-   - `src/_data/stores.yml`: `standalone.version`, 각 파일명(`*_url`, `*_filename`), 용량(`*_size`) 갱신.
-   - `src/_data/release_manifest.yml`: 플랫폼별 `version`, `build`, `released_at`, `notes` 갱신.
+   - `src/_data/stores.yml`: `standalone.version`, 각 파일명(`*_url`, `*_filename`), 용량(`*_size`) 갱신 → 7개 언어 다운로드·설치 매뉴얼 링크 일괄 전환.
+   - `src/_data/release_manifest.yml`: 플랫폼별 `version`, `build`, `released_at`, `notes` 갱신 → `/version.json` 자동 반영.
    - *(필요 시)* 7개 언어 `changelog.md`에 업데이트 내역 추가.
 3. **빌드 & 푸시**
    - `bundle exec jekyll build` → `git add -A && git commit -m "release: v1.2.0" && git push origin master`
@@ -98,6 +118,13 @@ git push origin master
    # 2) 새 R2 설치파일 HTTP 200 확인
    curl -sI https://dl.mark.jiny.app/downloads/windows/MarkSketch_Setup_1.2.0_x64.exe | head -n 5
    ```
+
+### 4.2 평소 · 정기 유지보수 요약
+| 주기 | 작업 내용 | 비고 |
+|---|---|---|
+| **수시 (문서/디자인 수정)** | 로컬 `jekyll build` → `git push` | Cloudflare 자동 배포 · 대시보드 접속 불필요 |
+| **앱 신규 릴리스 시** | R2 업로드 → `stores.yml` · `release_manifest.yml` 수정 → `jekyll build` & `git push` | 7개국 다운로드 링크 + 앱 업데이트 알림 동시 갱신 |
+| **연 1회** | Squarespace Domains에서 `jiny.app` 도메인 연장 | DNS · SSL · DNSSEC · 이메일 · 트래픽은 Cloudflare 자동 관리 |
 
 ---
 
