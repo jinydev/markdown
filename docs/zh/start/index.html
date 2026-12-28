@@ -722,6 +722,126 @@
 
 
 
+<style>
+  /* Clean Box-Free Editorial Typography for Manual & Syntax Subpages */
+  .bd-content {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    color: #1e293b;
+  }
+  .ms-doc-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4f46e5;
+  }
+  .ms-doc-ver {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+  }
+  .ms-doc-banner-img {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    max-height: 248px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #eef2f6;
+  }
+  .ms-doc-key {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.16rem 0.48rem;
+    border-radius: 5px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+  .bd-content > h1:first-of-type {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    margin-top: 0.25rem;
+    margin-bottom: 1.15rem;
+  }
+  .bd-content > h2 {
+    font-size: 1.32rem;
+    font-weight: 750;
+    color: #0f172a;
+    margin-top: 2.35rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid #eef2f6;
+    letter-spacing: -0.015em;
+  }
+  .bd-content > h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 1.65rem;
+    margin-bottom: 0.6rem;
+  }
+  .bd-content > p,
+  .bd-content > ul li,
+  .bd-content > ol li {
+    line-height: 1.74;
+    color: #334155;
+  }
+  .bd-content blockquote {
+    border-left: 3px solid #6366f1;
+    background: #f8fafc;
+    padding: 0.85rem 1.15rem;
+    margin: 1.35rem 0;
+    border-radius: 0 10px 10px 0;
+    color: #334155;
+    font-size: 0.93rem;
+  }
+  .bd-content blockquote p:last-child { margin-bottom: 0; }
+  .bd-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-size: 0.9rem;
+  }
+  .bd-content table th {
+    text-align: left;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f8fafc;
+    padding: 0.68rem 0.85rem;
+    border-bottom: 1.5px solid #cbd5e1;
+  }
+  .bd-content table td {
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid #eef2f6;
+    color: #334155;
+    vertical-align: top;
+  }
+  .bd-content hr {
+    border: 0;
+    border-top: 1px solid #eef2f6;
+    margin: 2rem 0;
+    opacity: 1;
+  }
+  .bd-content pre {
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+  }
+  .bd-content code:not(pre code) {
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 0.12rem 0.38rem;
+    border-radius: 5px;
+    font-size: 0.86em;
+  }
+</style>
+
 <div class="container bd-gutter mt-3 my-md-4 bd-layout">
   <aside class="bd-sidebar scrollBar">
     <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="bdSidebar"
@@ -753,6 +873,33 @@
 
 
 
+<style>
+  #bd-docs-nav .bd-links-btn {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    text-align: left;
+  }
+  #bd-docs-nav .bd-links-btn-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  #bd-docs-nav .bd-links-btn svg {
+    flex-shrink: 0;
+  }
+  #bd-docs-nav a.bd-links-link {
+    display: block !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+</style>
+
 <nav class="bd-links w-100" id="bd-docs-nav" aria-label="Docs navigation">
   <ul class="bd-links-nav list-unstyled mb-0 pb-3 pb-md-2 pe-lg-2">
     <li class="bd-links-group py-2">
@@ -764,8 +911,9 @@
         <li>
           
             <a href="/zh/start/"
+              title="手册首页"
               class="bd-links-link d-inline-block rounded active">
-              手册首页（学习路线）
+              手册首页
             </a>
           
         </li>
@@ -777,8 +925,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-2"
-              aria-expanded="true">
-              1. 入门与界面布局
+              aria-expanded="true"
+              title="1. 安装与界面">
+              <span class="bd-links-btn-label">1. 安装与界面</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -790,22 +939,25 @@
                 
                 <li>
                   <a href="/zh/start/getting-started/01-install.html"
+                    title="1.1 安装与启动"
                     class="bd-links-link d-inline-block rounded ">
-                    1.1 安装与首次启动（5 平台）
+                    1.1 安装与启动
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/getting-started/02-layout.html"
+                    title="1.2 菜单与6大区域"
                     class="bd-links-link d-inline-block rounded ">
-                    1.2 菜单结构与 6 大工作区
+                    1.2 菜单与6大区域
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/getting-started/03-plans-restore.html"
+                    title="1.3 试用与恢复购买"
                     class="bd-links-link d-inline-block rounded ">
-                    1.3 30 天试用、方案与购买恢复
+                    1.3 试用与恢复购买
                   </a>
                 </li>
                 
@@ -821,8 +973,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-3"
-              aria-expanded="true">
-              2. 工作区与文件管理
+              aria-expanded="true"
+              title="2. 工作区与文件">
+              <span class="bd-links-btn-label">2. 工作区与文件</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -834,29 +987,33 @@
                 
                 <li>
                   <a href="/zh/start/workspace/01-workspace-explorer.html"
+                    title="2.1 工作区浏览器"
                     class="bd-links-link d-inline-block rounded ">
-                    2.1 本地文件夹与资源管理器
+                    2.1 工作区浏览器
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/workspace/02-multitab-quickopen.html"
+                    title="2.2 多标签与快搜"
                     class="bd-links-link d-inline-block rounded ">
-                    2.2 多标签、最近记录与快速打开
+                    2.2 多标签与快搜
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/workspace/03-cloud-sync.html"
+                    title="2.3 云盘同步策略"
                     class="bd-links-link d-inline-block rounded ">
-                    2.3 云盘同步策略（iCloud · OneDrive · Drive）
+                    2.3 云盘同步策略
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/workspace/04-mobile-swipe-move.html"
+                    title="2.4 移动滑动操作"
                     class="bd-links-link d-inline-block rounded ">
-                    2.4 移动端左滑新建与文件移动
+                    2.4 移动滑动操作
                   </a>
                 </li>
                 
@@ -872,8 +1029,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-4"
-              aria-expanded="true">
-              3. 文档编辑与写作进阶
+              aria-expanded="true"
+              title="3. 编辑与写作">
+              <span class="bd-links-btn-label">3. 编辑与写作</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -885,29 +1043,33 @@
                 
                 <li>
                   <a href="/zh/start/editing/01-editing-modes.html"
+                    title="3.1 预览与分屏同步"
                     class="bd-links-link d-inline-block rounded ">
-                    3.1 预览直接编辑、代码与 1:1 分屏
+                    3.1 预览与分屏同步
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/editing/02-save-lock-reload.html"
+                    title="3.2 保存与锁定"
                     class="bd-links-link d-inline-block rounded ">
-                    3.2 保存、自动保存、锁定与重载
+                    3.2 保存与锁定
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/editing/03-focus-folding-themes.html"
+                    title="3.3 专注与4套主题"
                     class="bd-links-link d-inline-block rounded ">
-                    3.3 专注工具、折叠与 4 款主题
+                    3.3 专注与4套主题
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/editing/04-rich-copy-links.html"
+                    title="3.4 富文本复制"
                     class="bd-links-link d-inline-block rounded ">
-                    3.4 富文本复制、智能粘贴与链接
+                    3.4 富文本复制
                   </a>
                 </li>
                 
@@ -923,8 +1085,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-5"
-              aria-expanded="true">
-              4. 效率工具与系统集成
+              aria-expanded="true"
+              title="4. 效率与系统集成">
+              <span class="bd-links-btn-label">4. 效率与系统集成</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -936,22 +1099,25 @@
                 
                 <li>
                   <a href="/zh/start/productivity/01-command-palette-search.html"
+                    title="4.1 命令面板与搜索"
                     class="bd-links-link d-inline-block rounded ">
-                    4.1 命令面板与全局搜索
+                    4.1 命令面板与搜索
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/productivity/02-os-quicklook.html"
+                    title="4.2 Quick Look 集成"
                     class="bd-links-link d-inline-block rounded ">
-                    4.2 Finder 快速预览与系统集成
+                    4.2 Quick Look 集成
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/productivity/03-settings-shortcuts.html"
+                    title="4.3 设置与快捷键"
                     class="bd-links-link d-inline-block rounded ">
-                    4.3 设置、8 种语言与快捷键
+                    4.3 设置与快捷键
                   </a>
                 </li>
                 
@@ -967,8 +1133,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-6"
-              aria-expanded="true">
-              5. 文档导出与分享
+              aria-expanded="true"
+              title="5. 文档导出">
+              <span class="bd-links-btn-label">5. 文档导出</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -980,8 +1147,9 @@
                 
                 <li>
                   <a href="/zh/start/export/01-export-formats.html"
+                    title="5.1 7种格式导出"
                     class="bd-links-link d-inline-block rounded ">
-                    5.1 7 种导出格式（PDF · PPTX · DOCX · HTML · MD）
+                    5.1 7种格式导出
                   </a>
                 </li>
                 
@@ -997,8 +1165,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-7"
-              aria-expanded="true">
-              6. 批注、16:9 演示与 MP4 录课
+              aria-expanded="true"
+              title="6. 批注·演示·录课">
+              <span class="bd-links-btn-label">6. 批注·演示·录课</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1010,36 +1179,41 @@
                 
                 <li>
                   <a href="/zh/start/annotation/01-tools-8types.html"
+                    title="6.1 8种矢量工具"
                     class="bd-links-link d-inline-block rounded ">
-                    6.1 实时批注与 8 种矢量工具
+                    6.1 8种矢量工具
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/annotation/02-scroll-mkink.html"
+                    title="6.2 滚动与 .mkink"
                     class="bd-links-link d-inline-block rounded ">
-                    6.2 滚动同步与 .mkink 无损存储
+                    6.2 滚动与 .mkink
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/annotation/03-lecture-pdf.html"
+                    title="6.3 批注 PDF 导出"
                     class="bd-links-link d-inline-block rounded ">
-                    6.3 课堂演示与带批注 PDF 导出
+                    6.3 批注 PDF 导出
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/annotation/04-slides-mp4.html"
+                    title="6.4 16:9演示与MP4"
                     class="bd-links-link d-inline-block rounded ">
-                    6.4 16:9 幻灯片与分页 MP4 录课
+                    6.4 16:9演示与MP4
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/annotation/05-pdf-viewer-ink.html"
+                    title="6.5 PDF 批注与演示"
                     class="bd-links-link d-inline-block rounded ">
-                    6.5 PDF 阅读、.pdf.mkink 板书与演示
+                    6.5 PDF 批注与演示
                   </a>
                 </li>
                 
@@ -1055,8 +1229,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-8"
-              aria-expanded="true">
-              7. 内置可视化 Git
+              aria-expanded="true"
+              title="7. 内置 Git 管理">
+              <span class="bd-links-btn-label">7. 内置 Git 管理</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1068,22 +1243,25 @@
                 
                 <li>
                   <a href="/zh/start/git/01-init-diff-staging.html"
+                    title="7.1 初始化与 Diff"
                     class="bd-links-link d-inline-block rounded ">
-                    7.1 初始化仓库、Diff 与暂存
+                    7.1 初始化与 Diff
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/git/02-commits-snapshots-branches.html"
+                    title="7.2 提交与快照恢复"
                     class="bd-links-link d-inline-block rounded ">
-                    7.2 提交、快照回滚与分支管理
+                    7.2 提交与快照恢复
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/git/03-remote-pat-security.html"
+                    title="7.3 远程与 PAT 认证"
                     class="bd-links-link d-inline-block rounded ">
-                    7.3 远程同步与 PAT 安全认证
+                    7.3 远程与 PAT 认证
                   </a>
                 </li>
                 
@@ -1099,8 +1277,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-9"
-              aria-expanded="true">
-              8. BYOK AI 与绘图工作室
+              aria-expanded="true"
+              title="8. BYOK AI 协作">
+              <span class="bd-links-btn-label">8. BYOK AI 协作</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1112,22 +1291,25 @@
                 
                 <li>
                   <a href="/zh/start/ai/01-api-keys-security.html"
+                    title="8.1 API 与本地 LLM"
                     class="bd-links-link d-inline-block rounded ">
-                    8.1 API 密钥与本地 Ollama 安全设置
+                    8.1 API 与本地 LLM
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/ai/02-ai-chat-confirm-diff.html"
+                    title="8.2 AI 聊天与 Diff"
                     class="bd-links-link d-inline-block rounded ">
-                    8.2 流式 AI 对话与 Confirm Diff
+                    8.2 AI 聊天与 Diff
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/ai/03-image-svg-styles.html"
+                    title="8.3 图片与 SVG 生成"
                     class="bd-links-link d-inline-block rounded ">
-                    8.3 图像/SVG 双引擎与 6 种风格
+                    8.3 图片与 SVG 生成
                   </a>
                 </li>
                 
@@ -1143,8 +1325,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-10"
-              aria-expanded="true">
-              9. 完整语法参考
+              aria-expanded="true"
+              title="9. 语法指南">
+              <span class="bd-links-btn-label">9. 语法指南</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1156,8 +1339,9 @@
                 
                 <li>
                   <a href="/zh/syntax/"
+                    title="查看语法指南"
                     class="bd-links-link d-inline-block rounded ">
-                    Markdown 与 Markdown2 指南
+                    查看语法指南
                   </a>
                 </li>
                 
@@ -1169,8 +1353,9 @@
         <li>
           
             <a href="/zh/changelog.html"
+              title="更新日志 (v1.1.1)"
               class="bd-links-link d-inline-block rounded ">
-              版本历史与更新日志 (v1.1.1)
+              更新日志 (v1.1.1)
             </a>
           
         </li>
@@ -1212,697 +1397,719 @@
 
     <div class="bd-content ps-lg-4">
       
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      
 <style>
-  .ms-mh { word-break: keep-all; overflow-wrap: break-word; }
-  .ms-mh-hero {
-    border-radius: 20px;
-    overflow: hidden;
-    border: 1px solid #dbe4f0;
-    background: #ffffff;
-    box-shadow: 0 16px 36px -22px rgba(15, 23, 42, 0.2);
-    margin-bottom: 2rem;
+  .ms-mh {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    color: #1e293b;
+  }
+  .ms-mh-kicker {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4f46e5;
+    margin-bottom: 0.45rem;
   }
   .ms-mh-hero-img {
     width: 100%;
     aspect-ratio: 16 / 8;
     object-fit: cover;
     display: block;
+    border-radius: 14px;
+    margin: 1.25rem 0 1.5rem;
+  }
+  .ms-mh-jump-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.15rem;
+    padding-bottom: 1.75rem;
+    margin-bottom: 2.25rem;
     border-bottom: 1px solid #e2e8f0;
-  }
-  .ms-mh-pill {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.24rem 0.72rem;
-    border-radius: 999px;
-    font-size: 0.74rem;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-  .ms-mh-course {
-    border-radius: 16px;
-    padding: 1.2rem 1.25rem;
-    border: 1px solid #e2e8f0;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-  }
-  .ms-mh-chip-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    font-size: 0.8rem;
+    font-size: 0.9rem;
     font-weight: 600;
-    padding: 0.3rem 0.68rem;
-    border-radius: 999px;
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
-    color: #1e293b;
+  }
+  .ms-mh-jump-links a {
+    color: #2563eb;
     text-decoration: none;
-    transition: all 0.15s ease;
   }
-  .ms-mh-chip-link:hover {
-    background: #1e293b;
-    color: #ffffff;
-    border-color: #1e293b;
+  .ms-mh-jump-links a:hover {
+    text-decoration: underline;
   }
-  .ms-mh-track {
-    border-radius: 18px;
-    overflow: hidden;
-    border: 1px solid #e2e8f0;
-    background: #ffffff;
-    height: 100%;
+  .ms-mh-sec {
+    padding-bottom: 2.5rem;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid #e2e8f0;
+    scroll-margin-top: 84px;
+  }
+  .ms-mh-sec:last-child {
+    border-bottom: none;
+    padding-bottom: 0.5rem;
+    margin-bottom: 0;
+  }
+  .ms-mh-course-row {
     display: flex;
-    flex-direction: column;
-    box-shadow: 0 10px 24px -18px rgba(15, 23, 42, 0.16);
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid #f1f5f9;
   }
-  .ms-mh-track-thumb {
-    width: 100%;
-    aspect-ratio: 16 / 9;
+  .ms-mh-course-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .ms-mh-course-thumb {
+    width: 176px;
+    flex-shrink: 0;
+    aspect-ratio: 16 / 10;
     object-fit: cover;
+    border-radius: 12px;
     display: block;
+    border: 1px solid #eef2f6;
+  }
+  @media (max-width: 575.98px) {
+    .ms-mh-course-row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+    .ms-mh-course-thumb {
+      width: 100%;
+    }
+  }
+  .ms-mh-inline-step {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #1d4ed8;
+    text-decoration: none;
+    margin-right: 1rem;
+  }
+  .ms-mh-inline-step:hover { text-decoration: underline; }
+  .ms-mh-track-block {
+    padding: 1.6rem 0;
     border-bottom: 1px solid #eef2f6;
   }
+  .ms-mh-track-block:last-child { border-bottom: none; padding-bottom: 0; }
+  .ms-mh-track-img {
+    width: 100%;
+    aspect-ratio: 16 / 8;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    margin: 0.85rem 0 1rem;
+  }
+  .ms-mh-ch-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .ms-mh-ch-list li {
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .ms-mh-ch-list li:last-child { border-bottom: none; }
   .ms-mh-ch-link {
     display: flex;
-    align-items: flex-start;
+    align-items: baseline;
     justify-content: space-between;
-    gap: 0.6rem;
-    padding: 0.58rem 0.72rem;
-    border-radius: 10px;
+    gap: 1rem;
+    padding: 0.65rem 0.2rem;
     text-decoration: none;
     color: #0f172a;
-    border: 1px solid transparent;
-    transition: background 0.14s ease, border-color 0.14s ease;
+    transition: color 0.14s ease;
   }
   .ms-mh-ch-link:hover {
-    background: #f8fafc;
-    border-color: #cbd5e1;
-    color: #1d4ed8;
+    color: #2563eb;
   }
-  .ms-mh-shot-card {
-    border-radius: 16px;
-    overflow: hidden;
-    border: 1px solid #dbe4f0;
-    background: #ffffff;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 10px 26px -18px rgba(15, 23, 42, 0.18);
+  .ms-mh-shot-figure {
+    margin: 0 0 2.25rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .ms-mh-shot-figure:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
   }
   .ms-mh-shot-img {
     width: 100%;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    object-position: top;
+    height: auto;
     display: block;
-    background: #f1f5f9;
-    border-bottom: 1px solid #e2e8f0;
-  }
-  .ms-mh-kbd-card {
-    border-radius: 16px;
+    border-radius: 12px;
     border: 1px solid #e2e8f0;
-    background: #f8fafc;
-    padding: 1.15rem 1.2rem;
-    height: 100%;
+    margin: 0.65rem 0 0.7rem;
   }
+  .ms-mh-kbd-group {
+    margin-bottom: 1.65rem;
+  }
+  .ms-mh-kbd-group:last-child { margin-bottom: 0; }
   .ms-mh-kbd-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
-    padding: 0.45rem 0;
-    border-bottom: 1px dashed #e2e8f0;
-    font-size: 0.84rem;
+    gap: 1rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.88rem;
   }
-  .ms-mh-kbd-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .ms-mh-kbd-row:last-child { border-bottom: none; }
   .ms-mh-key {
     display: inline-block;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.76rem;
+    font-size: 0.78rem;
     font-weight: 700;
-    padding: 0.18rem 0.5rem;
-    border-radius: 6px;
-    background: #ffffff;
+    padding: 0.16rem 0.48rem;
+    border-radius: 5px;
+    background: #f8fafc;
     border: 1px solid #cbd5e1;
-    box-shadow: 0 1px 0 #cbd5e1;
     color: #0f172a;
     white-space: nowrap;
   }
 </style>
 
 <div class="ms-mh">
-  <!-- 1. ILLUSTRATED WELCOME HERO -->
-  <div class="ms-mh-hero">
-    <img src="/assets/img/features/manual_hub_hero.jpg" alt="MarkSketch 完整用户手册" class="ms-mh-hero-img" loading="eager" />
-    <div class="p-4 p-md-4">
-      <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-        <span class="ms-mh-pill" style="background: #eef2ff; color: #3730a3;">官方图文用户手册</span>
-        <span class="ms-mh-pill" style="background: #fef3c7; color: #92400e;">v1.1.1</span>
-      </div>
-      <h1 class="h2 fw-bold text-dark mb-2" style="letter-spacing: -0.02em;">MarkSketch 完整用户手册</h1>
-      <p class="text-secondary mb-3" style="line-height: 1.68;">告别枯燥纯文字——结合真实应用截图、概念插画与快捷键速查表，轻松掌握 MarkSketch 全部能力（本地工作区、所见即所得编辑、8种离线图表、PDF/文档批注、16:9 演示、PPTX/DOCX 导出、内置 Git 与 BYOK AI）。</p>
-      <div class="d-flex flex-wrap gap-2">
-        <a href="#manual-courses" class="btn btn-dark btn-sm rounded-pill px-3 py-2 fw-semibold">快速上手路线 ↓</a>
-        <a href="#manual-screenshots" class="btn btn-outline-dark btn-sm rounded-pill px-3 py-2 fw-semibold">实机界面截图 ↓</a>
-        <a href="#manual-shortcuts" class="btn btn-outline-primary btn-sm rounded-pill px-3 py-2 fw-semibold">快捷键速查 ↓</a>
-      </div>
-    </div>
+  <!-- 1. CLEAN EDITORIAL HERO (NO OUTER CARD BOX) -->
+  <div class="ms-mh-kicker">官方图文用户手册 · v1.1.1</div>
+  <h1 class="h2 fw-bold text-dark mb-2" style="letter-spacing: -0.02em;">MarkSketch 完整用户手册</h1>
+  <p class="text-secondary mb-3" style="line-height: 1.72;">告别枯燥纯文字——结合真实应用截图、概念插画与快捷键速查表，轻松掌握 MarkSketch 全部能力（本地工作区、所见即所得编辑、8种离线图表、PDF/文档批注、16:9 演示、PPTX/DOCX 导出、内置 Git 与 BYOK AI）。</p>
+
+  <img src="/assets/img/features/manual_hub_hero.jpg" alt="MarkSketch 完整用户手册" class="ms-mh-hero-img" loading="eager" />
+
+  <div class="ms-mh-jump-links">
+    <a href="#manual-courses">快速上手路线 ↓</a>
+    <a href="#manual-chapters">图文 4 大主题完整章节导航 ↓</a>
+    <a href="#manual-screenshots">实机界面截图 ↓</a>
+    <a href="#manual-shortcuts">快捷键速查 ↓</a>
   </div>
 
-  <!-- 2. QUICK-START LEARNING COURSES -->
-  <div id="manual-courses" class="mb-5" style="scroll-margin-top: 84px;">
-    <span class="ms-mh-pill mb-2" style="background: #dcfce7; color: #166534;">QUICK-START LEARNING PATHS</span>
+  <!-- 2. QUICK-START LEARNING COURSES (CLEAN VERTICAL LIST) -->
+  <section id="manual-courses" class="ms-mh-sec">
+    <div class="ms-mh-kicker" style="color: #047857;">QUICK-START LEARNING PATHS</div>
     <h2 class="h4 fw-bold text-dark mb-1">按场景 10 分钟快速上手</h2>
     <p class="small text-secondary mb-3">选择最贴合您日常需求的路线立即开始。</p>
 
-    <div class="row g-3">
+    
+    <div class="ms-mh-course-row">
       
-      <div class="col-md-6">
-        <div class="ms-mh-course" style="background: #f0fdf4; border-color: #bbf7d0;">
-          <div class="d-flex align-items-center gap-2 mb-1">
-            <span style="font-size: 1.25rem;">🐣</span>
-            <h3 class="h6 fw-bold text-dark mb-0">新手 10 分钟入门</h3>
-          </div>
-          <p class="small text-secondary mb-3">完成安装、注册本地文件夹并体验直接编辑。</p>
-          <div class="d-flex flex-wrap gap-2 mt-auto">
-            
-            <a href="/zh/start/getting-started/01-install.html" class="ms-mh-chip-link">1.1 Install →</a>
-            
-            <a href="/zh/start/workspace/01-workspace-explorer.html" class="ms-mh-chip-link">2.1 Workspace →</a>
-            
-            <a href="/zh/start/editing/01-editing-modes.html" class="ms-mh-chip-link">3.1 Editing →</a>
-            
-          </div>
+      <img src="/assets/img/features/course_01_beginner.jpg" alt="新手 10 分钟入门" class="ms-mh-course-thumb" loading="lazy" />
+      
+      <div class="flex-grow-1">
+        <div class="ms-mh-kicker mb-1" style="font-size: 0.68rem;">COURSE 01</div>
+        <h3 class="h6 fw-bold text-dark mb-1">新手 10 分钟入门</h3>
+        <p class="small text-secondary mb-2">完成安装、注册本地文件夹并体验直接编辑。</p>
+        <div class="d-flex flex-wrap gap-y-1">
+          
+          <a href="/zh/start/getting-started/01-install.html" class="ms-mh-inline-step">1.1 Install →</a>
+          
+          <a href="/zh/start/workspace/01-workspace-explorer.html" class="ms-mh-inline-step">2.1 Workspace →</a>
+          
+          <a href="/zh/start/editing/01-editing-modes.html" class="ms-mh-inline-step">3.1 Editing →</a>
+          
         </div>
       </div>
-      
-      <div class="col-md-6">
-        <div class="ms-mh-course" style="background: #eff6ff; border-color: #bfdbfe;">
-          <div class="d-flex align-items-center gap-2 mb-1">
-            <span style="font-size: 1.25rem;">🎓</span>
-            <h3 class="h6 fw-bold text-dark mb-0">讲师与演示者路线</h3>
-          </div>
-          <p class="small text-secondary mb-3">掌握文档与 PDF 批注、16:9 演示与 MP4 录课。</p>
-          <div class="d-flex flex-wrap gap-2 mt-auto">
-            
-            <a href="/zh/start/annotation/01-tools-8types.html" class="ms-mh-chip-link">6.1 8 Ink Tools →</a>
-            
-            <a href="/zh/start/annotation/04-slides-mp4.html" class="ms-mh-chip-link">6.4 Slides &amp; MP4 →</a>
-            
-            <a href="/zh/start/annotation/05-pdf-viewer-ink.html" class="ms-mh-chip-link">6.5 PDF Ink →</a>
-            
-          </div>
-        </div>
-      </div>
-      
-      <div class="col-md-6">
-        <div class="ms-mh-course" style="background: #f5f3ff; border-color: #ddd6fe;">
-          <div class="d-flex align-items-center gap-2 mb-1">
-            <span style="font-size: 1.25rem;">💻</span>
-            <h3 class="h6 fw-bold text-dark mb-0">开发者与效率进阶</h3>
-          </div>
-          <p class="small text-secondary mb-3">玩转命令面板、内置 Git 与 BYOK 本地 Ollama AI。</p>
-          <div class="d-flex flex-wrap gap-2 mt-auto">
-            
-            <a href="/zh/start/productivity/01-command-palette-search.html" class="ms-mh-chip-link">4.1 Palette →</a>
-            
-            <a href="/zh/start/git/01-init-diff-staging.html" class="ms-mh-chip-link">7.1 Visual Git →</a>
-            
-            <a href="/zh/start/ai/01-api-keys-security.html" class="ms-mh-chip-link">8.1 BYOK AI →</a>
-            
-          </div>
-        </div>
-      </div>
-      
-      <div class="col-md-6">
-        <div class="ms-mh-course" style="background: #fffbeb; border-color: #fde68a;">
-          <div class="d-flex align-items-center gap-2 mb-1">
-            <span style="font-size: 1.25rem;">📄</span>
-            <h3 class="h6 fw-bold text-dark mb-0">出版与 7 种离线导出</h3>
-          </div>
-          <p class="small text-secondary mb-3">离线导出 PPTX、DOCX、PDF、HTML 与 GitHub MD。</p>
-          <div class="d-flex flex-wrap gap-2 mt-auto">
-            
-            <a href="/zh/start/export/01-export-formats.html" class="ms-mh-chip-link">5.1 7 Exports →</a>
-            
-            <a href="/zh/start/editing/04-rich-copy-links.html" class="ms-mh-chip-link">3.4 Rich Copy →</a>
-            
-            <a href="/zh/start/productivity/03-settings-shortcuts.html" class="ms-mh-chip-link">4.3 Shortcuts →</a>
-            
-          </div>
-        </div>
-      </div>
-      
     </div>
-  </div>
+    
+    <div class="ms-mh-course-row">
+      
+      <img src="/assets/img/features/course_02_educator.jpg" alt="讲师与演示者路线" class="ms-mh-course-thumb" loading="lazy" />
+      
+      <div class="flex-grow-1">
+        <div class="ms-mh-kicker mb-1" style="font-size: 0.68rem;">COURSE 02</div>
+        <h3 class="h6 fw-bold text-dark mb-1">讲师与演示者路线</h3>
+        <p class="small text-secondary mb-2">掌握文档与 PDF 批注、16:9 演示与 MP4 录课。</p>
+        <div class="d-flex flex-wrap gap-y-1">
+          
+          <a href="/zh/start/annotation/01-tools-8types.html" class="ms-mh-inline-step">6.1 8 Ink Tools →</a>
+          
+          <a href="/zh/start/annotation/04-slides-mp4.html" class="ms-mh-inline-step">6.4 Slides &amp; MP4 →</a>
+          
+          <a href="/zh/start/annotation/05-pdf-viewer-ink.html" class="ms-mh-inline-step">6.5 PDF Ink →</a>
+          
+        </div>
+      </div>
+    </div>
+    
+    <div class="ms-mh-course-row">
+      
+      <img src="/assets/img/features/course_03_developer.jpg" alt="开发者与效率进阶" class="ms-mh-course-thumb" loading="lazy" />
+      
+      <div class="flex-grow-1">
+        <div class="ms-mh-kicker mb-1" style="font-size: 0.68rem;">COURSE 03</div>
+        <h3 class="h6 fw-bold text-dark mb-1">开发者与效率进阶</h3>
+        <p class="small text-secondary mb-2">玩转命令面板、内置 Git 与 BYOK 本地 Ollama AI。</p>
+        <div class="d-flex flex-wrap gap-y-1">
+          
+          <a href="/zh/start/productivity/01-command-palette-search.html" class="ms-mh-inline-step">4.1 Palette →</a>
+          
+          <a href="/zh/start/git/01-init-diff-staging.html" class="ms-mh-inline-step">7.1 Visual Git →</a>
+          
+          <a href="/zh/start/ai/01-api-keys-security.html" class="ms-mh-inline-step">8.1 BYOK AI →</a>
+          
+        </div>
+      </div>
+    </div>
+    
+    <div class="ms-mh-course-row">
+      
+      <img src="/assets/img/features/course_04_publishing.jpg" alt="出版与 7 种离线导出" class="ms-mh-course-thumb" loading="lazy" />
+      
+      <div class="flex-grow-1">
+        <div class="ms-mh-kicker mb-1" style="font-size: 0.68rem;">COURSE 04</div>
+        <h3 class="h6 fw-bold text-dark mb-1">出版与 7 种离线导出</h3>
+        <p class="small text-secondary mb-2">离线导出 PPTX、DOCX、PDF、HTML 与 GitHub MD。</p>
+        <div class="d-flex flex-wrap gap-y-1">
+          
+          <a href="/zh/start/export/01-export-formats.html" class="ms-mh-inline-step">5.1 7 Exports →</a>
+          
+          <a href="/zh/start/editing/04-rich-copy-links.html" class="ms-mh-inline-step">3.4 Rich Copy →</a>
+          
+          <a href="/zh/start/productivity/03-settings-shortcuts.html" class="ms-mh-inline-step">4.3 Shortcuts →</a>
+          
+        </div>
+      </div>
+    </div>
+    
+  </section>
 
-  <!-- 3. ILLUSTRATED 4-TRACK COMPLETE CHAPTER GUIDE -->
-  <div id="manual-chapters" class="mb-5" style="scroll-margin-top: 84px;">
-    <span class="ms-mh-pill mb-2" style="background: #e0e7ff; color: #3730a3;">COMPLETE 8-CHAPTER HANDBOOK</span>
+  <!-- 3. ILLUSTRATED 4-TRACK COMPLETE CHAPTER GUIDE (SPACIOUS SINGLE-COLUMN) -->
+  <section id="manual-chapters" class="ms-mh-sec">
+    <div class="ms-mh-kicker">COMPLETE 8-CHAPTER HANDBOOK</div>
     <h2 class="h4 fw-bold text-dark mb-1">图文 4 大主题完整章节导航</h2>
-    <p class="small text-secondary mb-3">将全部 8 章核心内容清晰归类为四大视觉板块。</p>
+    <p class="small text-secondary mb-2">将全部 8 章核心内容清晰归类为四大视觉板块。</p>
 
-    <div class="row g-4">
-      
-      <div class="col-md-6">
-        <div class="ms-mh-track">
-          <img src="/assets/img/features/manual_01_start.jpg" alt="Getting Started &amp; Workspaces Pro" class="ms-mh-track-thumb" loading="lazy" />
-          <div class="p-3 p-md-4 d-flex flex-column flex-grow-1">
-            <div class="mb-1">
-              <span class="ms-mh-pill" style="background: #dbeafe; color: #1d4ed8;">PART 1–2 · START &amp; WORKSPACE</span>
+    
+    <div class="ms-mh-track-block">
+      <div class="ms-mh-kicker" style="color: #1d4ed8;">PART 1–2 · START &amp; WORKSPACE</div>
+      <h3 class="h5 fw-bold text-dark mb-1">安装 · 界面布局 · 工作区 Pro</h3>
+      <p class="small text-secondary mb-2">覆盖 5 大平台安装、6 大工作台区域、子文件夹管理与跨工作区拖拽移动。</p>
+      <img src="/assets/img/features/manual_01_start.jpg" alt="安装 · 界面布局 · 工作区 Pro" class="ms-mh-track-img" loading="lazy" />
+      <ul class="ms-mh-ch-list">
+        
+        <li>
+          <a href="/zh/start/getting-started/01-install.html" class="ms-mh-ch-link">
+            <div>
+              <span class="fw-semibold" style="font-size: 0.92rem;">1.1 安装与首次启动</span>
+              <span class="small text-secondary ms-1">— App Store · MS Store · Google Play · 独立安装包</span>
             </div>
-            <h3 class="h5 fw-bold text-dark mb-1">Getting Started &amp; Workspaces Pro</h3>
-            <p class="small text-secondary mb-3">5-platform installation, 6-zone workbench layout, multi-tabs &amp; Explorer Pro.</p>
-            <div class="d-flex flex-column gap-1 mt-auto">
-              
-              <a href="/zh/start/getting-started/01-install.html" class="ms-mh-ch-link">
-                <div>
-                  <div class="fw-semibold small">1.1 Install &amp; First Launch (5 OS)</div>
-                  <div class="text-secondary" style="font-size: 0.78rem;">App Store · MS Store · Google Play · Standalone</div>
-                </div>
-                <span class="small fw-bold text-primary flex-shrink-0">→</span>
-              </a>
-              
-              <a href="/zh/start/getting-started/02-layout.html" class="ms-mh-ch-link">
-                <div>
-                  <div class="fw-semibold small">1.2 Menus &amp; 6 Workbench Areas</div>
-                  <div class="text-secondary" style="font-size: 0.78rem;">Mini Rail · Explorer · Outline · Multi-Tab · Status Bar</div>
-                </div>
-                <span class="small fw-bold text-primary flex-shrink-0">→</span>
-              </a>
-              
-              <a href="/zh/start/workspace/01-workspace-explorer.html" class="ms-mh-ch-link">
-                <div>
-                  <div class="fw-semibold small">2.1 Local Folders &amp; File Explorer Pro</div>
-                  <div class="text-secondary" style="font-size: 0.78rem;">Subfolders · Drag-Drop Moves · Sorting · Filtering</div>
-                </div>
-                <span class="small fw-bold text-primary flex-shrink-0">→</span>
-              </a>
-              
-              <a href="/zh/start/workspace/02-multitab-quickopen.html" class="ms-mh-ch-link">
-                <div>
-                  <div class="fw-semibold small">2.2 Multi-Tab, Recent &amp; Quick Open (⌘P)</div>
-                  <div class="text-secondary" style="font-size: 0.78rem;">Instant fuzzy jump &amp; cloud drive sync strategy</div>
-                </div>
-                <span class="small fw-bold text-primary flex-shrink-0">→</span>
-              </a>
-              
+            <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+          </a>
+        </li>
+        
+        <li>
+          <a href="/zh/start/getting-started/02-layout.html" class="ms-mh-ch-link">
+            <div>
+              <span class="fw-semibold" style="font-size: 0.92rem;">1.2 菜单结构与 6 大界面区域</span>
+              <span class="small text-secondary ms-1">— 迷你导航栏 · 资源管理器 · 大纲 · 多标签 · 状态栏</span>
             </div>
-          </div>
-        </div>
-      </div>
-      
-      <div class="col-md-6">
-        <div class="ms-mh-track">
-          <img src="/assets/img/features/manual_02_editing.jpg" alt="Editing, Productivity &amp; 7 Exports" class="ms-mh-track-thumb" loading="lazy" />
-          <div class="p-3 p-md-4 d-flex flex-column flex-grow-1">
-            <div class="mb-1">
-              <span class="ms-mh-pill" style="background: #f3e8ff; color: #7e22ce;">PART 3–5 · EDITING &amp; EXPORT</span>
+            <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+          </a>
+        </li>
+        
+        <li>
+          <a href="/zh/start/workspace/01-workspace-explorer.html" class="ms-mh-ch-link">
+            <div>
+              <span class="fw-semibold" style="font-size: 0.92rem;">2.1 本地工作区与文件浏览器 Pro</span>
+              <span class="small text-secondary ms-1">— 子文件夹创建 · 拖拽移动 · 排序 · 快速筛选</span>
             </div>
-            <h3 class="h5 fw-bold text-dark mb-1">Editing, Productivity &amp; 7 Exports</h3>
-            <p class="small text-secondary mb-3">Direct Preview, Auto-Save, Command Palette &amp; offline PPTX/DOCX/PDF export.</p>
-            <div class="d-flex flex-column gap-1 mt-auto">
-              
-              <a href="/zh/start/editing/01-editing-modes.html" class="ms-mh-ch-link">
-                <div>
-                  <div class="fw-semibold small">3.1 Direct Preview, Code &amp; 1:1 Split Sync</div>
-                  <div class="text-secondary" style="font-size: 0.78rem;">Bidirectional scroll sync &amp; unified Undo</div>
-                </div>
-                <span class="small fw-bold text-primary flex-shrink-0">→</span>
-              </a>
-              
-              <a href="/zh/start/editing/02-save-lock-reload.html" class="ms-mh-ch-link">
-                <div>
-                  <div class="fw-semibold small">3.2 Auto-Save, Edit Lock &amp; Reload (⇧⌘R)</div>
-                  <div class="text-secondary" style="font-size: 0.78rem;">Safe non-overwrite save &amp; ./img/ auto-asset folder</div>
-                </div>
-                <span class="small fw-bold text-primary flex-shrink-0">→</span>
-              </a>
-              
-              <a href="/zh/start/productivity/01-command-palette-search.html" class="ms-mh-ch-link">
-                <div>
-                  <div class="fw-semibold small">4.1 Command Palette (⇧⌘K) &amp; Quick Look</div>
-                  <div class="text-secondary" style="font-size: 0.78rem;">Keyboard-first navigation &amp; Finder Space preview</div>
-                </div>
-                <span class="small fw-bold text-primary flex-shrink-0">→</span>
-              </a>
-              
-              <a href="/zh/start/export/01-export-formats.html" class="ms-mh-ch-link">
-                <div>
-                  <div class="fw-semibold small">5.1 7 Offline Export Formats</div>
-                  <div class="text-secondary" style="font-size: 0.78rem;">PowerPoint .pptx · Word .docx · PDF · HTML · GitHub MD</div>
-                </div>
-                <span class="small fw-bold text-primary flex-shrink-0">→</span>
-              </a>
-              
+            <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+          </a>
+        </li>
+        
+        <li>
+          <a href="/zh/start/workspace/02-multitab-quickopen.html" class="ms-mh-ch-link">
+            <div>
+              <span class="fw-semibold" style="font-size: 0.92rem;">2.2 多标签 · 最近文件 · 快速打开 (⌘P)</span>
+              <span class="small text-secondary ms-1">— 标签切换 · 模糊搜索 · 云盘同步策略</span>
             </div>
-          </div>
-        </div>
-      </div>
-      
-      <div class="col-md-6">
-        <div class="ms-mh-track">
-          <img src="/assets/img/features/manual_03_syntax.jpg" alt="Standard Markdown, Charts &amp; Media" class="ms-mh-track-thumb" loading="lazy" />
-          <div class="p-3 p-md-4 d-flex flex-column flex-grow-1">
-            <div class="mb-1">
-              <span class="ms-mh-pill" style="background: #dcfce7; color: #15803d;">SYNTAX · MARKDOWN &amp; MARKDOWN2</span>
-            </div>
-            <h3 class="h5 fw-bold text-dark mb-1">Standard Markdown, Charts &amp; Media</h3>
-            <p class="small text-secondary mb-3">CommonMark/GFM, 8-color quotes, CSV/Excel tables, 8 SVG charts &amp; :::collapse.</p>
-            <div class="d-flex flex-column gap-1 mt-auto">
-              
-              <a href="/zh/syntax/index.html" class="ms-mh-ch-link">
-                <div>
-                  <div class="fw-semibold small">Open Complete Syntax Hub</div>
-                  <div class="text-secondary" style="font-size: 0.78rem;">Standard GFM + MarkSketch Markdown2 visual guide</div>
-                </div>
-                <span class="small fw-bold text-primary flex-shrink-0">→</span>
-              </a>
-              
-              <a href="/zh/syntax/standard/02-lists-quotes.html" class="ms-mh-ch-link">
-                <div>
-                  <div class="fw-semibold small">1.2 8-Color Blockquotes &amp; Checklists</div>
-                  <div class="text-secondary" style="font-size: 0.78rem;">&gt; [!primary] to &gt; [!danger] colored callout quotes</div>
-                </div>
-                <span class="small fw-bold text-primary flex-shrink-0">→</span>
-              </a>
-              
-              <a href="/zh/syntax/extended/06-mermaid-youtube.html" class="ms-mh-ch-link">
-                <div>
-                  <div class="fw-semibold small">2.6 Mermaid (6 Types) &amp; Unified ![]() Media</div>
-                  <div class="text-secondary" style="font-size: 0.78rem;">Inline YouTube · MP4 video · MP3 audio playback</div>
-                </div>
-                <span class="small fw-bold text-primary flex-shrink-0">→</span>
-              </a>
-              
-              <a href="/zh/syntax/extended/07-charts-collapse.html" class="ms-mh-ch-link">
-                <div>
-                  <div class="fw-semibold small">2.7 8 Offline Vector Charts &amp; :::collapse</div>
-                  <div class="text-secondary" style="font-size: 0.78rem;">Bar/Line/Pie/Radar SVG charts &amp; collapsible blocks</div>
-                </div>
-                <span class="small fw-bold text-primary flex-shrink-0">→</span>
-              </a>
-              
-            </div>
-          </div>
-        </div>
-      </div>
-      
-      <div class="col-md-6">
-        <div class="ms-mh-track">
-          <img src="/assets/img/features/manual_04_special.jpg" alt="Ink, 16:9 Slides, PDF, Git &amp; BYOK AI" class="ms-mh-track-thumb" loading="lazy" />
-          <div class="p-3 p-md-4 d-flex flex-column flex-grow-1">
-            <div class="mb-1">
-              <span class="ms-mh-pill" style="background: #fef3c7; color: #b45309;">PART 6–8 · INK, SLIDES, GIT &amp; AI</span>
-            </div>
-            <h3 class="h5 fw-bold text-dark mb-1">Ink, 16:9 Slides, PDF, Git &amp; BYOK AI</h3>
-            <p class="small text-secondary mb-3">Live Markdown/PDF ink, MP4 recording studio, shared GitHub PAT &amp; local Ollama.</p>
-            <div class="d-flex flex-column gap-1 mt-auto">
-              
-              <a href="/zh/start/annotation/04-slides-mp4.html" class="ms-mh-ch-link">
-                <div>
-                  <div class="fw-semibold small">6.1–6.4 8-Tool Ink, 16:9 Slides &amp; MP4 Studio</div>
-                  <div class="text-secondary" style="font-size: 0.78rem;">.mkink sidecar · Partial re-record · Auto-merge MP4</div>
-                </div>
-                <span class="small fw-bold text-primary flex-shrink-0">→</span>
-              </a>
-              
-              <a href="/zh/start/annotation/05-pdf-viewer-ink.html" class="ms-mh-ch-link">
-                <div>
-                  <div class="fw-semibold small">6.5 Multi-Page PDF Viewer &amp; .pdf.mkink</div>
-                  <div class="text-secondary" style="font-size: 0.78rem;">Read-only PDF safety &amp; width-fit presentation mode</div>
-                </div>
-                <span class="small fw-bold text-primary flex-shrink-0">→</span>
-              </a>
-              
-              <a href="/zh/start/git/03-remote-pat-security.html" class="ms-mh-ch-link">
-                <div>
-                  <div class="fw-semibold small">7.1–7.3 Visual Git &amp; Shared GitHub PAT</div>
-                  <div class="text-secondary" style="font-size: 0.78rem;">Line Diff · Snapshot restore · Browser GitHub launch</div>
-                </div>
-                <span class="small fw-bold text-primary flex-shrink-0">→</span>
-              </a>
-              
-              <a href="/zh/start/ai/02-ai-chat-confirm-diff.html" class="ms-mh-ch-link">
-                <div>
-                  <div class="fw-semibold small">8.1–8.3 BYOK AI, Local Ollama &amp; Dual SVG</div>
-                  <div class="text-secondary" style="font-size: 0.78rem;">5 expert roles · Confirm Diff · Zero AI markup</div>
-                </div>
-                <span class="small fw-bold text-primary flex-shrink-0">→</span>
-              </a>
-              
-            </div>
-          </div>
-        </div>
-      </div>
-      
+            <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+          </a>
+        </li>
+        
+      </ul>
     </div>
-  </div>
+    
+    <div class="ms-mh-track-block">
+      <div class="ms-mh-kicker" style="color: #7e22ce;">PART 3–5 · EDITING &amp; EXPORT</div>
+      <h3 class="h5 fw-bold text-dark mb-1">编辑进阶 · 效率工具 · 7 种离线导出</h3>
+      <p class="small text-secondary mb-2">掌握预览直接编辑、自动保存防覆盖、命令面板与 PPTX/DOCX/PDF 离线导出。</p>
+      <img src="/assets/img/features/manual_02_editing.jpg" alt="编辑进阶 · 效率工具 · 7 种离线导出" class="ms-mh-track-img" loading="lazy" />
+      <ul class="ms-mh-ch-list">
+        
+        <li>
+          <a href="/zh/start/editing/01-editing-modes.html" class="ms-mh-ch-link">
+            <div>
+              <span class="fw-semibold" style="font-size: 0.92rem;">3.1 预览直接编辑 · 代码 · 1:1 分屏</span>
+              <span class="small text-secondary ms-1">— 双向滚动同步与统一撤销</span>
+            </div>
+            <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+          </a>
+        </li>
+        
+        <li>
+          <a href="/zh/start/editing/02-save-lock-reload.html" class="ms-mh-ch-link">
+            <div>
+              <span class="fw-semibold" style="font-size: 0.92rem;">3.2 自动保存 · 编辑锁定 · 重载 (⇧⌘R)</span>
+              <span class="small text-secondary ms-1">— 防覆盖自动编号保存与 ./img/ 自动归档</span>
+            </div>
+            <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+          </a>
+        </li>
+        
+        <li>
+          <a href="/zh/start/productivity/01-command-palette-search.html" class="ms-mh-ch-link">
+            <div>
+              <span class="fw-semibold" style="font-size: 0.92rem;">4.1 命令面板 (⇧⌘K) 与 Quick Look</span>
+              <span class="small text-secondary ms-1">— 全键盘流操作 · Finder 空格键瞬间预览</span>
+            </div>
+            <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+          </a>
+        </li>
+        
+        <li>
+          <a href="/zh/start/export/01-export-formats.html" class="ms-mh-ch-link">
+            <div>
+              <span class="fw-semibold" style="font-size: 0.92rem;">5.1 7 种离线导出 (PPTX · DOCX · PDF)</span>
+              <span class="small text-secondary ms-1">— 原生 PowerPoint · Word · 幻灯片 PDF · 独立 HTML</span>
+            </div>
+            <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+          </a>
+        </li>
+        
+      </ul>
+    </div>
+    
+    <div class="ms-mh-track-block">
+      <div class="ms-mh-kicker" style="color: #15803d;">SYNTAX · MARKDOWN &amp; MARKDOWN2</div>
+      <h3 class="h5 fw-bold text-dark mb-1">标准 Markdown · 扩展语法 · 图表与媒体</h3>
+      <p class="small text-secondary mb-2">系统学习标准 GFM、8 色引用块、Excel/CSV 表格、8 种矢量图表与统一音视频。</p>
+      <img src="/assets/img/features/manual_03_syntax.jpg" alt="标准 Markdown · 扩展语法 · 图表与媒体" class="ms-mh-track-img" loading="lazy" />
+      <ul class="ms-mh-ch-list">
+        
+        <li>
+          <a href="/zh/syntax/index.html" class="ms-mh-ch-link">
+            <div>
+              <span class="fw-semibold" style="font-size: 0.92rem;">打开完整语法指南首页</span>
+              <span class="small text-secondary ms-1">— 标准 GFM 与 MarkSketch Markdown2 对比总览</span>
+            </div>
+            <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+          </a>
+        </li>
+        
+        <li>
+          <a href="/zh/syntax/standard/02-lists-quotes.html" class="ms-mh-ch-link">
+            <div>
+              <span class="fw-semibold" style="font-size: 0.92rem;">1.2 8 色多色引用块与任务清单</span>
+              <span class="small text-secondary ms-1">— &gt; [!primary] 至 &gt; [!danger] 混合彩色引用</span>
+            </div>
+            <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+          </a>
+        </li>
+        
+        <li>
+          <a href="/zh/syntax/extended/06-mermaid-youtube.html" class="ms-mh-ch-link">
+            <div>
+              <span class="fw-semibold" style="font-size: 0.92rem;">2.6 6 种 Mermaid 与统一 ![]() 媒体</span>
+              <span class="small text-secondary ms-1">— YouTube · MP4 视频 · MP3 音频原生内联播放</span>
+            </div>
+            <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+          </a>
+        </li>
+        
+        <li>
+          <a href="/zh/syntax/extended/07-charts-collapse.html" class="ms-mh-ch-link">
+            <div>
+              <span class="fw-semibold" style="font-size: 0.92rem;">2.7 8 种离线矢量图表与折叠块</span>
+              <span class="small text-secondary ms-1">— 柱状/折线/饼图/雷达 SVG 图表与 :::collapse</span>
+            </div>
+            <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+          </a>
+        </li>
+        
+      </ul>
+    </div>
+    
+    <div class="ms-mh-track-block">
+      <div class="ms-mh-kicker" style="color: #b45309;">PART 6–8 · INK, SLIDES, GIT &amp; AI</div>
+      <h3 class="h5 fw-bold text-dark mb-1">批注 · 16:9 演示 · PDF · 内置 Git · BYOK AI</h3>
+      <p class="small text-secondary mb-2">一站掌握文档与 PDF 批注、逐页 MP4 录课、全局 GitHub PAT 与本地 Ollama AI。</p>
+      <img src="/assets/img/features/manual_04_special.jpg" alt="批注 · 16:9 演示 · PDF · 内置 Git · BYOK AI" class="ms-mh-track-img" loading="lazy" />
+      <ul class="ms-mh-ch-list">
+        
+        <li>
+          <a href="/zh/start/annotation/04-slides-mp4.html" class="ms-mh-ch-link">
+            <div>
+              <span class="fw-semibold" style="font-size: 0.92rem;">6.1–6.4 8 种批注 · 16:9 演示与 MP4 录课</span>
+              <span class="small text-secondary ms-1">— .mkink 无损旁车 · 单页重录 · 一键合并 MP4</span>
+            </div>
+            <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+          </a>
+        </li>
+        
+        <li>
+          <a href="/zh/start/annotation/05-pdf-viewer-ink.html" class="ms-mh-ch-link">
+            <div>
+              <span class="fw-semibold" style="font-size: 0.92rem;">6.5 PDF 阅读与 .pdf.mkink 多页批注</span>
+              <span class="small text-secondary ms-1">— 原文件只读保护 · 宽度自适应滚动演示</span>
+            </div>
+            <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+          </a>
+        </li>
+        
+        <li>
+          <a href="/zh/start/git/03-remote-pat-security.html" class="ms-mh-ch-link">
+            <div>
+              <span class="fw-semibold" style="font-size: 0.92rem;">7.1–7.3 内置 Git 与全局 GitHub PAT</span>
+              <span class="small text-secondary ms-1">— 行级 Diff · 快照一键恢复 · 外部浏览器直达 GitHub</span>
+            </div>
+            <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+          </a>
+        </li>
+        
+        <li>
+          <a href="/zh/start/ai/02-ai-chat-confirm-diff.html" class="ms-mh-ch-link">
+            <div>
+              <span class="fw-semibold" style="font-size: 0.92rem;">8.1–8.3 BYOK AI · 本地 Ollama 与双引擎 SVG</span>
+              <span class="small text-secondary ms-1">— 5 种专家角色 · Confirm Diff · 零加价</span>
+            </div>
+            <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+          </a>
+        </li>
+        
+      </ul>
+    </div>
+    
+  </section>
 
-  <!-- 4. REAL APP SCREENSHOTS VISUAL WALKTHROUGH -->
-  <div id="manual-screenshots" class="mb-5" style="scroll-margin-top: 84px;">
-    <span class="ms-mh-pill mb-2" style="background: #ffe4e6; color: #be123c;">REAL APP SCREENSHOT GALLERY</span>
+  <!-- 4. REAL APP SCREENSHOTS WALKTHROUGH (FULL-WIDTH READABLE FIGURES) -->
+  <section id="manual-screenshots" class="ms-mh-sec">
+    <div class="ms-mh-kicker" style="color: #be123c;">REAL APP SCREENSHOT GALLERY</div>
     <h2 class="h4 fw-bold text-dark mb-1">实机界面截图抢先看</h2>
-    <p class="small text-secondary mb-3">直观查看各功能界面及对应快捷键。</p>
+    <p class="small text-secondary mb-4">直观查看各功能界面及对应快捷键。</p>
 
-    <div class="row g-3 g-md-4">
+    
+    <figure class="ms-mh-shot-figure">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <h3 class="h6 fw-bold text-dark mb-0">1. 6 大工作台与所见即所得预览编辑</h3>
+        <span class="ms-mh-key">⌥⌘1 / Ctrl+Alt+1</span>
+      </div>
+      <img src="/assets/img/screenshots/zh/main-preview.png" alt="6 大工作台与所见即所得预览编辑" class="ms-mh-shot-img" loading="lazy" />
+      <figcaption class="d-flex flex-wrap align-items-center justify-content-between gap-2 small text-secondary">
+        <span>左侧文件树与大纲、中间实时预览编辑、顶部带悬停提示的格式工具栏一览无余。</span>
+        <a href="/zh/start/getting-started/02-layout.html" class="fw-semibold text-primary text-decoration-none text-nowrap">阅读章节 →</a>
+      </figcaption>
+    </figure>
+    
+    <figure class="ms-mh-shot-figure">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <h3 class="h6 fw-bold text-dark mb-0">2. 代码 ↔ 预览 1:1 双向分屏同步</h3>
+        <span class="ms-mh-key">⌥⌘3 / Ctrl+Alt+3</span>
+      </div>
+      <img src="/assets/img/screenshots/zh/split-sync.png" alt="代码 ↔ 预览 1:1 双向分屏同步" class="ms-mh-shot-img" loading="lazy" />
+      <figcaption class="d-flex flex-wrap align-items-center justify-content-between gap-2 small text-secondary">
+        <span>左侧编写纯文本 Markdown，右侧实时呈现出版级排版并保持逐行同步。</span>
+        <a href="/zh/start/editing/01-editing-modes.html" class="fw-semibold text-primary text-decoration-none text-nowrap">阅读章节 →</a>
+      </figcaption>
+    </figure>
+    
+    <figure class="ms-mh-shot-figure">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <h3 class="h6 fw-bold text-dark mb-0">3. 文档 8 种矢量实时批注 (.mkink)</h3>
+        <span class="ms-mh-key">⌥⌘D / Ctrl+D</span>
+      </div>
+      <img src="/assets/img/screenshots/zh/annotation-ink.png" alt="文档 8 种矢量实时批注 (.mkink)" class="ms-mh-shot-img" loading="lazy" />
+      <figcaption class="d-flex flex-wrap align-items-center justify-content-between gap-2 small text-secondary">
+        <span>随滚动锚定的 8 种矢量工具与防误触支持，完全不污染原始 .md 文件。</span>
+        <a href="/zh/start/annotation/01-tools-8types.html" class="fw-semibold text-primary text-decoration-none text-nowrap">阅读章节 →</a>
+      </figcaption>
+    </figure>
+    
+    <figure class="ms-mh-shot-figure">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <h3 class="h6 fw-bold text-dark mb-0">4. 一键 16:9 幻灯片演示与 MP4 录课</h3>
+        <span class="ms-mh-key">⌥⌘P / R / M</span>
+      </div>
+      <img src="/assets/img/screenshots/zh/slide-presentation.png" alt="一键 16:9 幻灯片演示与 MP4 录课" class="ms-mh-shot-img" loading="lazy" />
+      <figcaption class="d-flex flex-wrap align-items-center justify-content-between gap-2 small text-secondary">
+        <span>仅用 --- 分隔即可进入 16:9 演示，支持激光笔、实时批注、PPTX 导出与录课。</span>
+        <a href="/zh/start/annotation/04-slides-mp4.html" class="fw-semibold text-primary text-decoration-none text-nowrap">阅读章节 →</a>
+      </figcaption>
+    </figure>
+    
+    <figure class="ms-mh-shot-figure">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <h3 class="h6 fw-bold text-dark mb-0">5. 命令面板与极速文件跳转</h3>
+        <span class="ms-mh-key">⇧⌘K / ⌘P</span>
+      </div>
+      <img src="/assets/img/screenshots/zh/command-palette.png" alt="命令面板与极速文件跳转" class="ms-mh-shot-img" loading="lazy" />
+      <figcaption class="d-flex flex-wrap align-items-center justify-content-between gap-2 small text-secondary">
+        <span>无需触碰鼠标，键盘数击即可在 0.1 秒内执行命令、打开文件或跳转标题。</span>
+        <a href="/zh/start/productivity/01-command-palette-search.html" class="fw-semibold text-primary text-decoration-none text-nowrap">阅读章节 →</a>
+      </figcaption>
+    </figure>
+    
+    <figure class="ms-mh-shot-figure">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <h3 class="h6 fw-bold text-dark mb-0">6. 6 选项卡设置中心 (全局 GitHub · 8 种语言)</h3>
+        <span class="ms-mh-key">⌘, / ⚙️</span>
+      </div>
+      <img src="/assets/img/screenshots/zh/settings-sheet.png" alt="6 选项卡设置中心 (全局 GitHub · 8 种语言)" class="ms-mh-shot-img" loading="lazy" />
+      <figcaption class="d-flex flex-wrap align-items-center justify-content-between gap-2 small text-secondary">
+        <span>支持 8 国语言实时切换、4 套主题、全局加密 GitHub PAT、BYOK AI 与更新提醒。</span>
+        <a href="/zh/start/productivity/03-settings-shortcuts.html" class="fw-semibold text-primary text-decoration-none text-nowrap">阅读章节 →</a>
+      </figcaption>
+    </figure>
+    
+  </section>
+
+  <!-- 5. VISUAL KEYBOARD SHORTCUT CHEAT-SHEET (CLEAN EDITORIAL LIST) -->
+  <section id="manual-shortcuts" class="ms-mh-sec">
+    <div class="ms-mh-kicker" style="color: #b45309;">VISUAL SHORTCUT CHEAT-SHEET</div>
+    <h2 class="h4 fw-bold text-dark mb-1">高频键盘快捷键速查表</h2>
+    <p class="small text-secondary mb-3">掌握 macOS (⌘) 与 Windows (Ctrl) 核心组合键，写作与演示效率倍增。</p>
+
+    <img src="/assets/img/features/manual_shortcuts_hero.jpg" alt="高频键盘快捷键速查表" class="ms-mh-track-img mb-4" loading="lazy" />
+
+    
+    <div class="ms-mh-kbd-group">
+      <h3 class="h6 fw-bold text-dark mb-2">01 · 文件 · 标签页 · 快速导航</h3>
       
-      <div class="col-md-6">
-        <div class="ms-mh-shot-card">
-          <img src="/assets/img/screenshots/zh/main-preview.png" alt="6-Zone Workbench &amp; Direct Preview" class="ms-mh-shot-img" loading="lazy" />
-          <div class="p-3 d-flex flex-column flex-grow-1">
-            <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">6-Zone Workbench &amp; Direct Preview</h3>
-              <span class="ms-mh-key">⌥⌘1 / Ctrl+Alt+1</span>
-            </div>
-            <p class="small text-secondary mb-2 flex-grow-1">File Explorer, live Outline, WYSIWYG Preview, and formatting toolbar with hover tooltips.</p>
-            <a href="/zh/start/getting-started/02-layout.html" class="small fw-semibold text-decoration-none">阅读章节 →</a>
-          </div>
-        </div>
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">新建标签 / 关闭标签</span>
+        <span class="ms-mh-key">⌘T · ⌘W / Ctrl+T · W</span>
       </div>
       
-      <div class="col-md-6">
-        <div class="ms-mh-shot-card">
-          <img src="/assets/img/screenshots/zh/split-sync.png" alt="1:1 Split Sync (Code ↔ Preview)" class="ms-mh-shot-img" loading="lazy" />
-          <div class="p-3 d-flex flex-column flex-grow-1">
-            <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">1:1 Split Sync (Code ↔ Preview)</h3>
-              <span class="ms-mh-key">⌥⌘3 / Ctrl+Alt+3</span>
-            </div>
-            <p class="small text-secondary mb-2 flex-grow-1">Edit raw Markdown on the left and watch real-time synchronized rendering on the right.</p>
-            <a href="/zh/start/editing/01-editing-modes.html" class="small fw-semibold text-decoration-none">阅读章节 →</a>
-          </div>
-        </div>
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">左右切换打开的标签页</span>
+        <span class="ms-mh-key">⌘←·→ / Ctrl+←·→</span>
       </div>
       
-      <div class="col-md-6">
-        <div class="ms-mh-shot-card">
-          <img src="/assets/img/screenshots/zh/annotation-ink.png" alt="8-Tool Live Vector Ink (.mkink)" class="ms-mh-shot-img" loading="lazy" />
-          <div class="p-3 d-flex flex-column flex-grow-1">
-            <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">8-Tool Live Vector Ink (.mkink)</h3>
-              <span class="ms-mh-key">⌥⌘D / Ctrl+D</span>
-            </div>
-            <p class="small text-secondary mb-2 flex-grow-1">Scroll-anchored vector strokes with stylus palm rejection stored safely beside your .md.</p>
-            <a href="/zh/start/annotation/01-tools-8types.html" class="small fw-semibold text-decoration-none">阅读章节 →</a>
-          </div>
-        </div>
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">模糊快速打开文件</span>
+        <span class="ms-mh-key">⌘P</span>
       </div>
       
-      <div class="col-md-6">
-        <div class="ms-mh-shot-card">
-          <img src="/assets/img/screenshots/zh/slide-presentation.png" alt="One-Click 16:9 Slides &amp; MP4 Studio" class="ms-mh-shot-img" loading="lazy" />
-          <div class="p-3 d-flex flex-column flex-grow-1">
-            <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">One-Click 16:9 Slides &amp; MP4 Studio</h3>
-              <span class="ms-mh-key">⌥⌘P / R / M</span>
-            </div>
-            <p class="small text-secondary mb-2 flex-grow-1">Present directly from --- breaks with laser pointer, live ink, PPTX export, and MP4 recording.</p>
-            <a href="/zh/start/annotation/04-slides-mp4.html" class="small fw-semibold text-decoration-none">阅读章节 →</a>
-          </div>
-        </div>
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">命令面板 / 全局搜索</span>
+        <span class="ms-mh-key">⇧⌘K / ⇧⌘F</span>
       </div>
       
-      <div class="col-md-6">
-        <div class="ms-mh-shot-card">
-          <img src="/assets/img/screenshots/zh/command-palette.png" alt="Command Palette &amp; Quick Open" class="ms-mh-shot-img" loading="lazy" />
-          <div class="p-3 d-flex flex-column flex-grow-1">
-            <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">Command Palette &amp; Quick Open</h3>
-              <span class="ms-mh-key">⇧⌘K / ⌘P</span>
-            </div>
-            <p class="small text-secondary mb-2 flex-grow-1">Execute any action or jump to any file/heading in 0.1s without touching the mouse.</p>
-            <a href="/zh/start/productivity/01-command-palette-search.html" class="small fw-semibold text-decoration-none">阅读章节 →</a>
-          </div>
-        </div>
-      </div>
-      
-      <div class="col-md-6">
-        <div class="ms-mh-shot-card">
-          <img src="/assets/img/screenshots/zh/settings-sheet.png" alt="6-Tab Settings (GitHub PAT · 8 Languages)" class="ms-mh-shot-img" loading="lazy" />
-          <div class="p-3 d-flex flex-column flex-grow-1">
-            <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">6-Tab Settings (GitHub PAT · 8 Languages)</h3>
-              <span class="ms-mh-key">⌘, / ⚙️</span>
-            </div>
-            <p class="small text-secondary mb-2 flex-grow-1">Instant 8-language switching, 4 themes, shared GitHub PAT vault, BYOK AI, and auto-update alerts.</p>
-            <a href="/zh/start/productivity/03-settings-shortcuts.html" class="small fw-semibold text-decoration-none">阅读章节 →</a>
-          </div>
-        </div>
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">保存 / 从磁盘重新加载</span>
+        <span class="ms-mh-key">⌘S · ⇧⌘R / Ctrl+S</span>
       </div>
       
     </div>
-  </div>
-
-  <!-- 5. VISUAL KEYBOARD SHORTCUT CHEAT-SHEET -->
-  <div id="manual-shortcuts" class="mb-4" style="scroll-margin-top: 84px;">
-    <div class="rounded-4 overflow-hidden border bg-white shadow-sm mb-3">
-      <div class="row g-0 align-items-center">
-        <div class="col-lg-5">
-          <img src="/assets/img/features/manual_shortcuts_hero.jpg" alt="高频键盘快捷键速查表" class="w-100 h-100" style="object-fit: cover; min-height: 200px; display: block;" loading="lazy" />
-        </div>
-        <div class="col-lg-7 p-4">
-          <span class="ms-mh-pill mb-2" style="background: #fef3c7; color: #92400e;">VISUAL SHORTCUT CHEAT-SHEET</span>
-          <h2 class="h4 fw-bold text-dark mb-2">高频键盘快捷键速查表</h2>
-          <p class="small text-secondary mb-3">掌握 macOS (⌘) 与 Windows (Ctrl) 核心组合键，写作与演示效率倍增。</p>
-          <a href="/zh/start/productivity/03-settings-shortcuts.html" class="btn btn-dark btn-sm rounded-pill px-3 py-2 fw-semibold">查看完整快捷键与设置手册 →</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="row g-3">
+    
+    <div class="ms-mh-kbd-group">
+      <h3 class="h6 fw-bold text-dark mb-2">02 · 排版格式 · 智能剪贴板</h3>
       
-      <div class="col-md-6">
-        <div class="ms-mh-kbd-card">
-          <div class="fw-bold text-dark small mb-2">📁 Files, Tabs &amp; Navigation</div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">New Tab / Close Tab</span>
-            <span class="ms-mh-key">⌘T · ⌘W / Ctrl+T · W</span>
-          </div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Switch Open Tabs</span>
-            <span class="ms-mh-key">⌘←·→ / Ctrl+←·→</span>
-          </div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Quick Open (Fuzzy)</span>
-            <span class="ms-mh-key">⌘P</span>
-          </div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Command Palette / Search</span>
-            <span class="ms-mh-key">⇧⌘K / ⇧⌘F</span>
-          </div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Save / Reload from Disk</span>
-            <span class="ms-mh-key">⌘S · ⇧⌘R / Ctrl+S</span>
-          </div>
-          
-        </div>
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">粗体 / 斜体 / 行内代码</span>
+        <span class="ms-mh-key">⌘B · ⌘I · ⌘E / Ctrl+B·I·E</span>
       </div>
       
-      <div class="col-md-6">
-        <div class="ms-mh-kbd-card">
-          <div class="fw-bold text-dark small mb-2">✍️ Formatting &amp; Smart Clipboard</div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Bold / Italic / Inline Code</span>
-            <span class="ms-mh-key">⌘B · ⌘I · ⌘E / Ctrl+B·I·E</span>
-          </div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Headings H1–H6</span>
-            <span class="ms-mh-key">⌘1~6 / Ctrl+1~6</span>
-          </div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Insert Link / Image</span>
-            <span class="ms-mh-key">⌘K · ⇧⌘I / Ctrl+K</span>
-          </div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Rich Copy / Smart Paste</span>
-            <span class="ms-mh-key">⌥⌘C / ⇧⌥⌘V</span>
-          </div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Toggle Preview ↔ Code</span>
-            <span class="ms-mh-key">⌘/ / Ctrl+/</span>
-          </div>
-          
-        </div>
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">1~6 级标题 (# ~ ######)</span>
+        <span class="ms-mh-key">⌘1~6 / Ctrl+1~6</span>
       </div>
       
-      <div class="col-md-6">
-        <div class="ms-mh-kbd-card">
-          <div class="fw-bold text-dark small mb-2">🧭 View, Panels &amp; Settings</div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Preview · Code · 1:1 Split</span>
-            <span class="ms-mh-key">⌥⌘1·2·3 / Ctrl+Alt+1·2·3</span>
-          </div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Explorer · Outline · Git · Recent</span>
-            <span class="ms-mh-key">⌃⌘1·2·3·4 / Ctrl+Shift+1·2·3</span>
-          </div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Toggle BYOK AI Panel</span>
-            <span class="ms-mh-key">⌥⌘A / Ctrl+Shift+A</span>
-          </div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Edit Lock / Focus / Typewriter</span>
-            <span class="ms-mh-key">Ctrl+L · ⌥⌘F · ⇧⌘T</span>
-          </div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Open Settings (6 Tabs)</span>
-            <span class="ms-mh-key">⌘, / ⚙️</span>
-          </div>
-          
-        </div>
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">插入链接 / 插入图片</span>
+        <span class="ms-mh-key">⌘K · ⇧⌘I / Ctrl+K</span>
       </div>
       
-      <div class="col-md-6">
-        <div class="ms-mh-kbd-card">
-          <div class="fw-bold text-dark small mb-2">🎨 Ink, 16:9 Slides, MP4 &amp; Export</div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Live Ink / Toggle Ink Layer</span>
-            <span class="ms-mh-key">⌥⌘D · ⌥⌘H / Ctrl+D</span>
-          </div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Launch 16:9 Presentation</span>
-            <span class="ms-mh-key">⌥⌘P / Ctrl+Alt+P</span>
-          </div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Record Slide / MP4 Studio</span>
-            <span class="ms-mh-key">R / M</span>
-          </div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Laser · Pen · Highlighter · Eraser</span>
-            <span class="ms-mh-key">L · P · H · E</span>
-          </div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Merged MD / GitHub MD / PDF</span>
-            <span class="ms-mh-key">⇧⌘M · ⇧⌘E · ⇧⌘P</span>
-          </div>
-          
-        </div>
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">带格式复制 / 智能粘贴</span>
+        <span class="ms-mh-key">⌥⌘C / ⇧⌥⌘V</span>
+      </div>
+      
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">预览 ↔ 代码快速切换</span>
+        <span class="ms-mh-key">⌘/ / Ctrl+/</span>
       </div>
       
     </div>
-  </div>
+    
+    <div class="ms-mh-kbd-group">
+      <h3 class="h6 fw-bold text-dark mb-2">03 · 视图 · 侧边栏 · 锁定与设置</h3>
+      
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">预览 · 代码 · 1:1 分屏</span>
+        <span class="ms-mh-key">⌥⌘1·2·3 / Ctrl+Alt+1·2·3</span>
+      </div>
+      
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">文件 · 大纲 · Git · 最近记录</span>
+        <span class="ms-mh-key">⌃⌘1·2·3·4 / Ctrl+Shift+1·2·3</span>
+      </div>
+      
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">切换 BYOK AI 助手面板</span>
+        <span class="ms-mh-key">⌥⌘A / Ctrl+Shift+A</span>
+      </div>
+      
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">编辑锁定 / 专注 / 打字机</span>
+        <span class="ms-mh-key">Ctrl+L · ⌥⌘F · ⇧⌘T</span>
+      </div>
+      
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">打开设置中心 (6 选项卡)</span>
+        <span class="ms-mh-key">⌘, / ⚙️</span>
+      </div>
+      
+    </div>
+    
+    <div class="ms-mh-kbd-group">
+      <h3 class="h6 fw-bold text-dark mb-2">04 · 批注 · 16:9 演示 · MP4 · 导出</h3>
+      
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">实时批注 / 隐藏批注层</span>
+        <span class="ms-mh-key">⌥⌘D · ⌥⌘H / Ctrl+D</span>
+      </div>
+      
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">启动 16:9 幻灯片演示</span>
+        <span class="ms-mh-key">⌥⌘P / Ctrl+Alt+P</span>
+      </div>
+      
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">录制当前页 / 合并 MP4</span>
+        <span class="ms-mh-key">R / M</span>
+      </div>
+      
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">激光笔 · 画笔 · 荧光笔 · 橡皮</span>
+        <span class="ms-mh-key">L · P · H · E</span>
+      </div>
+      
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">合并 MD / GitHub MD / PDF</span>
+        <span class="ms-mh-key">⇧⌘M · ⇧⌘E · ⇧⌘P</span>
+      </div>
+      
+    </div>
+    
+
+    <div class="mt-4">
+      <a href="/zh/start/productivity/03-settings-shortcuts.html" class="fw-semibold text-primary text-decoration-none">查看完整快捷键与设置手册 →</a>
+    </div>
+  </section>
 </div>
 
 

@@ -62,9 +62,9 @@
   </script>
 
   <!-- Begin Jekyll SEO tag v2.9.0 -->
-<title>① 标准 Markdown 语法 | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
+<title>标准语法（CommonMark / GFM）概览与支持详情 | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
 <meta name="generator" content="Jekyll v4.4.1" />
-<meta property="og:title" content="① 标准 Markdown 语法" />
+<meta property="og:title" content="标准语法（CommonMark / GFM）概览与支持详情" />
 <meta name="author" content="JinyDev" />
 <meta property="og:locale" content="en" />
 <meta name="description" content="Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android." />
@@ -76,9 +76,9 @@
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://mark.jiny.app/assets/img/marksketch_logo.png" />
-<meta name="twitter:title" content="① 标准 Markdown 语法" />
+<meta name="twitter:title" content="标准语法（CommonMark / GFM）概览与支持详情" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"① 标准 Markdown 语法","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/zh/syntax/standard/"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"标准语法（CommonMark / GFM）概览与支持详情","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/zh/syntax/standard/"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -722,6 +722,126 @@
 
 
 
+<style>
+  /* Clean Box-Free Editorial Typography for Manual & Syntax Subpages */
+  .bd-content {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    color: #1e293b;
+  }
+  .ms-doc-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4f46e5;
+  }
+  .ms-doc-ver {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+  }
+  .ms-doc-banner-img {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    max-height: 248px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #eef2f6;
+  }
+  .ms-doc-key {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.16rem 0.48rem;
+    border-radius: 5px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+  .bd-content > h1:first-of-type {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    margin-top: 0.25rem;
+    margin-bottom: 1.15rem;
+  }
+  .bd-content > h2 {
+    font-size: 1.32rem;
+    font-weight: 750;
+    color: #0f172a;
+    margin-top: 2.35rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid #eef2f6;
+    letter-spacing: -0.015em;
+  }
+  .bd-content > h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 1.65rem;
+    margin-bottom: 0.6rem;
+  }
+  .bd-content > p,
+  .bd-content > ul li,
+  .bd-content > ol li {
+    line-height: 1.74;
+    color: #334155;
+  }
+  .bd-content blockquote {
+    border-left: 3px solid #6366f1;
+    background: #f8fafc;
+    padding: 0.85rem 1.15rem;
+    margin: 1.35rem 0;
+    border-radius: 0 10px 10px 0;
+    color: #334155;
+    font-size: 0.93rem;
+  }
+  .bd-content blockquote p:last-child { margin-bottom: 0; }
+  .bd-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-size: 0.9rem;
+  }
+  .bd-content table th {
+    text-align: left;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f8fafc;
+    padding: 0.68rem 0.85rem;
+    border-bottom: 1.5px solid #cbd5e1;
+  }
+  .bd-content table td {
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid #eef2f6;
+    color: #334155;
+    vertical-align: top;
+  }
+  .bd-content hr {
+    border: 0;
+    border-top: 1px solid #eef2f6;
+    margin: 2rem 0;
+    opacity: 1;
+  }
+  .bd-content pre {
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+  }
+  .bd-content code:not(pre code) {
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 0.12rem 0.38rem;
+    border-radius: 5px;
+    font-size: 0.86em;
+  }
+</style>
+
 <div class="container bd-gutter mt-3 my-md-4 bd-layout">
   <aside class="bd-sidebar scrollBar">
     <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="bdSidebar"
@@ -753,6 +873,33 @@
 
 
 
+<style>
+  #bd-docs-nav .bd-links-btn {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    text-align: left;
+  }
+  #bd-docs-nav .bd-links-btn-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  #bd-docs-nav .bd-links-btn svg {
+    flex-shrink: 0;
+  }
+  #bd-docs-nav a.bd-links-link {
+    display: block !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+</style>
+
 <nav class="bd-links w-100" id="bd-docs-nav" aria-label="Docs navigation">
   <ul class="bd-links-nav list-unstyled mb-0 pb-3 pb-md-2 pe-lg-2">
     <li class="bd-links-group py-2">
@@ -764,6 +911,7 @@
         <li>
           
             <a href="/zh/syntax/"
+              title="语法指南首页"
               class="bd-links-link d-inline-block rounded ">
               语法指南首页
             </a>
@@ -777,8 +925,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-2"
-              aria-expanded="true">
-              ① 标准 Markdown 语法
+              aria-expanded="true"
+              title="① 标准语法 (GFM)">
+              <span class="bd-links-btn-label">① 标准语法 (GFM)</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -790,36 +939,41 @@
                 
                 <li>
                   <a href="/zh/syntax/standard/"
+                    title="标准语法概览"
                     class="bd-links-link d-inline-block rounded active">
-                    概述与兼容性
+                    标准语法概览
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/syntax/standard/01-headings-emphasis.html"
+                    title="1.1 标题与强调"
                     class="bd-links-link d-inline-block rounded ">
-                    1.1 标题、段落与强调
+                    1.1 标题与强调
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/syntax/standard/02-lists-quotes.html"
+                    title="1.2 列表与彩色引用"
                     class="bd-links-link d-inline-block rounded ">
-                    1.2 列表、任务清单与引用
+                    1.2 列表与彩色引用
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/syntax/standard/03-links-images-tables.html"
+                    title="1.3 链接与表格"
                     class="bd-links-link d-inline-block rounded ">
-                    1.3 链接、图片与表格
+                    1.3 链接与表格
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/syntax/standard/04-code-html.html"
+                    title="1.4 代码块与 HTML"
                     class="bd-links-link d-inline-block rounded ">
-                    1.4 代码块与原生 HTML
+                    1.4 代码块与 HTML
                   </a>
                 </li>
                 
@@ -835,8 +989,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-3"
-              aria-expanded="false">
-              ② 扩展 Markdown2 语法
+              aria-expanded="false"
+              title="② 扩展 (Markdown2)">
+              <span class="bd-links-btn-label">② 扩展 (Markdown2)</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -848,57 +1003,65 @@
                 
                 <li>
                   <a href="/zh/syntax/extended/"
+                    title="扩展语法概览"
                     class="bd-links-link d-inline-block rounded ">
-                    Markdown2 概述
+                    扩展语法概览
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/syntax/extended/01-image-layout.html"
+                    title="2.1 图片尺寸与说明"
                     class="bd-links-link d-inline-block rounded ">
-                    2.1 图片尺寸、对齐与图注
+                    2.1 图片尺寸与说明
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/syntax/extended/02-columns.html"
+                    title="2.2 多栏 (:::columns)"
                     class="bd-links-link d-inline-block rounded ">
-                    2.2 多栏布局（:::columns）
+                    2.2 多栏 (:::columns)
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/syntax/extended/03-callouts.html"
+                    title="2.3 提示框(兼容)"
                     class="bd-links-link d-inline-block rounded ">
-                    2.3 强调框（:::callout）
+                    2.3 提示框(兼容)
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/syntax/extended/04-includes.html"
+                    title="2.4 文档拆分合并"
                     class="bd-links-link d-inline-block rounded ">
-                    2.4 章节拆分与内联合稿
+                    2.4 文档拆分合并
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/syntax/extended/05-highlight-math-yaml.html"
+                    title="2.5 高亮与数学公式"
                     class="bd-links-link d-inline-block rounded ">
-                    2.5 荧光高亮、数学公式与 Frontmatter
+                    2.5 高亮与数学公式
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/syntax/extended/06-mermaid-youtube.html"
+                    title="2.6 Mermaid 与媒体"
                     class="bd-links-link d-inline-block rounded ">
-                    2.6 Mermaid 与统一 ![]() 媒体嵌入
+                    2.6 Mermaid 与媒体
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/syntax/extended/07-charts-collapse.html"
+                    title="2.7 8种图表与折叠"
                     class="bd-links-link d-inline-block rounded ">
-                    2.7 8 类离线图表与折叠 (:::collapse)
+                    2.7 8种图表与折叠
                   </a>
                 </li>
                 
@@ -943,7 +1106,7 @@
       
         
         
-          <li class="breadcrumb-item active" aria-current="page">① 标准 Markdown 语法</li>
+          <li class="breadcrumb-item active" aria-current="page">1. 标准语法（CommonMark / GFM）概览与支持详情</li>
         
       
     
@@ -951,14 +1114,113 @@
 </nav>
 
     <div class="bd-content ps-lg-4">
-      <h1 id="-标准-markdown-语法gfm">① 标准 Markdown 语法（GFM）</h1>
+      
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+  
+
+  <div class="ms-doc-visual-banner mb-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+      <span class="ms-doc-kicker">STANDARD MARKDOWN · COMMONMARK / GFM</span>
+      <span class="ms-doc-ver">MarkSketch v1.1.1</span>
+    </div>
+    <img src="/assets/img/features/manual_03_syntax.jpg"
+         alt="1. 标准语法（CommonMark / GFM）概览与支持详情"
+         class="ms-doc-banner-img"
+         loading="eager">
+  </div>
+
+
+      <h1 id="1-标准语法standard-markdown--commonmark--gfm">1. 标准语法（Standard Markdown · CommonMark / GFM）</h1>
+
+<p><strong>标准语法</strong>是 GitHub、Notion、博客与 Wiki 等绝大多数 Markdown 工具 <strong>共同遵循的通用语法规范</strong>。
+MarkSketch 在各大平台均内置自主原生解析引擎（<strong>macOS/iPadOS MarkSketch 引擎 · Windows C# Core · Android Java Core</strong>），实现零延迟解析与高清排版渲染。</p>
+
+<hr />
+
+<h2 id="marksketch-标准语法支持情况">MarkSketch 标准语法支持情况</h2>
+
+<h3 id="完整支持全平台核心语法">完整支持（全平台核心语法）</h3>
+
+<h4 id="标题段落与文本强调">标题、段落与文本强调</h4>
 <ul>
-  <li><a href="/zh/syntax/standard/01-headings-emphasis.html">1.1 标题与强调</a></li>
-  <li><a href="/zh/syntax/standard/02-lists-quotes.html">1.2 列表与引用</a></li>
-  <li><a href="/zh/syntax/standard/03-links-images-tables.html">1.3 链接、图片与表格</a></li>
-  <li><a href="/zh/syntax/standard/04-code-html.html">1.4 代码块与 HTML</a></li>
+  <li><strong>ATX 标题（<code class="language-plaintext highlighter-rouge">#</code> – <code class="language-plaintext highlighter-rouge">######</code>）</strong>：支持中文与英文唯一锚点 Slug、实时层级大纲目录树，以及 macOS 章节折叠</li>
+  <li><strong>段落与换行</strong>：空行分段、连续行自动换行（<code class="language-plaintext highlighter-rouge">&lt;br /&gt;</code>）、Preview 模式按 <code class="language-plaintext highlighter-rouge">Enter</code> 自然分段</li>
+  <li><strong>加粗（<code class="language-plaintext highlighter-rouge">**text**</code>、<code class="language-plaintext highlighter-rouge">__text__</code>）</strong>：<code class="language-plaintext highlighter-rouge">⌘B</code> / <code class="language-plaintext highlighter-rouge">Ctrl+B</code> 及格式工具栏</li>
+  <li><strong>斜体（<code class="language-plaintext highlighter-rouge">*text*</code>、<code class="language-plaintext highlighter-rouge">_text_</code>）</strong>：<code class="language-plaintext highlighter-rouge">⌘I</code> / <code class="language-plaintext highlighter-rouge">Ctrl+I</code> 及格式工具栏</li>
+  <li><strong>删除线（<code class="language-plaintext highlighter-rouge">~~text~~</code>）</strong>：<code class="language-plaintext highlighter-rouge">⇧⌘X</code> 及格式工具栏</li>
+  <li><strong>行内代码（<code class="language-plaintext highlighter-rouge">`code`</code>）</strong>：<code class="language-plaintext highlighter-rouge">⌘E</code> / <code class="language-plaintext highlighter-rouge">Ctrl+E</code>，自动转义内部 HTML</li>
+  <li><strong>反斜杠转义（<code class="language-plaintext highlighter-rouge">\*</code>、<code class="language-plaintext highlighter-rouge">\#</code>、<code class="language-plaintext highlighter-rouge">\|</code>）</strong>：支持 <code class="language-plaintext highlighter-rouge">\*_{}[]()#+-.!~$|=</code> 共 17 种符号</li>
 </ul>
+
+<h4 id="列表引用代码与分隔线">列表、引用、代码与分隔线</h4>
+<ul>
+  <li><strong>任务清单（GFM <code class="language-plaintext highlighter-rouge">- [ ]</code>、<code class="language-plaintext highlighter-rouge">- [x]</code>）</strong>：支持在 Preview 界面直接点击切换勾选状态，并与源码对应行号双向同步</li>
+  <li><strong>引用块（<code class="language-plaintext highlighter-rouge">&gt; ...</code>）</strong>：支持在引用内部递归解析标题、列表、代码块与嵌套引用（<code class="language-plaintext highlighter-rouge">&gt;&gt;</code>），以及 <code class="language-plaintext highlighter-rouge">v1.1.1</code> 的 8 色语义引用块（<code class="language-plaintext highlighter-rouge">&gt; [!primary]</code> – <code class="language-plaintext highlighter-rouge">&gt; [!note]</code>）</li>
+  <li><strong>围栏代码块（<code class="language-plaintext highlighter-rouge">```lang</code> / <code class="language-plaintext highlighter-rouge">~~~</code>）</strong>：显示语言徽章，并在 macOS 上支持离线语法高亮与代码折叠</li>
+  <li><strong>水平分隔线（<code class="language-plaintext highlighter-rouge">---</code>、<code class="language-plaintext highlighter-rouge">***</code>、<code class="language-plaintext highlighter-rouge">___</code>）</strong>：Preview 实时渲染为 <code class="language-plaintext highlighter-rouge">&lt;hr&gt;</code></li>
+</ul>
+
+<h4 id="链接图片与-gfm-表格">链接、图片与 GFM 表格</h4>
+<ul>
+  <li><strong>行内链接（<code class="language-plaintext highlighter-rouge">[文本](URL)</code>）</strong>：<code class="language-plaintext highlighter-rouge">⌘K</code> / <code class="language-plaintext highlighter-rouge">Ctrl+K</code>，自动拦截 <code class="language-plaintext highlighter-rouge">javascript:</code> 等 XSS 协议</li>
+  <li><strong>基础图片（<code class="language-plaintext highlighter-rouge">![替代文本](路径)</code>）</strong>：支持远程 URL、本地相对路径（<code class="language-plaintext highlighter-rouge">./img/</code>）与 macOS 空白 <code class="language-plaintext highlighter-rouge">![]()</code> 占位点击插入</li>
+  <li><strong>表格（GFM Table）</strong>：支持 <code class="language-plaintext highlighter-rouge">:---</code> / <code class="language-plaintext highlighter-rouge">:---:</code> / <code class="language-plaintext highlighter-rouge">---:</code> 左中右对齐、单元格内行内格式，以及 <code class="language-plaintext highlighter-rouge">v1.1.1</code> 离线 Excel/CSV 一键转表</li>
+</ul>
+
+<hr />
+
+<h3 id="部分支持或平台差异">部分支持或平台差异</h3>
+<ul>
+  <li><strong>无序 / 有序列表（<code class="language-plaintext highlighter-rouge">-</code>、<code class="language-plaintext highlighter-rouge">*</code>、<code class="language-plaintext highlighter-rouge">+</code>、<code class="language-plaintext highlighter-rouge">1.</code>）</strong>：一级列表全平台完整支持（多层缩进嵌套列表会展平为同级处理）</li>
+  <li><strong>Raw HTML（<code class="language-plaintext highlighter-rouge">&lt;details&gt;</code>、<code class="language-plaintext highlighter-rouge">&lt;kbd&gt;</code>、<code class="language-plaintext highlighter-rouge">&lt;u&gt;</code> 等）</strong>：<strong>macOS · iPad/iPhone</strong> 在剔除 <code class="language-plaintext highlighter-rouge">&lt;script&gt;</code> / <code class="language-plaintext highlighter-rouge">on*=</code> 危险属性后安全渲染<em>（Windows 与 Android 为安全起见默认转义 HTML）</em></li>
+</ul>
+
+<hr />
+
+<h3 id="刻意不支持项建议使用标准替代写法">刻意不支持项（建议使用标准替代写法）</h3>
+<ul>
+  <li><strong>Setext 下划线标题（<code class="language-plaintext highlighter-rouge">===</code> / <code class="language-plaintext highlighter-rouge">---</code>）</strong>：因 <code class="language-plaintext highlighter-rouge">---</code> 已用于水平分隔线，建议统一使用 ATX（<code class="language-plaintext highlighter-rouge">#</code>）标题语法。</li>
+  <li><strong>4 空格缩进代码块</strong>：建议改用可读性更强的围栏代码块（<code class="language-plaintext highlighter-rouge">```</code>）。</li>
+  <li><strong>引用式链接与尖括号自动链接（<code class="language-plaintext highlighter-rouge">[首页][1]</code>、<code class="language-plaintext highlighter-rouge">&lt;https://...&gt;</code>）</strong>：建议直接使用标准行内链接 <code class="language-plaintext highlighter-rouge">[文本](URL)</code>。</li>
+  <li><strong>脚注（<code class="language-plaintext highlighter-rouge">[^1]</code>）</strong>：纳入后续扩展规划中。</li>
+</ul>
+
+<hr />
+
+<h2 id="标准语法分篇详解">标准语法分篇详解</h2>
+<ol>
+  <li><a href="/zh/syntax/standard/01-headings-emphasis.html">1.1 标题、段落与文本强调</a></li>
+  <li><a href="/zh/syntax/standard/02-lists-quotes.html">1.2 列表、任务清单、多色引用块与分隔线</a></li>
+  <li><a href="/zh/syntax/standard/03-links-images-tables.html">1.3 链接、基础图片、表格与 Excel/CSV 导入</a></li>
+  <li><a href="/zh/syntax/standard/04-code-html.html">1.4 代码块与 Raw HTML</a></li>
+</ol>
+
+<hr />
+
+<table>
+  <tbody>
+    <tr>
+      <td><a href="/zh/syntax/">← 语法指南首页</a></td>
+      <td><a href="/zh/syntax/standard/01-headings-emphasis.html">下一篇：1.1 标题、段落与文本强调 →</a></td>
+    </tr>
+  </tbody>
+</table>
 
     </div>
 

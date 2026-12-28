@@ -62,9 +62,9 @@
   </script>
 
   <!-- Begin Jekyll SEO tag v2.9.0 -->
-<title>2.5 ハイライト・数式・Frontmatter | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
+<title>2.5 蛍光ペン・オフライン LaTeX→MathML 数式・Frontmatter・GitHub 互換 | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
 <meta name="generator" content="Jekyll v4.4.1" />
-<meta property="og:title" content="2.5 ハイライト・数式・Frontmatter" />
+<meta property="og:title" content="2.5 蛍光ペン・オフライン LaTeX→MathML 数式・Frontmatter・GitHub 互換" />
 <meta name="author" content="JinyDev" />
 <meta property="og:locale" content="en" />
 <meta name="description" content="Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android." />
@@ -76,9 +76,9 @@
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://mark.jiny.app/assets/img/marksketch_logo.png" />
-<meta name="twitter:title" content="2.5 ハイライト・数式・Frontmatter" />
+<meta name="twitter:title" content="2.5 蛍光ペン・オフライン LaTeX→MathML 数式・Frontmatter・GitHub 互換" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"2.5 ハイライト・数式・Frontmatter","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/jp/syntax/extended/05-highlight-math-yaml.html"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"2.5 蛍光ペン・オフライン LaTeX→MathML 数式・Frontmatter・GitHub 互換","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/jp/syntax/extended/05-highlight-math-yaml.html"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -722,6 +722,126 @@
 
 
 
+<style>
+  /* Clean Box-Free Editorial Typography for Manual & Syntax Subpages */
+  .bd-content {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    color: #1e293b;
+  }
+  .ms-doc-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4f46e5;
+  }
+  .ms-doc-ver {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+  }
+  .ms-doc-banner-img {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    max-height: 248px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #eef2f6;
+  }
+  .ms-doc-key {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.16rem 0.48rem;
+    border-radius: 5px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+  .bd-content > h1:first-of-type {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    margin-top: 0.25rem;
+    margin-bottom: 1.15rem;
+  }
+  .bd-content > h2 {
+    font-size: 1.32rem;
+    font-weight: 750;
+    color: #0f172a;
+    margin-top: 2.35rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid #eef2f6;
+    letter-spacing: -0.015em;
+  }
+  .bd-content > h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 1.65rem;
+    margin-bottom: 0.6rem;
+  }
+  .bd-content > p,
+  .bd-content > ul li,
+  .bd-content > ol li {
+    line-height: 1.74;
+    color: #334155;
+  }
+  .bd-content blockquote {
+    border-left: 3px solid #6366f1;
+    background: #f8fafc;
+    padding: 0.85rem 1.15rem;
+    margin: 1.35rem 0;
+    border-radius: 0 10px 10px 0;
+    color: #334155;
+    font-size: 0.93rem;
+  }
+  .bd-content blockquote p:last-child { margin-bottom: 0; }
+  .bd-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-size: 0.9rem;
+  }
+  .bd-content table th {
+    text-align: left;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f8fafc;
+    padding: 0.68rem 0.85rem;
+    border-bottom: 1.5px solid #cbd5e1;
+  }
+  .bd-content table td {
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid #eef2f6;
+    color: #334155;
+    vertical-align: top;
+  }
+  .bd-content hr {
+    border: 0;
+    border-top: 1px solid #eef2f6;
+    margin: 2rem 0;
+    opacity: 1;
+  }
+  .bd-content pre {
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+  }
+  .bd-content code:not(pre code) {
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 0.12rem 0.38rem;
+    border-radius: 5px;
+    font-size: 0.86em;
+  }
+</style>
+
 <div class="container bd-gutter mt-3 my-md-4 bd-layout">
   <aside class="bd-sidebar scrollBar">
     <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="bdSidebar"
@@ -753,6 +873,33 @@
 
 
 
+<style>
+  #bd-docs-nav .bd-links-btn {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    text-align: left;
+  }
+  #bd-docs-nav .bd-links-btn-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  #bd-docs-nav .bd-links-btn svg {
+    flex-shrink: 0;
+  }
+  #bd-docs-nav a.bd-links-link {
+    display: block !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+</style>
+
 <nav class="bd-links w-100" id="bd-docs-nav" aria-label="Docs navigation">
   <ul class="bd-links-nav list-unstyled mb-0 pb-3 pb-md-2 pe-lg-2">
     <li class="bd-links-group py-2">
@@ -764,8 +911,9 @@
         <li>
           
             <a href="/jp/syntax/"
+              title="構文ガイドホーム"
               class="bd-links-link d-inline-block rounded ">
-              記法ガイドホーム
+              構文ガイドホーム
             </a>
           
         </li>
@@ -777,8 +925,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-2"
-              aria-expanded="false">
-              ① 標準 Markdown 記法
+              aria-expanded="false"
+              title="① 標準構文 (GFM)">
+              <span class="bd-links-btn-label">① 標準構文 (GFM)</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -790,36 +939,41 @@
                 
                 <li>
                   <a href="/jp/syntax/standard/"
+                    title="標準構文の概要"
                     class="bd-links-link d-inline-block rounded ">
-                    標準記法の概要と対応一覧
+                    標準構文の概要
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/standard/01-headings-emphasis.html"
+                    title="1.1 見出し・強調"
                     class="bd-links-link d-inline-block rounded ">
-                    1.1 見出し・段落・テキスト強調
+                    1.1 見出し・強調
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/standard/02-lists-quotes.html"
+                    title="1.2 リスト・色引用"
                     class="bd-links-link d-inline-block rounded ">
-                    1.2 リスト・チェックリスト・引用
+                    1.2 リスト・色引用
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/standard/03-links-images-tables.html"
+                    title="1.3 リンク・画像・表"
                     class="bd-links-link d-inline-block rounded ">
-                    1.3 リンク・標準画像・テーブル
+                    1.3 リンク・画像・表
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/standard/04-code-html.html"
+                    title="1.4 コード・HTML"
                     class="bd-links-link d-inline-block rounded ">
-                    1.4 コードブロック・Raw HTML
+                    1.4 コード・HTML
                   </a>
                 </li>
                 
@@ -835,8 +989,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-3"
-              aria-expanded="true">
-              ② 拡張 Markdown2 記法
+              aria-expanded="true"
+              title="② 拡張 (Markdown2)">
+              <span class="bd-links-btn-label">② 拡張 (Markdown2)</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -848,57 +1003,65 @@
                 
                 <li>
                   <a href="/jp/syntax/extended/"
+                    title="拡張構文の概要"
                     class="bd-links-link d-inline-block rounded ">
-                    Markdown2 の概要と設計原則
+                    拡張構文の概要
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/extended/01-image-layout.html"
+                    title="2.1 画像サイズ・配置"
                     class="bd-links-link d-inline-block rounded ">
-                    2.1 画像サイズ・配置・キャプション
+                    2.1 画像サイズ・配置
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/extended/02-columns.html"
+                    title="2.2 多段 (:::columns)"
                     class="bd-links-link d-inline-block rounded ">
-                    2.2 マルチカラム（:::columns）
+                    2.2 多段 (:::columns)
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/extended/03-callouts.html"
+                    title="2.3 コールアウト(互換)"
                     class="bd-links-link d-inline-block rounded ">
-                    2.3 コールアウト強調枠（:::callout）
+                    2.3 コールアウト(互換)
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/extended/04-includes.html"
+                    title="2.4 文書分割・結合"
                     class="bd-links-link d-inline-block rounded ">
-                    2.4 ドキュメント分割とインライン結合
+                    2.4 文書分割・結合
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/extended/05-highlight-math-yaml.html"
+                    title="2.5 蛍光ペン・数式"
                     class="bd-links-link d-inline-block rounded active">
-                    2.5 ハイライト・数式・Frontmatter
+                    2.5 蛍光ペン・数式
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/extended/06-mermaid-youtube.html"
+                    title="2.6 Mermaid・メディア"
                     class="bd-links-link d-inline-block rounded ">
-                    2.6 Mermaid & 統合 ![]() メディア
+                    2.6 Mermaid・メディア
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/extended/07-charts-collapse.html"
+                    title="2.7 8種チャート・折畳"
                     class="bd-links-link d-inline-block rounded ">
-                    2.7 8種チャート & 折りたたみ (:::collapse)
+                    2.7 8種チャート・折畳
                   </a>
                 </li>
                 
@@ -951,7 +1114,7 @@
       
         
         
-          <li class="breadcrumb-item active" aria-current="page">2.5 ハイライト・数式・Frontmatter</li>
+          <li class="breadcrumb-item active" aria-current="page">2.5 蛍光ペン・オフライン LaTeX→MathML 数式・Frontmatter・GitHub 互換</li>
         
       
     
@@ -959,26 +1122,181 @@
 </nav>
 
     <div class="bd-content ps-lg-4">
-      <h1 id="25-ハイライトlatex-数式yaml-frontmatter">2.5 ハイライト・LaTeX 数式・YAML Frontmatter</h1>
+      
 
-<h2 id="インライン蛍光ハイライト">インライン蛍光ハイライト</h2>
-<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>MarkSketch は ==100% ローカルの純粋な Markdown== で保存されます。
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+  
+
+  <div class="ms-doc-visual-banner mb-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+      <span class="ms-doc-kicker">MARKDOWN2 EXTENDED SYNTAX</span>
+      <span class="ms-doc-ver">MarkSketch v1.1.1</span>
+    </div>
+    <img src="/assets/img/features/syntax_extended_banner.jpg"
+         alt="2.5 蛍光ペン・オフライン LaTeX→MathML 数式・Frontmatter・GitHub 互換"
+         class="ms-doc-banner-img"
+         loading="eager">
+  </div>
+
+
+      <h1 id="25-蛍光ペンオフライン-latexmathml-数式frontmattergithub-互換変換">2.5 蛍光ペン・オフライン LaTeX→MathML 数式・Frontmatter・GitHub 互換変換</h1>
+
+<h2 id="1-蛍光ペン強調text--完全対応">1. 蛍光ペン強調（<code class="language-plaintext highlighter-rouge">==text==</code>） — 完全対応</h2>
+
+<p>文中の重要キーワードや暗記ポイントを黄色の蛍光ペン（<code class="language-plaintext highlighter-rouge">&lt;mark&gt;</code>）で強調したいとき、両端を <code class="language-plaintext highlighter-rouge">==</code> で囲みます。</p>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>MarkSketch は ==Preview 直接編集== と ==Markdown2 拡張記法== を両立しています。
 </code></pre></div></div>
 
-<h2 id="latex-数式">LaTeX 数式</h2>
-<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>$$
-<span class="se">\i</span>nt_{0}^{<span class="se">\i</span>nfty} e^{-x^2}<span class="se">\,</span>dx = <span class="se">\f</span>rac{<span class="se">\s</span>qrt{<span class="se">\p</span>i}}{2}
+<p><strong>MarkSketch レンダリングイメージ：</strong><br />
+MarkSketch は <mark>Preview 直接編集</mark> と <mark>Markdown2 拡張記法</mark> を両立しています。</p>
+
+<hr />
+
+<h2 id="2-zero-cdn-100-オフライン-latex--ネイティブ-mathml-core-数式v104">2. Zero-CDN 100% オフライン LaTeX → ネイティブ MathML Core 数式（<code class="language-plaintext highlighter-rouge">v1.0.4</code>）</h2>
+
+<p>MarkSketch <code class="language-plaintext highlighter-rouge">v1.0.4</code> からは、外部 CDN（KaTeX / MathJax）やインターネット接続に一切依存せず、<strong>macOS・iPad・iPhone・Windows・Android の全4プラットフォームで 100% オフライン動作する内蔵 LaTeX → W3C MathML Core 変換エンジン</strong> を統合搭載しています。</p>
+
+<h3 id="なぜ-zero-cdn-ネイティブ-mathml-core-なのか">なぜ Zero-CDN ネイティブ MathML Core なのか</h3>
+<ul>
+  <li><strong>完全オフライン・ゼロ遅延</strong>：機内、閉域網、オフライン講義室でも、数式が 0.001 秒でブラウザネイティブ数式組版エンジン（WebKit / WebView2 / Chromium MathML Core）により鮮明に描画されます。</li>
+  <li><strong>書式付きコピー＆エクスポート完全保持</strong>：Preview で <code class="language-plaintext highlighter-rouge">⌥⌘C</code> 書式付きコピーを行ったり、単体 HTML・文書 PDF・16:9 スライド発表へ出力したりしても、外部スクリプトなしで MathML 構造のままくっきり保持されます。</li>
+  <li><strong>アンダースコア（<code class="language-plaintext highlighter-rouge">_</code>）・斜体の競合防止</strong>：数式内の多重下付き添字（<code class="language-plaintext highlighter-rouge">y_{real,j}</code>、<code class="language-plaintext highlighter-rouge">z_{\text{ling}}^{(t)}</code>）が Markdown の斜体（<code class="language-plaintext highlighter-rouge">_..._</code>）と誤認されないようパーサー段階で安全に保護します。</li>
+</ul>
+
+<h3 id="基本記述法-インライン-ブロック">基本記述法（<code class="language-plaintext highlighter-rouge">$...$</code> インライン・<code class="language-plaintext highlighter-rouge">$$...$$</code> ブロック）</h3>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>アインシュタインの質量とエネルギーの等価性は $E = mc^2$ であり、
+講師ペルソナプロファイルは $<span class="se">\m</span>athcal{P}_{<span class="se">\t</span>ext{inst}}^{(t)} = (z_{<span class="se">\t</span>ext{ling}}^{(t)}, z_{<span class="se">\t</span>ext{pros}}^{(t)})$ と定義します。
+
+$$
+<span class="se">\i</span>nt_{0}^{<span class="se">\i</span>nfty} e^{-x^2}<span class="se">\,</span>dx = <span class="se">\f</span>rac{<span class="se">\s</span>qrt{<span class="se">\p</span>i}}{2}, <span class="se">\q</span>quad
+<span class="se">\h</span>at{<span class="se">\s</span>igma}_{F_0}^{(u)} = <span class="se">\s</span>qrt{<span class="se">\f</span>rac{1}{N} <span class="se">\s</span>um_{i=1}^{N} (x_i - <span class="se">\b</span>ar{x})^2}
 $$
 </code></pre></div></div>
 
-<h2 id="yaml-frontmatter-カード">YAML Frontmatter カード</h2>
-<p>先頭の YAML メタデータ（<code class="language-plaintext highlighter-rouge">title</code>・<code class="language-plaintext highlighter-rouge">author</code>・<code class="language-plaintext highlighter-rouge">date</code>・<code class="language-plaintext highlighter-rouge">tags</code>）を美しいヘッダーカードとして描画しつつ、Jekyll・Hugo・Obsidian との互換性を維持します。</p>
+<p><strong>レンダリング結果：</strong></p>
 
-<h2 id="zero-cdn-100-オフライン-latex--ネイティブ-mathml-corev104">Zero-CDN 100% オフライン LaTeX → ネイティブ MathML Core（<code class="language-plaintext highlighter-rouge">v1.0.4</code>）</h2>
+<p>アインシュタインの質量とエネルギーの等価性は (E = mc^2) です。</p>
+
+\[\int_{0}^{\infty} e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}\]
+
+<h3 id="オフライン-mathml-エンジンの主な対応コマンドv104">オフライン MathML エンジンの主な対応コマンド（<code class="language-plaintext highlighter-rouge">v1.0.4</code>）</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>分類</th>
+      <th>対応 LaTeX コマンド例</th>
+      <th>説明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>分数・平方根</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">\frac{a}{b}</code>, <code class="language-plaintext highlighter-rouge">\dfrac{a}{b}</code>, <code class="language-plaintext highlighter-rouge">\sqrt{x}</code>, <code class="language-plaintext highlighter-rouge">\sqrt[n]{x}</code></td>
+      <td>ネスト分数および n 乗根の精密組版</td>
+    </tr>
+    <tr>
+      <td><strong>上付き／下付き添字</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">x^2</code>, <code class="language-plaintext highlighter-rouge">x_i</code>, <code class="language-plaintext highlighter-rouge">z_{\text{ling}}^{(t)}</code>, <code class="language-plaintext highlighter-rouge">A_{i,j}^{k}</code></td>
+      <td>多重ネストおよび同時上下添字（<code class="language-plaintext highlighter-rouge">msubsup</code>）</td>
+    </tr>
+    <tr>
+      <td><strong>大型演算子</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">\sum_{i=1}^{n}</code>, <code class="language-plaintext highlighter-rouge">\prod</code>, <code class="language-plaintext highlighter-rouge">\int_{a}^{b}</code>, <code class="language-plaintext highlighter-rouge">\lim_{x \to 0}</code></td>
+      <td>ブロック数式の上下限（<code class="language-plaintext highlighter-rouge">munderover</code>）自動配置</td>
+    </tr>
+    <tr>
+      <td><strong>ギリシャ文字・記号</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">\alpha</code>〜<code class="language-plaintext highlighter-rouge">\omega</code>, <code class="language-plaintext highlighter-rouge">\Gamma</code>〜<code class="language-plaintext highlighter-rouge">\Omega</code>, <code class="language-plaintext highlighter-rouge">\infty</code>, <code class="language-plaintext highlighter-rouge">\pm</code>, <code class="language-plaintext highlighter-rouge">\le</code>, <code class="language-plaintext highlighter-rouge">\ge</code>, <code class="language-plaintext highlighter-rouge">\neq</code>, <code class="language-plaintext highlighter-rouge">\approx</code>, <code class="language-plaintext highlighter-rouge">\in</code>, <code class="language-plaintext highlighter-rouge">\subset</code>, <code class="language-plaintext highlighter-rouge">\to</code>, <code class="language-plaintext highlighter-rouge">\Rightarrow</code>, <code class="language-plaintext highlighter-rouge">\forall</code>, <code class="language-plaintext highlighter-rouge">\exists</code></td>
+      <td>論文・工学標準の数学記号全般</td>
+    </tr>
+    <tr>
+      <td><strong>書体・テキスト</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">\mathbb{R}</code>, <code class="language-plaintext highlighter-rouge">\mathcal{D}</code>, <code class="language-plaintext highlighter-rouge">\mathrm{d}</code>, <code class="language-plaintext highlighter-rouge">\mathbf{x}</code>, <code class="language-plaintext highlighter-rouge">\text{日本語/English}</code></td>
+      <td>黒板太字・カリグラフィ・立体・多言語テキスト混在</td>
+    </tr>
+    <tr>
+      <td><strong>アクセント記号</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">\hat{\sigma}</code>, <code class="language-plaintext highlighter-rouge">\bar{x}</code>, <code class="language-plaintext highlighter-rouge">\vec{v}</code>, <code class="language-plaintext highlighter-rouge">\tilde{y}</code>, <code class="language-plaintext highlighter-rouge">\dot{x}</code></td>
+      <td>上部修飾記号（<code class="language-plaintext highlighter-rouge">mover</code>）の精密配置</td>
+    </tr>
+    <tr>
+      <td><strong>行列・自動伸縮括弧</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">\begin{pmatrix}...\end{pmatrix}</code>, <code class="language-plaintext highlighter-rouge">bmatrix</code>, <code class="language-plaintext highlighter-rouge">vmatrix</code>, <code class="language-plaintext highlighter-rouge">cases</code>, <code class="language-plaintext highlighter-rouge">\left( ... \right)</code></td>
+      <td>行列・場合分けおよび自動サイズ調整括弧</td>
+    </tr>
+  </tbody>
+</table>
+
+<blockquote>
+  <p><strong>記述のコツ</strong>：金額表記など通常文でドル記号（<code class="language-plaintext highlighter-rouge">$10</code>、<code class="language-plaintext highlighter-rouge">$20</code>）を使う場合は後ろに空白を入れるか <code class="language-plaintext highlighter-rouge">\$</code> でエスケープすると数式と誤認されません。コードブロック（<code class="language-plaintext highlighter-rouge">```</code>）内の <code class="language-plaintext highlighter-rouge">$</code> は自動的にそのまま保持されます。</p>
+</blockquote>
+
+<hr />
+
+<h2 id="3-yaml-frontmatter----------完全対応">3. YAML Frontmatter（<code class="language-plaintext highlighter-rouge">--- ... ---</code>） — 完全対応</h2>
+
+<p>文書最上部の1行目から <code class="language-plaintext highlighter-rouge">---</code> で囲んだ YAML メタデータを記述すると、MarkSketch Preview では <strong>枠線のない落ち着いたグレーの YAML カード</strong> としてすっきり表示され、行番号モード（<code class="language-plaintext highlighter-rouge">⌥⌘L</code>）で折りたたみ／展開（<code class="language-plaintext highlighter-rouge">-</code> / <code class="language-plaintext highlighter-rouge">+</code>）にも対応します。</p>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nn">---</span>
+<span class="na">title</span><span class="pi">:</span> <span class="s">MarkSketch ドキュメント</span>
+<span class="na">author</span><span class="pi">:</span> <span class="s">MarkSketch</span>
+<span class="na">tags</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">markdown2</span><span class="pi">,</span> <span class="nv">macos</span><span class="pi">]</span>
+<span class="nn">---</span>
+</code></pre></div></div>
+
 <ul>
-  <li>外部 CDN 不要で全4プラットフォーム（macOS・iOS/iPadOS・Windows・Android）にて <code class="language-plaintext highlighter-rouge">$...$</code>・<code class="language-plaintext highlighter-rouge">$$...$$</code> をネイティブ描画します。</li>
-  <li><code class="language-plaintext highlighter-rouge">\frac</code>・<code class="language-plaintext highlighter-rouge">\sqrt</code>・上下添字・ギリシャ文字・<code class="language-plaintext highlighter-rouge">\mathbb</code>/<code class="language-plaintext highlighter-rouge">\mathcal</code>・行列（<code class="language-plaintext highlighter-rouge">pmatrix</code>/<code class="language-plaintext highlighter-rouge">bmatrix</code>）・装飾記号（<code class="language-plaintext highlighter-rouge">\hat</code>/<code class="language-plaintext highlighter-rouge">\bar</code>/<code class="language-plaintext highlighter-rouge">\vec</code>）に対応し、リッチコピー・HTML/PDF エクスポート・16:9 スライドでもそのまま保持されます。</li>
+  <li>子文書インクルード（<code class="language-plaintext highlighter-rouge">![タイトル](./sub.md)</code>）や結合エクスポート（<code class="language-plaintext highlighter-rouge">⇧⌘M</code>）時には、子ファイル側の重複 Frontmatter が自動的に非表示になります。</li>
 </ul>
+
+<hr />
+
+<h2 id="4-github-互換標準-markdown-自動変換全プラットフォーム永久無料">4. GitHub 互換標準 Markdown 自動変換（全プラットフォーム永久無料）</h2>
+
+<p>MarkSketch 独自の拡張記法で作成した文書を GitHub の <code class="language-plaintext highlighter-rouge">README.md</code>・Wiki・Notion などの外部サービスへ公開する際は、<strong>エクスポート → GitHub 互換標準 Markdown（<code class="language-plaintext highlighter-rouge">.md</code>）</strong> を実行してください。<strong>macOS・Windows・iPad・iPhone・Android の全プラットフォーム</strong> で永久無料で利用できます。</p>
+
+<h3 id="項目別の自動変換ルール">項目別の自動変換ルール</h3>
+<ul>
+  <li><strong>拡張画像</strong> <code class="language-plaintext highlighter-rouge">![説明](./a.png){w=60% center caption="図 1"}</code> → <code class="language-plaintext highlighter-rouge">&lt;p align="center"&gt;&lt;img src="./a.png" alt="説明" width="60%" /&gt;&lt;br /&gt;&lt;em&gt;図 1&lt;/em&gt;&lt;/p&gt;</code></li>
+  <li><strong>マルチカラム段組み</strong> <code class="language-plaintext highlighter-rouge">:::columns{ratio=4:6 middle}</code> ＋ <code class="language-plaintext highlighter-rouge">|||</code> → <code class="language-plaintext highlighter-rouge">&lt;table width="100%"&gt;&lt;tr&gt;&lt;td width="40%" valign="middle"&gt;...&lt;/td&gt;&lt;td width="60%" valign="middle"&gt;...&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</code></li>
+  <li><strong>コールアウト強調枠</strong> <code class="language-plaintext highlighter-rouge">:::callout{tip title="ヒント"}</code>・短縮 <code class="language-plaintext highlighter-rouge">:::tip</code> → GitHub 公式 Alerts（<code class="language-plaintext highlighter-rouge">&gt; [!TIP]</code>）</li>
+  <li><strong>折りたたみアコーディオン</strong> <code class="language-plaintext highlighter-rouge">:::collapse</code> / <code class="language-plaintext highlighter-rouge">:::details</code> → GitHub 標準 <code class="language-plaintext highlighter-rouge">&lt;details&gt;&lt;summary&gt;タイトル&lt;/summary&gt; ... &lt;/details&gt;</code></li>
+  <li><strong>YouTube・動画／音声埋め込み</strong> <code class="language-plaintext highlighter-rouge">![](YouTube URL)</code> / <code class="language-plaintext highlighter-rouge">![タイトル](URL)</code>（旧 <code class="language-plaintext highlighter-rouge">@[youtube](URL)</code> 互換） → クリック可能なサムネイルリンク（<code class="language-plaintext highlighter-rouge">[![タイトル](サムネイル)](URL)</code>）またはメディアリンク</li>
+  <li>
+    <p><strong>子文書インクルード</strong> <code class="language-plaintext highlighter-rouge">![第1章](./ch1.md)</code> <em>(macOS・iPadOS・Windows)</em> → 子ファイル本文を自動再帰展開して結合（Flatten）</p>
+  </li>
+  <li>フェンスコードブロック（<code class="language-plaintext highlighter-rouge">```</code>）内に解説用サンプルとして記載された記法は変換せず、原文そのまま安全に保護します。</li>
+  <li>詳しいエクスポート仕様は <a href="/jp/start/export/01-export-formats.html">5.1 7種のドキュメントエクスポート</a> をご覧ください。</li>
+</ul>
+
+<hr />
+
+<table>
+  <tbody>
+    <tr>
+      <td><a href="/jp/syntax/extended/04-includes.html">← 前へ：2.4 モジュラー文書分割とインライン結合</a></td>
+      <td><a href="/jp/syntax/extended/index.html">拡張記法の概要</a></td>
+      <td><a href="/jp/syntax/extended/06-mermaid-youtube.html">次へ：2.6 オフライン Mermaid ＆ 統合 <code class="language-plaintext highlighter-rouge">![]()</code> メディア埋め込み →</a></td>
+    </tr>
+  </tbody>
+</table>
 
     </div>
 

@@ -62,9 +62,9 @@
   </script>
 
   <!-- Begin Jekyll SEO tag v2.9.0 -->
-<title>7.3 GitHub 远程同步与 PAT 令牌获取配置指南 | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
+<title>7.3 远程仓库（GitHub）关联与 PAT 加密认证 | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
 <meta name="generator" content="Jekyll v4.4.1" />
-<meta property="og:title" content="7.3 GitHub 远程同步与 PAT 令牌获取配置指南" />
+<meta property="og:title" content="7.3 远程仓库（GitHub）关联与 PAT 加密认证" />
 <meta name="author" content="JinyDev" />
 <meta property="og:locale" content="en" />
 <meta name="description" content="Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android." />
@@ -76,9 +76,9 @@
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://mark.jiny.app/assets/img/marksketch_logo.png" />
-<meta name="twitter:title" content="7.3 GitHub 远程同步与 PAT 令牌获取配置指南" />
+<meta name="twitter:title" content="7.3 远程仓库（GitHub）关联与 PAT 加密认证" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"7.3 GitHub 远程同步与 PAT 令牌获取配置指南","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/zh/start/git/03-remote-pat-security.html"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"7.3 远程仓库（GitHub）关联与 PAT 加密认证","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/zh/start/git/03-remote-pat-security.html"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -722,6 +722,126 @@
 
 
 
+<style>
+  /* Clean Box-Free Editorial Typography for Manual & Syntax Subpages */
+  .bd-content {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    color: #1e293b;
+  }
+  .ms-doc-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4f46e5;
+  }
+  .ms-doc-ver {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+  }
+  .ms-doc-banner-img {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    max-height: 248px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #eef2f6;
+  }
+  .ms-doc-key {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.16rem 0.48rem;
+    border-radius: 5px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+  .bd-content > h1:first-of-type {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    margin-top: 0.25rem;
+    margin-bottom: 1.15rem;
+  }
+  .bd-content > h2 {
+    font-size: 1.32rem;
+    font-weight: 750;
+    color: #0f172a;
+    margin-top: 2.35rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid #eef2f6;
+    letter-spacing: -0.015em;
+  }
+  .bd-content > h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 1.65rem;
+    margin-bottom: 0.6rem;
+  }
+  .bd-content > p,
+  .bd-content > ul li,
+  .bd-content > ol li {
+    line-height: 1.74;
+    color: #334155;
+  }
+  .bd-content blockquote {
+    border-left: 3px solid #6366f1;
+    background: #f8fafc;
+    padding: 0.85rem 1.15rem;
+    margin: 1.35rem 0;
+    border-radius: 0 10px 10px 0;
+    color: #334155;
+    font-size: 0.93rem;
+  }
+  .bd-content blockquote p:last-child { margin-bottom: 0; }
+  .bd-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-size: 0.9rem;
+  }
+  .bd-content table th {
+    text-align: left;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f8fafc;
+    padding: 0.68rem 0.85rem;
+    border-bottom: 1.5px solid #cbd5e1;
+  }
+  .bd-content table td {
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid #eef2f6;
+    color: #334155;
+    vertical-align: top;
+  }
+  .bd-content hr {
+    border: 0;
+    border-top: 1px solid #eef2f6;
+    margin: 2rem 0;
+    opacity: 1;
+  }
+  .bd-content pre {
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+  }
+  .bd-content code:not(pre code) {
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 0.12rem 0.38rem;
+    border-radius: 5px;
+    font-size: 0.86em;
+  }
+</style>
+
 <div class="container bd-gutter mt-3 my-md-4 bd-layout">
   <aside class="bd-sidebar scrollBar">
     <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="bdSidebar"
@@ -753,6 +873,33 @@
 
 
 
+<style>
+  #bd-docs-nav .bd-links-btn {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    text-align: left;
+  }
+  #bd-docs-nav .bd-links-btn-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  #bd-docs-nav .bd-links-btn svg {
+    flex-shrink: 0;
+  }
+  #bd-docs-nav a.bd-links-link {
+    display: block !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+</style>
+
 <nav class="bd-links w-100" id="bd-docs-nav" aria-label="Docs navigation">
   <ul class="bd-links-nav list-unstyled mb-0 pb-3 pb-md-2 pe-lg-2">
     <li class="bd-links-group py-2">
@@ -764,8 +911,9 @@
         <li>
           
             <a href="/zh/start/"
+              title="手册首页"
               class="bd-links-link d-inline-block rounded ">
-              手册首页（学习路线）
+              手册首页
             </a>
           
         </li>
@@ -777,8 +925,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-2"
-              aria-expanded="false">
-              1. 入门与界面布局
+              aria-expanded="false"
+              title="1. 安装与界面">
+              <span class="bd-links-btn-label">1. 安装与界面</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -790,22 +939,25 @@
                 
                 <li>
                   <a href="/zh/start/getting-started/01-install.html"
+                    title="1.1 安装与启动"
                     class="bd-links-link d-inline-block rounded ">
-                    1.1 安装与首次启动（5 平台）
+                    1.1 安装与启动
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/getting-started/02-layout.html"
+                    title="1.2 菜单与6大区域"
                     class="bd-links-link d-inline-block rounded ">
-                    1.2 菜单结构与 6 大工作区
+                    1.2 菜单与6大区域
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/getting-started/03-plans-restore.html"
+                    title="1.3 试用与恢复购买"
                     class="bd-links-link d-inline-block rounded ">
-                    1.3 30 天试用、方案与购买恢复
+                    1.3 试用与恢复购买
                   </a>
                 </li>
                 
@@ -821,8 +973,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-3"
-              aria-expanded="false">
-              2. 工作区与文件管理
+              aria-expanded="false"
+              title="2. 工作区与文件">
+              <span class="bd-links-btn-label">2. 工作区与文件</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -834,29 +987,33 @@
                 
                 <li>
                   <a href="/zh/start/workspace/01-workspace-explorer.html"
+                    title="2.1 工作区浏览器"
                     class="bd-links-link d-inline-block rounded ">
-                    2.1 本地文件夹与资源管理器
+                    2.1 工作区浏览器
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/workspace/02-multitab-quickopen.html"
+                    title="2.2 多标签与快搜"
                     class="bd-links-link d-inline-block rounded ">
-                    2.2 多标签、最近记录与快速打开
+                    2.2 多标签与快搜
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/workspace/03-cloud-sync.html"
+                    title="2.3 云盘同步策略"
                     class="bd-links-link d-inline-block rounded ">
-                    2.3 云盘同步策略（iCloud · OneDrive · Drive）
+                    2.3 云盘同步策略
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/workspace/04-mobile-swipe-move.html"
+                    title="2.4 移动滑动操作"
                     class="bd-links-link d-inline-block rounded ">
-                    2.4 移动端左滑新建与文件移动
+                    2.4 移动滑动操作
                   </a>
                 </li>
                 
@@ -872,8 +1029,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-4"
-              aria-expanded="false">
-              3. 文档编辑与写作进阶
+              aria-expanded="false"
+              title="3. 编辑与写作">
+              <span class="bd-links-btn-label">3. 编辑与写作</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -885,29 +1043,33 @@
                 
                 <li>
                   <a href="/zh/start/editing/01-editing-modes.html"
+                    title="3.1 预览与分屏同步"
                     class="bd-links-link d-inline-block rounded ">
-                    3.1 预览直接编辑、代码与 1:1 分屏
+                    3.1 预览与分屏同步
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/editing/02-save-lock-reload.html"
+                    title="3.2 保存与锁定"
                     class="bd-links-link d-inline-block rounded ">
-                    3.2 保存、自动保存、锁定与重载
+                    3.2 保存与锁定
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/editing/03-focus-folding-themes.html"
+                    title="3.3 专注与4套主题"
                     class="bd-links-link d-inline-block rounded ">
-                    3.3 专注工具、折叠与 4 款主题
+                    3.3 专注与4套主题
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/editing/04-rich-copy-links.html"
+                    title="3.4 富文本复制"
                     class="bd-links-link d-inline-block rounded ">
-                    3.4 富文本复制、智能粘贴与链接
+                    3.4 富文本复制
                   </a>
                 </li>
                 
@@ -923,8 +1085,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-5"
-              aria-expanded="false">
-              4. 效率工具与系统集成
+              aria-expanded="false"
+              title="4. 效率与系统集成">
+              <span class="bd-links-btn-label">4. 效率与系统集成</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -936,22 +1099,25 @@
                 
                 <li>
                   <a href="/zh/start/productivity/01-command-palette-search.html"
+                    title="4.1 命令面板与搜索"
                     class="bd-links-link d-inline-block rounded ">
-                    4.1 命令面板与全局搜索
+                    4.1 命令面板与搜索
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/productivity/02-os-quicklook.html"
+                    title="4.2 Quick Look 集成"
                     class="bd-links-link d-inline-block rounded ">
-                    4.2 Finder 快速预览与系统集成
+                    4.2 Quick Look 集成
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/productivity/03-settings-shortcuts.html"
+                    title="4.3 设置与快捷键"
                     class="bd-links-link d-inline-block rounded ">
-                    4.3 设置、8 种语言与快捷键
+                    4.3 设置与快捷键
                   </a>
                 </li>
                 
@@ -967,8 +1133,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-6"
-              aria-expanded="false">
-              5. 文档导出与分享
+              aria-expanded="false"
+              title="5. 文档导出">
+              <span class="bd-links-btn-label">5. 文档导出</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -980,8 +1147,9 @@
                 
                 <li>
                   <a href="/zh/start/export/01-export-formats.html"
+                    title="5.1 7种格式导出"
                     class="bd-links-link d-inline-block rounded ">
-                    5.1 7 种导出格式（PDF · PPTX · DOCX · HTML · MD）
+                    5.1 7种格式导出
                   </a>
                 </li>
                 
@@ -997,8 +1165,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-7"
-              aria-expanded="false">
-              6. 批注、16:9 演示与 MP4 录课
+              aria-expanded="false"
+              title="6. 批注·演示·录课">
+              <span class="bd-links-btn-label">6. 批注·演示·录课</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1010,36 +1179,41 @@
                 
                 <li>
                   <a href="/zh/start/annotation/01-tools-8types.html"
+                    title="6.1 8种矢量工具"
                     class="bd-links-link d-inline-block rounded ">
-                    6.1 实时批注与 8 种矢量工具
+                    6.1 8种矢量工具
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/annotation/02-scroll-mkink.html"
+                    title="6.2 滚动与 .mkink"
                     class="bd-links-link d-inline-block rounded ">
-                    6.2 滚动同步与 .mkink 无损存储
+                    6.2 滚动与 .mkink
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/annotation/03-lecture-pdf.html"
+                    title="6.3 批注 PDF 导出"
                     class="bd-links-link d-inline-block rounded ">
-                    6.3 课堂演示与带批注 PDF 导出
+                    6.3 批注 PDF 导出
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/annotation/04-slides-mp4.html"
+                    title="6.4 16:9演示与MP4"
                     class="bd-links-link d-inline-block rounded ">
-                    6.4 16:9 幻灯片与分页 MP4 录课
+                    6.4 16:9演示与MP4
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/annotation/05-pdf-viewer-ink.html"
+                    title="6.5 PDF 批注与演示"
                     class="bd-links-link d-inline-block rounded ">
-                    6.5 PDF 阅读、.pdf.mkink 板书与演示
+                    6.5 PDF 批注与演示
                   </a>
                 </li>
                 
@@ -1055,8 +1229,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-8"
-              aria-expanded="true">
-              7. 内置可视化 Git
+              aria-expanded="true"
+              title="7. 内置 Git 管理">
+              <span class="bd-links-btn-label">7. 内置 Git 管理</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1068,22 +1243,25 @@
                 
                 <li>
                   <a href="/zh/start/git/01-init-diff-staging.html"
+                    title="7.1 初始化与 Diff"
                     class="bd-links-link d-inline-block rounded ">
-                    7.1 初始化仓库、Diff 与暂存
+                    7.1 初始化与 Diff
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/git/02-commits-snapshots-branches.html"
+                    title="7.2 提交与快照恢复"
                     class="bd-links-link d-inline-block rounded ">
-                    7.2 提交、快照回滚与分支管理
+                    7.2 提交与快照恢复
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/git/03-remote-pat-security.html"
+                    title="7.3 远程与 PAT 认证"
                     class="bd-links-link d-inline-block rounded active">
-                    7.3 远程同步与 PAT 安全认证
+                    7.3 远程与 PAT 认证
                   </a>
                 </li>
                 
@@ -1099,8 +1277,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-9"
-              aria-expanded="false">
-              8. BYOK AI 与绘图工作室
+              aria-expanded="false"
+              title="8. BYOK AI 协作">
+              <span class="bd-links-btn-label">8. BYOK AI 协作</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1112,22 +1291,25 @@
                 
                 <li>
                   <a href="/zh/start/ai/01-api-keys-security.html"
+                    title="8.1 API 与本地 LLM"
                     class="bd-links-link d-inline-block rounded ">
-                    8.1 API 密钥与本地 Ollama 安全设置
+                    8.1 API 与本地 LLM
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/ai/02-ai-chat-confirm-diff.html"
+                    title="8.2 AI 聊天与 Diff"
                     class="bd-links-link d-inline-block rounded ">
-                    8.2 流式 AI 对话与 Confirm Diff
+                    8.2 AI 聊天与 Diff
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/ai/03-image-svg-styles.html"
+                    title="8.3 图片与 SVG 生成"
                     class="bd-links-link d-inline-block rounded ">
-                    8.3 图像/SVG 双引擎与 6 种风格
+                    8.3 图片与 SVG 生成
                   </a>
                 </li>
                 
@@ -1143,8 +1325,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-10"
-              aria-expanded="false">
-              9. 完整语法参考
+              aria-expanded="false"
+              title="9. 语法指南">
+              <span class="bd-links-btn-label">9. 语法指南</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1156,8 +1339,9 @@
                 
                 <li>
                   <a href="/zh/syntax/"
+                    title="查看语法指南"
                     class="bd-links-link d-inline-block rounded ">
-                    Markdown 与 Markdown2 指南
+                    查看语法指南
                   </a>
                 </li>
                 
@@ -1169,8 +1353,9 @@
         <li>
           
             <a href="/zh/changelog.html"
+              title="更新日志 (v1.1.1)"
               class="bd-links-link d-inline-block rounded ">
-              版本历史与更新日志 (v1.1.1)
+              更新日志 (v1.1.1)
             </a>
           
         </li>
@@ -1219,7 +1404,7 @@
       
         
         
-          <li class="breadcrumb-item active" aria-current="page">7.3 GitHub 远程同步与 PAT 令牌获取配置指南</li>
+          <li class="breadcrumb-item active" aria-current="page">7.3 远程仓库（GitHub）关联与 PAT 加密认证</li>
         
       
     
@@ -1227,170 +1412,289 @@
 </nav>
 
     <div class="bd-content ps-lg-4">
-      <h1 id="73-github-远程同步与-pat-令牌获取配置指南">7.3 GitHub 远程同步与 PAT 令牌获取配置指南</h1>
+      
 
-<p>将 MarkSketch 连接到 GitHub，即可在 <strong>macOS 和 Windows</strong> 之间通过加密 HTTPS 安全备份并同步 Markdown 文档。即使是首次配置的新手，按以下步骤也只需 <strong>2 分钟</strong> 即可完成。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+  
+
+  <div class="ms-doc-visual-banner mb-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+      <span class="ms-doc-kicker">BUILT-IN GIT · GITHUB PAT & REMOTE SYNC</span>
+      <span class="ms-doc-ver">MarkSketch v1.1.1</span>
+    </div>
+    <img src="/assets/img/git/promo_git_github_sync.jpg"
+         alt="7.3 远程仓库（GitHub）关联与 PAT 加密认证"
+         class="ms-doc-banner-img"
+         loading="eager">
+  </div>
+
+
+      <h1 id="73-远程仓库github关联与-pat-加密认证">7.3 远程仓库（GitHub）关联与 PAT 加密认证</h1>
+
+<p>关联 GitHub 远程仓库后，即可在多台 <strong>macOS · Windows</strong> 设备之间安全备份并同步 Markdown 文档与批注历史。<em>（iPad · iPhone 以本地 Git 版本管理为主，Android 推荐使用云盘 SAF 同步）</em></p>
+
+<p>即便是第一次配置 GitHub 远程同步的新手，按照下面四个步骤操作，<strong>2 分钟内</strong> 即可顺利完成。</p>
 
 <hr />
 
-<figure class="my-4 bg-white border rounded-4 shadow-sm overflow-hidden" style="border-color:#e2e8f0 !important;">
-  <div class="px-3 px-md-4 py-3 border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2" style="background:#f8fafc;border-color:#e2e8f0 !important;">
+<figure class="ms-doc-figure my-4 pb-3" style="border-bottom: 1px solid #eef2f6;">
+  <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-2">
     <div>
-      <span class="badge rounded-pill text-uppercase fw-semibold mb-1" style="background:#e0e7ff;color:#1e40af;font-size:0.7rem;letter-spacing:0.04em;">真实软件界面 · Git + 文档 + AI 三栏协同</span>
-      <div class="fw-bold text-dark" style="font-size:1.02rem;line-height:1.35;">双重安全网：左侧 Git 快照 + 右侧 Confirm Diff 逐行审阅</div>
+      <div class="text-uppercase fw-bold" style="color: #4f46e5; font-size: 0.7rem; letter-spacing: 0.06em;">真实软件界面 · Git + 文档 + AI 三栏协同</div>
+      <div class="fw-bold text-dark" style="font-size: 0.98rem; line-height: 1.4;">双重安全网：左侧 Git 快照 + 右侧 Confirm Diff 逐行审阅</div>
     </div>
     
-    <span class="badge bg-dark-subtle text-dark border fw-semibold" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.78rem;">⌃⌘3 + ⌥⌘A</span>
+    <span class="ms-doc-key">⌃⌘3 + ⌥⌘A</span>
     
   </div>
-  <div class="p-2 p-md-3" style="background:#f1f5f9;">
-    <img src="/assets/img/screenshots/zh/git-ai-studio.png" alt="双重安全网：左侧 Git 快照 + 右侧 Confirm Diff 逐行审阅" loading="lazy" class="img-fluid rounded-3 border w-100" style="display:block;border-color:#cbd5e1 !important;box-shadow:0 8px 24px rgba(15,23,42,0.08);" />
-  </div>
+  <img src="/assets/img/screenshots/zh/git-ai-studio.png" alt="双重安全网：左侧 Git 快照 + 右侧 Confirm Diff 逐行审阅" loading="lazy" class="img-fluid w-100 my-2" style="display: block; border-radius: 12px; border: 1px solid #e2e8f0;" />
   
-  <figcaption class="px-3 px-md-4 py-3 bg-white border-top" style="border-color:#e2e8f0 !important;">
-    <div class="row g-3">
+  <figcaption class="mt-2 pt-1">
+    <ol class="list-unstyled mb-0">
       
-      <div class="col-12 col-md-4">
-        <div class="d-flex align-items-start gap-2">
-          <span class="badge rounded-circle flex-shrink-0 d-inline-flex align-items-center justify-content-center" style="width:22px;height:22px;background:#1e3a8a;color:#fff;font-size:0.72rem;margin-top:2px;">1</span>
-          <div>
-            <div class="fw-semibold text-dark" style="font-size:0.86rem;line-height:1.35;">AI 改写前 1 秒存快照</div>
-            <div class="text-secondary mt-1" style="font-size:0.8rem;line-height:1.45;">让 AI 大幅润色或翻译前先在左侧提交基线版本，随时可退回。</div>
-          </div>
+      <li class="d-flex align-items-baseline gap-2 py-1" style="font-size: 0.85rem; line-height: 1.55;">
+        <span class="fw-bold flex-shrink-0" style="color: #4f46e5; font-size: 0.78rem; min-width: 1.2rem;">01</span>
+        <div class="text-secondary">
+          <strong class="text-dark">AI 改写前 1 秒存快照</strong> — 让 AI 大幅润色或翻译前先在左侧提交基线版本，随时可退回。
         </div>
-      </div>
+      </li>
       
-      <div class="col-12 col-md-4">
-        <div class="d-flex align-items-start gap-2">
-          <span class="badge rounded-circle flex-shrink-0 d-inline-flex align-items-center justify-content-center" style="width:22px;height:22px;background:#1e3a8a;color:#fff;font-size:0.72rem;margin-top:2px;">2</span>
-          <div>
-            <div class="fw-semibold text-dark" style="font-size:0.86rem;line-height:1.35;">Confirm Diff 逐行审批</div>
-            <div class="text-secondary mt-1" style="font-size:0.8rem;line-height:1.45;">绝不盲目覆盖原稿，红绿行级差异清晰确认后再安全写入。</div>
-          </div>
+      <li class="d-flex align-items-baseline gap-2 py-1" style="font-size: 0.85rem; line-height: 1.55;">
+        <span class="fw-bold flex-shrink-0" style="color: #4f46e5; font-size: 0.78rem; min-width: 1.2rem;">02</span>
+        <div class="text-secondary">
+          <strong class="text-dark">Confirm Diff 逐行审批</strong> — 绝不盲目覆盖原稿，红绿行级差异清晰确认后再安全写入。
         </div>
-      </div>
+      </li>
       
-      <div class="col-12 col-md-4">
-        <div class="d-flex align-items-start gap-2">
-          <span class="badge rounded-circle flex-shrink-0 d-inline-flex align-items-center justify-content-center" style="width:22px;height:22px;background:#1e3a8a;color:#fff;font-size:0.72rem;margin-top:2px;">3</span>
-          <div>
-            <div class="fw-semibold text-dark" style="font-size:0.86rem;line-height:1.35;">⌘Z 秒撤与标准 .git 兼容</div>
-            <div class="text-secondary mt-1" style="font-size:0.8rem;line-height:1.45;">兼享即时撤销与标准 Git 仓库历史，作者始终掌握 100% 控制权。</div>
-          </div>
+      <li class="d-flex align-items-baseline gap-2 py-1" style="font-size: 0.85rem; line-height: 1.55;">
+        <span class="fw-bold flex-shrink-0" style="color: #4f46e5; font-size: 0.78rem; min-width: 1.2rem;">03</span>
+        <div class="text-secondary">
+          <strong class="text-dark">⌘Z 秒撤与标准 .git 兼容</strong> — 兼享即时撤销与标准 Git 仓库历史，作者始终掌握 100% 控制权。
         </div>
-      </div>
+      </li>
       
-    </div>
+    </ol>
   </figcaption>
   
 </figure>
 
-<h2 id="为什么需要-pat-令牌而不是账户密码">为什么需要 PAT 令牌而不是账户密码？</h2>
+<h2 id="为什么要用令牌pat而不是-github-登录密码">为什么要用“令牌（PAT）”而不是 GitHub 登录密码？</h2>
 
-<p>出于安全政策，GitHub 已停止在 Git HTTPS Push/Pull 中直接使用登录密码。您只需在 GitHub 生成一次专用的 <strong>Personal Access Token（个人访问令牌，PAT）</strong> 并填入 MarkSketch，即可安全同步。</p>
+<p>出于安全政策要求，GitHub 已禁止在 Git 客户端（HTTPS Push/Pull）中直接使用账户登录密码，而是改用专为第三方应用签发的 <strong>Personal Access Token（PAT，个人访问令牌）</strong> 注册到 MarkSketch 中。</p>
 
 <table>
   <thead>
     <tr>
       <th style="text-align: left">令牌类型</th>
-      <th style="text-align: left">前缀</th>
+      <th style="text-align: left">前缀标识</th>
       <th style="text-align: left">权限范围</th>
-      <th style="text-align: left">适用人群</th>
+      <th style="text-align: left">推荐场景</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td style="text-align: left"><strong>Classic 令牌</strong> <em>（新手推荐）</em></td>
       <td style="text-align: left"><code class="language-plaintext highlighter-rouge">ghp_...</code></td>
-      <td style="text-align: left">您的全部仓库（公开与私有）</td>
-      <td style="text-align: left">希望快速同步多个文档仓库的用户</td>
+      <td style="text-align: left">账号下全部 GitHub 仓库（公开与私有）</td>
+      <td style="text-align: left">希望快速便捷地关联多个文档仓库</td>
     </tr>
     <tr>
-      <td style="text-align: left"><strong>Fine-grained 令牌</strong> <em>（最小权限）</em></td>
+      <td style="text-align: left"><strong>Fine-grained 令牌</strong> <em>（精细安全）</em></td>
       <td style="text-align: left"><code class="language-plaintext highlighter-rouge">github_pat_...</code></td>
-      <td style="text-align: left">仅限指定的特定仓库</td>
-      <td style="text-align: left">仅希望授权 1~2 个特定仓库的高级用户</td>
+      <td style="text-align: left">仅限手动指定的个别仓库</td>
+      <td style="text-align: left">仅开放 1–2 个特定项目仓库的最小权限控制</td>
     </tr>
   </tbody>
 </table>
 
+<blockquote>
+  <p><strong>第一次配置？</strong> 强烈推荐流程最简单、最不易出错的 <strong>方法 A（Classic 令牌）</strong>。</p>
+</blockquote>
+
 <hr />
 
-<h2 id="第-1-步在-github-获取-pat-令牌">第 1 步：在 GitHub 获取 PAT 令牌</h2>
+<h2 id="step-1-在-github-生成个人访问令牌pat">STEP 1. 在 GitHub 生成个人访问令牌（PAT）</h2>
 
-<p>打开 MarkSketch 左侧 <strong>Git 面板</strong>，点击顶部的 <strong>远程 / GitHub 登录设置</strong> 按钮。</p>
+<p>首先打开 <strong>偏好设置（<code class="language-plaintext highlighter-rouge">⌘,</code> / 设置）→ <code class="language-plaintext highlighter-rouge">GitHub · Git</code> 全局标签页（<code class="language-plaintext highlighter-rouge">v1.1.1</code>）</strong>，或点击左侧 <strong>Git 版本控制</strong> 面板顶部的 <strong>远程配置图标</strong> 打开设置窗口。</p>
 
-<h3 id="方式-a新手推荐--classic-令牌ghp_">方式 A：新手推荐 — Classic 令牌（<code class="language-plaintext highlighter-rouge">ghp_...</code>）</h3>
+<blockquote>
+  <p><strong>全局共享的 <code class="language-plaintext highlighter-rouge">GitHub · Git</code> 设置页（<code class="language-plaintext highlighter-rouge">v1.1.1</code>）</strong>：只需在偏好设置的 <code class="language-plaintext highlighter-rouge">GitHub · Git</code> 标签页中一次性录入 PAT 与默认提交作者，所有已挂载的工作区仓库即可全局共用，直接 Push / Pull。</p>
+</blockquote>
+
+<h3 id="方法-a-新手推荐--1-分钟生成-classic-令牌ghp_">方法 A. 新手推荐 — 1 分钟生成 Classic 令牌（<code class="language-plaintext highlighter-rouge">ghp_...</code>）</h3>
 
 <ol>
-  <li>点击设置窗口中的 <strong><code class="language-plaintext highlighter-rouge">在 GitHub 登录并创建令牌 (repo)</code></strong> 链接（直达：<a href="https://github.com/settings/tokens/new?description=MarkSketch&amp;scopes=repo">创建 Classic 令牌</a>）。</li>
-  <li>在浏览器中登录您的 GitHub 账号（含双重验证）。</li>
-  <li>页面已自动填好 <strong>Note（备注）</strong> 并勾选 <strong><code class="language-plaintext highlighter-rouge">repo</code></strong> 权限。</li>
-  <li>在 <strong>Expiration（有效期）</strong> 中选择期限（如 <code class="language-plaintext highlighter-rouge">90 days</code> 或 <code class="language-plaintext highlighter-rouge">No expiration</code>）。</li>
-  <li>滚动到底部点击绿色的 <strong><code class="language-plaintext highlighter-rouge">Generate token</code></strong>，立即复制显示的 <strong><code class="language-plaintext highlighter-rouge">ghp_...</code></strong> 字符串。</li>
+  <li>点击 MarkSketch 设置窗顶部的 <strong><code class="language-plaintext highlighter-rouge">在浏览器登录 GitHub 并生成令牌（repo 权限）</code></strong> 链接。
+    <ul>
+      <li><em>（Windows 版点击 <strong><code class="language-plaintext highlighter-rouge">打开 Classic PAT 生成页面</code></strong> 按钮。）</em></li>
+      <li>直达链接：<a href="https://github.com/settings/tokens/new?description=MarkSketch&amp;scopes=repo">打开 GitHub Classic 令牌生成页</a></li>
+    </ul>
+  </li>
+  <li>在打开的浏览器中登录您的 GitHub 账号。<em>（如开启了两步验证，请完成验证。）</em></li>
+  <li>页面中以下配置已经 <strong>为您自动填好</strong>：
+    <ul>
+      <li><strong>Note（备注名）</strong>：<code class="language-plaintext highlighter-rouge">MarkSketch Mac</code> 或 <code class="language-plaintext highlighter-rouge">MarkSketch</code></li>
+      <li><strong>Select scopes（权限勾选）</strong>：已自动勾选 <strong><code class="language-plaintext highlighter-rouge">repo</code></strong> <em>（包含私有仓库在内的读写权限）</em></li>
+    </ul>
+  </li>
+  <li>在 <strong>Expiration（有效期）</strong> 中按需选择期限<em>（例如 <code class="language-plaintext highlighter-rouge">90 days</code>、<code class="language-plaintext highlighter-rouge">1 year</code> 或 <code class="language-plaintext highlighter-rouge">No expiration</code>）</em>。</li>
+  <li>滚动到页面最底部，点击绿色 <strong><code class="language-plaintext highlighter-rouge">Generate token</code></strong> 按钮。</li>
+  <li>点击屏幕上以 <strong><code class="language-plaintext highlighter-rouge">ghp_</code></strong> 开头的长字符串右侧的 <strong>复制按钮</strong>，将其复制到剪贴板。</li>
 </ol>
 
 <blockquote>
-  <p>⚠️ <strong>重要提示：</strong> 令牌<strong>仅在创建后的当前页面显示一次</strong>。关闭页面后无法再次查看，请立刻复制并粘贴到 MarkSketch（如不慎遗失，删除旧令牌重新生成即可）。</p>
+  <p><strong>重要提醒！</strong> 出于安全考虑，刚生成的令牌 <strong>仅在当前页面显示一次</strong>。一旦关闭或刷新页面就无法再次查看，请务必立即复制并进入 STEP 2。<em>（若不慎关闭，直接删除旧令牌重新生成即可。）</em></p>
 </blockquote>
 
-<h3 id="方式-b按仓库精细授权--fine-grained-令牌github_pat_">方式 B：按仓库精细授权 — Fine-grained 令牌（<code class="language-plaintext highlighter-rouge">github_pat_...</code>）</h3>
-
-<ol>
-  <li>点击设置窗口中的 <strong><code class="language-plaintext highlighter-rouge">Fine-grained 令牌</code></strong> 链接（直达：<a href="https://github.com/settings/personal-access-tokens/new">创建 Fine-grained 令牌</a>）。</li>
-  <li>填写 <strong>Token name</strong> 与 <strong>Expiration</strong>（默认 <code class="language-plaintext highlighter-rouge">7 days</code>，建议改为 <code class="language-plaintext highlighter-rouge">90 days</code> 等），在 <strong>Repository access</strong> 中选择 <strong><code class="language-plaintext highlighter-rouge">All repositories</code></strong> 或 <strong><code class="language-plaintext highlighter-rouge">Only select repositories</code></strong>。</li>
-  <li>点击 <strong>Permissions</strong> 框右上角的 <strong><code class="language-plaintext highlighter-rouge">+ Add permissions</code></strong> 按钮 <em>（默认为 <code class="language-plaintext highlighter-rouge">Repositories 0</code>，必须手动添加写入权限）</em>。</li>
-  <li>勾选 <strong><code class="language-plaintext highlighter-rouge">Contents</code></strong>，并将新增的 <strong><code class="language-plaintext highlighter-rouge">Contents</code></strong> 权限下拉框改为 <strong><code class="language-plaintext highlighter-rouge">Read and write</code></strong>（<code class="language-plaintext highlighter-rouge">Metadata</code> 会自动设为 <code class="language-plaintext highlighter-rouge">Read-only</code>）。</li>
-  <li>点击 <strong><code class="language-plaintext highlighter-rouge">Generate token</code></strong> 并复制 <strong><code class="language-plaintext highlighter-rouge">github_pat_...</code></strong> 令牌。</li>
-</ol>
-
 <hr />
 
-<h2 id="第-2-步在-marksketch-中粘贴并验证">第 2 步：在 MarkSketch 中粘贴并验证</h2>
+<h3 id="方法-b-仅授权特定仓库--生成-fine-grained-令牌github_pat_">方法 B. 仅授权特定仓库 — 生成 Fine-grained 令牌（<code class="language-plaintext highlighter-rouge">github_pat_...</code>）</h3>
+
+<p>适用于只想开放某 1–2 个指定仓库读写权限的进阶安全需求：</p>
 
 <ol>
-  <li>返回 MarkSketch 的 <strong>GitHub 登录与远程仓库设置</strong> 窗口。</li>
-  <li>将复制的令牌粘贴到 <strong>Personal Access Token (PAT)</strong> 输入框中（<strong>GitHub 用户名</strong>可留空，验证后自动填入）。</li>
-  <li>点击 <strong><code class="language-plaintext highlighter-rouge">登录并验证权限</code></strong> 按钮。</li>
-  <li>验证通过后，系统会自动填入 <strong>GitHub 用户名</strong>、<strong>提交作者姓名/邮箱</strong>，并加载<strong>您的 GitHub 仓库列表</strong>。</li>
-</ol>
-
-<hr />
-
-<h2 id="第-3-步连接远程仓库origin并测试">第 3 步：连接远程仓库（<code class="language-plaintext highlighter-rouge">origin</code>）并测试</h2>
-
-<ol>
-  <li>从下拉菜单 <strong>我的 GitHub 仓库</strong> 中直接选择目标仓库，或手动粘贴 HTTPS 地址（例如 <code class="language-plaintext highlighter-rouge">https://github.com/username/my-notes.git</code>）。
+  <li>点击 MarkSketch 设置窗顶部的 <strong><code class="language-plaintext highlighter-rouge">生成 Fine-grained 令牌</code></strong> 链接。
     <ul>
-      <li><em>（若粘贴了 <code class="language-plaintext highlighter-rouge">git@github.com:...</code> 格式的 SSH 地址，可点击下方按钮一键转换为 HTTPS）</em></li>
+      <li>直达链接：<a href="https://github.com/settings/personal-access-tokens/new">打开 GitHub Fine-grained 令牌生成页</a></li>
     </ul>
   </li>
-  <li>点击 <strong><code class="language-plaintext highlighter-rouge">实时连接测试 (HTTPS + 权限检查)</code></strong> 确认连接和写入权限正常。</li>
-  <li>点击右下角 <strong><code class="language-plaintext highlighter-rouge">加密保存</code></strong> 完成配置。</li>
+  <li>在 <strong>Token name</strong> 输入易于识别的名称（如 <code class="language-plaintext highlighter-rouge">MarkSketch</code>），并设置 <strong>Expiration（有效期）</strong>。<em>（默认仅 <code class="language-plaintext highlighter-rouge">7 days</code>，建议调整为 <code class="language-plaintext highlighter-rouge">90 days</code> 或自定义更长周期。）</em></li>
+  <li>在 <strong>Repository access</strong> 中选择 <strong><code class="language-plaintext highlighter-rouge">All repositories</code></strong> 或 <strong><code class="language-plaintext highlighter-rouge">Only select repositories</code></strong> 并勾选需要同步的仓库。</li>
+  <li>点击下方 <strong>Permissions</strong> 框右上角的 <strong><code class="language-plaintext highlighter-rouge">+ Add permissions</code></strong> 按钮。<em>（默认处于 <code class="language-plaintext highlighter-rouge">Repositories 0</code> 无权限状态，务必手动添加！）</em></li>
+  <li>在列表中找到并勾选 <strong><code class="language-plaintext highlighter-rouge">Contents</code></strong>，然后将 <strong><code class="language-plaintext highlighter-rouge">Contents</code></strong> 右侧下拉框修改为 <strong><code class="language-plaintext highlighter-rouge">Read and write</code></strong>。<em>（此时 <code class="language-plaintext highlighter-rouge">Metadata</code> 会自动附加为 <code class="language-plaintext highlighter-rouge">Read-only</code>。）</em></li>
+  <li>滚动至底部点击 <strong><code class="language-plaintext highlighter-rouge">Generate token</code></strong>，复制生成的 <strong><code class="language-plaintext highlighter-rouge">github_pat_...</code></strong> 字符串。</li>
 </ol>
 
 <hr />
 
-<h2 id="第-4-步日常-pull--push-与安全机制">第 4 步：日常 Pull / Push 与安全机制</h2>
+<h2 id="step-2-在-marksketch-粘贴令牌并自动核验账号">STEP 2. 在 MarkSketch 粘贴令牌并自动核验账号</h2>
+
+<figure class="my-4">
+  <img src="/assets/img/git/promo_git_github_sync.jpg" alt="在偏好设置全局 GitHub·Git 标签页加密保存 PAT，即可跨仓库 Push·Pull，点击远程地址还能直达外部浏览器查看 GitHub。" loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
+  
+  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
+    在偏好设置全局 GitHub·Git 标签页加密保存 PAT，即可跨仓库 Push·Pull，点击远程地址还能直达外部浏览器查看 GitHub。
+  </figcaption>
+  
+</figure>
+
+<ol>
+  <li>返回 MarkSketch 的 <strong>GitHub 登录与远程仓库配置</strong> 窗口。</li>
+  <li>在 <strong><code class="language-plaintext highlighter-rouge">Personal Access Token (PAT)</code></strong> 输入框中粘贴刚才复制的令牌（<code class="language-plaintext highlighter-rouge">ghp_...</code> 或 <code class="language-plaintext highlighter-rouge">github_pat_...</code>）。
+    <ul>
+      <li>点击输入框右侧的 <strong>眼睛图标</strong> 可明文核对粘贴是否完整。</li>
+      <li><strong><code class="language-plaintext highlighter-rouge">GitHub 用户名</code> 一栏无需手动填写</strong>，点击下方验证按钮后会自动回填。</li>
+    </ul>
+  </li>
+  <li>点击 <strong><code class="language-plaintext highlighter-rouge">登录 GitHub 并验证权限</code></strong> 按钮。</li>
+  <li>稍候片刻看到绿色验证通过提示后，以下信息会 <strong>自动填充</strong>：
+    <ul>
+      <li><strong>GitHub 用户名</strong> 自动获取</li>
+      <li><strong>默认提交作者姓名 / 邮箱</strong> 自动补齐<em>（若原先为空）</em></li>
+      <li><strong>权限状态校验</strong>（确认具备 <code class="language-plaintext highlighter-rouge">repo</code> 或 <code class="language-plaintext highlighter-rouge">Fine-grained</code> 写入权限）</li>
+      <li><strong>我的 GitHub 仓库列表</strong> 自动加载</li>
+    </ul>
+  </li>
+</ol>
+
+<hr />
+
+<h2 id="step-3-绑定远程仓库origin与真实连通性测试">STEP 3. 绑定远程仓库（<code class="language-plaintext highlighter-rouge">origin</code>）与真实连通性测试</h2>
+
+<p>若尚未在 GitHub 创建仓库，可先前往 <a href="https://github.com/new">github.com/new</a> 新建一个公开或私有仓库。</p>
+
+<ol>
+  <li>指定 <strong>远程仓库 URL（<code class="language-plaintext highlighter-rouge">origin</code>）</strong>：
+    <ul>
+      <li><strong>最省心方式（直接选择）</strong>：验证通过后，从 <strong><code class="language-plaintext highlighter-rouge">我的 GitHub 仓库</code></strong> 下拉菜单中挑选目标仓库，自动填入 HTTPS 地址。</li>
+      <li><strong>手动粘贴方式</strong>：前往 GitHub 仓库页面点击绿色 <strong><code class="language-plaintext highlighter-rouge">&lt;&gt; Code</code> → <code class="language-plaintext highlighter-rouge">HTTPS</code></strong> 复制地址（如 <code class="language-plaintext highlighter-rouge">https://github.com/username/my-notes.git</code>）并粘贴。</li>
+      <li><em>（小提示：如果不小心粘贴了 <code class="language-plaintext highlighter-rouge">git@github.com:...</code> 形式的 SSH 地址，下方会自动出现 <strong><code class="language-plaintext highlighter-rouge">将 SSH URL 转换为 HTTPS</code></strong> 按钮，一键即可转换。）</em></li>
+    </ul>
+  </li>
+  <li>点击 <strong><code class="language-plaintext highlighter-rouge">真实连接测试（HTTPS + 权限核验）</code></strong> 按钮，确认仓库访问与写入权限全部正常。</li>
+  <li>核对底部的 <strong>提交作者信息（<code class="language-plaintext highlighter-rouge">user.name</code> / <code class="language-plaintext highlighter-rouge">user.email</code>）</strong> 后，点击右下角蓝色 <strong><code class="language-plaintext highlighter-rouge">加密保存</code></strong> 按钮即大功告成。</li>
+</ol>
+
+<hr />
+
+<h2 id="step-4-日常同步pull-与-push">STEP 4. 日常同步：Pull 与 Push</h2>
+
+<p>配置完成后，无需敲击任何终端命令，点几下按钮即可顺畅同步：</p>
 
 <ul>
-  <li><strong>一键同步</strong>：通过 Git 面板顶部的 <strong>Pull</strong>（拉取）和 <strong>Push</strong>（推送）按钮同步更改，分支栏中的 <strong><code class="language-plaintext highlighter-rouge">↑N</code> / <code class="language-plaintext highlighter-rouge">↓N</code></strong> 会实时显示领先/落后提交数。</li>
-  <li><strong>本地加密安全</strong>：PAT 绝不会以明文写入项目目录或 <code class="language-plaintext highlighter-rouge">.git/config</code>。<strong>macOS</strong> 使用 <code class="language-plaintext highlighter-rouge">0600</code> 权限的 <strong>AES-256-GCM</strong> 加密存储；<strong>Windows</strong> 使用绑定当前用户的 <strong>DPAPI</strong> 加密存储。</li>
+  <li><strong>Pull（拉取远程更新）</strong>：需要同步其他设备提交的内容时，点击顶部 <strong>Pull</strong> 按钮。若出现历史分叉需要人工处理，系统会给出清晰指引。</li>
+  <li><strong>Commit &amp; Push（提交并推送到远程）</strong>：暂存（<code class="language-plaintext highlighter-rouge">+</code>）已修改文件、输入提交信息并点击 <strong>Commit</strong>，再点击顶部 <strong>Push</strong> 即刻同步至 GitHub。<em>（首次推送会自动关联上游追踪分支。）</em></li>
+  <li><strong>同步计数徽章</strong>：顶部状态条上的 <strong><code class="language-plaintext highlighter-rouge">↑N</code></strong>（待推送本地提交数）与 <strong><code class="language-plaintext highlighter-rouge">↓N</code></strong>（待拉取远程提交数）让同步状态一目了然。</li>
+  <li><strong>在外部浏览器直达 GitHub 仓库（<code class="language-plaintext highlighter-rouge">v1.1.1</code>）</strong>：点击 Git 侧边栏中的 <strong><code class="language-plaintext highlighter-rouge">github.com/...</code> 远程地址</strong>，或在文件资源管理器中右键点击已关联 GitHub 的工作区根目录选择 <strong><code class="language-plaintext highlighter-rouge">GitHub — 在默认浏览器中打开</code></strong>，即可在系统默认外部浏览器直接查看提交记录、Issues 与 PR（自动复用私有仓库登录态）。</li>
 </ul>
 
 <hr />
 
-<h2 id="常见问题排查">常见问题排查</h2>
+<h2 id="令牌安全性如何保障aes-256-gcm--dpapi">令牌安全性如何保障？（AES-256-GCM · DPAPI）</h2>
 
 <ul>
-  <li><strong>401 认证失败</strong>：请确认粘贴的是 PAT（而非账号密码）、前后没有多余空格且令牌未过期。</li>
-  <li><strong>403 推送被拒绝</strong>：Classic 令牌需勾选 <strong><code class="language-plaintext highlighter-rouge">repo</code></strong>；Fine-grained 令牌需选中目标仓库并通过 <strong><code class="language-plaintext highlighter-rouge">+ Add permissions</code></strong> 添加 <strong><code class="language-plaintext highlighter-rouge">Contents: Read and write</code></strong>（若显示 <code class="language-plaintext highlighter-rouge">Repositories 0</code> 则推送会报 <code class="language-plaintext highlighter-rouge">403</code>）。</li>
-  <li><strong>SSH 地址无法连接</strong>：MarkSketch 使用 HTTPS + PAT 认证，请改用 <code class="language-plaintext highlighter-rouge">https://github.com/user/repo.git</code>。</li>
+  <li><strong>绝不明文落盘至工作区或 <code class="language-plaintext highlighter-rouge">.git/config</code></strong>：您输入的 PAT 绝不会以明文形式写入 Markdown 工作文件夹或 <code class="language-plaintext highlighter-rouge">.git/config</code>，即使公开或分享仓库目录也不会泄露密钥。</li>
+  <li><strong>macOS</strong>：采用 <strong>AES-256-GCM</strong> 加密保存在应用专属私有安全文件（仅所有者可读 <code class="language-plaintext highlighter-rouge">0600</code> 权限）中，仅在执行 Push/Pull 时于内存短暂解密完成 HTTPS 认证。</li>
+  <li><strong>Windows</strong>：保存在与当前 Windows 账户绑定的 <strong>Windows DPAPI</strong> 加密存储中，并与系统安装的 <code class="language-plaintext highlighter-rouge">git.exe</code> 安全交互。</li>
 </ul>
 
 <hr />
 
-<p>下一步：<a href="/zh/start/ai/01-api-keys-security.html">8.1 API 密钥与本地 LLM 安全设置 →</a></p>
+<h2 id="常见问题与排错指南faq">常见问题与排错指南（FAQ）</h2>
+
+<h3 id="q1-提示-401-bad-credentials-或认证失败怎么办">Q1. 提示 <code class="language-plaintext highlighter-rouge">401 Bad credentials</code> 或认证失败怎么办？</h3>
+<ul>
+  <li>常见原因包括误填了普通 GitHub 登录密码、复制令牌时前后带入了空格，或令牌已过期。</li>
+  <li>请返回 STEP 1 重新生成令牌并重新粘贴，点击 <strong><code class="language-plaintext highlighter-rouge">登录 GitHub 并验证权限</code></strong> 进行核验。</li>
+</ul>
+
+<h3 id="q2-登录验证成功但执行-push-时报-403-permission-denied">Q2. 登录验证成功，但执行 <code class="language-plaintext highlighter-rouge">Push</code> 时报 <code class="language-plaintext highlighter-rouge">403 Permission denied</code>？</h3>
+<ul>
+  <li>这表示令牌缺少仓库的 <strong>写入权限</strong>：
+    <ul>
+      <li><strong>Classic 令牌</strong>：请确认生成时勾选了 <strong><code class="language-plaintext highlighter-rouge">repo</code></strong> 权限项。</li>
+      <li><strong>Fine-grained 令牌</strong>：请确认 <strong>Repository access</strong> 已覆盖目标仓库（<code class="language-plaintext highlighter-rouge">All repositories</code> 或选定该仓库），并且在 <strong>Permissions → <code class="language-plaintext highlighter-rouge">+ Add permissions</code></strong> 中添加了 <strong><code class="language-plaintext highlighter-rouge">Contents</code></strong> 并设为 <strong><code class="language-plaintext highlighter-rouge">Read and write</code></strong>。（若保持默认的 <code class="language-plaintext highlighter-rouge">Repositories 0</code>，虽然能通过账号登录检查，但 Push 时会触发 <code class="language-plaintext highlighter-rouge">403</code>。）</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="q3-填入了-gitgithubcomusernamerepogit-却无法连接">Q3. 填入了 <code class="language-plaintext highlighter-rouge">git@github.com:username/repo.git</code> 却无法连接？</h3>
+<ul>
+  <li>为免去繁琐的 SSH 密钥配置，MarkSketch 统一采用开箱即用的 <strong>HTTPS + PAT 认证</strong>。</li>
+  <li>请改用 <code class="language-plaintext highlighter-rouge">https://github.com/username/repo.git</code> 格式，或直接点击输入框下方弹出的 <strong><code class="language-plaintext highlighter-rouge">将 SSH URL 转换为 HTTPS</code></strong> 按钮。</li>
+</ul>
+
+<h3 id="q4-忘记了旧令牌或需要在另一台电脑重新配置">Q4. 忘记了旧令牌或需要在另一台电脑重新配置？</h3>
+<ul>
+  <li>GitHub 不会再次明文展示旧令牌。请前往 GitHub 的 <strong>Settings → Developer settings → Personal access tokens</strong> 生成新令牌填入，并及时删除/吊销（<code class="language-plaintext highlighter-rouge">Delete</code> / <code class="language-plaintext highlighter-rouge">Revoke</code>）不再使用的旧令牌。</li>
+</ul>
+
+<hr />
+
+<table>
+  <tbody>
+    <tr>
+      <td><a href="/zh/start/git/02-commits-snapshots-branches.html">← 上一篇：7.2 提交、快照恢复与分支管理</a></td>
+      <td><a href="/zh/start/">手册首页</a></td>
+      <td><a href="/zh/start/ai/01-api-keys-security.html">下一篇：8.1 AI API 密钥与本地加密安全设置 →</a></td>
+    </tr>
+  </tbody>
+</table>
 
     </div>
 

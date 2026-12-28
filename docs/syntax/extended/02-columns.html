@@ -722,6 +722,126 @@
 
 
 
+<style>
+  /* Clean Box-Free Editorial Typography for Manual & Syntax Subpages */
+  .bd-content {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    color: #1e293b;
+  }
+  .ms-doc-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4f46e5;
+  }
+  .ms-doc-ver {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+  }
+  .ms-doc-banner-img {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    max-height: 248px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #eef2f6;
+  }
+  .ms-doc-key {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.16rem 0.48rem;
+    border-radius: 5px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+  .bd-content > h1:first-of-type {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    margin-top: 0.25rem;
+    margin-bottom: 1.15rem;
+  }
+  .bd-content > h2 {
+    font-size: 1.32rem;
+    font-weight: 750;
+    color: #0f172a;
+    margin-top: 2.35rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid #eef2f6;
+    letter-spacing: -0.015em;
+  }
+  .bd-content > h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 1.65rem;
+    margin-bottom: 0.6rem;
+  }
+  .bd-content > p,
+  .bd-content > ul li,
+  .bd-content > ol li {
+    line-height: 1.74;
+    color: #334155;
+  }
+  .bd-content blockquote {
+    border-left: 3px solid #6366f1;
+    background: #f8fafc;
+    padding: 0.85rem 1.15rem;
+    margin: 1.35rem 0;
+    border-radius: 0 10px 10px 0;
+    color: #334155;
+    font-size: 0.93rem;
+  }
+  .bd-content blockquote p:last-child { margin-bottom: 0; }
+  .bd-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-size: 0.9rem;
+  }
+  .bd-content table th {
+    text-align: left;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f8fafc;
+    padding: 0.68rem 0.85rem;
+    border-bottom: 1.5px solid #cbd5e1;
+  }
+  .bd-content table td {
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid #eef2f6;
+    color: #334155;
+    vertical-align: top;
+  }
+  .bd-content hr {
+    border: 0;
+    border-top: 1px solid #eef2f6;
+    margin: 2rem 0;
+    opacity: 1;
+  }
+  .bd-content pre {
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+  }
+  .bd-content code:not(pre code) {
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 0.12rem 0.38rem;
+    border-radius: 5px;
+    font-size: 0.86em;
+  }
+</style>
+
 <div class="container bd-gutter mt-3 my-md-4 bd-layout">
   <aside class="bd-sidebar scrollBar">
     <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="bdSidebar"
@@ -753,6 +873,33 @@
 
 
 
+<style>
+  #bd-docs-nav .bd-links-btn {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    text-align: left;
+  }
+  #bd-docs-nav .bd-links-btn-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  #bd-docs-nav .bd-links-btn svg {
+    flex-shrink: 0;
+  }
+  #bd-docs-nav a.bd-links-link {
+    display: block !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+</style>
+
 <nav class="bd-links w-100" id="bd-docs-nav" aria-label="Docs navigation">
   <ul class="bd-links-nav list-unstyled mb-0 pb-3 pb-md-2 pe-lg-2">
     <li class="bd-links-group py-2">
@@ -764,6 +911,7 @@
         <li>
           
             <a href="/syntax/"
+              title="Syntax Guide Home"
               class="bd-links-link d-inline-block rounded ">
               Syntax Guide Home
             </a>
@@ -777,8 +925,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-2"
-              aria-expanded="false">
-              ① Standard Markdown
+              aria-expanded="false"
+              title="① Standard (GFM)">
+              <span class="bd-links-btn-label">① Standard (GFM)</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -790,36 +939,41 @@
                 
                 <li>
                   <a href="/syntax/standard/"
+                    title="Standard Overview"
                     class="bd-links-link d-inline-block rounded ">
-                    Overview & Compatibility
+                    Standard Overview
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/standard/01-headings-emphasis.html"
+                    title="1.1 Headings &amp; Style"
                     class="bd-links-link d-inline-block rounded ">
-                    1.1 Headings, Paragraphs & Emphasis
+                    1.1 Headings & Style
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/standard/02-lists-quotes.html"
+                    title="1.2 Lists &amp; Quotes"
                     class="bd-links-link d-inline-block rounded ">
-                    1.2 Lists, Checklists & Blockquotes
+                    1.2 Lists & Quotes
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/standard/03-links-images-tables.html"
+                    title="1.3 Links &amp; Tables"
                     class="bd-links-link d-inline-block rounded ">
-                    1.3 Links, Images & Tables
+                    1.3 Links & Tables
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/standard/04-code-html.html"
+                    title="1.4 Code &amp; HTML"
                     class="bd-links-link d-inline-block rounded ">
-                    1.4 Code Blocks & Raw HTML
+                    1.4 Code & HTML
                   </a>
                 </li>
                 
@@ -835,8 +989,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-3"
-              aria-expanded="true">
-              ② Extended Markdown2
+              aria-expanded="true"
+              title="② Markdown2">
+              <span class="bd-links-btn-label">② Markdown2</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -848,57 +1003,65 @@
                 
                 <li>
                   <a href="/syntax/extended/"
+                    title="Markdown2 Overview"
                     class="bd-links-link d-inline-block rounded ">
-                    Markdown2 Overview & Design
+                    Markdown2 Overview
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/01-image-layout.html"
+                    title="2.1 Image Layout"
                     class="bd-links-link d-inline-block rounded ">
-                    2.1 Image Sizing, Alignment & Captions
+                    2.1 Image Layout
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/02-columns.html"
+                    title="2.2 Columns (:::)"
                     class="bd-links-link d-inline-block rounded active">
-                    2.2 Multi-Column Layouts (:::columns)
+                    2.2 Columns (:::)
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/03-callouts.html"
+                    title="2.3 Callouts (Legacy)"
                     class="bd-links-link d-inline-block rounded ">
-                    2.3 Callout Boxes (:::callout)
+                    2.3 Callouts (Legacy)
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/04-includes.html"
+                    title="2.4 Doc Includes"
                     class="bd-links-link d-inline-block rounded ">
-                    2.4 Document Includes & Inline Merge
+                    2.4 Doc Includes
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/05-highlight-math-yaml.html"
+                    title="2.5 Highlight &amp; Math"
                     class="bd-links-link d-inline-block rounded ">
-                    2.5 Highlight, Math & Frontmatter
+                    2.5 Highlight & Math
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/06-mermaid-youtube.html"
+                    title="2.6 Mermaid &amp; Media"
                     class="bd-links-link d-inline-block rounded ">
-                    2.6 Offline Mermaid & Unified Media
+                    2.6 Mermaid & Media
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/07-charts-collapse.html"
+                    title="2.7 Charts &amp; Collapse"
                     class="bd-links-link d-inline-block rounded ">
-                    2.7 8-Type Charts & Collapse (:::collapse)
+                    2.7 Charts & Collapse
                   </a>
                 </li>
                 
@@ -959,23 +1122,172 @@
 </nav>
 
     <div class="bd-content ps-lg-4">
-      <h1 id="22-multi-column-layouts-columns">2.2 Multi-Column Layouts (<code class="language-plaintext highlighter-rouge">:::columns</code>)</h1>
+      
 
-<p>Arrange comparisons, side-by-side code and explanations, or balanced 16:9 lecture slides using intuitive <code class="language-plaintext highlighter-rouge">:::columns</code> containers:</p>
 
-<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>:::columns
-:::col
-<span class="gu">### Left Column</span>
-Explain the architecture or key concept cleanly.
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+  
+
+  <div class="ms-doc-visual-banner mb-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+      <span class="ms-doc-kicker">MARKDOWN2 EXTENDED SYNTAX</span>
+      <span class="ms-doc-ver">MarkSketch v1.1.1</span>
+    </div>
+    <img src="/assets/img/features/syntax_extended_banner.jpg"
+         alt="2.2 Multi-Column Layouts (:::columns)"
+         class="ms-doc-banner-img"
+         loading="eager">
+  </div>
+
+
+      <h1 id="22-multi-column-layouts-columns--">2.2 Multi-Column Layouts (<code class="language-plaintext highlighter-rouge">:::columns{...}</code> + <code class="language-plaintext highlighter-rouge">|||</code>)</h1>
+
+<p>Break free from single-column vertical Markdown and build <strong>2- to 4-column side-by-side layouts</strong> with zero HTML <code class="language-plaintext highlighter-rouge">&lt;div&gt;</code> clutter. Ideal for <strong>image + explanation pairs</strong>, <strong>before/after comparisons</strong>, and <strong>3-column summary grids</strong>.</p>
+
+<hr />
+
+<h2 id="1-basic-structure--shorthand-syntax">1. Basic Structure &amp; Shorthand Syntax</h2>
+
+<p>Wrap the full block between <code class="language-plaintext highlighter-rouge">:::columns</code> and <code class="language-plaintext highlighter-rouge">:::</code>, placing <code class="language-plaintext highlighter-rouge">|||</code> on its own line between columns. Both braced attributes (<code class="language-plaintext highlighter-rouge">{...}</code>) and brace-free <strong>shorthand syntax (<code class="language-plaintext highlighter-rouge">:::columns ratio=4:6 divider</code>)</strong> are supported.</p>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>:::columns{attributes}
+First column content (headings, paragraphs, images, lists, and code blocks all work)
+|||
+Second column content
 :::
-:::col
-<span class="gu">### Right Column</span>
-Place code examples, diagrams, or takeaways side by side.
-:::
+
+<span class="c">&lt;!-- Shorthand syntax without braces (macOS) --&gt;</span>
+:::columns ratio=4:6 divider
+Left column content
+|||
+Right column content
 :::
 </code></pre></div></div>
 
-<p>Supports 2 to 4 responsive columns across desktop, tablet, PDF, and 16:9 Slide Presentation modes.</p>
+<hr />
+
+<blockquote>
+  <p><strong>Platform Compatibility</strong>: <code class="language-plaintext highlighter-rouge">:::columns</code> + <code class="language-plaintext highlighter-rouge">|||</code> plus <code class="language-plaintext highlighter-rouge">ratio=</code> and <code class="language-plaintext highlighter-rouge">card</code> work across <strong>all 4 platforms</strong> (<code class="language-plaintext highlighter-rouge">divider</code> on macOS/iPadOS/Android; <code class="language-plaintext highlighter-rouge">gap=</code> on macOS/iPadOS/Windows). Interactive Preview floating toolbar controls plus <code class="language-plaintext highlighter-rouge">valign</code> and <code class="language-plaintext highlighter-rouge">stack</code> are powered by the <strong>macOS MarkSketch Engine</strong>.</p>
+</blockquote>
+
+<h2 id="2-supported-attributes">2. Supported Attributes</h2>
+
+<h3 id="core-attributes-all-platforms">Core Attributes (All Platforms)</h3>
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">ratio=&lt;ratios&gt;</code> (shorthand <code class="language-plaintext highlighter-rouge">r=&lt;ratios&gt;</code>)</strong>: Relative width proportions across columns (e.g., <code class="language-plaintext highlighter-rouge">ratio=4:6</code>, <code class="language-plaintext highlighter-rouge">ratio=3:7</code>, <code class="language-plaintext highlighter-rouge">ratio=1:2:1</code>; equal widths when omitted).</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">card</code></strong>: Wraps each column in a subtle bordered card surface.</li>
+</ul>
+
+<h3 id="styling-spacing--responsive-attributes">Styling, Spacing &amp; Responsive Attributes</h3>
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">divider</code></strong> <em>(macOS · iPad/iPhone · Android)</em>: Draws a clean 1px vertical divider between columns.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">gap=&lt;px&gt;</code></strong> <em>(macOS · iPad/iPhone · Windows)</em>: Column spacing in pixels (e.g., <code class="language-plaintext highlighter-rouge">gap=16</code>, <code class="language-plaintext highlighter-rouge">gap=28</code>; default <code class="language-plaintext highlighter-rouge">24px</code>).</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">valign=&lt;align&gt;</code> (<code class="language-plaintext highlighter-rouge">top</code>, <code class="language-plaintext highlighter-rouge">middle</code>, <code class="language-plaintext highlighter-rouge">bottom</code>)</strong> <em>(macOS · iPad/iPhone)</em>: Vertical alignment across columns (default <code class="language-plaintext highlighter-rouge">top</code>).</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">stack=&lt;px&gt;</code></strong> <em>(macOS · iPad/iPhone)</em>: Breakpoint width at which columns stack vertically into 1 column on narrow screens (default <code class="language-plaintext highlighter-rouge">560px</code>).</li>
+</ul>
+
+<hr />
+
+<h2 id="3-practical-examples">3. Practical Examples</h2>
+
+<h3 id="example-a-side-by-side-comparison-ratio55-divider">Example A: Side-by-Side Comparison (<code class="language-plaintext highlighter-rouge">ratio=5:5 divider</code>)</h3>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>:::columns{ratio=5:5 divider}
+<span class="gu">#### Traditional Raw HTML</span>
+Requires verbose <span class="sb">`&lt;div&gt;`</span> tags and inline styles that GitHub strips out on upload.
+|||
+<span class="gu">#### MarkSketch Markdown2</span>
+Splits columns cleanly with <span class="sb">`:::columns`</span> and <span class="sb">`|||`</span>, and converts cleanly on GitHub export.
+:::
+</code></pre></div></div>
+
+<p><strong>Rendered in MarkSketch:</strong></p>
+<div class="row g-0 border rounded-3 p-3 my-3 bg-white">
+  <div class="col-md-6 pe-md-3">
+    <h6 class="fw-bold text-dark">Traditional Raw HTML</h6>
+    <p class="small text-secondary mb-0">Requires verbose <code>&lt;div&gt;</code> tags and inline styles that GitHub strips out on upload.</p>
+  </div>
+  <div class="col-md-6 ps-md-3 mt-3 mt-md-0" style="border-left: 1px solid #e2e8f0;">
+    <h6 class="fw-bold text-dark">MarkSketch Markdown2</h6>
+    <p class="small text-secondary mb-0">Splits columns cleanly with <code>:::columns</code> and <code>|||</code>, and converts cleanly on GitHub export.</p>
+  </div>
+</div>
+
+<h3 id="example-b-image--explanation-ratio46-middle-gap28">Example B: Image + Explanation (<code class="language-plaintext highlighter-rouge">ratio=4:6 middle gap=28</code>)</h3>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>:::columns{ratio=4:6 middle gap=28}
+<span class="p">![</span><span class="nv">System Architecture</span><span class="p">](</span><span class="sx">./img/arch.png</span><span class="p">)</span>{w=100% round shadow}
+|||
+<span class="gu">### Architecture Highlights</span>
+<span class="p">-</span> Place a diagram or screenshot on the left.
+<span class="p">-</span> Adding <span class="sb">`middle`</span> vertically centers the explanation beside the image.
+:::
+</code></pre></div></div>
+
+<h3 id="example-c-3-column-summary-cards-card-gap16">Example C: 3-Column Summary Cards (<code class="language-plaintext highlighter-rouge">card gap=16</code>)</h3>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>:::columns{card gap=16}
+<span class="gu">#### 1. Author</span>
+Write directly in Preview and insert columns right from the toolbar.
+|||
+<span class="gu">#### 2. Modularize</span>
+Organize long books cleanly with <span class="sb">`![Chapter](./ch1.md)`</span> includes.
+|||
+<span class="gu">#### 3. Version</span>
+Inspect diffs and restore past snapshots in Built-in Git (<span class="sb">`⌃⌘3`</span>).
+:::
+</code></pre></div></div>
+
+<p><strong>Rendered in MarkSketch:</strong></p>
+<div class="row g-3 my-3">
+  <div class="col-md-4"><div class="p-3 border rounded-3 bg-light h-100"><h6 class="fw-bold text-dark">1. Author</h6><p class="small text-secondary mb-0">Write directly in Preview and insert columns right from the toolbar.</p></div></div>
+  <div class="col-md-4"><div class="p-3 border rounded-3 bg-light h-100"><h6 class="fw-bold text-dark">2. Modularize</h6><p class="small text-secondary mb-0">Organize long books cleanly with <code>![Chapter](./ch1.md)</code> includes.</p></div></div>
+  <div class="col-md-4"><div class="p-3 border rounded-3 bg-light h-100"><h6 class="fw-bold text-dark">3. Version</h6><p class="small text-secondary mb-0">Inspect diffs and restore past snapshots in Built-in Git (<code>⌃⌘3</code>).</p></div></div>
+</div>
+
+<hr />
+
+<h2 id="4-cursor-insertion--floating-column-bar-macos-preview">4. Cursor Insertion &amp; Floating Column Bar (macOS Preview)</h2>
+
+<ul>
+  <li><strong>One-Click Insert</strong>: Click the <strong>Columns</strong> toolbar icon or choose <strong>Format → Markdown2 Columns</strong> to drop a ready-to-edit column template right at your Preview cursor.</li>
+  <li><strong>Floating Column Toolbar</strong>: Clicking inside any multi-column block reveals quick visual controls above it:
+    <ul>
+      <li>Ratio presets: <code class="language-plaintext highlighter-rouge">[1:1]</code> <code class="language-plaintext highlighter-rouge">[4:6]</code> <code class="language-plaintext highlighter-rouge">[6:4]</code> <code class="language-plaintext highlighter-rouge">[3:7]</code></li>
+      <li>Vertical alignment: <code class="language-plaintext highlighter-rouge">[Top]</code> <code class="language-plaintext highlighter-rouge">[Middle]</code> <code class="language-plaintext highlighter-rouge">[Bottom]</code></li>
+      <li>Visual style: <code class="language-plaintext highlighter-rouge">[Divider]</code> <code class="language-plaintext highlighter-rouge">[Card]</code></li>
+      <li>Structure controls: <code class="language-plaintext highlighter-rouge">[+ Add Column]</code> <code class="language-plaintext highlighter-rouge">[- Remove Column]</code> <code class="language-plaintext highlighter-rouge">[Unwrap Columns]</code></li>
+    </ul>
+  </li>
+  <li><strong>Code Block <code class="language-plaintext highlighter-rouge">|||</code> Protection</strong>: A literal <code class="language-plaintext highlighter-rouge">|||</code> inside a fenced code block (<code class="language-plaintext highlighter-rouge">```</code>) never accidentally splits a column.</li>
+  <li><strong>Outline Tree Integration</strong>: Headings (<code class="language-plaintext highlighter-rouge">###</code>, <code class="language-plaintext highlighter-rouge">####</code>) placed inside columns appear automatically in the left Outline Tree (<code class="language-plaintext highlighter-rouge">⌃⌘2</code>).</li>
+</ul>
+
+<hr />
+
+<table>
+  <tbody>
+    <tr>
+      <td><a href="/syntax/extended/01-image-layout.html">← Previous: 2.1 Image Sizing &amp; Alignment</a></td>
+      <td><a href="/syntax/extended/">Extended Overview</a></td>
+      <td><a href="/syntax/extended/03-callouts.html">Next: 2.3 Callout Boxes (<code class="language-plaintext highlighter-rouge">:::callout</code>) →</a></td>
+    </tr>
+  </tbody>
+</table>
 
     </div>
 

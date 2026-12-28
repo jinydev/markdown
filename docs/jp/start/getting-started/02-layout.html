@@ -722,6 +722,126 @@
 
 
 
+<style>
+  /* Clean Box-Free Editorial Typography for Manual & Syntax Subpages */
+  .bd-content {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    color: #1e293b;
+  }
+  .ms-doc-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4f46e5;
+  }
+  .ms-doc-ver {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+  }
+  .ms-doc-banner-img {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    max-height: 248px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #eef2f6;
+  }
+  .ms-doc-key {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.16rem 0.48rem;
+    border-radius: 5px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+  .bd-content > h1:first-of-type {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    margin-top: 0.25rem;
+    margin-bottom: 1.15rem;
+  }
+  .bd-content > h2 {
+    font-size: 1.32rem;
+    font-weight: 750;
+    color: #0f172a;
+    margin-top: 2.35rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid #eef2f6;
+    letter-spacing: -0.015em;
+  }
+  .bd-content > h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 1.65rem;
+    margin-bottom: 0.6rem;
+  }
+  .bd-content > p,
+  .bd-content > ul li,
+  .bd-content > ol li {
+    line-height: 1.74;
+    color: #334155;
+  }
+  .bd-content blockquote {
+    border-left: 3px solid #6366f1;
+    background: #f8fafc;
+    padding: 0.85rem 1.15rem;
+    margin: 1.35rem 0;
+    border-radius: 0 10px 10px 0;
+    color: #334155;
+    font-size: 0.93rem;
+  }
+  .bd-content blockquote p:last-child { margin-bottom: 0; }
+  .bd-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-size: 0.9rem;
+  }
+  .bd-content table th {
+    text-align: left;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f8fafc;
+    padding: 0.68rem 0.85rem;
+    border-bottom: 1.5px solid #cbd5e1;
+  }
+  .bd-content table td {
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid #eef2f6;
+    color: #334155;
+    vertical-align: top;
+  }
+  .bd-content hr {
+    border: 0;
+    border-top: 1px solid #eef2f6;
+    margin: 2rem 0;
+    opacity: 1;
+  }
+  .bd-content pre {
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+  }
+  .bd-content code:not(pre code) {
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 0.12rem 0.38rem;
+    border-radius: 5px;
+    font-size: 0.86em;
+  }
+</style>
+
 <div class="container bd-gutter mt-3 my-md-4 bd-layout">
   <aside class="bd-sidebar scrollBar">
     <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="bdSidebar"
@@ -753,6 +873,33 @@
 
 
 
+<style>
+  #bd-docs-nav .bd-links-btn {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    text-align: left;
+  }
+  #bd-docs-nav .bd-links-btn-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  #bd-docs-nav .bd-links-btn svg {
+    flex-shrink: 0;
+  }
+  #bd-docs-nav a.bd-links-link {
+    display: block !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+</style>
+
 <nav class="bd-links w-100" id="bd-docs-nav" aria-label="Docs navigation">
   <ul class="bd-links-nav list-unstyled mb-0 pb-3 pb-md-2 pe-lg-2">
     <li class="bd-links-group py-2">
@@ -764,8 +911,9 @@
         <li>
           
             <a href="/jp/start/"
+              title="マニュアルホーム"
               class="bd-links-link d-inline-block rounded ">
-              マニュアルホーム（学習ロードマップ）
+              マニュアルホーム
             </a>
           
         </li>
@@ -777,8 +925,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-2"
-              aria-expanded="true">
-              1. 導入と画面構成
+              aria-expanded="true"
+              title="1. 開始・画面構成">
+              <span class="bd-links-btn-label">1. 開始・画面構成</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -790,22 +939,25 @@
                 
                 <li>
                   <a href="/jp/start/getting-started/01-install.html"
+                    title="1.1 インストール"
                     class="bd-links-link d-inline-block rounded ">
-                    1.1 インストールと初回起動（5大プラットフォーム）
+                    1.1 インストール
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/start/getting-started/02-layout.html"
+                    title="1.2 画面とメニュー"
                     class="bd-links-link d-inline-block rounded active">
-                    1.2 メニュー構造と6つの画面エリア
+                    1.2 画面とメニュー
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/start/getting-started/03-plans-restore.html"
+                    title="1.3 体験・購入復元"
                     class="bd-links-link d-inline-block rounded ">
-                    1.3 30日無料体験・プランと購入の復元
+                    1.3 体験・購入復元
                   </a>
                 </li>
                 
@@ -821,8 +973,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-3"
-              aria-expanded="false">
-              2. ワークスペースとファイル管理
+              aria-expanded="false"
+              title="2. ワークスペース">
+              <span class="bd-links-btn-label">2. ワークスペース</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -834,29 +987,33 @@
                 
                 <li>
                   <a href="/jp/start/workspace/01-workspace-explorer.html"
+                    title="2.1 フォルダ探索"
                     class="bd-links-link d-inline-block rounded ">
-                    2.1 ローカルフォルダとファイルエクスプローラー
+                    2.1 フォルダ探索
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/start/workspace/02-multitab-quickopen.html"
+                    title="2.2 タブ・クイック開く"
                     class="bd-links-link d-inline-block rounded ">
-                    2.2 マルチタブ・最近の履歴・クイックオープン
+                    2.2 タブ・クイック開く
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/start/workspace/03-cloud-sync.html"
+                    title="2.3 クラウド同期"
                     class="bd-links-link d-inline-block rounded ">
-                    2.3 クラウド同期戦略（iCloud・OneDrive・Drive）
+                    2.3 クラウド同期
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/start/workspace/04-mobile-swipe-move.html"
+                    title="2.4 モバイル移動"
                     class="bd-links-link d-inline-block rounded ">
-                    2.4 モバイルスワイプ作成・ファイル移動
+                    2.4 モバイル移動
                   </a>
                 </li>
                 
@@ -872,8 +1029,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-4"
-              aria-expanded="false">
-              3. ドキュメント編集と執筆マスター
+              aria-expanded="false"
+              title="3. 編集・執筆">
+              <span class="bd-links-btn-label">3. 編集・執筆</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -885,29 +1043,33 @@
                 
                 <li>
                   <a href="/jp/start/editing/01-editing-modes.html"
+                    title="3.1 Preview・分割"
                     class="bd-links-link d-inline-block rounded ">
-                    3.1 Preview 直接編集・Code・1:1 分割
+                    3.1 Preview・分割
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/start/editing/02-save-lock-reload.html"
+                    title="3.2 保存・ロック"
                     class="bd-links-link d-inline-block rounded ">
-                    3.2 保存・自動保存・編集ロック・再読み込み
+                    3.2 保存・ロック
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/start/editing/03-focus-folding-themes.html"
+                    title="3.3 集中・テーマ"
                     class="bd-links-link d-inline-block rounded ">
-                    3.3 集中ツール・折りたたみ・4種テーマ
+                    3.3 集中・テーマ
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/start/editing/04-rich-copy-links.html"
+                    title="3.4 書式コピー"
                     class="bd-links-link d-inline-block rounded ">
-                    3.4 書式付きコピー・スマート貼り付け・リンク
+                    3.4 書式コピー
                   </a>
                 </li>
                 
@@ -923,8 +1085,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-5"
-              aria-expanded="false">
-              4. 生産性機能と OS 統合
+              aria-expanded="false"
+              title="4. 生産性・OS連携">
+              <span class="bd-links-btn-label">4. 生産性・OS連携</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -936,22 +1099,25 @@
                 
                 <li>
                   <a href="/jp/start/productivity/01-command-palette-search.html"
+                    title="4.1 パレット・検索"
                     class="bd-links-link d-inline-block rounded ">
-                    4.1 コマンドパレットと全文検索
+                    4.1 パレット・検索
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/start/productivity/02-os-quicklook.html"
+                    title="4.2 Quick Look"
                     class="bd-links-link d-inline-block rounded ">
-                    4.2 Finder Quick Look と OS 連携
+                    4.2 Quick Look
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/start/productivity/03-settings-shortcuts.html"
+                    title="4.3 設定・ショートカット"
                     class="bd-links-link d-inline-block rounded ">
-                    4.3 環境設定・8言語切替・ショートカット一覧
+                    4.3 設定・ショートカット
                   </a>
                 </li>
                 
@@ -967,8 +1133,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-6"
-              aria-expanded="false">
-              5. エクスポートと共有
+              aria-expanded="false"
+              title="5. エクスポート">
+              <span class="bd-links-btn-label">5. エクスポート</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -980,8 +1147,9 @@
                 
                 <li>
                   <a href="/jp/start/export/01-export-formats.html"
+                    title="5.1 7種出力機能"
                     class="bd-links-link d-inline-block rounded ">
-                    5.1 7種類のエクスポート（PDF・PPTX・DOCX・HTML・MD）
+                    5.1 7種出力機能
                   </a>
                 </li>
                 
@@ -997,8 +1165,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-7"
-              aria-expanded="false">
-              6. 板書・スライド発表・MP4 録画
+              aria-expanded="false"
+              title="6. 板書・発表・録画">
+              <span class="bd-links-btn-label">6. 板書・発表・録画</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1010,36 +1179,41 @@
                 
                 <li>
                   <a href="/jp/start/annotation/01-tools-8types.html"
+                    title="6.1 8種ベクトル板書"
                     class="bd-links-link d-inline-block rounded ">
-                    6.1 板書モードと8種類のベクターツール
+                    6.1 8種ベクトル板書
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/start/annotation/02-scroll-mkink.html"
+                    title="6.2 .mkink 保存"
                     class="bd-links-link d-inline-block rounded ">
-                    6.2 スクロール連動と .mkink 非破壊保存
+                    6.2 .mkink 保存
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/start/annotation/03-lecture-pdf.html"
+                    title="6.3 講義・板書PDF"
                     class="bd-links-link d-inline-block rounded ">
-                    6.3 講義・発表活用と板書付き PDF
+                    6.3 講義・板書PDF
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/start/annotation/04-slides-mp4.html"
+                    title="6.4 16:9発表・MP4"
                     class="bd-links-link d-inline-block rounded ">
-                    6.4 16:9 スライド発表と MP4 講義録画
+                    6.4 16:9発表・MP4
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/start/annotation/05-pdf-viewer-ink.html"
+                    title="6.5 PDF閲覧・板書"
                     class="bd-links-link d-inline-block rounded ">
-                    6.5 PDF閲覧・.pdf.mkink板書・PDFプレゼン
+                    6.5 PDF閲覧・板書
                   </a>
                 </li>
                 
@@ -1055,8 +1229,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-8"
-              aria-expanded="false">
-              7. 内蔵 Git バージョン管理
+              aria-expanded="false"
+              title="7. 内蔵 Git 管理">
+              <span class="bd-links-btn-label">7. 内蔵 Git 管理</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1068,22 +1243,25 @@
                 
                 <li>
                   <a href="/jp/start/git/01-init-diff-staging.html"
+                    title="7.1 初期化・Diff"
                     class="bd-links-link d-inline-block rounded ">
-                    7.1 リポジトリ初期化・Diff・ステージング
+                    7.1 初期化・Diff
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/start/git/02-commits-snapshots-branches.html"
+                    title="7.2 コミット・復元"
                     class="bd-links-link d-inline-block rounded ">
-                    7.2 コミット・スナップショット復元・ブランチ
+                    7.2 コミット・復元
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/start/git/03-remote-pat-security.html"
+                    title="7.3 リモート・PAT"
                     class="bd-links-link d-inline-block rounded ">
-                    7.3 リモート連携と PAT セキュリティ認証
+                    7.3 リモート・PAT
                   </a>
                 </li>
                 
@@ -1099,8 +1277,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-9"
-              aria-expanded="false">
-              8. BYOK AI 協業・画像スタジオ
+              aria-expanded="false"
+              title="8. BYOK AI 執筆">
+              <span class="bd-links-btn-label">8. BYOK AI 執筆</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1112,22 +1291,25 @@
                 
                 <li>
                   <a href="/jp/start/ai/01-api-keys-security.html"
+                    title="8.1 API・ローカルLLM"
                     class="bd-links-link d-inline-block rounded ">
-                    8.1 API キーとローカル LLM の安全設定
+                    8.1 API・ローカルLLM
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/start/ai/02-ai-chat-confirm-diff.html"
+                    title="8.2 AIチャット・Diff"
                     class="bd-links-link d-inline-block rounded ">
-                    8.2 ストリーミング AI チャットと Confirm Diff
+                    8.2 AIチャット・Diff
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/start/ai/03-image-svg-styles.html"
+                    title="8.3 画像・SVG生成"
                     class="bd-links-link d-inline-block rounded ">
-                    8.3 デュアル画像/SVG 生成と6種スタイル
+                    8.3 画像・SVG生成
                   </a>
                 </li>
                 
@@ -1143,8 +1325,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-10"
-              aria-expanded="false">
-              9. 詳細記法リファレンス
+              aria-expanded="false"
+              title="9. 構文ガイド">
+              <span class="bd-links-btn-label">9. 構文ガイド</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1156,8 +1339,9 @@
                 
                 <li>
                   <a href="/jp/syntax/"
+                    title="構文ガイドを開く"
                     class="bd-links-link d-inline-block rounded ">
-                    Markdown・Markdown2・Mermaid ガイド
+                    構文ガイドを開く
                   </a>
                 </li>
                 
@@ -1169,8 +1353,9 @@
         <li>
           
             <a href="/jp/changelog.html"
+              title="アップデート (v1.1.1)"
               class="bd-links-link d-inline-block rounded ">
-              バージョン履歴・更新内容 (v1.1.1)
+              アップデート (v1.1.1)
             </a>
           
         </li>
@@ -1227,51 +1412,165 @@
 </nav>
 
     <div class="bd-content ps-lg-4">
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+  
+
+  <div class="ms-doc-visual-banner mb-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+      <span class="ms-doc-kicker">MARKSKETCH USER MANUAL</span>
+      <span class="ms-doc-ver">MarkSketch v1.1.1</span>
+    </div>
+    <img src="/assets/img/features/manual_01_start.jpg"
+         alt="1.2 メニュー構造と6つの画面エリア"
+         class="ms-doc-banner-img"
+         loading="eager">
+  </div>
+
+
       <h1 id="12-メニュー構造と6つの画面エリア">1.2 メニュー構造と6つの画面エリア</h1>
 
-<p>MarkSketch は執筆に集中できる折りたたみ式6エリア構成を採用しています。</p>
+<p>MarkSketch を初めて起動したときに、どのボタンやパネルがどこにあり、どのような役割を持つかを把握しておくと、初日からプロのように快適に作業できます。デスクトップ（<strong>macOS・Windows</strong>）は6つのワークベンチエリアで構成され、モバイル・タブレット（<strong>iPad・iPhone・Android</strong>）は画面サイズに応じて自動適応するネイティブエクスプローラーとアイコンツールバーを備えています。</p>
 
-<h2 id="1-左ミニレールサイドバー切替">1. 左ミニレール（サイドバー切替）</h2>
+<hr />
+
+<h2 id="1-デスクトップ6つの画面エリアmacoswindows">1. デスクトップ6つの画面エリア（macOS・Windows）</h2>
+
+<h3 id="1-上部タイトルバーtitlebar--quick-actions">1. 上部タイトルバー（Titlebar &amp; Quick Actions）</h3>
 <ul>
-  <li><strong>ファイル一覧（<code class="language-plaintext highlighter-rouge">⌃⌘1</code>）</strong>：登録フォルダと <code class="language-plaintext highlighter-rouge">.md</code> ファイルのツリー表示</li>
-  <li><strong>リアルタイム目次（<code class="language-plaintext highlighter-rouge">⌃⌘2</code>）</strong>：<code class="language-plaintext highlighter-rouge">H1</code>〜<code class="language-plaintext highlighter-rouge">H6</code> 見出しの階層ジャンプ</li>
-  <li><strong>内蔵 Git（<code class="language-plaintext highlighter-rouge">⌃⌘3</code>）</strong>：変更差分・コミット履歴・リモート同期</li>
-  <li><strong>最近の履歴（<code class="language-plaintext highlighter-rouge">⌃⌘4</code>）</strong>：最近編集した文書へ即座にアクセス</li>
+  <li><strong>ファイル名バッジ（インライン改名）</strong>：現在開いている文書名をクリックすると、ダイアログを開かずにその場でファイル名を変更でき、紐づく <code class="language-plaintext highlighter-rouge">.mkink</code> 板書ファイルも自動的にリネームされます。</li>
+  <li><strong>保存（<code class="language-plaintext highlighter-rouge">⌘S</code>）＆再読み込み（<code class="language-plaintext highlighter-rouge">⇧⌘R</code>）</strong>：未保存の変更があるときに保存インジケーターが有効になり、VS Code やクラウド同期など外部でファイルが更新されると「再読み込み」ボタンにオレンジ色の通知ドットが点灯します。</li>
+  <li><strong>検索・AI パネル・設定ボタン</strong>：右側から文書内検索、AI 協業パネル（<code class="language-plaintext highlighter-rouge">⌥⌘A</code>）、環境設定（<code class="language-plaintext highlighter-rouge">⌘,</code>）をワンクリックで開けます。</li>
 </ul>
 
-<h2 id="2-マルチタブバー">2. マルチタブバー</h2>
-<p>複数文書を同時に開いて <code class="language-plaintext highlighter-rouge">⌘T</code> / <code class="language-plaintext highlighter-rouge">⌘W</code> で軽快に切り替えられます。</p>
+<h3 id="2-上部マルチドキュメントタブバー書式ツールバー">2. 上部マルチドキュメントタブバー＆書式ツールバー</h3>
+<ul>
+  <li><strong>マルチタブバー</strong>：複数の <code class="language-plaintext highlighter-rouge">.md</code> 文書をブラウザタブのように並べて開き、切替・ドラッグ並び替え・個別クローズを行えます。</li>
+  <li><strong>書式ツールバー</strong>：元に戻す／やり直し、見出し（<code class="language-plaintext highlighter-rouge">H1〜H6</code>）、太字／斜体／コード、リンク、画像（<code class="language-plaintext highlighter-rouge">⇧⌘I</code>）、YouTube 埋め込み、Markdown2 段組み（<code class="language-plaintext highlighter-rouge">:::columns</code>）・5種コールアウト挿入ボタンが直感的に配置されています。</li>
+  <li><strong>右端クイックトグル</strong>：フォント拡大・縮小倍率、行番号・コード折りたたみ（<code class="language-plaintext highlighter-rouge">⌥⌘L</code>）、ライブ板書モード（<code class="language-plaintext highlighter-rouge">⌥⌘D</code>）、<strong>ワンクリック 16:9 スライド発表（<code class="language-plaintext highlighter-rouge">⌥⌘P</code>）</strong> ボタンが配置されています。</li>
+</ul>
 
-<h2 id="3-書式モードツールバー">3. 書式・モードツールバー</h2>
-<p><strong>Preview 直接編集 / Code / 1:1 分割</strong> の切替、編集ロック、<strong>ライブ板書（<code class="language-plaintext highlighter-rouge">⌥⌘D</code>）</strong>、<strong>16:9 スライド発表（<code class="language-plaintext highlighter-rouge">⌥⌘P</code>）</strong>、<strong>BYOK AI（<code class="language-plaintext highlighter-rouge">⌥⌘A</code>）</strong> をワンクリック操作できます。</p>
+<h3 id="3-左ミニレールactivity-rail">3. 左ミニレール（Activity Rail）</h3>
+<p>スリムな縦型アイコンレールから主要なサイドバーパネルを瞬時に切り替えられます。</p>
+<ul>
+  <li><strong>ファイルエクスプローラー（<code class="language-plaintext highlighter-rouge">⌃⌘1</code>）</strong>：無制限のワークスペースフォルダと配下の <code class="language-plaintext highlighter-rouge">.md</code>・画像ファイルをツリー表示で探索します。</li>
+  <li><strong>階層目次ツリー（<code class="language-plaintext highlighter-rouge">⌃⌘2</code>）</strong>：文書内の <code class="language-plaintext highlighter-rouge">#</code>〜<code class="language-plaintext highlighter-rouge">######</code> 見出しをリアルタイムの階層ツリーで表示し、クリックで該当セクションへ滑らかにジャンプします。</li>
+  <li><strong>内蔵 Git ソース管理（<code class="language-plaintext highlighter-rouge">⌃⌘3</code>）</strong>：変更ファイル数のバッジとともに、Diff・コミット・ブランチ・リモート Push / Pull を管理します。</li>
+  <li><strong>最近のファイル履歴（<code class="language-plaintext highlighter-rouge">⌃⌘4</code>）</strong>：直前に作業した文書を時系列・フォルダグループ別で確認し、頻繁に開く文書を上部にピン留めできます。</li>
+  <li><strong>編集ロック・板書・設定アイコン</strong>：下部から読み取り専用保護ロック、板書モード、環境設定を即座に操作できます。</li>
+</ul>
 
-<h2 id="4-メインキャンバス">4. メインキャンバス</h2>
-<p>4種のテーマ・集中モード・Markdown2 レイアウト・オフライン Mermaid・<code class="language-plaintext highlighter-rouge">.mkink</code> 板書を描画する中心エリアです。</p>
+<h3 id="4-オーバーレイアニメーションドロワー左右スライドパネル">4. オーバーレイアニメーションドロワー（左右スライドパネル）</h3>
+<ul>
+  <li>左側のエクスプローラー・目次・Git・最近のファイルパネルおよび右側の <strong>BYOK AI 協業パネル</strong> は、本文を押し出してレイアウトがちらつかないよう滑らかなオーバーレイアニメーションで開閉します。</li>
+  <li>執筆に完全に集中したいときは、<code class="language-plaintext highlighter-rouge">⌥⌘S</code> で左サイドバー全体を 0.1 秒で非表示にできます。</li>
+</ul>
 
-<h2 id="5-右-ai-ドロワーa">5. 右 AI ドロワー（<code class="language-plaintext highlighter-rouge">⌥⌘A</code>）</h2>
-<p>必要な時だけ展開し、ストリーミングチャット・Confirm Diff・画像/SVG 生成を利用できます。</p>
+<h3 id="5-メイン本文エリアpreviewcode11-分割">5. メイン本文エリア（Preview・Code・1:1 分割）</h3>
+<ul>
+  <li>標準の <strong>Preview 直接編集</strong> 画面でワープロのように仕上がりを見ながらそのまま編集したり、<strong>Code 原文</strong> や <strong>1:1 双方向分割モード</strong> に切り替えて精密に調整したりできます。</li>
+  <li>エクスプローラーで画像ファイル（<code class="language-plaintext highlighter-rouge">.png</code>、<code class="language-plaintext highlighter-rouge">.jpg</code>、<code class="language-plaintext highlighter-rouge">.svg</code>）をクリックすると、本文エリアに専用のネイティブ画像ビューアーが表示されます。</li>
+</ul>
 
-<h2 id="6-下部ステータスバー">6. 下部ステータスバー</h2>
-<p>文字数・単語数・編集ロック状態・現在の Git ブランチ・ズーム倍率・ライセンス状態を確認できます。</p>
+<h3 id="6-下部ステータスバーstatus-bar">6. 下部ステータスバー（Status Bar）</h3>
+<ul>
+  <li><strong>編集ロックピル（読み取り専用／編集中）</strong>：クリック1回で文書の保護ロックを切り替えられます。</li>
+  <li><strong>リアルタイム文書統計</strong>：単語数、文字数、行数、推定読了時間をリアルタイム表示します。</li>
+  <li><strong>自動保存・モード・集中ツール・テーマ</strong>：直近の自動保存時刻、<code class="language-plaintext highlighter-rouge">Preview / Code / 分割</code> 切替、フォーカス／タイプライターモード、4種エディトリアルテーマ選択、現在のプラン状態バッジを一目で確認できます。</li>
+</ul>
 
 <hr />
 
-<p>次へ：<a href="/jp/start/getting-started/03-plans-restore.html">1.3 30日無料体験・プランと購入の復元 →</a></p>
+<h2 id="2-デスクトップ上部メニューバーの全体構成">2. デスクトップ上部メニューバーの全体構成</h2>
+
+<h3 id="marksketchアプリメニュー"><code class="language-plaintext highlighter-rouge">MarkSketch</code>（アプリメニュー）</h3>
+<ul>
+  <li><strong>環境設定（<code class="language-plaintext highlighter-rouge">⌘,</code>）</strong>：一般、画像保存パス、8言語切替、AI／ローカル LLM 設定、Finder 既定アプリ連携、バージョン情報を管理します。</li>
+  <li><strong>MarkSketch サブスクリプション管理…</strong>：30日間体験の残り日数、Basic / Pro / Premium / 買い切りへのアップグレード、購入の復元、オファーコードを管理します。</li>
+</ul>
+
+<h3 id="ファイルfile"><code class="language-plaintext highlighter-rouge">ファイル</code>（File）</h3>
+<ul>
+  <li>新規文書（<code class="language-plaintext highlighter-rouge">⌘N</code>）、新規タブ（<code class="language-plaintext highlighter-rouge">⌘T</code>）、クイックファイルオープン（<code class="language-plaintext highlighter-rouge">⌘P</code>）、ファイルを開く（<code class="language-plaintext highlighter-rouge">⌘O</code>）、ワークスペースフォルダ追加（<code class="language-plaintext highlighter-rouge">⇧⌘O</code>）、保存（<code class="language-plaintext highlighter-rouge">⌘S</code>）、別名で保存（<code class="language-plaintext highlighter-rouge">⇧⌘S</code>）、ディスクから再読み込み（<code class="language-plaintext highlighter-rouge">⇧⌘R</code>）、<strong>7種ドキュメントエクスポート（PDF・16:9 スライド PDF・PowerPoint <code class="language-plaintext highlighter-rouge">.pptx</code>・Word <code class="language-plaintext highlighter-rouge">.docx</code>・HTML・GitHub <code class="language-plaintext highlighter-rouge">.md</code>・結合 <code class="language-plaintext highlighter-rouge">.md</code>）</strong>。</li>
+</ul>
+
+<h3 id="編集書式edit--format"><code class="language-plaintext highlighter-rouge">編集</code>・<code class="language-plaintext highlighter-rouge">書式</code>（Edit &amp; Format）</h3>
+<ul>
+  <li>統合元に戻す（<code class="language-plaintext highlighter-rouge">⌘Z</code>）・やり直し（<code class="language-plaintext highlighter-rouge">⇧⌘Z</code>）、<strong>書式付きコピー（<code class="language-plaintext highlighter-rouge">⌥⌘C</code>）</strong>、<strong>スマート貼り付け（<code class="language-plaintext highlighter-rouge">⇧⌥⌘V</code>）</strong>、テキスト強調、見出し <code class="language-plaintext highlighter-rouge">H1〜H6</code>、リンク／画像／YouTube／Mermaid コードブロック、Markdown2 段組み・コールアウト、<strong>文書分割およびインライン結合（<code class="language-plaintext highlighter-rouge">⌥⌘E</code>）</strong>。</li>
+</ul>
+
+<h3 id="表示view"><code class="language-plaintext highlighter-rouge">表示</code>（View）</h3>
+<ul>
+  <li>文書内検索（<code class="language-plaintext highlighter-rouge">⌘F</code>）、<strong>ワークスペース全体検索（<code class="language-plaintext highlighter-rouge">⇧⌘F</code>）</strong>、<strong>コマンドパレット（<code class="language-plaintext highlighter-rouge">⇧⌘K</code>）</strong>、表示モード切替（<code class="language-plaintext highlighter-rouge">⌥⌘1</code> / <code class="language-plaintext highlighter-rouge">2</code> / <code class="language-plaintext highlighter-rouge">3</code>、<code class="language-plaintext highlighter-rouge">⌘/</code>）、行番号・折りたたみ（<code class="language-plaintext highlighter-rouge">⌥⌘L</code>）、板書モード（<code class="language-plaintext highlighter-rouge">⌥⌘D</code>）、板書レイヤー表示／非表示（<code class="language-plaintext highlighter-rouge">⌥⌘H</code>）、<strong>16:9 スライド発表開始（<code class="language-plaintext highlighter-rouge">⌥⌘P</code>）</strong>、フォーカス（<code class="language-plaintext highlighter-rouge">⌥⌘F</code>）、タイプライター（<code class="language-plaintext highlighter-rouge">⇧⌘T</code>）、4種テーマ。</li>
+</ul>
 
 <hr />
 
-<h2 id="実際の画面で見る-4-つの主要レイアウト日本語-ui">実際の画面で見る 4 つの主要レイアウト（日本語 UI）</h2>
+<h2 id="3-タブレット折りたたみスマートフォンの画面構成ipadiphoneandroid">3. タブレット・折りたたみ・スマートフォンの画面構成（iPad・iPhone・Android）</h2>
 
-<h3 id="a-メインワークスペースファイル一覧リアルタイム目次">A. メインワークスペース・ファイル一覧・リアルタイム目次</h3>
+<figure class="my-4">
+  <img src="/assets/img/features/man_mobile_swipe.jpg" alt="モバイル・タブレットでは左スワイプでのクイック新規作成や2本指タブ切替ジェスチャーにより、デスクトップに劣らないスピードで作業できます。" loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
+  
+  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
+    モバイル・タブレットでは左スワイプでのクイック新規作成や2本指タブ切替ジェスチャーにより、デスクトップに劣らないスピードで作業できます。
+  </figcaption>
+  
+</figure>
+
+<h3 id="適応型1ペイン2ペイン-ネイティブレイアウト">適応型1ペイン／2ペイン ネイティブレイアウト</h3>
+<ul>
+  <li><strong>iPad・折りたたみ展開時（<code class="language-plaintext highlighter-rouge">580dp+</code>）・14インチ Android タブレット（<code class="language-plaintext highlighter-rouge">840dp+</code>）</strong>：左のファイルエクスプローラーと右の文書エディターが並ぶ2ペイン分割レイアウトに自動最適化されます。</li>
+  <li><strong>iPhone・バー型スマホ・折りたたみ収納時</strong>：エクスプローラー一覧と文書エディターが見やすい1ペイン画面に切り替わり、片手でも快適に閲覧・編集できます。</li>
+</ul>
+
+<h3 id="統一された上部アイコンツールバー">統一された上部アイコンツールバー</h3>
+<ul>
+  <li><strong>エクスプローラー上部</strong>：設定、新規フォルダ、<code class="language-plaintext highlighter-rouge">+</code>（新規文書）の各アイコンがわかりやすく並んでいます。</li>
+  <li><strong>文書エディター上部</strong>：戻る／一覧、<code class="language-plaintext highlighter-rouge">Preview / Code / 分割</code> 切替、編集ロック、目次ドロワー、板書、スライド発表、その他メニュー（エクスポート・Git・AI・検索）が macOS と一貫した操作感で動作します。</li>
+</ul>
+
+<hr />
+
+<table>
+  <tbody>
+    <tr>
+      <td><a href="/jp/start/getting-started/01-install.html">← 前へ：1.1 インストール方法と画面構成</a></td>
+      <td><a href="/jp/start/index.html">マニュアルトップ</a></td>
+      <td><a href="/jp/start/getting-started/03-plans-restore.html">次へ：1.3 30日間無料体験・プランと購入の復元 →</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h2 id="実際の画面で見る-4つの主要レイアウト日本語-ui">実際の画面で見る 4つの主要レイアウト（日本語 UI）</h2>
+
+<h3 id="a-メインワークスペースファイル一覧リアルタイム目次preview-直接編集">A. メインワークスペース（ファイル一覧・リアルタイム目次・Preview 直接編集）</h3>
 <p><img src="/assets/img/screenshots/jp/main-preview.png" alt="MarkSketch 日本語メイン画面" /></p>
 
-<h3 id="b-11-双方向分割同期コード--リアルタイムプレビュー">B. 1:1 双方向分割同期（コード + リアルタイムプレビュー）</h3>
+<h3 id="b-11-双方向分割同期markdown-コード--リアルタイムプレビュー">B. 1:1 双方向分割同期（Markdown コード ＋ リアルタイムプレビュー）</h3>
 <p><img src="/assets/img/screenshots/jp/split-sync.png" alt="MarkSketch 日本語 1:1 分割画面" /></p>
 
-<h3 id="c-ライブベクター板書モード8種ツール--mkink">C. ライブベクター板書モード（8種ツール + <code class="language-plaintext highlighter-rouge">.mkink</code>）</h3>
+<h3 id="c-文書上のライブベクター板書モード8種ツール--mkink">C. 文書上のライブベクター板書モード（8種ツール ＋ <code class="language-plaintext highlighter-rouge">.mkink</code>）</h3>
 <p><img src="/assets/img/screenshots/jp/annotation-ink.png" alt="MarkSketch 日本語板書モード画面" /></p>
 
-<h3 id="d-左-内蔵-git-パネル--右-byok-ai-アシスタント">D. 左 内蔵 Git パネル + 右 BYOK AI アシスタント</h3>
+<h3 id="d-左-内蔵-git-ソース管理--右-byok-ai-アシスタント">D. 左 内蔵 Git ソース管理 ＋ 右 BYOK AI アシスタント</h3>
 <p><img src="/assets/img/screenshots/jp/git-ai-studio.png" alt="MarkSketch 日本語 Git &amp; AI 画面" /></p>
 
     </div>

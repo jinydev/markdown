@@ -1,0 +1,12 @@
+<figure class="my-4">
+  <img src="{{ include.img | relative_url }}"
+       alt="{{ include.caption | default: page.title | strip_html | escape }}"
+       loading="lazy"
+       class="img-fluid w-100"
+       style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;">
+  {% if include.caption %}
+  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
+    {{ include.caption }}
+  </figcaption>
+  {% endif %}
+</figure>

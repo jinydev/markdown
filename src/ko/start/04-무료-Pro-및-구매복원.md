@@ -4,13 +4,13 @@ section: 시작하기 및 설정
 version: MarkSketch v1.0.3
 ---
 
-[홈](../index.md) > [시작하기 및 설정](./index.md) > **1.4 30일 무료 체험 · 플랜 및 구매 복원 안내**
-
 # 1.4 30일 무료 체험 · 3단계 플랜 · 평생회원 및 구매 복원 안내
 
 {% include manual_figure.html lang="ko" key="settings" %}
 
 ## 1. 30일 무료 체험 & 3단계 플랜 + 평생회원 정책
+
+{% include manual_visual.html img="/assets/img/features/pricing_trial_ownership.jpg" caption="설치 즉시 결제 카드 없이 30일간 Premium 전체 기능을 체험하며, 종료 후에도 로컬 .md · .mkink 문서는 영구 무료 열람이 보장됩니다." %}
 
 MarkSketch는 설치 직후 **30일 동안 Premium 전체 기능을 무료로 체험**해 본 뒤, 나의 사용 목적에 가장 잘 맞는 플랜을 합리적으로 선택할 수 있도록 설계되었습니다.
 
@@ -34,6 +34,8 @@ MarkSketch는 설치 직후 **30일 동안 Premium 전체 기능을 무료로 �
 ---
 
 ## 2. 플랫폼별 플랜 선택 및 결제 방법
+
+{% include manual_visual.html img="/assets/img/features/pricing_polar_license.jpg" caption="공식 앱 스토어(Apple · Microsoft · Google) 또는 구독 없는 Polar 1회 평생 라이선스($79.99) 중 원하는 방식을 선택할 수 있습니다." %}
 
 ### macOS (App Store)
 1. 상단 메뉴 **MarkSketch → MarkSketch 구독 관리...** 또는 하단 상태바의 라이선스 배지를 클릭합니다.

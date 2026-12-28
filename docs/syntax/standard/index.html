@@ -62,9 +62,9 @@
   </script>
 
   <!-- Begin Jekyll SEO tag v2.9.0 -->
-<title>① Standard Markdown Overview | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
+<title>Standard Markdown (CommonMark / GFM) Overview | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
 <meta name="generator" content="Jekyll v4.4.1" />
-<meta property="og:title" content="① Standard Markdown Overview" />
+<meta property="og:title" content="Standard Markdown (CommonMark / GFM) Overview" />
 <meta name="author" content="JinyDev" />
 <meta property="og:locale" content="en" />
 <meta name="description" content="Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android." />
@@ -76,9 +76,9 @@
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://mark.jiny.app/assets/img/marksketch_logo.png" />
-<meta name="twitter:title" content="① Standard Markdown Overview" />
+<meta name="twitter:title" content="Standard Markdown (CommonMark / GFM) Overview" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"① Standard Markdown Overview","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/syntax/standard/"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"Standard Markdown (CommonMark / GFM) Overview","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/syntax/standard/"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -722,6 +722,126 @@
 
 
 
+<style>
+  /* Clean Box-Free Editorial Typography for Manual & Syntax Subpages */
+  .bd-content {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    color: #1e293b;
+  }
+  .ms-doc-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4f46e5;
+  }
+  .ms-doc-ver {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+  }
+  .ms-doc-banner-img {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    max-height: 248px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #eef2f6;
+  }
+  .ms-doc-key {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.16rem 0.48rem;
+    border-radius: 5px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+  .bd-content > h1:first-of-type {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    margin-top: 0.25rem;
+    margin-bottom: 1.15rem;
+  }
+  .bd-content > h2 {
+    font-size: 1.32rem;
+    font-weight: 750;
+    color: #0f172a;
+    margin-top: 2.35rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid #eef2f6;
+    letter-spacing: -0.015em;
+  }
+  .bd-content > h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 1.65rem;
+    margin-bottom: 0.6rem;
+  }
+  .bd-content > p,
+  .bd-content > ul li,
+  .bd-content > ol li {
+    line-height: 1.74;
+    color: #334155;
+  }
+  .bd-content blockquote {
+    border-left: 3px solid #6366f1;
+    background: #f8fafc;
+    padding: 0.85rem 1.15rem;
+    margin: 1.35rem 0;
+    border-radius: 0 10px 10px 0;
+    color: #334155;
+    font-size: 0.93rem;
+  }
+  .bd-content blockquote p:last-child { margin-bottom: 0; }
+  .bd-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-size: 0.9rem;
+  }
+  .bd-content table th {
+    text-align: left;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f8fafc;
+    padding: 0.68rem 0.85rem;
+    border-bottom: 1.5px solid #cbd5e1;
+  }
+  .bd-content table td {
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid #eef2f6;
+    color: #334155;
+    vertical-align: top;
+  }
+  .bd-content hr {
+    border: 0;
+    border-top: 1px solid #eef2f6;
+    margin: 2rem 0;
+    opacity: 1;
+  }
+  .bd-content pre {
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+  }
+  .bd-content code:not(pre code) {
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 0.12rem 0.38rem;
+    border-radius: 5px;
+    font-size: 0.86em;
+  }
+</style>
+
 <div class="container bd-gutter mt-3 my-md-4 bd-layout">
   <aside class="bd-sidebar scrollBar">
     <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="bdSidebar"
@@ -753,6 +873,33 @@
 
 
 
+<style>
+  #bd-docs-nav .bd-links-btn {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    text-align: left;
+  }
+  #bd-docs-nav .bd-links-btn-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  #bd-docs-nav .bd-links-btn svg {
+    flex-shrink: 0;
+  }
+  #bd-docs-nav a.bd-links-link {
+    display: block !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+</style>
+
 <nav class="bd-links w-100" id="bd-docs-nav" aria-label="Docs navigation">
   <ul class="bd-links-nav list-unstyled mb-0 pb-3 pb-md-2 pe-lg-2">
     <li class="bd-links-group py-2">
@@ -764,6 +911,7 @@
         <li>
           
             <a href="/syntax/"
+              title="Syntax Guide Home"
               class="bd-links-link d-inline-block rounded ">
               Syntax Guide Home
             </a>
@@ -777,8 +925,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-2"
-              aria-expanded="true">
-              ① Standard Markdown
+              aria-expanded="true"
+              title="① Standard (GFM)">
+              <span class="bd-links-btn-label">① Standard (GFM)</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -790,36 +939,41 @@
                 
                 <li>
                   <a href="/syntax/standard/"
+                    title="Standard Overview"
                     class="bd-links-link d-inline-block rounded active">
-                    Overview & Compatibility
+                    Standard Overview
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/standard/01-headings-emphasis.html"
+                    title="1.1 Headings &amp; Style"
                     class="bd-links-link d-inline-block rounded ">
-                    1.1 Headings, Paragraphs & Emphasis
+                    1.1 Headings & Style
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/standard/02-lists-quotes.html"
+                    title="1.2 Lists &amp; Quotes"
                     class="bd-links-link d-inline-block rounded ">
-                    1.2 Lists, Checklists & Blockquotes
+                    1.2 Lists & Quotes
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/standard/03-links-images-tables.html"
+                    title="1.3 Links &amp; Tables"
                     class="bd-links-link d-inline-block rounded ">
-                    1.3 Links, Images & Tables
+                    1.3 Links & Tables
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/standard/04-code-html.html"
+                    title="1.4 Code &amp; HTML"
                     class="bd-links-link d-inline-block rounded ">
-                    1.4 Code Blocks & Raw HTML
+                    1.4 Code & HTML
                   </a>
                 </li>
                 
@@ -835,8 +989,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-3"
-              aria-expanded="false">
-              ② Extended Markdown2
+              aria-expanded="false"
+              title="② Markdown2">
+              <span class="bd-links-btn-label">② Markdown2</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -848,57 +1003,65 @@
                 
                 <li>
                   <a href="/syntax/extended/"
+                    title="Markdown2 Overview"
                     class="bd-links-link d-inline-block rounded ">
-                    Markdown2 Overview & Design
+                    Markdown2 Overview
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/01-image-layout.html"
+                    title="2.1 Image Layout"
                     class="bd-links-link d-inline-block rounded ">
-                    2.1 Image Sizing, Alignment & Captions
+                    2.1 Image Layout
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/02-columns.html"
+                    title="2.2 Columns (:::)"
                     class="bd-links-link d-inline-block rounded ">
-                    2.2 Multi-Column Layouts (:::columns)
+                    2.2 Columns (:::)
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/03-callouts.html"
+                    title="2.3 Callouts (Legacy)"
                     class="bd-links-link d-inline-block rounded ">
-                    2.3 Callout Boxes (:::callout)
+                    2.3 Callouts (Legacy)
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/04-includes.html"
+                    title="2.4 Doc Includes"
                     class="bd-links-link d-inline-block rounded ">
-                    2.4 Document Includes & Inline Merge
+                    2.4 Doc Includes
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/05-highlight-math-yaml.html"
+                    title="2.5 Highlight &amp; Math"
                     class="bd-links-link d-inline-block rounded ">
-                    2.5 Highlight, Math & Frontmatter
+                    2.5 Highlight & Math
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/06-mermaid-youtube.html"
+                    title="2.6 Mermaid &amp; Media"
                     class="bd-links-link d-inline-block rounded ">
-                    2.6 Offline Mermaid & Unified Media
+                    2.6 Mermaid & Media
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/07-charts-collapse.html"
+                    title="2.7 Charts &amp; Collapse"
                     class="bd-links-link d-inline-block rounded ">
-                    2.7 8-Type Charts & Collapse (:::collapse)
+                    2.7 Charts & Collapse
                   </a>
                 </li>
                 
@@ -943,7 +1106,7 @@
       
         
         
-          <li class="breadcrumb-item active" aria-current="page">① Standard Markdown Overview</li>
+          <li class="breadcrumb-item active" aria-current="page">1. Standard Markdown (CommonMark / GFM) Overview</li>
         
       
     
@@ -951,16 +1114,112 @@
 </nav>
 
     <div class="bd-content ps-lg-4">
-      <h1 id="-standard-markdown-gfm-overview">① Standard Markdown (GFM) Overview</h1>
+      
 
-<p>Every standard Markdown file you already own opens natively in MarkSketch with zero conversion.</p>
 
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+  
+
+  <div class="ms-doc-visual-banner mb-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+      <span class="ms-doc-kicker">STANDARD MARKDOWN · COMMONMARK / GFM</span>
+      <span class="ms-doc-ver">MarkSketch v1.1.1</span>
+    </div>
+    <img src="/assets/img/features/manual_03_syntax.jpg"
+         alt="1. Standard Markdown (CommonMark / GFM) Overview"
+         class="ms-doc-banner-img"
+         loading="eager">
+  </div>
+
+
+      <h1 id="1-standard-markdown-commonmark--gfm-overview">1. Standard Markdown (CommonMark / GFM) Overview</h1>
+
+<p><strong>Standard Markdown</strong> is the universal plain-text format shared across GitHub, Notion, static-site generators, blogs, and developer wikis. MarkSketch parses and renders standard Markdown natively at high speed across every platform using its dedicated native engines (<strong>Apple MarkSketch Engine on macOS &amp; iPadOS/iOS · Windows C# Core · Android Pure Java Core</strong>).</p>
+
+<hr />
+
+<h2 id="marksketch-standard-markdown-support-matrix">MarkSketch Standard Markdown Support Matrix</h2>
+
+<h3 id="full-support-core-syntax-across-all-platforms">Full Support (Core Syntax Across All Platforms)</h3>
+
+<h4 id="headings-paragraphs--emphasis">Headings, Paragraphs &amp; Emphasis</h4>
 <ul>
-  <li><a href="/syntax/standard/01-headings-emphasis.html">1.1 Headings, Paragraphs &amp; Emphasis</a></li>
-  <li><a href="/syntax/standard/02-lists-quotes.html">1.2 Lists, Checklists &amp; Blockquotes</a></li>
-  <li><a href="/syntax/standard/03-links-images-tables.html">1.3 Links, Standard Images &amp; Tables</a></li>
-  <li><a href="/syntax/standard/04-code-html.html">1.4 Code Blocks &amp; Raw HTML</a></li>
+  <li><strong>ATX Headings (<code class="language-plaintext highlighter-rouge">#</code> – <code class="language-plaintext highlighter-rouge">######</code>)</strong>: Unique multilingual slugs, real-time hierarchical Outline Tree (<code class="language-plaintext highlighter-rouge">⌃⌘2</code>), and section folding on macOS.</li>
+  <li><strong>Paragraphs &amp; Line Breaks</strong>: Blank lines separate paragraphs (<code class="language-plaintext highlighter-rouge">&lt;p&gt;</code>), consecutive lines break cleanly (<code class="language-plaintext highlighter-rouge">&lt;br /&gt;</code>), and pressing <code class="language-plaintext highlighter-rouge">Enter</code> in Preview creates a new paragraph.</li>
+  <li><strong>Bold (<code class="language-plaintext highlighter-rouge">**text**</code>, <code class="language-plaintext highlighter-rouge">__text__</code>)</strong>: <code class="language-plaintext highlighter-rouge">⌘B</code> / <code class="language-plaintext highlighter-rouge">Ctrl+B</code> and formatting toolbar.</li>
+  <li><strong>Italic (<code class="language-plaintext highlighter-rouge">*text*</code>, <code class="language-plaintext highlighter-rouge">_text_</code>)</strong>: <code class="language-plaintext highlighter-rouge">⌘I</code> / <code class="language-plaintext highlighter-rouge">Ctrl+I</code> and formatting toolbar.</li>
+  <li><strong>Strikethrough (<code class="language-plaintext highlighter-rouge">~~text~~</code>)</strong>: <code class="language-plaintext highlighter-rouge">⇧⌘X</code> and formatting toolbar.</li>
+  <li><strong>Inline Code (<code class="language-plaintext highlighter-rouge">`code`</code>)</strong>: <code class="language-plaintext highlighter-rouge">⌘E</code> / <code class="language-plaintext highlighter-rouge">Ctrl+E</code> with automatic HTML escaping.</li>
+  <li><strong>Backslash Escapes (<code class="language-plaintext highlighter-rouge">\*</code>, <code class="language-plaintext highlighter-rouge">\#</code>, <code class="language-plaintext highlighter-rouge">\|</code>)</strong>: Supports all 17 escapable punctuation characters (<code class="language-plaintext highlighter-rouge">\*_{}[]()#+-.!~$|=</code>).</li>
 </ul>
+
+<h4 id="lists-blockquotes-code--dividers">Lists, Blockquotes, Code &amp; Dividers</h4>
+<ul>
+  <li><strong>Interactive Task Lists (GFM <code class="language-plaintext highlighter-rouge">- [ ]</code>, <code class="language-plaintext highlighter-rouge">- [x]</code>)</strong>: Click or tap checkboxes directly in Preview with line-accurate two-way sync to source.</li>
+  <li><strong>Blockquotes (<code class="language-plaintext highlighter-rouge">&gt; ...</code>)</strong>: Recursive parsing of headings, lists, code, nested quotes (<code class="language-plaintext highlighter-rouge">&gt;&gt;</code>), and <strong>v1.1.1 8-color <code class="language-plaintext highlighter-rouge">[!color]</code> callout notes</strong>.</li>
+  <li><strong>Fenced Code Blocks (<code class="language-plaintext highlighter-rouge">```lang</code> / <code class="language-plaintext highlighter-rouge">~~~</code>)</strong>: Language badge, offline syntax highlighting, and macOS gutter code folding.</li>
+  <li><strong>Horizontal Rules (<code class="language-plaintext highlighter-rouge">---</code>, <code class="language-plaintext highlighter-rouge">***</code>, <code class="language-plaintext highlighter-rouge">___</code>)</strong>: Instant <code class="language-plaintext highlighter-rouge">&lt;hr&gt;</code> rendering and automatic slide dividers in 16:9 Presentation Mode.</li>
+</ul>
+
+<h4 id="links-images--gfm-tables">Links, Images &amp; GFM Tables</h4>
+<ul>
+  <li><strong>Inline Links (<code class="language-plaintext highlighter-rouge">[Text](URL)</code>)</strong>: <code class="language-plaintext highlighter-rouge">⌘K</code> / <code class="language-plaintext highlighter-rouge">Ctrl+K</code> with automatic <code class="language-plaintext highlighter-rouge">javascript:</code> / <code class="language-plaintext highlighter-rouge">vbscript:</code> XSS blocking.</li>
+  <li><strong>Standard Images (<code class="language-plaintext highlighter-rouge">![Alt](path)</code>)</strong>: Remote URLs, local relative paths (<code class="language-plaintext highlighter-rouge">./img/</code>), clickable empty <code class="language-plaintext highlighter-rouge">![]()</code> placeholders on macOS, plus <strong>v1.1.1 unified <code class="language-plaintext highlighter-rouge">![]()</code> video/audio/YouTube embeds</strong>.</li>
+  <li><strong>GFM Tables</strong>: <code class="language-plaintext highlighter-rouge">:---</code> / <code class="language-plaintext highlighter-rouge">:---:</code> / <code class="language-plaintext highlighter-rouge">---:</code> column alignment, inline formatting inside cells, and <strong>v1.1.1 offline Excel (<code class="language-plaintext highlighter-rouge">.xlsx</code>) / CSV / TSV table import</strong>.</li>
+</ul>
+
+<hr />
+
+<h3 id="partial-support-or-platform-differences">Partial Support or Platform Differences</h3>
+<ul>
+  <li><strong>Unordered &amp; Ordered Lists (<code class="language-plaintext highlighter-rouge">-</code>, <code class="language-plaintext highlighter-rouge">*</code>, <code class="language-plaintext highlighter-rouge">+</code>, <code class="language-plaintext highlighter-rouge">1.</code>)</strong>: Single-level lists are fully supported across all platforms (deep multi-level indentation is flattened in the core parser).</li>
+  <li><strong>Raw HTML (<code class="language-plaintext highlighter-rouge">&lt;details&gt;</code>, <code class="language-plaintext highlighter-rouge">&lt;kbd&gt;</code>, <code class="language-plaintext highlighter-rouge">&lt;u&gt;</code>, etc.)</strong>: Rendered on <strong>macOS, iPad, and iPhone</strong> after automatic <code class="language-plaintext highlighter-rouge">&lt;script&gt;</code> and <code class="language-plaintext highlighter-rouge">on*=</code> XSS sanitization <em>(escaped safely on Windows and Android)</em>.</li>
+</ul>
+
+<hr />
+
+<h3 id="intentionally-unsupported-recommended-standard-alternatives">Intentionally Unsupported (Recommended Standard Alternatives)</h3>
+<ul>
+  <li><strong>Setext Underlined Headings (<code class="language-plaintext highlighter-rouge">===</code> / <code class="language-plaintext highlighter-rouge">---</code>)</strong>: Because <code class="language-plaintext highlighter-rouge">---</code> serves as a horizontal rule and slide divider, always use ATX (<code class="language-plaintext highlighter-rouge">#</code>) headings.</li>
+  <li><strong>4-Space Indented Code Blocks</strong>: Use fenced code blocks (<code class="language-plaintext highlighter-rouge">```</code>) for clarity and language highlighting.</li>
+  <li><strong>Reference-Style &amp; Angle-Bracket Autolinks (<code class="language-plaintext highlighter-rouge">[home][1]</code>, <code class="language-plaintext highlighter-rouge">&lt;https://...&gt;</code>)</strong>: Use standard inline links <code class="language-plaintext highlighter-rouge">[Text](URL)</code>.</li>
+  <li><strong>Footnotes (<code class="language-plaintext highlighter-rouge">[^1]</code>)</strong>: Planned for future evaluation.</li>
+</ul>
+
+<hr />
+
+<h2 id="standard-markdown-chapters">Standard Markdown Chapters</h2>
+<ol>
+  <li><a href="/syntax/standard/01-headings-emphasis.html">1.1 Headings, Paragraphs &amp; Text Emphasis</a></li>
+  <li><a href="/syntax/standard/02-lists-quotes.html">1.2 Lists, Checklists, Multi-Color Blockquotes &amp; Dividers</a></li>
+  <li><a href="/syntax/standard/03-links-images-tables.html">1.3 Links, Standard Images, Tables &amp; Excel/CSV Import</a></li>
+  <li><a href="/syntax/standard/04-code-html.html">1.4 Fenced Code Blocks &amp; Raw HTML</a></li>
+</ol>
+
+<hr />
+
+<table>
+  <tbody>
+    <tr>
+      <td><a href="/syntax/">← Syntax Home</a></td>
+      <td><a href="/syntax/standard/01-headings-emphasis.html">Next: 1.1 Headings, Paragraphs &amp; Emphasis →</a></td>
+    </tr>
+  </tbody>
+</table>
 
     </div>
 

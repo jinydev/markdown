@@ -288,122 +288,41 @@
 </nav>
 
 <!-- v1.1.1 FLAGSHIP 6-PILLAR EXECUTIVE DEEP DIVE -->
+{% assign clh = site.data.changelog_highlights[site_lang] | default: site.data.changelog_highlights.en %}
 <section class="bg-white border-bottom py-5" style="word-break: keep-all;">
   <div class="container" style="max-width: 1040px;">
     <div class="text-center mb-4">
-      <span class="ms-group-title ms-group-new mb-2">✨ v1.1.1 FLAGSHIP HIGHLIGHTS</span>
-      <h2 class="h3 fw-bold text-dark mb-2">
-        {% if site_lang == "ko" %}v1.1.1 최신 통합 업데이트 — 왜 가장 큰 도약인가요?{% else %}What Makes v1.1.1 MarkSketch's Biggest Release Yet{% endif %}
-      </h2>
-      <p class="small text-secondary mx-auto mb-0" style="max-width: 720px; line-height: 1.65;">
-        {% if site_lang == "ko" %}오프라인 데이터 시각화부터 문서 출판(.pptx·.docx), 다중 페이지 PDF 판서, 파일 탐색기 Pro, 공용 GitHub PAT 연동까지 Mac · Windows · iOS · Android 4대 네이티브 앱에 동시 탑재된 6대 핵심 진화를 한눈에 살펴보세요.{% else %}Explore the six headline engineering breakthroughs shipped simultaneously across macOS, Windows, iOS/iPadOS, and Android in v1.1.1.{% endif %}
-      </p>
+      <span class="ms-group-title ms-group-new mb-2">v1.1.1 FLAGSHIP HIGHLIGHTS</span>
+      <h2 class="h3 fw-bold text-dark mb-2">{{ clh.title }}</h2>
+      <p class="small text-secondary mx-auto mb-0" style="max-width: 720px; line-height: 1.65;">{{ clh.subtitle }}</p>
     </div>
 
     <div class="row g-3 g-md-4 mb-4">
+      {% for pil in clh.pillars %}
       <div class="col-md-6 col-lg-4">
         <div class="ms-cl-pillar-card">
-          <div class="d-flex align-items-center justify-content-between mb-2">
-            <span class="fw-bold text-dark">{% if site_lang == "ko" %}📊 오프라인 8종 벡터 차트{% else %}📊 8 Offline Vector Charts{% endif %}</span>
-            <span class="ms-plat-badge is-all">Zero-CDN</span>
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+            <span class="fw-bold text-dark">{{ pil.title }}</span>
+            <span class="ms-plat-badge is-all">{{ pil.badge }}</span>
           </div>
-          <p class="small text-secondary mb-0 lh-base">
-            {% if site_lang == "ko" %}Bar·HBar·Line·Area·Pie·Donut·Radar·Scatter 8종을 순수 벡터 SVG로 오프라인 렌더링하고, 전용 Chart 툴바 삽입 및 Preview 인라인 편집·적용·삭제까지 완결합니다.{% else %}Render Bar, HBar, Line, Area, Pie, Donut, Radar, and Scatter charts as crisp offline SVGs with a dedicated Chart toolbar and inline Preview Edit/Apply/Delete.{% endif %}
-          </p>
+          <p class="small text-secondary mb-0 lh-base">{{ pil.desc }}</p>
         </div>
       </div>
-
-      <div class="col-md-6 col-lg-4">
-        <div class="ms-cl-pillar-card">
-          <div class="d-flex align-items-center justify-content-between mb-2">
-            <span class="fw-bold text-dark">{% if site_lang == "ko" %}🗂️ 접기(::collapse) &amp; 8색 인용{% else %}🗂️ :::collapse &amp; 8-Color Quotes{% endif %}</span>
-            <span class="ms-plat-badge is-all">Markdown2</span>
-          </div>
-          <p class="small text-secondary mb-0 lh-base">
-            {% if site_lang == "ko" %}긴 해설·FAQ를 접고 펼치는 :::collapse와 빈 줄 없이 혼합 가능한 8종 다중 색상 &gt; 주석문을 지원하며, 중복되던 콜아웃 문법을 깔끔하게 통합했습니다.{% else %}Fold walkthroughs with WYSIWYG :::collapse accordions and mix 8 semantic colored &gt; blockquotes seamlessly—all auto-exported to GitHub-native syntax.{% endif %}
-          </p>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4">
-        <div class="ms-cl-pillar-card">
-          <div class="d-flex align-items-center justify-content-between mb-2">
-            <span class="fw-bold text-dark">{% if site_lang == "ko" %}🎬 통합 ![]() 미디어 스트리밍{% else %}🎬 Unified ![]() Media Engine{% endif %}</span>
-            <span class="ms-plat-badge is-all">MP4 · MP3</span>
-          </div>
-          <p class="small text-secondary mb-0 lh-base">
-            {% if site_lang == "ko" %}이미지와 똑같은 ![]() 문법 하나로 YouTube, MP4/WebM 동영상, MP3/WAV 오디오를 인라인 HTML5 플레이어와 로컬 Byte-Range 구간 탐색으로 즉시 재생합니다.{% else %}Embed YouTube, local/remote MP4 videos, and MP3/WAV audio through standard ![]() syntax with smooth local Byte-Range seeking.{% endif %}
-          </p>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4">
-        <div class="ms-cl-pillar-card">
-          <div class="d-flex align-items-center justify-content-between mb-2">
-            <span class="fw-bold text-dark">{% if site_lang == "ko" %}📑 순수 오프라인 .pptx · .docx{% else %}📑 Offline .pptx &amp; .docx Export{% endif %}</span>
-            <span class="ms-plat-badge is-all">OpenXML</span>
-          </div>
-          <p class="small text-secondary mb-0 lh-base">
-            {% if site_lang == "ko" %}pandoc·LibreOffice 없이 내장 OpenXML 엔진으로 16:9 PowerPoint(.pptx)와 네이티브 개요 스타일이 적용된 Microsoft Word(.docx)를 수 초 만에 생성합니다.{% else %}Generate native 16:9 PowerPoint (.pptx) decks and outline-styled Microsoft Word (.docx) documents completely offline with zero external dependencies.{% endif %}
-          </p>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4">
-        <div class="ms-cl-pillar-card">
-          <div class="d-flex align-items-center justify-content-between mb-2">
-            <span class="fw-bold text-dark">{% if site_lang == "ko" %}📄 다중 페이지 PDF 판서{% else %}📄 Multi-Page PDF .pdf.mkink{% endif %}</span>
-            <span class="ms-plat-badge is-all">v1.1.0+</span>
-          </div>
-          <p class="small text-secondary mb-0 lh-base">
-            {% if site_lang == "ko" %}원본 PDF를 손상시키지 않는 .pdf.mkink 사이드카 판서와 가로폭 기준 세로 스크롤 PDF 프레젠테이션으로 논문·교재 강의까지 완벽 지원합니다.{% else %}Read PDFs safely while saving page-anchored vector ink in .pdf.mkink sidecars and presenting in crisp width-fit vertical scroll mode.{% endif %}
-          </p>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4">
-        <div class="ms-cl-pillar-card">
-          <div class="d-flex align-items-center justify-content-between mb-2">
-            <span class="fw-bold text-dark">{% if site_lang == "ko" %}🧭 탐색기 Pro · 공용 PAT · 알림{% else %}🧭 Explorer Pro, PAT &amp; Updates{% endif %}</span>
-            <span class="ms-plat-badge is-all">UX Polish</span>
-          </div>
-          <p class="small text-secondary mb-0 lh-base">
-            {% if site_lang == "ko" %}작업 영역 간 드래그 이동, 덮어쓰기 방지 자동 번호 저장, Excel/CSV 표 자동 삽입, 외부 브라우저 GitHub 열기, 빨간 점멸 업데이트 알림 배지를 통합했습니다.{% else %}Cross-workspace drag-drop moves, non-overwrite numbering, Excel/CSV tables, external browser GitHub links, and blinking update notifications.{% endif %}
-          </p>
-        </div>
-      </div>
+      {% endfor %}
     </div>
 
     <!-- 5-PLATFORM NATIVE ARCHITECTURE PARITY STRIP -->
     <div class="p-4 rounded-4 border" style="background: #f8fafc;">
-      <div class="fw-bold text-dark mb-3">
-        {% if site_lang == "ko" %}🖥️ 5대 플랫폼 순수 네이티브 동시 진화 (v1.1.1 100% 파일 호환){% else %}🖥️ Pure Native Evolution Across All 5 Platforms (v1.1.1 Full File Parity){% endif %}
-      </div>
+      <div class="fw-bold text-dark mb-3">{{ clh.parity_title }}</div>
       <div class="row g-3">
+        {% for os in clh.platforms %}
         <div class="col-sm-6 col-lg-3">
           <div class="ms-cl-os-card">
-            <div class="fw-bold text-dark small mb-1">macOS (SwiftUI · AppKit)</div>
-            <div class="small text-secondary">{% if site_lang == "ko" %}Apple Silicon/Intel 공증 .dmg · Finder Quick Look · 16:9 발표 &amp; MP4 녹화{% else %}Notarized arm64/x86_64 .dmg · Quick Look · 16:9 Slides &amp; MP4 Studio{% endif %}</div>
+            <div class="fw-bold text-dark small mb-1">{{ os.name }}</div>
+            <div class="small text-secondary">{{ os.desc }}</div>
           </div>
         </div>
-        <div class="col-sm-6 col-lg-3">
-          <div class="ms-cl-os-card">
-            <div class="fw-bold text-dark small mb-1">Windows 10/11 (WinUI 3)</div>
-            <div class="small text-secondary">{% if site_lang == "ko" %}MS Store 정식 출시 &amp; x64/ARM64 .exe · Surface Pen · DPAPI PAT 금고{% else %}Live on MS Store &amp; x64/ARM64 .exe · Surface Pen · DPAPI PAT Vault{% endif %}</div>
-          </div>
-        </div>
-        <div class="col-sm-6 col-lg-3">
-          <div class="ms-cl-os-card">
-            <div class="fw-bold text-dark small mb-1">iPadOS · iOS (SwiftUI)</div>
-            <div class="small text-secondary">{% if site_lang == "ko" %}120Hz ProMotion 부드러운 스크롤 · Apple Pencil · iPhone Duo 멀티태스킹{% else %}120Hz ProMotion smooth scroll · Apple Pencil · iPhone Duo adaptive UI{% endif %}</div>
-          </div>
-        </div>
-        <div class="col-sm-6 col-lg-3">
-          <div class="ms-cl-os-card">
-            <div class="fw-bold text-dark small mb-1">Android (Pure Java · M3)</div>
-            <div class="small text-secondary">{% if site_lang == "ko" %}스마트폰·폴더블·14" DeX 3폼팩터 · S-Pen · 로컬 Ollama &amp; 내장 Git{% else %}Phone, Foldable &amp; 14" DeX · S-Pen · Local Ollama &amp; Built-in Git{% endif %}</div>
-          </div>
-        </div>
+        {% endfor %}
       </div>
     </div>
   </div>

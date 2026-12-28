@@ -4,8 +4,6 @@ version: MarkSketch v1.1.1
 compatibility: CommonMark/GFM 100% 하위 호환 + GitHub 표준 마크다운 자동 변환 지원
 ---
 
-[홈](../../index.md) > [문법](../index.md) > **확장 문법 (MarkSketch 고유 · Markdown2)**
-
 # 2. 확장 문법 (MarkSketch 고유 · Markdown2)
 
 **확장 문법(Markdown2)**은 일반 표준 마크다운에는 없지만, 강의 교안·기술 문서·보고서를 훨씬 풍부하고 깔끔하게 정리하기 위해 **MarkSketch가 고유하게 제공하는 확장 문법 체계**입니다.

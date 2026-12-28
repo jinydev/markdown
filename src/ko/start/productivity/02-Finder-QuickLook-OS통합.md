@@ -4,8 +4,6 @@ section: 사용자 매뉴얼
 version: MarkSketch v1.0.3
 ---
 
-[홈](../../index.md) > [사용자 매뉴얼](../index.md) > 4. 파워 유저 생산성 & OS 통합 > **4.2 Finder Quick Look & OS 통합**
-
 # 4.2 Finder Quick Look · 우클릭 새 문서 · OS 통합
 
 MarkSketch는 운영체제와 깊숙이 결합된 순수 네이티브 앱입니다. 앱을 직접 실행하지 않은 상태에서도 **Finder · Windows 탐색기 · iOS 파일 앱**에서 마크다운 문서를 곧바로 미리 보고 생성하고 열어 편집할 수 있습니다.
@@ -15,6 +13,8 @@ MarkSketch는 운영체제와 깊숙이 결합된 순수 네이티브 앱입니�
 {% include manual_figure.html lang="ko" key="workbench" %}
 
 ## 1. macOS Finder Quick Look (`Space` 키 즉시 미리보기)
+
+{% include manual_visual.html img="/assets/img/features/man_quicklook_os.jpg" caption="macOS Finder에서 .md 파일을 선택하고 Space 키만 누르면 앱을 켜지 않고도 Markdown2·차트·Mermaid·.mkink 판서까지 즉시 미리 봅니다." %}
 
 macOS 기본 Finder는 `.md` 파일에서 `Space`를 누르면 꾸밈없는 일반 텍스트 원문만 보여 줍니다. MarkSketch의 Quick Look 확장을 켜면 Finder가 즉시 고품질 마크다운 뷰어로 변신합니다.
 

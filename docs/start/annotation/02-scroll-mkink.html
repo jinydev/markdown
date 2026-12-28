@@ -722,6 +722,126 @@
 
 
 
+<style>
+  /* Clean Box-Free Editorial Typography for Manual & Syntax Subpages */
+  .bd-content {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    color: #1e293b;
+  }
+  .ms-doc-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4f46e5;
+  }
+  .ms-doc-ver {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+  }
+  .ms-doc-banner-img {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    max-height: 248px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #eef2f6;
+  }
+  .ms-doc-key {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.16rem 0.48rem;
+    border-radius: 5px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+  .bd-content > h1:first-of-type {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    margin-top: 0.25rem;
+    margin-bottom: 1.15rem;
+  }
+  .bd-content > h2 {
+    font-size: 1.32rem;
+    font-weight: 750;
+    color: #0f172a;
+    margin-top: 2.35rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid #eef2f6;
+    letter-spacing: -0.015em;
+  }
+  .bd-content > h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 1.65rem;
+    margin-bottom: 0.6rem;
+  }
+  .bd-content > p,
+  .bd-content > ul li,
+  .bd-content > ol li {
+    line-height: 1.74;
+    color: #334155;
+  }
+  .bd-content blockquote {
+    border-left: 3px solid #6366f1;
+    background: #f8fafc;
+    padding: 0.85rem 1.15rem;
+    margin: 1.35rem 0;
+    border-radius: 0 10px 10px 0;
+    color: #334155;
+    font-size: 0.93rem;
+  }
+  .bd-content blockquote p:last-child { margin-bottom: 0; }
+  .bd-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-size: 0.9rem;
+  }
+  .bd-content table th {
+    text-align: left;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f8fafc;
+    padding: 0.68rem 0.85rem;
+    border-bottom: 1.5px solid #cbd5e1;
+  }
+  .bd-content table td {
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid #eef2f6;
+    color: #334155;
+    vertical-align: top;
+  }
+  .bd-content hr {
+    border: 0;
+    border-top: 1px solid #eef2f6;
+    margin: 2rem 0;
+    opacity: 1;
+  }
+  .bd-content pre {
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+  }
+  .bd-content code:not(pre code) {
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 0.12rem 0.38rem;
+    border-radius: 5px;
+    font-size: 0.86em;
+  }
+</style>
+
 <div class="container bd-gutter mt-3 my-md-4 bd-layout">
   <aside class="bd-sidebar scrollBar">
     <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="bdSidebar"
@@ -753,6 +873,33 @@
 
 
 
+<style>
+  #bd-docs-nav .bd-links-btn {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    text-align: left;
+  }
+  #bd-docs-nav .bd-links-btn-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  #bd-docs-nav .bd-links-btn svg {
+    flex-shrink: 0;
+  }
+  #bd-docs-nav a.bd-links-link {
+    display: block !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+</style>
+
 <nav class="bd-links w-100" id="bd-docs-nav" aria-label="Docs navigation">
   <ul class="bd-links-nav list-unstyled mb-0 pb-3 pb-md-2 pe-lg-2">
     <li class="bd-links-group py-2">
@@ -764,8 +911,9 @@
         <li>
           
             <a href="/start/"
+              title="Manual Home"
               class="bd-links-link d-inline-block rounded ">
-              Manual Home (Roadmap)
+              Manual Home
             </a>
           
         </li>
@@ -777,8 +925,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-2"
-              aria-expanded="false">
-              1. Getting Started & Layout
+              aria-expanded="false"
+              title="1. Getting Started">
+              <span class="bd-links-btn-label">1. Getting Started</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -790,22 +939,25 @@
                 
                 <li>
                   <a href="/start/getting-started/01-install.html"
+                    title="1.1 Install &amp; Launch"
                     class="bd-links-link d-inline-block rounded ">
-                    1.1 Install & First Launch (5 Platforms)
+                    1.1 Install & Launch
                   </a>
                 </li>
                 
                 <li>
                   <a href="/start/getting-started/02-layout.html"
+                    title="1.2 Menus &amp; Layout"
                     class="bd-links-link d-inline-block rounded ">
-                    1.2 Menus & 6 Workspace Areas
+                    1.2 Menus & Layout
                   </a>
                 </li>
                 
                 <li>
                   <a href="/start/getting-started/03-plans-restore.html"
+                    title="1.3 Trial &amp; Restore"
                     class="bd-links-link d-inline-block rounded ">
-                    1.3 30-Day Trial, Plans & Restore
+                    1.3 Trial & Restore
                   </a>
                 </li>
                 
@@ -821,8 +973,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-3"
-              aria-expanded="false">
-              2. Workspaces & File Explorer
+              aria-expanded="false"
+              title="2. Workspaces">
+              <span class="bd-links-btn-label">2. Workspaces</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -834,29 +987,33 @@
                 
                 <li>
                   <a href="/start/workspace/01-workspace-explorer.html"
+                    title="2.1 Folders &amp; Explorer"
                     class="bd-links-link d-inline-block rounded ">
-                    2.1 Local Folders & File Explorer
+                    2.1 Folders & Explorer
                   </a>
                 </li>
                 
                 <li>
                   <a href="/start/workspace/02-multitab-quickopen.html"
+                    title="2.2 Tabs &amp; Quick Open"
                     class="bd-links-link d-inline-block rounded ">
-                    2.2 Multi-Tab, Recents & Quick Open
+                    2.2 Tabs & Quick Open
                   </a>
                 </li>
                 
                 <li>
                   <a href="/start/workspace/03-cloud-sync.html"
+                    title="2.3 Cloud Sync"
                     class="bd-links-link d-inline-block rounded ">
-                    2.3 Cloud Sync Strategy
+                    2.3 Cloud Sync
                   </a>
                 </li>
                 
                 <li>
                   <a href="/start/workspace/04-mobile-swipe-move.html"
+                    title="2.4 Mobile Swipe"
                     class="bd-links-link d-inline-block rounded ">
-                    2.4 Mobile Swipe & File Move
+                    2.4 Mobile Swipe
                   </a>
                 </li>
                 
@@ -872,8 +1029,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-4"
-              aria-expanded="false">
-              3. Editing & Writing Mastery
+              aria-expanded="false"
+              title="3. Editing Mastery">
+              <span class="bd-links-btn-label">3. Editing Mastery</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -885,29 +1043,33 @@
                 
                 <li>
                   <a href="/start/editing/01-editing-modes.html"
+                    title="3.1 Preview &amp; Split"
                     class="bd-links-link d-inline-block rounded ">
-                    3.1 Preview Edit, Code & 1:1 Split
+                    3.1 Preview & Split
                   </a>
                 </li>
                 
                 <li>
                   <a href="/start/editing/02-save-lock-reload.html"
+                    title="3.2 Save, Lock &amp; Reload"
                     class="bd-links-link d-inline-block rounded ">
-                    3.2 Save, Auto-Save, Lock & Reload
+                    3.2 Save, Lock & Reload
                   </a>
                 </li>
                 
                 <li>
                   <a href="/start/editing/03-focus-folding-themes.html"
+                    title="3.3 Focus &amp; Themes"
                     class="bd-links-link d-inline-block rounded ">
-                    3.3 Focus Tools, Folding & 4 Themes
+                    3.3 Focus & Themes
                   </a>
                 </li>
                 
                 <li>
                   <a href="/start/editing/04-rich-copy-links.html"
+                    title="3.4 Rich Copy &amp; Links"
                     class="bd-links-link d-inline-block rounded ">
-                    3.4 Rich Copy, Smart Paste & Links
+                    3.4 Rich Copy & Links
                   </a>
                 </li>
                 
@@ -923,8 +1085,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-5"
-              aria-expanded="false">
-              4. Power Productivity & OS
+              aria-expanded="false"
+              title="4. Productivity &amp; OS">
+              <span class="bd-links-btn-label">4. Productivity & OS</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -936,22 +1099,25 @@
                 
                 <li>
                   <a href="/start/productivity/01-command-palette-search.html"
+                    title="4.1 Palette &amp; Search"
                     class="bd-links-link d-inline-block rounded ">
-                    4.1 Command Palette & Global Search
+                    4.1 Palette & Search
                   </a>
                 </li>
                 
                 <li>
                   <a href="/start/productivity/02-os-quicklook.html"
+                    title="4.2 Quick Look &amp; OS"
                     class="bd-links-link d-inline-block rounded ">
-                    4.2 Finder Quick Look & OS Integration
+                    4.2 Quick Look & OS
                   </a>
                 </li>
                 
                 <li>
                   <a href="/start/productivity/03-settings-shortcuts.html"
+                    title="4.3 Settings &amp; Keys"
                     class="bd-links-link d-inline-block rounded ">
-                    4.3 Settings, 8 Languages & Shortcuts
+                    4.3 Settings & Keys
                   </a>
                 </li>
                 
@@ -967,8 +1133,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-6"
-              aria-expanded="false">
-              5. Export & Publishing
+              aria-expanded="false"
+              title="5. Document Export">
+              <span class="bd-links-btn-label">5. Document Export</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -980,8 +1147,9 @@
                 
                 <li>
                   <a href="/start/export/01-export-formats.html"
+                    title="5.1 7 Export Formats"
                     class="bd-links-link d-inline-block rounded ">
-                    5.1 7 Export Formats (PDF, PPTX, DOCX, HTML, MD)
+                    5.1 7 Export Formats
                   </a>
                 </li>
                 
@@ -997,8 +1165,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-7"
-              aria-expanded="true">
-              6. Annotation, Slides & MP4
+              aria-expanded="true"
+              title="6. Ink, Slides &amp; MP4">
+              <span class="bd-links-btn-label">6. Ink, Slides & MP4</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1010,36 +1179,41 @@
                 
                 <li>
                   <a href="/start/annotation/01-tools-8types.html"
+                    title="6.1 8 Vector Tools"
                     class="bd-links-link d-inline-block rounded ">
-                    6.1 Live Annotation & 8 Vector Tools
+                    6.1 8 Vector Tools
                   </a>
                 </li>
                 
                 <li>
                   <a href="/start/annotation/02-scroll-mkink.html"
+                    title="6.2 Scroll &amp; .mkink"
                     class="bd-links-link d-inline-block rounded active">
-                    6.2 Scroll Sync & .mkink Sidecar
+                    6.2 Scroll & .mkink
                   </a>
                 </li>
                 
                 <li>
                   <a href="/start/annotation/03-lecture-pdf.html"
+                    title="6.3 Annotated PDF"
                     class="bd-links-link d-inline-block rounded ">
-                    6.3 Lectures & Annotated PDF Export
+                    6.3 Annotated PDF
                   </a>
                 </li>
                 
                 <li>
                   <a href="/start/annotation/04-slides-mp4.html"
+                    title="6.4 16:9 Slides &amp; MP4"
                     class="bd-links-link d-inline-block rounded ">
-                    6.4 16:9 Slide Presentation & MP4
+                    6.4 16:9 Slides & MP4
                   </a>
                 </li>
                 
                 <li>
                   <a href="/start/annotation/05-pdf-viewer-ink.html"
+                    title="6.5 PDF Viewer &amp; Ink"
                     class="bd-links-link d-inline-block rounded ">
-                    6.5 Read-Only PDF, .pdf.mkink & PDF Presentation
+                    6.5 PDF Viewer & Ink
                   </a>
                 </li>
                 
@@ -1055,8 +1229,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-8"
-              aria-expanded="false">
-              7. Built-in Git Version Control
+              aria-expanded="false"
+              title="7. Built-in Git">
+              <span class="bd-links-btn-label">7. Built-in Git</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1068,22 +1243,25 @@
                 
                 <li>
                   <a href="/start/git/01-init-diff-staging.html"
+                    title="7.1 Init, Diff &amp; Stage"
                     class="bd-links-link d-inline-block rounded ">
-                    7.1 Init Repository, Diff & Staging
+                    7.1 Init, Diff & Stage
                   </a>
                 </li>
                 
                 <li>
                   <a href="/start/git/02-commits-snapshots-branches.html"
+                    title="7.2 Commits &amp; Branch"
                     class="bd-links-link d-inline-block rounded ">
-                    7.2 Commits, Snapshots & Branches
+                    7.2 Commits & Branch
                   </a>
                 </li>
                 
                 <li>
                   <a href="/start/git/03-remote-pat-security.html"
+                    title="7.3 Remote &amp; PAT"
                     class="bd-links-link d-inline-block rounded ">
-                    7.3 Remote Sync & Secure PAT Auth
+                    7.3 Remote & PAT
                   </a>
                 </li>
                 
@@ -1099,8 +1277,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-9"
-              aria-expanded="false">
-              8. BYOK AI & Image Studio
+              aria-expanded="false"
+              title="8. BYOK AI Studio">
+              <span class="bd-links-btn-label">8. BYOK AI Studio</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1112,22 +1291,25 @@
                 
                 <li>
                   <a href="/start/ai/01-api-keys-security.html"
+                    title="8.1 API &amp; Local LLM"
                     class="bd-links-link d-inline-block rounded ">
-                    8.1 API Keys & Local LLM Security
+                    8.1 API & Local LLM
                   </a>
                 </li>
                 
                 <li>
                   <a href="/start/ai/02-ai-chat-confirm-diff.html"
+                    title="8.2 AI Chat &amp; Diff"
                     class="bd-links-link d-inline-block rounded ">
-                    8.2 Streaming AI Chat & Confirm Diff
+                    8.2 AI Chat & Diff
                   </a>
                 </li>
                 
                 <li>
                   <a href="/start/ai/03-image-svg-styles.html"
+                    title="8.3 Image &amp; SVG"
                     class="bd-links-link d-inline-block rounded ">
-                    8.3 Dual Image/SVG & 6 Visual Styles
+                    8.3 Image & SVG
                   </a>
                 </li>
                 
@@ -1143,8 +1325,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-10"
-              aria-expanded="false">
-              9. Syntax Reference
+              aria-expanded="false"
+              title="9. Syntax Guide">
+              <span class="bd-links-btn-label">9. Syntax Guide</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1156,8 +1339,9 @@
                 
                 <li>
                   <a href="/syntax/"
+                    title="Markdown2 Reference"
                     class="bd-links-link d-inline-block rounded ">
-                    Markdown & Markdown2 Guide
+                    Markdown2 Reference
                   </a>
                 </li>
                 
@@ -1169,8 +1353,9 @@
         <li>
           
             <a href="/changelog.html"
+              title="Updates (v1.1.1)"
               class="bd-links-link d-inline-block rounded ">
-              Version History & Changelog (v1.1.1)
+              Updates (v1.1.1)
             </a>
           
         </li>
@@ -1227,82 +1412,166 @@
 </nav>
 
     <div class="bd-content ps-lg-4">
-      <h1 id="62-scroll-sync--mkink-non-destructive-sidecar">6.2 Scroll Sync &amp; <code class="language-plaintext highlighter-rouge">.mkink</code> Non-Destructive Sidecar</h1>
+      
 
-<p>Unlike screen-overlay tools that break the instant you scroll, MarkSketch anchors every stroke directly to your document’s coordinate space.</p>
 
-<hr />
 
-<figure class="my-4 bg-white border rounded-4 shadow-sm overflow-hidden" style="border-color:#e2e8f0 !important;">
-  <div class="px-3 px-md-4 py-3 border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2" style="background:#f8fafc;border-color:#e2e8f0 !important;">
-    <div>
-      <span class="badge rounded-pill text-uppercase fw-semibold mb-1" style="background:#e0e7ff;color:#1e40af;font-size:0.7rem;letter-spacing:0.04em;">REAL APP SCREEN · LIVE VECTOR ANNOTATION</span>
-      <div class="fw-bold text-dark" style="font-size:1.02rem;line-height:1.35;">Scroll-Anchored 8-Tool Vector Ink &amp; Non-Destructive .mkink</div>
-    </div>
-    
-    <span class="badge bg-dark-subtle text-dark border fw-semibold" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.78rem;">⌥⌘D</span>
-    
-  </div>
-  <div class="p-2 p-md-3" style="background:#f1f5f9;">
-    <img src="/assets/img/screenshots/en/annotation-ink.png" alt="Scroll-Anchored 8-Tool Vector Ink &amp; Non-Destructive .mkink" loading="lazy" class="img-fluid rounded-3 border w-100" style="display:block;border-color:#cbd5e1 !important;box-shadow:0 8px 24px rgba(15,23,42,0.08);" />
-  </div>
+
+
+
+
+
+
+
+
+
+
+
   
-  <figcaption class="px-3 px-md-4 py-3 bg-white border-top" style="border-color:#e2e8f0 !important;">
-    <div class="row g-3">
-      
-      <div class="col-12 col-md-4">
-        <div class="d-flex align-items-start gap-2">
-          <span class="badge rounded-circle flex-shrink-0 d-inline-flex align-items-center justify-content-center" style="width:22px;height:22px;background:#1e3a8a;color:#fff;font-size:0.72rem;margin-top:2px;">1</span>
-          <div>
-            <div class="fw-semibold text-dark" style="font-size:0.86rem;line-height:1.35;">8-Tool Floating Bar</div>
-            <div class="text-secondary mt-1" style="font-size:0.8rem;line-height:1.45;">Switch between Pen, Highlighter, Line, Arrow, Rectangle, Ellipse, Memo, and Eraser with 6 colors.</div>
-          </div>
-        </div>
-      </div>
-      
-      <div class="col-12 col-md-4">
-        <div class="d-flex align-items-start gap-2">
-          <span class="badge rounded-circle flex-shrink-0 d-inline-flex align-items-center justify-content-center" style="width:22px;height:22px;background:#1e3a8a;color:#fff;font-size:0.72rem;margin-top:2px;">2</span>
-          <div>
-            <div class="fw-semibold text-dark" style="font-size:0.86rem;line-height:1.35;">Non-Destructive .mkink</div>
-            <div class="text-secondary mt-1" style="font-size:0.8rem;line-height:1.45;">Strokes save to a lightweight JSON sidecar automatically while keeping your .md file 100% pure.</div>
-          </div>
-        </div>
-      </div>
-      
-      <div class="col-12 col-md-4">
-        <div class="d-flex align-items-start gap-2">
-          <span class="badge rounded-circle flex-shrink-0 d-inline-flex align-items-center justify-content-center" style="width:22px;height:22px;background:#1e3a8a;color:#fff;font-size:0.72rem;margin-top:2px;">3</span>
-          <div>
-            <div class="fw-semibold text-dark" style="font-size:0.86rem;line-height:1.35;">Scroll-Synced Precision</div>
-            <div class="text-secondary mt-1" style="font-size:0.8rem;line-height:1.45;">Ink anchors to document coordinates so annotations stay aligned through zoom and scrolling.</div>
-          </div>
-        </div>
-      </div>
-      
+  
+
+  
+
+  <div class="ms-doc-visual-banner mb-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+      <span class="ms-doc-kicker">LIVE VECTOR ANNOTATION (.MKINK)</span>
+      <span class="ms-doc-ver">MarkSketch v1.1.1</span>
     </div>
+    <img src="/assets/img/features/course_02_educator.jpg"
+         alt="6.2 Scroll Sync &amp; .mkink Non-Destructive Sidecar"
+         class="ms-doc-banner-img"
+         loading="eager">
+  </div>
+
+
+      <h1 id="62-scroll--zoom-sync-and-mkink-non-destructive-storage">6.2 Scroll &amp; Zoom Sync and <code class="language-plaintext highlighter-rouge">.mkink</code> Non-Destructive Storage</h1>
+
+<figure class="ms-doc-figure my-4 pb-3" style="border-bottom: 1px solid #eef2f6;">
+  <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-2">
+    <div>
+      <div class="text-uppercase fw-bold" style="color: #4f46e5; font-size: 0.7rem; letter-spacing: 0.06em;">REAL APP SCREEN · LIVE VECTOR ANNOTATION</div>
+      <div class="fw-bold text-dark" style="font-size: 0.98rem; line-height: 1.4;">Scroll-Anchored 8-Tool Vector Ink &amp; Non-Destructive .mkink</div>
+    </div>
+    
+    <span class="ms-doc-key">⌥⌘D</span>
+    
+  </div>
+  <img src="/assets/img/screenshots/en/annotation-ink.png" alt="Scroll-Anchored 8-Tool Vector Ink &amp; Non-Destructive .mkink" loading="lazy" class="img-fluid w-100 my-2" style="display: block; border-radius: 12px; border: 1px solid #e2e8f0;" />
+  
+  <figcaption class="mt-2 pt-1">
+    <ol class="list-unstyled mb-0">
+      
+      <li class="d-flex align-items-baseline gap-2 py-1" style="font-size: 0.85rem; line-height: 1.55;">
+        <span class="fw-bold flex-shrink-0" style="color: #4f46e5; font-size: 0.78rem; min-width: 1.2rem;">01</span>
+        <div class="text-secondary">
+          <strong class="text-dark">8-Tool Floating Bar</strong> — Switch between Pen, Highlighter, Line, Arrow, Rectangle, Ellipse, Memo, and Eraser with 6 colors.
+        </div>
+      </li>
+      
+      <li class="d-flex align-items-baseline gap-2 py-1" style="font-size: 0.85rem; line-height: 1.55;">
+        <span class="fw-bold flex-shrink-0" style="color: #4f46e5; font-size: 0.78rem; min-width: 1.2rem;">02</span>
+        <div class="text-secondary">
+          <strong class="text-dark">Non-Destructive .mkink</strong> — Strokes save to a lightweight JSON sidecar automatically while keeping your .md file 100% pure.
+        </div>
+      </li>
+      
+      <li class="d-flex align-items-baseline gap-2 py-1" style="font-size: 0.85rem; line-height: 1.55;">
+        <span class="fw-bold flex-shrink-0" style="color: #4f46e5; font-size: 0.78rem; min-width: 1.2rem;">03</span>
+        <div class="text-secondary">
+          <strong class="text-dark">Scroll-Synced Precision</strong> — Ink anchors to document coordinates so annotations stay aligned through zoom and scrolling.
+        </div>
+      </li>
+      
+    </ol>
   </figcaption>
   
 </figure>
 
-<h2 id="scroll-synchronized-vector-canvas--extended-margin-ink-v104">Scroll-Synchronized Vector Canvas &amp; Extended Margin Ink (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</h2>
-<p>Scroll up or down freely through a 20-page lecture note — every highlight, arrow, and handwritten equation travels smoothly with the exact paragraph it belongs to and stays razor-sharp at any zoom level.</p>
-<ul>
-  <li><strong>Drawable Left &amp; Right Margins</strong>: On wide desktop windows (Windows · macOS), <strong>iPad</strong>, <strong>Android tablets</strong>, and <strong>unfolded foldables (e.g., Galaxy Z Fold)</strong>, the empty left and right margins outside the 780px reading column automatically expand into writable ink canvas space for margin notes, callout arrows, and sketches.</li>
-  <li><strong>Document-Anchored Cross-Platform Coordinates</strong>: All strokes stay anchored to the document top-left <code class="language-plaintext highlighter-rouge">(0, 0)</code> (negative <code class="language-plaintext highlighter-rouge">x</code> in the left margin, <code class="language-plaintext highlighter-rouge">x &gt; baseDocWidth</code> in the right margin), keeping ink aligned across window resizes and all platforms.</li>
-  <li><strong>Automatic Horizontal Scroll on Compact Screens</strong>: When viewing a document with margin annotations on a narrow window, <strong>iPhone</strong>, or <strong>compact/folded Android phone</strong>, horizontal scrolling automatically activates (centering the document on load) so nothing is ever clipped — while documents without margin ink stay cleanly free of horizontal scrollbars.</li>
-</ul>
+<h2 id="1-document-anchored-11-scroll--zoom-sync">1. Document-Anchored 1:1 Scroll &amp; Zoom Sync</h2>
 
-<h2 id="why-mkink-sidecar-files-matter">Why <code class="language-plaintext highlighter-rouge">.mkink</code> Sidecar Files Matter</h2>
-<p>When you annotate <code class="language-plaintext highlighter-rouge">lecture01.md</code>, MarkSketch saves your strokes into <code class="language-plaintext highlighter-rouge">lecture01.mkink</code> in the exact same folder:</p>
+<p>Conventional screen-drawing tools float a transparent overlay above your monitor, so the moment you scroll or zoom, every annotation detaches from the text underneath.</p>
+
+<p>MarkSketch binds its vector ink layer <strong>directly to the rendered Markdown document’s coordinate space</strong>:</p>
 <ul>
-  <li><strong>Zero Markdown Pollution</strong>: <code class="language-plaintext highlighter-rouge">lecture01.md</code> remains 100% standard plain text readable in GitHub, VS Code, or any static site generator.</li>
-  <li><strong>Git &amp; Cloud Ready</strong>: <code class="language-plaintext highlighter-rouge">.mkink</code> files are lightweight JSON files that sync cleanly over iCloud Drive, OneDrive, Google Drive, and Git across all 5 platforms.</li>
+  <li><strong>True Scroll Lock</strong>: Scroll freely up and down a 20-page lecture note—every underline, arrow, and margin note stays glued to its exact sentence or code line.</li>
+  <li><strong>True Zoom Lock</strong>: Zoom text up or down mid-lecture (<code class="language-plaintext highlighter-rouge">⌘+</code> / <code class="language-plaintext highlighter-rouge">⌘-</code> / <code class="language-plaintext highlighter-rouge">⌘0</code> on macOS, zoom buttons / <code class="language-plaintext highlighter-rouge">Ctrl+0</code> on Windows, pinch zoom on mobile) and every vector stroke scales proportionally with razor-sharp edges.</li>
+  <li><strong>Extended Left/Right Margin Ink &amp; Wide Preview (<code class="language-plaintext highlighter-rouge">v1.0.4</code> → <code class="language-plaintext highlighter-rouge">v1.1.0</code>)</strong>:
+    <ul>
+      <li>Wide monitors and full-screen windows expand comfortable reading width (<code class="language-plaintext highlighter-rouge">1020px</code>), and <strong>the entire empty left and right margin space outside the body column opens automatically as drawable ink canvas</strong>. On desktop (macOS · Windows), <strong>iPad</strong>, <strong>Galaxy Tab</strong>, and <strong>unfolded Galaxy Z Fold</strong>, you can sketch side comments, callout arrows, and derivations right in the margins.</li>
+      <li>Coordinates anchor strictly to the document’s top-left origin <code class="language-plaintext highlighter-rouge">(0, 0)</code> (negative <code class="language-plaintext highlighter-rouge">x</code> in the left margin, <code class="language-plaintext highlighter-rouge">x &gt; bodyWidth</code> in the right margin), preserving exact 1:1 alignment across window resizes and all 5 platforms.</li>
+      <li>Opening a margin-annotated document on a compact screen (<strong>narrow desktop window, iPhone, Galaxy phone, or folded Z Fold</strong>) automatically enables <strong>horizontal scrolling</strong> so nothing is clipped—while ordinary notes without margin ink remain cleanly free of horizontal scrollbars.</li>
+    </ul>
+  </li>
 </ul>
 
 <hr />
 
-<p>Next: <a href="/start/annotation/03-lecture-pdf.html">6.3 Lectures &amp; Annotated PDF Export →</a></p>
+<h2 id="2-non-destructive-mkink-sidecar-files">2. Non-Destructive <code class="language-plaintext highlighter-rouge">.mkink</code> Sidecar Files</h2>
+
+<figure class="my-4">
+  <img src="/assets/img/features/man_mkink_sidecar.jpg" alt="Your original .md prose stays 100% untouched while vector ink saves in a separate lightweight .mkink sidecar locked 1:1 to scroll coordinates." loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
+  
+  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
+    Your original .md prose stays 100% untouched while vector ink saves in a separate lightweight .mkink sidecar locked 1:1 to scroll coordinates.
+  </figcaption>
+  
+</figure>
+
+<p>MarkSketch never injects proprietary markup or binary blobs inside your <code class="language-plaintext highlighter-rouge">.md</code> files:</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>My_Lecture_Project/
+├── 01_architecture_intro.md        ← Pure standard Markdown (never polluted by ink)
+├── 01_architecture_intro.mkink     ← Markdown vector ink sidecar (v1)
+├── 01_architecture_intro.pdf       ← Original PDF (read-only · v1.1.0)
+├── 01_architecture_intro.pdf.mkink ← Multi-page PDF vector ink sidecar (v2 · zero collision)
+└── img/
+    └── diagram.png
+</code></pre></div></div>
+
+<ul>
+  <li><strong>Automatic Save &amp; Restore</strong>: Every stroke or erase automatically saves to <code class="language-plaintext highlighter-rouge">&lt;document&gt;.mkink</code> in the same folder and restores seamlessly the next time you open the note.</li>
+  <li><strong>Automatic Empty-File Cleanup</strong>: Clearing all strokes on a document automatically removes the empty <code class="language-plaintext highlighter-rouge">.mkink</code> file from disk.</li>
+  <li><strong>Synchronized Move, Rename &amp; Delete</strong>:
+    <ul>
+      <li>Moving or renaming a document inside MarkSketch on any platform moves or renames its paired <code class="language-plaintext highlighter-rouge">.mkink</code> sidecar automatically.</li>
+      <li>Deleting a document cleans up its companion <code class="language-plaintext highlighter-rouge">.mkink</code> file cleanly too.</li>
+    </ul>
+  </li>
+  <li><strong>5-Platform Cloud Continuity</strong>: Store <code class="language-plaintext highlighter-rouge">.md</code> and <code class="language-plaintext highlighter-rouge">.mkink</code> together in iCloud Drive, OneDrive, Google Drive, or Git—<strong>handwrite on iPad (Apple Pencil) or Galaxy Tab (S-Pen), then open on Mac or Windows desktop to present or export to PDF</strong>.</li>
+  <li><strong>Safe Fallback Storage</strong>: Even when opening a standalone file from a read-only or restricted folder, ink saves safely inside MarkSketch’s private app storage.</li>
+</ul>
+
+<hr />
+
+<h2 id="3-show--hide-ink-layer-toggle-h">3. Show / Hide Ink Layer Toggle (<code class="language-plaintext highlighter-rouge">⌥⌘H</code>)</h2>
+
+<ul>
+  <li>Temporarily <strong>hide or reveal your annotations on screen without erasing any strokes</strong>.</li>
+  <li><strong>Shortcut</strong>: <strong><code class="language-plaintext highlighter-rouge">⌥⌘H</code></strong> <em>(or click the Ink Eye icon on the formatting toolbar, or choose <strong>View → Show Annotation Layer</strong>)</em>.</li>
+  <li>Ideal when re-teaching a lecture from a clean slate or toggling your pre-drawn highlights back on during review.</li>
+</ul>
+
+<hr />
+
+<h2 id="4-using-mkink-alongside-built-in-git">4. Using <code class="language-plaintext highlighter-rouge">.mkink</code> Alongside Built-In Git</h2>
+
+<p>When initializing a Git repository in the Built-in Git panel (<code class="language-plaintext highlighter-rouge">⌃⌘3</code>), you choose whether to <strong>exclude <code class="language-plaintext highlighter-rouge">.mkink</code> files in <code class="language-plaintext highlighter-rouge">.gitignore</code></strong>:</p>
+<ul>
+  <li><strong>Personal Study Notes (Exclude Recommended)</strong>: Add <code class="language-plaintext highlighter-rouge">*.mkink</code> to <code class="language-plaintext highlighter-rouge">.gitignore</code> so shared team repositories receive only pure <code class="language-plaintext highlighter-rouge">.md</code> prose.</li>
+  <li><strong>Shared Courseware &amp; Team Reviews (Track Recommended)</strong>: Track <code class="language-plaintext highlighter-rouge">.mkink</code> in Git to version-control, restore, and sync your lecture annotations across devices.</li>
+</ul>
+
+<hr />
+
+<table>
+  <tbody>
+    <tr>
+      <td><a href="/start/annotation/01-tools-8types.html">← Previous: 6.1 Live Annotation &amp; 8 Vector Tools</a></td>
+      <td><a href="/start/">Manual Home</a></td>
+      <td><a href="/start/annotation/03-lecture-pdf.html">Next: 6.3 Lectures &amp; Annotated PDF Export →</a></td>
+    </tr>
+  </tbody>
+</table>
 
     </div>
 

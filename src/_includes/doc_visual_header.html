@@ -1,0 +1,99 @@
+{% comment %}
+  Automatic box-free generated studio visual header for every subpage under
+  /start/** and /syntax/** (across all 7 languages).
+  Skipped on hub index pages (/start/ and /syntax/) which render their own hero.
+{% endcomment %}
+{% assign dvh_url = page.url | url_decode %}
+{% assign is_hub = false %}
+{% if dvh_url == '/start/' or dvh_url == '/start/index.html' or dvh_url == '/syntax/' or dvh_url == '/syntax/index.html' %}
+  {% assign is_hub = true %}
+{% endif %}
+{% if dvh_url == '/ko/start/' or dvh_url == '/ko/start/index.html' or dvh_url == '/ko/syntax/' or dvh_url == '/ko/syntax/index.html' %}
+  {% assign is_hub = true %}
+{% endif %}
+{% if dvh_url == '/jp/start/' or dvh_url == '/jp/start/index.html' or dvh_url == '/jp/syntax/' or dvh_url == '/jp/syntax/index.html' %}
+  {% assign is_hub = true %}
+{% endif %}
+{% if dvh_url == '/zh/start/' or dvh_url == '/zh/start/index.html' or dvh_url == '/zh/syntax/' or dvh_url == '/zh/syntax/index.html' %}
+  {% assign is_hub = true %}
+{% endif %}
+{% if dvh_url == '/de/start/' or dvh_url == '/de/start/index.html' or dvh_url == '/de/syntax/' or dvh_url == '/de/syntax/index.html' %}
+  {% assign is_hub = true %}
+{% endif %}
+{% if dvh_url == '/es/start/' or dvh_url == '/es/start/index.html' or dvh_url == '/es/syntax/' or dvh_url == '/es/syntax/index.html' %}
+  {% assign is_hub = true %}
+{% endif %}
+{% if dvh_url == '/fr/start/' or dvh_url == '/fr/start/index.html' or dvh_url == '/fr/syntax/' or dvh_url == '/fr/syntax/index.html' %}
+  {% assign is_hub = true %}
+{% endif %}
+
+{% assign is_manual_or_syntax = false %}
+{% if dvh_url contains '/start/' or dvh_url contains '/syntax/' %}
+  {% assign is_manual_or_syntax = true %}
+{% endif %}
+
+{% if is_manual_or_syntax and is_hub == false %}
+  {% assign dvh_img = '/assets/img/features/manual_01_start.jpg' %}
+  {% assign dvh_kicker = 'MARKSKETCH USER MANUAL' %}
+
+  {% if dvh_url contains '/syntax/standard' %}
+    {% assign dvh_img = '/assets/img/features/manual_03_syntax.jpg' %}
+    {% assign dvh_kicker = 'STANDARD MARKDOWN · COMMONMARK / GFM' %}
+  {% elsif dvh_url contains '/syntax/extended/06-' or dvh_url contains '/syntax/extended/07-' %}
+    {% assign dvh_img = '/assets/img/features/strength_04_charts_media.jpg' %}
+    {% assign dvh_kicker = 'MARKDOWN2 EXTENDED · CHARTS, COLLAPSE & MEDIA' %}
+  {% elsif dvh_url contains '/syntax/extended' %}
+    {% assign dvh_img = '/assets/img/features/syntax_extended_banner.jpg' %}
+    {% assign dvh_kicker = 'MARKDOWN2 EXTENDED SYNTAX' %}
+  {% elsif dvh_url contains '/annotation/05-' %}
+    {% assign dvh_img = '/assets/img/features/feat_showcase_pdf_ink.jpg' %}
+    {% assign dvh_kicker = 'MULTI-PAGE PDF VIEWER & .PDF.MKINK' %}
+  {% elsif dvh_url contains '/annotation/04-' %}
+    {% assign dvh_img = '/assets/img/features/feat_showcase_slides_studio.jpg' %}
+    {% assign dvh_kicker = '16:9 SLIDE PRESENTATION & MP4 STUDIO' %}
+  {% elsif dvh_url contains '/annotation/' %}
+    {% assign dvh_img = '/assets/img/features/course_02_educator.jpg' %}
+    {% assign dvh_kicker = 'LIVE VECTOR ANNOTATION (.MKINK)' %}
+  {% elsif dvh_url contains '/git/03-' %}
+    {% assign dvh_img = '/assets/img/git/promo_git_github_sync.jpg' %}
+    {% assign dvh_kicker = 'BUILT-IN GIT · GITHUB PAT & REMOTE SYNC' %}
+  {% elsif dvh_url contains '/git/' %}
+    {% assign dvh_img = '/assets/img/features/feat_showcase_git_studio.jpg' %}
+    {% assign dvh_kicker = 'BUILT-IN VISUAL GIT SOURCE CONTROL' %}
+  {% elsif dvh_url contains '/ai/03-' %}
+    {% assign dvh_img = '/assets/img/ai/promo_ai_dual_image_svg.jpg' %}
+    {% assign dvh_kicker = 'BYOK AI · DUAL IMAGE & VECTOR SVG STUDIO' %}
+  {% elsif dvh_url contains '/ai/' %}
+    {% assign dvh_img = '/assets/img/ai/promo_ai_byok_ollama.jpg' %}
+    {% assign dvh_kicker = 'BYOK AI & 100% PRIVATE LOCAL OLLAMA' %}
+  {% elsif dvh_url contains '/export/' %}
+    {% assign dvh_img = '/assets/img/features/feat_showcase_office_export.jpg' %}
+    {% assign dvh_kicker = '7 OFFLINE EXPORT FORMATS (PPTX · DOCX · PDF)' %}
+  {% elsif dvh_url contains '/productivity/' or dvh_url contains '03-환경설정' %}
+    {% assign dvh_img = '/assets/img/features/manual_shortcuts_hero.jpg' %}
+    {% assign dvh_kicker = 'PRODUCTIVITY, SETTINGS & KEYBOARD SHORTCUTS' %}
+  {% elsif dvh_url contains '/editing/' %}
+    {% assign dvh_img = '/assets/img/features/manual_02_editing.jpg' %}
+    {% assign dvh_kicker = 'WYSIWYG PREVIEW, SPLIT SYNC & EDITING' %}
+  {% elsif dvh_url contains '/workspace/' or dvh_url contains '02-작업영역' %}
+    {% assign dvh_img = '/assets/img/features/strength_01_local_tabs.jpg' %}
+    {% assign dvh_kicker = 'LOCAL WORKSPACES & FILE EXPLORER PRO' %}
+  {% elsif dvh_url contains '04-무료' or dvh_url contains '03-plans-restore' %}
+    {% assign dvh_img = '/assets/img/features/pricing_lifetime_pass.jpg' %}
+    {% assign dvh_kicker = '30-DAY FREE TRIAL, PLANS & RESTORE' %}
+  {% elsif dvh_url contains '01-설치' or dvh_url contains '01-install' %}
+    {% assign dvh_img = '/assets/img/features/course_01_beginner.jpg' %}
+    {% assign dvh_kicker = 'GETTING STARTED · 5-PLATFORM INSTALL' %}
+  {% endif %}
+
+  <div class="ms-doc-visual-banner mb-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+      <span class="ms-doc-kicker">{{ dvh_kicker }}</span>
+      <span class="ms-doc-ver">MarkSketch v1.1.1</span>
+    </div>
+    <img src="{{ dvh_img | relative_url }}"
+         alt="{{ page.title | strip_html | escape }}"
+         class="ms-doc-banner-img"
+         loading="eager">
+  </div>
+{% endif %}

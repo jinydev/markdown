@@ -3,8 +3,6 @@ title: 2.6 오프라인 Mermaid 다이어그램 & 통합 ![]() 미디어 임베�
 version: MarkSketch v1.1.1
 ---
 
-[홈](../../index.md) > [문법](../index.md) > [확장 문법 (Markdown2)](./index.md) > **2.6 Mermaid 다이어그램 & 통합 미디어 임베드**
-
 # 2.6 오프라인 Mermaid 다이어그램 (6종) & 통합 `![]()` 미디어 임베드 (YouTube · MP4 · MP3)
 
 기술 문서와 강의 교안을 작성할 때 아키텍처 다이어그램과 참고 영상·음성 자료는 필수입니다. MarkSketch는 **외부 인터넷이나 CDN 없이 100% 오프라인으로 렌더링되는 Pure Native Mermaid 벡터 엔진**과, **표준 `![]()` 문법 하나로 이미지·YouTube·동영상(MP4)·오디오(MP3)를 모두 인라인 재생하는 통합 미디어 임베드**를 기본 내장했습니다.

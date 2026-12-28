@@ -1,27 +1,54 @@
 ---
 layout: docs
-title: "4.1 Command Palette & Global Search"
+title: "4.1 Command Palette & Global Workspace Search"
+section: User Manual
+version: MarkSketch v1.1.1
 ---
 
-# 4.1 Command Palette & Global Workspace Search
+# 4.1 Command Palette (`⇧⌘K`) & Global Workspace Search (`⇧⌘F`)
 
-Control every action and find any phrase across thousands of Markdown files without lifting your hands from the keyboard.
+You never have to memorize every menu item or keyboard shortcut. Remember **`⇧⌘K` (Command Palette)** to trigger any feature by name, and **`⇧⌘F` (Global Workspace Search)** to locate any single line across hundreds of documents in under a second.
 
 ---
 
 {% include manual_figure.html lang="en" key="command_palette" %}
 
-## Command Palette (`⇧⌘K` / `Ctrl+Shift+P`)
-Press `⇧⌘K` to open the fuzzy Command Palette. Search and trigger view modes, themes, export formats, annotation toggles, slide presentations, Git commits, or AI actions instantly.
+## 1. Command Palette (`⇧⌘K`) — Every Action from the Keyboard
 
-## Global Workspace Search (`⇧⌘F`)
-Search full-text phrases across every `.md` file in your active workspace with instant file grouping, line previews, and click-to-jump highlighting.
+### How to Open
+- **macOS & iPad External Keyboard**: Press **`⇧⌘K`** *(or press `⌘P` and type `>` at the start)*.
+- **Windows**: Press **`Ctrl+Shift+P`** or **`Ctrl+Shift+K`**.
+- **iPad & iPhone Touch**: Tap the Command Palette icon or open it from the top `⋯` More menu.
 
-{% include manual_figure.html lang="en" key="workspace_search" %}
+### Common Actions Inside Command Palette
+- **Presentation & Annotation**: Start 16:9 Slide Presentation, Toggle Annotation Mode, Export 16:9 Slide PDF, Export PowerPoint `.pptx`.
+- **Visual Blocks**: Insert Mermaid Flowchart/Sequence/Mindmap, Insert Offline Chart, Insert YouTube Video, Insert Columns or Callout, Import Excel/CSV Table.
+- **Editing & Views**: Switch Preview / Code / Split, Focus Mode, Typewriter Mode, Switch Theme (`Paper Light` / `Midnight Dark` / `Warm Sepia` / `GitHub Clean`).
+- **Tools & Export**: Rich Copy, Smart Paste, Open Built-in Git, Toggle BYOK AI Drawer, Export PDF / Word `.docx` / HTML / GitHub `.md`.
 
-## In-Document Find & Replace (`⌘F` / `⌥⌘F`)
-Supports case sensitivity, whole-word matching, and regular expressions for rapid refactoring.
+> **Quick Tip**: Whenever you forget where a command lives in the menu bar, press **`⇧⌘K`** and type just 2 or 3 letters of what you want to do.
 
 ---
 
-Next: [4.2 Finder Quick Look & OS Integration →]({{ '/start/productivity/02-os-quicklook.html' | relative_url }})
+## 2. In-Document Find & Replace (`⌘F` / `Ctrl+F`)
+
+- Highlights every match live inside the active document and steps forward or backward with `Enter` / `⇧Enter`.
+- Works identically across both Preview and Code modes, scrolling matches cleanly into view.
+
+---
+
+{% include manual_figure.html lang="en" key="workspace_search" %}
+
+## 3. Global Workspace Search (`⇧⌘F`)
+
+Search across dozens or hundreds of `.md` files scattered throughout your registered project folders in one pass.
+
+### How to Use
+1. Press **`⇧⌘F`** to open the left Global Search panel.
+2. Enter your search phrase (e.g., `reinforcement learning`, `API key`, or a function name).
+3. MarkSketch lists every matching **filename, line number, and surrounding context preview** across all registered workspaces.
+4. Click any result to open that document and **scroll straight to the exact matching line**.
+
+---
+
+[← Previous: 3.4 Rich Copy, Smart Paste & Links]({{ '/start/editing/04-rich-copy-links.html' | relative_url }}) | [Manual Home]({{ '/start/' | relative_url }}) | [Next: 4.2 Finder Quick Look & OS Integration →]({{ '/start/productivity/02-os-quicklook.html' | relative_url }})

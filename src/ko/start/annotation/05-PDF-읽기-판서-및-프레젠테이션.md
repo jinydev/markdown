@@ -4,8 +4,6 @@ section: 사용자 매뉴얼
 version: MarkSketch v1.1.0
 ---
 
-[홈](../../index.md) > [사용자 매뉴얼](../index.md) > 6. 판서 · 슬라이드 발표 · MP4 녹화 > **6.5 PDF 읽기 · `.pdf.mkink` 판서 · PDF 발표**
-
 # 6.5 PDF 읽기 전용 뷰어 · `.pdf.mkink` 멀티페이지 판서 · 16:9 PDF 발표 (`v1.1.0`)
 
 MarkSketch **v1.1.0** (macOS · Windows · iPadOS/iOS · Android 전 4대 플랫폼)부터는 프로젝트 폴더 안의 **논문·교재·발표 자료 `.pdf` 파일**을 외부 뷰어로 전환하지 않고 앱 안에서 바로 열어 읽고, **원본 PDF를 전혀 수정하지 않는 비파괴 `.pdf.mkink` 멀티페이지 판서**와 **16:9 PDF 프레젠테이션 발표**까지 하나의 워크플로우로 이어갈 수 있습니다.
@@ -35,6 +33,8 @@ MarkSketch **v1.1.0** (macOS · Windows · iPadOS/iOS · Android 전 4대 플랫
 
 ## 2. 원본 비파괴 `.pdf.mkink` v2 멀티페이지 판서
 
+{% include manual_visual.html img="/assets/img/features/man_mkink_sidecar.jpg" caption="원본 PDF 파일을 훼손하지 않고 페이지별 벡터 필기를 .pdf.mkink 사이드카에 분리 저장해 4대 플랫폼에서 100% 그대로 이어서 봅니다." %}
+
 마크다운 문서는 단일 스크롤 페이지이므로 `<문서명>.mkink`(v1)를 사용하지만, PDF는 여러 페이지로 구성되고 같은 폴더에 동일한 이름의 `.md`와 `.pdf`가 공존할 수 있습니다. 이를 깔끔하게 분리하기 위해 **`.pdf.mkink` v2 포맷**을 도입했습니다.
 
 ```text
@@ -53,6 +53,8 @@ MarkSketch **v1.1.0** (macOS · Windows · iPadOS/iOS · Android 전 4대 플랫
 ---
 
 ## 3. 16:9 PDF 프레젠테이션 모드 (`⌥⌘P` / `발표`)
+
+{% include manual_visual.html img="/assets/img/annotation/promo_annotation_pdf_pptx.jpg" caption="PDF 프레젠테이션 모드에서는 문서 가로폭에 맞춰 선명하게 확대되며 상하 스크롤과 라이브 판서가 동시에 동작합니다." %}
 
 논문 세미나, PDF 교재 강의, 슬라이드 PDF 발표를 위해 PDF에서도 마크다운과 동일한 **16:9 프레젠테이션 스튜디오**를 바로 실행할 수 있습니다.
 

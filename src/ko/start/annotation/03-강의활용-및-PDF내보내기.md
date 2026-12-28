@@ -4,8 +4,6 @@ section: 사용자 매뉴얼
 version: MarkSketch v1.0.3
 ---
 
-[홈](../../index.md) > [사용자 매뉴얼](../index.md) > 6. 판서 · 슬라이드 발표 · MP4 녹화 > **6.3 강의·발표 실전 활용 및 PDF 내보내기**
-
 # 6.3 강의·발표 실전 활용 및 PDF 내보내기
 
 {% include manual_figure.html lang="ko" key="annotation" %}
@@ -27,6 +25,8 @@ version: MarkSketch v1.0.3
 ---
 
 ## 2. 판서 포함 PDF vs 판서 제외 원본 PDF
+
+{% include manual_visual.html img="/assets/img/features/man_mkink_sidecar.jpg" caption="수업이 끝나면 판서가 함께 인쇄된 복습용 PDF와, 깨끗한 원본 배포용 PDF를 버튼 한 번으로 각각 내보낼 수 있습니다." %}
 
 MarkSketch의 **문서 PDF 내보내기 (`⇧⌘P`)**는 현재 화면의 **판서 레이어 표시(`⌥⌘H`)** 상태를 그대로 반영합니다.
 

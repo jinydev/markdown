@@ -722,6 +722,126 @@
 
 
 
+<style>
+  /* Clean Box-Free Editorial Typography for Manual & Syntax Subpages */
+  .bd-content {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    color: #1e293b;
+  }
+  .ms-doc-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4f46e5;
+  }
+  .ms-doc-ver {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+  }
+  .ms-doc-banner-img {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    max-height: 248px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #eef2f6;
+  }
+  .ms-doc-key {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.16rem 0.48rem;
+    border-radius: 5px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+  .bd-content > h1:first-of-type {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    margin-top: 0.25rem;
+    margin-bottom: 1.15rem;
+  }
+  .bd-content > h2 {
+    font-size: 1.32rem;
+    font-weight: 750;
+    color: #0f172a;
+    margin-top: 2.35rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid #eef2f6;
+    letter-spacing: -0.015em;
+  }
+  .bd-content > h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 1.65rem;
+    margin-bottom: 0.6rem;
+  }
+  .bd-content > p,
+  .bd-content > ul li,
+  .bd-content > ol li {
+    line-height: 1.74;
+    color: #334155;
+  }
+  .bd-content blockquote {
+    border-left: 3px solid #6366f1;
+    background: #f8fafc;
+    padding: 0.85rem 1.15rem;
+    margin: 1.35rem 0;
+    border-radius: 0 10px 10px 0;
+    color: #334155;
+    font-size: 0.93rem;
+  }
+  .bd-content blockquote p:last-child { margin-bottom: 0; }
+  .bd-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-size: 0.9rem;
+  }
+  .bd-content table th {
+    text-align: left;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f8fafc;
+    padding: 0.68rem 0.85rem;
+    border-bottom: 1.5px solid #cbd5e1;
+  }
+  .bd-content table td {
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid #eef2f6;
+    color: #334155;
+    vertical-align: top;
+  }
+  .bd-content hr {
+    border: 0;
+    border-top: 1px solid #eef2f6;
+    margin: 2rem 0;
+    opacity: 1;
+  }
+  .bd-content pre {
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+  }
+  .bd-content code:not(pre code) {
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 0.12rem 0.38rem;
+    border-radius: 5px;
+    font-size: 0.86em;
+  }
+</style>
+
 <div class="container bd-gutter mt-3 my-md-4 bd-layout">
   <aside class="bd-sidebar scrollBar">
     <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="bdSidebar"
@@ -753,6 +873,33 @@
 
 
 
+<style>
+  #bd-docs-nav .bd-links-btn {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    text-align: left;
+  }
+  #bd-docs-nav .bd-links-btn-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  #bd-docs-nav .bd-links-btn svg {
+    flex-shrink: 0;
+  }
+  #bd-docs-nav a.bd-links-link {
+    display: block !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+</style>
+
 <nav class="bd-links w-100" id="bd-docs-nav" aria-label="Docs navigation">
   <ul class="bd-links-nav list-unstyled mb-0 pb-3 pb-md-2 pe-lg-2">
     <li class="bd-links-group py-2">
@@ -764,8 +911,9 @@
         <li>
           
             <a href="/es/start/"
+              title="Inicio del Manual"
               class="bd-links-link d-inline-block rounded ">
-              Inicio del manual
+              Inicio del Manual
             </a>
           
         </li>
@@ -777,8 +925,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-2"
-              aria-expanded="true">
-              1. Inicio e Interfaz
+              aria-expanded="true"
+              title="1. Primeros Pasos">
+              <span class="bd-links-btn-label">1. Primeros Pasos</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -790,22 +939,25 @@
                 
                 <li>
                   <a href="/es/start/getting-started/01-install.html"
+                    title="1.1 Instalación"
                     class="bd-links-link d-inline-block rounded ">
-                    1.1 Instalación (5 plataformas)
+                    1.1 Instalación
                   </a>
                 </li>
                 
                 <li>
                   <a href="/es/start/getting-started/02-layout.html"
+                    title="1.2 Menús y Diseño"
                     class="bd-links-link d-inline-block rounded active">
-                    1.2 Menús y 6 áreas de trabajo
+                    1.2 Menús y Diseño
                   </a>
                 </li>
                 
                 <li>
                   <a href="/es/start/getting-started/03-plans-restore.html"
+                    title="1.3 Prueba y Planes"
                     class="bd-links-link d-inline-block rounded ">
-                    1.3 Prueba 30 días, Planes y Restauración
+                    1.3 Prueba y Planes
                   </a>
                 </li>
                 
@@ -821,8 +973,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-3"
-              aria-expanded="false">
-              2. Espacios y Archivos
+              aria-expanded="false"
+              title="2. Espacios">
+              <span class="bd-links-btn-label">2. Espacios</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -834,29 +987,33 @@
                 
                 <li>
                   <a href="/es/start/workspace/01-workspace-explorer.html"
+                    title="2.1 Carpetas"
                     class="bd-links-link d-inline-block rounded ">
-                    2.1 Carpetas locales y Explorador
+                    2.1 Carpetas
                   </a>
                 </li>
                 
                 <li>
                   <a href="/es/start/workspace/02-multitab-quickopen.html"
+                    title="2.2 Pestañas y Búsqueda"
                     class="bd-links-link d-inline-block rounded ">
-                    2.2 Multipestaña y Apertura rápida
+                    2.2 Pestañas y Búsqueda
                   </a>
                 </li>
                 
                 <li>
                   <a href="/es/start/workspace/03-cloud-sync.html"
+                    title="2.3 Nube y Sync"
                     class="bd-links-link d-inline-block rounded ">
-                    2.3 Estrategia de sincronización en la nube
+                    2.3 Nube y Sync
                   </a>
                 </li>
                 
                 <li>
                   <a href="/es/start/workspace/04-mobile-swipe-move.html"
+                    title="2.4 Gestos Móviles"
                     class="bd-links-link d-inline-block rounded ">
-                    2.4 Deslizar móvil y Mover archivos
+                    2.4 Gestos Móviles
                   </a>
                 </li>
                 
@@ -872,8 +1029,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-4"
-              aria-expanded="false">
-              3. Edición y Escritura
+              aria-expanded="false"
+              title="3. Edición">
+              <span class="bd-links-btn-label">3. Edición</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -885,29 +1043,33 @@
                 
                 <li>
                   <a href="/es/start/editing/01-editing-modes.html"
+                    title="3.1 Vista y División"
                     class="bd-links-link d-inline-block rounded ">
-                    3.1 Vista previa, Código y División 1:1
+                    3.1 Vista y División
                   </a>
                 </li>
                 
                 <li>
                   <a href="/es/start/editing/02-save-lock-reload.html"
+                    title="3.2 Guardar y Bloqueo"
                     class="bd-links-link d-inline-block rounded ">
-                    3.2 Guardado, Bloqueo y Recarga
+                    3.2 Guardar y Bloqueo
                   </a>
                 </li>
                 
                 <li>
                   <a href="/es/start/editing/03-focus-folding-themes.html"
+                    title="3.3 Enfoque y Temas"
                     class="bd-links-link d-inline-block rounded ">
-                    3.3 Enfoque, Plegado y 4 Temas
+                    3.3 Enfoque y Temas
                   </a>
                 </li>
                 
                 <li>
                   <a href="/es/start/editing/04-rich-copy-links.html"
+                    title="3.4 Copia y Enlaces"
                     class="bd-links-link d-inline-block rounded ">
-                    3.4 Copia enriquecida y Enlaces
+                    3.4 Copia y Enlaces
                   </a>
                 </li>
                 
@@ -923,8 +1085,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-5"
-              aria-expanded="false">
-              4. Productividad e Integración OS
+              aria-expanded="false"
+              title="4. Productividad">
+              <span class="bd-links-btn-label">4. Productividad</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -936,22 +1099,25 @@
                 
                 <li>
                   <a href="/es/start/productivity/01-command-palette-search.html"
+                    title="4.1 Paleta y Búsqueda"
                     class="bd-links-link d-inline-block rounded ">
-                    4.1 Paleta de comandos y Búsqueda global
+                    4.1 Paleta y Búsqueda
                   </a>
                 </li>
                 
                 <li>
                   <a href="/es/start/productivity/02-os-quicklook.html"
+                    title="4.2 Quick Look y SO"
                     class="bd-links-link d-inline-block rounded ">
-                    4.2 Finder Quick Look e Integración OS
+                    4.2 Quick Look y SO
                   </a>
                 </li>
                 
                 <li>
                   <a href="/es/start/productivity/03-settings-shortcuts.html"
+                    title="4.3 Ajustes y Atajos"
                     class="bd-links-link d-inline-block rounded ">
-                    4.3 Ajustes, 8 Idiomas y Atajos
+                    4.3 Ajustes y Atajos
                   </a>
                 </li>
                 
@@ -967,8 +1133,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-6"
-              aria-expanded="false">
-              5. Exportación y Publicación
+              aria-expanded="false"
+              title="5. Exportación">
+              <span class="bd-links-btn-label">5. Exportación</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -980,8 +1147,9 @@
                 
                 <li>
                   <a href="/es/start/export/01-export-formats.html"
+                    title="5.1 7 Formatos"
                     class="bd-links-link d-inline-block rounded ">
-                    5.1 7 formatos de exportación (PDF, PPTX, DOCX, HTML, MD)
+                    5.1 7 Formatos
                   </a>
                 </li>
                 
@@ -997,8 +1165,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-7"
-              aria-expanded="false">
-              6. Anotación, Diapositivas 16:9 y MP4
+              aria-expanded="false"
+              title="6. Tinta y Slides">
+              <span class="bd-links-btn-label">6. Tinta y Slides</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1010,36 +1179,41 @@
                 
                 <li>
                   <a href="/es/start/annotation/01-tools-8types.html"
+                    title="6.1 8 Herramientas"
                     class="bd-links-link d-inline-block rounded ">
-                    6.1 Anotación en vivo y 8 herramientas
+                    6.1 8 Herramientas
                   </a>
                 </li>
                 
                 <li>
                   <a href="/es/start/annotation/02-scroll-mkink.html"
+                    title="6.2 Scroll y .mkink"
                     class="bd-links-link d-inline-block rounded ">
-                    6.2 Desplazamiento y archivo .mkink
+                    6.2 Scroll y .mkink
                   </a>
                 </li>
                 
                 <li>
                   <a href="/es/start/annotation/03-lecture-pdf.html"
+                    title="6.3 PDF Anotado"
                     class="bd-links-link d-inline-block rounded ">
-                    6.3 Clases y PDF con anotaciones
+                    6.3 PDF Anotado
                   </a>
                 </li>
                 
                 <li>
                   <a href="/es/start/annotation/04-slides-mp4.html"
+                    title="6.4 16:9 y MP4"
                     class="bd-links-link d-inline-block rounded ">
-                    6.4 Diapositivas 16:9 y Estudio MP4
+                    6.4 16:9 y MP4
                   </a>
                 </li>
                 
                 <li>
                   <a href="/es/start/annotation/05-pdf-viewer-ink.html"
+                    title="6.5 Tinta en PDF"
                     class="bd-links-link d-inline-block rounded ">
-                    6.5 Visor PDF, .pdf.mkink y Presentación
+                    6.5 Tinta en PDF
                   </a>
                 </li>
                 
@@ -1055,8 +1229,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-8"
-              aria-expanded="false">
-              7. Git integrado
+              aria-expanded="false"
+              title="7. Git Integrado">
+              <span class="bd-links-btn-label">7. Git Integrado</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1068,22 +1243,25 @@
                 
                 <li>
                   <a href="/es/start/git/01-init-diff-staging.html"
+                    title="7.1 Init y Diff"
                     class="bd-links-link d-inline-block rounded ">
-                    7.1 Inicializar repo, Diff y Staging
+                    7.1 Init y Diff
                   </a>
                 </li>
                 
                 <li>
                   <a href="/es/start/git/02-commits-snapshots-branches.html"
+                    title="7.2 Commits y Ramas"
                     class="bd-links-link d-inline-block rounded ">
-                    7.2 Commits, Instantáneas y Ramas
+                    7.2 Commits y Ramas
                   </a>
                 </li>
                 
                 <li>
                   <a href="/es/start/git/03-remote-pat-security.html"
+                    title="7.3 Remoto y PAT"
                     class="bd-links-link d-inline-block rounded ">
-                    7.3 Sincronización remota y PAT seguro
+                    7.3 Remoto y PAT
                   </a>
                 </li>
                 
@@ -1099,8 +1277,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-9"
-              aria-expanded="false">
-              8. IA BYOK y Estudio de Imagen
+              aria-expanded="false"
+              title="8. Estudio IA BYOK">
+              <span class="bd-links-btn-label">8. Estudio IA BYOK</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1112,22 +1291,25 @@
                 
                 <li>
                   <a href="/es/start/ai/01-api-keys-security.html"
+                    title="8.1 API y LLM Local"
                     class="bd-links-link d-inline-block rounded ">
-                    8.1 Claves API y LLM local (Ollama)
+                    8.1 API y LLM Local
                   </a>
                 </li>
                 
                 <li>
                   <a href="/es/start/ai/02-ai-chat-confirm-diff.html"
+                    title="8.2 Chat IA y Diff"
                     class="bd-links-link d-inline-block rounded ">
-                    8.2 Chat IA y Confirm Diff
+                    8.2 Chat IA y Diff
                   </a>
                 </li>
                 
                 <li>
                   <a href="/es/start/ai/03-image-svg-styles.html"
+                    title="8.3 Imagen y SVG"
                     class="bd-links-link d-inline-block rounded ">
-                    8.3 Doble motor Imagen/SVG y 6 estilos
+                    8.3 Imagen y SVG
                   </a>
                 </li>
                 
@@ -1143,8 +1325,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-10"
-              aria-expanded="false">
-              9. Referencia de sintaxis
+              aria-expanded="false"
+              title="9. Sintaxis">
+              <span class="bd-links-btn-label">9. Sintaxis</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1156,8 +1339,9 @@
                 
                 <li>
                   <a href="/es/syntax/"
+                    title="Guía Markdown2"
                     class="bd-links-link d-inline-block rounded ">
-                    Guía Markdown y Markdown2
+                    Guía Markdown2
                   </a>
                 </li>
                 
@@ -1169,8 +1353,9 @@
         <li>
           
             <a href="/es/changelog.html"
+              title="Novedades (v1.1.1)"
               class="bd-links-link d-inline-block rounded ">
-              Historial de versiones (v1.1.1)
+              Novedades (v1.1.1)
             </a>
           
         </li>
@@ -1227,32 +1412,166 @@
 </nav>
 
     <div class="bd-content ps-lg-4">
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+  
+
+  <div class="ms-doc-visual-banner mb-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+      <span class="ms-doc-kicker">MARKSKETCH USER MANUAL</span>
+      <span class="ms-doc-ver">MarkSketch v1.1.1</span>
+    </div>
+    <img src="/assets/img/features/manual_01_start.jpg"
+         alt="1.2 Menús y 6 áreas de trabajo"
+         class="ms-doc-banner-img"
+         loading="eager">
+  </div>
+
+
       <h1 id="12-menús-y-6-áreas-de-trabajo">1.2 Menús y 6 áreas de trabajo</h1>
 
-<ol>
-  <li><strong>Carril lateral</strong>: Archivos (<code class="language-plaintext highlighter-rouge">⌃⌘1</code>), Esquema (<code class="language-plaintext highlighter-rouge">⌃⌘2</code>), Git (<code class="language-plaintext highlighter-rouge">⌃⌘3</code>), Recientes (<code class="language-plaintext highlighter-rouge">⌃⌘4</code>).</li>
-  <li><strong>Barra de pestañas</strong>: Multipestaña (<code class="language-plaintext highlighter-rouge">⌘T</code> / <code class="language-plaintext highlighter-rouge">⌘W</code>).</li>
-  <li><strong>Barra superior</strong>: Vista previa, Código, División 1:1, Anotación (<code class="language-plaintext highlighter-rouge">⌥⌘D</code>), Diapos (<code class="language-plaintext highlighter-rouge">⌥⌘P</code>), IA (<code class="language-plaintext highlighter-rouge">⌥⌘A</code>).</li>
-  <li><strong>Lienzo principal</strong>: Markdown2, Mermaid offline y tinta <code class="language-plaintext highlighter-rouge">.mkink</code>.</li>
-  <li><strong>Panel IA</strong>: Chat en vivo, Confirm Diff y estudio Imagen/SVG.</li>
-  <li><strong>Barra de estado</strong>: Palabras, bloqueo, rama Git y licencia.</li>
-</ol>
+<p>Conocer la ubicación y función de cada botón y panel al abrir MarkSketch por primera vez te permitirá trabajar con agilidad profesional desde el primer día. En escritorio (<strong>macOS · Windows</strong>) la interfaz se organiza en 6 áreas de trabajo unificadas, mientras que en móviles y tablets (<strong>iPad · iPhone · Android</strong>) se adapta automáticamente con un explorador nativo y barras de iconos consistentes.</p>
 
 <hr />
 
-<h2 id="guía-visual-de-pantallas-interfaz-en-español">Guía visual de pantallas (Interfaz en español)</h2>
+<h2 id="1-las-6-áreas-de-escritorio-macos--windows">1. Las 6 áreas de escritorio (macOS · Windows)</h2>
 
-<h3 id="a-espacio-principal-explorador-y-esquema-h1h6">A. Espacio principal, Explorador y Esquema H1–H6</h3>
-<p><img src="/assets/img/screenshots/es/main-preview.png" alt="MarkSketch Pantalla principal" /></p>
+<h3 id="1-barra-de-título-superior-titlebar-y-acciones-rápidas">1. Barra de título superior (Titlebar y acciones rápidas)</h3>
+<ul>
+  <li><strong>Insignia de nombre de archivo (renombrado en línea)</strong>: Haz clic directamente en el nombre del documento abierto para renombrarlo sin abrir cuadros de diálogo; su archivo de tinta asociado <code class="language-plaintext highlighter-rouge">.mkink</code> se renombra automáticamente al mismo tiempo.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">Guardar</code> (<code class="language-plaintext highlighter-rouge">⌘S</code>) y <code class="language-plaintext highlighter-rouge">Recargar</code> (<code class="language-plaintext highlighter-rouge">⇧⌘R</code>)</strong>: El indicador de guardado se resalta cuando hay cambios pendientes; si el archivo cambia externamente (por VS Code o sincronización en la nube), aparece un punto naranja de aviso en el botón <code class="language-plaintext highlighter-rouge">Recargar</code>.</li>
+  <li><strong>Búsqueda, panel IA y Ajustes</strong>: Desde el lado derecho puedes abrir al instante la búsqueda en el documento, el panel de colaboración con IA (<code class="language-plaintext highlighter-rouge">⌥⌘A</code>) y los Ajustes (<code class="language-plaintext highlighter-rouge">⌘,</code>).</li>
+</ul>
 
-<h3 id="b-división-11-sincronizada-código--vista-previa">B. División 1:1 sincronizada (Código + Vista previa)</h3>
-<p><img src="/assets/img/screenshots/es/split-sync.png" alt="MarkSketch División 1:1" /></p>
+<h3 id="2-barra-superior-de-pestañas-múltiples-y-barra-de-formato">2. Barra superior de pestañas múltiples y barra de formato</h3>
+<ul>
+  <li><strong>Barra de pestañas múltiples</strong>: Mantén varios documentos <code class="language-plaintext highlighter-rouge">.md</code> abiertos en paralelo como en un navegador, alterna entre ellos, reordénalos arrastrando o ciérralos individualmente.</li>
+  <li><strong>Barra de herramientas de formato</strong>: Reúne de forma intuitiva deshacer/rehacer, encabezados (<code class="language-plaintext highlighter-rouge">H1–H6</code>), negrita/cursiva/código, enlaces, imágenes (<code class="language-plaintext highlighter-rouge">⇧⌘I</code>), inserción de YouTube, columnas de Markdown2 (<code class="language-plaintext highlighter-rouge">:::columns</code>) y 5 tipos de bloques destacados (callouts).</li>
+  <li><strong>Controles rápidos a la derecha</strong>: Zoom de fuente, números de línea y plegado de código (<code class="language-plaintext highlighter-rouge">⌥⌘L</code>), modo de anotación para clases (<code class="language-plaintext highlighter-rouge">⌥⌘D</code>) y <strong>presentación de diapositivas 16:9 en un clic (<code class="language-plaintext highlighter-rouge">⌥⌘P</code>)</strong>.</li>
+</ul>
 
-<h3 id="c-modo-de-anotación-vectorial-mkink">C. Modo de Anotación vectorial (<code class="language-plaintext highlighter-rouge">.mkink</code>)</h3>
-<p><img src="/assets/img/screenshots/es/annotation-ink.png" alt="MarkSketch Modo Anotación" /></p>
+<h3 id="3-mini-carril-lateral-izquierdo-activity-rail">3. Mini carril lateral izquierdo (Activity Rail)</h3>
+<p>Un carril vertical compacto para alternar entre los paneles laterales esenciales con un solo clic:</p>
+<ul>
+  <li><strong>Explorador de archivos (<code class="language-plaintext highlighter-rouge">⌃⌘1</code>)</strong>: Navega en árbol por carpetas ilimitadas del espacio de trabajo y sus archivos <code class="language-plaintext highlighter-rouge">.md</code> e imágenes.</li>
+  <li><strong>Esquema jerárquico (<code class="language-plaintext highlighter-rouge">⌃⌘2</code>)</strong>: Muestra en tiempo real los encabezados <code class="language-plaintext highlighter-rouge">#</code> a <code class="language-plaintext highlighter-rouge">######</code> del documento; haz clic en cualquiera para desplazarte suavemente a esa sección.</li>
+  <li><strong>Control de código fuente Git integrado (<code class="language-plaintext highlighter-rouge">⌃⌘3</code>)</strong>: Muestra la insignia con el número de archivos modificados y permite gestionar Diff, commits, ramas y Push/Pull remotos.</li>
+  <li><strong>Historial de archivos recientes (<code class="language-plaintext highlighter-rouge">⌃⌘4</code>)</strong>: Consulta documentos recientes por orden cronológico o agrupados por carpeta, y fija tus archivos frecuentes en la parte superior.</li>
+  <li><strong>Bloqueo de edición, anotación y Ajustes</strong>: Accesos rápidos en la parte inferior del carril para proteger contra ediciones accidentales, activar la anotación o abrir Ajustes.</li>
+</ul>
 
-<h3 id="d-git-integrado-izquierda--estudio-ia-byok-derecha">D. Git integrado (izquierda) + Estudio IA BYOK (derecha)</h3>
-<p><img src="/assets/img/screenshots/es/git-ai-studio.png" alt="MarkSketch Git y Estudio IA" /></p>
+<h3 id="4-cajón-deslizante-superpuesto-paneles-izquierdo-y-derecho">4. Cajón deslizante superpuesto (paneles izquierdo y derecho)</h3>
+<ul>
+  <li>Los paneles izquierdos (Explorador, Esquema, Git y Recientes) y el <strong>panel derecho de colaboración IA BYOK</strong> se despliegan suavemente sobre el lienzo sin empujar el texto ni provocar parpadeos de maquetación.</li>
+  <li>Cuando necesites concentración total para escribir, pulsa <code class="language-plaintext highlighter-rouge">⌥⌘S</code> para ocultar todos los paneles laterales izquierdos en 0,1 segundos.</li>
+</ul>
+
+<h3 id="5-lienzo-principal-del-documento-vista-previa--código--división-11">5. Lienzo principal del documento (Vista previa · Código · División 1:1)</h3>
+<ul>
+  <li>Edita directamente en la <strong>Vista previa</strong> como en un procesador de texto moderno, o cambia a <strong>Código fuente</strong> o <strong>División bidireccional 1:1</strong> para control preciso de sintaxis.</li>
+  <li>Al hacer clic en una imagen (<code class="language-plaintext highlighter-rouge">.png</code>, <code class="language-plaintext highlighter-rouge">.jpg</code>, <code class="language-plaintext highlighter-rouge">.svg</code>) en el explorador, se abre un visor de imágenes nativo directamente en el lienzo principal.</li>
+</ul>
+
+<h3 id="6-barra-de-estado-inferior-status-bar">6. Barra de estado inferior (Status Bar)</h3>
+<ul>
+  <li><strong>Píldora de bloqueo de edición (<code class="language-plaintext highlighter-rouge">Solo lectura</code> / <code class="language-plaintext highlighter-rouge">Editando</code>)</strong>: Alterna la protección contra modificaciones accidentales con un clic.</li>
+  <li><strong>Estadísticas en tiempo real</strong>: Muestra número de palabras, caracteres, líneas y tiempo estimado de lectura al instante.</li>
+  <li><strong>Autoguardado, modos, herramientas de enfoque y temas</strong>: Reúne la hora del último autoguardado, el selector <code class="language-plaintext highlighter-rouge">Vista previa / Código / Dividido</code>, modos Enfoque y Máquina de escribir, 4 temas editoriales e insignia del plan activo.</li>
+</ul>
+
+<hr />
+
+<h2 id="2-mapa-de-la-barra-de-menús-superior-en-escritorio">2. Mapa de la barra de menús superior en escritorio</h2>
+
+<h3 id="marksketch-menú-de-la-aplicación"><code class="language-plaintext highlighter-rouge">MarkSketch</code> (Menú de la aplicación)</h3>
+<ul>
+  <li><strong>Ajustes (<code class="language-plaintext highlighter-rouge">⌘,</code>)</strong>: Configuración general, ruta de guardado de imágenes, cambio entre 8 idiomas, ajustes de IA/LLM local, asociación predeterminada en Finder e información de versión.</li>
+  <li><strong>Gestionar suscripción de MarkSketch…</strong>: Consulta días restantes de la prueba de 30 días, mejora a Basic/Pro/Premium/Vitalicio, restaura compras o canjea códigos promocionales.</li>
+</ul>
+
+<h3 id="archivo-file"><code class="language-plaintext highlighter-rouge">Archivo</code> (File)</h3>
+<ul>
+  <li>Nuevo documento (<code class="language-plaintext highlighter-rouge">⌘N</code>), nueva pestaña (<code class="language-plaintext highlighter-rouge">⌘T</code>), apertura rápida (<code class="language-plaintext highlighter-rouge">⌘P</code>), abrir archivo (<code class="language-plaintext highlighter-rouge">⌘O</code>), añadir carpeta al espacio de trabajo (<code class="language-plaintext highlighter-rouge">⇧⌘O</code>), guardar (<code class="language-plaintext highlighter-rouge">⌘S</code>), guardar como (<code class="language-plaintext highlighter-rouge">⇧⌘S</code>), recargar desde disco (<code class="language-plaintext highlighter-rouge">⇧⌘R</code>) y <strong>5 formatos de exportación (PDF · PDF de diapositivas 16:9 · HTML · <code class="language-plaintext highlighter-rouge">.md</code> GitHub · <code class="language-plaintext highlighter-rouge">.md</code> combinado)</strong>.</li>
+</ul>
+
+<h3 id="edición-y-formato-edit--format"><code class="language-plaintext highlighter-rouge">Edición</code> y <code class="language-plaintext highlighter-rouge">Formato</code> (Edit &amp; Format)</h3>
+<ul>
+  <li>Deshacer unificado (<code class="language-plaintext highlighter-rouge">⌘Z</code>) y rehacer (<code class="language-plaintext highlighter-rouge">⇧⌘Z</code>), <strong>copiar con formato (<code class="language-plaintext highlighter-rouge">⌥⌘C</code>)</strong>, <strong>pegado inteligente (<code class="language-plaintext highlighter-rouge">⇧⌥⌘V</code>)</strong>, énfasis de texto, encabezados <code class="language-plaintext highlighter-rouge">H1–H6</code>, enlaces, imágenes, YouTube, bloques Mermaid, columnas y callouts de Markdown2, y <strong>dividir o combinar documentos en línea (<code class="language-plaintext highlighter-rouge">⌥⌘E</code>)</strong>.</li>
+</ul>
+
+<h3 id="visualización-view"><code class="language-plaintext highlighter-rouge">Visualización</code> (View)</h3>
+<ul>
+  <li>Buscar en el documento actual (<code class="language-plaintext highlighter-rouge">⌘F</code>), <strong>búsqueda global en todo el espacio de trabajo (<code class="language-plaintext highlighter-rouge">⇧⌘F</code>)</strong>, <strong>paleta de comandos (<code class="language-plaintext highlighter-rouge">⇧⌘K</code>)</strong>, cambio de modo de vista (<code class="language-plaintext highlighter-rouge">⌥⌘1</code>/<code class="language-plaintext highlighter-rouge">2</code>/<code class="language-plaintext highlighter-rouge">3</code>, <code class="language-plaintext highlighter-rouge">⌘/</code>), números de línea y plegado (<code class="language-plaintext highlighter-rouge">⌥⌘L</code>), modo de anotación (<code class="language-plaintext highlighter-rouge">⌥⌘D</code>), mostrar/ocultar capa de tinta (<code class="language-plaintext highlighter-rouge">⌥⌘H</code>), <strong>iniciar presentación 16:9 (<code class="language-plaintext highlighter-rouge">⌥⌘P</code>)</strong>, modo Enfoque (<code class="language-plaintext highlighter-rouge">⌥⌘F</code>), modo Máquina de escribir (<code class="language-plaintext highlighter-rouge">⇧⌘T</code>) y los 4 temas.</li>
+</ul>
+
+<hr />
+
+<h2 id="3-distribución-en-tablets-plegables-y-teléfonos-ipad--iphone--android">3. Distribución en tablets, plegables y teléfonos (iPad · iPhone · Android)</h2>
+
+<figure class="my-4">
+  <img src="/assets/img/features/man_mobile_swipe.jpg" alt="En móviles y tablets, deslizar a la izquierda para crear un documento nuevo y deslizar con dos dedos para cambiar de pestaña te permite trabajar tan rápido como en escritorio." loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
+  
+  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
+    En móviles y tablets, deslizar a la izquierda para crear un documento nuevo y deslizar con dos dedos para cambiar de pestaña te permite trabajar tan rápido como en escritorio.
+  </figcaption>
+  
+</figure>
+
+<h3 id="diseño-nativo-adaptable-de-1-y-2-columnas">Diseño nativo adaptable de 1 y 2 columnas</h3>
+<ul>
+  <li><strong>iPad · Plegables desplegados (<code class="language-plaintext highlighter-rouge">580dp+</code>) · Tablets Android de 14” (<code class="language-plaintext highlighter-rouge">840dp+</code>)</strong>: Se optimiza automáticamente en un diseño dividido de 2 paneles con el explorador a la izquierda y el editor a la derecha.</li>
+  <li><strong>iPhone · Teléfonos Android · Plegables plegados</strong>: Cambia a una vista limpia de 1 columna para navegar y editar cómodamente con una sola mano.</li>
+</ul>
+
+<h3 id="barra-superior-de-iconos-unificada">Barra superior de iconos unificada</h3>
+<ul>
+  <li><strong>Cabecera del explorador</strong>: Iconos claros para <code class="language-plaintext highlighter-rouge">Ajustes</code>, <code class="language-plaintext highlighter-rouge">Nueva carpeta</code> y <code class="language-plaintext highlighter-rouge">+</code> (nuevo documento).</li>
+  <li><strong>Cabecera del editor</strong>: Botón <code class="language-plaintext highlighter-rouge">←</code> (volver a la lista), cambio <code class="language-plaintext highlighter-rouge">Vista previa / Código / Dividido</code>, <code class="language-plaintext highlighter-rouge">Bloqueo de edición</code>, cajón de <code class="language-plaintext highlighter-rouge">Esquema</code>, <code class="language-plaintext highlighter-rouge">Anotación</code>, <code class="language-plaintext highlighter-rouge">Presentación de diapositivas</code> y menú <code class="language-plaintext highlighter-rouge">Más</code> (exportación, Git, IA y búsqueda) siguiendo el mismo flujo que en macOS.</li>
+</ul>
+
+<hr />
+
+<table>
+  <tbody>
+    <tr>
+      <td><a href="/es/start/getting-started/01-install.html">← Anterior: 1.1 Instalación y primeros pasos</a></td>
+      <td><a href="/es/start/">Inicio del manual</a></td>
+      <td><a href="/es/start/getting-started/03-plans-restore.html">Siguiente: 1.3 Prueba de 30 días, planes y restauración →</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h2 id="guía-visual-de-las-4-pantallas-clave-interfaz-en-español">Guía visual de las 4 pantallas clave (Interfaz en español)</h2>
+
+<h3 id="a-pantalla-principal-de-trabajo-espacio-de-trabajo--esquema-en-vivo--edición-directa-en-vista-previa">A. Pantalla principal de trabajo (Espacio de trabajo · Esquema en vivo · Edición directa en Vista previa)</h3>
+<p><img src="/assets/img/screenshots/es/main-preview.png" alt="Pantalla principal de trabajo de MarkSketch" /></p>
+
+<h3 id="b-división-bidireccional-11-sincronizada-código-markdown--vista-previa-en-vivo">B. División bidireccional 1:1 sincronizada (Código Markdown + Vista previa en vivo)</h3>
+<p><img src="/assets/img/screenshots/es/split-sync.png" alt="División 1:1 sincronizada de MarkSketch" /></p>
+
+<h3 id="c-modo-de-anotación-vectorial-en-vivo-8-herramientas--mkink">C. Modo de anotación vectorial en vivo (8 herramientas + <code class="language-plaintext highlighter-rouge">.mkink</code>)</h3>
+<p><img src="/assets/img/screenshots/es/annotation-ink.png" alt="Modo de anotación en vivo de MarkSketch" /></p>
+
+<h3 id="d-control-git-integrado-a-la-izquierda--asistente-ia-byok-a-la-derecha">D. Control Git integrado a la izquierda + Asistente IA BYOK a la derecha</h3>
+<p><img src="/assets/img/screenshots/es/git-ai-studio.png" alt="Git integrado y Estudio IA en MarkSketch" /></p>
 
     </div>
 

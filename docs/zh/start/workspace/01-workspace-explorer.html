@@ -62,9 +62,9 @@
   </script>
 
   <!-- Begin Jekyll SEO tag v2.9.0 -->
-<title>2.1 本地文件夹与资源管理器 | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
+<title>2.1 工作区（Workspace）与文件资源管理器 | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
 <meta name="generator" content="Jekyll v4.4.1" />
-<meta property="og:title" content="2.1 本地文件夹与资源管理器" />
+<meta property="og:title" content="2.1 工作区（Workspace）与文件资源管理器" />
 <meta name="author" content="JinyDev" />
 <meta property="og:locale" content="en" />
 <meta name="description" content="Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android." />
@@ -76,9 +76,9 @@
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://mark.jiny.app/assets/img/marksketch_logo.png" />
-<meta name="twitter:title" content="2.1 本地文件夹与资源管理器" />
+<meta name="twitter:title" content="2.1 工作区（Workspace）与文件资源管理器" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"2.1 本地文件夹与资源管理器","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/zh/start/workspace/01-workspace-explorer.html"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"2.1 工作区（Workspace）与文件资源管理器","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/zh/start/workspace/01-workspace-explorer.html"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -722,6 +722,126 @@
 
 
 
+<style>
+  /* Clean Box-Free Editorial Typography for Manual & Syntax Subpages */
+  .bd-content {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    color: #1e293b;
+  }
+  .ms-doc-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4f46e5;
+  }
+  .ms-doc-ver {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+  }
+  .ms-doc-banner-img {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    max-height: 248px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #eef2f6;
+  }
+  .ms-doc-key {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.16rem 0.48rem;
+    border-radius: 5px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+  .bd-content > h1:first-of-type {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    margin-top: 0.25rem;
+    margin-bottom: 1.15rem;
+  }
+  .bd-content > h2 {
+    font-size: 1.32rem;
+    font-weight: 750;
+    color: #0f172a;
+    margin-top: 2.35rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid #eef2f6;
+    letter-spacing: -0.015em;
+  }
+  .bd-content > h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 1.65rem;
+    margin-bottom: 0.6rem;
+  }
+  .bd-content > p,
+  .bd-content > ul li,
+  .bd-content > ol li {
+    line-height: 1.74;
+    color: #334155;
+  }
+  .bd-content blockquote {
+    border-left: 3px solid #6366f1;
+    background: #f8fafc;
+    padding: 0.85rem 1.15rem;
+    margin: 1.35rem 0;
+    border-radius: 0 10px 10px 0;
+    color: #334155;
+    font-size: 0.93rem;
+  }
+  .bd-content blockquote p:last-child { margin-bottom: 0; }
+  .bd-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-size: 0.9rem;
+  }
+  .bd-content table th {
+    text-align: left;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f8fafc;
+    padding: 0.68rem 0.85rem;
+    border-bottom: 1.5px solid #cbd5e1;
+  }
+  .bd-content table td {
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid #eef2f6;
+    color: #334155;
+    vertical-align: top;
+  }
+  .bd-content hr {
+    border: 0;
+    border-top: 1px solid #eef2f6;
+    margin: 2rem 0;
+    opacity: 1;
+  }
+  .bd-content pre {
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+  }
+  .bd-content code:not(pre code) {
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 0.12rem 0.38rem;
+    border-radius: 5px;
+    font-size: 0.86em;
+  }
+</style>
+
 <div class="container bd-gutter mt-3 my-md-4 bd-layout">
   <aside class="bd-sidebar scrollBar">
     <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="bdSidebar"
@@ -753,6 +873,33 @@
 
 
 
+<style>
+  #bd-docs-nav .bd-links-btn {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    text-align: left;
+  }
+  #bd-docs-nav .bd-links-btn-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  #bd-docs-nav .bd-links-btn svg {
+    flex-shrink: 0;
+  }
+  #bd-docs-nav a.bd-links-link {
+    display: block !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+</style>
+
 <nav class="bd-links w-100" id="bd-docs-nav" aria-label="Docs navigation">
   <ul class="bd-links-nav list-unstyled mb-0 pb-3 pb-md-2 pe-lg-2">
     <li class="bd-links-group py-2">
@@ -764,8 +911,9 @@
         <li>
           
             <a href="/zh/start/"
+              title="手册首页"
               class="bd-links-link d-inline-block rounded ">
-              手册首页（学习路线）
+              手册首页
             </a>
           
         </li>
@@ -777,8 +925,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-2"
-              aria-expanded="false">
-              1. 入门与界面布局
+              aria-expanded="false"
+              title="1. 安装与界面">
+              <span class="bd-links-btn-label">1. 安装与界面</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -790,22 +939,25 @@
                 
                 <li>
                   <a href="/zh/start/getting-started/01-install.html"
+                    title="1.1 安装与启动"
                     class="bd-links-link d-inline-block rounded ">
-                    1.1 安装与首次启动（5 平台）
+                    1.1 安装与启动
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/getting-started/02-layout.html"
+                    title="1.2 菜单与6大区域"
                     class="bd-links-link d-inline-block rounded ">
-                    1.2 菜单结构与 6 大工作区
+                    1.2 菜单与6大区域
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/getting-started/03-plans-restore.html"
+                    title="1.3 试用与恢复购买"
                     class="bd-links-link d-inline-block rounded ">
-                    1.3 30 天试用、方案与购买恢复
+                    1.3 试用与恢复购买
                   </a>
                 </li>
                 
@@ -821,8 +973,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-3"
-              aria-expanded="true">
-              2. 工作区与文件管理
+              aria-expanded="true"
+              title="2. 工作区与文件">
+              <span class="bd-links-btn-label">2. 工作区与文件</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -834,29 +987,33 @@
                 
                 <li>
                   <a href="/zh/start/workspace/01-workspace-explorer.html"
+                    title="2.1 工作区浏览器"
                     class="bd-links-link d-inline-block rounded active">
-                    2.1 本地文件夹与资源管理器
+                    2.1 工作区浏览器
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/workspace/02-multitab-quickopen.html"
+                    title="2.2 多标签与快搜"
                     class="bd-links-link d-inline-block rounded ">
-                    2.2 多标签、最近记录与快速打开
+                    2.2 多标签与快搜
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/workspace/03-cloud-sync.html"
+                    title="2.3 云盘同步策略"
                     class="bd-links-link d-inline-block rounded ">
-                    2.3 云盘同步策略（iCloud · OneDrive · Drive）
+                    2.3 云盘同步策略
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/workspace/04-mobile-swipe-move.html"
+                    title="2.4 移动滑动操作"
                     class="bd-links-link d-inline-block rounded ">
-                    2.4 移动端左滑新建与文件移动
+                    2.4 移动滑动操作
                   </a>
                 </li>
                 
@@ -872,8 +1029,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-4"
-              aria-expanded="false">
-              3. 文档编辑与写作进阶
+              aria-expanded="false"
+              title="3. 编辑与写作">
+              <span class="bd-links-btn-label">3. 编辑与写作</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -885,29 +1043,33 @@
                 
                 <li>
                   <a href="/zh/start/editing/01-editing-modes.html"
+                    title="3.1 预览与分屏同步"
                     class="bd-links-link d-inline-block rounded ">
-                    3.1 预览直接编辑、代码与 1:1 分屏
+                    3.1 预览与分屏同步
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/editing/02-save-lock-reload.html"
+                    title="3.2 保存与锁定"
                     class="bd-links-link d-inline-block rounded ">
-                    3.2 保存、自动保存、锁定与重载
+                    3.2 保存与锁定
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/editing/03-focus-folding-themes.html"
+                    title="3.3 专注与4套主题"
                     class="bd-links-link d-inline-block rounded ">
-                    3.3 专注工具、折叠与 4 款主题
+                    3.3 专注与4套主题
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/editing/04-rich-copy-links.html"
+                    title="3.4 富文本复制"
                     class="bd-links-link d-inline-block rounded ">
-                    3.4 富文本复制、智能粘贴与链接
+                    3.4 富文本复制
                   </a>
                 </li>
                 
@@ -923,8 +1085,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-5"
-              aria-expanded="false">
-              4. 效率工具与系统集成
+              aria-expanded="false"
+              title="4. 效率与系统集成">
+              <span class="bd-links-btn-label">4. 效率与系统集成</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -936,22 +1099,25 @@
                 
                 <li>
                   <a href="/zh/start/productivity/01-command-palette-search.html"
+                    title="4.1 命令面板与搜索"
                     class="bd-links-link d-inline-block rounded ">
-                    4.1 命令面板与全局搜索
+                    4.1 命令面板与搜索
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/productivity/02-os-quicklook.html"
+                    title="4.2 Quick Look 集成"
                     class="bd-links-link d-inline-block rounded ">
-                    4.2 Finder 快速预览与系统集成
+                    4.2 Quick Look 集成
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/productivity/03-settings-shortcuts.html"
+                    title="4.3 设置与快捷键"
                     class="bd-links-link d-inline-block rounded ">
-                    4.3 设置、8 种语言与快捷键
+                    4.3 设置与快捷键
                   </a>
                 </li>
                 
@@ -967,8 +1133,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-6"
-              aria-expanded="false">
-              5. 文档导出与分享
+              aria-expanded="false"
+              title="5. 文档导出">
+              <span class="bd-links-btn-label">5. 文档导出</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -980,8 +1147,9 @@
                 
                 <li>
                   <a href="/zh/start/export/01-export-formats.html"
+                    title="5.1 7种格式导出"
                     class="bd-links-link d-inline-block rounded ">
-                    5.1 7 种导出格式（PDF · PPTX · DOCX · HTML · MD）
+                    5.1 7种格式导出
                   </a>
                 </li>
                 
@@ -997,8 +1165,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-7"
-              aria-expanded="false">
-              6. 批注、16:9 演示与 MP4 录课
+              aria-expanded="false"
+              title="6. 批注·演示·录课">
+              <span class="bd-links-btn-label">6. 批注·演示·录课</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1010,36 +1179,41 @@
                 
                 <li>
                   <a href="/zh/start/annotation/01-tools-8types.html"
+                    title="6.1 8种矢量工具"
                     class="bd-links-link d-inline-block rounded ">
-                    6.1 实时批注与 8 种矢量工具
+                    6.1 8种矢量工具
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/annotation/02-scroll-mkink.html"
+                    title="6.2 滚动与 .mkink"
                     class="bd-links-link d-inline-block rounded ">
-                    6.2 滚动同步与 .mkink 无损存储
+                    6.2 滚动与 .mkink
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/annotation/03-lecture-pdf.html"
+                    title="6.3 批注 PDF 导出"
                     class="bd-links-link d-inline-block rounded ">
-                    6.3 课堂演示与带批注 PDF 导出
+                    6.3 批注 PDF 导出
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/annotation/04-slides-mp4.html"
+                    title="6.4 16:9演示与MP4"
                     class="bd-links-link d-inline-block rounded ">
-                    6.4 16:9 幻灯片与分页 MP4 录课
+                    6.4 16:9演示与MP4
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/annotation/05-pdf-viewer-ink.html"
+                    title="6.5 PDF 批注与演示"
                     class="bd-links-link d-inline-block rounded ">
-                    6.5 PDF 阅读、.pdf.mkink 板书与演示
+                    6.5 PDF 批注与演示
                   </a>
                 </li>
                 
@@ -1055,8 +1229,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-8"
-              aria-expanded="false">
-              7. 内置可视化 Git
+              aria-expanded="false"
+              title="7. 内置 Git 管理">
+              <span class="bd-links-btn-label">7. 内置 Git 管理</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1068,22 +1243,25 @@
                 
                 <li>
                   <a href="/zh/start/git/01-init-diff-staging.html"
+                    title="7.1 初始化与 Diff"
                     class="bd-links-link d-inline-block rounded ">
-                    7.1 初始化仓库、Diff 与暂存
+                    7.1 初始化与 Diff
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/git/02-commits-snapshots-branches.html"
+                    title="7.2 提交与快照恢复"
                     class="bd-links-link d-inline-block rounded ">
-                    7.2 提交、快照回滚与分支管理
+                    7.2 提交与快照恢复
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/git/03-remote-pat-security.html"
+                    title="7.3 远程与 PAT 认证"
                     class="bd-links-link d-inline-block rounded ">
-                    7.3 远程同步与 PAT 安全认证
+                    7.3 远程与 PAT 认证
                   </a>
                 </li>
                 
@@ -1099,8 +1277,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-9"
-              aria-expanded="false">
-              8. BYOK AI 与绘图工作室
+              aria-expanded="false"
+              title="8. BYOK AI 协作">
+              <span class="bd-links-btn-label">8. BYOK AI 协作</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1112,22 +1291,25 @@
                 
                 <li>
                   <a href="/zh/start/ai/01-api-keys-security.html"
+                    title="8.1 API 与本地 LLM"
                     class="bd-links-link d-inline-block rounded ">
-                    8.1 API 密钥与本地 Ollama 安全设置
+                    8.1 API 与本地 LLM
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/ai/02-ai-chat-confirm-diff.html"
+                    title="8.2 AI 聊天与 Diff"
                     class="bd-links-link d-inline-block rounded ">
-                    8.2 流式 AI 对话与 Confirm Diff
+                    8.2 AI 聊天与 Diff
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/ai/03-image-svg-styles.html"
+                    title="8.3 图片与 SVG 生成"
                     class="bd-links-link d-inline-block rounded ">
-                    8.3 图像/SVG 双引擎与 6 种风格
+                    8.3 图片与 SVG 生成
                   </a>
                 </li>
                 
@@ -1143,8 +1325,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-10"
-              aria-expanded="false">
-              9. 完整语法参考
+              aria-expanded="false"
+              title="9. 语法指南">
+              <span class="bd-links-btn-label">9. 语法指南</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1156,8 +1339,9 @@
                 
                 <li>
                   <a href="/zh/syntax/"
+                    title="查看语法指南"
                     class="bd-links-link d-inline-block rounded ">
-                    Markdown 与 Markdown2 指南
+                    查看语法指南
                   </a>
                 </li>
                 
@@ -1169,8 +1353,9 @@
         <li>
           
             <a href="/zh/changelog.html"
+              title="更新日志 (v1.1.1)"
               class="bd-links-link d-inline-block rounded ">
-              版本历史与更新日志 (v1.1.1)
+              更新日志 (v1.1.1)
             </a>
           
         </li>
@@ -1219,7 +1404,7 @@
       
         
         
-          <li class="breadcrumb-item active" aria-current="page">2.1 本地文件夹与资源管理器</li>
+          <li class="breadcrumb-item active" aria-current="page">2.1 工作区（Workspace）与文件资源管理器</li>
         
       
     
@@ -1227,62 +1412,231 @@
 </nav>
 
     <div class="bd-content ps-lg-4">
-      <h1 id="21-本地文件夹与资源管理器">2.1 本地文件夹与资源管理器</h1>
+      
 
-<p>无需导入数据库，直接挂载任意数量的本地或云盘 <code class="language-plaintext highlighter-rouge">.md</code> 文件夹。重命名 <code class="language-plaintext highlighter-rouge">.md</code> 时，其 <code class="language-plaintext highlighter-rouge">.mkink</code> 批注文件会自动保持同步。</p>
 
-<figure class="my-4 bg-white border rounded-4 shadow-sm overflow-hidden" style="border-color:#e2e8f0 !important;">
-  <div class="px-3 px-md-4 py-3 border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2" style="background:#f8fafc;border-color:#e2e8f0 !important;">
-    <div>
-      <span class="badge rounded-pill text-uppercase fw-semibold mb-1" style="background:#e0e7ff;color:#1e40af;font-size:0.7rem;letter-spacing:0.04em;">真实软件界面 · 六大工作区与资源管理器</span>
-      <div class="fw-bold text-dark" style="font-size:1.02rem;line-height:1.35;">MarkSketch 原生六区工作台（资源管理器 · H1–H6 大纲 · 实时预览直编）</div>
-    </div>
-    
-    <span class="badge bg-dark-subtle text-dark border fw-semibold" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.78rem;">⌥⌘1 · ⌥⌘S</span>
-    
-  </div>
-  <div class="p-2 p-md-3" style="background:#f1f5f9;">
-    <img src="/assets/img/screenshots/zh/main-preview.png" alt="MarkSketch 原生六区工作台（资源管理器 · H1–H6 大纲 · 实时预览直编）" loading="lazy" class="img-fluid rounded-3 border w-100" style="display:block;border-color:#cbd5e1 !important;box-shadow:0 8px 24px rgba(15,23,42,0.08);" />
-  </div>
+
+
+
+
+
+
+
+
+
+
+
+
   
-  <figcaption class="px-3 px-md-4 py-3 bg-white border-top" style="border-color:#e2e8f0 !important;">
-    <div class="row g-3">
-      
-      <div class="col-12 col-md-4">
-        <div class="d-flex align-items-start gap-2">
-          <span class="badge rounded-circle flex-shrink-0 d-inline-flex align-items-center justify-content-center" style="width:22px;height:22px;background:#1e3a8a;color:#fff;font-size:0.72rem;margin-top:2px;">1</span>
-          <div>
-            <div class="fw-semibold text-dark" style="font-size:0.86rem;line-height:1.35;">多工作区文件树</div>
-            <div class="text-secondary mt-1" style="font-size:0.8rem;line-height:1.45;">无需私有数据库，直接打开本地 .md 文件夹并自由切换多个项目目录。</div>
-          </div>
-        </div>
-      </div>
-      
-      <div class="col-12 col-md-4">
-        <div class="d-flex align-items-start gap-2">
-          <span class="badge rounded-circle flex-shrink-0 d-inline-flex align-items-center justify-content-center" style="width:22px;height:22px;background:#1e3a8a;color:#fff;font-size:0.72rem;margin-top:2px;">2</span>
-          <div>
-            <div class="fw-semibold text-dark" style="font-size:0.86rem;line-height:1.35;">实时 H1–H6 大纲导航</div>
-            <div class="text-secondary mt-1" style="font-size:0.8rem;line-height:1.45;">长篇手册与讲义只需点击标题即可瞬间跳转至对应章节。</div>
-          </div>
-        </div>
-      </div>
-      
-      <div class="col-12 col-md-4">
-        <div class="d-flex align-items-start gap-2">
-          <span class="badge rounded-circle flex-shrink-0 d-inline-flex align-items-center justify-content-center" style="width:22px;height:22px;background:#1e3a8a;color:#fff;font-size:0.72rem;margin-top:2px;">3</span>
-          <div>
-            <div class="fw-semibold text-dark" style="font-size:0.86rem;line-height:1.35;">所见即所得与底部状态栏</div>
-            <div class="text-secondary mt-1" style="font-size:0.8rem;line-height:1.45;">直接在精美排版上修改正文，底部实时查看字数、自动保存、专注模式与 4 套主题。</div>
-          </div>
-        </div>
-      </div>
-      
+  
+
+  
+
+  <div class="ms-doc-visual-banner mb-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+      <span class="ms-doc-kicker">LOCAL WORKSPACES & FILE EXPLORER PRO</span>
+      <span class="ms-doc-ver">MarkSketch v1.1.1</span>
     </div>
+    <img src="/assets/img/features/strength_01_local_tabs.jpg"
+         alt="2.1 工作区（Workspace）与文件资源管理器"
+         class="ms-doc-banner-img"
+         loading="eager">
+  </div>
+
+
+      <h1 id="21-工作区workspace与文件资源管理器1--ctrlshift1">2.1 工作区（Workspace）与文件资源管理器（<code class="language-plaintext highlighter-rouge">⌃⌘1</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+1</code>）</h1>
+
+<p>MarkSketch 是一款 <strong>本地优先（Local-First）</strong> 的 Markdown 应用，绝不将您的文档锁定在私有数据库或专属云端服务器中。如同 VS Code 一样，它直接挂载您指定的本地目录或云盘同步文件夹并读写纯文本 <code class="language-plaintext highlighter-rouge">.md</code> 文件，随时可与其他编辑器、Git 工具和备份方案 100% 自由互通。</p>
+
+<hr />
+
+<figure class="ms-doc-figure my-4 pb-3" style="border-bottom: 1px solid #eef2f6;">
+  <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-2">
+    <div>
+      <div class="text-uppercase fw-bold" style="color: #4f46e5; font-size: 0.7rem; letter-spacing: 0.06em;">真实软件界面 · 六大工作区与资源管理器</div>
+      <div class="fw-bold text-dark" style="font-size: 0.98rem; line-height: 1.4;">MarkSketch 原生六区工作台（资源管理器 · H1–H6 大纲 · 实时预览直编）</div>
+    </div>
+    
+    <span class="ms-doc-key">⌥⌘1 · ⌥⌘S</span>
+    
+  </div>
+  <img src="/assets/img/screenshots/zh/main-preview.png" alt="MarkSketch 原生六区工作台（资源管理器 · H1–H6 大纲 · 实时预览直编）" loading="lazy" class="img-fluid w-100 my-2" style="display: block; border-radius: 12px; border: 1px solid #e2e8f0;" />
+  
+  <figcaption class="mt-2 pt-1">
+    <ol class="list-unstyled mb-0">
+      
+      <li class="d-flex align-items-baseline gap-2 py-1" style="font-size: 0.85rem; line-height: 1.55;">
+        <span class="fw-bold flex-shrink-0" style="color: #4f46e5; font-size: 0.78rem; min-width: 1.2rem;">01</span>
+        <div class="text-secondary">
+          <strong class="text-dark">多工作区文件树</strong> — 无需私有数据库，直接打开本地 .md 文件夹并自由切换多个项目目录。
+        </div>
+      </li>
+      
+      <li class="d-flex align-items-baseline gap-2 py-1" style="font-size: 0.85rem; line-height: 1.55;">
+        <span class="fw-bold flex-shrink-0" style="color: #4f46e5; font-size: 0.78rem; min-width: 1.2rem;">02</span>
+        <div class="text-secondary">
+          <strong class="text-dark">实时 H1–H6 大纲导航</strong> — 长篇手册与讲义只需点击标题即可瞬间跳转至对应章节。
+        </div>
+      </li>
+      
+      <li class="d-flex align-items-baseline gap-2 py-1" style="font-size: 0.85rem; line-height: 1.55;">
+        <span class="fw-bold flex-shrink-0" style="color: #4f46e5; font-size: 0.78rem; min-width: 1.2rem;">03</span>
+        <div class="text-secondary">
+          <strong class="text-dark">所见即所得与底部状态栏</strong> — 直接在精美排版上修改正文，底部实时查看字数、自动保存、专注模式与 4 套主题。
+        </div>
+      </li>
+      
+    </ol>
   </figcaption>
   
 </figure>
 
+<h2 id="1-各平台本地与云端工作区架构">1. 各平台本地与云端工作区架构</h2>
+
+<figure class="my-4">
+  <img src="/assets/img/features/man_cloud_sync.jpg" alt="将 macOS、Windows、iPad、iPhone、Android 五大平台的本地文件夹与 iCloud、OneDrive、Google Drive 直接挂载，原生同步 .md 与 .mkink。" loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
+  
+  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
+    将 macOS、Windows、iPad、iPhone、Android 五大平台的本地文件夹与 iCloud、OneDrive、Google Drive 直接挂载，原生同步 .md 与 .mkink。
+  </figcaption>
+  
+</figure>
+
+<h3 id="macos">macOS</h3>
+<ul>
+  <li><strong>多根目录挂载</strong>：使用 <code class="language-plaintext highlighter-rouge">⇧⌘O</code> 或在资源管理器中右键，可无数量限制地添加任意本地文件夹（通过 Security-Scoped Bookmark 持久化授权）。</li>
+  <li><strong>单独打开文件时自动建议注册工作区（<code class="language-plaintext highlighter-rouge">v1.1.0</code>）</strong>：当您从 Finder 直接打开尚未加入工作区的 <code class="language-plaintext highlighter-rouge">.md</code> 或 <code class="language-plaintext highlighter-rouge">.pdf</code> 文件时，应用会弹出一次提示询问是否将该文件夹注册为工作区；确认后即可在侧边栏直接浏览同目录及其子文件夹文档<em>（已注册的文件夹不会重复询问）</em>。</li>
+  <li><strong>云盘同步无缝接入</strong>：直接将 <strong>iCloud Drive</strong>、OneDrive、Dropbox、Google Drive 的本地同步目录添加为工作区即可。</li>
+</ul>
+
+<h3 id="windows">Windows</h3>
+<ul>
+  <li><strong>自动初始化默认文档库</strong>：默认创建 <code class="language-plaintext highlighter-rouge">%USERPROFILE%\Documents\MarkSketch</code> 工作区，支持从 Windows 资源管理器直接打开 <code class="language-plaintext highlighter-rouge">.md</code> / <code class="language-plaintext highlighter-rouge">.markdown</code> / <code class="language-plaintext highlighter-rouge">.mkd</code> / <code class="language-plaintext highlighter-rouge">.pdf</code> 文件。</li>
+  <li><strong>单独打开文件时自动建议注册工作区（<code class="language-plaintext highlighter-rouge">v1.1.0</code>）</strong>：打开未注册目录中的单个文件时，会一次性询问是否将其上级目录加入工作区，方便连贯查阅子文件夹和相关文档。</li>
+  <li><strong>自动检测 OneDrive</strong>：若系统中存在 <code class="language-plaintext highlighter-rouge">%OneDrive%\MarkSketch</code>，将自动注册为工作区；同时可通过 <code class="language-plaintext highlighter-rouge">Ctrl+Shift+O</code> 无限添加其他本地或云盘文件夹。</li>
+</ul>
+
+<h3 id="ipad--iphone3-种存储空间">iPad · iPhone（3 种存储空间）</h3>
+<ul>
+  <li><strong>1. 应用内置默认文档库</strong>：无需配置，打开即写。</li>
+  <li><strong>2. 设备本地外部文件夹</strong>：挂载「我的 iPad / iPhone」中的外部文件夹，即使卸载应用文件依然安全保留。</li>
+  <li><strong>3. iCloud Drive</strong>：在 Mac · iPad · iPhone 间自动同步 <code class="language-plaintext highlighter-rouge">.md</code> 文档与 <code class="language-plaintext highlighter-rouge">.mkink</code> 课堂批注。</li>
+</ul>
+
+<h3 id="android3-种存储空间--saf">Android（3 种存储空间 · SAF）</h3>
+<ul>
+  <li><strong>1. 应用内置默认文档库（<code class="language-plaintext highlighter-rouge">MarkSketchDocs</code>）</strong>：开箱即用的本地文档空间。</li>
+  <li><strong>2. 设备本地文件夹</strong>：通过 Android 官方文件选择器（SAF）挂载内部存储或 SD 卡目录（卸载应用后文件仍保留）。</li>
+  <li><strong>3. 云端存储（Google Drive · OneDrive · Dropbox）</strong>：支持挂载云端文件夹或直接打开单个云端文件。</li>
+</ul>
+
+<blockquote>
+  <p><strong>移除工作区的安全保证</strong>：从工作区列表中移除根目录仅解除应用内的挂载关联，绝不会删除磁盘或云盘中的任何真实文件。</p>
+</blockquote>
+
+<hr />
+
+<h2 id="2-高效文件管理移动端左滑新建与文件夹移动">2. 高效文件管理、移动端左滑新建与文件夹移动</h2>
+
+<figure class="my-4">
+  <img src="/assets/img/features/man_explorer_drag.jpg" alt="v1.1.1 文件资源管理器 Pro：支持创建子文件夹、工作区内/跨工作区拖拽移动（.mkink 同步跟随）、.md 扩展名自动保护重命名及右键插入 Excel/CSV 表格。" loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
+  
+  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
+    v1.1.1 文件资源管理器 Pro：支持创建子文件夹、工作区内/跨工作区拖拽移动（.mkink 同步跟随）、.md 扩展名自动保护重命名及右键插入 Excel/CSV 表格。
+  </figcaption>
+  
+</figure>
+
+<h3 id="1-文件与文件夹的创建移动重命名与删除v111-资源管理器-pro">1. 文件与文件夹的创建、移动、重命名与删除（<code class="language-plaintext highlighter-rouge">v1.1.1 资源管理器 Pro</code>）</h3>
+<ul>
+  <li><strong>基于选中目录新建文件 / 子文件夹</strong>：选中工作区根目录或任意子文件夹后，通过右键菜单或资源管理器顶部的 <strong><code class="language-plaintext highlighter-rouge">新建文件</code> / <code class="language-plaintext highlighter-rouge">新建文件夹</code></strong> 图标，即可在当前目录下快速创建文件或嵌套子路径（如 <code class="language-plaintext highlighter-rouge">chapters/week01</code>）。</li>
+  <li><strong>工作区内/跨工作区拖拽移动与移动菜单（<code class="language-plaintext highlighter-rouge">.mkink</code> 联动同步）</strong>：支持通过拖拽或右键 <strong><code class="language-plaintext highlighter-rouge">移动到...</code></strong> 将文件/文件夹安全移动到同一工作区内的其他目录，甚至跨越到另一个工作区。系统会自动拦截循环移动（防止将父文件夹移入自身子目录），并同步迁移配套的 <code class="language-plaintext highlighter-rouge">.mkink</code> / <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> 批注文件及已打开标签页的路径。</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">.md</code> 扩展名自动保护重命名与复制</strong>：重命名 Markdown 文件时自动隐藏 <code class="language-plaintext highlighter-rouge">.md</code> 后缀并在保存时自动补回，彻底避免误删扩展名。右键执行 <strong><code class="language-plaintext highlighter-rouge">创建副本</code></strong> 时，关联的 <code class="language-plaintext highlighter-rouge">.mkink</code> 批注也会一并复制。</li>
+  <li><strong>即时筛选 · 4 种排序 · 显示隐藏文件 · 复制路径</strong>：支持文件名实时过滤、4 种排序方式（按名称升序/降序、按最近修改时间、按文件类型）、切换隐藏文件显示、全部展开/折叠以及复制绝对/相对路径。</li>
+  <li><strong>工作区根目录右键 → 在默认浏览器打开 GitHub 仓库（<code class="language-plaintext highlighter-rouge">v1.1.1</code>）</strong>：对已关联 GitHub 远程（<code class="language-plaintext highlighter-rouge">origin</code>）的工作区根目录点击右键，选择 <strong><code class="language-plaintext highlighter-rouge">GitHub — 在默认浏览器中打开</code></strong>，即可直接调用系统默认外部浏览器访问该仓库（完美复用私有仓库的浏览器登录态）。</li>
+  <li><strong>右键将 Excel（<code class="language-plaintext highlighter-rouge">.xlsx</code>）/ CSV 文件插入为表格（<code class="language-plaintext highlighter-rouge">v1.1.1</code>）</strong>：在资源管理器中右键点击 <code class="language-plaintext highlighter-rouge">.xlsx</code>、<code class="language-plaintext highlighter-rouge">.csv</code>、<code class="language-plaintext highlighter-rouge">.tsv</code> 文件，可直接将其解析为 Markdown 表格插入当前文档。</li>
+  <li><strong>打开系统文件管理器</strong>：桌面端右键选择 <strong><code class="language-plaintext highlighter-rouge">在 Finder 中显示</code>（macOS）</strong> 或 <strong><code class="language-plaintext highlighter-rouge">在 Windows 资源管理器中打开</code>（Windows）</strong>，即可快速定位本地真实目录。</li>
+</ul>
+
+<h3 id="2-左滑快速新建文档ipad--iphone--android">2. 左滑快速新建文档（iPad · iPhone · Android）</h3>
+<p>在手机和平板上，灵感来袭时无需先纠结文件夹和命名，即可零延迟开始记录：</p>
+<ol>
+  <li>在文件/文件夹列表界面 <strong>向左滑动</strong>，即刻打开空白的新文档编辑页。（14 英寸 Android 平板上将自动进入 <strong>分屏模式</strong>）</li>
+  <li>写完内容或完成批注后点击返回离开，系统会自动弹出 <strong>保存对话框</strong>。</li>
+  <li>系统会自动提取正文中的 <strong>第一个 <code class="language-plaintext highlighter-rouge">#</code> 标题作为推荐文件名</strong>，选择保存位置（应用内置、本地目录或 iCloud / Google Drive / OneDrive）即可一键存盘。</li>
+</ol>
+
+<hr />
+
+<h2 id="3-全局搜索原生图片查看器与-pdf-只读查看器v110">3. 全局搜索、原生图片查看器与 PDF 只读查看器（<code class="language-plaintext highlighter-rouge">v1.1.0</code>）</h2>
+
+<figure class="ms-doc-figure my-4 pb-3" style="border-bottom: 1px solid #eef2f6;">
+  <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-2">
+    <div>
+      <div class="text-uppercase fw-bold" style="color: #4f46e5; font-size: 0.7rem; letter-spacing: 0.06em;">真实软件界面 · 全局工作区搜索</div>
+      <div class="fw-bold text-dark" style="font-size: 0.98rem; line-height: 1.4;">按 ⇧⌘F 一次穿透检索数百篇本地 .md 正文</div>
+    </div>
+    
+    <span class="ms-doc-key">⇧⌘F</span>
+    
+  </div>
+  <img src="/assets/img/screenshots/zh/workspace-search.png" alt="按 ⇧⌘F 一次穿透检索数百篇本地 .md 正文" loading="lazy" class="img-fluid w-100 my-2" style="display: block; border-radius: 12px; border: 1px solid #e2e8f0;" />
+  
+  <figcaption class="mt-2 pt-1">
+    <ol class="list-unstyled mb-0">
+      
+      <li class="d-flex align-items-baseline gap-2 py-1" style="font-size: 0.85rem; line-height: 1.55;">
+        <span class="fw-bold flex-shrink-0" style="color: #4f46e5; font-size: 0.78rem; min-width: 1.2rem;">01</span>
+        <div class="text-secondary">
+          <strong class="text-dark">跨目录全文扫描</strong> — 同步检索所有已注册工作区及子文件夹中的 Markdown 内容。
+        </div>
+      </li>
+      
+      <li class="d-flex align-items-baseline gap-2 py-1" style="font-size: 0.85rem; line-height: 1.55;">
+        <span class="fw-bold flex-shrink-0" style="color: #4f46e5; font-size: 0.78rem; min-width: 1.2rem;">02</span>
+        <div class="text-secondary">
+          <strong class="text-dark">文件名 · 行号 · 语境预览</strong> — 左侧清晰展示命中文件、精确行号与高亮上下文片段。
+        </div>
+      </li>
+      
+      <li class="d-flex align-items-baseline gap-2 py-1" style="font-size: 0.85rem; line-height: 1.55;">
+        <span class="fw-bold flex-shrink-0" style="color: #4f46e5; font-size: 0.78rem; min-width: 1.2rem;">03</span>
+        <div class="text-secondary">
+          <strong class="text-dark">点击直达目标行</strong> — 点击任意搜索结果即可打开对应文档并自动滚动至精确行位置。
+        </div>
+      </li>
+      
+    </ol>
+  </figcaption>
+  
+</figure>
+
+<h3 id="工作区全局搜索f">工作区全局搜索（<code class="language-plaintext highlighter-rouge">⇧⌘F</code>）</h3>
+<ul>
+  <li>在 macOS 中可一次性检索所有已注册工作区的 Markdown 正文，点击结果立即精准跳转至对应行。</li>
+</ul>
+
+<h3 id="主画布原生图片查看器10--500">主画布原生图片查看器（<code class="language-plaintext highlighter-rouge">10% ~ 500%</code>）</h3>
+<ul>
+  <li>在 macOS 资源管理器中点击图片文件（<code class="language-plaintext highlighter-rouge">png</code>、<code class="language-plaintext highlighter-rouge">jpg</code>、<code class="language-plaintext highlighter-rouge">webp</code>、<code class="language-plaintext highlighter-rouge">heic</code>、<code class="language-plaintext highlighter-rouge">svg</code> 等），无需离开当前文档即可打开原生图片查看器，支持缩放滑块、双指捏合缩放、棋盘格透明背景以及 <strong><code class="language-plaintext highlighter-rouge">插入到文档</code></strong> 一键引用按钮。</li>
+</ul>
+
+<h3 id="pdf-只读查看器与-pdfmkink-批注全平台--macos--windows--ipadosios--android-v110">PDF 只读查看器与 <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> 批注（全平台 · macOS · Windows · iPadOS/iOS · Android <code class="language-plaintext highlighter-rouge">v1.1.0</code>）</h3>
+<ul>
+  <li>在工作区文件树中点击 <code class="language-plaintext highlighter-rouge">.pdf</code> 文件，即可以不修改原文件的只读模式直接打开，并随时开启 <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> 多页批注与 16:9 PDF 演示。详情请参考 <a href="/zh/start/annotation/05-pdf-viewer-ink.html">6.5 PDF 阅读、<code class="language-plaintext highlighter-rouge">.pdf.mkink</code> 批注与 PDF 演示</a>。</li>
+</ul>
+
+<hr />
+
+<table>
+  <tbody>
+    <tr>
+      <td><a href="/zh/start/getting-started/03-plans-restore.html">← 上一篇：1.3 30 天免费试用、方案与购买恢复</a></td>
+      <td><a href="/zh/start/">手册首页</a></td>
+      <td><a href="/zh/start/workspace/02-multitab-quickopen.html">下一篇：2.2 多标签页、最近记录与快速打开 →</a></td>
+    </tr>
+  </tbody>
+</table>
 
     </div>
 

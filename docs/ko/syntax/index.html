@@ -722,6 +722,126 @@
 
 
 
+<style>
+  /* Clean Box-Free Editorial Typography for Manual & Syntax Subpages */
+  .bd-content {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    color: #1e293b;
+  }
+  .ms-doc-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4f46e5;
+  }
+  .ms-doc-ver {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+  }
+  .ms-doc-banner-img {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    max-height: 248px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #eef2f6;
+  }
+  .ms-doc-key {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.16rem 0.48rem;
+    border-radius: 5px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+  .bd-content > h1:first-of-type {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    margin-top: 0.25rem;
+    margin-bottom: 1.15rem;
+  }
+  .bd-content > h2 {
+    font-size: 1.32rem;
+    font-weight: 750;
+    color: #0f172a;
+    margin-top: 2.35rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid #eef2f6;
+    letter-spacing: -0.015em;
+  }
+  .bd-content > h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 1.65rem;
+    margin-bottom: 0.6rem;
+  }
+  .bd-content > p,
+  .bd-content > ul li,
+  .bd-content > ol li {
+    line-height: 1.74;
+    color: #334155;
+  }
+  .bd-content blockquote {
+    border-left: 3px solid #6366f1;
+    background: #f8fafc;
+    padding: 0.85rem 1.15rem;
+    margin: 1.35rem 0;
+    border-radius: 0 10px 10px 0;
+    color: #334155;
+    font-size: 0.93rem;
+  }
+  .bd-content blockquote p:last-child { margin-bottom: 0; }
+  .bd-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-size: 0.9rem;
+  }
+  .bd-content table th {
+    text-align: left;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f8fafc;
+    padding: 0.68rem 0.85rem;
+    border-bottom: 1.5px solid #cbd5e1;
+  }
+  .bd-content table td {
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid #eef2f6;
+    color: #334155;
+    vertical-align: top;
+  }
+  .bd-content hr {
+    border: 0;
+    border-top: 1px solid #eef2f6;
+    margin: 2rem 0;
+    opacity: 1;
+  }
+  .bd-content pre {
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+  }
+  .bd-content code:not(pre code) {
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 0.12rem 0.38rem;
+    border-radius: 5px;
+    font-size: 0.86em;
+  }
+</style>
+
 <div class="container bd-gutter mt-3 my-md-4 bd-layout">
   <aside class="bd-sidebar scrollBar">
     <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="bdSidebar"
@@ -753,6 +873,33 @@
 
 
 
+<style>
+  #bd-docs-nav .bd-links-btn {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    text-align: left;
+  }
+  #bd-docs-nav .bd-links-btn-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  #bd-docs-nav .bd-links-btn svg {
+    flex-shrink: 0;
+  }
+  #bd-docs-nav a.bd-links-link {
+    display: block !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+</style>
+
 <nav class="bd-links w-100" id="bd-docs-nav" aria-label="Docs navigation">
   <ul class="bd-links-nav list-unstyled mb-0 pb-3 pb-md-2 pe-lg-2">
     <li class="bd-links-group py-2">
@@ -764,6 +911,7 @@
         <li>
           
             <a href="/ko/syntax/"
+              title="문법 가이드 홈"
               class="bd-links-link d-inline-block rounded active">
               문법 가이드 홈
             </a>
@@ -777,8 +925,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-2"
-              aria-expanded="true">
-              ① 기본 문법 (표준 Markdown)
+              aria-expanded="true"
+              title="① 기본 문법 (GFM)">
+              <span class="bd-links-btn-label">① 기본 문법 (GFM)</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -790,36 +939,41 @@
                 
                 <li>
                   <a href="/ko/syntax/standard/"
+                    title="기본 문법 개요"
                     class="bd-links-link d-inline-block rounded ">
-                    기본 문법 개요 및 지원표
+                    기본 문법 개요
                   </a>
                 </li>
                 
                 <li>
                   <a href="/ko/syntax/standard/01-%EC%A0%9C%EB%AA%A9-%EB%AC%B8%EB%8B%A8-%EA%B0%95%EC%A1%B0.html"
+                    title="1.1 제목 · 문단 · 강조"
                     class="bd-links-link d-inline-block rounded ">
-                    1.1 제목 · 문단 · 텍스트 강조
+                    1.1 제목 · 문단 · 강조
                   </a>
                 </li>
                 
                 <li>
                   <a href="/ko/syntax/standard/02-%EB%AA%A9%EB%A1%9D-%EC%B2%B4%ED%81%AC%EB%B0%95%EC%8A%A4-%EC%9D%B8%EC%9A%A9%EA%B5%AC.html"
+                    title="1.2 목록 · 색상 인용"
                     class="bd-links-link d-inline-block rounded ">
-                    1.2 목록 · 체크리스트 · 인용구
+                    1.2 목록 · 색상 인용
                   </a>
                 </li>
                 
                 <li>
                   <a href="/ko/syntax/standard/03-%EB%A7%81%ED%81%AC-%EC%9D%B4%EB%AF%B8%EC%A7%80-%ED%91%9C.html"
+                    title="1.3 링크 · 이미지 · 표"
                     class="bd-links-link d-inline-block rounded ">
-                    1.3 링크 · 기본 이미지 · 표
+                    1.3 링크 · 이미지 · 표
                   </a>
                 </li>
                 
                 <li>
                   <a href="/ko/syntax/standard/04-%EC%BD%94%EB%93%9C%EB%B8%94%EB%A1%9D-HTML.html"
+                    title="1.4 코드 블록 · HTML"
                     class="bd-links-link d-inline-block rounded ">
-                    1.4 코드 블록 · Raw HTML
+                    1.4 코드 블록 · HTML
                   </a>
                 </li>
                 
@@ -835,8 +989,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-3"
-              aria-expanded="true">
-              ② 확장 문법 (MarkSketch Markdown2)
+              aria-expanded="true"
+              title="② 확장 (Markdown2)">
+              <span class="bd-links-btn-label">② 확장 (Markdown2)</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -848,57 +1003,65 @@
                 
                 <li>
                   <a href="/ko/syntax/extended/"
+                    title="확장 문법 개요"
                     class="bd-links-link d-inline-block rounded ">
-                    확장 문법 개요 및 설계 원칙
+                    확장 문법 개요
                   </a>
                 </li>
                 
                 <li>
                   <a href="/ko/syntax/extended/01-%EC%9D%B4%EB%AF%B8%EC%A7%80-%ED%81%AC%EA%B8%B0-%EB%B0%B0%EC%B9%98.html"
+                    title="2.1 이미지 크기 · 캡션"
                     class="bd-links-link d-inline-block rounded ">
-                    2.1 이미지 크기 · 배치 · 캡션
+                    2.1 이미지 크기 · 캡션
                   </a>
                 </li>
                 
                 <li>
                   <a href="/ko/syntax/extended/02-%EB%8B%A4%EB%8B%A8-%EB%A0%88%EC%9D%B4%EC%95%84%EC%9B%83.html"
+                    title="2.2 다단 (:::columns)"
                     class="bd-links-link d-inline-block rounded ">
-                    2.2 다단 레이아웃 (:::columns)
+                    2.2 다단 (:::columns)
                   </a>
                 </li>
                 
                 <li>
                   <a href="/ko/syntax/extended/03-%EC%BD%9C%EC%95%84%EC%9B%83-%EA%B0%95%EC%A1%B0%EB%B0%95%EC%8A%A4.html"
+                    title="2.3 콜아웃 (하위 호환)"
                     class="bd-links-link d-inline-block rounded ">
-                    2.3 콜아웃 강조 박스 (:::callout)
+                    2.3 콜아웃 (하위 호환)
                   </a>
                 </li>
                 
                 <li>
                   <a href="/ko/syntax/extended/04-%EB%AC%B8%EC%84%9C%EB%B6%84%ED%95%A0-%EB%B0%8F-%EC%9D%B8%EB%9D%BC%EC%9D%B8%EA%B2%B0%ED%95%A9.html"
+                    title="2.4 문서 분할 · 결합"
                     class="bd-links-link d-inline-block rounded ">
-                    2.4 문서 분할 및 인라인 결합
+                    2.4 문서 분할 · 결합
                   </a>
                 </li>
                 
                 <li>
                   <a href="/ko/syntax/extended/05-%ED%98%95%EA%B4%91%ED%8E%9C-%EC%88%98%EC%8B%9D-Frontmatter-%ED%98%B8%ED%99%98.html"
+                    title="2.5 형광펜 · 수식 · YAML"
                     class="bd-links-link d-inline-block rounded ">
-                    2.5 형광펜 · 수식 · Frontmatter
+                    2.5 형광펜 · 수식 · YAML
                   </a>
                 </li>
                 
                 <li>
                   <a href="/ko/syntax/extended/06-Mermaid-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8-%EB%B0%8F-YouTube-%EC%9E%84%EB%B2%A0%EB%93%9C.html"
+                    title="2.6 Mermaid · 미디어"
                     class="bd-links-link d-inline-block rounded ">
-                    2.6 Mermaid · 통합 ![]() 미디어 임베드
+                    2.6 Mermaid · 미디어
                   </a>
                 </li>
                 
                 <li>
                   <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html"
+                    title="2.7 8종 차트 · 접기"
                     class="bd-links-link d-inline-block rounded ">
-                    2.7 오프라인 8종 차트 · 접기 (:::collapse)
+                    2.7 8종 차트 · 접기
                   </a>
                 </li>
                 
@@ -944,449 +1107,448 @@
 
     <div class="bd-content ps-lg-4">
       
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      
 <style>
-  .ms-sh { word-break: keep-all; overflow-wrap: break-word; }
-  .ms-sh-hero {
-    border-radius: 20px;
-    overflow: hidden;
-    border: 1px solid #dbe4f0;
-    background: #ffffff;
-    box-shadow: 0 16px 36px -22px rgba(15, 23, 42, 0.2);
-    margin-bottom: 2rem;
+  .ms-sh {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    color: #1e293b;
+  }
+  .ms-sh-kicker {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4f46e5;
+    margin-bottom: 0.45rem;
   }
   .ms-sh-hero-img {
     width: 100%;
     aspect-ratio: 16 / 8;
     object-fit: cover;
     display: block;
-    border-bottom: 1px solid #e2e8f0;
+    border-radius: 14px;
+    margin: 1.25rem 0 1.5rem;
   }
-  .ms-sh-pill {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.24rem 0.72rem;
-    border-radius: 999px;
-    font-size: 0.74rem;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-  .ms-sh-demo-card {
-    border-radius: 16px;
-    border: 1px solid #dbe4f0;
-    background: #ffffff;
-    overflow: hidden;
-    height: 100%;
+  .ms-sh-jump-links {
     display: flex;
-    flex-direction: column;
-    box-shadow: 0 8px 22px -16px rgba(15, 23, 42, 0.14);
+    flex-wrap: wrap;
+    gap: 1.15rem;
+    padding-bottom: 1.75rem;
+    margin-bottom: 2.25rem;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 0.9rem;
+    font-weight: 600;
   }
-  .ms-sh-code-bar {
+  .ms-sh-jump-links a { color: #2563eb; text-decoration: none; }
+  .ms-sh-jump-links a:hover { text-decoration: underline; }
+  .ms-sh-sec {
+    padding-bottom: 2.4rem;
+    margin-bottom: 2.4rem;
+    border-bottom: 1px solid #e2e8f0;
+    scroll-margin-top: 84px;
+  }
+  .ms-sh-sec:last-child {
+    border-bottom: none;
+    padding-bottom: 0.5rem;
+    margin-bottom: 0;
+  }
+  .ms-sh-track-row {
+    padding: 0.25rem 0 0.25rem 1rem;
+    border-left: 3px solid #cbd5e1;
+    margin-bottom: 1.35rem;
+  }
+  .ms-sh-track-row:last-child { margin-bottom: 0; }
+  .ms-sh-code {
     background: #0f172a;
     color: #e2e8f0;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.78rem;
-    padding: 0.85rem 1rem;
-    line-height: 1.55;
+    font-size: 0.82rem;
+    padding: 0.95rem 1.1rem;
+    border-radius: 10px;
+    line-height: 1.6;
     white-space: pre-wrap;
-    border-bottom: 1px solid #1e293b;
+    margin: 0.55rem 0 0.65rem;
   }
-  .ms-sh-preview-box {
-    padding: 0.95rem 1rem;
-    background: #ffffff;
-    flex-grow: 1;
-    font-size: 0.85rem;
-    color: #334155;
+  .ms-sh-demo-item {
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #f1f5f9;
   }
-  .ms-sh-chapter-card {
+  .ms-sh-demo-item:last-child {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: none;
+  }
+  .ms-sh-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .ms-sh-list li {
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .ms-sh-list li:last-child { border-bottom: none; }
+  .ms-sh-link {
     display: flex;
-    flex-direction: column;
-    padding: 1.05rem 1.15rem;
-    border-radius: 14px;
-    border: 1px solid #e2e8f0;
-    background: #ffffff;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.72rem 0.2rem;
     text-decoration: none;
     color: #0f172a;
-    height: 100%;
-    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    transition: color 0.14s ease;
   }
-  .ms-sh-chapter-card:hover {
-    transform: translateY(-2px);
-    border-color: #6366f1;
-    box-shadow: 0 12px 24px -16px rgba(67, 56, 202, 0.28);
-    color: #1d4ed8;
+  .ms-sh-link:hover { color: #2563eb; }
+  .ms-sh-kbd-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.88rem;
   }
+  .ms-sh-kbd-row:last-child { border-bottom: none; }
   .ms-sh-key {
     display: inline-block;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.76rem;
+    font-size: 0.78rem;
     font-weight: 700;
-    padding: 0.18rem 0.5rem;
-    border-radius: 6px;
-    background: #ffffff;
+    padding: 0.16rem 0.48rem;
+    border-radius: 5px;
+    background: #f8fafc;
     border: 1px solid #cbd5e1;
-    box-shadow: 0 1px 0 #cbd5e1;
     color: #0f172a;
     white-space: nowrap;
   }
 </style>
 
 <div class="ms-sh">
-  <!-- 1. ILLUSTRATED SYNTAX HERO -->
-  <div class="ms-sh-hero">
-    <img src="/assets/img/features/syntax_hub_hero.jpg" alt="MarkSketch 마크다운 문법 가이드" class="ms-sh-hero-img" loading="eager" />
-    <div class="p-4">
-      <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-        <span class="ms-sh-pill" style="background: #ede9fe; color: #5b21b6;">VISUAL MARKDOWN &amp; MARKDOWN2 SYNTAX GUIDE</span>
-        <span class="ms-sh-pill" style="background: #dcfce7; color: #166534;">v1.1.1</span>
-      </div>
-      <h1 class="h2 fw-bold text-dark mb-2" style="letter-spacing: -0.02em;">MarkSketch 마크다운 문법 가이드</h1>
-      <p class="text-secondary mb-3" style="line-height: 1.68;">외워야 하는 딱딱한 문법 사전이 아닙니다. 표준 마크다운(CommonMark/GFM)부터 v1.1.1 오프라인 8종 벡터 차트, 접기 아코디언(:::collapse), 8종 색상 인용구, 통합 ![]() 미디어까지 실제 화면 예시와 단축키로 쉽게 익히세요.</p>
-      <div class="d-flex flex-wrap gap-2">
-        <a href="#syntax-standard" class="btn btn-dark btn-sm rounded-pill px-3 py-2 fw-semibold">① 기본 문법 (GFM) ↓</a>
-        <a href="#syntax-extended" class="btn btn-primary btn-sm rounded-pill px-3 py-2 fw-semibold">② Markdown2 확장 문법 ↓</a>
-        <a href="#syntax-shortcuts" class="btn btn-outline-dark btn-sm rounded-pill px-3 py-2 fw-semibold">작성 단축키 ↓</a>
-      </div>
-    </div>
+  <!-- 1. CLEAN EDITORIAL HERO (NO OUTER CARD BOX) -->
+  <div class="ms-sh-kicker" style="color: #6d28d9;">VISUAL MARKDOWN &amp; MARKDOWN2 SYNTAX GUIDE · v1.1.1</div>
+  <h1 class="h2 fw-bold text-dark mb-2" style="letter-spacing: -0.02em;">MarkSketch 마크다운 문법 가이드</h1>
+  <p class="text-secondary mb-3" style="line-height: 1.72;">외워야 하는 딱딱한 문법 사전이 아닙니다. 표준 마크다운(CommonMark/GFM)부터 v1.1.1 오프라인 8종 벡터 차트, 접기 아코디언(:::collapse), 8종 색상 인용구, 통합 ![]() 미디어까지 실제 화면 예시와 단축키로 쉽게 익히세요.</p>
+
+  <img src="/assets/img/features/syntax_hub_hero.jpg" alt="MarkSketch 마크다운 문법 가이드" class="ms-sh-hero-img" loading="eager" />
+
+  <div class="ms-sh-jump-links">
+    <a href="#syntax-standard">① 기본 문법 (GFM) ↓</a>
+    <a href="#syntax-extended">② Markdown2 확장 문법 ↓</a>
+    <a href="#syntax-demos">자주 쓰는 핵심 문법 4가지 한눈에 보기 ↓</a>
+    <a href="#syntax-shortcuts">작성 단축키 ↓</a>
   </div>
 
-  <!-- 2. TWO-TRACK VISUAL OVERVIEW -->
-  <div class="row g-3 mb-4">
-    <div class="col-md-6">
-      <div class="p-4 rounded-4 border h-100" style="background: #f8fafc;">
-        <span class="ms-sh-pill mb-2" style="background: #e0f2fe; color: #0369a1;">줄기 1 · 표준 공용 문법</span>
-        <h2 class="h5 fw-bold text-dark mb-2">1. 기본 문법 (Standard Markdown · GFM)</h2>
-        <p class="small text-secondary mb-3 lh-base">GitHub · Notion · 블로그 어디서나 100% 공용으로 쓰이는 표준 문법입니다. 8종 다중 색상 &gt; 주석문과 오프라인 Excel/CSV 표 자동 삽입까지 Preview 화면에서 바로 편집합니다.</p>
-        <a href="/ko/syntax/standard/index.html" class="btn btn-sm btn-dark rounded-pill px-3 fw-semibold">기본 문법 개요 보기 →</a>
-      </div>
+  <!-- 2. TWO-TRACK EDITORIAL OVERVIEW -->
+  <section class="ms-sh-sec">
+    <div class="ms-sh-track-row" style="border-left-color: #0284c7;">
+      <div class="ms-sh-kicker" style="color: #0369a1;">줄기 1 · 표준 공용 문법</div>
+      <h2 class="h5 fw-bold text-dark mb-1">1. 기본 문법 (Standard Markdown · GFM)</h2>
+      <p class="small text-secondary mb-2 lh-base">GitHub · Notion · 블로그 어디서나 100% 공용으로 쓰이는 표준 문법입니다. 8종 다중 색상 &gt; 주석문과 오프라인 Excel/CSV 표 자동 삽입까지 Preview 화면에서 바로 편집합니다.</p>
+      <a href="/ko/syntax/standard/index.html" class="small fw-semibold text-primary text-decoration-none">기본 문법 개요 보기 →</a>
     </div>
-    <div class="col-md-6">
-      <div class="p-4 rounded-4 border h-100" style="background: #f5f3ff; border-color: #ddd6fe !important;">
-        <span class="ms-sh-pill mb-2" style="background: #ede9fe; color: #5b21b6;">줄기 2 · MarkSketch v1.1.1 확장</span>
-        <h2 class="h5 fw-bold text-dark mb-2">2. 확장 문법 (MarkSketch Markdown2)</h2>
-        <p class="small text-secondary mb-3 lh-base">이미지 리사이즈·캡션, :::columns 다단 카드, :::collapse 접기 아코디언, 오프라인 8종 벡터 차트, Mermaid 6종, 통합 ![]() 미디어(YouTube·MP4·MP3)까지 지원하며 GitHub 호환 변환도 영구 무료입니다.</p>
-        <a href="/ko/syntax/extended/index.html" class="btn btn-sm btn-primary rounded-pill px-3 fw-semibold">확장 문법 개요 보기 →</a>
-      </div>
-    </div>
-  </div>
 
-  <!-- 3. REAL APP SPLIT-SYNC SCREENSHOT: CODE <-> PREVIEW -->
-  <div class="rounded-4 overflow-hidden border bg-white shadow-sm mb-5">
-    <div class="px-3 px-md-4 py-3 border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2" style="background: #f8fafc;">
-      <div>
-        <span class="ms-sh-pill mb-1" style="background: #e0e7ff; color: #3730a3;">REAL APP SCREEN · CODE ↔ PREVIEW 1:1 SYNC</span>
-        <div class="fw-bold text-dark">왼쪽에 문법을 쓰면 오른쪽에서 즉시 출판 품질로 완성됩니다</div>
-      </div>
+    <div class="ms-sh-track-row" style="border-left-color: #6d28d9;">
+      <div class="ms-sh-kicker" style="color: #5b21b6;">줄기 2 · MarkSketch v1.1.1 확장</div>
+      <h2 class="h5 fw-bold text-dark mb-1">2. 확장 문법 (MarkSketch Markdown2)</h2>
+      <p class="small text-secondary mb-2 lh-base">이미지 리사이즈·캡션, :::columns 다단 카드, :::collapse 접기 아코디언, 오프라인 8종 벡터 차트, Mermaid 6종, 통합 ![]() 미디어(YouTube·MP4·MP3)까지 지원하며 GitHub 호환 변환도 영구 무료입니다.</p>
+      <a href="/ko/syntax/extended/index.html" class="small fw-semibold text-primary text-decoration-none">확장 문법 개요 보기 →</a>
+    </div>
+  </section>
+
+  <!-- 3. REAL APP SPLIT-SYNC SCREENSHOT (CLEAN FULL-WIDTH FIGURE) -->
+  <section class="ms-sh-sec">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+      <div class="ms-sh-kicker mb-0">REAL APP SCREEN · CODE ↔ PREVIEW 1:1 SYNC</div>
       <span class="ms-sh-key">⌥⌘3 / Ctrl+Alt+3</span>
     </div>
-    <div class="p-2 p-md-3" style="background: #f1f5f9;">
-      <img src="/assets/img/screenshots/ko/split-sync.png" alt="왼쪽에 문법을 쓰면 오른쪽에서 즉시 출판 품질로 완성됩니다" class="img-fluid rounded-3 border w-100" style="display: block; border-color: #cbd5e1 !important;" loading="lazy" />
-    </div>
-    <div class="px-3 px-md-4 py-3 small text-secondary bg-white border-top">
-      1:1 분할 모드(⌥⌘3 / Ctrl+Alt+3)에서는 마크다운 원문과 렌더링 결과가 줄 단위로 실시간 동기화되며, 서식 툴바 버튼에 마우스를 올리면 문법 예시와 단축키가 툴팁으로 즉시 안내됩니다.
-    </div>
-  </div>
+    <h2 class="h5 fw-bold text-dark mb-2">왼쪽에 문법을 쓰면 오른쪽에서 즉시 출판 품질로 완성됩니다</h2>
+    <img src="/assets/img/screenshots/ko/split-sync.png" alt="왼쪽에 문법을 쓰면 오른쪽에서 즉시 출판 품질로 완성됩니다" class="img-fluid rounded-3 border w-100 my-2" style="display: block; border-color: #e2e8f0 !important;" loading="lazy" />
+    <p class="small text-secondary mb-0 mt-2">1:1 분할 모드(⌥⌘3 / Ctrl+Alt+3)에서는 마크다운 원문과 렌더링 결과가 줄 단위로 실시간 동기화되며, 서식 툴바 버튼에 마우스를 올리면 문법 예시와 단축키가 툴팁으로 즉시 안내됩니다.</p>
+  </section>
 
-  <!-- 4. INTERACTIVE "INPUT -> VISUAL RESULT" v1.1.1 HIGHLIGHTS -->
-  <div class="mb-5">
-    <span class="ms-sh-pill mb-2" style="background: #fef3c7; color: #92400e;">v1.1.1 INSTANT VISUAL EXAMPLES</span>
+  <!-- 4. v1.1.1 CORE SYNTAX EXAMPLES (STACKED EDITORIAL CODE BLOCKS) -->
+  <section id="syntax-demos" class="ms-sh-sec">
+    <div class="ms-sh-kicker" style="color: #b45309;">v1.1.1 INSTANT VISUAL EXAMPLES</div>
     <h2 class="h4 fw-bold text-dark mb-1">자주 쓰는 핵심 문법 4가지 한눈에 보기</h2>
-    <p class="small text-secondary mb-3">아래 짧은 텍스트만 입력하면 MarkSketch가 즉시 깔끔한 시각 요소로 그려 줍니다.</p>
+    <p class="small text-secondary mb-4">아래 짧은 텍스트만 입력하면 MarkSketch가 즉시 깔끔한 시각 요소로 그려 줍니다.</p>
 
-    <div class="row g-3">
-      
-      <div class="col-md-6">
-        <div class="ms-sh-demo-card">
-          <div class="px-3 py-2 border-bottom d-flex align-items-center justify-content-between" style="background: #f8fafc;">
-            <span class="fw-bold text-dark small">① 8종 다중 색상 &gt; 주석문 (인용구)</span>
-            <span class="badge rounded-pill" style="background: #dbeafe; color: #1d4ed8;">v1.1.1 NEW</span>
-          </div>
-          <div class="ms-sh-code-bar">&gt; [!info] 핵심 개념 요약
+    
+    <div class="ms-sh-demo-item">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <h3 class="h6 fw-bold text-dark mb-0">① 8종 다중 색상 &gt; 주석문 (인용구)</h3>
+        <span class="small fw-semibold" style="color: #1d4ed8;">v1.1.1 NEW</span>
+      </div>
+      <div class="ms-sh-code">&gt; [!info] 핵심 개념 요약
 &gt; 빈 줄 없이 색상을 섞어 쓸 수 있습니다.
 &gt; [!warning] 주의할 점
 &gt; primary · success · danger 등 8종 지원!</div>
-          <div class="ms-sh-preview-box">
-            <div class="small text-secondary mb-2">서식 툴바의 인용구 컬러 메뉴로 1클릭 삽입되며, GitHub Alerts 표준으로 자동 호환됩니다.</div>
-            <a href="/ko/syntax/standard/02-%EB%AA%A9%EB%A1%9D-%EC%B2%B4%ED%81%AC%EB%B0%95%EC%8A%A4-%EC%9D%B8%EC%9A%A9%EA%B5%AC.html" class="small fw-semibold text-decoration-none">1.2 다중 색상 인용구 자세히 보기 →</a>
-          </div>
-        </div>
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 small text-secondary">
+        <span>서식 툴바의 인용구 컬러 메뉴로 1클릭 삽입되며, GitHub Alerts 표준으로 자동 호환됩니다.</span>
+        <a href="/ko/syntax/standard/02-%EB%AA%A9%EB%A1%9D-%EC%B2%B4%ED%81%AC%EB%B0%95%EC%8A%A4-%EC%9D%B8%EC%9A%A9%EA%B5%AC.html" class="fw-semibold text-primary text-decoration-none text-nowrap">1.2 다중 색상 인용구 자세히 보기 →</a>
       </div>
-      
-      <div class="col-md-6">
-        <div class="ms-sh-demo-card">
-          <div class="px-3 py-2 border-bottom d-flex align-items-center justify-content-between" style="background: #f8fafc;">
-            <span class="fw-bold text-dark small">② 오프라인 8종 순수 벡터 차트</span>
-            <span class="badge rounded-pill" style="background: #ede9fe; color: #5b21b6;">Zero-CDN SVG</span>
-          </div>
-          <div class="ms-sh-code-bar">```chart
+    </div>
+    
+    <div class="ms-sh-demo-item">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <h3 class="h6 fw-bold text-dark mb-0">② 오프라인 8종 순수 벡터 차트</h3>
+        <span class="small fw-semibold" style="color: #5b21b6;">Zero-CDN SVG</span>
+      </div>
+      <div class="ms-sh-code">```chart
 type: bar
 title: 분기별 수강생 추이
 labels: Q1, Q2, Q3, Q4
 series: 120, 185, 240, 310
 ```</div>
-          <div class="ms-sh-preview-box">
-            <div class="small text-secondary mb-2">Bar · HBar · Line · Area · Pie · Donut · Radar · Scatter 8종을 전용 Chart 툴바에서 삽입하고 Preview에서 인라인 수정·삭제합니다.</div>
-            <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html" class="small fw-semibold text-decoration-none">2.7 오프라인 8종 벡터 차트 보기 →</a>
-          </div>
-        </div>
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 small text-secondary">
+        <span>Bar · HBar · Line · Area · Pie · Donut · Radar · Scatter 8종을 전용 Chart 툴바에서 삽입하고 Preview에서 인라인 수정·삭제합니다.</span>
+        <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html" class="fw-semibold text-primary text-decoration-none text-nowrap">2.7 오프라인 8종 벡터 차트 보기 →</a>
       </div>
-      
-      <div class="col-md-6">
-        <div class="ms-sh-demo-card">
-          <div class="px-3 py-2 border-bottom d-flex align-items-center justify-content-between" style="background: #f8fafc;">
-            <span class="fw-bold text-dark small">③ 접기 아코디언 (:::collapse)</span>
-            <span class="badge rounded-pill" style="background: #dcfce7; color: #15803d;">WYSIWYG 토글</span>
-          </div>
-          <div class="ms-sh-code-bar">:::collapse 정답 및 해설 보기
+    </div>
+    
+    <div class="ms-sh-demo-item">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <h3 class="h6 fw-bold text-dark mb-0">③ 접기 아코디언 (:::collapse)</h3>
+        <span class="small fw-semibold" style="color: #15803d;">WYSIWYG 토글</span>
+      </div>
+      <div class="ms-sh-code">:::collapse 정답 및 해설 보기
 긴 풀이 과정이나 참고 자료를 깔끔하게
 접어 두고 클릭해서 펼칠 수 있습니다.
 :::</div>
-          <div class="ms-sh-preview-box">
-            <div class="small text-secondary mb-2">Preview에서 클릭해 접고 펼치며, GitHub 내보내기 시 표준 <details><summary>로 자동 변환됩니다.&lt;/div&gt;
-            <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html" class="small fw-semibold text-decoration-none">2.7 접기 아코디언 가이드 보기 →</a>
-          &lt;/div&gt;
-        &lt;/div&gt;
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 small text-secondary">
+        <span>Preview에서 클릭해 접고 펼치며, GitHub 내보내기 시 표준 <details><summary>로 자동 변환됩니다.&lt;/span&gt;
+        <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html" class="fw-semibold text-primary text-decoration-none text-nowrap">2.7 접기 아코디언 가이드 보기 →</a>
       &lt;/div&gt;
-      
-      <div class="col-md-6">
-        <div class="ms-sh-demo-card">
-          <div class="px-3 py-2 border-bottom d-flex align-items-center justify-content-between" style="background: #f8fafc;">
-            <span class="fw-bold text-dark small">④ 통합 ![]() 미디어 (YouTube · MP4 · MP3)</span>
-            <span class="badge rounded-pill" style="background: #fef3c7; color: #b45309;">단일 문법</span>
-          </div>
-          <div class="ms-sh-code-bar">![강의 요약 영상](https://youtu.be/VIDEO_ID)
+    &lt;/div&gt;
+    
+    <div class="ms-sh-demo-item">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <h3 class="h6 fw-bold text-dark mb-0">④ 통합 ![]() 미디어 (YouTube · MP4 · MP3)</h3>
+        <span class="small fw-semibold" style="color: #b45309;">단일 문법</span>
+      </div>
+      <div class="ms-sh-code">![강의 요약 영상](https://youtu.be/VIDEO_ID)
 ![로컬 시연](./media/demo.mp4)
 ![영어 발음](./audio/lesson01.mp3)</div>
-          <div class="ms-sh-preview-box">
-            <div class="small text-secondary mb-2">이미지와 동일한 ![]() 문법 하나로 YouTube, 동영상, 음성 파일까지 인라인 HTML5 플레이어로 즉시 재생합니다.</div>
-            <a href="/ko/syntax/extended/06-Mermaid-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8-%EB%B0%8F-YouTube-%EC%9E%84%EB%B2%A0%EB%93%9C.html" class="small fw-semibold text-decoration-none">2.6 통합 미디어 &amp; Mermaid 보기 →</a>
-          </div>
-        </div>
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 small text-secondary">
+        <span>이미지와 동일한 ![]() 문법 하나로 YouTube, 동영상, 음성 파일까지 인라인 HTML5 플레이어로 즉시 재생합니다.</span>
+        <a href="/ko/syntax/extended/06-Mermaid-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8-%EB%B0%8F-YouTube-%EC%9E%84%EB%B2%A0%EB%93%9C.html" class="fw-semibold text-primary text-decoration-none text-nowrap">2.6 통합 미디어 &amp; Mermaid 보기 →</a>
       </div>
-      
-    &lt;/div&gt;
-  &lt;/div&gt;
+    </div>
+    
+  &lt;/section&gt;
 
   <!-- 5. BRANCH 1: STANDARD MARKDOWN CHAPTERS -->
-  <div id="syntax-standard" class="mb-5" style="scroll-margin-top: 84px;">
-    <span class="ms-sh-pill mb-2" style="background: #e0f2fe; color: #0369a1;">BRANCH 1 · STANDARD MARKDOWN (GFM)</span>
+  <section id="syntax-standard" class="ms-sh-sec">
+    <div class="ms-sh-kicker" style="color: #0369a1;">BRANCH 1 · STANDARD MARKDOWN (GFM)</div>
     <h2 class="h4 fw-bold text-dark mb-1">줄기 1. 기본 문법 챕터</h2>
     <p class="small text-secondary mb-3">모든 플랫폼에서 100% 호환되는 표준 마크다운 작성법과 Excel/CSV 표 자동 삽입을 다룹니다.</p>
 
-    <div class="row g-3">
+    <ul class="ms-sh-list">
       
-      <div class="col-md-6">
-        <a href="/ko/syntax/standard/01-%EC%A0%9C%EB%AA%A9-%EB%AC%B8%EB%8B%A8-%EA%B0%95%EC%A1%B0.html" class="ms-sh-chapter-card">
-          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-            <span class="fw-bold small">1.1 제목 · 문단 · 텍스트 강조</span>
-            <span class="small fw-bold text-primary">→</span>
+      <li>
+        <a href="/ko/syntax/standard/01-%EC%A0%9C%EB%AA%A9-%EB%AC%B8%EB%8B%A8-%EA%B0%95%EC%A1%B0.html" class="ms-sh-link">
+          <div>
+            <span class="fw-semibold" style="font-size: 0.93rem;">1.1 제목 · 문단 · 텍스트 강조</span>
+            <span class="small text-secondary ms-1">— H1~H6 제목, 굵게/기울임/취소선, 인라인 코드, 백슬래시 이스케이프 17종</span>
           </div>
-          <p class="small text-secondary mb-0 lh-base">H1~H6 제목, 굵게/기울임/취소선, 인라인 코드, 백슬래시 이스케이프 17종</p>
+          <span class="small fw-semibold text-primary flex-shrink-0">→</span>
         </a>
-      </div>
+      </li>
       
-      <div class="col-md-6">
-        <a href="/ko/syntax/standard/02-%EB%AA%A9%EB%A1%9D-%EC%B2%B4%ED%81%AC%EB%B0%95%EC%8A%A4-%EC%9D%B8%EC%9A%A9%EA%B5%AC.html" class="ms-sh-chapter-card">
-          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-            <span class="fw-bold small">1.2 목록 · 체크리스트 · 8종 색상 인용구</span>
-            <span class="small fw-bold text-primary">→</span>
+      <li>
+        <a href="/ko/syntax/standard/02-%EB%AA%A9%EB%A1%9D-%EC%B2%B4%ED%81%AC%EB%B0%95%EC%8A%A4-%EC%9D%B8%EC%9A%A9%EA%B5%AC.html" class="ms-sh-link">
+          <div>
+            <span class="fw-semibold" style="font-size: 0.93rem;">1.2 목록 · 체크리스트 · 8종 색상 인용구</span>
+            <span class="small text-secondary ms-1">— 양방향 클릭 체크박스, 8종 다중 색상 &gt; 주석문([!primary]~[!danger]), 구분선</span>
           </div>
-          <p class="small text-secondary mb-0 lh-base">양방향 클릭 체크박스, 8종 다중 색상 &gt; 주석문([!primary]~[!danger]), 구분선</p>
+          <span class="small fw-semibold text-primary flex-shrink-0">→</span>
         </a>
-      </div>
+      </li>
       
-      <div class="col-md-6">
-        <a href="/ko/syntax/standard/03-%EB%A7%81%ED%81%AC-%EC%9D%B4%EB%AF%B8%EC%A7%80-%ED%91%9C.html" class="ms-sh-chapter-card">
-          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-            <span class="fw-bold small">1.3 링크 · 이미지 · 표 &amp; Excel/CSV 삽입</span>
-            <span class="small fw-bold text-primary">→</span>
+      <li>
+        <a href="/ko/syntax/standard/03-%EB%A7%81%ED%81%AC-%EC%9D%B4%EB%AF%B8%EC%A7%80-%ED%91%9C.html" class="ms-sh-link">
+          <div>
+            <span class="fw-semibold" style="font-size: 0.93rem;">1.3 링크 · 이미지 · 표 &amp; Excel/CSV 삽입</span>
+            <span class="small text-secondary ms-1">— 표준 링크·이미지, GFM 표 정렬, 오프라인 Excel(.xlsx)/CSV 자동 표 변환</span>
           </div>
-          <p class="small text-secondary mb-0 lh-base">표준 링크·이미지, GFM 표 정렬, 오프라인 Excel(.xlsx)/CSV 자동 표 변환</p>
+          <span class="small fw-semibold text-primary flex-shrink-0">→</span>
         </a>
-      </div>
+      </li>
       
-      <div class="col-md-6">
-        <a href="/ko/syntax/standard/04-%EC%BD%94%EB%93%9C%EB%B8%94%EB%A1%9D-HTML.html" class="ms-sh-chapter-card">
-          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-            <span class="fw-bold small">1.4 코드 블록 · Raw HTML</span>
-            <span class="small fw-bold text-primary">→</span>
-          </div>
-          <p class="small text-secondary mb-0 lh-base">언어별 구문 강조 코드 블록, 코드 접기, 안전한 인라인 HTML(<kbd>, <details>)&lt;/p&gt;
+      <li>
+        <a href="/ko/syntax/standard/04-%EC%BD%94%EB%93%9C%EB%B8%94%EB%A1%9D-HTML.html" class="ms-sh-link">
+          <div>
+            <span class="fw-semibold" style="font-size: 0.93rem;">1.4 코드 블록 · Raw HTML</span>
+            <span class="small text-secondary ms-1">— 언어별 구문 강조 코드 블록, 코드 접기, 안전한 인라인 HTML(<kbd>, <details>)&lt;/span&gt;
+          &lt;/div&gt;
+          <span class="small fw-semibold text-primary flex-shrink-0">→</span>
         &lt;/a&gt;
-      &lt;/div&gt;
+      &lt;/li&gt;
       
-    &lt;/div&gt;
-  &lt;/div&gt;
+    &lt;/ul&gt;
+  &lt;/section&gt;
 
   <!-- 6. BRANCH 2: EXTENDED MARKDOWN2 CHAPTERS -->
-  <div id="syntax-extended" class="mb-5" style="scroll-margin-top: 84px;">
-    <span class="ms-sh-pill mb-2" style="background: #ede9fe; color: #5b21b6;">BRANCH 2 · MARKSKETCH MARKDOWN2</span>
+  <section id="syntax-extended" class="ms-sh-sec">
+    <div class="ms-sh-kicker" style="color: #5b21b6;">BRANCH 2 · MARKSKETCH MARKDOWN2</div>
     <h2 class="h4 fw-bold text-dark mb-1">줄기 2. 확장 문법 챕터</h2>
     <p class="small text-secondary mb-3">전자책·기술 문서·강의 슬라이드를 한 단계 끌어올리는 MarkSketch 고유 확장 문법입니다.</p>
 
-    <div class="row g-3">
+    <ul class="ms-sh-list">
       
-      <div class="col-md-6">
-        <a href="/ko/syntax/extended/01-%EC%9D%B4%EB%AF%B8%EC%A7%80-%ED%81%AC%EA%B8%B0-%EB%B0%B0%EC%B9%98.html" class="ms-sh-chapter-card">
-          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-            <span class="fw-bold small">2.1 이미지 크기 · 배치 · 비율 · 캡션</span>
+      <li>
+        <a href="/ko/syntax/extended/01-%EC%9D%B4%EB%AF%B8%EC%A7%80-%ED%81%AC%EA%B8%B0-%EB%B0%B0%EC%B9%98.html" class="ms-sh-link">
+          <div>
+            <span class="fw-semibold" style="font-size: 0.93rem;">2.1 이미지 크기 · 배치 · 비율 · 캡션</span>
             
-            <span class="small fw-bold text-primary">→</span>
-            
+            <span class="small text-secondary ms-1">— {w=60% center ratio=16:9 shadow caption=...} 속성 및 Preview 드래그 리사이즈</span>
           </div>
-          <p class="small text-secondary mb-0 lh-base">{w=60% center ratio=16:9 shadow caption=...} 속성 및 Preview 드래그 리사이즈</p>
+          <span class="small fw-semibold text-primary flex-shrink-0">→</span>
         </a>
-      </div>
+      </li>
       
-      <div class="col-md-6">
-        <a href="/ko/syntax/extended/02-%EB%8B%A4%EB%8B%A8-%EB%A0%88%EC%9D%B4%EC%95%84%EC%9B%83.html" class="ms-sh-chapter-card">
-          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-            <span class="fw-bold small">2.2 다단 레이아웃 (:::columns)</span>
+      <li>
+        <a href="/ko/syntax/extended/02-%EB%8B%A4%EB%8B%A8-%EB%A0%88%EC%9D%B4%EC%95%84%EC%9B%83.html" class="ms-sh-link">
+          <div>
+            <span class="fw-semibold" style="font-size: 0.93rem;">2.2 다단 레이아웃 (:::columns)</span>
             
-            <span class="small fw-bold text-primary">→</span>
-            
+            <span class="small text-secondary ms-1">— :::columns{ratio=4:6 card} + ||| 2~4단 카드 레이아웃 구성</span>
           </div>
-          <p class="small text-secondary mb-0 lh-base">:::columns{ratio=4:6 card} + ||| 2~4단 카드 레이아웃 구성</p>
+          <span class="small fw-semibold text-primary flex-shrink-0">→</span>
         </a>
-      </div>
+      </li>
       
-      <div class="col-md-6">
-        <a href="/ko/syntax/extended/04-%EB%AC%B8%EC%84%9C%EB%B6%84%ED%95%A0-%EB%B0%8F-%EC%9D%B8%EB%9D%BC%EC%9D%B8%EA%B2%B0%ED%95%A9.html" class="ms-sh-chapter-card">
-          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-            <span class="fw-bold small">2.4 모듈형 문서 분할 &amp; 인라인 결합</span>
+      <li>
+        <a href="/ko/syntax/extended/04-%EB%AC%B8%EC%84%9C%EB%B6%84%ED%95%A0-%EB%B0%8F-%EC%9D%B8%EB%9D%BC%EC%9D%B8%EA%B2%B0%ED%95%A9.html" class="ms-sh-link">
+          <div>
+            <span class="fw-semibold" style="font-size: 0.93rem;">2.4 모듈형 문서 분할 &amp; 인라인 결합</span>
             
-            <span class="small fw-bold text-primary">→</span>
-            
+            <span class="small text-secondary ms-1">— ![제목](./sub.md) 인라인 결합, 선택 블록 분리(⌥⌘E), 순환 참조 방지</span>
           </div>
-          <p class="small text-secondary mb-0 lh-base">![제목](./sub.md) 인라인 결합, 선택 블록 분리(⌥⌘E), 순환 참조 방지</p>
+          <span class="small fw-semibold text-primary flex-shrink-0">→</span>
         </a>
-      </div>
+      </li>
       
-      <div class="col-md-6">
-        <a href="/ko/syntax/extended/05-%ED%98%95%EA%B4%91%ED%8E%9C-%EC%88%98%EC%8B%9D-Frontmatter-%ED%98%B8%ED%99%98.html" class="ms-sh-chapter-card">
-          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-            <span class="fw-bold small">2.5 형광펜 · LaTeX 수식 · Frontmatter</span>
+      <li>
+        <a href="/ko/syntax/extended/05-%ED%98%95%EA%B4%91%ED%8E%9C-%EC%88%98%EC%8B%9D-Frontmatter-%ED%98%B8%ED%99%98.html" class="ms-sh-link">
+          <div>
+            <span class="fw-semibold" style="font-size: 0.93rem;">2.5 형광펜 · LaTeX 수식 · Frontmatter</span>
             
-            <span class="small fw-bold text-primary">→</span>
-            
+            <span class="small text-secondary ms-1">— ==형광펜==, 오프라인 LaTeX→MathML 수식, YAML 카드, GitHub 호환 변환</span>
           </div>
-          <p class="small text-secondary mb-0 lh-base">==형광펜==, 오프라인 LaTeX→MathML 수식, YAML 카드, GitHub 호환 변환</p>
+          <span class="small fw-semibold text-primary flex-shrink-0">→</span>
         </a>
-      </div>
+      </li>
       
-      <div class="col-md-6">
-        <a href="/ko/syntax/extended/06-Mermaid-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8-%EB%B0%8F-YouTube-%EC%9E%84%EB%B2%A0%EB%93%9C.html" class="ms-sh-chapter-card">
-          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-            <span class="fw-bold small">2.6 오프라인 Mermaid 6종 &amp; 통합 ![]() 미디어</span>
-            
-            <span class="badge rounded-pill" style="background: #fef3c7; color: #92400e; font-size: 0.68rem;">v1.1.1</span>
-            
+      <li>
+        <a href="/ko/syntax/extended/06-Mermaid-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8-%EB%B0%8F-YouTube-%EC%9E%84%EB%B2%A0%EB%93%9C.html" class="ms-sh-link">
+          <div>
+            <span class="fw-semibold" style="font-size: 0.93rem;">2.6 오프라인 Mermaid 6종 &amp; 통합 ![]() 미디어</span>
+            <span class="badge rounded-pill ms-1" style="background: #fef3c7; color: #92400e; font-size: 0.68rem;">v1.1.1</span>
+            <span class="small text-secondary ms-1">— 6종 Mermaid 벡터 다이어그램 + YouTube · MP4 · MP3 단일 문법 임베드</span>
           </div>
-          <p class="small text-secondary mb-0 lh-base">6종 Mermaid 벡터 다이어그램 + YouTube · MP4 · MP3 단일 문법 임베드</p>
+          <span class="small fw-semibold text-primary flex-shrink-0">→</span>
         </a>
-      </div>
+      </li>
       
-      <div class="col-md-6">
-        <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html" class="ms-sh-chapter-card">
-          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-            <span class="fw-bold small">2.7 오프라인 8종 벡터 차트 &amp; 접기 (:::collapse)</span>
-            
-            <span class="badge rounded-pill" style="background: #fef3c7; color: #92400e; font-size: 0.68rem;">v1.1.1</span>
-            
+      <li>
+        <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html" class="ms-sh-link">
+          <div>
+            <span class="fw-semibold" style="font-size: 0.93rem;">2.7 오프라인 8종 벡터 차트 &amp; 접기 (:::collapse)</span>
+            <span class="badge rounded-pill ms-1" style="background: #fef3c7; color: #92400e; font-size: 0.68rem;">v1.1.1</span>
+            <span class="small text-secondary ms-1">— 8종 SVG 차트 전용 툴바/인라인 편집 + WYSIWYG 접기 아코디언</span>
           </div>
-          <p class="small text-secondary mb-0 lh-base">8종 SVG 차트 전용 툴바/인라인 편집 + WYSIWYG 접기 아코디언</p>
+          <span class="small fw-semibold text-primary flex-shrink-0">→</span>
         </a>
-      </div>
+      </li>
       
-      <div class="col-md-6">
-        <a href="/ko/syntax/extended/03-%EC%BD%9C%EC%95%84%EC%9B%83-%EA%B0%95%EC%A1%B0%EB%B0%95%EC%8A%A4.html" class="ms-sh-chapter-card">
-          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-            <span class="fw-bold small">2.3 콜아웃 (:::callout · 하위 호환 안내)</span>
-            
-            <span class="badge rounded-pill" style="background: #fef3c7; color: #92400e; font-size: 0.68rem;">하위 호환</span>
-            
+      <li>
+        <a href="/ko/syntax/extended/03-%EC%BD%9C%EC%95%84%EC%9B%83-%EA%B0%95%EC%A1%B0%EB%B0%95%EC%8A%A4.html" class="ms-sh-link">
+          <div>
+            <span class="fw-semibold" style="font-size: 0.93rem;">2.3 콜아웃 (:::callout · 하위 호환 안내)</span>
+            <span class="badge rounded-pill ms-1" style="background: #fef3c7; color: #92400e; font-size: 0.68rem;">하위 호환</span>
+            <span class="small text-secondary ms-1">— v1.1.1부터 1.2 다중 색상 &gt; 주석문으로 통합 (기존 문서 하위 호환 유지)</span>
           </div>
-          <p class="small text-secondary mb-0 lh-base">v1.1.1부터 1.2 다중 색상 &gt; 주석문으로 통합 (기존 문서 하위 호환 유지)</p>
+          <span class="small fw-semibold text-primary flex-shrink-0">→</span>
         </a>
-      </div>
+      </li>
       
-    </div>
-  </div>
+    </ul>
+  </section>
 
-  <!-- 7. WRITING & SYNTAX SHORTCUTS CHEAT-SHEET -->
-  <div id="syntax-shortcuts" class="mb-4" style="scroll-margin-top: 84px;">
-    <div class="p-4 rounded-4 border" style="background: #f8fafc;">
-      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-        <div>
-          <span class="ms-sh-pill mb-1" style="background: #fef3c7; color: #92400e;">WRITING &amp; SYNTAX SHORTCUTS</span>
-          <h2 class="h5 fw-bold text-dark mb-0">문법 입력이 빨라지는 서식 단축키</h2>
-        </div>
-        <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html" class="btn btn-sm btn-outline-dark rounded-pill px-3 bg-white fw-semibold">전체 단축키 일람표 →</a>
+  <!-- 7. WRITING & SYNTAX SHORTCUTS -->
+  <section id="syntax-shortcuts" class="ms-sh-sec">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+      <div>
+        <div class="ms-sh-kicker mb-0" style="color: #b45309;">WRITING &amp; SYNTAX SHORTCUTS</div>
+        <h2 class="h4 fw-bold text-dark mb-0">문법 입력이 빨라지는 서식 단축키</h2>
       </div>
-      <div class="row g-2">
-        
-        <div class="col-md-6">
-          <div class="d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-3 bg-white border">
-            <span class="small text-dark fw-medium">굵게 (**text**) / 기울임 (*text*)</span>
-            <span class="ms-sh-key">⌘B · ⌘I / Ctrl+B · I</span>
-          </div>
-        </div>
-        
-        <div class="col-md-6">
-          <div class="d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-3 bg-white border">
-            <span class="small text-dark fw-medium">제목 1~6 (# ~ ######)</span>
-            <span class="ms-sh-key">⌘1~6 / Ctrl+1~6</span>
-          </div>
-        </div>
-        
-        <div class="col-md-6">
-          <div class="d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-3 bg-white border">
-            <span class="small text-dark fw-medium">인라인 코드 (`code`) / 취소선 (~~)</span>
-            <span class="ms-sh-key">⌘E · ⇧⌘X / Ctrl+E</span>
-          </div>
-        </div>
-        
-        <div class="col-md-6">
-          <div class="d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-3 bg-white border">
-            <span class="small text-dark fw-medium">링크 삽입 [text](url)</span>
-            <span class="ms-sh-key">⌘K / Ctrl+K</span>
-          </div>
-        </div>
-        
-        <div class="col-md-6">
-          <div class="d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-3 bg-white border">
-            <span class="small text-dark fw-medium">이미지 삽입 ![]() / 코드 블록 ```</span>
-            <span class="ms-sh-key">⇧⌘I / ⌥⌘K</span>
-          </div>
-        </div>
-        
-        <div class="col-md-6">
-          <div class="d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-3 bg-white border">
-            <span class="small text-dark fw-medium">Preview ↔ Code 전환 / 1:1 분할</span>
-            <span class="ms-sh-key">⌘/ · ⌥⌘3 / Ctrl+/</span>
-          </div>
-        </div>
-        
-        <div class="col-md-6">
-          <div class="d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-3 bg-white border">
-            <span class="small text-dark fw-medium">선택 블록 별도 .md 파일 분리</span>
-            <span class="ms-sh-key">⌥⌘E</span>
-          </div>
-        </div>
-        
-        <div class="col-md-6">
-          <div class="d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-3 bg-white border">
-            <span class="small text-dark fw-medium">서식 유지 복사 / 스마트 붙여넣기</span>
-            <span class="ms-sh-key">⌥⌘C / ⇧⌥⌘V</span>
-          </div>
-        </div>
-        
-      </div>
+      <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html" class="small fw-semibold text-primary text-decoration-none">전체 단축키 일람표 →</a>
     </div>
-  </div>
+
+    <div class="mt-3">
+      
+      <div class="ms-sh-kbd-row">
+        <span class="text-secondary">굵게 (**text**) / 기울임 (*text*)</span>
+        <span class="ms-sh-key">⌘B · ⌘I / Ctrl+B · I</span>
+      </div>
+      
+      <div class="ms-sh-kbd-row">
+        <span class="text-secondary">제목 1~6 (# ~ ######)</span>
+        <span class="ms-sh-key">⌘1~6 / Ctrl+1~6</span>
+      </div>
+      
+      <div class="ms-sh-kbd-row">
+        <span class="text-secondary">인라인 코드 (`code`) / 취소선 (~~)</span>
+        <span class="ms-sh-key">⌘E · ⇧⌘X / Ctrl+E</span>
+      </div>
+      
+      <div class="ms-sh-kbd-row">
+        <span class="text-secondary">링크 삽입 [text](url)</span>
+        <span class="ms-sh-key">⌘K / Ctrl+K</span>
+      </div>
+      
+      <div class="ms-sh-kbd-row">
+        <span class="text-secondary">이미지 삽입 ![]() / 코드 블록 ```</span>
+        <span class="ms-sh-key">⇧⌘I / ⌥⌘K</span>
+      </div>
+      
+      <div class="ms-sh-kbd-row">
+        <span class="text-secondary">Preview ↔ Code 전환 / 1:1 분할</span>
+        <span class="ms-sh-key">⌘/ · ⌥⌘3 / Ctrl+/</span>
+      </div>
+      
+      <div class="ms-sh-kbd-row">
+        <span class="text-secondary">선택 블록 별도 .md 파일 분리</span>
+        <span class="ms-sh-key">⌥⌘E</span>
+      </div>
+      
+      <div class="ms-sh-kbd-row">
+        <span class="text-secondary">서식 유지 복사 / 스마트 붙여넣기</span>
+        <span class="ms-sh-key">⌥⌘C / ⇧⌥⌘V</span>
+      </div>
+      
+    </div>
+  </section>
 &lt;/div&gt;
 
-</details></kbd></p></a></div></div></div></summary></details></div></div></div></div></div></div></div>
+</details></kbd></span></div></a></li></ul></section></summary></details></span></div></div></section></div>
 
     </div>
 

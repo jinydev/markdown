@@ -1,48 +1,92 @@
 ---
 layout: docs
-title: "2.5 Highlights, Offline LaTeX MathML & YAML"
+title: "2.5 Highlights, Offline LaTeX MathML & YAML Frontmatter"
+section: Syntax Guide
+version: MarkSketch v1.1.1
 ---
 
-# 2.5 Highlights, Zero-CDN Offline LaTeX→MathML & YAML Frontmatter
+# 2.5 Highlights, Zero-CDN Offline LaTeX→MathML, Frontmatter & GitHub Conversion
 
-## 1. Highlight Text (`==text==`)
-Wrap key phrases with `==highlighted text==` to render soft editorial yellow highlights (`<mark>`).
+## 1. Highlight Text (`==text==`) — Full Support
+
+Wrap key terms or study highlights with `==` on both sides to render editorial yellow highlight markers (`<mark>`).
+
+```markdown
+MarkSketch combines ==Preview Direct Edit== with ==Markdown2 Extended Syntax==.
+```
+
+**Rendered Result:**  
+MarkSketch combines <mark>Preview Direct Edit</mark> with <mark>Markdown2 Extended Syntax</mark>.
+
+---
 
 ## 2. Zero-CDN 100% Offline LaTeX → Native MathML Core (`v1.0.4`)
 
-Starting in **`v1.0.4`**, MarkSketch ships a unified **100% offline LaTeX-to-W3C MathML Core engine** across **macOS, iOS/iPadOS, Windows, and Android** — with zero external CDN requests (no KaTeX/MathJax network dependency).
+Starting with **`v1.0.4`**, MarkSketch ships a unified **100% offline LaTeX-to-W3C MathML Core engine** across **macOS, iPad, iPhone, Windows, and Android**—eliminating external CDN dependencies (no KaTeX or MathJax network calls).
 
-- **Instant Offline Rendering**: Works on flights, locked corporate networks, and offline lecture halls via each platform's native MathML Core layout engine.
-- **Preserved Everywhere**: Math renders identically in Preview, Rich Copy (`⌥⌘C`), Standalone HTML, Document PDF, and 16:9 Slide Presentations.
-- **Underscore & Subscript Safe**: Complex expressions such as `z_{	ext{ling}}^{(t)}` or `y_{real,j}` are protected from Markdown italic (`_..._`) conflicts.
+### Why Zero-CDN Native MathML Core?
+- **100% Offline & Instant**: Renders in under a millisecond on flights, air-gapped networks, and offline lecture halls via each OS's built-in native MathML Core layout engine (WebKit / WebView2 / Chromium).
+- **Preserved Across Rich Copy & Exports**: Equations survive `⌥⌘C` Rich Copy, Standalone HTML, Document PDF, and 16:9 Slide Presentations as native MathML without external JavaScript.
+- **Protected Against Underscore (`_`) Italic Conflicts**: Complex multi-subscript expressions like `y_{real,j}` and `z_{\text{ling}}^{(t)}` are shielded at the parser stage so underscores never trigger accidental Markdown italics.
 
-### Syntax Example (`$...$` inline · `$$...$$` display)
+### Basic Syntax (`$...$` Inline · `$$...$$` Display Block)
 
 ```markdown
-Inline energy equation: $E = mc^2$, and policy $\pi_{	heta_t}(y \mid x, z_{	ext{pros}}^{(t)}, \mathcal{B}_t)$.
+Einstein's mass-energy equivalence is $E = mc^2$, and an instructor persona profile is defined as $\mathcal{P}_{\text{inst}}^{(t)} = (z_{\text{ling}}^{(t)}, z_{\text{pros}}^{(t)})$.
 
 $$
-\int_{0}^{\infty} e^{-x^2}\,dx = rac{\sqrt{\pi}}{2}, \qquad
-\hat{\sigma}_{F_0}^{(u)} = \sqrt{rac{1}{N} \sum_{i=1}^{N} (x_i - ar{x})^2}
+\int_{0}^{\infty} e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}, \qquad
+\hat{\sigma}_{F_0}^{(u)} = \sqrt{\frac{1}{N} \sum_{i=1}^{N} (x_i - \bar{x})^2}
 $$
 ```
 
 ### Supported Offline MathML Constructs (`v1.0.4`)
 
 | Category | Supported LaTeX Commands | Notes |
-| --- | --- | --- |
-| **Fractions & Roots** | `rac{a}{b}`, `\dfrac{a}{b}`, `\sqrt{x}`, `\sqrt[n]{x}` | Nested fractions & nth roots |
-| **Scripts** | `x^2`, `x_i`, `z_{	ext{ling}}^{(t)}`, `A_{i,j}^{k}` | Combined superscript + subscript (`msubsup`) |
-| **Big Operators** | `\sum_{i=1}^{n}`, `\prod`, `\int_{a}^{b}`, `\lim_{x 	o 0}` | Display-mode over/under limits (`munderover`) |
-| **Greek & Relations** | `lpha`–`\omega`, `\Gamma`–`\Omega`, `\infty`, `\le`, `\ge`, `
-eq`, `pprox`, `\in`, `\subset`, `	o`, `\Rightarrow`, `orall`, `\exists` | Full academic symbol coverage |
-| **Fonts & Text** | `\mathbb{R}`, `\mathcal{D}`, `\mathrm{d}`, `\mathbf{x}`, `	ext{...}` | Blackboard, calligraphic, bold & multilingual text |
-| **Accents** | `\hat{\sigma}`, `ar{x}`, `ec{v}`, `	ilde{y}`, `\dot{x}` | Native `mover` accents |
-| **Matrices & Delimiters** | `egin{pmatrix}`, `bmatrix`, `vmatrix`, `cases`, `\left( ... ight)` | Matrices, piecewise functions & stretchy fences |
+| :--- | :--- | :--- |
+| **Fractions & Roots** | `\frac{a}{b}`, `\dfrac{a}{b}`, `\sqrt{x}`, `\sqrt[n]{x}` | Nested fractions and nth roots |
+| **Subscripts & Superscripts** | `x^2`, `x_i`, `z_{\text{ling}}^{(t)}`, `A_{i,j}^{k}` | Nested and simultaneous sub/superscripts (`msubsup`) |
+| **Large Operators** | `\sum_{i=1}^{n}`, `\prod`, `\int_{a}^{b}`, `\lim_{x \to 0}` | Display-mode over/under limits (`munderover`) |
+| **Greek & Relations** | `\alpha`–`\omega`, `\Gamma`–`\Omega`, `\infty`, `\pm`, `\le`, `\ge`, `\neq`, `\approx`, `\in`, `\subset`, `\to`, `\Rightarrow`, `\forall`, `\exists` | Full academic & engineering math symbol coverage |
+| **Fonts & Text** | `\mathbb{R}`, `\mathcal{D}`, `\mathrm{d}`, `\mathbf{x}`, `\text{multilingual}` | Blackboard, calligraphic, upright, bold & multilingual text |
+| **Accents** | `\hat{\sigma}`, `\bar{x}`, `\vec{v}`, `\tilde{y}`, `\dot{x}` | Precision native `mover` accents |
+| **Matrices & Delimiters** | `\begin{pmatrix}...\end{pmatrix}`, `bmatrix`, `vmatrix`, `cases`, `\left( ... \right)` | Matrices, piecewise definitions & auto-sizing fences |
 
-## 3. YAML Frontmatter Cards
-Add standard YAML metadata (`title`, `author`, `date`, `tags`) at the top of a file — MarkSketch renders it as a clean editorial header card while maintaining full compatibility with Jekyll, Hugo, and Obsidian.
+> **Writing Tip**: When writing currency amounts like `$10` or `$20` in ordinary prose, keep a space after `$` or escape it as `\$` so it is never parsed as math. Dollar signs inside fenced code blocks (```` ``` ````) are automatically ignored.
 
 ---
 
-Next: [2.6 Offline Mermaid Diagrams & YouTube Embeds →]({{ '/syntax/extended/06-mermaid-youtube.html' | relative_url }})
+## 3. YAML Frontmatter (`--- ... ---`) — Full Support
+
+Place YAML metadata between `---` lines at the very top of a document. MarkSketch displays it as a **borderless soft-gray editorial YAML card** in Preview and supports folding (`-`/`+`) in Line Number Mode (`⌥⌘L`) while staying 100% compatible with Jekyll, Hugo, and Obsidian.
+
+```markdown
+---
+title: MarkSketch Documentation
+author: MarkSketch
+tags: [markdown2, macos]
+---
+```
+
+- Duplicate Frontmatter inside included child documents (`![Title](./sub.md)`) is automatically hidden during inline rendering and Merged Single `.md` export (`⇧⌘M`).
+
+---
+
+## 4. Automatic GitHub-Compatible Markdown Conversion (Free Forever on All Platforms)
+
+When sharing Markdown2 documents on GitHub `README.md`, Wikis, or Notion, run **Export → GitHub-Compatible Standard Markdown (`.md`)**—**permanently free across macOS, Windows, iPad, iPhone, and Android**.
+
+### Automatic Conversion Rules
+- **Extended Images** `![Caption](./a.png){w=60% center caption="Figure 1"}` → `<p align="center"><img src="./a.png" alt="Caption" width="60%" /><br /><em>Figure 1</em></p>`
+- **Multi-Column Layouts** `:::columns{ratio=4:6 middle}` + `|||` → `<table width="100%"><tr><td width="40%" valign="middle">...</td><td width="60%" valign="middle">...</td></tr></table>`
+- **Callout Boxes** `:::callout{tip title="Tip"}` / `:::tip` → Official GitHub Alerts (`> [!TIP]`)
+- **Collapsible Accordions** `:::collapse` / `:::details` → Standard `<details><summary>Title</summary> ... </details>`
+- **YouTube Embeds** `![](YouTube URL)` / `![Title](URL)` *(and legacy `@[youtube](URL)`)* → Clickable thumbnail link (`[![Title](thumbnail)](URL)`)
+- **Modular Includes** `![Chapter 1](./ch1.md)` *(macOS · iPadOS · Windows)* → Recursively flattened inline
+
+- Syntax examples inside fenced code blocks (```` ``` ````) are left completely untouched.
+- For full details across all 7 offline exports, see [5.1 7 Offline Export Formats]({{ '/start/export/01-export-formats.html' | relative_url }}).
+
+---
+
+[← Previous: 2.4 Modular Document Split & Merge]({{ '/syntax/extended/04-includes.html' | relative_url }}) | [Extended Overview]({{ '/syntax/extended/' | relative_url }}) | [Next: 2.6 Offline Mermaid & Unified Media Embeds →]({{ '/syntax/extended/06-mermaid-youtube.html' | relative_url }})

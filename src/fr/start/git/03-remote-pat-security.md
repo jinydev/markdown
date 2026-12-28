@@ -1,82 +1,137 @@
 ---
 layout: docs
-title: "7.3 Synchro GitHub & Guide de création du jeton PAT"
+title: "7.3 Dépôt distant (GitHub) & Authentification sécurisée PAT"
+section: "Manuel Utilisateur"
+version: MarkSketch v1.1.1
 ---
 
-# 7.3 Synchro GitHub & Guide de création du jeton PAT
+# 7.3 Dépôt distant (GitHub) & Authentification sécurisée par jeton PAT
 
-Connectez MarkSketch à GitHub pour sauvegarder et synchroniser vos documents Markdown entre **macOS et Windows** via HTTPS chiffré. Même si vous débutez avec GitHub, la configuration prend **moins de 2 minutes**.
+En reliant votre espace de travail à un dépôt distant GitHub, vous sauvegardez et synchronisez en toute sécurité vos documents Markdown et vos annotations sur **macOS et Windows**. *(iPad et iPhone sont centrés sur le versionnage Git local ; sur Android, la synchronisation cloud SAF est recommandée.)*
+
+Même si vous configurez GitHub pour la première fois, suivez les étapes ci-dessous : tout est prêt en **moins de 2 minutes**.
 
 ---
 
 {% include manual_figure.html lang="fr" key="integrated_studio" %}
 
-## Pourquoi utiliser un Personal Access Token (PAT) au lieu de mon mot de passe ?
+## Pourquoi utiliser un jeton (PAT) plutôt que votre mot de passe GitHub ?
 
-Par mesure de sécurité, GitHub n'accepte plus votre mot de passe habituel pour les opérations Git HTTPS (Push/Pull). Vous créez à la place un **Personal Access Token (PAT)** dédié, stocké de façon chiffrée dans MarkSketch.
+Par mesure de sécurité, GitHub interdit l'utilisation directe du mot de passe de compte pour les opérations Git (HTTPS Push/Pull). À la place, vous générez sur GitHub un **Personal Access Token (PAT)** — une clé dédiée à l'application — que vous enregistrez dans MarkSketch.
 
-| Type de jeton | Préfixe | Portée | Idéal pour |
+| Type de jeton | Préfixe | Portée des permissions | Recommandé pour |
 | :--- | :--- | :--- | :--- |
-| **Classic PAT** *(Recommandé pour débuter)* | `ghp_...` | Tous vos dépôts GitHub (publics et privés) | Configuration rapide sur plusieurs dépôts de notes |
-| **Fine-grained PAT** *(Accès minimal)* | `github_pat_...` | Uniquement les dépôts sélectionnés | Limiter l'accès à 1 ou 2 dépôts précis |
+| **Jeton Classic** *(recommandé pour débuter)* | `ghp_...` | Tous vos dépôts GitHub (publics et privés) | Connecter rapidement plusieurs dépôts de documentation |
+| **Jeton Fine-grained** *(sécurité avancée)* | `github_pat_...` | Uniquement les dépôts sélectionnés manuellement | Restreindre l'accès à 1 ou 2 dépôts précis avec privilèges minimaux |
+
+> **Première configuration ?** Nous recommandons la **Méthode A (jeton Classic)**, la plus simple et la moins sujette aux erreurs.
 
 ---
 
-## ÉTAPE 1. Créer un jeton PAT sur GitHub
+## ÉTAPE 1. Générer un jeton (PAT) sur GitHub
 
-Ouvrez le **panneau Git** à gauche dans MarkSketch puis cliquez sur **Paramètres distant / Connexion GitHub**.
+Ouvrez d'abord **Paramètres (`⌘,` / `Paramètres`) → onglet partagé `GitHub · Git` (`v1.1.1`)**, ou cliquez sur l'icône **Lien distant** en haut du panneau **Git (Contrôle de source)** dans la barre latérale gauche.
 
-### Option A. Recommandée aux débutants — Classic PAT (`ghp_...`)
+> **Onglet partagé `GitHub · Git` (`v1.1.1`)** : il vous suffit d'enregistrer une seule fois votre PAT et votre auteur de commit par défaut dans cet onglet pour effectuer des Push/Pull sur tous vos espaces de travail.
 
-1. Cliquez sur le lien **`Se connecter sur GitHub et créer un jeton (repo)`** *(lien direct : [Créer un Classic PAT](https://github.com/settings/tokens/new?description=MarkSketch&scopes=repo))*.
-2. Connectez-vous à votre compte GitHub (avec 2FA si activée).
-3. Vérifiez que **Note** et la case **`repo`** sont déjà pré-remplies.
-4. Choisissez une durée **Expiration** (par ex. `90 days` ou `No expiration`).
-5. Cliquez sur le bouton vert **`Generate token`** en bas de page et copiez immédiatement le jeton **`ghp_...`**.
+### Méthode A. Recommandée pour débuter — Jeton Classic en 1 minute (`ghp_...`)
 
-> ⚠️ **Important :** GitHub n'affiche le jeton **qu'une seule fois**. Copiez-le tout de suite avant de fermer l'onglet (en cas de perte, supprimez l'ancien et générez-en un nouveau).
+1. Cliquez sur le lien **`Se connecter à GitHub et générer un jeton (portée repo)`** en haut de la fenêtre de configuration MarkSketch.
+   - *(Sur Windows, cliquez sur **`Ouvrir la création Classic PAT`**.)*
+   - Lien direct : [Ouvrir la page de création de jeton Classic GitHub](https://github.com/settings/tokens/new?description=MarkSketch&scopes=repo)
+2. Connectez-vous à votre compte GitHub dans le navigateur *(saisissez votre code 2FA si l'authentification à deux facteurs est activée)*.
+3. Les champs essentiels sont **déjà préremplis** :
+   - **Note** : `MarkSketch Mac` ou `MarkSketch`
+   - **Select scopes** : la case **`repo`** est déjà cochée *(accès lecture/écriture, y compris dépôts privés)*.
+4. Choisissez la durée souhaitée dans **Expiration** *(par ex. `90 days`, `1 year` ou `No expiration`)*.
+5. Descendez en bas de page et cliquez sur le bouton vert **`Generate token`**.
+6. Cliquez sur l'icône **Copier** à côté de la longue chaîne commençant par **`ghp_`** pour la copier dans le presse-papiers.
 
-### Option B. Par dépôt — Fine-grained PAT (`github_pat_...`)
-
-1. Cliquez sur **`Jeton granulaire`** *(lien direct : [Créer un Fine-grained PAT](https://github.com/settings/personal-access-tokens/new))*.
-2. Saisissez un **Token name**, choisissez **Expiration** *(par défaut `7 days` ; préférez `90 days`)*, puis sélectionnez **`All repositories`** ou **`Only select repositories`** sous **Repository access**.
-3. Dans l'encadré **Permissions**, cliquez sur **`+ Add permissions`** en haut à droite *(la liste démarre à `Repositories 0`)*.
-4. Cochez **`Contents`**, puis changez son niveau d'accès en **`Read and write`** (`Metadata` passe automatiquement en `Read-only`).
-5. Cliquez sur **`Generate token`** et copiez le jeton **`github_pat_...`**.
-
----
-
-## ÉTAPE 2. Coller et vérifier le jeton dans MarkSketch
-
-1. Revenez dans la fenêtre **Connexion GitHub & Dépôt distant** de MarkSketch.
-2. Collez le jeton dans **Personal Access Token (PAT)** *(laissez le nom d'utilisateur vide : il se remplit automatiquement)*.
-3. Cliquez sur **`Se connecter et vérifier les autorisations`**.
-4. MarkSketch remplit automatiquement votre **nom d'utilisateur GitHub**, vos **informations d'auteur de commit** et charge la **liste de vos dépôts**.
+> **Important** : pour des raisons de sécurité, GitHub n'affiche le jeton **qu'une seule fois juste après sa génération**. Copiez-le immédiatement avant de fermer l'onglet et passez à l'ÉTAPE 2 *(si vous fermez la page par erreur, supprimez le jeton et générez-en un nouveau)*.
 
 ---
 
-## ÉTAPE 3. Associer le dépôt (`origin`) et tester la connexion
+### Méthode B. Accès limité à certains dépôts — Jeton Fine-grained (`github_pat_...`)
 
-1. Choisissez votre dépôt dans le menu **Mes dépôts GitHub**, ou collez son URL **HTTPS** (ex. `https://github.com/utilisateur/mes-notes.git`).
-   - *(Si vous collez une URL SSH `git@github.com:...`, cliquez sur le bouton de conversion automatique vers HTTPS.)*
-2. Cliquez sur **`Tester la connexion réelle (HTTPS + autorisations)`**.
-3. Cliquez sur **`Enregistrer chiffré`** pour terminer.
+Utilisez cette méthode pour n'autoriser l'accès qu'à un ou deux dépôts précis.
 
----
-
-## ÉTAPE 4. Synchronisation quotidienne & Sécurité
-
-- **Pull / Push** : Synchronisez en un clic depuis la barre Git et surveillez les compteurs **`↑N` / `↓N`**.
-- **Stockage chiffré hors projet** : Le PAT n'est jamais écrit en clair dans votre dossier ni dans `.git/config`. Il est chiffré en **AES-256-GCM (`0600`) sur macOS** et via **DPAPI sur Windows**.
+1. Cliquez sur **`Générer un jeton Fine-grained`** dans la fenêtre MarkSketch.
+   - Lien direct : [Ouvrir la page de création de jeton Fine-grained GitHub](https://github.com/settings/personal-access-tokens/new)
+2. Donnez un nom reconnaissable dans **Token name** (ex. `MarkSketch`) et choisissez **Expiration** *(la valeur par défaut étant `7 days`, il est conseillé de sélectionner `90 days` ou `Custom`)*.
+3. Dans **Repository access**, choisissez **`All repositories`** ou **`Only select repositories`** puis sélectionnez les dépôts souhaités.
+4. Dans la section **Permissions**, cliquez sur **`+ Add permissions`** en haut à droite *(par défaut `Repositories 0` est vide : il est indispensable d'ajouter la permission !)*.
+5. Cochez **`Contents`** dans la liste puis passez son menu déroulant sur **`Read and write`** *(`Metadata` s'ajoute automatiquement en `Read-only`)*.
+6. Cliquez sur **`Generate token`** en bas de page et copiez la chaîne **`github_pat_...`**.
 
 ---
 
-## Dépannage rapide (FAQ)
+## ÉTAPE 2. Coller le jeton dans MarkSketch & vérifier le compte automatiquement
 
-- **`401 Bad credentials`** : Vérifiez que vous avez collé un PAT (pas votre mot de passe), sans espace superflu, et qu'il n'est pas expiré.
-- **`403 Permission denied` lors du Push** : Vérifiez la case **`repo`** (Classic) ou cliquez sur **`+ Add permissions` → `Contents: Read and write`** + sélection du dépôt (Fine-grained, sinon `Repositories 0` provoque `403`).
-- **URL SSH refusée** : Utilisez le format HTTPS `https://github.com/user/repo.git`.
+{% include manual_visual.html img="/assets/img/git/promo_git_github_sync.jpg" caption="Enregistrez votre PAT chiffré une seule fois dans l'onglet partagé GitHub · Git pour pousser et tirer tous vos dépôts, et ouvrez GitHub dans votre navigateur en un clic." %}
+
+1. Revenez dans la fenêtre **Connexion GitHub · Dépôt distant** de MarkSketch.
+2. Collez votre jeton (`ghp_...` ou `github_pat_...`) dans le champ **`Personal Access Token (PAT)`**.
+   - Cliquez sur l'icône **Œil** à droite du champ pour vérifier visuellement la saisie.
+   - **Vous pouvez laisser le champ `Nom d'utilisateur GitHub` vide** : il sera rempli automatiquement lors de la vérification.
+3. Cliquez sur **`Se connecter à GitHub et vérifier les autorisations`**.
+4. Après un instant, un indicateur vert confirme la connexion et remplit automatiquement :
+   - **Votre nom d'utilisateur GitHub**
+   - **Votre nom et e-mail d'auteur de commit par défaut** *(s'ils étaient vides)*
+   - **Le statut des autorisations** (`repo` ou écriture `Fine-grained`)
+   - **La liste de vos dépôts GitHub**
 
 ---
 
-Suivant : [8.1 Clés API & Sécurité LLM local →]({{ '/fr/start/ai/01-api-keys-security.html' | relative_url }})
+## ÉTAPE 3. Associer le dépôt distant (`origin`) & tester la connexion
+
+Si vous n'avez pas encore de dépôt sur GitHub, créez-en un (public ou privé) sur [github.com/new](https://github.com/new).
+
+1. **Définir l'URL du dépôt distant (`origin`)** :
+   - **Méthode la plus simple** : sélectionnez votre dépôt dans le menu **`Mes dépôts GitHub`** qui apparaît après connexion : son adresse HTTPS est remplie automatiquement.
+   - **Saisie manuelle** : collez l'URL copiée depuis l'onglet vert **`<> Code` → `HTTPS`** sur GitHub (ex. `https://github.com/username/my-notes.git`).
+   - *(Astuce : si vous collez une URL SSH `git@github.com:...`, un bouton **`Convertir l'URL SSH en HTTPS`** s'affiche pour la convertir en un clic.)*
+2. Cliquez sur **`Tester la connexion réelle (HTTPS + autorisations)`** pour confirmer l'accès en lecture et écriture.
+3. Vérifiez les informations d'auteur (`user.name` / `user.email`) puis cliquez sur **`Enregistrer chiffré`** en bas à droite : la configuration est terminée.
+
+---
+
+## ÉTAPE 4. Synchronisation quotidienne : Pull & Push
+
+Une fois configuré, synchronisez vos documents en un clic sans ouvrir de terminal :
+
+- **Pull (récupérer les modifications distantes)** : cliquez sur **Pull** pour charger les changements effectués depuis un autre ordinateur. En cas de divergence d'historique nécessitant votre attention, un message clair vous guide.
+- **Commit & Push (sauvegarder sur GitHub)** : indexez (`+`) vos fichiers, saisissez un message, cliquez sur **Committer**, puis cliquez sur **Push** *(la branche amont est configurée automatiquement lors du premier Push)*.
+- **Badges de synchronisation** : dans la barre de branche, **`↑N`** indique le nombre de commits à envoyer et **`↓N`** le nombre de commits à récupérer.
+- **Ouvrir le dépôt GitHub directement dans le navigateur (`v1.1.1`)** : cliquez sur l'adresse **`github.com/...`** dans la barre latérale Git, ou faites un clic droit sur une racine d'espace de travail reliée à GitHub → **`GitHub — Ouvrir dans le navigateur par défaut`** pour consulter historique, issues et PR dans votre navigateur système (avec vos sessions actives pour les dépôts privés).
+
+---
+
+## Comment la sécurité de votre jeton est-elle garantie ? (AES-256-GCM · DPAPI)
+
+- **Jamais en clair dans le dossier ou `.git/config`** : votre PAT n'est jamais écrit en clair dans votre dossier de travail ni dans `.git/config` ; vous pouvez donc partager ou publier votre dépôt sans aucun risque de fuite.
+- **macOS** : stocké dans un fichier privé dédié à l'application (permissions propriétaire `0600`) chiffré en **AES-256-GCM**, puis déchiffré uniquement en mémoire le temps d'un Push ou Pull HTTPS.
+- **Windows** : protégé via **Windows DPAPI**, déchiffrable exclusivement par votre compte utilisateur Windows actuel, et relié de manière sécurisée au `git.exe` installé.
+
+---
+
+## Foire aux questions & dépannage (FAQ)
+
+### Q1. J'obtiens l'erreur `401 Bad credentials` ou un échec d'authentification.
+- Vous avez saisi votre mot de passe GitHub habituel au lieu d'un PAT, un espace s'est glissé avant/après le jeton lors du copier-coller, ou le jeton a expiré.
+- Retournez à l'ÉTAPE 1 pour générer un nouveau jeton, collez-le puis cliquez sur **`Se connecter à GitHub et vérifier les autorisations`**.
+
+### Q2. La connexion réussit, mais le `Push` échoue avec `403 Permission denied`.
+- Il manque la permission d'**écriture** sur le dépôt :
+  - **Jeton Classic** : vérifiez que la case **`repo`** était bien cochée lors de la création.
+  - **Jeton Fine-grained** : vérifiez que **Repository access** inclut votre dépôt et que dans **Permissions → `+ Add permissions`**, **`Contents`** est bien réglé sur **`Read and write`** *(si `Repositories 0` est resté vide, la connexion réussit mais le Push renvoie `403`)*.
+
+### Q3. J'ai saisi `git@github.com:username/repo.git` et la connexion ne fonctionne pas.
+- MarkSketch utilise **HTTPS + PAT** afin de fonctionner sans configuration manuelle de clés SSH.
+- Utilisez le format `https://github.com/username/repo.git` ou cliquez sur le bouton **`Convertir l'URL SSH en HTTPS`** sous le champ.
+
+### Q4. J'ai perdu mon jeton ou je configure un deuxième ordinateur.
+- Un jeton existant ne peut pas être réaffiché par GitHub. Rendez-vous dans **Settings → Developer settings → Personal access tokens** sur GitHub pour générer un nouveau jeton et révoquer (`Delete` / `Revoke`) ceux que vous n'utilisez plus.
+
+---
+
+[← Précédent : 7.2 Commits · Messages IA · Restauration d'instantanés · Branches]({{ '/fr/start/git/02-commits-snapshots-branches.html' | relative_url }}) | [Accueil du manuel]({{ '/fr/start/index.html' | relative_url }}) | [Suivant : 8.1 Clés API IA, LLM local & Sécurité →]({{ '/fr/start/ai/01-api-keys-security.html' | relative_url }})

@@ -7,246 +7,253 @@
 {% assign sh = site.data.syntax_hub[site_lang] | default: site.data.syntax_hub.en %}
 
 <style>
-  .ms-sh { word-break: keep-all; overflow-wrap: break-word; }
-  .ms-sh-hero {
-    border-radius: 20px;
-    overflow: hidden;
-    border: 1px solid #dbe4f0;
-    background: #ffffff;
-    box-shadow: 0 16px 36px -22px rgba(15, 23, 42, 0.2);
-    margin-bottom: 2rem;
+  .ms-sh {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    color: #1e293b;
+  }
+  .ms-sh-kicker {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4f46e5;
+    margin-bottom: 0.45rem;
   }
   .ms-sh-hero-img {
     width: 100%;
     aspect-ratio: 16 / 8;
     object-fit: cover;
     display: block;
-    border-bottom: 1px solid #e2e8f0;
+    border-radius: 14px;
+    margin: 1.25rem 0 1.5rem;
   }
-  .ms-sh-pill {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.24rem 0.72rem;
-    border-radius: 999px;
-    font-size: 0.74rem;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-  .ms-sh-demo-card {
-    border-radius: 16px;
-    border: 1px solid #dbe4f0;
-    background: #ffffff;
-    overflow: hidden;
-    height: 100%;
+  .ms-sh-jump-links {
     display: flex;
-    flex-direction: column;
-    box-shadow: 0 8px 22px -16px rgba(15, 23, 42, 0.14);
+    flex-wrap: wrap;
+    gap: 1.15rem;
+    padding-bottom: 1.75rem;
+    margin-bottom: 2.25rem;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 0.9rem;
+    font-weight: 600;
   }
-  .ms-sh-code-bar {
+  .ms-sh-jump-links a { color: #2563eb; text-decoration: none; }
+  .ms-sh-jump-links a:hover { text-decoration: underline; }
+  .ms-sh-sec {
+    padding-bottom: 2.4rem;
+    margin-bottom: 2.4rem;
+    border-bottom: 1px solid #e2e8f0;
+    scroll-margin-top: 84px;
+  }
+  .ms-sh-sec:last-child {
+    border-bottom: none;
+    padding-bottom: 0.5rem;
+    margin-bottom: 0;
+  }
+  .ms-sh-track-row {
+    padding: 0.25rem 0 0.25rem 1rem;
+    border-left: 3px solid #cbd5e1;
+    margin-bottom: 1.35rem;
+  }
+  .ms-sh-track-row:last-child { margin-bottom: 0; }
+  .ms-sh-code {
     background: #0f172a;
     color: #e2e8f0;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.78rem;
-    padding: 0.85rem 1rem;
-    line-height: 1.55;
+    font-size: 0.82rem;
+    padding: 0.95rem 1.1rem;
+    border-radius: 10px;
+    line-height: 1.6;
     white-space: pre-wrap;
-    border-bottom: 1px solid #1e293b;
+    margin: 0.55rem 0 0.65rem;
   }
-  .ms-sh-preview-box {
-    padding: 0.95rem 1rem;
-    background: #ffffff;
-    flex-grow: 1;
-    font-size: 0.85rem;
-    color: #334155;
+  .ms-sh-demo-item {
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #f1f5f9;
   }
-  .ms-sh-chapter-card {
+  .ms-sh-demo-item:last-child {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: none;
+  }
+  .ms-sh-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .ms-sh-list li {
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .ms-sh-list li:last-child { border-bottom: none; }
+  .ms-sh-link {
     display: flex;
-    flex-direction: column;
-    padding: 1.05rem 1.15rem;
-    border-radius: 14px;
-    border: 1px solid #e2e8f0;
-    background: #ffffff;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.72rem 0.2rem;
     text-decoration: none;
     color: #0f172a;
-    height: 100%;
-    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    transition: color 0.14s ease;
   }
-  .ms-sh-chapter-card:hover {
-    transform: translateY(-2px);
-    border-color: #6366f1;
-    box-shadow: 0 12px 24px -16px rgba(67, 56, 202, 0.28);
-    color: #1d4ed8;
+  .ms-sh-link:hover { color: #2563eb; }
+  .ms-sh-kbd-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.88rem;
   }
+  .ms-sh-kbd-row:last-child { border-bottom: none; }
   .ms-sh-key {
     display: inline-block;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.76rem;
+    font-size: 0.78rem;
     font-weight: 700;
-    padding: 0.18rem 0.5rem;
-    border-radius: 6px;
-    background: #ffffff;
+    padding: 0.16rem 0.48rem;
+    border-radius: 5px;
+    background: #f8fafc;
     border: 1px solid #cbd5e1;
-    box-shadow: 0 1px 0 #cbd5e1;
     color: #0f172a;
     white-space: nowrap;
   }
 </style>
 
 <div class="ms-sh">
-  <!-- 1. ILLUSTRATED SYNTAX HERO -->
-  <div class="ms-sh-hero">
-    <img src="{{ '/assets/img/features/syntax_hub_hero.jpg' | relative_url }}"
-         alt="{{ sh.hero.title | strip_html | escape }}"
-         class="ms-sh-hero-img"
-         loading="eager">
-    <div class="p-4">
-      <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-        <span class="ms-sh-pill" style="background: #ede9fe; color: #5b21b6;">{{ sh.hero.badge }}</span>
-        <span class="ms-sh-pill" style="background: #dcfce7; color: #166534;">v1.1.1</span>
-      </div>
-      <h1 class="h2 fw-bold text-dark mb-2" style="letter-spacing: -0.02em;">{{ sh.hero.title }}</h1>
-      <p class="text-secondary mb-3" style="line-height: 1.68;">{{ sh.hero.subtitle }}</p>
-      <div class="d-flex flex-wrap gap-2">
-        <a href="#syntax-standard" class="btn btn-dark btn-sm rounded-pill px-3 py-2 fw-semibold">{{ sh.hero.btn_std }}</a>
-        <a href="#syntax-extended" class="btn btn-primary btn-sm rounded-pill px-3 py-2 fw-semibold">{{ sh.hero.btn_ext }}</a>
-        <a href="#syntax-shortcuts" class="btn btn-outline-dark btn-sm rounded-pill px-3 py-2 fw-semibold">{{ sh.hero.btn_keys }}</a>
-      </div>
-    </div>
+  <!-- 1. CLEAN EDITORIAL HERO (NO OUTER CARD BOX) -->
+  <div class="ms-sh-kicker" style="color: #6d28d9;">{{ sh.hero.badge }} · v1.1.1</div>
+  <h1 class="h2 fw-bold text-dark mb-2" style="letter-spacing: -0.02em;">{{ sh.hero.title }}</h1>
+  <p class="text-secondary mb-3" style="line-height: 1.72;">{{ sh.hero.subtitle }}</p>
+
+  <img src="{{ '/assets/img/features/syntax_hub_hero.jpg' | relative_url }}"
+       alt="{{ sh.hero.title | strip_html | escape }}"
+       class="ms-sh-hero-img"
+       loading="eager">
+
+  <div class="ms-sh-jump-links">
+    <a href="#syntax-standard">{{ sh.hero.btn_std }}</a>
+    <a href="#syntax-extended">{{ sh.hero.btn_ext }}</a>
+    <a href="#syntax-demos">{{ sh.demos.title }} ↓</a>
+    <a href="#syntax-shortcuts">{{ sh.hero.btn_keys }}</a>
   </div>
 
-  <!-- 2. TWO-TRACK VISUAL OVERVIEW -->
-  <div class="row g-3 mb-4">
-    <div class="col-md-6">
-      <div class="p-4 rounded-4 border h-100" style="background: #f8fafc;">
-        <span class="ms-sh-pill mb-2" style="background: #e0f2fe; color: #0369a1;">{{ sh.tracks.std_pill }}</span>
-        <h2 class="h5 fw-bold text-dark mb-2">{{ sh.tracks.std_title }}</h2>
-        <p class="small text-secondary mb-3 lh-base">{{ sh.tracks.std_desc }}</p>
-        <a href="{{ sh.tracks.std_url | relative_url }}" class="btn btn-sm btn-dark rounded-pill px-3 fw-semibold">{{ sh.tracks.std_cta }} →</a>
-      </div>
+  <!-- 2. TWO-TRACK EDITORIAL OVERVIEW -->
+  <section class="ms-sh-sec">
+    <div class="ms-sh-track-row" style="border-left-color: #0284c7;">
+      <div class="ms-sh-kicker" style="color: #0369a1;">{{ sh.tracks.std_pill }}</div>
+      <h2 class="h5 fw-bold text-dark mb-1">{{ sh.tracks.std_title }}</h2>
+      <p class="small text-secondary mb-2 lh-base">{{ sh.tracks.std_desc }}</p>
+      <a href="{{ sh.tracks.std_url | relative_url }}" class="small fw-semibold text-primary text-decoration-none">{{ sh.tracks.std_cta }} →</a>
     </div>
-    <div class="col-md-6">
-      <div class="p-4 rounded-4 border h-100" style="background: #f5f3ff; border-color: #ddd6fe !important;">
-        <span class="ms-sh-pill mb-2" style="background: #ede9fe; color: #5b21b6;">{{ sh.tracks.ext_pill }}</span>
-        <h2 class="h5 fw-bold text-dark mb-2">{{ sh.tracks.ext_title }}</h2>
-        <p class="small text-secondary mb-3 lh-base">{{ sh.tracks.ext_desc }}</p>
-        <a href="{{ sh.tracks.ext_url | relative_url }}" class="btn btn-sm btn-primary rounded-pill px-3 fw-semibold">{{ sh.tracks.ext_cta }} →</a>
-      </div>
-    </div>
-  </div>
 
-  <!-- 3. REAL APP SPLIT-SYNC SCREENSHOT: CODE <-> PREVIEW -->
-  <div class="rounded-4 overflow-hidden border bg-white shadow-sm mb-5">
-    <div class="px-3 px-md-4 py-3 border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2" style="background: #f8fafc;">
-      <div>
-        <span class="ms-sh-pill mb-1" style="background: #e0e7ff; color: #3730a3;">{{ sh.split_shot.eyebrow }}</span>
-        <div class="fw-bold text-dark">{{ sh.split_shot.title }}</div>
-      </div>
+    <div class="ms-sh-track-row" style="border-left-color: #6d28d9;">
+      <div class="ms-sh-kicker" style="color: #5b21b6;">{{ sh.tracks.ext_pill }}</div>
+      <h2 class="h5 fw-bold text-dark mb-1">{{ sh.tracks.ext_title }}</h2>
+      <p class="small text-secondary mb-2 lh-base">{{ sh.tracks.ext_desc }}</p>
+      <a href="{{ sh.tracks.ext_url | relative_url }}" class="small fw-semibold text-primary text-decoration-none">{{ sh.tracks.ext_cta }} →</a>
+    </div>
+  </section>
+
+  <!-- 3. REAL APP SPLIT-SYNC SCREENSHOT (CLEAN FULL-WIDTH FIGURE) -->
+  <section class="ms-sh-sec">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+      <div class="ms-sh-kicker mb-0">{{ sh.split_shot.eyebrow }}</div>
       <span class="ms-sh-key">⌥⌘3 / Ctrl+Alt+3</span>
     </div>
-    <div class="p-2 p-md-3" style="background: #f1f5f9;">
-      <img src="{{ '/assets/img/screenshots/' | append: site_lang | append: '/split-sync.png' | relative_url }}"
-           alt="{{ sh.split_shot.title | strip_html | escape }}"
-           class="img-fluid rounded-3 border w-100"
-           style="display: block; border-color: #cbd5e1 !important;"
-           loading="lazy">
-    </div>
-    <div class="px-3 px-md-4 py-3 small text-secondary bg-white border-top">
-      {{ sh.split_shot.caption }}
-    </div>
-  </div>
+    <h2 class="h5 fw-bold text-dark mb-2">{{ sh.split_shot.title }}</h2>
+    <img src="{{ '/assets/img/screenshots/' | append: site_lang | append: '/split-sync.png' | relative_url }}"
+         alt="{{ sh.split_shot.title | strip_html | escape }}"
+         class="img-fluid rounded-3 border w-100 my-2"
+         style="display: block; border-color: #e2e8f0 !important;"
+         loading="lazy">
+    <p class="small text-secondary mb-0 mt-2">{{ sh.split_shot.caption }}</p>
+  </section>
 
-  <!-- 4. INTERACTIVE "INPUT -> VISUAL RESULT" v1.1.1 HIGHLIGHTS -->
-  <div class="mb-5">
-    <span class="ms-sh-pill mb-2" style="background: #fef3c7; color: #92400e;">{{ sh.demos.eyebrow }}</span>
+  <!-- 4. v1.1.1 CORE SYNTAX EXAMPLES (STACKED EDITORIAL CODE BLOCKS) -->
+  <section id="syntax-demos" class="ms-sh-sec">
+    <div class="ms-sh-kicker" style="color: #b45309;">{{ sh.demos.eyebrow }}</div>
     <h2 class="h4 fw-bold text-dark mb-1">{{ sh.demos.title }}</h2>
-    <p class="small text-secondary mb-3">{{ sh.demos.subtitle }}</p>
+    <p class="small text-secondary mb-4">{{ sh.demos.subtitle }}</p>
 
-    <div class="row g-3">
-      {% for dm in sh.demos.items %}
-      <div class="col-md-6">
-        <div class="ms-sh-demo-card">
-          <div class="px-3 py-2 border-bottom d-flex align-items-center justify-content-between" style="background: #f8fafc;">
-            <span class="fw-bold text-dark small">{{ dm.title }}</span>
-            <span class="badge rounded-pill" style="background: {{ dm.pill_bg }}; color: {{ dm.pill_fg }};">{{ dm.tag }}</span>
-          </div>
-          <div class="ms-sh-code-bar">{{ dm.code }}</div>
-          <div class="ms-sh-preview-box">
-            <div class="small text-secondary mb-2">{{ dm.result_desc }}</div>
-            <a href="{{ dm.url | relative_url }}" class="small fw-semibold text-decoration-none">{{ dm.link_label }} →</a>
-          </div>
-        </div>
+    {% for dm in sh.demos.items %}
+    <div class="ms-sh-demo-item">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <h3 class="h6 fw-bold text-dark mb-0">{{ dm.title }}</h3>
+        <span class="small fw-semibold" style="color: {{ dm.pill_fg }};">{{ dm.tag }}</span>
       </div>
-      {% endfor %}
+      <div class="ms-sh-code">{{ dm.code }}</div>
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 small text-secondary">
+        <span>{{ dm.result_desc }}</span>
+        <a href="{{ dm.url | relative_url }}" class="fw-semibold text-primary text-decoration-none text-nowrap">{{ dm.link_label }} →</a>
+      </div>
     </div>
-  </div>
+    {% endfor %}
+  </section>
 
   <!-- 5. BRANCH 1: STANDARD MARKDOWN CHAPTERS -->
-  <div id="syntax-standard" class="mb-5" style="scroll-margin-top: 84px;">
-    <span class="ms-sh-pill mb-2" style="background: #e0f2fe; color: #0369a1;">{{ sh.std_section.eyebrow }}</span>
+  <section id="syntax-standard" class="ms-sh-sec">
+    <div class="ms-sh-kicker" style="color: #0369a1;">{{ sh.std_section.eyebrow }}</div>
     <h2 class="h4 fw-bold text-dark mb-1">{{ sh.std_section.title }}</h2>
     <p class="small text-secondary mb-3">{{ sh.std_section.subtitle }}</p>
 
-    <div class="row g-3">
+    <ul class="ms-sh-list">
       {% for ch in sh.std_section.chapters %}
-      <div class="col-md-6">
-        <a href="{{ ch.url | relative_url }}" class="ms-sh-chapter-card">
-          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-            <span class="fw-bold small">{{ ch.title }}</span>
-            <span class="small fw-bold text-primary">→</span>
+      <li>
+        <a href="{{ ch.url | relative_url }}" class="ms-sh-link">
+          <div>
+            <span class="fw-semibold" style="font-size: 0.93rem;">{{ ch.title }}</span>
+            <span class="small text-secondary ms-1">— {{ ch.desc }}</span>
           </div>
-          <p class="small text-secondary mb-0 lh-base">{{ ch.desc }}</p>
+          <span class="small fw-semibold text-primary flex-shrink-0">→</span>
         </a>
-      </div>
+      </li>
       {% endfor %}
-    </div>
-  </div>
+    </ul>
+  </section>
 
   <!-- 6. BRANCH 2: EXTENDED MARKDOWN2 CHAPTERS -->
-  <div id="syntax-extended" class="mb-5" style="scroll-margin-top: 84px;">
-    <span class="ms-sh-pill mb-2" style="background: #ede9fe; color: #5b21b6;">{{ sh.ext_section.eyebrow }}</span>
+  <section id="syntax-extended" class="ms-sh-sec">
+    <div class="ms-sh-kicker" style="color: #5b21b6;">{{ sh.ext_section.eyebrow }}</div>
     <h2 class="h4 fw-bold text-dark mb-1">{{ sh.ext_section.title }}</h2>
     <p class="small text-secondary mb-3">{{ sh.ext_section.subtitle }}</p>
 
-    <div class="row g-3">
+    <ul class="ms-sh-list">
       {% for ch in sh.ext_section.chapters %}
-      <div class="col-md-6">
-        <a href="{{ ch.url | relative_url }}" class="ms-sh-chapter-card">
-          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-            <span class="fw-bold small">{{ ch.title }}</span>
-            {% if ch.badge %}
-            <span class="badge rounded-pill" style="background: #fef3c7; color: #92400e; font-size: 0.68rem;">{{ ch.badge }}</span>
-            {% else %}
-            <span class="small fw-bold text-primary">→</span>
-            {% endif %}
+      <li>
+        <a href="{{ ch.url | relative_url }}" class="ms-sh-link">
+          <div>
+            <span class="fw-semibold" style="font-size: 0.93rem;">{{ ch.title }}</span>
+            {% if ch.badge %}<span class="badge rounded-pill ms-1" style="background: #fef3c7; color: #92400e; font-size: 0.68rem;">{{ ch.badge }}</span>{% endif %}
+            <span class="small text-secondary ms-1">— {{ ch.desc }}</span>
           </div>
-          <p class="small text-secondary mb-0 lh-base">{{ ch.desc }}</p>
+          <span class="small fw-semibold text-primary flex-shrink-0">→</span>
         </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <!-- 7. WRITING & SYNTAX SHORTCUTS -->
+  <section id="syntax-shortcuts" class="ms-sh-sec">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+      <div>
+        <div class="ms-sh-kicker mb-0" style="color: #b45309;">{{ sh.shortcuts.eyebrow }}</div>
+        <h2 class="h4 fw-bold text-dark mb-0">{{ sh.shortcuts.title }}</h2>
+      </div>
+      <a href="{{ sh.shortcuts.full_url | relative_url }}" class="small fw-semibold text-primary text-decoration-none">{{ sh.shortcuts.full_label }} →</a>
+    </div>
+
+    <div class="mt-3">
+      {% for item in sh.shortcuts.items %}
+      <div class="ms-sh-kbd-row">
+        <span class="text-secondary">{{ item.action }}</span>
+        <span class="ms-sh-key">{{ item.keys }}</span>
       </div>
       {% endfor %}
     </div>
-  </div>
-
-  <!-- 7. WRITING & SYNTAX SHORTCUTS CHEAT-SHEET -->
-  <div id="syntax-shortcuts" class="mb-4" style="scroll-margin-top: 84px;">
-    <div class="p-4 rounded-4 border" style="background: #f8fafc;">
-      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-        <div>
-          <span class="ms-sh-pill mb-1" style="background: #fef3c7; color: #92400e;">{{ sh.shortcuts.eyebrow }}</span>
-          <h2 class="h5 fw-bold text-dark mb-0">{{ sh.shortcuts.title }}</h2>
-        </div>
-        <a href="{{ sh.shortcuts.full_url | relative_url }}" class="btn btn-sm btn-outline-dark rounded-pill px-3 bg-white fw-semibold">{{ sh.shortcuts.full_label }} →</a>
-      </div>
-      <div class="row g-2">
-        {% for item in sh.shortcuts.items %}
-        <div class="col-md-6">
-          <div class="d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-3 bg-white border">
-            <span class="small text-dark fw-medium">{{ item.action }}</span>
-            <span class="ms-sh-key">{{ item.keys }}</span>
-          </div>
-        </div>
-        {% endfor %}
-      </div>
-    </div>
-  </div>
+  </section>
 </div>

@@ -722,6 +722,126 @@
 
 
 
+<style>
+  /* Clean Box-Free Editorial Typography for Manual & Syntax Subpages */
+  .bd-content {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    color: #1e293b;
+  }
+  .ms-doc-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4f46e5;
+  }
+  .ms-doc-ver {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+  }
+  .ms-doc-banner-img {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    max-height: 248px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #eef2f6;
+  }
+  .ms-doc-key {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.16rem 0.48rem;
+    border-radius: 5px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+  .bd-content > h1:first-of-type {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    margin-top: 0.25rem;
+    margin-bottom: 1.15rem;
+  }
+  .bd-content > h2 {
+    font-size: 1.32rem;
+    font-weight: 750;
+    color: #0f172a;
+    margin-top: 2.35rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid #eef2f6;
+    letter-spacing: -0.015em;
+  }
+  .bd-content > h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 1.65rem;
+    margin-bottom: 0.6rem;
+  }
+  .bd-content > p,
+  .bd-content > ul li,
+  .bd-content > ol li {
+    line-height: 1.74;
+    color: #334155;
+  }
+  .bd-content blockquote {
+    border-left: 3px solid #6366f1;
+    background: #f8fafc;
+    padding: 0.85rem 1.15rem;
+    margin: 1.35rem 0;
+    border-radius: 0 10px 10px 0;
+    color: #334155;
+    font-size: 0.93rem;
+  }
+  .bd-content blockquote p:last-child { margin-bottom: 0; }
+  .bd-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-size: 0.9rem;
+  }
+  .bd-content table th {
+    text-align: left;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f8fafc;
+    padding: 0.68rem 0.85rem;
+    border-bottom: 1.5px solid #cbd5e1;
+  }
+  .bd-content table td {
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid #eef2f6;
+    color: #334155;
+    vertical-align: top;
+  }
+  .bd-content hr {
+    border: 0;
+    border-top: 1px solid #eef2f6;
+    margin: 2rem 0;
+    opacity: 1;
+  }
+  .bd-content pre {
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+  }
+  .bd-content code:not(pre code) {
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 0.12rem 0.38rem;
+    border-radius: 5px;
+    font-size: 0.86em;
+  }
+</style>
+
 <div class="container bd-gutter mt-3 my-md-4 bd-layout">
   <aside class="bd-sidebar scrollBar">
     <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="bdSidebar"
@@ -753,6 +873,33 @@
 
 
 
+<style>
+  #bd-docs-nav .bd-links-btn {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    text-align: left;
+  }
+  #bd-docs-nav .bd-links-btn-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  #bd-docs-nav .bd-links-btn svg {
+    flex-shrink: 0;
+  }
+  #bd-docs-nav a.bd-links-link {
+    display: block !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+</style>
+
 <nav class="bd-links w-100" id="bd-docs-nav" aria-label="Docs navigation">
   <ul class="bd-links-nav list-unstyled mb-0 pb-3 pb-md-2 pe-lg-2">
     <li class="bd-links-group py-2">
@@ -764,8 +911,9 @@
         <li>
           
             <a href="/de/start/"
+              title="Handbuch-Start"
               class="bd-links-link d-inline-block rounded active">
-              Handbuch-Startseite
+              Handbuch-Start
             </a>
           
         </li>
@@ -777,8 +925,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-2"
-              aria-expanded="true">
-              1. Einstieg & Oberfläche
+              aria-expanded="true"
+              title="1. Einstieg &amp; Aufbau">
+              <span class="bd-links-btn-label">1. Einstieg & Aufbau</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -790,22 +939,25 @@
                 
                 <li>
                   <a href="/de/start/getting-started/01-install.html"
+                    title="1.1 Installation"
                     class="bd-links-link d-inline-block rounded ">
-                    1.1 Installation (5 Plattformen)
+                    1.1 Installation
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/start/getting-started/02-layout.html"
+                    title="1.2 Menüs &amp; Layout"
                     class="bd-links-link d-inline-block rounded ">
-                    1.2 Menüs & 6 Arbeitsbereiche
+                    1.2 Menüs & Layout
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/start/getting-started/03-plans-restore.html"
+                    title="1.3 Test &amp; Kauf"
                     class="bd-links-link d-inline-block rounded ">
-                    1.3 30-Tage-Test, Pläne & Wiederherstellung
+                    1.3 Test & Kauf
                   </a>
                 </li>
                 
@@ -821,8 +973,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-3"
-              aria-expanded="true">
-              2. Arbeitsbereiche & Dateien
+              aria-expanded="true"
+              title="2. Workspaces">
+              <span class="bd-links-btn-label">2. Workspaces</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -834,29 +987,33 @@
                 
                 <li>
                   <a href="/de/start/workspace/01-workspace-explorer.html"
+                    title="2.1 Ordner &amp; Explorer"
                     class="bd-links-link d-inline-block rounded ">
-                    2.1 Lokale Ordner & Datei-Explorer
+                    2.1 Ordner & Explorer
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/start/workspace/02-multitab-quickopen.html"
+                    title="2.2 Tabs &amp; Quick Open"
                     class="bd-links-link d-inline-block rounded ">
-                    2.2 Multi-Tabs & Schnellöffnung
+                    2.2 Tabs & Quick Open
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/start/workspace/03-cloud-sync.html"
+                    title="2.3 Cloud-Sync"
                     class="bd-links-link d-inline-block rounded ">
-                    2.3 Cloud-Sync-Strategie
+                    2.3 Cloud-Sync
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/start/workspace/04-mobile-swipe-move.html"
+                    title="2.4 Mobil-Wischen"
                     class="bd-links-link d-inline-block rounded ">
-                    2.4 Mobil-Wischen & Verschieben
+                    2.4 Mobil-Wischen
                   </a>
                 </li>
                 
@@ -872,8 +1029,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-4"
-              aria-expanded="true">
-              3. Schreiben & Bearbeiten
+              aria-expanded="true"
+              title="3. Schreiben">
+              <span class="bd-links-btn-label">3. Schreiben</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -885,29 +1043,33 @@
                 
                 <li>
                   <a href="/de/start/editing/01-editing-modes.html"
+                    title="3.1 Preview &amp; Split"
                     class="bd-links-link d-inline-block rounded ">
-                    3.1 Direkte Vorschau, Code & 1:1-Split
+                    3.1 Preview & Split
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/start/editing/02-save-lock-reload.html"
+                    title="3.2 Speichern &amp; Sperre"
                     class="bd-links-link d-inline-block rounded ">
-                    3.2 Speichern, Sperre & Neuladen
+                    3.2 Speichern & Sperre
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/start/editing/03-focus-folding-themes.html"
+                    title="3.3 Fokus &amp; Themes"
                     class="bd-links-link d-inline-block rounded ">
-                    3.3 Fokus, Einklappen & 4 Themes
+                    3.3 Fokus & Themes
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/start/editing/04-rich-copy-links.html"
+                    title="3.4 Kopieren &amp; Links"
                     class="bd-links-link d-inline-block rounded ">
-                    3.4 Rich Copy, Smart Paste & Links
+                    3.4 Kopieren & Links
                   </a>
                 </li>
                 
@@ -923,8 +1085,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-5"
-              aria-expanded="true">
-              4. Produktivität & OS-Integration
+              aria-expanded="true"
+              title="4. Produktivität">
+              <span class="bd-links-btn-label">4. Produktivität</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -936,22 +1099,25 @@
                 
                 <li>
                   <a href="/de/start/productivity/01-command-palette-search.html"
+                    title="4.1 Palette &amp; Suche"
                     class="bd-links-link d-inline-block rounded ">
-                    4.1 Befehlspalette & Volltextsuche
+                    4.1 Palette & Suche
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/start/productivity/02-os-quicklook.html"
+                    title="4.2 Quick Look &amp; OS"
                     class="bd-links-link d-inline-block rounded ">
-                    4.2 Finder Quick Look & OS-Integration
+                    4.2 Quick Look & OS
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/start/productivity/03-settings-shortcuts.html"
+                    title="4.3 Einstellungen"
                     class="bd-links-link d-inline-block rounded ">
-                    4.3 Einstellungen, 8 Sprachen & Kürzel
+                    4.3 Einstellungen
                   </a>
                 </li>
                 
@@ -967,8 +1133,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-6"
-              aria-expanded="true">
-              5. Export & Teilen
+              aria-expanded="true"
+              title="5. Exportieren">
+              <span class="bd-links-btn-label">5. Exportieren</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -980,8 +1147,9 @@
                 
                 <li>
                   <a href="/de/start/export/01-export-formats.html"
+                    title="5.1 7 Exportformate"
                     class="bd-links-link d-inline-block rounded ">
-                    5.1 7 Exportformate (PDF, PPTX, DOCX, HTML, MD)
+                    5.1 7 Exportformate
                   </a>
                 </li>
                 
@@ -997,8 +1165,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-7"
-              aria-expanded="true">
-              6. Annotation, 16:9-Folien & MP4
+              aria-expanded="true"
+              title="6. Tinte &amp; Folien">
+              <span class="bd-links-btn-label">6. Tinte & Folien</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1010,36 +1179,41 @@
                 
                 <li>
                   <a href="/de/start/annotation/01-tools-8types.html"
+                    title="6.1 8 Vektor-Stifte"
                     class="bd-links-link d-inline-block rounded ">
-                    6.1 Live-Annotation & 8 Vektorwerkzeuge
+                    6.1 8 Vektor-Stifte
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/start/annotation/02-scroll-mkink.html"
+                    title="6.2 Scroll &amp; .mkink"
                     class="bd-links-link d-inline-block rounded ">
-                    6.2 Scroll-Sync & .mkink-Sidecar
+                    6.2 Scroll & .mkink
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/start/annotation/03-lecture-pdf.html"
+                    title="6.3 Annotiertes PDF"
                     class="bd-links-link d-inline-block rounded ">
-                    6.3 Vorlesungen & Annotiertes PDF
+                    6.3 Annotiertes PDF
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/start/annotation/04-slides-mp4.html"
+                    title="6.4 16:9 &amp; MP4"
                     class="bd-links-link d-inline-block rounded ">
-                    6.4 16:9-Folien & MP4-Aufnahmestudio
+                    6.4 16:9 & MP4
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/start/annotation/05-pdf-viewer-ink.html"
+                    title="6.5 PDF-Tinte"
                     class="bd-links-link d-inline-block rounded ">
-                    6.5 PDF-Viewer, .pdf.mkink & Präsentation
+                    6.5 PDF-Tinte
                   </a>
                 </li>
                 
@@ -1055,8 +1229,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-8"
-              aria-expanded="true">
-              7. Integriertes Git
+              aria-expanded="true"
+              title="7. Eingebautes Git">
+              <span class="bd-links-btn-label">7. Eingebautes Git</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1068,22 +1243,25 @@
                 
                 <li>
                   <a href="/de/start/git/01-init-diff-staging.html"
+                    title="7.1 Init &amp; Diff"
                     class="bd-links-link d-inline-block rounded ">
-                    7.1 Repo-Init, Diff & Staging
+                    7.1 Init & Diff
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/start/git/02-commits-snapshots-branches.html"
+                    title="7.2 Commits &amp; Branch"
                     class="bd-links-link d-inline-block rounded ">
-                    7.2 Commits, Snapshots & Branches
+                    7.2 Commits & Branch
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/start/git/03-remote-pat-security.html"
+                    title="7.3 Remote &amp; PAT"
                     class="bd-links-link d-inline-block rounded ">
-                    7.3 Remote-Sync & Sichere PAT-Auth
+                    7.3 Remote & PAT
                   </a>
                 </li>
                 
@@ -1099,8 +1277,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-9"
-              aria-expanded="true">
-              8. BYOK-KI & Bildstudio
+              aria-expanded="true"
+              title="8. BYOK KI-Studio">
+              <span class="bd-links-btn-label">8. BYOK KI-Studio</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1112,22 +1291,25 @@
                 
                 <li>
                   <a href="/de/start/ai/01-api-keys-security.html"
+                    title="8.1 API &amp; Lokale KI"
                     class="bd-links-link d-inline-block rounded ">
-                    8.1 API-Schlüssel & Lokales Ollama
+                    8.1 API & Lokale KI
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/start/ai/02-ai-chat-confirm-diff.html"
+                    title="8.2 KI-Chat &amp; Diff"
                     class="bd-links-link d-inline-block rounded ">
-                    8.2 KI-Chat & Confirm Diff
+                    8.2 KI-Chat & Diff
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/start/ai/03-image-svg-styles.html"
+                    title="8.3 Bild &amp; SVG"
                     class="bd-links-link d-inline-block rounded ">
-                    8.3 Dual Bild/SVG & 6 Stile
+                    8.3 Bild & SVG
                   </a>
                 </li>
                 
@@ -1143,8 +1325,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-10"
-              aria-expanded="true">
-              9. Syntax-Referenz
+              aria-expanded="true"
+              title="9. Syntax-Guide">
+              <span class="bd-links-btn-label">9. Syntax-Guide</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1156,8 +1339,9 @@
                 
                 <li>
                   <a href="/de/syntax/"
+                    title="Markdown2-Guide"
                     class="bd-links-link d-inline-block rounded ">
-                    Markdown & Markdown2 Guide
+                    Markdown2-Guide
                   </a>
                 </li>
                 
@@ -1169,8 +1353,9 @@
         <li>
           
             <a href="/de/changelog.html"
+              title="Updates (v1.1.1)"
               class="bd-links-link d-inline-block rounded ">
-              Versionsverlauf & Changelog (v1.1.1)
+              Updates (v1.1.1)
             </a>
           
         </li>
@@ -1212,697 +1397,719 @@
 
     <div class="bd-content ps-lg-4">
       
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      
 <style>
-  .ms-mh { word-break: keep-all; overflow-wrap: break-word; }
-  .ms-mh-hero {
-    border-radius: 20px;
-    overflow: hidden;
-    border: 1px solid #dbe4f0;
-    background: #ffffff;
-    box-shadow: 0 16px 36px -22px rgba(15, 23, 42, 0.2);
-    margin-bottom: 2rem;
+  .ms-mh {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    color: #1e293b;
+  }
+  .ms-mh-kicker {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4f46e5;
+    margin-bottom: 0.45rem;
   }
   .ms-mh-hero-img {
     width: 100%;
     aspect-ratio: 16 / 8;
     object-fit: cover;
     display: block;
+    border-radius: 14px;
+    margin: 1.25rem 0 1.5rem;
+  }
+  .ms-mh-jump-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.15rem;
+    padding-bottom: 1.75rem;
+    margin-bottom: 2.25rem;
     border-bottom: 1px solid #e2e8f0;
-  }
-  .ms-mh-pill {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.24rem 0.72rem;
-    border-radius: 999px;
-    font-size: 0.74rem;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-  .ms-mh-course {
-    border-radius: 16px;
-    padding: 1.2rem 1.25rem;
-    border: 1px solid #e2e8f0;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-  }
-  .ms-mh-chip-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    font-size: 0.8rem;
+    font-size: 0.9rem;
     font-weight: 600;
-    padding: 0.3rem 0.68rem;
-    border-radius: 999px;
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
-    color: #1e293b;
+  }
+  .ms-mh-jump-links a {
+    color: #2563eb;
     text-decoration: none;
-    transition: all 0.15s ease;
   }
-  .ms-mh-chip-link:hover {
-    background: #1e293b;
-    color: #ffffff;
-    border-color: #1e293b;
+  .ms-mh-jump-links a:hover {
+    text-decoration: underline;
   }
-  .ms-mh-track {
-    border-radius: 18px;
-    overflow: hidden;
-    border: 1px solid #e2e8f0;
-    background: #ffffff;
-    height: 100%;
+  .ms-mh-sec {
+    padding-bottom: 2.5rem;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid #e2e8f0;
+    scroll-margin-top: 84px;
+  }
+  .ms-mh-sec:last-child {
+    border-bottom: none;
+    padding-bottom: 0.5rem;
+    margin-bottom: 0;
+  }
+  .ms-mh-course-row {
     display: flex;
-    flex-direction: column;
-    box-shadow: 0 10px 24px -18px rgba(15, 23, 42, 0.16);
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid #f1f5f9;
   }
-  .ms-mh-track-thumb {
-    width: 100%;
-    aspect-ratio: 16 / 9;
+  .ms-mh-course-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .ms-mh-course-thumb {
+    width: 176px;
+    flex-shrink: 0;
+    aspect-ratio: 16 / 10;
     object-fit: cover;
+    border-radius: 12px;
     display: block;
+    border: 1px solid #eef2f6;
+  }
+  @media (max-width: 575.98px) {
+    .ms-mh-course-row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+    .ms-mh-course-thumb {
+      width: 100%;
+    }
+  }
+  .ms-mh-inline-step {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #1d4ed8;
+    text-decoration: none;
+    margin-right: 1rem;
+  }
+  .ms-mh-inline-step:hover { text-decoration: underline; }
+  .ms-mh-track-block {
+    padding: 1.6rem 0;
     border-bottom: 1px solid #eef2f6;
   }
+  .ms-mh-track-block:last-child { border-bottom: none; padding-bottom: 0; }
+  .ms-mh-track-img {
+    width: 100%;
+    aspect-ratio: 16 / 8;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    margin: 0.85rem 0 1rem;
+  }
+  .ms-mh-ch-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .ms-mh-ch-list li {
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .ms-mh-ch-list li:last-child { border-bottom: none; }
   .ms-mh-ch-link {
     display: flex;
-    align-items: flex-start;
+    align-items: baseline;
     justify-content: space-between;
-    gap: 0.6rem;
-    padding: 0.58rem 0.72rem;
-    border-radius: 10px;
+    gap: 1rem;
+    padding: 0.65rem 0.2rem;
     text-decoration: none;
     color: #0f172a;
-    border: 1px solid transparent;
-    transition: background 0.14s ease, border-color 0.14s ease;
+    transition: color 0.14s ease;
   }
   .ms-mh-ch-link:hover {
-    background: #f8fafc;
-    border-color: #cbd5e1;
-    color: #1d4ed8;
+    color: #2563eb;
   }
-  .ms-mh-shot-card {
-    border-radius: 16px;
-    overflow: hidden;
-    border: 1px solid #dbe4f0;
-    background: #ffffff;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 10px 26px -18px rgba(15, 23, 42, 0.18);
+  .ms-mh-shot-figure {
+    margin: 0 0 2.25rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .ms-mh-shot-figure:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
   }
   .ms-mh-shot-img {
     width: 100%;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    object-position: top;
+    height: auto;
     display: block;
-    background: #f1f5f9;
-    border-bottom: 1px solid #e2e8f0;
-  }
-  .ms-mh-kbd-card {
-    border-radius: 16px;
+    border-radius: 12px;
     border: 1px solid #e2e8f0;
-    background: #f8fafc;
-    padding: 1.15rem 1.2rem;
-    height: 100%;
+    margin: 0.65rem 0 0.7rem;
   }
+  .ms-mh-kbd-group {
+    margin-bottom: 1.65rem;
+  }
+  .ms-mh-kbd-group:last-child { margin-bottom: 0; }
   .ms-mh-kbd-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
-    padding: 0.45rem 0;
-    border-bottom: 1px dashed #e2e8f0;
-    font-size: 0.84rem;
+    gap: 1rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.88rem;
   }
-  .ms-mh-kbd-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .ms-mh-kbd-row:last-child { border-bottom: none; }
   .ms-mh-key {
     display: inline-block;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.76rem;
+    font-size: 0.78rem;
     font-weight: 700;
-    padding: 0.18rem 0.5rem;
-    border-radius: 6px;
-    background: #ffffff;
+    padding: 0.16rem 0.48rem;
+    border-radius: 5px;
+    background: #f8fafc;
     border: 1px solid #cbd5e1;
-    box-shadow: 0 1px 0 #cbd5e1;
     color: #0f172a;
     white-space: nowrap;
   }
 </style>
 
 <div class="ms-mh">
-  <!-- 1. ILLUSTRATED WELCOME HERO -->
-  <div class="ms-mh-hero">
-    <img src="/assets/img/features/manual_hub_hero.jpg" alt="MarkSketch Benutzerhandbuch" class="ms-mh-hero-img" loading="eager" />
-    <div class="p-4 p-md-4">
-      <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-        <span class="ms-mh-pill" style="background: #eef2ff; color: #3730a3;">OFFIZIELLES VISUELLES HANDBUCH</span>
-        <span class="ms-mh-pill" style="background: #fef3c7; color: #92400e;">v1.1.1</span>
-      </div>
-      <h1 class="h2 fw-bold text-dark mb-2" style="letter-spacing: -0.02em;">MarkSketch Benutzerhandbuch</h1>
-      <p class="text-secondary mb-3" style="line-height: 1.68;">Statt trockener Textwände lernen Sie alle MarkSketch-Workflows (Workspaces, WYSIWYG, 8 Charts, PDF- &amp; Dokument-Tinte, 16:9-Folien, PPTX/DOCX, Git &amp; BYOK-KI) mit echten Screenshots, Illustrationen und Tastenkürzeln.</p>
-      <div class="d-flex flex-wrap gap-2">
-        <a href="#manual-courses" class="btn btn-dark btn-sm rounded-pill px-3 py-2 fw-semibold">Lernpfade ↓</a>
-        <a href="#manual-screenshots" class="btn btn-outline-dark btn-sm rounded-pill px-3 py-2 fw-semibold">App-Screenshots ↓</a>
-        <a href="#manual-shortcuts" class="btn btn-outline-primary btn-sm rounded-pill px-3 py-2 fw-semibold">Tastenkürzel ↓</a>
-      </div>
-    </div>
+  <!-- 1. CLEAN EDITORIAL HERO (NO OUTER CARD BOX) -->
+  <div class="ms-mh-kicker">OFFIZIELLES VISUELLES HANDBUCH · v1.1.1</div>
+  <h1 class="h2 fw-bold text-dark mb-2" style="letter-spacing: -0.02em;">MarkSketch Benutzerhandbuch</h1>
+  <p class="text-secondary mb-3" style="line-height: 1.72;">Statt trockener Textwände lernen Sie alle MarkSketch-Workflows (Workspaces, WYSIWYG, 8 Charts, PDF- &amp; Dokument-Tinte, 16:9-Folien, PPTX/DOCX, Git &amp; BYOK-KI) mit echten Screenshots, Illustrationen und Tastenkürzeln.</p>
+
+  <img src="/assets/img/features/manual_hub_hero.jpg" alt="MarkSketch Benutzerhandbuch" class="ms-mh-hero-img" loading="eager" />
+
+  <div class="ms-mh-jump-links">
+    <a href="#manual-courses">Lernpfade ↓</a>
+    <a href="#manual-chapters">Alle 8 Kapitel in 4 visuellen Bereichen ↓</a>
+    <a href="#manual-screenshots">App-Screenshots ↓</a>
+    <a href="#manual-shortcuts">Tastenkürzel ↓</a>
   </div>
 
-  <!-- 2. QUICK-START LEARNING COURSES -->
-  <div id="manual-courses" class="mb-5" style="scroll-margin-top: 84px;">
-    <span class="ms-mh-pill mb-2" style="background: #dcfce7; color: #166534;">QUICK-START LEARNING PATHS</span>
+  <!-- 2. QUICK-START LEARNING COURSES (CLEAN VERTICAL LIST) -->
+  <section id="manual-courses" class="ms-mh-sec">
+    <div class="ms-mh-kicker" style="color: #047857;">QUICK-START LEARNING PATHS</div>
     <h2 class="h4 fw-bold text-dark mb-1">10-Minuten-Schnellstart nach Ziel</h2>
     <p class="small text-secondary mb-3">Wählen Sie den Pfad, der am besten zu Ihrer Arbeit passt.</p>
 
-    <div class="row g-3">
+    
+    <div class="ms-mh-course-row">
       
-      <div class="col-md-6">
-        <div class="ms-mh-course" style="background: #f0fdf4; border-color: #bbf7d0;">
-          <div class="d-flex align-items-center gap-2 mb-1">
-            <span style="font-size: 1.25rem;">🐣</span>
-            <h3 class="h6 fw-bold text-dark mb-0">10-Min-Einstieg</h3>
-          </div>
-          <p class="small text-secondary mb-3">Installieren, Ordner öffnen und direkt im Preview schreiben.</p>
-          <div class="d-flex flex-wrap gap-2 mt-auto">
-            
-            <a href="/de/start/getting-started/01-install.html" class="ms-mh-chip-link">1.1 Install →</a>
-            
-            <a href="/de/start/workspace/01-workspace-explorer.html" class="ms-mh-chip-link">2.1 Workspace →</a>
-            
-            <a href="/de/start/editing/01-editing-modes.html" class="ms-mh-chip-link">3.1 Editing →</a>
-            
-          </div>
+      <img src="/assets/img/features/course_01_beginner.jpg" alt="10-Min-Einstieg" class="ms-mh-course-thumb" loading="lazy" />
+      
+      <div class="flex-grow-1">
+        <div class="ms-mh-kicker mb-1" style="font-size: 0.68rem;">COURSE 01</div>
+        <h3 class="h6 fw-bold text-dark mb-1">10-Min-Einstieg</h3>
+        <p class="small text-secondary mb-2">Installieren, Ordner öffnen und direkt im Preview schreiben.</p>
+        <div class="d-flex flex-wrap gap-y-1">
+          
+          <a href="/de/start/getting-started/01-install.html" class="ms-mh-inline-step">1.1 Install →</a>
+          
+          <a href="/de/start/workspace/01-workspace-explorer.html" class="ms-mh-inline-step">2.1 Workspace →</a>
+          
+          <a href="/de/start/editing/01-editing-modes.html" class="ms-mh-inline-step">3.1 Editing →</a>
+          
         </div>
       </div>
-      
-      <div class="col-md-6">
-        <div class="ms-mh-course" style="background: #eff6ff; border-color: #bfdbfe;">
-          <div class="d-flex align-items-center gap-2 mb-1">
-            <span style="font-size: 1.25rem;">🎓</span>
-            <h3 class="h6 fw-bold text-dark mb-0">Dozenten &amp; Präsentation</h3>
-          </div>
-          <p class="small text-secondary mb-3">Live-Skizzen auf Markdown &amp; PDF, 16:9-Folien &amp; MP4.</p>
-          <div class="d-flex flex-wrap gap-2 mt-auto">
-            
-            <a href="/de/start/annotation/01-tools-8types.html" class="ms-mh-chip-link">6.1 8 Ink Tools →</a>
-            
-            <a href="/de/start/annotation/04-slides-mp4.html" class="ms-mh-chip-link">6.4 Slides &amp; MP4 →</a>
-            
-            <a href="/de/start/annotation/05-pdf-viewer-ink.html" class="ms-mh-chip-link">6.5 PDF Ink →</a>
-            
-          </div>
-        </div>
-      </div>
-      
-      <div class="col-md-6">
-        <div class="ms-mh-course" style="background: #f5f3ff; border-color: #ddd6fe;">
-          <div class="d-flex align-items-center gap-2 mb-1">
-            <span style="font-size: 1.25rem;">💻</span>
-            <h3 class="h6 fw-bold text-dark mb-0">Entwickler &amp; Power-User</h3>
-          </div>
-          <p class="small text-secondary mb-3">Befehlspalette, eingebautes Git &amp; BYOK-KI.</p>
-          <div class="d-flex flex-wrap gap-2 mt-auto">
-            
-            <a href="/de/start/productivity/01-command-palette-search.html" class="ms-mh-chip-link">4.1 Palette →</a>
-            
-            <a href="/de/start/git/01-init-diff-staging.html" class="ms-mh-chip-link">7.1 Visual Git →</a>
-            
-            <a href="/de/start/ai/01-api-keys-security.html" class="ms-mh-chip-link">8.1 BYOK AI →</a>
-            
-          </div>
-        </div>
-      </div>
-      
-      <div class="col-md-6">
-        <div class="ms-mh-course" style="background: #fffbeb; border-color: #fde68a;">
-          <div class="d-flex align-items-center gap-2 mb-1">
-            <span style="font-size: 1.25rem;">📄</span>
-            <h3 class="h6 fw-bold text-dark mb-0">Export &amp; Publikation</h3>
-          </div>
-          <p class="small text-secondary mb-3">Offline-Export als PPTX, DOCX, PDF, HTML &amp; GitHub MD.</p>
-          <div class="d-flex flex-wrap gap-2 mt-auto">
-            
-            <a href="/de/start/export/01-export-formats.html" class="ms-mh-chip-link">5.1 7 Exports →</a>
-            
-            <a href="/de/start/editing/04-rich-copy-links.html" class="ms-mh-chip-link">3.4 Rich Copy →</a>
-            
-            <a href="/de/start/productivity/03-settings-shortcuts.html" class="ms-mh-chip-link">4.3 Shortcuts →</a>
-            
-          </div>
-        </div>
-      </div>
-      
     </div>
-  </div>
+    
+    <div class="ms-mh-course-row">
+      
+      <img src="/assets/img/features/course_02_educator.jpg" alt="Dozenten &amp; Präsentation" class="ms-mh-course-thumb" loading="lazy" />
+      
+      <div class="flex-grow-1">
+        <div class="ms-mh-kicker mb-1" style="font-size: 0.68rem;">COURSE 02</div>
+        <h3 class="h6 fw-bold text-dark mb-1">Dozenten &amp; Präsentation</h3>
+        <p class="small text-secondary mb-2">Live-Skizzen auf Markdown &amp; PDF, 16:9-Folien &amp; MP4.</p>
+        <div class="d-flex flex-wrap gap-y-1">
+          
+          <a href="/de/start/annotation/01-tools-8types.html" class="ms-mh-inline-step">6.1 8 Ink Tools →</a>
+          
+          <a href="/de/start/annotation/04-slides-mp4.html" class="ms-mh-inline-step">6.4 Slides &amp; MP4 →</a>
+          
+          <a href="/de/start/annotation/05-pdf-viewer-ink.html" class="ms-mh-inline-step">6.5 PDF Ink →</a>
+          
+        </div>
+      </div>
+    </div>
+    
+    <div class="ms-mh-course-row">
+      
+      <img src="/assets/img/features/course_03_developer.jpg" alt="Entwickler &amp; Power-User" class="ms-mh-course-thumb" loading="lazy" />
+      
+      <div class="flex-grow-1">
+        <div class="ms-mh-kicker mb-1" style="font-size: 0.68rem;">COURSE 03</div>
+        <h3 class="h6 fw-bold text-dark mb-1">Entwickler &amp; Power-User</h3>
+        <p class="small text-secondary mb-2">Befehlspalette, eingebautes Git &amp; BYOK-KI.</p>
+        <div class="d-flex flex-wrap gap-y-1">
+          
+          <a href="/de/start/productivity/01-command-palette-search.html" class="ms-mh-inline-step">4.1 Palette →</a>
+          
+          <a href="/de/start/git/01-init-diff-staging.html" class="ms-mh-inline-step">7.1 Visual Git →</a>
+          
+          <a href="/de/start/ai/01-api-keys-security.html" class="ms-mh-inline-step">8.1 BYOK AI →</a>
+          
+        </div>
+      </div>
+    </div>
+    
+    <div class="ms-mh-course-row">
+      
+      <img src="/assets/img/features/course_04_publishing.jpg" alt="Export &amp; Publikation" class="ms-mh-course-thumb" loading="lazy" />
+      
+      <div class="flex-grow-1">
+        <div class="ms-mh-kicker mb-1" style="font-size: 0.68rem;">COURSE 04</div>
+        <h3 class="h6 fw-bold text-dark mb-1">Export &amp; Publikation</h3>
+        <p class="small text-secondary mb-2">Offline-Export als PPTX, DOCX, PDF, HTML &amp; GitHub MD.</p>
+        <div class="d-flex flex-wrap gap-y-1">
+          
+          <a href="/de/start/export/01-export-formats.html" class="ms-mh-inline-step">5.1 7 Exports →</a>
+          
+          <a href="/de/start/editing/04-rich-copy-links.html" class="ms-mh-inline-step">3.4 Rich Copy →</a>
+          
+          <a href="/de/start/productivity/03-settings-shortcuts.html" class="ms-mh-inline-step">4.3 Shortcuts →</a>
+          
+        </div>
+      </div>
+    </div>
+    
+  </section>
 
-  <!-- 3. ILLUSTRATED 4-TRACK COMPLETE CHAPTER GUIDE -->
-  <div id="manual-chapters" class="mb-5" style="scroll-margin-top: 84px;">
-    <span class="ms-mh-pill mb-2" style="background: #e0e7ff; color: #3730a3;">COMPLETE 8-CHAPTER HANDBOOK</span>
+  <!-- 3. ILLUSTRATED 4-TRACK COMPLETE CHAPTER GUIDE (SPACIOUS SINGLE-COLUMN) -->
+  <section id="manual-chapters" class="ms-mh-sec">
+    <div class="ms-mh-kicker">COMPLETE 8-CHAPTER HANDBOOK</div>
     <h2 class="h4 fw-bold text-dark mb-1">Alle 8 Kapitel in 4 visuellen Bereichen</h2>
-    <p class="small text-secondary mb-3">Übersichtlich gegliedert mit direktem Zugriff auf jedes Kapitel.</p>
+    <p class="small text-secondary mb-2">Übersichtlich gegliedert mit direktem Zugriff auf jedes Kapitel.</p>
 
-    <div class="row g-4">
-      
-      <div class="col-md-6">
-        <div class="ms-mh-track">
-          <img src="/assets/img/features/manual_01_start.jpg" alt="Getting Started &amp; Workspaces Pro" class="ms-mh-track-thumb" loading="lazy" />
-          <div class="p-3 p-md-4 d-flex flex-column flex-grow-1">
-            <div class="mb-1">
-              <span class="ms-mh-pill" style="background: #dbeafe; color: #1d4ed8;">PART 1–2 · START &amp; WORKSPACE</span>
+    
+    <div class="ms-mh-track-block">
+      <div class="ms-mh-kicker" style="color: #1d4ed8;">PART 1–2 · START &amp; WORKSPACE</div>
+      <h3 class="h5 fw-bold text-dark mb-1">Einstieg, Layout &amp; Workspaces Pro</h3>
+      <p class="small text-secondary mb-2">5-Plattform-Installation, 6-Zonen-Workbench, Unterordner und Drag-&amp;-Drop-Verschieben.</p>
+      <img src="/assets/img/features/manual_01_start.jpg" alt="Einstieg, Layout &amp; Workspaces Pro" class="ms-mh-track-img" loading="lazy" />
+      <ul class="ms-mh-ch-list">
+        
+        <li>
+          <a href="/de/start/getting-started/01-install.html" class="ms-mh-ch-link">
+            <div>
+              <span class="fw-semibold" style="font-size: 0.92rem;">1.1 Installation &amp; Erststart</span>
+              <span class="small text-secondary ms-1">— App Store · MS Store · Google Play · Standalone</span>
             </div>
-            <h3 class="h5 fw-bold text-dark mb-1">Getting Started &amp; Workspaces Pro</h3>
-            <p class="small text-secondary mb-3">5-platform installation, 6-zone workbench layout, multi-tabs &amp; Explorer Pro.</p>
-            <div class="d-flex flex-column gap-1 mt-auto">
-              
-              <a href="/de/start/getting-started/01-install.html" class="ms-mh-ch-link">
-                <div>
-                  <div class="fw-semibold small">1.1 Install &amp; First Launch (5 OS)</div>
-                  <div class="text-secondary" style="font-size: 0.78rem;">App Store · MS Store · Google Play · Standalone</div>
-                </div>
-                <span class="small fw-bold text-primary flex-shrink-0">→</span>
-              </a>
-              
-              <a href="/de/start/getting-started/02-layout.html" class="ms-mh-ch-link">
-                <div>
-                  <div class="fw-semibold small">1.2 Menus &amp; 6 Workbench Areas</div>
-                  <div class="text-secondary" style="font-size: 0.78rem;">Mini Rail · Explorer · Outline · Multi-Tab · Status Bar</div>
-                </div>
-                <span class="small fw-bold text-primary flex-shrink-0">→</span>
-              </a>
-              
-              <a href="/de/start/workspace/01-workspace-explorer.html" class="ms-mh-ch-link">
-                <div>
-                  <div class="fw-semibold small">2.1 Local Folders &amp; File Explorer Pro</div>
-                  <div class="text-secondary" style="font-size: 0.78rem;">Subfolders · Drag-Drop Moves · Sorting · Filtering</div>
-                </div>
-                <span class="small fw-bold text-primary flex-shrink-0">→</span>
-              </a>
-              
-              <a href="/de/start/workspace/02-multitab-quickopen.html" class="ms-mh-ch-link">
-                <div>
-                  <div class="fw-semibold small">2.2 Multi-Tab, Recent &amp; Quick Open (⌘P)</div>
-                  <div class="text-secondary" style="font-size: 0.78rem;">Instant fuzzy jump &amp; cloud drive sync strategy</div>
-                </div>
-                <span class="small fw-bold text-primary flex-shrink-0">→</span>
-              </a>
-              
+            <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+          </a>
+        </li>
+        
+        <li>
+          <a href="/de/start/getting-started/02-layout.html" class="ms-mh-ch-link">
+            <div>
+              <span class="fw-semibold" style="font-size: 0.92rem;">1.2 Menüs &amp; 6 Arbeitsbereiche</span>
+              <span class="small text-secondary ms-1">— Mini-Rail · Explorer · Gliederung · Tabs · Statusleiste</span>
             </div>
-          </div>
-        </div>
-      </div>
-      
-      <div class="col-md-6">
-        <div class="ms-mh-track">
-          <img src="/assets/img/features/manual_02_editing.jpg" alt="Editing, Productivity &amp; 7 Exports" class="ms-mh-track-thumb" loading="lazy" />
-          <div class="p-3 p-md-4 d-flex flex-column flex-grow-1">
-            <div class="mb-1">
-              <span class="ms-mh-pill" style="background: #f3e8ff; color: #7e22ce;">PART 3–5 · EDITING &amp; EXPORT</span>
+            <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+          </a>
+        </li>
+        
+        <li>
+          <a href="/de/start/workspace/01-workspace-explorer.html" class="ms-mh-ch-link">
+            <div>
+              <span class="fw-semibold" style="font-size: 0.92rem;">2.1 Lokale Ordner &amp; Explorer Pro</span>
+              <span class="small text-secondary ms-1">— Unterordner · Drag &amp; Drop · Sortieren · Filtern</span>
             </div>
-            <h3 class="h5 fw-bold text-dark mb-1">Editing, Productivity &amp; 7 Exports</h3>
-            <p class="small text-secondary mb-3">Direct Preview, Auto-Save, Command Palette &amp; offline PPTX/DOCX/PDF export.</p>
-            <div class="d-flex flex-column gap-1 mt-auto">
-              
-              <a href="/de/start/editing/01-editing-modes.html" class="ms-mh-ch-link">
-                <div>
-                  <div class="fw-semibold small">3.1 Direct Preview, Code &amp; 1:1 Split Sync</div>
-                  <div class="text-secondary" style="font-size: 0.78rem;">Bidirectional scroll sync &amp; unified Undo</div>
-                </div>
-                <span class="small fw-bold text-primary flex-shrink-0">→</span>
-              </a>
-              
-              <a href="/de/start/editing/02-save-lock-reload.html" class="ms-mh-ch-link">
-                <div>
-                  <div class="fw-semibold small">3.2 Auto-Save, Edit Lock &amp; Reload (⇧⌘R)</div>
-                  <div class="text-secondary" style="font-size: 0.78rem;">Safe non-overwrite save &amp; ./img/ auto-asset folder</div>
-                </div>
-                <span class="small fw-bold text-primary flex-shrink-0">→</span>
-              </a>
-              
-              <a href="/de/start/productivity/01-command-palette-search.html" class="ms-mh-ch-link">
-                <div>
-                  <div class="fw-semibold small">4.1 Command Palette (⇧⌘K) &amp; Quick Look</div>
-                  <div class="text-secondary" style="font-size: 0.78rem;">Keyboard-first navigation &amp; Finder Space preview</div>
-                </div>
-                <span class="small fw-bold text-primary flex-shrink-0">→</span>
-              </a>
-              
-              <a href="/de/start/export/01-export-formats.html" class="ms-mh-ch-link">
-                <div>
-                  <div class="fw-semibold small">5.1 7 Offline Export Formats</div>
-                  <div class="text-secondary" style="font-size: 0.78rem;">PowerPoint .pptx · Word .docx · PDF · HTML · GitHub MD</div>
-                </div>
-                <span class="small fw-bold text-primary flex-shrink-0">→</span>
-              </a>
-              
+            <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+          </a>
+        </li>
+        
+        <li>
+          <a href="/de/start/workspace/02-multitab-quickopen.html" class="ms-mh-ch-link">
+            <div>
+              <span class="fw-semibold" style="font-size: 0.92rem;">2.2 Multi-Tabs, Verlauf &amp; Quick Open (⌘P)</span>
+              <span class="small text-secondary ms-1">— Tab-Wechsel · Fuzzy-Suche · Cloud-Sync</span>
             </div>
-          </div>
-        </div>
-      </div>
-      
-      <div class="col-md-6">
-        <div class="ms-mh-track">
-          <img src="/assets/img/features/manual_03_syntax.jpg" alt="Standard Markdown, Charts &amp; Media" class="ms-mh-track-thumb" loading="lazy" />
-          <div class="p-3 p-md-4 d-flex flex-column flex-grow-1">
-            <div class="mb-1">
-              <span class="ms-mh-pill" style="background: #dcfce7; color: #15803d;">SYNTAX · MARKDOWN &amp; MARKDOWN2</span>
-            </div>
-            <h3 class="h5 fw-bold text-dark mb-1">Standard Markdown, Charts &amp; Media</h3>
-            <p class="small text-secondary mb-3">CommonMark/GFM, 8-color quotes, CSV/Excel tables, 8 SVG charts &amp; :::collapse.</p>
-            <div class="d-flex flex-column gap-1 mt-auto">
-              
-              <a href="/de/syntax/index.html" class="ms-mh-ch-link">
-                <div>
-                  <div class="fw-semibold small">Open Complete Syntax Hub</div>
-                  <div class="text-secondary" style="font-size: 0.78rem;">Standard GFM + MarkSketch Markdown2 visual guide</div>
-                </div>
-                <span class="small fw-bold text-primary flex-shrink-0">→</span>
-              </a>
-              
-              <a href="/de/syntax/standard/02-lists-quotes.html" class="ms-mh-ch-link">
-                <div>
-                  <div class="fw-semibold small">1.2 8-Color Blockquotes &amp; Checklists</div>
-                  <div class="text-secondary" style="font-size: 0.78rem;">&gt; [!primary] to &gt; [!danger] colored callout quotes</div>
-                </div>
-                <span class="small fw-bold text-primary flex-shrink-0">→</span>
-              </a>
-              
-              <a href="/de/syntax/extended/06-mermaid-youtube.html" class="ms-mh-ch-link">
-                <div>
-                  <div class="fw-semibold small">2.6 Mermaid (6 Types) &amp; Unified ![]() Media</div>
-                  <div class="text-secondary" style="font-size: 0.78rem;">Inline YouTube · MP4 video · MP3 audio playback</div>
-                </div>
-                <span class="small fw-bold text-primary flex-shrink-0">→</span>
-              </a>
-              
-              <a href="/de/syntax/extended/07-charts-collapse.html" class="ms-mh-ch-link">
-                <div>
-                  <div class="fw-semibold small">2.7 8 Offline Vector Charts &amp; :::collapse</div>
-                  <div class="text-secondary" style="font-size: 0.78rem;">Bar/Line/Pie/Radar SVG charts &amp; collapsible blocks</div>
-                </div>
-                <span class="small fw-bold text-primary flex-shrink-0">→</span>
-              </a>
-              
-            </div>
-          </div>
-        </div>
-      </div>
-      
-      <div class="col-md-6">
-        <div class="ms-mh-track">
-          <img src="/assets/img/features/manual_04_special.jpg" alt="Ink, 16:9 Slides, PDF, Git &amp; BYOK AI" class="ms-mh-track-thumb" loading="lazy" />
-          <div class="p-3 p-md-4 d-flex flex-column flex-grow-1">
-            <div class="mb-1">
-              <span class="ms-mh-pill" style="background: #fef3c7; color: #b45309;">PART 6–8 · INK, SLIDES, GIT &amp; AI</span>
-            </div>
-            <h3 class="h5 fw-bold text-dark mb-1">Ink, 16:9 Slides, PDF, Git &amp; BYOK AI</h3>
-            <p class="small text-secondary mb-3">Live Markdown/PDF ink, MP4 recording studio, shared GitHub PAT &amp; local Ollama.</p>
-            <div class="d-flex flex-column gap-1 mt-auto">
-              
-              <a href="/de/start/annotation/04-slides-mp4.html" class="ms-mh-ch-link">
-                <div>
-                  <div class="fw-semibold small">6.1–6.4 8-Tool Ink, 16:9 Slides &amp; MP4 Studio</div>
-                  <div class="text-secondary" style="font-size: 0.78rem;">.mkink sidecar · Partial re-record · Auto-merge MP4</div>
-                </div>
-                <span class="small fw-bold text-primary flex-shrink-0">→</span>
-              </a>
-              
-              <a href="/de/start/annotation/05-pdf-viewer-ink.html" class="ms-mh-ch-link">
-                <div>
-                  <div class="fw-semibold small">6.5 Multi-Page PDF Viewer &amp; .pdf.mkink</div>
-                  <div class="text-secondary" style="font-size: 0.78rem;">Read-only PDF safety &amp; width-fit presentation mode</div>
-                </div>
-                <span class="small fw-bold text-primary flex-shrink-0">→</span>
-              </a>
-              
-              <a href="/de/start/git/03-remote-pat-security.html" class="ms-mh-ch-link">
-                <div>
-                  <div class="fw-semibold small">7.1–7.3 Visual Git &amp; Shared GitHub PAT</div>
-                  <div class="text-secondary" style="font-size: 0.78rem;">Line Diff · Snapshot restore · Browser GitHub launch</div>
-                </div>
-                <span class="small fw-bold text-primary flex-shrink-0">→</span>
-              </a>
-              
-              <a href="/de/start/ai/02-ai-chat-confirm-diff.html" class="ms-mh-ch-link">
-                <div>
-                  <div class="fw-semibold small">8.1–8.3 BYOK AI, Local Ollama &amp; Dual SVG</div>
-                  <div class="text-secondary" style="font-size: 0.78rem;">5 expert roles · Confirm Diff · Zero AI markup</div>
-                </div>
-                <span class="small fw-bold text-primary flex-shrink-0">→</span>
-              </a>
-              
-            </div>
-          </div>
-        </div>
-      </div>
-      
+            <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+          </a>
+        </li>
+        
+      </ul>
     </div>
-  </div>
+    
+    <div class="ms-mh-track-block">
+      <div class="ms-mh-kicker" style="color: #7e22ce;">PART 3–5 · EDITING &amp; EXPORT</div>
+      <h3 class="h5 fw-bold text-dark mb-1">Schreiben, Produktivität &amp; 7 Exporte</h3>
+      <p class="small text-secondary mb-2">Direkte Preview-Bearbeitung, Auto-Save, Befehlspalette und Offline-Export nach PPTX/DOCX/PDF.</p>
+      <img src="/assets/img/features/manual_02_editing.jpg" alt="Schreiben, Produktivität &amp; 7 Exporte" class="ms-mh-track-img" loading="lazy" />
+      <ul class="ms-mh-ch-list">
+        
+        <li>
+          <a href="/de/start/editing/01-editing-modes.html" class="ms-mh-ch-link">
+            <div>
+              <span class="fw-semibold" style="font-size: 0.92rem;">3.1 Preview, Code &amp; 1:1-Split-Sync</span>
+              <span class="small text-secondary ms-1">— Bidirektionale Synchronisation &amp; einheitliches Undo</span>
+            </div>
+            <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+          </a>
+        </li>
+        
+        <li>
+          <a href="/de/start/editing/02-save-lock-reload.html" class="ms-mh-ch-link">
+            <div>
+              <span class="fw-semibold" style="font-size: 0.92rem;">3.2 Auto-Save, Schreibschutz &amp; Reload (⇧⌘R)</span>
+              <span class="small text-secondary ms-1">— Überschreibschutz mit Nummerierung &amp; ./img/</span>
+            </div>
+            <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+          </a>
+        </li>
+        
+        <li>
+          <a href="/de/start/productivity/01-command-palette-search.html" class="ms-mh-ch-link">
+            <div>
+              <span class="fw-semibold" style="font-size: 0.92rem;">4.1 Befehlspalette (⇧⌘K) &amp; Quick Look</span>
+              <span class="small text-secondary ms-1">— Tastatur-Navigation &amp; Finder-Leertasten-Vorschau</span>
+            </div>
+            <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+          </a>
+        </li>
+        
+        <li>
+          <a href="/de/start/export/01-export-formats.html" class="ms-mh-ch-link">
+            <div>
+              <span class="fw-semibold" style="font-size: 0.92rem;">5.1 7 Offline-Exportformate</span>
+              <span class="small text-secondary ms-1">— PowerPoint .pptx · Word .docx · PDF · HTML · GitHub MD</span>
+            </div>
+            <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+          </a>
+        </li>
+        
+      </ul>
+    </div>
+    
+    <div class="ms-mh-track-block">
+      <div class="ms-mh-kicker" style="color: #15803d;">SYNTAX · MARKDOWN &amp; MARKDOWN2</div>
+      <h3 class="h5 fw-bold text-dark mb-1">Standard-Markdown, Charts &amp; Medien</h3>
+      <p class="small text-secondary mb-2">GFM-Grundlagen, 8-farbige Zitate, Excel/CSV-Tabellen, 8 SVG-Charts &amp; :::collapse.</p>
+      <img src="/assets/img/features/manual_03_syntax.jpg" alt="Standard-Markdown, Charts &amp; Medien" class="ms-mh-track-img" loading="lazy" />
+      <ul class="ms-mh-ch-list">
+        
+        <li>
+          <a href="/de/syntax/index.html" class="ms-mh-ch-link">
+            <div>
+              <span class="fw-semibold" style="font-size: 0.92rem;">Kompletten Syntax-Hub öffnen</span>
+              <span class="small text-secondary ms-1">— Standard GFM &amp; MarkSketch Markdown2 im Überblick</span>
+            </div>
+            <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+          </a>
+        </li>
+        
+        <li>
+          <a href="/de/syntax/standard/02-lists-quotes.html" class="ms-mh-ch-link">
+            <div>
+              <span class="fw-semibold" style="font-size: 0.92rem;">1.2 8-farbige Zitate &amp; Checklisten</span>
+              <span class="small text-secondary ms-1">— &gt; [!primary] bis &gt; [!danger] farbig gemischt</span>
+            </div>
+            <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+          </a>
+        </li>
+        
+        <li>
+          <a href="/de/syntax/extended/06-mermaid-youtube.html" class="ms-mh-ch-link">
+            <div>
+              <span class="fw-semibold" style="font-size: 0.92rem;">2.6 Mermaid (6 Typen) &amp; ![]()-Medien</span>
+              <span class="small text-secondary ms-1">— Inline-Wiedergabe für YouTube, MP4 &amp; MP3</span>
+            </div>
+            <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+          </a>
+        </li>
+        
+        <li>
+          <a href="/de/syntax/extended/07-charts-collapse.html" class="ms-mh-ch-link">
+            <div>
+              <span class="fw-semibold" style="font-size: 0.92rem;">2.7 8 Offline-Charts &amp; :::collapse</span>
+              <span class="small text-secondary ms-1">— Bar/Line/Pie/Radar-SVGs &amp; Klappblöcke</span>
+            </div>
+            <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+          </a>
+        </li>
+        
+      </ul>
+    </div>
+    
+    <div class="ms-mh-track-block">
+      <div class="ms-mh-kicker" style="color: #b45309;">PART 6–8 · INK, SLIDES, GIT &amp; AI</div>
+      <h3 class="h5 fw-bold text-dark mb-1">Tinte, 16:9-Folien, PDF, Git &amp; BYOK-KI</h3>
+      <p class="small text-secondary mb-2">Live-Tinte auf Markdown &amp; PDF, MP4-Studio, zentraler GitHub-PAT &amp; lokales Ollama.</p>
+      <img src="/assets/img/features/manual_04_special.jpg" alt="Tinte, 16:9-Folien, PDF, Git &amp; BYOK-KI" class="ms-mh-track-img" loading="lazy" />
+      <ul class="ms-mh-ch-list">
+        
+        <li>
+          <a href="/de/start/annotation/04-slides-mp4.html" class="ms-mh-ch-link">
+            <div>
+              <span class="fw-semibold" style="font-size: 0.92rem;">6.1–6.4 8 Stifte, 16:9-Folien &amp; MP4</span>
+              <span class="small text-secondary ms-1">— .mkink-Sidecar · Neuaufnahme · Auto-Merge MP4</span>
+            </div>
+            <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+          </a>
+        </li>
+        
+        <li>
+          <a href="/de/start/annotation/05-pdf-viewer-ink.html" class="ms-mh-ch-link">
+            <div>
+              <span class="fw-semibold" style="font-size: 0.92rem;">6.5 PDF-Viewer &amp; .pdf.mkink-Tinte</span>
+              <span class="small text-secondary ms-1">— Schreibgeschütztes PDF &amp; Breiten-Präsentation</span>
+            </div>
+            <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+          </a>
+        </li>
+        
+        <li>
+          <a href="/de/start/git/03-remote-pat-security.html" class="ms-mh-ch-link">
+            <div>
+              <span class="fw-semibold" style="font-size: 0.92rem;">7.1–7.3 Eingebautes Git &amp; GitHub-PAT</span>
+              <span class="small text-secondary ms-1">— Zeilen-Diff · Snapshot-Restore · Browser-Start</span>
+            </div>
+            <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+          </a>
+        </li>
+        
+        <li>
+          <a href="/de/start/ai/02-ai-chat-confirm-diff.html" class="ms-mh-ch-link">
+            <div>
+              <span class="fw-semibold" style="font-size: 0.92rem;">8.1–8.3 BYOK-KI, Ollama &amp; Dual-SVG</span>
+              <span class="small text-secondary ms-1">— 5 Expertenrollen · Confirm Diff · 0 € Aufschlag</span>
+            </div>
+            <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+          </a>
+        </li>
+        
+      </ul>
+    </div>
+    
+  </section>
 
-  <!-- 4. REAL APP SCREENSHOTS VISUAL WALKTHROUGH -->
-  <div id="manual-screenshots" class="mb-5" style="scroll-margin-top: 84px;">
-    <span class="ms-mh-pill mb-2" style="background: #ffe4e6; color: #be123c;">REAL APP SCREENSHOT GALLERY</span>
+  <!-- 4. REAL APP SCREENSHOTS WALKTHROUGH (FULL-WIDTH READABLE FIGURES) -->
+  <section id="manual-screenshots" class="ms-mh-sec">
+    <div class="ms-mh-kicker" style="color: #be123c;">REAL APP SCREENSHOT GALLERY</div>
     <h2 class="h4 fw-bold text-dark mb-1">Echte App-Screenshots entdecken</h2>
-    <p class="small text-secondary mb-3">Sehen Sie jede Arbeitsansicht direkt mit dem passenden Kurzbefehl.</p>
+    <p class="small text-secondary mb-4">Sehen Sie jede Arbeitsansicht direkt mit dem passenden Kurzbefehl.</p>
 
-    <div class="row g-3 g-md-4">
+    
+    <figure class="ms-mh-shot-figure">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <h3 class="h6 fw-bold text-dark mb-0">1. 6-Zonen-Workbench &amp; direkte Preview-Bearbeitung</h3>
+        <span class="ms-mh-key">⌥⌘1 / Ctrl+Alt+1</span>
+      </div>
+      <img src="/assets/img/screenshots/de/main-preview.png" alt="6-Zonen-Workbench &amp; direkte Preview-Bearbeitung" class="ms-mh-shot-img" loading="lazy" />
+      <figcaption class="d-flex flex-wrap align-items-center justify-content-between gap-2 small text-secondary">
+        <span>Explorer, Live-Gliederung, WYSIWYG-Preview und Formatierungsleiste mit Tooltips.</span>
+        <a href="/de/start/getting-started/02-layout.html" class="fw-semibold text-primary text-decoration-none text-nowrap">Kapitel öffnen →</a>
+      </figcaption>
+    </figure>
+    
+    <figure class="ms-mh-shot-figure">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <h3 class="h6 fw-bold text-dark mb-0">2. 1:1-Split-Sync (Code ↔ Vorschau)</h3>
+        <span class="ms-mh-key">⌥⌘3 / Ctrl+Alt+3</span>
+      </div>
+      <img src="/assets/img/screenshots/de/split-sync.png" alt="1:1-Split-Sync (Code ↔ Vorschau)" class="ms-mh-shot-img" loading="lazy" />
+      <figcaption class="d-flex flex-wrap align-items-center justify-content-between gap-2 small text-secondary">
+        <span>Schreiben Sie links Markdown und sehen Sie rechts das exakt synchronisierte Layout.</span>
+        <a href="/de/start/editing/01-editing-modes.html" class="fw-semibold text-primary text-decoration-none text-nowrap">Kapitel öffnen →</a>
+      </figcaption>
+    </figure>
+    
+    <figure class="ms-mh-shot-figure">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <h3 class="h6 fw-bold text-dark mb-0">3. 8-Werkzeuge-Live-Tinte (.mkink)</h3>
+        <span class="ms-mh-key">⌥⌘D / Ctrl+D</span>
+      </div>
+      <img src="/assets/img/screenshots/de/annotation-ink.png" alt="8-Werkzeuge-Live-Tinte (.mkink)" class="ms-mh-shot-img" loading="lazy" />
+      <figcaption class="d-flex flex-wrap align-items-center justify-content-between gap-2 small text-secondary">
+        <span>Scroll-fixierte Vektor-Notizen mit Handballenerkennung – Ihre .md bleibt unberührt.</span>
+        <a href="/de/start/annotation/01-tools-8types.html" class="fw-semibold text-primary text-decoration-none text-nowrap">Kapitel öffnen →</a>
+      </figcaption>
+    </figure>
+    
+    <figure class="ms-mh-shot-figure">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <h3 class="h6 fw-bold text-dark mb-0">4. Ein-Klick 16:9-Folien &amp; MP4-Studio</h3>
+        <span class="ms-mh-key">⌥⌘P / R / M</span>
+      </div>
+      <img src="/assets/img/screenshots/de/slide-presentation.png" alt="Ein-Klick 16:9-Folien &amp; MP4-Studio" class="ms-mh-shot-img" loading="lazy" />
+      <figcaption class="d-flex flex-wrap align-items-center justify-content-between gap-2 small text-secondary">
+        <span>Starten Sie Präsentationen aus --- mit Laserpointer, Live-Tinte, PPTX-Export &amp; MP4.</span>
+        <a href="/de/start/annotation/04-slides-mp4.html" class="fw-semibold text-primary text-decoration-none text-nowrap">Kapitel öffnen →</a>
+      </figcaption>
+    </figure>
+    
+    <figure class="ms-mh-shot-figure">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <h3 class="h6 fw-bold text-dark mb-0">5. Befehlspalette &amp; Quick Open</h3>
+        <span class="ms-mh-key">⇧⌘K / ⌘P</span>
+      </div>
+      <img src="/assets/img/screenshots/de/command-palette.png" alt="Befehlspalette &amp; Quick Open" class="ms-mh-shot-img" loading="lazy" />
+      <figcaption class="d-flex flex-wrap align-items-center justify-content-between gap-2 small text-secondary">
+        <span>Jeden Befehl und jede Datei in 0,1 Sekunden per Tastatur erreichen.</span>
+        <a href="/de/start/productivity/01-command-palette-search.html" class="fw-semibold text-primary text-decoration-none text-nowrap">Kapitel öffnen →</a>
+      </figcaption>
+    </figure>
+    
+    <figure class="ms-mh-shot-figure">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <h3 class="h6 fw-bold text-dark mb-0">6. 6-Tab-Einstellungen (GitHub-PAT · 8 Sprachen)</h3>
+        <span class="ms-mh-key">⌘, / ⚙️</span>
+      </div>
+      <img src="/assets/img/screenshots/de/settings-sheet.png" alt="6-Tab-Einstellungen (GitHub-PAT · 8 Sprachen)" class="ms-mh-shot-img" loading="lazy" />
+      <figcaption class="d-flex flex-wrap align-items-center justify-content-between gap-2 small text-secondary">
+        <span>8 Sprachen live umschalten, 4 Themes, geteilter GitHub-PAT-Tresor &amp; Update-Hinweis.</span>
+        <a href="/de/start/productivity/03-settings-shortcuts.html" class="fw-semibold text-primary text-decoration-none text-nowrap">Kapitel öffnen →</a>
+      </figcaption>
+    </figure>
+    
+  </section>
+
+  <!-- 5. VISUAL KEYBOARD SHORTCUT CHEAT-SHEET (CLEAN EDITORIAL LIST) -->
+  <section id="manual-shortcuts" class="ms-mh-sec">
+    <div class="ms-mh-kicker" style="color: #b45309;">VISUAL SHORTCUT CHEAT-SHEET</div>
+    <h2 class="h4 fw-bold text-dark mb-1">Wichtigste Tastenkürzel auf einen Blick</h2>
+    <p class="small text-secondary mb-3">Mit diesen macOS- (⌘) und Windows-Kürzeln (Ctrl) arbeiten Sie deutlich schneller.</p>
+
+    <img src="/assets/img/features/manual_shortcuts_hero.jpg" alt="Wichtigste Tastenkürzel auf einen Blick" class="ms-mh-track-img mb-4" loading="lazy" />
+
+    
+    <div class="ms-mh-kbd-group">
+      <h3 class="h6 fw-bold text-dark mb-2">01 · Dateien, Tabs &amp; Navigation</h3>
       
-      <div class="col-md-6">
-        <div class="ms-mh-shot-card">
-          <img src="/assets/img/screenshots/de/main-preview.png" alt="6-Zone Workbench &amp; Direct Preview" class="ms-mh-shot-img" loading="lazy" />
-          <div class="p-3 d-flex flex-column flex-grow-1">
-            <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">6-Zone Workbench &amp; Direct Preview</h3>
-              <span class="ms-mh-key">⌥⌘1 / Ctrl+Alt+1</span>
-            </div>
-            <p class="small text-secondary mb-2 flex-grow-1">File Explorer, live Outline, WYSIWYG Preview, and formatting toolbar with hover tooltips.</p>
-            <a href="/de/start/getting-started/02-layout.html" class="small fw-semibold text-decoration-none">Kapitel öffnen →</a>
-          </div>
-        </div>
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">Neuer Tab / Tab schließen</span>
+        <span class="ms-mh-key">⌘T · ⌘W / Ctrl+T · W</span>
       </div>
       
-      <div class="col-md-6">
-        <div class="ms-mh-shot-card">
-          <img src="/assets/img/screenshots/de/split-sync.png" alt="1:1 Split Sync (Code ↔ Preview)" class="ms-mh-shot-img" loading="lazy" />
-          <div class="p-3 d-flex flex-column flex-grow-1">
-            <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">1:1 Split Sync (Code ↔ Preview)</h3>
-              <span class="ms-mh-key">⌥⌘3 / Ctrl+Alt+3</span>
-            </div>
-            <p class="small text-secondary mb-2 flex-grow-1">Edit raw Markdown on the left and watch real-time synchronized rendering on the right.</p>
-            <a href="/de/start/editing/01-editing-modes.html" class="small fw-semibold text-decoration-none">Kapitel öffnen →</a>
-          </div>
-        </div>
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">Zwischen Tabs wechseln</span>
+        <span class="ms-mh-key">⌘←·→ / Ctrl+←·→</span>
       </div>
       
-      <div class="col-md-6">
-        <div class="ms-mh-shot-card">
-          <img src="/assets/img/screenshots/de/annotation-ink.png" alt="8-Tool Live Vector Ink (.mkink)" class="ms-mh-shot-img" loading="lazy" />
-          <div class="p-3 d-flex flex-column flex-grow-1">
-            <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">8-Tool Live Vector Ink (.mkink)</h3>
-              <span class="ms-mh-key">⌥⌘D / Ctrl+D</span>
-            </div>
-            <p class="small text-secondary mb-2 flex-grow-1">Scroll-anchored vector strokes with stylus palm rejection stored safely beside your .md.</p>
-            <a href="/de/start/annotation/01-tools-8types.html" class="small fw-semibold text-decoration-none">Kapitel öffnen →</a>
-          </div>
-        </div>
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">Schnellöffnung (Fuzzy)</span>
+        <span class="ms-mh-key">⌘P</span>
       </div>
       
-      <div class="col-md-6">
-        <div class="ms-mh-shot-card">
-          <img src="/assets/img/screenshots/de/slide-presentation.png" alt="One-Click 16:9 Slides &amp; MP4 Studio" class="ms-mh-shot-img" loading="lazy" />
-          <div class="p-3 d-flex flex-column flex-grow-1">
-            <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">One-Click 16:9 Slides &amp; MP4 Studio</h3>
-              <span class="ms-mh-key">⌥⌘P / R / M</span>
-            </div>
-            <p class="small text-secondary mb-2 flex-grow-1">Present directly from --- breaks with laser pointer, live ink, PPTX export, and MP4 recording.</p>
-            <a href="/de/start/annotation/04-slides-mp4.html" class="small fw-semibold text-decoration-none">Kapitel öffnen →</a>
-          </div>
-        </div>
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">Befehlspalette / Suche</span>
+        <span class="ms-mh-key">⇧⌘K / ⇧⌘F</span>
       </div>
       
-      <div class="col-md-6">
-        <div class="ms-mh-shot-card">
-          <img src="/assets/img/screenshots/de/command-palette.png" alt="Command Palette &amp; Quick Open" class="ms-mh-shot-img" loading="lazy" />
-          <div class="p-3 d-flex flex-column flex-grow-1">
-            <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">Command Palette &amp; Quick Open</h3>
-              <span class="ms-mh-key">⇧⌘K / ⌘P</span>
-            </div>
-            <p class="small text-secondary mb-2 flex-grow-1">Execute any action or jump to any file/heading in 0.1s without touching the mouse.</p>
-            <a href="/de/start/productivity/01-command-palette-search.html" class="small fw-semibold text-decoration-none">Kapitel öffnen →</a>
-          </div>
-        </div>
-      </div>
-      
-      <div class="col-md-6">
-        <div class="ms-mh-shot-card">
-          <img src="/assets/img/screenshots/de/settings-sheet.png" alt="6-Tab Settings (GitHub PAT · 8 Languages)" class="ms-mh-shot-img" loading="lazy" />
-          <div class="p-3 d-flex flex-column flex-grow-1">
-            <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">6-Tab Settings (GitHub PAT · 8 Languages)</h3>
-              <span class="ms-mh-key">⌘, / ⚙️</span>
-            </div>
-            <p class="small text-secondary mb-2 flex-grow-1">Instant 8-language switching, 4 themes, shared GitHub PAT vault, BYOK AI, and auto-update alerts.</p>
-            <a href="/de/start/productivity/03-settings-shortcuts.html" class="small fw-semibold text-decoration-none">Kapitel öffnen →</a>
-          </div>
-        </div>
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">Speichern / Neu laden</span>
+        <span class="ms-mh-key">⌘S · ⇧⌘R / Ctrl+S</span>
       </div>
       
     </div>
-  </div>
-
-  <!-- 5. VISUAL KEYBOARD SHORTCUT CHEAT-SHEET -->
-  <div id="manual-shortcuts" class="mb-4" style="scroll-margin-top: 84px;">
-    <div class="rounded-4 overflow-hidden border bg-white shadow-sm mb-3">
-      <div class="row g-0 align-items-center">
-        <div class="col-lg-5">
-          <img src="/assets/img/features/manual_shortcuts_hero.jpg" alt="Wichtigste Tastenkürzel auf einen Blick" class="w-100 h-100" style="object-fit: cover; min-height: 200px; display: block;" loading="lazy" />
-        </div>
-        <div class="col-lg-7 p-4">
-          <span class="ms-mh-pill mb-2" style="background: #fef3c7; color: #92400e;">VISUAL SHORTCUT CHEAT-SHEET</span>
-          <h2 class="h4 fw-bold text-dark mb-2">Wichtigste Tastenkürzel auf einen Blick</h2>
-          <p class="small text-secondary mb-3">Mit diesen macOS- (⌘) und Windows-Kürzeln (Ctrl) arbeiten Sie deutlich schneller.</p>
-          <a href="/de/start/productivity/03-settings-shortcuts.html" class="btn btn-dark btn-sm rounded-pill px-3 py-2 fw-semibold">Alle Kürzel &amp; Einstellungen ansehen →</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="row g-3">
+    
+    <div class="ms-mh-kbd-group">
+      <h3 class="h6 fw-bold text-dark mb-2">02 · Formatierung &amp; Zwischenablage</h3>
       
-      <div class="col-md-6">
-        <div class="ms-mh-kbd-card">
-          <div class="fw-bold text-dark small mb-2">📁 Files, Tabs &amp; Navigation</div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">New Tab / Close Tab</span>
-            <span class="ms-mh-key">⌘T · ⌘W / Ctrl+T · W</span>
-          </div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Switch Open Tabs</span>
-            <span class="ms-mh-key">⌘←·→ / Ctrl+←·→</span>
-          </div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Quick Open (Fuzzy)</span>
-            <span class="ms-mh-key">⌘P</span>
-          </div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Command Palette / Search</span>
-            <span class="ms-mh-key">⇧⌘K / ⇧⌘F</span>
-          </div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Save / Reload from Disk</span>
-            <span class="ms-mh-key">⌘S · ⇧⌘R / Ctrl+S</span>
-          </div>
-          
-        </div>
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">Fett / Kursiv / Inline-Code</span>
+        <span class="ms-mh-key">⌘B · ⌘I · ⌘E / Ctrl+B·I·E</span>
       </div>
       
-      <div class="col-md-6">
-        <div class="ms-mh-kbd-card">
-          <div class="fw-bold text-dark small mb-2">✍️ Formatting &amp; Smart Clipboard</div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Bold / Italic / Inline Code</span>
-            <span class="ms-mh-key">⌘B · ⌘I · ⌘E / Ctrl+B·I·E</span>
-          </div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Headings H1–H6</span>
-            <span class="ms-mh-key">⌘1~6 / Ctrl+1~6</span>
-          </div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Insert Link / Image</span>
-            <span class="ms-mh-key">⌘K · ⇧⌘I / Ctrl+K</span>
-          </div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Rich Copy / Smart Paste</span>
-            <span class="ms-mh-key">⌥⌘C / ⇧⌥⌘V</span>
-          </div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Toggle Preview ↔ Code</span>
-            <span class="ms-mh-key">⌘/ / Ctrl+/</span>
-          </div>
-          
-        </div>
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">Überschriften H1–H6</span>
+        <span class="ms-mh-key">⌘1~6 / Ctrl+1~6</span>
       </div>
       
-      <div class="col-md-6">
-        <div class="ms-mh-kbd-card">
-          <div class="fw-bold text-dark small mb-2">🧭 View, Panels &amp; Settings</div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Preview · Code · 1:1 Split</span>
-            <span class="ms-mh-key">⌥⌘1·2·3 / Ctrl+Alt+1·2·3</span>
-          </div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Explorer · Outline · Git · Recent</span>
-            <span class="ms-mh-key">⌃⌘1·2·3·4 / Ctrl+Shift+1·2·3</span>
-          </div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Toggle BYOK AI Panel</span>
-            <span class="ms-mh-key">⌥⌘A / Ctrl+Shift+A</span>
-          </div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Edit Lock / Focus / Typewriter</span>
-            <span class="ms-mh-key">Ctrl+L · ⌥⌘F · ⇧⌘T</span>
-          </div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Open Settings (6 Tabs)</span>
-            <span class="ms-mh-key">⌘, / ⚙️</span>
-          </div>
-          
-        </div>
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">Link / Bild einfügen</span>
+        <span class="ms-mh-key">⌘K · ⇧⌘I / Ctrl+K</span>
       </div>
       
-      <div class="col-md-6">
-        <div class="ms-mh-kbd-card">
-          <div class="fw-bold text-dark small mb-2">🎨 Ink, 16:9 Slides, MP4 &amp; Export</div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Live Ink / Toggle Ink Layer</span>
-            <span class="ms-mh-key">⌥⌘D · ⌥⌘H / Ctrl+D</span>
-          </div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Launch 16:9 Presentation</span>
-            <span class="ms-mh-key">⌥⌘P / Ctrl+Alt+P</span>
-          </div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Record Slide / MP4 Studio</span>
-            <span class="ms-mh-key">R / M</span>
-          </div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Laser · Pen · Highlighter · Eraser</span>
-            <span class="ms-mh-key">L · P · H · E</span>
-          </div>
-          
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">Merged MD / GitHub MD / PDF</span>
-            <span class="ms-mh-key">⇧⌘M · ⇧⌘E · ⇧⌘P</span>
-          </div>
-          
-        </div>
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">Rich Copy / Smart Paste</span>
+        <span class="ms-mh-key">⌥⌘C / ⇧⌥⌘V</span>
+      </div>
+      
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">Preview ↔ Code wechseln</span>
+        <span class="ms-mh-key">⌘/ / Ctrl+/</span>
       </div>
       
     </div>
-  </div>
+    
+    <div class="ms-mh-kbd-group">
+      <h3 class="h6 fw-bold text-dark mb-2">03 · Ansicht, Panels &amp; Einstellungen</h3>
+      
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">Preview · Code · 1:1-Split</span>
+        <span class="ms-mh-key">⌥⌘1·2·3 / Ctrl+Alt+1·2·3</span>
+      </div>
+      
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">Dateien · Outline · Git · Verlauf</span>
+        <span class="ms-mh-key">⌃⌘1·2·3·4 / Ctrl+Shift+1·2·3</span>
+      </div>
+      
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">BYOK-KI-Panel umschalten</span>
+        <span class="ms-mh-key">⌥⌘A / Ctrl+Shift+A</span>
+      </div>
+      
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">Sperre / Fokus / Schreibmaschine</span>
+        <span class="ms-mh-key">Ctrl+L · ⌥⌘F · ⇧⌘T</span>
+      </div>
+      
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">Einstellungen (6 Tabs)</span>
+        <span class="ms-mh-key">⌘, / ⚙️</span>
+      </div>
+      
+    </div>
+    
+    <div class="ms-mh-kbd-group">
+      <h3 class="h6 fw-bold text-dark mb-2">04 · Tinte, 16:9-Folien, MP4 &amp; Export</h3>
+      
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">Live-Tinte / Ebene ausblenden</span>
+        <span class="ms-mh-key">⌥⌘D · ⌥⌘H / Ctrl+D</span>
+      </div>
+      
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">16:9-Präsentation starten</span>
+        <span class="ms-mh-key">⌥⌘P / Ctrl+Alt+P</span>
+      </div>
+      
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">Folie aufnehmen / MP4 zusammenführen</span>
+        <span class="ms-mh-key">R / M</span>
+      </div>
+      
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">Laser · Stift · Marker · Radierer</span>
+        <span class="ms-mh-key">L · P · H · E</span>
+      </div>
+      
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">Kombi-MD / GitHub MD / PDF</span>
+        <span class="ms-mh-key">⇧⌘M · ⇧⌘E · ⇧⌘P</span>
+      </div>
+      
+    </div>
+    
+
+    <div class="mt-4">
+      <a href="/de/start/productivity/03-settings-shortcuts.html" class="fw-semibold text-primary text-decoration-none">Alle Kürzel &amp; Einstellungen ansehen →</a>
+    </div>
+  </section>
 </div>
 
 

@@ -3,11 +3,9 @@ title: 1.4 코드 블록 · Raw HTML
 version: MarkSketch v1.0.3
 ---
 
-[홈](../../index.md) > [문법](../index.md) > [기본 문법](./index.md) > **1.4 코드 블록 · Raw HTML**
-
 # 1.4 코드 블록 · Raw HTML
 
-## 1. 펜스 코드 블록 (Fenced Code Blocks) — ✅ 완전 지원
+## 1. 펜스 코드 블록 (Fenced Code Blocks) — 완전 지원
 
 백틱 3개(```` ``` ````) 또는 물결표 3개(`~~~`)로 코드를 감쌉니다. 여는 줄 뒤에 언어 이름(`swift`, `python`, `javascript`, `typescript`, `bash`, `json`, `html`, `css`, `sql` 등)을 적으면 **오프라인 구문 하이라이팅**과 언어 배지가 적용됩니다.
 
@@ -33,7 +31,7 @@ struct Greeting {
 
 ---
 
-## 2. Raw HTML 인라인 및 블록 — ✅ 완전 지원 (XSS 자동 보호)
+## 2. Raw HTML 인라인 및 블록 — 완전 지원 (XSS 자동 보호)
 
 표준 마크다운만으로 표현하기 어려운 `<kbd>`, `<u>`, `<sup>`, `<sub>`, `<details>`, `<summary>` 같은 HTML 태그를 본문에 직접 작성할 수 있습니다.
 

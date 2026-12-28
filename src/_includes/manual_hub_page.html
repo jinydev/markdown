@@ -7,292 +7,301 @@
 {% assign mh = site.data.manual_hub[site_lang] | default: site.data.manual_hub.en %}
 
 <style>
-  .ms-mh { word-break: keep-all; overflow-wrap: break-word; }
-  .ms-mh-hero {
-    border-radius: 20px;
-    overflow: hidden;
-    border: 1px solid #dbe4f0;
-    background: #ffffff;
-    box-shadow: 0 16px 36px -22px rgba(15, 23, 42, 0.2);
-    margin-bottom: 2rem;
+  .ms-mh {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    color: #1e293b;
+  }
+  .ms-mh-kicker {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4f46e5;
+    margin-bottom: 0.45rem;
   }
   .ms-mh-hero-img {
     width: 100%;
     aspect-ratio: 16 / 8;
     object-fit: cover;
     display: block;
+    border-radius: 14px;
+    margin: 1.25rem 0 1.5rem;
+  }
+  .ms-mh-jump-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.15rem;
+    padding-bottom: 1.75rem;
+    margin-bottom: 2.25rem;
     border-bottom: 1px solid #e2e8f0;
-  }
-  .ms-mh-pill {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.24rem 0.72rem;
-    border-radius: 999px;
-    font-size: 0.74rem;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-  .ms-mh-course {
-    border-radius: 16px;
-    padding: 1.2rem 1.25rem;
-    border: 1px solid #e2e8f0;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-  }
-  .ms-mh-chip-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    font-size: 0.8rem;
+    font-size: 0.9rem;
     font-weight: 600;
-    padding: 0.3rem 0.68rem;
-    border-radius: 999px;
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
-    color: #1e293b;
+  }
+  .ms-mh-jump-links a {
+    color: #2563eb;
     text-decoration: none;
-    transition: all 0.15s ease;
   }
-  .ms-mh-chip-link:hover {
-    background: #1e293b;
-    color: #ffffff;
-    border-color: #1e293b;
+  .ms-mh-jump-links a:hover {
+    text-decoration: underline;
   }
-  .ms-mh-track {
-    border-radius: 18px;
-    overflow: hidden;
-    border: 1px solid #e2e8f0;
-    background: #ffffff;
-    height: 100%;
+  .ms-mh-sec {
+    padding-bottom: 2.5rem;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid #e2e8f0;
+    scroll-margin-top: 84px;
+  }
+  .ms-mh-sec:last-child {
+    border-bottom: none;
+    padding-bottom: 0.5rem;
+    margin-bottom: 0;
+  }
+  .ms-mh-course-row {
     display: flex;
-    flex-direction: column;
-    box-shadow: 0 10px 24px -18px rgba(15, 23, 42, 0.16);
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid #f1f5f9;
   }
-  .ms-mh-track-thumb {
-    width: 100%;
-    aspect-ratio: 16 / 9;
+  .ms-mh-course-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .ms-mh-course-thumb {
+    width: 176px;
+    flex-shrink: 0;
+    aspect-ratio: 16 / 10;
     object-fit: cover;
+    border-radius: 12px;
     display: block;
+    border: 1px solid #eef2f6;
+  }
+  @media (max-width: 575.98px) {
+    .ms-mh-course-row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+    .ms-mh-course-thumb {
+      width: 100%;
+    }
+  }
+  .ms-mh-inline-step {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #1d4ed8;
+    text-decoration: none;
+    margin-right: 1rem;
+  }
+  .ms-mh-inline-step:hover { text-decoration: underline; }
+  .ms-mh-track-block {
+    padding: 1.6rem 0;
     border-bottom: 1px solid #eef2f6;
   }
+  .ms-mh-track-block:last-child { border-bottom: none; padding-bottom: 0; }
+  .ms-mh-track-img {
+    width: 100%;
+    aspect-ratio: 16 / 8;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    margin: 0.85rem 0 1rem;
+  }
+  .ms-mh-ch-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .ms-mh-ch-list li {
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .ms-mh-ch-list li:last-child { border-bottom: none; }
   .ms-mh-ch-link {
     display: flex;
-    align-items: flex-start;
+    align-items: baseline;
     justify-content: space-between;
-    gap: 0.6rem;
-    padding: 0.58rem 0.72rem;
-    border-radius: 10px;
+    gap: 1rem;
+    padding: 0.65rem 0.2rem;
     text-decoration: none;
     color: #0f172a;
-    border: 1px solid transparent;
-    transition: background 0.14s ease, border-color 0.14s ease;
+    transition: color 0.14s ease;
   }
   .ms-mh-ch-link:hover {
-    background: #f8fafc;
-    border-color: #cbd5e1;
-    color: #1d4ed8;
+    color: #2563eb;
   }
-  .ms-mh-shot-card {
-    border-radius: 16px;
-    overflow: hidden;
-    border: 1px solid #dbe4f0;
-    background: #ffffff;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 10px 26px -18px rgba(15, 23, 42, 0.18);
+  .ms-mh-shot-figure {
+    margin: 0 0 2.25rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .ms-mh-shot-figure:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
   }
   .ms-mh-shot-img {
     width: 100%;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    object-position: top;
+    height: auto;
     display: block;
-    background: #f1f5f9;
-    border-bottom: 1px solid #e2e8f0;
-  }
-  .ms-mh-kbd-card {
-    border-radius: 16px;
+    border-radius: 12px;
     border: 1px solid #e2e8f0;
-    background: #f8fafc;
-    padding: 1.15rem 1.2rem;
-    height: 100%;
+    margin: 0.65rem 0 0.7rem;
   }
+  .ms-mh-kbd-group {
+    margin-bottom: 1.65rem;
+  }
+  .ms-mh-kbd-group:last-child { margin-bottom: 0; }
   .ms-mh-kbd-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
-    padding: 0.45rem 0;
-    border-bottom: 1px dashed #e2e8f0;
-    font-size: 0.84rem;
+    gap: 1rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.88rem;
   }
-  .ms-mh-kbd-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .ms-mh-kbd-row:last-child { border-bottom: none; }
   .ms-mh-key {
     display: inline-block;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.76rem;
+    font-size: 0.78rem;
     font-weight: 700;
-    padding: 0.18rem 0.5rem;
-    border-radius: 6px;
-    background: #ffffff;
+    padding: 0.16rem 0.48rem;
+    border-radius: 5px;
+    background: #f8fafc;
     border: 1px solid #cbd5e1;
-    box-shadow: 0 1px 0 #cbd5e1;
     color: #0f172a;
     white-space: nowrap;
   }
 </style>
 
 <div class="ms-mh">
-  <!-- 1. ILLUSTRATED WELCOME HERO -->
-  <div class="ms-mh-hero">
-    <img src="{{ '/assets/img/features/manual_hub_hero.jpg' | relative_url }}"
-         alt="{{ mh.hero.title | strip_html | escape }}"
-         class="ms-mh-hero-img"
-         loading="eager">
-    <div class="p-4 p-md-4">
-      <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-        <span class="ms-mh-pill" style="background: #eef2ff; color: #3730a3;">{{ mh.hero.badge }}</span>
-        <span class="ms-mh-pill" style="background: #fef3c7; color: #92400e;">v1.1.1</span>
-      </div>
-      <h1 class="h2 fw-bold text-dark mb-2" style="letter-spacing: -0.02em;">{{ mh.hero.title }}</h1>
-      <p class="text-secondary mb-3" style="line-height: 1.68;">{{ mh.hero.subtitle }}</p>
-      <div class="d-flex flex-wrap gap-2">
-        <a href="#manual-courses" class="btn btn-dark btn-sm rounded-pill px-3 py-2 fw-semibold">{{ mh.hero.btn_courses }}</a>
-        <a href="#manual-screenshots" class="btn btn-outline-dark btn-sm rounded-pill px-3 py-2 fw-semibold">{{ mh.hero.btn_shots }}</a>
-        <a href="#manual-shortcuts" class="btn btn-outline-primary btn-sm rounded-pill px-3 py-2 fw-semibold">{{ mh.hero.btn_keys }}</a>
-      </div>
-    </div>
+  <!-- 1. CLEAN EDITORIAL HERO (NO OUTER CARD BOX) -->
+  <div class="ms-mh-kicker">{{ mh.hero.badge }} · v1.1.1</div>
+  <h1 class="h2 fw-bold text-dark mb-2" style="letter-spacing: -0.02em;">{{ mh.hero.title }}</h1>
+  <p class="text-secondary mb-3" style="line-height: 1.72;">{{ mh.hero.subtitle }}</p>
+
+  <img src="{{ '/assets/img/features/manual_hub_hero.jpg' | relative_url }}"
+       alt="{{ mh.hero.title | strip_html | escape }}"
+       class="ms-mh-hero-img"
+       loading="eager">
+
+  <div class="ms-mh-jump-links">
+    <a href="#manual-courses">{{ mh.hero.btn_courses }}</a>
+    <a href="#manual-chapters">{{ mh.tracks.title }} ↓</a>
+    <a href="#manual-screenshots">{{ mh.hero.btn_shots }}</a>
+    <a href="#manual-shortcuts">{{ mh.hero.btn_keys }}</a>
   </div>
 
-  <!-- 2. QUICK-START LEARNING COURSES -->
-  <div id="manual-courses" class="mb-5" style="scroll-margin-top: 84px;">
-    <span class="ms-mh-pill mb-2" style="background: #dcfce7; color: #166534;">{{ mh.courses.eyebrow }}</span>
+  <!-- 2. QUICK-START LEARNING COURSES (CLEAN VERTICAL LIST) -->
+  <section id="manual-courses" class="ms-mh-sec">
+    <div class="ms-mh-kicker" style="color: #047857;">{{ mh.courses.eyebrow }}</div>
     <h2 class="h4 fw-bold text-dark mb-1">{{ mh.courses.title }}</h2>
     <p class="small text-secondary mb-3">{{ mh.courses.subtitle }}</p>
 
-    <div class="row g-3">
-      {% for c in mh.courses.items %}
-      <div class="col-md-6">
-        <div class="ms-mh-course" style="background: {{ c.bg }}; border-color: {{ c.border }};">
-          <div class="d-flex align-items-center gap-2 mb-1">
-            <span style="font-size: 1.25rem;">{{ c.icon }}</span>
-            <h3 class="h6 fw-bold text-dark mb-0">{{ c.title }}</h3>
-          </div>
-          <p class="small text-secondary mb-3">{{ c.desc }}</p>
-          <div class="d-flex flex-wrap gap-2 mt-auto">
-            {% for step in c.steps %}
-            <a href="{{ step.url | relative_url }}" class="ms-mh-chip-link">{{ step.label }} →</a>
-            {% endfor %}
-          </div>
-        </div>
-      </div>
-      {% endfor %}
-    </div>
-  </div>
-
-  <!-- 3. ILLUSTRATED 4-TRACK COMPLETE CHAPTER GUIDE -->
-  <div id="manual-chapters" class="mb-5" style="scroll-margin-top: 84px;">
-    <span class="ms-mh-pill mb-2" style="background: #e0e7ff; color: #3730a3;">{{ mh.tracks.eyebrow }}</span>
-    <h2 class="h4 fw-bold text-dark mb-1">{{ mh.tracks.title }}</h2>
-    <p class="small text-secondary mb-3">{{ mh.tracks.subtitle }}</p>
-
-    <div class="row g-4">
-      {% for tr in mh.tracks.items %}
-      <div class="col-md-6">
-        <div class="ms-mh-track">
-          <img src="{{ tr.image | relative_url }}"
-               alt="{{ tr.title | strip_html | escape }}"
-               class="ms-mh-track-thumb"
-               loading="lazy">
-          <div class="p-3 p-md-4 d-flex flex-column flex-grow-1">
-            <div class="mb-1">
-              <span class="ms-mh-pill" style="background: {{ tr.pill_bg }}; color: {{ tr.pill_fg }};">{{ tr.pill }}</span>
-            </div>
-            <h3 class="h5 fw-bold text-dark mb-1">{{ tr.title }}</h3>
-            <p class="small text-secondary mb-3">{{ tr.desc }}</p>
-            <div class="d-flex flex-column gap-1 mt-auto">
-              {% for ch in tr.chapters %}
-              <a href="{{ ch.url | relative_url }}" class="ms-mh-ch-link">
-                <div>
-                  <div class="fw-semibold small">{{ ch.title }}</div>
-                  <div class="text-secondary" style="font-size: 0.78rem;">{{ ch.desc }}</div>
-                </div>
-                <span class="small fw-bold text-primary flex-shrink-0">→</span>
-              </a>
-              {% endfor %}
-            </div>
-          </div>
-        </div>
-      </div>
-      {% endfor %}
-    </div>
-  </div>
-
-  <!-- 4. REAL APP SCREENSHOTS VISUAL WALKTHROUGH -->
-  <div id="manual-screenshots" class="mb-5" style="scroll-margin-top: 84px;">
-    <span class="ms-mh-pill mb-2" style="background: #ffe4e6; color: #be123c;">{{ mh.shots.eyebrow }}</span>
-    <h2 class="h4 fw-bold text-dark mb-1">{{ mh.shots.title }}</h2>
-    <p class="small text-secondary mb-3">{{ mh.shots.subtitle }}</p>
-
-    <div class="row g-3 g-md-4">
-      {% for s in mh.shots.items %}
-      <div class="col-md-6">
-        <div class="ms-mh-shot-card">
-          <img src="{{ '/assets/img/screenshots/' | append: site_lang | append: '/' | append: s.file | relative_url }}"
-               alt="{{ s.title | strip_html | escape }}"
-               class="ms-mh-shot-img"
-               loading="lazy">
-          <div class="p-3 d-flex flex-column flex-grow-1">
-            <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">{{ s.title }}</h3>
-              {% if s.shortcut %}<span class="ms-mh-key">{{ s.shortcut }}</span>{% endif %}
-            </div>
-            <p class="small text-secondary mb-2 flex-grow-1">{{ s.desc }}</p>
-            <a href="{{ s.url | relative_url }}" class="small fw-semibold text-decoration-none">{{ mh.shots.open_label }} →</a>
-          </div>
-        </div>
-      </div>
-      {% endfor %}
-    </div>
-  </div>
-
-  <!-- 5. VISUAL KEYBOARD SHORTCUT CHEAT-SHEET -->
-  <div id="manual-shortcuts" class="mb-4" style="scroll-margin-top: 84px;">
-    <div class="rounded-4 overflow-hidden border bg-white shadow-sm mb-3">
-      <div class="row g-0 align-items-center">
-        <div class="col-lg-5">
-          <img src="{{ '/assets/img/features/manual_shortcuts_hero.jpg' | relative_url }}"
-               alt="{{ mh.shortcuts.title | strip_html | escape }}"
-               class="w-100 h-100"
-               style="object-fit: cover; min-height: 200px; display: block;"
-               loading="lazy">
-        </div>
-        <div class="col-lg-7 p-4">
-          <span class="ms-mh-pill mb-2" style="background: #fef3c7; color: #92400e;">{{ mh.shortcuts.eyebrow }}</span>
-          <h2 class="h4 fw-bold text-dark mb-2">{{ mh.shortcuts.title }}</h2>
-          <p class="small text-secondary mb-3">{{ mh.shortcuts.subtitle }}</p>
-          <a href="{{ mh.shortcuts.full_url | relative_url }}" class="btn btn-dark btn-sm rounded-pill px-3 py-2 fw-semibold">{{ mh.shortcuts.full_label }} →</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="row g-3">
-      {% for grp in mh.shortcuts.groups %}
-      <div class="col-md-6">
-        <div class="ms-mh-kbd-card">
-          <div class="fw-bold text-dark small mb-2">{{ grp.title }}</div>
-          {% for row in grp.rows %}
-          <div class="ms-mh-kbd-row">
-            <span class="text-secondary">{{ row.action }}</span>
-            <span class="ms-mh-key">{{ row.keys }}</span>
-          </div>
+    {% for c in mh.courses.items %}
+    <div class="ms-mh-course-row">
+      {% if c.image %}
+      <img src="{{ c.image | relative_url }}"
+           alt="{{ c.title | strip_html | escape }}"
+           class="ms-mh-course-thumb"
+           loading="lazy">
+      {% endif %}
+      <div class="flex-grow-1">
+        <div class="ms-mh-kicker mb-1" style="font-size: 0.68rem;">COURSE 0{{ forloop.index }}</div>
+        <h3 class="h6 fw-bold text-dark mb-1">{{ c.title }}</h3>
+        <p class="small text-secondary mb-2">{{ c.desc }}</p>
+        <div class="d-flex flex-wrap gap-y-1">
+          {% for step in c.steps %}
+          <a href="{{ step.url | relative_url }}" class="ms-mh-inline-step">{{ step.label }} →</a>
           {% endfor %}
         </div>
       </div>
+    </div>
+    {% endfor %}
+  </section>
+
+  <!-- 3. ILLUSTRATED 4-TRACK COMPLETE CHAPTER GUIDE (SPACIOUS SINGLE-COLUMN) -->
+  <section id="manual-chapters" class="ms-mh-sec">
+    <div class="ms-mh-kicker">{{ mh.tracks.eyebrow }}</div>
+    <h2 class="h4 fw-bold text-dark mb-1">{{ mh.tracks.title }}</h2>
+    <p class="small text-secondary mb-2">{{ mh.tracks.subtitle }}</p>
+
+    {% for tr in mh.tracks.items %}
+    <div class="ms-mh-track-block">
+      <div class="ms-mh-kicker" style="color: {{ tr.pill_fg }};">{{ tr.pill }}</div>
+      <h3 class="h5 fw-bold text-dark mb-1">{{ tr.title }}</h3>
+      <p class="small text-secondary mb-2">{{ tr.desc }}</p>
+      <img src="{{ tr.image | relative_url }}"
+           alt="{{ tr.title | strip_html | escape }}"
+           class="ms-mh-track-img"
+           loading="lazy">
+      <ul class="ms-mh-ch-list">
+        {% for ch in tr.chapters %}
+        <li>
+          <a href="{{ ch.url | relative_url }}" class="ms-mh-ch-link">
+            <div>
+              <span class="fw-semibold" style="font-size: 0.92rem;">{{ ch.title }}</span>
+              <span class="small text-secondary ms-1">— {{ ch.desc }}</span>
+            </div>
+            <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </section>
+
+  <!-- 4. REAL APP SCREENSHOTS WALKTHROUGH (FULL-WIDTH READABLE FIGURES) -->
+  <section id="manual-screenshots" class="ms-mh-sec">
+    <div class="ms-mh-kicker" style="color: #be123c;">{{ mh.shots.eyebrow }}</div>
+    <h2 class="h4 fw-bold text-dark mb-1">{{ mh.shots.title }}</h2>
+    <p class="small text-secondary mb-4">{{ mh.shots.subtitle }}</p>
+
+    {% for s in mh.shots.items %}
+    <figure class="ms-mh-shot-figure">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <h3 class="h6 fw-bold text-dark mb-0">{{ forloop.index }}. {{ s.title }}</h3>
+        {% if s.shortcut %}<span class="ms-mh-key">{{ s.shortcut }}</span>{% endif %}
+      </div>
+      <img src="{{ '/assets/img/screenshots/' | append: site_lang | append: '/' | append: s.file | relative_url }}"
+           alt="{{ s.title | strip_html | escape }}"
+           class="ms-mh-shot-img"
+           loading="lazy">
+      <figcaption class="d-flex flex-wrap align-items-center justify-content-between gap-2 small text-secondary">
+        <span>{{ s.desc }}</span>
+        <a href="{{ s.url | relative_url }}" class="fw-semibold text-primary text-decoration-none text-nowrap">{{ mh.shots.open_label }} →</a>
+      </figcaption>
+    </figure>
+    {% endfor %}
+  </section>
+
+  <!-- 5. VISUAL KEYBOARD SHORTCUT CHEAT-SHEET (CLEAN EDITORIAL LIST) -->
+  <section id="manual-shortcuts" class="ms-mh-sec">
+    <div class="ms-mh-kicker" style="color: #b45309;">{{ mh.shortcuts.eyebrow }}</div>
+    <h2 class="h4 fw-bold text-dark mb-1">{{ mh.shortcuts.title }}</h2>
+    <p class="small text-secondary mb-3">{{ mh.shortcuts.subtitle }}</p>
+
+    <img src="{{ '/assets/img/features/manual_shortcuts_hero.jpg' | relative_url }}"
+         alt="{{ mh.shortcuts.title | strip_html | escape }}"
+         class="ms-mh-track-img mb-4"
+         loading="lazy">
+
+    {% for grp in mh.shortcuts.groups %}
+    <div class="ms-mh-kbd-group">
+      <h3 class="h6 fw-bold text-dark mb-2">{{ grp.title }}</h3>
+      {% for row in grp.rows %}
+      <div class="ms-mh-kbd-row">
+        <span class="text-secondary">{{ row.action }}</span>
+        <span class="ms-mh-key">{{ row.keys }}</span>
+      </div>
       {% endfor %}
     </div>
-  </div>
+    {% endfor %}
+
+    <div class="mt-4">
+      <a href="{{ mh.shortcuts.full_url | relative_url }}" class="fw-semibold text-primary text-decoration-none">{{ mh.shortcuts.full_label }} →</a>
+    </div>
+  </section>
 </div>

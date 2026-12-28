@@ -62,9 +62,9 @@
   </script>
 
   <!-- Begin Jekyll SEO tag v2.9.0 -->
-<title>2.3 Encadrés (:::callout) | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
+<title>2.3 Encadrés Callout (:::callout) | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
 <meta name="generator" content="Jekyll v4.4.1" />
-<meta property="og:title" content="2.3 Encadrés (:::callout)" />
+<meta property="og:title" content="2.3 Encadrés Callout (:::callout)" />
 <meta name="author" content="JinyDev" />
 <meta property="og:locale" content="en" />
 <meta name="description" content="Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android." />
@@ -76,9 +76,9 @@
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://mark.jiny.app/assets/img/marksketch_logo.png" />
-<meta name="twitter:title" content="2.3 Encadrés (:::callout)" />
+<meta name="twitter:title" content="2.3 Encadrés Callout (:::callout)" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"2.3 Encadrés (:::callout)","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/fr/syntax/extended/03-callouts.html"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"2.3 Encadrés Callout (:::callout)","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/fr/syntax/extended/03-callouts.html"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -722,6 +722,126 @@
 
 
 
+<style>
+  /* Clean Box-Free Editorial Typography for Manual & Syntax Subpages */
+  .bd-content {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    color: #1e293b;
+  }
+  .ms-doc-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4f46e5;
+  }
+  .ms-doc-ver {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+  }
+  .ms-doc-banner-img {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    max-height: 248px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #eef2f6;
+  }
+  .ms-doc-key {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.16rem 0.48rem;
+    border-radius: 5px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+  .bd-content > h1:first-of-type {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    margin-top: 0.25rem;
+    margin-bottom: 1.15rem;
+  }
+  .bd-content > h2 {
+    font-size: 1.32rem;
+    font-weight: 750;
+    color: #0f172a;
+    margin-top: 2.35rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid #eef2f6;
+    letter-spacing: -0.015em;
+  }
+  .bd-content > h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 1.65rem;
+    margin-bottom: 0.6rem;
+  }
+  .bd-content > p,
+  .bd-content > ul li,
+  .bd-content > ol li {
+    line-height: 1.74;
+    color: #334155;
+  }
+  .bd-content blockquote {
+    border-left: 3px solid #6366f1;
+    background: #f8fafc;
+    padding: 0.85rem 1.15rem;
+    margin: 1.35rem 0;
+    border-radius: 0 10px 10px 0;
+    color: #334155;
+    font-size: 0.93rem;
+  }
+  .bd-content blockquote p:last-child { margin-bottom: 0; }
+  .bd-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-size: 0.9rem;
+  }
+  .bd-content table th {
+    text-align: left;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f8fafc;
+    padding: 0.68rem 0.85rem;
+    border-bottom: 1.5px solid #cbd5e1;
+  }
+  .bd-content table td {
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid #eef2f6;
+    color: #334155;
+    vertical-align: top;
+  }
+  .bd-content hr {
+    border: 0;
+    border-top: 1px solid #eef2f6;
+    margin: 2rem 0;
+    opacity: 1;
+  }
+  .bd-content pre {
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+  }
+  .bd-content code:not(pre code) {
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 0.12rem 0.38rem;
+    border-radius: 5px;
+    font-size: 0.86em;
+  }
+</style>
+
 <div class="container bd-gutter mt-3 my-md-4 bd-layout">
   <aside class="bd-sidebar scrollBar">
     <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="bdSidebar"
@@ -753,6 +873,33 @@
 
 
 
+<style>
+  #bd-docs-nav .bd-links-btn {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    text-align: left;
+  }
+  #bd-docs-nav .bd-links-btn-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  #bd-docs-nav .bd-links-btn svg {
+    flex-shrink: 0;
+  }
+  #bd-docs-nav a.bd-links-link {
+    display: block !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+</style>
+
 <nav class="bd-links w-100" id="bd-docs-nav" aria-label="Docs navigation">
   <ul class="bd-links-nav list-unstyled mb-0 pb-3 pb-md-2 pe-lg-2">
     <li class="bd-links-group py-2">
@@ -764,6 +911,7 @@
         <li>
           
             <a href="/fr/syntax/"
+              title="Accueil Syntaxe"
               class="bd-links-link d-inline-block rounded ">
               Accueil Syntaxe
             </a>
@@ -777,8 +925,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-2"
-              aria-expanded="false">
-              ① Markdown standard
+              aria-expanded="false"
+              title="① Standard (GFM)">
+              <span class="bd-links-btn-label">① Standard (GFM)</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -790,36 +939,41 @@
                 
                 <li>
                   <a href="/fr/syntax/standard/"
+                    title="Aperçu Standard"
                     class="bd-links-link d-inline-block rounded ">
-                    Aperçu & Compatibilité
+                    Aperçu Standard
                   </a>
                 </li>
                 
                 <li>
                   <a href="/fr/syntax/standard/01-headings-emphasis.html"
+                    title="1.1 Titres et Styles"
                     class="bd-links-link d-inline-block rounded ">
-                    1.1 Titres, Paragraphes & Emphase
+                    1.1 Titres et Styles
                   </a>
                 </li>
                 
                 <li>
                   <a href="/fr/syntax/standard/02-lists-quotes.html"
+                    title="1.2 Listes &amp; Citations"
                     class="bd-links-link d-inline-block rounded ">
-                    1.2 Listes, Checklists & Citations
+                    1.2 Listes & Citations
                   </a>
                 </li>
                 
                 <li>
                   <a href="/fr/syntax/standard/03-links-images-tables.html"
+                    title="1.3 Liens &amp; Tableaux"
                     class="bd-links-link d-inline-block rounded ">
-                    1.3 Liens, Images & Tableaux
+                    1.3 Liens & Tableaux
                   </a>
                 </li>
                 
                 <li>
                   <a href="/fr/syntax/standard/04-code-html.html"
+                    title="1.4 Code &amp; HTML"
                     class="bd-links-link d-inline-block rounded ">
-                    1.4 Blocs de code & HTML brut
+                    1.4 Code & HTML
                   </a>
                 </li>
                 
@@ -835,8 +989,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-3"
-              aria-expanded="true">
-              ② Markdown2 étendu
+              aria-expanded="true"
+              title="② Markdown2">
+              <span class="bd-links-btn-label">② Markdown2</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -848,6 +1003,7 @@
                 
                 <li>
                   <a href="/fr/syntax/extended/"
+                    title="Aperçu Markdown2"
                     class="bd-links-link d-inline-block rounded ">
                     Aperçu Markdown2
                   </a>
@@ -855,50 +1011,57 @@
                 
                 <li>
                   <a href="/fr/syntax/extended/01-image-layout.html"
+                    title="2.1 Taille d&#39;image"
                     class="bd-links-link d-inline-block rounded ">
-                    2.1 Taille d'image, Alignement & Légendes
+                    2.1 Taille d'image
                   </a>
                 </li>
                 
                 <li>
                   <a href="/fr/syntax/extended/02-columns.html"
+                    title="2.2 Colonnes (:::)"
                     class="bd-links-link d-inline-block rounded ">
-                    2.2 Multi-colonnes (:::columns)
+                    2.2 Colonnes (:::)
                   </a>
                 </li>
                 
                 <li>
                   <a href="/fr/syntax/extended/03-callouts.html"
+                    title="2.3 Encadrés (Compat)"
                     class="bd-links-link d-inline-block rounded active">
-                    2.3 Encadrés (:::callout)
+                    2.3 Encadrés (Compat)
                   </a>
                 </li>
                 
                 <li>
                   <a href="/fr/syntax/extended/04-includes.html"
+                    title="2.4 Inclusions .md"
                     class="bd-links-link d-inline-block rounded ">
-                    2.4 Inclusion de documents
+                    2.4 Inclusions .md
                   </a>
                 </li>
                 
                 <li>
                   <a href="/fr/syntax/extended/05-highlight-math-yaml.html"
+                    title="2.5 Surlignage &amp; Math"
                     class="bd-links-link d-inline-block rounded ">
-                    2.5 Surlignage, Maths & Frontmatter
+                    2.5 Surlignage & Math
                   </a>
                 </li>
                 
                 <li>
                   <a href="/fr/syntax/extended/06-mermaid-youtube.html"
+                    title="2.6 Mermaid &amp; Médias"
                     class="bd-links-link d-inline-block rounded ">
-                    2.6 Mermaid & Médias ![]() unifiés
+                    2.6 Mermaid & Médias
                   </a>
                 </li>
                 
                 <li>
                   <a href="/fr/syntax/extended/07-charts-collapse.html"
+                    title="2.7 Graphiques &amp; Plier"
                     class="bd-links-link d-inline-block rounded ">
-                    2.7 8 Graphiques & Accordéon (:::collapse)
+                    2.7 Graphiques & Plier
                   </a>
                 </li>
                 
@@ -951,7 +1114,7 @@
       
         
         
-          <li class="breadcrumb-item active" aria-current="page">2.3 Encadrés (:::callout)</li>
+          <li class="breadcrumb-item active" aria-current="page">2.3 Encadrés Callout (:::callout)</li>
         
       
     
@@ -959,14 +1122,129 @@
 </nav>
 
     <div class="bd-content ps-lg-4">
-      <h1 id="23-encadrés-callout">2.3 Encadrés (<code class="language-plaintext highlighter-rouge">:::callout</code>)</h1>
+      
 
-<p>Types pris en charge : <code class="language-plaintext highlighter-rouge">info</code>, <code class="language-plaintext highlighter-rouge">tip</code>, <code class="language-plaintext highlighter-rouge">note</code>, <code class="language-plaintext highlighter-rouge">warning</code>, <code class="language-plaintext highlighter-rouge">danger</code>.</p>
 
-<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>:::tip Astuce
-Appuyez sur <span class="sb">`⌥⌘P`</span> pour lancer la présentation 16:9.
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+  
+
+  <div class="ms-doc-visual-banner mb-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+      <span class="ms-doc-kicker">MARKDOWN2 EXTENDED SYNTAX</span>
+      <span class="ms-doc-ver">MarkSketch v1.1.1</span>
+    </div>
+    <img src="/assets/img/features/syntax_extended_banner.jpg"
+         alt="2.3 Encadrés Callout (:::callout)"
+         class="ms-doc-banner-img"
+         loading="eager">
+  </div>
+
+
+      <h1 id="23-encadrés-callout-callout-rétrocompatibilité---couleur-recommandé-dès-v111">2.3 Encadrés Callout (<code class="language-plaintext highlighter-rouge">:::callout{...}</code>) <em>(rétrocompatibilité · <code class="language-plaintext highlighter-rouge">&gt; [!couleur]</code> recommandé dès <code class="language-plaintext highlighter-rouge">v1.1.1</code>)</em></h1>
+
+<blockquote>
+  <p><strong>Note de changement <code class="language-plaintext highlighter-rouge">v1.1.1</code></strong> : <code class="language-plaintext highlighter-rouge">:::callout</code> n’étant pas une syntaxe Markdown standard et faisant double emploi avec les citations, il a été <strong>retiré des boutons d’insertion de la barre d’outils et des menus</strong>. Pour tout nouveau document, nous recommandons les <strong><a href="/fr/syntax/standard/02-lists-quotes.html">1.2 Citations <code class="language-plaintext highlighter-rouge">&gt;</code> multicolores (<code class="language-plaintext highlighter-rouge">&gt; [!primary]</code> à <code class="language-plaintext highlighter-rouge">&gt; [!note]</code>)</a></strong>, compatibles avec GitHub et Obsidian. Les documents existants contenant <code class="language-plaintext highlighter-rouge">:::callout</code> continuent bien entendu de s’afficher normalement pour une rétrocompatibilité totale.</p>
+</blockquote>
+
+<p>Cette syntaxe étendue MarkSketch permet de mettre en valeur conseils de cours, informations clés, mises en garde et alertes critiques dans un <strong>encadré coloré avec titre</strong>.</p>
+
+<hr />
+
+<h2 id="1-structure-de-base-raccourcis--5-types-pris-en-charge">1. Structure de base, raccourcis &amp; 5 types pris en charge</h2>
+
+<p>En plus de la syntaxe complète <code class="language-plaintext highlighter-rouge">:::callout{type title="Titre"}</code>, vous pouvez utiliser la <strong>syntaxe abrégée sans accolades (<code class="language-plaintext highlighter-rouge">:::tip Titre</code>, <code class="language-plaintext highlighter-rouge">:::warning Attention</code>, <code class="language-plaintext highlighter-rouge">:::caution</code>, <code class="language-plaintext highlighter-rouge">:::info</code>, <code class="language-plaintext highlighter-rouge">:::note</code>)</strong>.</p>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>:::callout{type title="Titre personnalisé"}
+Rédigez le contenu mis en avant (listes, code et liens Markdown pris en charge).
+:::
+
+<span class="c">&lt;!-- Syntaxe abrégée (macOS) --&gt;</span>
+:::tip Astuce de rédaction rapide
+Écrivez directement <span class="sb">`:::tip`</span>, <span class="sb">`:::warning`</span>, <span class="sb">`:::caution`</span>, <span class="sb">`:::info`</span> ou <span class="sb">`:::note`</span> sans accolades.
 :::
 </code></pre></div></div>
+
+<h3 id="les-5-types-de-callout">Les 5 types de callout</h3>
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">note</code> (titre par défaut : Remarque)</strong> — précisions et contexte → export GitHub <code class="language-plaintext highlighter-rouge">&gt; [!NOTE]</code></li>
+  <li><strong><code class="language-plaintext highlighter-rouge">info</code> (titre par défaut : Information)</strong> — guide et points importants → export GitHub <code class="language-plaintext highlighter-rouge">&gt; [!NOTE]</code> <em>(macOS · iPad/iPhone · Windows)</em></li>
+  <li><strong><code class="language-plaintext highlighter-rouge">tip</code> (titre par défaut : Astuce)</strong> — bonnes pratiques et raccourcis → export GitHub <code class="language-plaintext highlighter-rouge">&gt; [!TIP]</code></li>
+  <li><strong><code class="language-plaintext highlighter-rouge">warning</code> (titre par défaut : Attention)</strong> — pièges fréquents et précautions → export GitHub <code class="language-plaintext highlighter-rouge">&gt; [!WARNING]</code></li>
+  <li>
+    <p><strong><code class="language-plaintext highlighter-rouge">danger</code> (titre par défaut : Alerte)</strong> — perte de données, sécurité → export GitHub <code class="language-plaintext highlighter-rouge">&gt; [!CAUTION]</code> <em>(Android accepte également les alias <code class="language-plaintext highlighter-rouge">important</code> et <code class="language-plaintext highlighter-rouge">caution</code>)</em></p>
+  </li>
+  <li>Si <code class="language-plaintext highlighter-rouge">title="..."</code> est omis, le titre par défaut localisé s’affiche automatiquement.</li>
+  <li><strong>Compatibilité 4 plateformes</strong> : <code class="language-plaintext highlighter-rouge">note</code>, <code class="language-plaintext highlighter-rouge">tip</code>, <code class="language-plaintext highlighter-rouge">warning</code> et <code class="language-plaintext highlighter-rouge">danger</code> s’affichent de façon homogène sur <strong>macOS, Windows, iPad/iPhone et Android</strong>, et l’export compatible GitHub convertit automatiquement chaque encadré en alerte GitHub officielle.</li>
+</ul>
+
+<hr />
+
+<h2 id="2-exemples-pratiques">2. Exemples pratiques</h2>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>:::callout{tip title="Astuce pratique"}
+Cliquez sur les icônes de la barre de mise en forme supérieure pour insérer instantanément des colonnes ou des tableaux à la position du curseur.
+:::
+
+:::callout{warning title="Édition dans un outil externe"}
+Si vous modifiez le fichier dans VS Code ou un autre éditeur, utilisez le bouton <span class="gs">**Recharger (`⇧⌘R`)**</span> à côté du nom de fichier pour afficher la dernière version.
+:::
+
+:::callout{danger title="Sécurité"}
+Ne saisissez jamais de clé API ou de Personal Access Token (PAT) directement dans le texte Markdown : utilisez toujours le coffre chiffré dans <span class="gs">**Paramètres (`⌘,`)**</span>.
+:::
+</code></pre></div></div>
+
+<p><strong>Rendu dans MarkSketch :</strong></p>
+<div class="p-3 rounded-3 my-3" style="background: #f0fdf4; border-left: 4px solid #16a34a;">
+  <div class="fw-bold small mb-1" style="color: #15803d;">Astuce pratique</div>
+  <div class="small text-dark">Cliquez sur les icônes de la barre de mise en forme supérieure pour insérer instantanément des colonnes ou des tableaux à la position du curseur.</div>
+</div>
+
+<div class="p-3 rounded-3 my-3" style="background: #fffbeb; border-left: 4px solid #d97706;">
+  <div class="fw-bold small mb-1" style="color: #b45309;">Édition dans un outil externe</div>
+  <div class="small text-dark">Si vous modifiez le fichier dans VS Code ou un autre éditeur, utilisez le bouton <strong>Recharger (<code>⇧⌘R</code>)</strong> à côté du nom de fichier pour afficher la dernière version.</div>
+</div>
+
+<div class="p-3 rounded-3 my-3" style="background: #fef2f2; border-left: 4px solid #dc2626;">
+  <div class="fw-bold small mb-1" style="color: #b91c1c;">Sécurité</div>
+  <div class="small text-dark">Ne saisissez jamais de clé API ou de Personal Access Token (PAT) directement dans le texte Markdown : utilisez toujours le coffre chiffré dans <strong>Paramètres (<code>⌘,</code>)</strong>.</div>
+</div>
+
+<hr />
+
+<h2 id="3-édition-en-aperçu--partage-externe">3. Édition en Aperçu &amp; partage externe</h2>
+
+<ul>
+  <li><strong>Édition directe</strong> : cliquez dans un encadré en mode Aperçu pour en modifier immédiatement le texte.</li>
+  <li><strong>Export compatible GitHub</strong> : <strong>Fichier → Exporter → Markdown compatible GitHub (<code class="language-plaintext highlighter-rouge">.md</code>)</strong> convertit automatiquement les blocs en alertes GitHub (<code class="language-plaintext highlighter-rouge">&gt; [!TIP]</code>, <code class="language-plaintext highlighter-rouge">&gt; [!WARNING]</code>, <code class="language-plaintext highlighter-rouge">&gt; [!CAUTION]</code>).</li>
+  <li><strong>Citations <code class="language-plaintext highlighter-rouge">&gt;</code> multicolores légères (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</strong> : pour combiner à la suite les 8 couleurs (<code class="language-plaintext highlighter-rouge">primary</code>, <code class="language-plaintext highlighter-rouge">secondary</code>, <code class="language-plaintext highlighter-rouge">info</code>, <code class="language-plaintext highlighter-rouge">success</code>, <code class="language-plaintext highlighter-rouge">warning</code>, <code class="language-plaintext highlighter-rouge">danger</code>, <code class="language-plaintext highlighter-rouge">tip</code>, <code class="language-plaintext highlighter-rouge">note</code>) avec la syntaxe standard <code class="language-plaintext highlighter-rouge">&gt;</code>, consultez <a href="/fr/syntax/standard/02-lists-quotes.html">1.2 Citations <code class="language-plaintext highlighter-rouge">&gt;</code> multicolores</a>.</li>
+</ul>
+
+<hr />
+
+<table>
+  <tbody>
+    <tr>
+      <td><a href="/fr/syntax/extended/02-columns.html">← Précédent : 2.2 Mise en page multi-colonnes</a></td>
+      <td><a href="/fr/syntax/extended/index.html">Vue d’ensemble Markdown2</a></td>
+      <td><a href="/fr/syntax/extended/04-includes.html">Suivant : 2.4 Documents modulaires &amp; inclusion en ligne →</a></td>
+    </tr>
+  </tbody>
+</table>
 
     </div>
 

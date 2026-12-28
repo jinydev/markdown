@@ -62,9 +62,9 @@
   </script>
 
   <!-- Begin Jekyll SEO tag v2.9.0 -->
-<title>2.1 Bildgröße, Ausrichtung &amp; Bildunterschrift | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
+<title>2.1 Bildgröße, Ausrichtung, Seitenverhältnis &amp; Bildunterschriften | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
 <meta name="generator" content="Jekyll v4.4.1" />
-<meta property="og:title" content="2.1 Bildgröße, Ausrichtung &amp; Bildunterschrift" />
+<meta property="og:title" content="2.1 Bildgröße, Ausrichtung, Seitenverhältnis &amp; Bildunterschriften" />
 <meta name="author" content="JinyDev" />
 <meta property="og:locale" content="en" />
 <meta name="description" content="Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android." />
@@ -76,9 +76,9 @@
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://mark.jiny.app/assets/img/marksketch_logo.png" />
-<meta name="twitter:title" content="2.1 Bildgröße, Ausrichtung &amp; Bildunterschrift" />
+<meta name="twitter:title" content="2.1 Bildgröße, Ausrichtung, Seitenverhältnis &amp; Bildunterschriften" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"2.1 Bildgröße, Ausrichtung &amp; Bildunterschrift","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/de/syntax/extended/01-image-layout.html"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"2.1 Bildgröße, Ausrichtung, Seitenverhältnis &amp; Bildunterschriften","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/de/syntax/extended/01-image-layout.html"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -722,6 +722,126 @@
 
 
 
+<style>
+  /* Clean Box-Free Editorial Typography for Manual & Syntax Subpages */
+  .bd-content {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    color: #1e293b;
+  }
+  .ms-doc-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4f46e5;
+  }
+  .ms-doc-ver {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+  }
+  .ms-doc-banner-img {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    max-height: 248px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #eef2f6;
+  }
+  .ms-doc-key {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.16rem 0.48rem;
+    border-radius: 5px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+  .bd-content > h1:first-of-type {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    margin-top: 0.25rem;
+    margin-bottom: 1.15rem;
+  }
+  .bd-content > h2 {
+    font-size: 1.32rem;
+    font-weight: 750;
+    color: #0f172a;
+    margin-top: 2.35rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid #eef2f6;
+    letter-spacing: -0.015em;
+  }
+  .bd-content > h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 1.65rem;
+    margin-bottom: 0.6rem;
+  }
+  .bd-content > p,
+  .bd-content > ul li,
+  .bd-content > ol li {
+    line-height: 1.74;
+    color: #334155;
+  }
+  .bd-content blockquote {
+    border-left: 3px solid #6366f1;
+    background: #f8fafc;
+    padding: 0.85rem 1.15rem;
+    margin: 1.35rem 0;
+    border-radius: 0 10px 10px 0;
+    color: #334155;
+    font-size: 0.93rem;
+  }
+  .bd-content blockquote p:last-child { margin-bottom: 0; }
+  .bd-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-size: 0.9rem;
+  }
+  .bd-content table th {
+    text-align: left;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f8fafc;
+    padding: 0.68rem 0.85rem;
+    border-bottom: 1.5px solid #cbd5e1;
+  }
+  .bd-content table td {
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid #eef2f6;
+    color: #334155;
+    vertical-align: top;
+  }
+  .bd-content hr {
+    border: 0;
+    border-top: 1px solid #eef2f6;
+    margin: 2rem 0;
+    opacity: 1;
+  }
+  .bd-content pre {
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+  }
+  .bd-content code:not(pre code) {
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 0.12rem 0.38rem;
+    border-radius: 5px;
+    font-size: 0.86em;
+  }
+</style>
+
 <div class="container bd-gutter mt-3 my-md-4 bd-layout">
   <aside class="bd-sidebar scrollBar">
     <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="bdSidebar"
@@ -753,6 +873,33 @@
 
 
 
+<style>
+  #bd-docs-nav .bd-links-btn {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    text-align: left;
+  }
+  #bd-docs-nav .bd-links-btn-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  #bd-docs-nav .bd-links-btn svg {
+    flex-shrink: 0;
+  }
+  #bd-docs-nav a.bd-links-link {
+    display: block !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+</style>
+
 <nav class="bd-links w-100" id="bd-docs-nav" aria-label="Docs navigation">
   <ul class="bd-links-nav list-unstyled mb-0 pb-3 pb-md-2 pe-lg-2">
     <li class="bd-links-group py-2">
@@ -764,8 +911,9 @@
         <li>
           
             <a href="/de/syntax/"
+              title="Syntax-Start"
               class="bd-links-link d-inline-block rounded ">
-              Syntax-Startseite
+              Syntax-Start
             </a>
           
         </li>
@@ -777,8 +925,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-2"
-              aria-expanded="false">
-              ① Standard-Markdown
+              aria-expanded="false"
+              title="① Standard (GFM)">
+              <span class="bd-links-btn-label">① Standard (GFM)</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -790,36 +939,41 @@
                 
                 <li>
                   <a href="/de/syntax/standard/"
+                    title="Übersicht"
                     class="bd-links-link d-inline-block rounded ">
-                    Überblick & Kompatibilität
+                    Übersicht
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/syntax/standard/01-headings-emphasis.html"
+                    title="1.1 Titel &amp; Text"
                     class="bd-links-link d-inline-block rounded ">
-                    1.1 Überschriften, Absätze & Formatierung
+                    1.1 Titel & Text
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/syntax/standard/02-lists-quotes.html"
+                    title="1.2 Listen &amp; Zitate"
                     class="bd-links-link d-inline-block rounded ">
-                    1.2 Listen, Checklisten & Zitate
+                    1.2 Listen & Zitate
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/syntax/standard/03-links-images-tables.html"
+                    title="1.3 Links &amp; Tabellen"
                     class="bd-links-link d-inline-block rounded ">
-                    1.3 Links, Bilder & Tabellen
+                    1.3 Links & Tabellen
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/syntax/standard/04-code-html.html"
+                    title="1.4 Code &amp; HTML"
                     class="bd-links-link d-inline-block rounded ">
-                    1.4 Codeblöcke & Raw-HTML
+                    1.4 Code & HTML
                   </a>
                 </li>
                 
@@ -835,8 +989,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-3"
-              aria-expanded="true">
-              ② Erweitertes Markdown2
+              aria-expanded="true"
+              title="② Markdown2">
+              <span class="bd-links-btn-label">② Markdown2</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -848,57 +1003,65 @@
                 
                 <li>
                   <a href="/de/syntax/extended/"
+                    title="Markdown2-Übersicht"
                     class="bd-links-link d-inline-block rounded ">
-                    Markdown2-Überblick
+                    Markdown2-Übersicht
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/syntax/extended/01-image-layout.html"
+                    title="2.1 Bild-Layout"
                     class="bd-links-link d-inline-block rounded active">
-                    2.1 Bildgröße, Ausrichtung & Bildunterschrift
+                    2.1 Bild-Layout
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/syntax/extended/02-columns.html"
+                    title="2.2 Spalten (:::)"
                     class="bd-links-link d-inline-block rounded ">
-                    2.2 Mehrspaltige Layouts (:::columns)
+                    2.2 Spalten (:::)
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/syntax/extended/03-callouts.html"
+                    title="2.3 Callouts (Alt)"
                     class="bd-links-link d-inline-block rounded ">
-                    2.3 Callout-Boxen (:::callout)
+                    2.3 Callouts (Alt)
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/syntax/extended/04-includes.html"
+                    title="2.4 Includes"
                     class="bd-links-link d-inline-block rounded ">
-                    2.4 Dokument-Includes & Zusammenführung
+                    2.4 Includes
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/syntax/extended/05-highlight-math-yaml.html"
+                    title="2.5 Marker &amp; Mathe"
                     class="bd-links-link d-inline-block rounded ">
-                    2.5 Markierung, Mathe & Frontmatter
+                    2.5 Marker & Mathe
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/syntax/extended/06-mermaid-youtube.html"
+                    title="2.6 Mermaid &amp; Medien"
                     class="bd-links-link d-inline-block rounded ">
-                    2.6 Mermaid & Einheitliche ![]()-Medien
+                    2.6 Mermaid & Medien
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/syntax/extended/07-charts-collapse.html"
+                    title="2.7 Charts &amp; Collapse"
                     class="bd-links-link d-inline-block rounded ">
-                    2.7 8 Diagramme & Akkordeon (:::collapse)
+                    2.7 Charts & Collapse
                   </a>
                 </li>
                 
@@ -951,7 +1114,7 @@
       
         
         
-          <li class="breadcrumb-item active" aria-current="page">2.1 Bildgröße, Ausrichtung & Bildunterschrift</li>
+          <li class="breadcrumb-item active" aria-current="page">2.1 Bildgröße, Ausrichtung, Seitenverhältnis & Bildunterschriften</li>
         
       
     
@@ -959,10 +1122,133 @@
 </nav>
 
     <div class="bd-content ps-lg-4">
-      <h1 id="21-bildgröße-ausrichtung--bildunterschrift">2.1 Bildgröße, Ausrichtung &amp; Bildunterschrift</h1>
+      
 
-<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">![</span><span class="nv">Übersicht</span><span class="p">](</span><span class="sx">./diagram.png</span><span class="p">)</span>{width=75% align=center caption="Abb. 1: Lokale Synchronisation"}
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+  
+
+  <div class="ms-doc-visual-banner mb-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+      <span class="ms-doc-kicker">MARKDOWN2 EXTENDED SYNTAX</span>
+      <span class="ms-doc-ver">MarkSketch v1.1.1</span>
+    </div>
+    <img src="/assets/img/features/syntax_extended_banner.jpg"
+         alt="2.1 Bildgröße, Ausrichtung, Seitenverhältnis &amp; Bildunterschriften"
+         class="ms-doc-banner-img"
+         loading="eager">
+  </div>
+
+
+      <h1 id="21-bildgröße-ausrichtung-seitenverhältnis--bildunterschriften-alturl">2.1 Bildgröße, Ausrichtung, Seitenverhältnis &amp; Bildunterschriften (<code class="language-plaintext highlighter-rouge">![alt](url){...}</code>)</h1>
+
+<p>Im Standard-Markdown lassen sich weder Bildbreite noch Ausrichtung oder Bildunterschriften festlegen. MarkSketch ergänzt die vertraute Bildsyntax einfach um einen <strong><code class="language-plaintext highlighter-rouge">{...}</code>-Attributblock</strong> direkt danach — und bietet zusätzlich <strong>Drag-Resize und eine schwebende Werkzeugleiste in der Vorschau</strong>.</p>
+
+<hr />
+
+<blockquote>
+  <p><strong>Plattformübergreifende Kernattribute</strong>: <code class="language-plaintext highlighter-rouge">w=&lt;N%|Npx&gt;</code>, <code class="language-plaintext highlighter-rouge">center</code>, <code class="language-plaintext highlighter-rouge">right</code>, <code class="language-plaintext highlighter-rouge">shadow</code> und <code class="language-plaintext highlighter-rouge">caption="..."</code> werden auf <strong>allen 4 Plattformen (macOS · Windows · iPad/iPhone · Android)</strong> gerendert. <code class="language-plaintext highlighter-rouge">ratio=</code>, <code class="language-plaintext highlighter-rouge">fit=</code>, <code class="language-plaintext highlighter-rouge">float=</code>, Obsidian <code class="language-plaintext highlighter-rouge">|WxH</code> sowie das Drag-Resize in Abschnitt 3 sind Erweiterungen der <strong>macOS-Engine (MarkSketch Engine)</strong> <em>(abgerundete Ecken: macOS/iPadOS/Android <code class="language-plaintext highlighter-rouge">round</code>/<code class="language-plaintext highlighter-rouge">radius=</code>, Windows <code class="language-plaintext highlighter-rouge">rounded</code>)</em>.</p>
+</blockquote>
+
+<h2 id="1-alle-unterstützten-attribute">1. Alle unterstützten Attribute</h2>
+
+<h3 id="größe--ausrichtung-alle-4-plattformen">Größe &amp; Ausrichtung (alle 4 Plattformen)</h3>
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">width=&lt;Wert&gt;</code> / <code class="language-plaintext highlighter-rouge">w=&lt;Wert&gt;</code></strong>: Legt die Breite fest (<code class="language-plaintext highlighter-rouge">w=60%</code>, <code class="language-plaintext highlighter-rouge">w=480</code>, <code class="language-plaintext highlighter-rouge">w=480px</code>). Ohne Höhenangabe bleibt das Seitenverhältnis automatisch erhalten.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">align=&lt;Richtung&gt;</code> / <code class="language-plaintext highlighter-rouge">left</code>, <code class="language-plaintext highlighter-rouge">center</code>, <code class="language-plaintext highlighter-rouge">right</code></strong>: Horizontale Ausrichtung von Blockbildern (Standard: <code class="language-plaintext highlighter-rouge">left</code>).</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">caption="..."</code></strong>: Zeigt unterhalb des Bildes eine semantische <code class="language-plaintext highlighter-rouge">&lt;figcaption&gt;</code>-Bildunterschrift an (z. B. <code class="language-plaintext highlighter-rouge">caption="Abb. 1: Systemarchitektur"</code>).</li>
+</ul>
+
+<h3 id="visuelle-gestaltung">Visuelle Gestaltung</h3>
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">shadow</code></strong>: Verleiht dem Bild einen dezenten Schatten (alle Plattformen).</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">border</code></strong>: Fügt einen feinen 1px-Rahmen hinzu — ideal für Screenshots mit weißem Hintergrund (macOS · iPad/iPhone · Android).</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">radius=&lt;px&gt;</code> / <code class="language-plaintext highlighter-rouge">round</code> / <code class="language-plaintext highlighter-rouge">rounded</code></strong>: Abgerundete Ecken (<code class="language-plaintext highlighter-rouge">round</code>/<code class="language-plaintext highlighter-rouge">radius=</code> auf macOS, iPadOS, Android; <code class="language-plaintext highlighter-rouge">rounded</code> auf Windows).</li>
+</ul>
+
+<h3 id="erweiterte-proportionen--umfluss-macos--ipadiphone">Erweiterte Proportionen &amp; Umfluss (macOS · iPad/iPhone)</h3>
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">height=&lt;Wert&gt;</code> / <code class="language-plaintext highlighter-rouge">h=&lt;Wert&gt;</code></strong>: Legt die Höhe fest (<code class="language-plaintext highlighter-rouge">h=300</code>, <code class="language-plaintext highlighter-rouge">h=300px</code>, <code class="language-plaintext highlighter-rouge">h=50vh</code>).</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">ratio=&lt;Verhältnis&gt;</code> / <code class="language-plaintext highlighter-rouge">aspect=&lt;Verhältnis&gt;</code></strong>: Erzwingt ein CSS-Seitenverhältnis (<code class="language-plaintext highlighter-rouge">16:9</code>, <code class="language-plaintext highlighter-rouge">4:3</code>, <code class="language-plaintext highlighter-rouge">1:1</code>, <code class="language-plaintext highlighter-rouge">3:2</code>, <code class="language-plaintext highlighter-rouge">21:9</code>, <code class="language-plaintext highlighter-rouge">auto</code>, <code class="language-plaintext highlighter-rouge">free</code>).</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">fit=&lt;Modus&gt;</code></strong>: Füllverhalten bei festem Seitenverhältnis (<code class="language-plaintext highlighter-rouge">contain</code> Standard, <code class="language-plaintext highlighter-rouge">cover</code>, <code class="language-plaintext highlighter-rouge">fill</code>).</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">float=&lt;Richtung&gt;</code></strong>: Lässt Fließtext seitlich am Bild vorbeilaufen (<code class="language-plaintext highlighter-rouge">float=left</code>, <code class="language-plaintext highlighter-rouge">float=right</code>).</li>
+</ul>
+
+<hr />
+
+<h2 id="2-praxisbeispiele">2. Praxisbeispiele</h2>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">&lt;!-- 1. 60 % Breite + zentriert + Schatten --&gt;</span>
+<span class="p">![</span><span class="nv">Architektur</span><span class="p">](</span><span class="sx">./img/arch.png</span><span class="p">)</span>{w=60% center shadow}
+
+<span class="c">&lt;!-- 2. 16:9-Zuschnitt + runde Ecken + Rahmen + Bildunterschrift --&gt;</span>
+<span class="p">![</span><span class="nv">Vorlesungs-Cover</span><span class="p">](</span><span class="sx">./img/cover.jpg</span><span class="p">)</span>{w=80% center ratio=16:9 fit=cover border radius=12 caption="Abb. 1: MarkSketch-Oberfläche"}
+
+<span class="c">&lt;!-- 3. Zwei Bilder nebeneinander in einer Zeile (ideal für Vorher/Nachher-Vergleiche) --&gt;</span>
+<span class="p">![</span><span class="nv">Vorher</span><span class="p">](</span><span class="sx">./img/before.png</span><span class="p">)</span>{w=48% border} !<span class="p">[</span><span class="nv">Nachher</span><span class="p">](</span><span class="sx">./img/after.png</span><span class="p">)</span>{w=48% border}
+
+<span class="c">&lt;!-- 4. Kleines Inline-Symbol mitten im Satz --&gt;</span>
+Klicken Sie auf das Speichern-Symbol !<span class="p">[</span><span class="nv">Symbol</span><span class="p">](</span><span class="sx">./img/save.png</span><span class="p">)</span>{h=18} in der Leiste.
+
+<span class="c">&lt;!-- 5. Obsidian-Pipe-Größenangabe (Lesekompatibilität) --&gt;</span>
+<span class="p">![</span><span class="nv">Screenshot|480x320</span><span class="p">](</span><span class="sx">./img/shot.png</span><span class="p">)</span>
 </code></pre></div></div>
+
+<hr />
+
+<h2 id="3-direkt-per-maus-in-der-vorschau-bearbeiten-macos-wysiwyg">3. Direkt per Maus in der Vorschau bearbeiten (macOS WYSIWYG)</h2>
+
+<p>Sie müssen die Attributsyntax nicht auswendig lernen. <strong>Per Zwischenablage, Dateiauswahl oder Drag-and-Drop eingefügte Bilder werden sofort als <code class="language-plaintext highlighter-rouge">figure</code>-Block angelegt</strong>, sodass Sie Ausrichtung, Größe und Bildunterschrift per Mausklick steuern können:</p>
+
+<ul>
+  <li><strong>Anfasser unten rechts</strong>: Ziehen Sie das Bild live auf die gewünschte Größe (<code class="language-plaintext highlighter-rouge">Shift</code> beim Ziehen erlaubt freie Proportionen).</li>
+  <li><strong>Randbewusste Mini-Werkzeugleiste</strong>: Positioniert sich automatisch mit sauberem 10px-Abstand außerhalb von Seitenleiste und Scrollbalken:
+    <ul>
+      <li><strong>Ausrichtung</strong>: <code class="language-plaintext highlighter-rouge">[Links]</code> <code class="language-plaintext highlighter-rouge">[Mitte]</code> <code class="language-plaintext highlighter-rouge">[Rechts]</code></li>
+      <li><strong>Breiten-Presets</strong>: <code class="language-plaintext highlighter-rouge">[25%]</code> <code class="language-plaintext highlighter-rouge">[50%]</code> <code class="language-plaintext highlighter-rouge">[75%]</code> <code class="language-plaintext highlighter-rouge">[100%]</code> <code class="language-plaintext highlighter-rouge">[Original]</code></li>
+      <li><strong>Seitenverhältnis &amp; Füllung</strong>: <code class="language-plaintext highlighter-rouge">[Original]</code> <code class="language-plaintext highlighter-rouge">[16:9]</code> <code class="language-plaintext highlighter-rouge">[4:3]</code> <code class="language-plaintext highlighter-rouge">[1:1]</code> + <code class="language-plaintext highlighter-rouge">[Einpassen / Ausfüllen]</code></li>
+      <li><strong>Stil</strong>: <code class="language-plaintext highlighter-rouge">[Rahmen]</code> <code class="language-plaintext highlighter-rouge">[Schatten]</code> <code class="language-plaintext highlighter-rouge">[Rund]</code> <code class="language-plaintext highlighter-rouge">[Bildunterschrift]</code></li>
+    </ul>
+  </li>
+  <li><strong>Automatische Bereinigung</strong>: Werden alle Optionen auf den Standard zurückgesetzt, entfernt MarkSketch den <code class="language-plaintext highlighter-rouge">{...}</code>-Block automatisch wieder, sodass reines Standard-Markdown zurückbleibt.</li>
+  <li><strong>Rückgängig-Integration</strong>: Jede Größen- oder Stiländerung lässt sich über <code class="language-plaintext highlighter-rouge">⌘Z</code> / <code class="language-plaintext highlighter-rouge">⇧⌘Z</code> sofort rückgängig machen.</li>
+</ul>
+
+<hr />
+
+<h2 id="4-schutz-vor-verwechslungen--sicherheit">4. Schutz vor Verwechslungen &amp; Sicherheit</h2>
+
+<ul>
+  <li><strong>Keine Kollision mit normalem Text in geschweiften Klammern</strong>: Stehen hinter einem Bild normale Textklammern wie <code class="language-plaintext highlighter-rouge">![Bild](./a.png) {normaler Erläuterungstext}</code>, werden sie nicht als Attribute fehlinterpretiert, sondern unverändert beibehalten.</li>
+  <li><strong>Schutz vor CSS-Injection</strong>: Alle Längen-, Verhältnis- und Ausrichtungswerte werden über strenge Whitelists validiert.</li>
+  <li><strong>GitHub-kompatibler Export</strong>: Über <strong>Datei → Exportieren → GitHub-kompatibles Standard-Markdown (<code class="language-plaintext highlighter-rouge">.md</code>)</strong> erfolgt automatisch die Umwandlung in standardkonformes <code class="language-plaintext highlighter-rouge">&lt;p align="center"&gt;&lt;img ...&gt;&lt;/p&gt;</code>.</li>
+</ul>
+
+<hr />
+
+<table>
+  <tbody>
+    <tr>
+      <td><a href="/de/syntax/extended/">← Übersicht Erweitertes Markdown2</a></td>
+      <td><a href="/de/syntax/">Syntax-Startseite</a></td>
+      <td><a href="/de/syntax/extended/02-columns.html">Weiter: 2.2 Mehrspalten-Layout (<code class="language-plaintext highlighter-rouge">:::columns</code>) →</a></td>
+    </tr>
+  </tbody>
+</table>
 
     </div>
 

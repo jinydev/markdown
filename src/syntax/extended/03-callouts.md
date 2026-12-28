@@ -1,24 +1,85 @@
 ---
 layout: docs
 title: "2.3 Callout Boxes (:::callout)"
+section: Syntax Guide
+version: MarkSketch v1.1.1
 ---
 
-# 2.3 Callout Boxes (`:::callout`) *(Legacy Compatibility — Use Multi-Color `> [!color]` in `v1.1.1+`)*
+# 2.3 Callout Boxes (`:::callout{...}`) *(Legacy Compatibility — Prefer Multi-Color `> [!color]` in `v1.1.1+`)*
 
-> **Note (`v1.1.1`)**: Because `:::callout` is non-standard and overlaps with blockquotes, its toolbar/menu insertion buttons have been removed in `v1.1.1`. For new documents, use standard **[1.2 Multi-Color `>` Blockquotes (`> [!primary]` – `> [!note]`)](../standard/02-lists-quotes.html)**. Existing documents containing `:::callout` continue to render cleanly for backwards compatibility.
+> **Change Notice (`v1.1.1`)**: Because `:::callout` is non-standard Markdown and overlaps with blockquotes, its formatting toolbar and menu insertion items were removed in `v1.1.1`. For new documents, use standard GitHub/Obsidian-friendly **[1.2 Multi-Color `>` Blockquotes (`> [!primary]` – `> [!note]`)]({{ '/syntax/standard/02-lists-quotes.html' | relative_url }})**. Existing documents using `:::callout` continue to render cleanly for full backward compatibility.
 
-Highlight tips, warnings, definitions, and key summaries with 5 color-coded semantic callouts:
+Use semantic color-coded callout containers to spotlight lecture tips, important reminders, warnings, and critical notices.
+
+---
+
+## 1. Basic Syntax, Shorthand Forms & 5 Callout Types
+
+Both standard `:::callout{type title="Title"}` and brace-free shorthand (`:::tip Title`, `:::warning Caution`, `:::caution`, `:::info`, `:::note`) are supported:
 
 ```markdown
-:::tip Pro Tip
-Press `⌥⌘P` to transform this document into a 16:9 slide presentation immediately.
+:::callout{type title="Custom Title"}
+Write emphasized callout content here (lists, code, links, and inline formatting all work).
 :::
 
-:::warning Important Note
-Always back up important repositories via the built-in Git sidebar or cloud drive.
+<!-- Shorthand syntax without braces (macOS) -->
+:::tip Quick Authoring Tip
+Write `:::tip`, `:::warning`, `:::caution`, `:::info`, or `:::note` directly without braces.
 :::
 ```
 
-Supported types: `info`, `tip`, `note`, `warning`, and `danger`.
+### Five Supported Callout Types
+- **`note` (Default title: Note)** — Supplemental notes and background context → GitHub Export: `> [!NOTE]`
+- **`info` (Default title: Info)** — Core guidance and reference notices → GitHub Export: `> [!NOTE]` *(macOS · iPad/iPhone · Windows)*
+- **`tip` (Default title: Tip)** — Practical advice and shortcut recommendations → GitHub Export: `> [!TIP]`
+- **`warning` (Default title: Warning)** — Pitfalls and precautions → GitHub Export: `> [!WARNING]`
+- **`danger` (Default title: Danger)** — Security or data-loss alerts → GitHub Export: `> [!CAUTION]` *(Android also accepts `important` and `caution` aliases)*
 
-> **Lightweight Multi-Color `>` Notes (`v1.1.1`)**: Need to mix multiple colors (`primary`, `secondary`, `info`, `success`, `warning`, `danger`, `tip`, `note`) consecutively using standard `>` syntax? See [1.2 Lists, Checklists & Multi-Color Blockquotes](../standard/02-lists-quotes.html).
+- Omitting `title="..."` automatically displays the localized default title for that callout type.
+- **Cross-Platform Support**: `note`, `tip`, `warning`, and `danger` render consistently across **macOS, Windows, iPad/iPhone, and Android** (`info` is also supported on macOS/iPadOS/Windows, and `important`/`caution` aliases on Android). GitHub-Compatible Export converts all types cleanly to official GitHub Alerts on every platform.
+
+---
+
+## 2. Practical Examples
+
+```markdown
+:::callout{tip title="Workflow Tip"}
+Use the formatting toolbar or Command Palette (⇧⌘K) to insert structured blocks right at your Preview cursor.
+:::
+
+:::callout{warning title="External Editor Sync"}
+If you edit the file externally in VS Code, click **Reload (`⇧⌘R`)** next to the titlebar filename to pull in the latest changes safely.
+:::
+
+:::callout{danger title="Security Reminder"}
+Never write API keys or Personal Access Tokens (PATs) inside Markdown documents — always store them in **Settings (`⌘,`)** encrypted storage.
+:::
+```
+
+**Rendered in MarkSketch:**
+<div class="p-3 rounded-3 my-3" style="background: #f0fdf4; border-left: 4px solid #16a34a;">
+  <div class="fw-bold small mb-1" style="color: #15803d;">Workflow Tip</div>
+  <div class="small text-dark">Use the formatting toolbar or Command Palette (<code>⇧⌘K</code>) to insert structured blocks right at your Preview cursor.</div>
+</div>
+
+<div class="p-3 rounded-3 my-3" style="background: #fffbeb; border-left: 4px solid #d97706;">
+  <div class="fw-bold small mb-1" style="color: #b45309;">External Editor Sync</div>
+  <div class="small text-dark">If you edit the file externally in VS Code, click <strong>Reload (<code>⇧⌘R</code>)</strong> next to the titlebar filename to pull in the latest changes safely.</div>
+</div>
+
+<div class="p-3 rounded-3 my-3" style="background: #fef2f2; border-left: 4px solid #dc2626;">
+  <div class="fw-bold small mb-1" style="color: #b91c1c;">Security Reminder</div>
+  <div class="small text-dark">Never write API keys or Personal Access Tokens (PATs) inside Markdown documents — always store them in <strong>Settings (<code>⌘,</code>)</strong> encrypted storage.</div>
+</div>
+
+---
+
+## 3. Direct Preview Editing & External Sharing
+
+- **Direct Editing**: Click inside any callout box in Preview mode to edit text directly.
+- **Automatic GitHub Alerts Conversion**: **File → Export → GitHub-Compatible Standard Markdown (`.md`)** converts callout containers into standard GitHub Alerts (`> [!TIP]`, `> [!WARNING]`, `> [!CAUTION]`).
+- **Lightweight Multi-Color `>` Blockquotes (`v1.1.1`)**: To mix 8 semantic colors (`primary`, `secondary`, `info`, `success`, `warning`, `danger`, `tip`, `note`) consecutively using standard `>` quotes, see [1.2 Multi-Color `>` Blockquotes]({{ '/syntax/standard/02-lists-quotes.html' | relative_url }}).
+
+---
+
+[← Previous: 2.2 Multi-Column Layouts]({{ '/syntax/extended/02-columns.html' | relative_url }}) | [Extended Overview]({{ '/syntax/extended/' | relative_url }}) | [Next: 2.4 Modular Document Split & Inline Merge →]({{ '/syntax/extended/04-includes.html' | relative_url }})

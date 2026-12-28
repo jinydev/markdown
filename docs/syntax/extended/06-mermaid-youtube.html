@@ -722,6 +722,126 @@
 
 
 
+<style>
+  /* Clean Box-Free Editorial Typography for Manual & Syntax Subpages */
+  .bd-content {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    color: #1e293b;
+  }
+  .ms-doc-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4f46e5;
+  }
+  .ms-doc-ver {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+  }
+  .ms-doc-banner-img {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    max-height: 248px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #eef2f6;
+  }
+  .ms-doc-key {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.16rem 0.48rem;
+    border-radius: 5px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+  .bd-content > h1:first-of-type {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    margin-top: 0.25rem;
+    margin-bottom: 1.15rem;
+  }
+  .bd-content > h2 {
+    font-size: 1.32rem;
+    font-weight: 750;
+    color: #0f172a;
+    margin-top: 2.35rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid #eef2f6;
+    letter-spacing: -0.015em;
+  }
+  .bd-content > h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 1.65rem;
+    margin-bottom: 0.6rem;
+  }
+  .bd-content > p,
+  .bd-content > ul li,
+  .bd-content > ol li {
+    line-height: 1.74;
+    color: #334155;
+  }
+  .bd-content blockquote {
+    border-left: 3px solid #6366f1;
+    background: #f8fafc;
+    padding: 0.85rem 1.15rem;
+    margin: 1.35rem 0;
+    border-radius: 0 10px 10px 0;
+    color: #334155;
+    font-size: 0.93rem;
+  }
+  .bd-content blockquote p:last-child { margin-bottom: 0; }
+  .bd-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-size: 0.9rem;
+  }
+  .bd-content table th {
+    text-align: left;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f8fafc;
+    padding: 0.68rem 0.85rem;
+    border-bottom: 1.5px solid #cbd5e1;
+  }
+  .bd-content table td {
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid #eef2f6;
+    color: #334155;
+    vertical-align: top;
+  }
+  .bd-content hr {
+    border: 0;
+    border-top: 1px solid #eef2f6;
+    margin: 2rem 0;
+    opacity: 1;
+  }
+  .bd-content pre {
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+  }
+  .bd-content code:not(pre code) {
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 0.12rem 0.38rem;
+    border-radius: 5px;
+    font-size: 0.86em;
+  }
+</style>
+
 <div class="container bd-gutter mt-3 my-md-4 bd-layout">
   <aside class="bd-sidebar scrollBar">
     <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="bdSidebar"
@@ -753,6 +873,33 @@
 
 
 
+<style>
+  #bd-docs-nav .bd-links-btn {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    text-align: left;
+  }
+  #bd-docs-nav .bd-links-btn-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  #bd-docs-nav .bd-links-btn svg {
+    flex-shrink: 0;
+  }
+  #bd-docs-nav a.bd-links-link {
+    display: block !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+</style>
+
 <nav class="bd-links w-100" id="bd-docs-nav" aria-label="Docs navigation">
   <ul class="bd-links-nav list-unstyled mb-0 pb-3 pb-md-2 pe-lg-2">
     <li class="bd-links-group py-2">
@@ -764,6 +911,7 @@
         <li>
           
             <a href="/syntax/"
+              title="Syntax Guide Home"
               class="bd-links-link d-inline-block rounded ">
               Syntax Guide Home
             </a>
@@ -777,8 +925,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-2"
-              aria-expanded="false">
-              ① Standard Markdown
+              aria-expanded="false"
+              title="① Standard (GFM)">
+              <span class="bd-links-btn-label">① Standard (GFM)</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -790,36 +939,41 @@
                 
                 <li>
                   <a href="/syntax/standard/"
+                    title="Standard Overview"
                     class="bd-links-link d-inline-block rounded ">
-                    Overview & Compatibility
+                    Standard Overview
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/standard/01-headings-emphasis.html"
+                    title="1.1 Headings &amp; Style"
                     class="bd-links-link d-inline-block rounded ">
-                    1.1 Headings, Paragraphs & Emphasis
+                    1.1 Headings & Style
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/standard/02-lists-quotes.html"
+                    title="1.2 Lists &amp; Quotes"
                     class="bd-links-link d-inline-block rounded ">
-                    1.2 Lists, Checklists & Blockquotes
+                    1.2 Lists & Quotes
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/standard/03-links-images-tables.html"
+                    title="1.3 Links &amp; Tables"
                     class="bd-links-link d-inline-block rounded ">
-                    1.3 Links, Images & Tables
+                    1.3 Links & Tables
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/standard/04-code-html.html"
+                    title="1.4 Code &amp; HTML"
                     class="bd-links-link d-inline-block rounded ">
-                    1.4 Code Blocks & Raw HTML
+                    1.4 Code & HTML
                   </a>
                 </li>
                 
@@ -835,8 +989,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-3"
-              aria-expanded="true">
-              ② Extended Markdown2
+              aria-expanded="true"
+              title="② Markdown2">
+              <span class="bd-links-btn-label">② Markdown2</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -848,57 +1003,65 @@
                 
                 <li>
                   <a href="/syntax/extended/"
+                    title="Markdown2 Overview"
                     class="bd-links-link d-inline-block rounded ">
-                    Markdown2 Overview & Design
+                    Markdown2 Overview
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/01-image-layout.html"
+                    title="2.1 Image Layout"
                     class="bd-links-link d-inline-block rounded ">
-                    2.1 Image Sizing, Alignment & Captions
+                    2.1 Image Layout
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/02-columns.html"
+                    title="2.2 Columns (:::)"
                     class="bd-links-link d-inline-block rounded ">
-                    2.2 Multi-Column Layouts (:::columns)
+                    2.2 Columns (:::)
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/03-callouts.html"
+                    title="2.3 Callouts (Legacy)"
                     class="bd-links-link d-inline-block rounded ">
-                    2.3 Callout Boxes (:::callout)
+                    2.3 Callouts (Legacy)
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/04-includes.html"
+                    title="2.4 Doc Includes"
                     class="bd-links-link d-inline-block rounded ">
-                    2.4 Document Includes & Inline Merge
+                    2.4 Doc Includes
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/05-highlight-math-yaml.html"
+                    title="2.5 Highlight &amp; Math"
                     class="bd-links-link d-inline-block rounded ">
-                    2.5 Highlight, Math & Frontmatter
+                    2.5 Highlight & Math
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/06-mermaid-youtube.html"
+                    title="2.6 Mermaid &amp; Media"
                     class="bd-links-link d-inline-block rounded active">
-                    2.6 Offline Mermaid & Unified Media
+                    2.6 Mermaid & Media
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/07-charts-collapse.html"
+                    title="2.7 Charts &amp; Collapse"
                     class="bd-links-link d-inline-block rounded ">
-                    2.7 8-Type Charts & Collapse (:::collapse)
+                    2.7 Charts & Collapse
                   </a>
                 </li>
                 
@@ -951,7 +1114,7 @@
       
         
         
-          <li class="breadcrumb-item active" aria-current="page">2.6 Offline Mermaid & Unified Media Embeds</li>
+          <li class="breadcrumb-item active" aria-current="page">2.6 Offline Mermaid & Unified ![]() Media Embeds</li>
         
       
     
@@ -959,62 +1122,201 @@
 </nav>
 
     <div class="bd-content ps-lg-4">
-      <h1 id="26-offline-6-type-mermaid-diagrams--unified--media-embeds-youtube--video-mp4--audio-mp3">2.6 Offline 6-Type Mermaid Diagrams &amp; Unified <code class="language-plaintext highlighter-rouge">![]()</code> Media Embeds (YouTube · Video MP4 · Audio MP3)</h1>
+      
 
-<h2 id="1-offline-6-type-mermaid-diagrams">1. Offline 6-Type Mermaid Diagrams</h2>
-<p>MarkSketch renders 6 core Mermaid diagram families <strong>100% offline</strong> with crisp native vector typography — no internet connection or CDN required:</p>
-<ol>
-  <li><strong>Flowchart</strong> (<code class="language-plaintext highlighter-rouge">flowchart TD</code> / <code class="language-plaintext highlighter-rouge">LR</code>)</li>
-  <li><strong>Sequence Diagram</strong> (<code class="language-plaintext highlighter-rouge">sequenceDiagram</code>)</li>
-  <li><strong>State Diagram</strong> (<code class="language-plaintext highlighter-rouge">stateDiagram-v2</code>)</li>
-  <li><strong>Mindmap</strong> (<code class="language-plaintext highlighter-rouge">mindmap</code>)</li>
-  <li><strong>Pie Chart</strong> (<code class="language-plaintext highlighter-rouge">pie</code>)</li>
-  <li><strong>Entity-Relationship Diagram</strong> (<code class="language-plaintext highlighter-rouge">erDiagram</code>)</li>
-</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+  
+
+  <div class="ms-doc-visual-banner mb-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+      <span class="ms-doc-kicker">MARKDOWN2 EXTENDED · CHARTS, COLLAPSE & MEDIA</span>
+      <span class="ms-doc-ver">MarkSketch v1.1.1</span>
+    </div>
+    <img src="/assets/img/features/strength_04_charts_media.jpg"
+         alt="2.6 Offline Mermaid &amp; Unified ![]() Media Embeds"
+         class="ms-doc-banner-img"
+         loading="eager">
+  </div>
+
+
+      <h1 id="26-offline-6-type-mermaid-diagrams--unified--media-embeds-youtube--mp4--mp3">2.6 Offline 6-Type Mermaid Diagrams &amp; Unified <code class="language-plaintext highlighter-rouge">![]()</code> Media Embeds (YouTube · MP4 · MP3)</h1>
+
+<p>Architecture diagrams, walkthrough clips, and audio notes belong right inside your documentation. MarkSketch bundles a <strong>100% offline Pure Native Mermaid vector engine</strong> (zero CDN or internet required) alongside <strong>unified standard <code class="language-plaintext highlighter-rouge">![]()</code> media embeds</strong> that play images, YouTube links, video (MP4), and audio (MP3) natively inline.</p>
+
+<hr />
+
+<h2 id="1-offline-pure-native-mermaid-vector-diagrams-6-types">1. Offline Pure Native Mermaid Vector Diagrams (6 Types)</h2>
+
+<p>Write standard ` ```mermaid ` fenced code blocks and MarkSketch’s core engine renders razor-sharp vector SVG diagrams completely offline with zero external JavaScript downloads.</p>
+
+<h3 id="six-supported-diagram-families">Six Supported Diagram Families</h3>
+
+<h4 id="1-flowchart-flowchart-td--flowchart-lr">1. Flowchart (<code class="language-plaintext highlighter-rouge">flowchart TD</code> / <code class="language-plaintext highlighter-rouge">flowchart LR</code>)</h4>
+<p>Visualize workflows, branching logic, and system pipelines cleanly with nodes and arrows:</p>
 
 <div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">```</span><span class="nl">mermaid
-</span><span class="sb">flowchart LR
-  Write[Write .md] --&gt; Ink[Sketch .mkink]
-  Ink --&gt; Slides[16:9 Slides]
-  Slides --&gt; MP4[Auto-Merge MP4]</span>
+</span><span class="sb">flowchart TD
+    A[Write Markdown] --&gt; B{Need to Present?}
+    B --&gt;|Yes| C[16:9 Slide Mode ⌥⌘P]
+    B --&gt;|No| D[Export PDF / HTML / Office]
+    C --&gt; E[Per-Slide MP4 Record &amp; Merge]</span>
 <span class="p">```</span>
 </code></pre></div></div>
 
-<h2 id="2-unified--media-embeds--youtube--video-mp4--audio-mp3-v111">2. Unified <code class="language-plaintext highlighter-rouge">![]()</code> Media Embeds — YouTube · Video MP4 · Audio MP3 (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</h2>
-<p>Use the <strong>exact same standard Markdown <code class="language-plaintext highlighter-rouge">![]()</code> syntax</strong> for images, YouTube links, external/local video, and external/local audio across macOS, Windows, iOS, and Android:</p>
+<h4 id="2-sequence-diagram-sequencediagram">2. Sequence Diagram (<code class="language-plaintext highlighter-rouge">sequenceDiagram</code>)</h4>
+<p>Map request/response timelines across users, apps, APIs, and storage:</p>
 
-<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">&lt;!-- Standard image --&gt;</span>
-<span class="p">![</span><span class="nv">Architecture</span><span class="p">](</span><span class="sx">./img/architecture.png</span><span class="p">)</span>
-
-<span class="c">&lt;!-- YouTube inline player card (privacy-enhanced youtube-nocookie.com) --&gt;</span>
-<span class="p">![](</span><span class="sx">https://youtu.be/dQw4w9WgXcQ</span><span class="p">)</span>
-<span class="p">![</span><span class="nv">System Walkthrough</span><span class="p">](</span><span class="sx">https://www.youtube.com/watch?v=dQw4w9WgXcQ&amp;t=90</span><span class="p">)</span>
-
-<span class="c">&lt;!-- Native HTML5 Video (.mp4, .webm, .mov, .m4v, .ogv) --&gt;</span>
-<span class="p">![</span><span class="nv">Lecture Demo</span><span class="p">](</span><span class="sx">./videos/demo.mp4</span><span class="p">)</span>
-<span class="p">![</span><span class="nv">Remote Clip</span><span class="p">](</span><span class="sx">https://example.com/session.webm</span><span class="p">)</span>
-
-<span class="c">&lt;!-- Native HTML5 Audio (.mp3, .wav, .m4a, .ogg, .aac, .flac, .opus) --&gt;</span>
-<span class="p">![</span><span class="nv">Pronunciation Guide</span><span class="p">](</span><span class="sx">./audio/lesson01.mp3</span><span class="p">)</span>
-<span class="p">![</span><span class="nv">Voice Memo</span><span class="p">](</span><span class="sx">./audio/interview.m4a</span><span class="p">)</span>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">```</span><span class="nl">mermaid
+</span><span class="sb">sequenceDiagram
+    participant User as Author
+    participant App as MarkSketch
+    participant Disk as Local Folder
+    User-&gt;&gt;App: Preview Direct Edit
+    App-&gt;&gt;Disk: Auto-save pure .md
+    User-&gt;&gt;App: Live Annotation (⌥⌘D)
+    App-&gt;&gt;Disk: Save non-destructive .mkink</span>
+<span class="p">```</span>
 </code></pre></div></div>
 
-<h3 id="supported-media-formats--local-byte-range-streaming">Supported Media Formats &amp; Local Byte-Range Streaming</h3>
+<h4 id="3-state-diagram-statediagram-v2">3. State Diagram (<code class="language-plaintext highlighter-rouge">stateDiagram-v2</code>)</h4>
+<p>Document lifecycles and state transitions cleanly:</p>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">```</span><span class="nl">mermaid
+</span><span class="sb">stateDiagram-v2
+    [*] --&gt; Draft
+    Draft --&gt; InReview
+    InReview --&gt; Published
+    InReview --&gt; Draft
+    Published --&gt; [*]</span>
+<span class="p">```</span>
+</code></pre></div></div>
+
+<h4 id="4-mindmap-mindmap">4. Mindmap (<code class="language-plaintext highlighter-rouge">mindmap</code>)</h4>
+<p>Structure course curricula and brainstorm trees hierarchically:</p>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">```</span><span class="nl">mermaid
+</span><span class="sb">mindmap
+  root((MarkSketch))
+    Writing
+      Preview Direct Edit
+      Multi-Document Tabs
+    Teaching
+      Scroll-Synced Ink
+      16:9 Slides
+      MP4 Studio
+    Visuals
+      Offline Mermaid
+      Unified Media Embeds</span>
+<span class="p">```</span>
+</code></pre></div></div>
+
+<h4 id="5-pie-chart-pie">5. Pie Chart (<code class="language-plaintext highlighter-rouge">pie</code>)</h4>
+<p>Show category proportions at a glance:</p>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">```</span><span class="nl">mermaid
+</span><span class="sb">pie title Course Material Breakdown
+    "Core Concepts" : 45
+    "Hands-On Labs" : 35
+    "Q&amp;A and Review" : 20</span>
+<span class="p">```</span>
+</code></pre></div></div>
+
+<h4 id="6-entity-relationship-diagram-erdiagram">6. Entity-Relationship Diagram (<code class="language-plaintext highlighter-rouge">erDiagram</code>)</h4>
+<p>Model database tables and schema relationships clearly:</p>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">```</span><span class="nl">mermaid
+</span><span class="sb">erDiagram
+    WORKSPACE ||--o{ DOCUMENT : contains
+    DOCUMENT ||--o| MKINK : annotates
+    DOCUMENT ||--o{ SLIDE_CLIP : records</span>
+<span class="p">```</span>
+</code></pre></div></div>
+
+<h3 id="inline-preview-editing--offline-export-fidelity">Inline Preview Editing &amp; Offline Export Fidelity</h3>
 <ul>
-  <li><strong>Video</strong>: <code class="language-plaintext highlighter-rouge">.mp4</code>, <code class="language-plaintext highlighter-rouge">.webm</code>, <code class="language-plaintext highlighter-rouge">.mov</code>, <code class="language-plaintext highlighter-rouge">.m4v</code>, <code class="language-plaintext highlighter-rouge">.ogv</code> — rendered as native HTML5 <code class="language-plaintext highlighter-rouge">&lt;video controls&gt;</code> players inline in documents and 16:9 slides.</li>
-  <li><strong>Audio</strong>: <code class="language-plaintext highlighter-rouge">.mp3</code>, <code class="language-plaintext highlighter-rouge">.wav</code>, <code class="language-plaintext highlighter-rouge">.m4a</code>, <code class="language-plaintext highlighter-rouge">.ogg</code>, <code class="language-plaintext highlighter-rouge">.aac</code>, <code class="language-plaintext highlighter-rouge">.flac</code>, <code class="language-plaintext highlighter-rouge">.opus</code> — rendered as native HTML5 <code class="language-plaintext highlighter-rouge">&lt;audio controls&gt;</code> players.</li>
-  <li><strong>Local Byte-Range Streaming</strong>: Local video and audio files are served with HTTP <code class="language-plaintext highlighter-rouge">206 Partial Content</code> Byte-Range support, enabling smooth scrubbing and instant seeking even on large local MP4/MP3 files.</li>
-  <li><strong>GitHub-Compatible Export</strong>: YouTube embeds automatically convert into clickable thumbnail links (<code class="language-plaintext highlighter-rouge">[![title](thumbnail)](url)</code>) when exporting to GitHub-Compatible <code class="language-plaintext highlighter-rouge">.md</code>.</li>
+  <li><strong>Inline Edit Button</strong>: Hover over any rendered Mermaid diagram in Preview and click <strong>Edit</strong> at the top right to tweak diagram code and re-render immediately.</li>
+  <li><strong>Offline HTML &amp; PDF Exports</strong>: Standalone HTML (<code class="language-plaintext highlighter-rouge">⇧⌘E</code>), Document PDF (<code class="language-plaintext highlighter-rouge">⇧⌘P</code>), and 16:9 Slide PDF embed the exact crisp vector SVG with zero network dependency.</li>
 </ul>
+
+<hr />
+
+<h2 id="2-unified--media-embeds--youtube--video-mp4--audio-mp3-v111">2. Unified <code class="language-plaintext highlighter-rouge">![]()</code> Media Embeds — YouTube · Video (MP4) · Audio (MP3) (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</h2>
+
+<p>Starting in <strong><code class="language-plaintext highlighter-rouge">v1.1.1</code></strong>, you no longer need special proprietary syntax—<strong>the exact same standard Markdown <code class="language-plaintext highlighter-rouge">![]()</code> syntax embeds images, YouTube links, external/local video, and external/local audio</strong> across <strong>macOS, Windows, iOS/iPadOS, and Android</strong>.</p>
+
+<h3 id="four-media-types-through-one-syntax">Four Media Types Through One Syntax</h3>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">&lt;!-- 1. Standard Image --&gt;</span>
+<span class="p">![</span><span class="nv">Architecture Diagram</span><span class="p">](</span><span class="sx">./img/architecture.png</span><span class="p">)</span>
+
+<span class="c">&lt;!-- 2. YouTube Video (16:9 poster card → inline playback) --&gt;</span>
+<span class="p">![](</span><span class="sx">https://youtu.be/dQw4w9WgXcQ</span><span class="p">)</span>
+<span class="p">![</span><span class="nv">System Architecture Walkthrough</span><span class="p">](</span><span class="sx">https://www.youtube.com/watch?v=dQw4w9WgXcQ&amp;t=90</span><span class="p">)</span>
+
+<span class="c">&lt;!-- 3. Local or Remote Video (native HTML5 &lt;video&gt;</span> player + local Byte-Range streaming) --&gt;
+<span class="p">![</span><span class="nv">Lecture Demo Clip</span><span class="p">](</span><span class="sx">./videos/demo.mp4</span><span class="p">)</span>
+<span class="p">![</span><span class="nv">Recorded Session</span><span class="p">](</span><span class="sx">https://example.com/lecture.webm</span><span class="p">)</span>
+
+<span class="c">&lt;!-- 4. Local or Remote Audio (native HTML5 &lt;audio&gt;</span> player + local Byte-Range streaming) --&gt;
+<span class="p">![</span><span class="nv">Pronunciation Guide</span><span class="p">](</span><span class="sx">./audio/pronunciation.mp3</span><span class="p">)</span>
+<span class="p">![</span><span class="nv">Seminar Voice Recording</span><span class="p">](</span><span class="sx">./audio/session01.m4a</span><span class="p">)</span>
+</code></pre></div></div>
+
+<h3 id="supported-formats--local-byte-range-streaming">Supported Formats &amp; Local Byte-Range Streaming</h3>
+<ul>
+  <li><strong>Video (<code class="language-plaintext highlighter-rouge">&lt;video controls&gt;</code>)</strong>: <code class="language-plaintext highlighter-rouge">.mp4</code>, <code class="language-plaintext highlighter-rouge">.webm</code>, <code class="language-plaintext highlighter-rouge">.mov</code>, <code class="language-plaintext highlighter-rouge">.m4v</code>, <code class="language-plaintext highlighter-rouge">.ogv</code> (both remote <code class="language-plaintext highlighter-rouge">https://</code> URLs and local relative paths like <code class="language-plaintext highlighter-rouge">./videos/...</code>).</li>
+  <li><strong>Audio (<code class="language-plaintext highlighter-rouge">&lt;audio controls&gt;</code>)</strong>: <code class="language-plaintext highlighter-rouge">.mp3</code>, <code class="language-plaintext highlighter-rouge">.wav</code>, <code class="language-plaintext highlighter-rouge">.m4a</code>, <code class="language-plaintext highlighter-rouge">.ogg</code>, <code class="language-plaintext highlighter-rouge">.aac</code>, <code class="language-plaintext highlighter-rouge">.flac</code>, <code class="language-plaintext highlighter-rouge">.opus</code> (remote URLs and local relative paths like <code class="language-plaintext highlighter-rouge">./audio/...</code>).</li>
+  <li><strong>Local Byte-Range Streaming</strong>: Local video and audio assets stream via HTTP <code class="language-plaintext highlighter-rouge">206 Partial Content</code> Byte-Range responses, guaranteeing <strong>instant playback start and smooth timeline scrubbing even on large local MP4 and MP3 files</strong>.</li>
+  <li><strong>Inline Playback in Preview &amp; 16:9 Slides</strong>: Play videos and audio clips straight inside your document or live on stage without switching apps or browsers.</li>
+</ul>
+
+<h3 id="quick-insert-dialog-youtube-toolbar-button--format--insert-youtube-video">Quick Insert Dialog (YouTube Toolbar Button / <code class="language-plaintext highlighter-rouge">Format → Insert YouTube Video...</code>)</h3>
+<ol>
+  <li>Click the YouTube insert button on the formatting toolbar, open <strong>Format → Insert YouTube Video…</strong>, or trigger it from Command Palette (<code class="language-plaintext highlighter-rouge">⇧⌘K</code>).</li>
+  <li>If a YouTube URL is already on your clipboard, the input field <strong>auto-fills immediately</strong>.</li>
+  <li>Optionally enter a display title and start timestamp (<code class="language-plaintext highlighter-rouge">?t=90</code>, <code class="language-plaintext highlighter-rouge">1m30s</code>, etc.) to insert a clean 16:9 poster card.</li>
+</ol>
+
+<h3 id="backward-compatible-legacy-embed-forms">Backward-Compatible Legacy Embed Forms</h3>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>@<span class="p">[</span><span class="nv">youtube</span><span class="p">](</span><span class="sx">https://youtu.be/dQw4w9WgXcQ</span><span class="p">)</span>
+@<span class="p">[</span><span class="nv">youtube: System Architecture Walkthrough</span><span class="p">](</span><span class="sx">https://www.youtube.com/watch?v=dQw4w9WgXcQ&amp;t=90</span><span class="p">)</span>
+@youtube(https://youtu.be/dQw4w9WgXcQ)
+</code></pre></div></div>
+<div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;iframe</span> <span class="na">src=</span><span class="s">"https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ"</span> <span class="na">title=</span><span class="s">"YouTube video"</span><span class="nt">&gt;&lt;/iframe&gt;</span>
+</code></pre></div></div>
+
+<h3 id="privacy-enhanced-playback--github-compatible-export">Privacy-Enhanced Playback &amp; GitHub-Compatible Export</h3>
+<ul>
+  <li><strong>Privacy-Enhanced Inline Playback</strong>: Clicking a YouTube 16:9 poster card loads the video inside the privacy-enhanced <code class="language-plaintext highlighter-rouge">youtube-nocookie.com</code> embed domain right inside your document or 16:9 slide.</li>
+  <li><strong>Automatic GitHub Export Conversion</strong>: Exporting via <strong>File → Export → GitHub-Compatible Standard Markdown (<code class="language-plaintext highlighter-rouge">.md</code>)</strong> turns YouTube cards into clickable thumbnail links and converts video/audio embeds into clean compatible links automatically:</li>
+</ul>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">[</span><span class="nv">![System Architecture Walkthrough</span><span class="p">](</span><span class="sx">https://img.youtube.com/vi/dQw4w9WgXcQ/hqdefault.jpg</span><span class="p">)</span>](https://www.youtube.com/watch?v=dQw4w9WgXcQ&amp;t=90)
+</code></pre></div></div>
 
 <hr />
 
 <table>
   <tbody>
     <tr>
-      <td><a href="./05-highlight-math-yaml.html">← Previous: 2.5 Highlight, Math &amp; Frontmatter</a></td>
-      <td><a href="./index.html">Extended Overview</a></td>
-      <td><a href="./07-charts-collapse.html">Next: 2.7 Offline 8-Type Charts &amp; Collapsible Accordions →</a></td>
+      <td><a href="/syntax/extended/05-highlight-math-yaml.html">← Previous: 2.5 Highlights, Offline LaTeX→MathML &amp; Frontmatter</a></td>
+      <td><a href="/syntax/extended/">Extended Overview</a></td>
+      <td><a href="/syntax/extended/07-charts-collapse.html">Next: 2.7 Offline 8-Type Vector Charts &amp; Collapsible Accordions →</a></td>
     </tr>
   </tbody>
 </table>

@@ -1,37 +1,27 @@
 ---
 layout: docs
-title: "2.7 Offline 8-Type Charts & Collapsible Accordions"
+title: "2.7 Offline 8-Type Vector Charts & Collapsible Accordions"
+section: Syntax Guide
+version: MarkSketch v1.1.1
 ---
 
 # 2.7 Offline 8-Type Vector Charts (`chart`/`graph`) & Collapsible Accordions (`:::collapse`)
 
-Available across **macOS, Windows, iOS, and Android (`v1.1.1`)**, MarkSketch renders 8 quantitative chart families **100% offline as pure vector SVG** and introduces native Markdown2 **collapsible accordion blocks** with lossless WYSIWYG editing and GitHub export.
+Starting in **`v1.1.1`** across **macOS, Windows, iOS/iPadOS, and Android**, MarkSketch renders **8 quantitative chart types 100% offline as pure vector SVG**—with zero internet or JavaScript CDN—and adds native Markdown2 **collapsible accordions (`:::collapse`)** to keep long explanations, answer keys, logs, and FAQs tidy.
 
 ---
 
-## 1. 8-Type Offline Vector Charts (` ```chart ` / ` ```graph `)
+## 1. Offline 8-Type Vector Charts (` ```chart ` / ` ```graph `)
 
-Write clean, human-readable data inside a ` ```chart ` (or ` ```graph `) fenced block to render crisp vector SVG charts with zero external JS or CDN dependencies.
+Write concise key-value datasets inside a ` ```chart ` or ` ```graph ` fenced code block and MarkSketch's native charting engine renders crisp, publication-ready **pure vector SVG** completely offline.
 
-- **Dedicated Chart Toolbar Menu**: Insert any of the 8 chart templates in one click from the formatting toolbar's **Chart** dropdown.
-- **Inline Edit / Apply in Preview**: Hover over any rendered chart and click **Edit** to tweak values right inside Preview and click **Apply** to re-render immediately.
-- **Theme & Export Fidelity**: Automatically adapts to Light/Dark themes and exports cleanly to Standalone HTML, Document PDF, 16:9 Slides, **PowerPoint (`.pptx`)**, and **Microsoft Word (`.docx` data tables)**.
+- **Dedicated Chart Toolbar Menu**: Insert ready-to-edit templates for all 8 chart types in one click from the formatting toolbar's **Chart** dropdown.
+- **Inline Edit & Apply in Preview**: Hover over any rendered chart and click **Edit** to adjust data right inside Preview, then click **Apply** to re-render immediately without leaving Preview mode.
+- **Theme & Export Fidelity**: Automatically harmonizes colors across all 4 Light/Dark themes and exports cleanly into **Standalone HTML, Document PDF, 16:9 Slide Presentation, PowerPoint (`.pptx`), and Microsoft Word (`.docx` formatted data tables)**.
 
-### Supported 8 Chart Types
+### Eight Supported Chart Types
 
-| Type | Keyword | Best For |
-| :--- | :--- | :--- |
-| **Vertical Bar** | `type: bar` | Single or grouped multi-series category comparison |
-| **Horizontal Bar** | `type: hbar` | Ranked benchmarks and long category labels |
-| **Line** | `type: line` | Multi-series trends over time |
-| **Area** | `type: area` | Cumulative volume and stacked growth curves |
-| **Pie** | `type: pie` | Proportions with automatic percentages & legend |
-| **Donut** | `type: donut` | Composition with centered total & legend |
-| **Radar** | `type: radar` | Multi-axis capability / evaluation comparison |
-| **Scatter** | `type: scatter` | `(x, y)` correlation and latency-vs-quality plots |
-
-### Copy-Paste Examples
-
+#### 1. Vertical Bar Chart (`type: bar`) — Single & Multi-Series Grouped Comparison
 ````markdown
 ```chart
 type: bar
@@ -43,7 +33,10 @@ series:
   - Actual: 68, 82, 91, 108
   - Target: 65, 78, 88, 100
 ```
+````
 
+#### 2. Horizontal Bar Chart (`type: hbar`) — Model Benchmarks & Rankings
+````markdown
 ```chart
 type: hbar
 title: Model Benchmark Comparison
@@ -54,7 +47,10 @@ data:
   Model C: 84.1
   Baseline: 76.5
 ```
+````
 
+#### 3. Line Chart (`type: line`) — Time-Series Trend Comparison
+````markdown
 ```chart
 type: line
 title: Monthly Active Users
@@ -65,7 +61,10 @@ series:
   - macOS: 12, 18, 25, 34, 46, 58
   - Windows: 9, 14, 21, 29, 38, 49
 ```
+````
 
+#### 4. Area Chart (`type: area`) — Cumulative Volume & Growth Curves
+````markdown
 ```chart
 type: area
 title: Cumulative Documents Created
@@ -76,7 +75,10 @@ series:
   - Notes: 15, 32, 54, 80, 112, 148
   - Slides: 5, 14, 26, 40, 58, 79
 ```
+````
 
+#### 5. Pie Chart (`type: pie`) — Category Share (%) with Legend
+````markdown
 ```chart
 type: pie
 title: Platform Share
@@ -86,7 +88,10 @@ data:
   iPadOS: 18
   Android: 12
 ```
+````
 
+#### 6. Donut Chart (`type: donut`) — Centered Total & Legend
+````markdown
 ```chart
 type: donut
 title: Research Time Breakdown
@@ -96,7 +101,10 @@ data:
   Reading: 20
   Presentation: 10
 ```
+````
 
+#### 7. Radar Chart (`type: radar`) — Multi-Axis Multi-Series Evaluation
+````markdown
 ```chart
 type: radar
 title: System Evaluation
@@ -105,7 +113,10 @@ series:
   - v1.1: 92, 95, 90, 100, 96
   - v1.0: 78, 84, 80, 90, 85
 ```
+````
 
+#### 8. Scatter Plot (`type: scatter`) — `(x, y)` Correlation Analysis
+````markdown
 ```chart
 type: scatter
 title: Latency vs Quality
@@ -119,32 +130,36 @@ series:
 
 ---
 
-## 2. Markdown2 Collapsible Accordion (`:::collapse` / `:::details`)
+## 2. Markdown2 Collapsible Accordions (`:::collapse` / `:::details`)
 
-Keep FAQs, answer keys, long code snippets, and appendix notes tidy with interactive collapsible sections.
+Fold detailed derivations, exercise answer keys, log outputs, and FAQs cleanly until readers click to expand them.
 
-### Supported Syntax Variants
+### Three Supported Syntax Variants
 
 ```markdown
-:::collapse Click to reveal answer
-The answer is **42**. You can include lists, tables, math, and code blocks inside.
+<!-- 1. Concise shorthand syntax (collapsed by default) -->
+:::collapse Reveal Exercise Answer
+The answer is **42**. Lists, tables, equations, and fenced code blocks all work cleanly inside.
 :::
 
-:::collapse{title="Expanded Architecture Notes" open}
-Add the `open` flag to render the accordion expanded by default when opening the document.
+<!-- 2. Braced attribute syntax (add open to expand by default) -->
+:::collapse{title="Detailed Architecture Notes" open}
+- Adding `open` displays the block expanded by default when opening the document.
+- Click the header anytime in Preview to toggle open or closed.
 :::
 
-:::details Additional References
-The `:::details` alias works identically to `:::collapse`.
+<!-- 3. :::details alias syntax -->
+:::details References and Sources
+For writers familiar with HTML `<details>`, `:::details` works identically to `:::collapse`.
 :::
 ```
 
-### WYSIWYG Toggle, Lossless Round-Trip & GitHub Export
-- **Interactive Preview Toggle**: Click any accordion header in Preview to expand or collapse, and edit both the title and body directly in WYSIWYG mode.
-- **Lossless Round-Trip**: Editing in Preview preserves your exact `:::collapse` / `:::collapse{title="..." open}` / `:::details` syntax without stripping attributes.
-- **GitHub `<details><summary>` Export**: Exporting to **GitHub-Compatible `.md`** automatically converts every collapse block into standard `<details><summary>Title</summary> ... </details>` markup.
-- **PPTX & DOCX Preservation**: Exported PowerPoint slides and Word documents keep collapse headers and body content cleanly structured.
+### WYSIWYG Direct Editing, Lossless Round-Trip & Export Compatibility
+- **Interactive Preview Toggle & Direct Edit**: Click any accordion header in Preview to expand or collapse, and unlock editing to revise both title and body directly in WYSIWYG mode.
+- **Lossless Source Round-Trip**: Saving edits made in Preview preserves your exact `:::collapse`, `:::collapse{title="..." open}`, or `:::details` syntax and `open` attribute intact.
+- **Automatic GitHub `<details><summary>` Conversion**: Exporting to **GitHub-Compatible Standard Markdown (`.md`)** automatically converts every accordion into standard `<details><summary>Title</summary> ... </details>` HTML supported natively by GitHub and Notion.
+- **PowerPoint (`.pptx`), Word (`.docx`), PDF & HTML Fidelity**: All office and web exports retain structured accordion titles and contents cleanly.
 
 ---
 
-[← Previous: 2.6 Offline Mermaid & Unified Media Embeds](./06-mermaid-youtube.html) | [Extended Overview](./index.html)
+[← Previous: 2.6 Offline Mermaid & Unified Media Embeds]({{ '/syntax/extended/06-mermaid-youtube.html' | relative_url }}) | [Extended Overview]({{ '/syntax/extended/' | relative_url }}) | [Next: Live Vector Annotation (`.mkink`) →]({{ '/start/annotation/01-tools-8types.html' | relative_url }})

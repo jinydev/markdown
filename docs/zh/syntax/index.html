@@ -722,6 +722,126 @@
 
 
 
+<style>
+  /* Clean Box-Free Editorial Typography for Manual & Syntax Subpages */
+  .bd-content {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    color: #1e293b;
+  }
+  .ms-doc-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4f46e5;
+  }
+  .ms-doc-ver {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+  }
+  .ms-doc-banner-img {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    max-height: 248px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #eef2f6;
+  }
+  .ms-doc-key {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.16rem 0.48rem;
+    border-radius: 5px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+  .bd-content > h1:first-of-type {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    margin-top: 0.25rem;
+    margin-bottom: 1.15rem;
+  }
+  .bd-content > h2 {
+    font-size: 1.32rem;
+    font-weight: 750;
+    color: #0f172a;
+    margin-top: 2.35rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid #eef2f6;
+    letter-spacing: -0.015em;
+  }
+  .bd-content > h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 1.65rem;
+    margin-bottom: 0.6rem;
+  }
+  .bd-content > p,
+  .bd-content > ul li,
+  .bd-content > ol li {
+    line-height: 1.74;
+    color: #334155;
+  }
+  .bd-content blockquote {
+    border-left: 3px solid #6366f1;
+    background: #f8fafc;
+    padding: 0.85rem 1.15rem;
+    margin: 1.35rem 0;
+    border-radius: 0 10px 10px 0;
+    color: #334155;
+    font-size: 0.93rem;
+  }
+  .bd-content blockquote p:last-child { margin-bottom: 0; }
+  .bd-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-size: 0.9rem;
+  }
+  .bd-content table th {
+    text-align: left;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f8fafc;
+    padding: 0.68rem 0.85rem;
+    border-bottom: 1.5px solid #cbd5e1;
+  }
+  .bd-content table td {
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid #eef2f6;
+    color: #334155;
+    vertical-align: top;
+  }
+  .bd-content hr {
+    border: 0;
+    border-top: 1px solid #eef2f6;
+    margin: 2rem 0;
+    opacity: 1;
+  }
+  .bd-content pre {
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+  }
+  .bd-content code:not(pre code) {
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 0.12rem 0.38rem;
+    border-radius: 5px;
+    font-size: 0.86em;
+  }
+</style>
+
 <div class="container bd-gutter mt-3 my-md-4 bd-layout">
   <aside class="bd-sidebar scrollBar">
     <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="bdSidebar"
@@ -753,6 +873,33 @@
 
 
 
+<style>
+  #bd-docs-nav .bd-links-btn {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    text-align: left;
+  }
+  #bd-docs-nav .bd-links-btn-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  #bd-docs-nav .bd-links-btn svg {
+    flex-shrink: 0;
+  }
+  #bd-docs-nav a.bd-links-link {
+    display: block !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+</style>
+
 <nav class="bd-links w-100" id="bd-docs-nav" aria-label="Docs navigation">
   <ul class="bd-links-nav list-unstyled mb-0 pb-3 pb-md-2 pe-lg-2">
     <li class="bd-links-group py-2">
@@ -764,6 +911,7 @@
         <li>
           
             <a href="/zh/syntax/"
+              title="语法指南首页"
               class="bd-links-link d-inline-block rounded active">
               语法指南首页
             </a>
@@ -777,8 +925,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-2"
-              aria-expanded="true">
-              ① 标准 Markdown 语法
+              aria-expanded="true"
+              title="① 标准语法 (GFM)">
+              <span class="bd-links-btn-label">① 标准语法 (GFM)</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -790,36 +939,41 @@
                 
                 <li>
                   <a href="/zh/syntax/standard/"
+                    title="标准语法概览"
                     class="bd-links-link d-inline-block rounded ">
-                    概述与兼容性
+                    标准语法概览
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/syntax/standard/01-headings-emphasis.html"
+                    title="1.1 标题与强调"
                     class="bd-links-link d-inline-block rounded ">
-                    1.1 标题、段落与强调
+                    1.1 标题与强调
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/syntax/standard/02-lists-quotes.html"
+                    title="1.2 列表与彩色引用"
                     class="bd-links-link d-inline-block rounded ">
-                    1.2 列表、任务清单与引用
+                    1.2 列表与彩色引用
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/syntax/standard/03-links-images-tables.html"
+                    title="1.3 链接与表格"
                     class="bd-links-link d-inline-block rounded ">
-                    1.3 链接、图片与表格
+                    1.3 链接与表格
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/syntax/standard/04-code-html.html"
+                    title="1.4 代码块与 HTML"
                     class="bd-links-link d-inline-block rounded ">
-                    1.4 代码块与原生 HTML
+                    1.4 代码块与 HTML
                   </a>
                 </li>
                 
@@ -835,8 +989,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-3"
-              aria-expanded="true">
-              ② 扩展 Markdown2 语法
+              aria-expanded="true"
+              title="② 扩展 (Markdown2)">
+              <span class="bd-links-btn-label">② 扩展 (Markdown2)</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -848,57 +1003,65 @@
                 
                 <li>
                   <a href="/zh/syntax/extended/"
+                    title="扩展语法概览"
                     class="bd-links-link d-inline-block rounded ">
-                    Markdown2 概述
+                    扩展语法概览
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/syntax/extended/01-image-layout.html"
+                    title="2.1 图片尺寸与说明"
                     class="bd-links-link d-inline-block rounded ">
-                    2.1 图片尺寸、对齐与图注
+                    2.1 图片尺寸与说明
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/syntax/extended/02-columns.html"
+                    title="2.2 多栏 (:::columns)"
                     class="bd-links-link d-inline-block rounded ">
-                    2.2 多栏布局（:::columns）
+                    2.2 多栏 (:::columns)
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/syntax/extended/03-callouts.html"
+                    title="2.3 提示框(兼容)"
                     class="bd-links-link d-inline-block rounded ">
-                    2.3 强调框（:::callout）
+                    2.3 提示框(兼容)
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/syntax/extended/04-includes.html"
+                    title="2.4 文档拆分合并"
                     class="bd-links-link d-inline-block rounded ">
-                    2.4 章节拆分与内联合稿
+                    2.4 文档拆分合并
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/syntax/extended/05-highlight-math-yaml.html"
+                    title="2.5 高亮与数学公式"
                     class="bd-links-link d-inline-block rounded ">
-                    2.5 荧光高亮、数学公式与 Frontmatter
+                    2.5 高亮与数学公式
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/syntax/extended/06-mermaid-youtube.html"
+                    title="2.6 Mermaid 与媒体"
                     class="bd-links-link d-inline-block rounded ">
-                    2.6 Mermaid 与统一 ![]() 媒体嵌入
+                    2.6 Mermaid 与媒体
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/syntax/extended/07-charts-collapse.html"
+                    title="2.7 8种图表与折叠"
                     class="bd-links-link d-inline-block rounded ">
-                    2.7 8 类离线图表与折叠 (:::collapse)
+                    2.7 8种图表与折叠
                   </a>
                 </li>
                 
@@ -944,449 +1107,448 @@
 
     <div class="bd-content ps-lg-4">
       
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      
 <style>
-  .ms-sh { word-break: keep-all; overflow-wrap: break-word; }
-  .ms-sh-hero {
-    border-radius: 20px;
-    overflow: hidden;
-    border: 1px solid #dbe4f0;
-    background: #ffffff;
-    box-shadow: 0 16px 36px -22px rgba(15, 23, 42, 0.2);
-    margin-bottom: 2rem;
+  .ms-sh {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    color: #1e293b;
+  }
+  .ms-sh-kicker {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4f46e5;
+    margin-bottom: 0.45rem;
   }
   .ms-sh-hero-img {
     width: 100%;
     aspect-ratio: 16 / 8;
     object-fit: cover;
     display: block;
-    border-bottom: 1px solid #e2e8f0;
+    border-radius: 14px;
+    margin: 1.25rem 0 1.5rem;
   }
-  .ms-sh-pill {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.24rem 0.72rem;
-    border-radius: 999px;
-    font-size: 0.74rem;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-  .ms-sh-demo-card {
-    border-radius: 16px;
-    border: 1px solid #dbe4f0;
-    background: #ffffff;
-    overflow: hidden;
-    height: 100%;
+  .ms-sh-jump-links {
     display: flex;
-    flex-direction: column;
-    box-shadow: 0 8px 22px -16px rgba(15, 23, 42, 0.14);
+    flex-wrap: wrap;
+    gap: 1.15rem;
+    padding-bottom: 1.75rem;
+    margin-bottom: 2.25rem;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 0.9rem;
+    font-weight: 600;
   }
-  .ms-sh-code-bar {
+  .ms-sh-jump-links a { color: #2563eb; text-decoration: none; }
+  .ms-sh-jump-links a:hover { text-decoration: underline; }
+  .ms-sh-sec {
+    padding-bottom: 2.4rem;
+    margin-bottom: 2.4rem;
+    border-bottom: 1px solid #e2e8f0;
+    scroll-margin-top: 84px;
+  }
+  .ms-sh-sec:last-child {
+    border-bottom: none;
+    padding-bottom: 0.5rem;
+    margin-bottom: 0;
+  }
+  .ms-sh-track-row {
+    padding: 0.25rem 0 0.25rem 1rem;
+    border-left: 3px solid #cbd5e1;
+    margin-bottom: 1.35rem;
+  }
+  .ms-sh-track-row:last-child { margin-bottom: 0; }
+  .ms-sh-code {
     background: #0f172a;
     color: #e2e8f0;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.78rem;
-    padding: 0.85rem 1rem;
-    line-height: 1.55;
+    font-size: 0.82rem;
+    padding: 0.95rem 1.1rem;
+    border-radius: 10px;
+    line-height: 1.6;
     white-space: pre-wrap;
-    border-bottom: 1px solid #1e293b;
+    margin: 0.55rem 0 0.65rem;
   }
-  .ms-sh-preview-box {
-    padding: 0.95rem 1rem;
-    background: #ffffff;
-    flex-grow: 1;
-    font-size: 0.85rem;
-    color: #334155;
+  .ms-sh-demo-item {
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #f1f5f9;
   }
-  .ms-sh-chapter-card {
+  .ms-sh-demo-item:last-child {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: none;
+  }
+  .ms-sh-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .ms-sh-list li {
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .ms-sh-list li:last-child { border-bottom: none; }
+  .ms-sh-link {
     display: flex;
-    flex-direction: column;
-    padding: 1.05rem 1.15rem;
-    border-radius: 14px;
-    border: 1px solid #e2e8f0;
-    background: #ffffff;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.72rem 0.2rem;
     text-decoration: none;
     color: #0f172a;
-    height: 100%;
-    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    transition: color 0.14s ease;
   }
-  .ms-sh-chapter-card:hover {
-    transform: translateY(-2px);
-    border-color: #6366f1;
-    box-shadow: 0 12px 24px -16px rgba(67, 56, 202, 0.28);
-    color: #1d4ed8;
+  .ms-sh-link:hover { color: #2563eb; }
+  .ms-sh-kbd-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.88rem;
   }
+  .ms-sh-kbd-row:last-child { border-bottom: none; }
   .ms-sh-key {
     display: inline-block;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.76rem;
+    font-size: 0.78rem;
     font-weight: 700;
-    padding: 0.18rem 0.5rem;
-    border-radius: 6px;
-    background: #ffffff;
+    padding: 0.16rem 0.48rem;
+    border-radius: 5px;
+    background: #f8fafc;
     border: 1px solid #cbd5e1;
-    box-shadow: 0 1px 0 #cbd5e1;
     color: #0f172a;
     white-space: nowrap;
   }
 </style>
 
 <div class="ms-sh">
-  <!-- 1. ILLUSTRATED SYNTAX HERO -->
-  <div class="ms-sh-hero">
-    <img src="/assets/img/features/syntax_hub_hero.jpg" alt="MarkSketch Markdown 语法指南" class="ms-sh-hero-img" loading="eager" />
-    <div class="p-4">
-      <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-        <span class="ms-sh-pill" style="background: #ede9fe; color: #5b21b6;">可视化 Markdown 与 Markdown2 语法指南</span>
-        <span class="ms-sh-pill" style="background: #dcfce7; color: #166534;">v1.1.1</span>
-      </div>
-      <h1 class="h2 fw-bold text-dark mb-2" style="letter-spacing: -0.02em;">MarkSketch Markdown 语法指南</h1>
-      <p class="text-secondary mb-3" style="line-height: 1.68;">结合实机分屏对比、语法示例与快捷键，轻松掌握标准 Markdown（GFM）及 v1.1.1 扩展语法（8色引用块、8种离线矢量图表、:::collapse 折叠块、统一 ![]() 音视频媒体）。</p>
-      <div class="d-flex flex-wrap gap-2">
-        <a href="#syntax-standard" class="btn btn-dark btn-sm rounded-pill px-3 py-2 fw-semibold">① 标准语法 ↓</a>
-        <a href="#syntax-extended" class="btn btn-primary btn-sm rounded-pill px-3 py-2 fw-semibold">② Markdown2 扩展 ↓</a>
-        <a href="#syntax-shortcuts" class="btn btn-outline-dark btn-sm rounded-pill px-3 py-2 fw-semibold">快捷键 ↓</a>
-      </div>
-    </div>
+  <!-- 1. CLEAN EDITORIAL HERO (NO OUTER CARD BOX) -->
+  <div class="ms-sh-kicker" style="color: #6d28d9;">可视化 Markdown 与 Markdown2 语法指南 · v1.1.1</div>
+  <h1 class="h2 fw-bold text-dark mb-2" style="letter-spacing: -0.02em;">MarkSketch Markdown 语法指南</h1>
+  <p class="text-secondary mb-3" style="line-height: 1.72;">结合实机分屏对比、语法示例与快捷键，轻松掌握标准 Markdown（GFM）及 v1.1.1 扩展语法（8色引用块、8种离线矢量图表、:::collapse 折叠块、统一 ![]() 音视频媒体）。</p>
+
+  <img src="/assets/img/features/syntax_hub_hero.jpg" alt="MarkSketch Markdown 语法指南" class="ms-sh-hero-img" loading="eager" />
+
+  <div class="ms-sh-jump-links">
+    <a href="#syntax-standard">① 标准语法 ↓</a>
+    <a href="#syntax-extended">② Markdown2 扩展 ↓</a>
+    <a href="#syntax-demos">4 大高频核心语法速览 ↓</a>
+    <a href="#syntax-shortcuts">快捷键 ↓</a>
   </div>
 
-  <!-- 2. TWO-TRACK VISUAL OVERVIEW -->
-  <div class="row g-3 mb-4">
-    <div class="col-md-6">
-      <div class="p-4 rounded-4 border h-100" style="background: #f8fafc;">
-        <span class="ms-sh-pill mb-2" style="background: #e0f2fe; color: #0369a1;">BRANCH 1 · STANDARD GFM</span>
-        <h2 class="h5 fw-bold text-dark mb-2">1. Standard Markdown (CommonMark / GFM)</h2>
-        <p class="small text-secondary mb-3 lh-base">100% portable standard Markdown used across GitHub, Notion, and blogs — enhanced with 8-color &gt; blockquotes and offline Excel/CSV table import.</p>
-        <a href="/zh/syntax/standard/index.html" class="btn btn-sm btn-dark rounded-pill px-3 fw-semibold">Standard Overview →</a>
-      </div>
+  <!-- 2. TWO-TRACK EDITORIAL OVERVIEW -->
+  <section class="ms-sh-sec">
+    <div class="ms-sh-track-row" style="border-left-color: #0284c7;">
+      <div class="ms-sh-kicker" style="color: #0369a1;">BRANCH 1 · STANDARD GFM</div>
+      <h2 class="h5 fw-bold text-dark mb-1">1. 标准 Markdown (CommonMark / GFM)</h2>
+      <p class="small text-secondary mb-2 lh-base">与 GitHub、Notion 与博客 100% 互通的标准语法，并增强支持 8 色引用块与离线 Excel/CSV 表格导入。</p>
+      <a href="/zh/syntax/standard/index.html" class="small fw-semibold text-primary text-decoration-none">标准语法概览 →</a>
     </div>
-    <div class="col-md-6">
-      <div class="p-4 rounded-4 border h-100" style="background: #f5f3ff; border-color: #ddd6fe !important;">
-        <span class="ms-sh-pill mb-2" style="background: #ede9fe; color: #5b21b6;">BRANCH 2 · MARKSKETCH MARKDOWN2 v1.1.1</span>
-        <h2 class="h5 fw-bold text-dark mb-2">2. Extended Markdown2 (Visual Extensions)</h2>
-        <p class="small text-secondary mb-3 lh-base">Image sizing/captions, :::columns cards, :::collapse accordions, 8 offline SVG charts, 6 Mermaid types, and unified ![]() media with forever-free GitHub export.</p>
-        <a href="/zh/syntax/extended/index.html" class="btn btn-sm btn-primary rounded-pill px-3 fw-semibold">Extended Overview →</a>
-      </div>
-    </div>
-  </div>
 
-  <!-- 3. REAL APP SPLIT-SYNC SCREENSHOT: CODE <-> PREVIEW -->
-  <div class="rounded-4 overflow-hidden border bg-white shadow-sm mb-5">
-    <div class="px-3 px-md-4 py-3 border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2" style="background: #f8fafc;">
-      <div>
-        <span class="ms-sh-pill mb-1" style="background: #e0e7ff; color: #3730a3;">REAL APP SCREEN · 1:1 SPLIT SYNC</span>
-        <div class="fw-bold text-dark">Type clean Markdown on the left — watch publication-ready layout render live on the right</div>
-      </div>
+    <div class="ms-sh-track-row" style="border-left-color: #6d28d9;">
+      <div class="ms-sh-kicker" style="color: #5b21b6;">BRANCH 2 · MARKSKETCH MARKDOWN2 v1.1.1</div>
+      <h2 class="h5 fw-bold text-dark mb-1">2. 扩展 Markdown2 (视觉扩展)</h2>
+      <p class="small text-secondary mb-2 lh-base">支持图片缩放、:::columns 多栏、:::collapse 折叠块、8 种矢量图表、6 种 Mermaid 与统一 ![]() 媒体，且永久免费导出 GitHub 标准语法。</p>
+      <a href="/zh/syntax/extended/index.html" class="small fw-semibold text-primary text-decoration-none">扩展语法概览 →</a>
+    </div>
+  </section>
+
+  <!-- 3. REAL APP SPLIT-SYNC SCREENSHOT (CLEAN FULL-WIDTH FIGURE) -->
+  <section class="ms-sh-sec">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+      <div class="ms-sh-kicker mb-0">REAL APP SCREEN · 1:1 SPLIT SYNC</div>
       <span class="ms-sh-key">⌥⌘3 / Ctrl+Alt+3</span>
     </div>
-    <div class="p-2 p-md-3" style="background: #f1f5f9;">
-      <img src="/assets/img/screenshots/zh/split-sync.png" alt="Type clean Markdown on the left — watch publication-ready layout render live on the right" class="img-fluid rounded-3 border w-100" style="display: block; border-color: #cbd5e1 !important;" loading="lazy" />
-    </div>
-    <div class="px-3 px-md-4 py-3 small text-secondary bg-white border-top">
-      In 1:1 Split Mode (⌥⌘3 / Ctrl+Alt+3), code and preview stay line-synced in real time. Hover any formatting toolbar button to see its tooltip and keyboard shortcut.
-    </div>
-  </div>
+    <h2 class="h5 fw-bold text-dark mb-2">左侧输入纯文本语法，右侧实时呈现出版级排版</h2>
+    <img src="/assets/img/screenshots/zh/split-sync.png" alt="左侧输入纯文本语法，右侧实时呈现出版级排版" class="img-fluid rounded-3 border w-100 my-2" style="display: block; border-color: #e2e8f0 !important;" loading="lazy" />
+    <p class="small text-secondary mb-0 mt-2">在 1:1 分屏模式（⌥⌘3 / Ctrl+Alt+3）下，源码与预览逐行双向同步；悬停工具栏按钮即可查看快捷提示。</p>
+  </section>
 
-  <!-- 4. INTERACTIVE "INPUT -> VISUAL RESULT" v1.1.1 HIGHLIGHTS -->
-  <div class="mb-5">
-    <span class="ms-sh-pill mb-2" style="background: #fef3c7; color: #92400e;">v1.1.1 INSTANT VISUAL EXAMPLES</span>
-    <h2 class="h4 fw-bold text-dark mb-1">4 Powerful Syntax Highlights at a Glance</h2>
-    <p class="small text-secondary mb-3">Write a few clean plain-text lines and let MarkSketch render crisp visual blocks offline.</p>
+  <!-- 4. v1.1.1 CORE SYNTAX EXAMPLES (STACKED EDITORIAL CODE BLOCKS) -->
+  <section id="syntax-demos" class="ms-sh-sec">
+    <div class="ms-sh-kicker" style="color: #b45309;">v1.1.1 INSTANT VISUAL EXAMPLES</div>
+    <h2 class="h4 fw-bold text-dark mb-1">4 大高频核心语法速览</h2>
+    <p class="small text-secondary mb-4">只需几行纯文本，即可 100% 离线渲染清晰美观的视觉组件。</p>
 
-    <div class="row g-3">
-      
-      <div class="col-md-6">
-        <div class="ms-sh-demo-card">
-          <div class="px-3 py-2 border-bottom d-flex align-items-center justify-content-between" style="background: #f8fafc;">
-            <span class="fw-bold text-dark small">① 8-Color Blockquotes (&gt; [!color])</span>
-            <span class="badge rounded-pill" style="background: #dbeafe; color: #1d4ed8;">v1.1.1 NEW</span>
-          </div>
-          <div class="ms-sh-code-bar">&gt; [!info] Key Concept
+    
+    <div class="ms-sh-demo-item">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <h3 class="h6 fw-bold text-dark mb-0">① 8 色多色引用块 (&gt; [!color])</h3>
+        <span class="small fw-semibold" style="color: #1d4ed8;">v1.1.1 NEW</span>
+      </div>
+      <div class="ms-sh-code">&gt; [!info] Key Concept
 &gt; Mix colors without blank lines.
 &gt; [!warning] Watch Out
 &gt; Supports 8 semantic tones!</div>
-          <div class="ms-sh-preview-box">
-            <div class="small text-secondary mb-2">Insert in 1 click from the toolbar Quote Color menu; automatically maps cleanly to GitHub Alerts.</div>
-            <a href="/zh/syntax/standard/02-lists-quotes.html" class="small fw-semibold text-decoration-none">Read 1.2 Colored Blockquotes →</a>
-          </div>
-        </div>
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 small text-secondary">
+        <span>通过工具栏引用颜色菜单一键插入，并自动兼容 GitHub Alerts 标准。</span>
+        <a href="/zh/syntax/standard/02-lists-quotes.html" class="fw-semibold text-primary text-decoration-none text-nowrap">查看 1.2 多色引用块 →</a>
       </div>
-      
-      <div class="col-md-6">
-        <div class="ms-sh-demo-card">
-          <div class="px-3 py-2 border-bottom d-flex align-items-center justify-content-between" style="background: #f8fafc;">
-            <span class="fw-bold text-dark small">② 8 Offline Pure Vector Charts</span>
-            <span class="badge rounded-pill" style="background: #ede9fe; color: #5b21b6;">Zero-CDN SVG</span>
-          </div>
-          <div class="ms-sh-code-bar">```chart
+    </div>
+    
+    <div class="ms-sh-demo-item">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <h3 class="h6 fw-bold text-dark mb-0">② 8 种离线纯矢量图表</h3>
+        <span class="small fw-semibold" style="color: #5b21b6;">Zero-CDN SVG</span>
+      </div>
+      <div class="ms-sh-code">```chart
 type: bar
 title: Quarterly Growth
 labels: Q1, Q2, Q3, Q4
 series: 120, 185, 240, 310
 ```</div>
-          <div class="ms-sh-preview-box">
-            <div class="small text-secondary mb-2">Insert Bar, HBar, Line, Area, Pie, Donut, Radar, or Scatter via the dedicated Chart toolbar and edit inline in Preview.</div>
-            <a href="/zh/syntax/extended/07-charts-collapse.html" class="small fw-semibold text-decoration-none">Read 2.7 Offline Vector Charts →</a>
-          </div>
-        </div>
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 small text-secondary">
+        <span>专用 Chart 工具栏一键插入柱状/折线/饼图/雷达等 8 种 SVG 图表，并支持预览内直接编辑与删除。</span>
+        <a href="/zh/syntax/extended/07-charts-collapse.html" class="fw-semibold text-primary text-decoration-none text-nowrap">查看 2.7 离线矢量图表 →</a>
       </div>
-      
-      <div class="col-md-6">
-        <div class="ms-sh-demo-card">
-          <div class="px-3 py-2 border-bottom d-flex align-items-center justify-content-between" style="background: #f8fafc;">
-            <span class="fw-bold text-dark small">③ Collapsible Accordion (:::collapse)</span>
-            <span class="badge rounded-pill" style="background: #dcfce7; color: #15803d;">WYSIWYG Toggle</span>
-          </div>
-          <div class="ms-sh-code-bar">:::collapse Show Answer &amp; Explanation
+    </div>
+    
+    <div class="ms-sh-demo-item">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <h3 class="h6 fw-bold text-dark mb-0">③ 折叠手风琴 (:::collapse)</h3>
+        <span class="small fw-semibold" style="color: #15803d;">WYSIWYG Toggle</span>
+      </div>
+      <div class="ms-sh-code">:::collapse Show Answer &amp; Explanation
 Keep long walkthroughs or FAQs neatly
 folded until clicked in Preview.
 :::</div>
-          <div class="ms-sh-preview-box">
-            <div class="small text-secondary mb-2">Round-trips losslessly in WYSIWYG Preview and converts cleanly to standard <details><summary> for GitHub.&lt;/div&gt;
-            <a href="/zh/syntax/extended/07-charts-collapse.html" class="small fw-semibold text-decoration-none">Read 2.7 :::collapse Guide →</a>
-          &lt;/div&gt;
-        &lt;/div&gt;
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 small text-secondary">
+        <span>在预览中直接点击展开/收起，导出 GitHub 时自动转为标准 <details><summary>。&lt;/span&gt;
+        <a href="/zh/syntax/extended/07-charts-collapse.html" class="fw-semibold text-primary text-decoration-none text-nowrap">查看 2.7 折叠块指南 →</a>
       &lt;/div&gt;
-      
-      <div class="col-md-6">
-        <div class="ms-sh-demo-card">
-          <div class="px-3 py-2 border-bottom d-flex align-items-center justify-content-between" style="background: #f8fafc;">
-            <span class="fw-bold text-dark small">④ Unified ![]() Media (YouTube · MP4 · MP3)</span>
-            <span class="badge rounded-pill" style="background: #fef3c7; color: #b45309;">One Syntax</span>
-          </div>
-          <div class="ms-sh-code-bar">![Lecture Clip](https://youtu.be/VIDEO_ID)
+    &lt;/div&gt;
+    
+    <div class="ms-sh-demo-item">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <h3 class="h6 fw-bold text-dark mb-0">④ 统一 ![]() 媒体 (YouTube · MP4 · MP3)</h3>
+        <span class="small fw-semibold" style="color: #b45309;">One Syntax</span>
+      </div>
+      <div class="ms-sh-code">![Lecture Clip](https://youtu.be/VIDEO_ID)
 ![Local Demo](./media/demo.mp4)
 ![Audio Note](./audio/lesson01.mp3)</div>
-          <div class="ms-sh-preview-box">
-            <div class="small text-secondary mb-2">Embed YouTube, local/remote MP4 videos, and MP3 audio using standard ![]() with native Byte-Range seeking.</div>
-            <a href="/zh/syntax/extended/06-mermaid-youtube.html" class="small fw-semibold text-decoration-none">Read 2.6 Unified Media &amp; Mermaid →</a>
-          </div>
-        </div>
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 small text-secondary">
+        <span>沿用图片语法即可内联播放 YouTube、本地/远程视频与音频文件。</span>
+        <a href="/zh/syntax/extended/06-mermaid-youtube.html" class="fw-semibold text-primary text-decoration-none text-nowrap">查看 2.6 统一媒体与 Mermaid →</a>
       </div>
-      
-    &lt;/div&gt;
-  &lt;/div&gt;
+    </div>
+    
+  &lt;/section&gt;
 
   <!-- 5. BRANCH 1: STANDARD MARKDOWN CHAPTERS -->
-  <div id="syntax-standard" class="mb-5" style="scroll-margin-top: 84px;">
-    <span class="ms-sh-pill mb-2" style="background: #e0f2fe; color: #0369a1;">BRANCH 1 · STANDARD MARKDOWN (GFM)</span>
-    <h2 class="h4 fw-bold text-dark mb-1">Standard Markdown Chapters</h2>
-    <p class="small text-secondary mb-3">100% portable GFM foundations plus 8-color blockquotes and offline Excel/CSV table import.</p>
+  <section id="syntax-standard" class="ms-sh-sec">
+    <div class="ms-sh-kicker" style="color: #0369a1;">BRANCH 1 · STANDARD MARKDOWN (GFM)</div>
+    <h2 class="h4 fw-bold text-dark mb-1">标准 Markdown 章节</h2>
+    <p class="small text-secondary mb-3">掌握全平台通用的 GFM 基础语法以及离线 Excel/CSV 表格自动导入。</p>
 
-    <div class="row g-3">
+    <ul class="ms-sh-list">
       
-      <div class="col-md-6">
-        <a href="/zh/syntax/standard/01-headings-emphasis.html" class="ms-sh-chapter-card">
-          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-            <span class="fw-bold small">1.1 Headings, Paragraphs &amp; Emphasis</span>
-            <span class="small fw-bold text-primary">→</span>
+      <li>
+        <a href="/zh/syntax/standard/01-headings-emphasis.html" class="ms-sh-link">
+          <div>
+            <span class="fw-semibold" style="font-size: 0.93rem;">1.1 标题 · 段落 · 文本强调</span>
+            <span class="small text-secondary ms-1">— H1–H6、粗体/斜体/删除线、行内代码与 17 种反斜杠转义</span>
           </div>
-          <p class="small text-secondary mb-0 lh-base">H1–H6, bold/italic/strikethrough, inline code &amp; 17 backslash escapes</p>
+          <span class="small fw-semibold text-primary flex-shrink-0">→</span>
         </a>
-      </div>
+      </li>
       
-      <div class="col-md-6">
-        <a href="/zh/syntax/standard/02-lists-quotes.html" class="ms-sh-chapter-card">
-          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-            <span class="fw-bold small">1.2 Lists, Checklists &amp; 8-Color Quotes</span>
-            <span class="small fw-bold text-primary">→</span>
+      <li>
+        <a href="/zh/syntax/standard/02-lists-quotes.html" class="ms-sh-link">
+          <div>
+            <span class="fw-semibold" style="font-size: 0.93rem;">1.2 列表 · 任务清单 · 8 色引用块</span>
+            <span class="small text-secondary ms-1">— 预览点击勾选、8 种彩色 &gt; [!primary]~[!danger] 引用块</span>
           </div>
-          <p class="small text-secondary mb-0 lh-base">Interactive checkboxes, 8-color &gt; [!primary]~[!danger] quotes &amp; dividers</p>
+          <span class="small fw-semibold text-primary flex-shrink-0">→</span>
         </a>
-      </div>
+      </li>
       
-      <div class="col-md-6">
-        <a href="/zh/syntax/standard/03-links-images-tables.html" class="ms-sh-chapter-card">
-          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-            <span class="fw-bold small">1.3 Links, Images, Tables &amp; Excel/CSV</span>
-            <span class="small fw-bold text-primary">→</span>
+      <li>
+        <a href="/zh/syntax/standard/03-links-images-tables.html" class="ms-sh-link">
+          <div>
+            <span class="fw-semibold" style="font-size: 0.93rem;">1.3 链接 · 图片 · 表格与 Excel/CSV 导入</span>
+            <span class="small text-secondary ms-1">— GFM 表格对齐及离线 .xlsx/CSV 自动转表格</span>
           </div>
-          <p class="small text-secondary mb-0 lh-base">Standard links/images, aligned GFM tables &amp; offline .xlsx/CSV table import</p>
+          <span class="small fw-semibold text-primary flex-shrink-0">→</span>
         </a>
-      </div>
+      </li>
       
-      <div class="col-md-6">
-        <a href="/zh/syntax/standard/04-code-html.html" class="ms-sh-chapter-card">
-          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-            <span class="fw-bold small">1.4 Code Blocks &amp; Safe Raw HTML</span>
-            <span class="small fw-bold text-primary">→</span>
-          </div>
-          <p class="small text-secondary mb-0 lh-base">Syntax-highlighted fenced blocks, folding &amp; safe <kbd>/<details> HTML&lt;/p&gt;
+      <li>
+        <a href="/zh/syntax/standard/04-code-html.html" class="ms-sh-link">
+          <div>
+            <span class="fw-semibold" style="font-size: 0.93rem;">1.4 代码块 · 安全 Raw HTML</span>
+            <span class="small text-secondary ms-1">— 多语言语法高亮、折叠及安全 <kbd>/<details> 标签&lt;/span&gt;
+          &lt;/div&gt;
+          <span class="small fw-semibold text-primary flex-shrink-0">→</span>
         &lt;/a&gt;
-      &lt;/div&gt;
+      &lt;/li&gt;
       
-    &lt;/div&gt;
-  &lt;/div&gt;
+    &lt;/ul&gt;
+  &lt;/section&gt;
 
   <!-- 6. BRANCH 2: EXTENDED MARKDOWN2 CHAPTERS -->
-  <div id="syntax-extended" class="mb-5" style="scroll-margin-top: 84px;">
-    <span class="ms-sh-pill mb-2" style="background: #ede9fe; color: #5b21b6;">BRANCH 2 · MARKSKETCH MARKDOWN2</span>
-    <h2 class="h4 fw-bold text-dark mb-1">Extended Markdown2 Chapters</h2>
-    <p class="small text-secondary mb-3">Purpose-built plain-text extensions for books, technical docs, and lecture decks.</p>
+  <section id="syntax-extended" class="ms-sh-sec">
+    <div class="ms-sh-kicker" style="color: #5b21b6;">BRANCH 2 · MARKSKETCH MARKDOWN2</div>
+    <h2 class="h4 fw-bold text-dark mb-1">扩展 Markdown2 章节</h2>
+    <p class="small text-secondary mb-3">专为电子书、技术文档与课程幻灯片打造的纯文本视觉扩展。</p>
 
-    <div class="row g-3">
+    <ul class="ms-sh-list">
       
-      <div class="col-md-6">
-        <a href="/zh/syntax/extended/01-image-layout.html" class="ms-sh-chapter-card">
-          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-            <span class="fw-bold small">2.1 Image Sizing, Alignment &amp; Captions</span>
+      <li>
+        <a href="/zh/syntax/extended/01-image-layout.html" class="ms-sh-link">
+          <div>
+            <span class="fw-semibold" style="font-size: 0.93rem;">2.1 图片尺寸 · 对齐与图注</span>
             
-            <span class="small fw-bold text-primary">→</span>
-            
+            <span class="small text-secondary ms-1">— {w=60% center ratio=16:9 shadow caption=...} 与拖拽缩放</span>
           </div>
-          <p class="small text-secondary mb-0 lh-base">{w=60% center ratio=16:9 shadow caption=...} &amp; Preview drag resize</p>
+          <span class="small fw-semibold text-primary flex-shrink-0">→</span>
         </a>
+      </li>
+      
+      <li>
+        <a href="/zh/syntax/extended/02-columns.html" class="ms-sh-link">
+          <div>
+            <span class="fw-semibold" style="font-size: 0.93rem;">2.2 多栏布局 (:::columns)</span>
+            
+            <span class="small text-secondary ms-1">— :::columns{ratio=4:6 card} + ||| 快速构建 2~4 栏卡片</span>
+          </div>
+          <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+        </a>
+      </li>
+      
+      <li>
+        <a href="/zh/syntax/extended/04-includes.html" class="ms-sh-link">
+          <div>
+            <span class="fw-semibold" style="font-size: 0.93rem;">2.4 模块化拆分与内联引用</span>
+            
+            <span class="small text-secondary ms-1">— ![标题](./sub.md) 实时合并、提取选中块 (⌥⌘E) 与防循环</span>
+          </div>
+          <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+        </a>
+      </li>
+      
+      <li>
+        <a href="/zh/syntax/extended/05-highlight-math-yaml.html" class="ms-sh-link">
+          <div>
+            <span class="fw-semibold" style="font-size: 0.93rem;">2.5 高亮 · 离线 LaTeX 公式 · YAML</span>
+            
+            <span class="small text-secondary ms-1">— ==高亮==、离线 LaTeX→MathML 数学公式与 YAML 信息卡</span>
+          </div>
+          <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+        </a>
+      </li>
+      
+      <li>
+        <a href="/zh/syntax/extended/06-mermaid-youtube.html" class="ms-sh-link">
+          <div>
+            <span class="fw-semibold" style="font-size: 0.93rem;">2.6 6 种离线 Mermaid 与统一媒体</span>
+            <span class="badge rounded-pill ms-1" style="background: #fef3c7; color: #92400e; font-size: 0.68rem;">v1.1.1</span>
+            <span class="small text-secondary ms-1">— 6 种流程图/时序图及统一 ![]() YouTube/MP4/MP3 播放</span>
+          </div>
+          <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+        </a>
+      </li>
+      
+      <li>
+        <a href="/zh/syntax/extended/07-charts-collapse.html" class="ms-sh-link">
+          <div>
+            <span class="fw-semibold" style="font-size: 0.93rem;">2.7 8 种离线矢量图表与折叠块</span>
+            <span class="badge rounded-pill ms-1" style="background: #fef3c7; color: #92400e; font-size: 0.68rem;">v1.1.1</span>
+            <span class="small text-secondary ms-1">— 专用 Chart 工具栏、预览内编辑删除与 :::collapse 折叠</span>
+          </div>
+          <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+        </a>
+      </li>
+      
+      <li>
+        <a href="/zh/syntax/extended/03-callouts.html" class="ms-sh-link">
+          <div>
+            <span class="fw-semibold" style="font-size: 0.93rem;">2.3 提示框 (:::callout 向下兼容)</span>
+            <span class="badge rounded-pill ms-1" style="background: #fef3c7; color: #92400e; font-size: 0.68rem;">Legacy</span>
+            <span class="small text-secondary ms-1">— v1.1.1 起整合为 1.2 8 色引用块（旧文档继续正常渲染）</span>
+          </div>
+          <span class="small fw-semibold text-primary flex-shrink-0">→</span>
+        </a>
+      </li>
+      
+    </ul>
+  </section>
+
+  <!-- 7. WRITING & SYNTAX SHORTCUTS -->
+  <section id="syntax-shortcuts" class="ms-sh-sec">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+      <div>
+        <div class="ms-sh-kicker mb-0" style="color: #b45309;">WRITING &amp; SYNTAX SHORTCUTS</div>
+        <h2 class="h4 fw-bold text-dark mb-0">高效排版格式快捷键</h2>
+      </div>
+      <a href="/zh/start/productivity/03-settings-shortcuts.html" class="small fw-semibold text-primary text-decoration-none">完整快捷键总表 →</a>
+    </div>
+
+    <div class="mt-3">
+      
+      <div class="ms-sh-kbd-row">
+        <span class="text-secondary">粗体 / 斜体</span>
+        <span class="ms-sh-key">⌘B · ⌘I / Ctrl+B · I</span>
       </div>
       
-      <div class="col-md-6">
-        <a href="/zh/syntax/extended/02-columns.html" class="ms-sh-chapter-card">
-          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-            <span class="fw-bold small">2.2 Multi-Column Layouts (:::columns)</span>
-            
-            <span class="small fw-bold text-primary">→</span>
-            
-          </div>
-          <p class="small text-secondary mb-0 lh-base">:::columns{ratio=4:6 card} + ||| 2- to 4-column visual grids</p>
-        </a>
+      <div class="ms-sh-kbd-row">
+        <span class="text-secondary">1~6 级标题 (# ~ ######)</span>
+        <span class="ms-sh-key">⌘1~6 / Ctrl+1~6</span>
       </div>
       
-      <div class="col-md-6">
-        <a href="/zh/syntax/extended/04-includes.html" class="ms-sh-chapter-card">
-          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-            <span class="fw-bold small">2.4 Modular Includes &amp; Inline Merge</span>
-            
-            <span class="small fw-bold text-primary">→</span>
-            
-          </div>
-          <p class="small text-secondary mb-0 lh-base">![Title](./sub.md) live include, extract selection (⌥⌘E) &amp; cycle safety</p>
-        </a>
+      <div class="ms-sh-kbd-row">
+        <span class="text-secondary">行内代码 / 删除线</span>
+        <span class="ms-sh-key">⌘E · ⇧⌘X / Ctrl+E</span>
       </div>
       
-      <div class="col-md-6">
-        <a href="/zh/syntax/extended/05-highlight-math-yaml.html" class="ms-sh-chapter-card">
-          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-            <span class="fw-bold small">2.5 Highlight, Offline LaTeX &amp; YAML</span>
-            
-            <span class="small fw-bold text-primary">→</span>
-            
-          </div>
-          <p class="small text-secondary mb-0 lh-base">==highlight==, offline LaTeX→MathML, YAML cards &amp; GitHub export</p>
-        </a>
+      <div class="ms-sh-kbd-row">
+        <span class="text-secondary">插入链接</span>
+        <span class="ms-sh-key">⌘K / Ctrl+K</span>
       </div>
       
-      <div class="col-md-6">
-        <a href="/zh/syntax/extended/06-mermaid-youtube.html" class="ms-sh-chapter-card">
-          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-            <span class="fw-bold small">2.6 Offline Mermaid (6) &amp; Unified Media</span>
-            
-            <span class="badge rounded-pill" style="background: #fef3c7; color: #92400e; font-size: 0.68rem;">v1.1.1</span>
-            
-          </div>
-          <p class="small text-secondary mb-0 lh-base">6 Mermaid diagram types + unified ![]() YouTube · MP4 · MP3 playback</p>
-        </a>
+      <div class="ms-sh-kbd-row">
+        <span class="text-secondary">插入图片 / 代码块</span>
+        <span class="ms-sh-key">⇧⌘I / ⌥⌘K</span>
       </div>
       
-      <div class="col-md-6">
-        <a href="/zh/syntax/extended/07-charts-collapse.html" class="ms-sh-chapter-card">
-          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-            <span class="fw-bold small">2.7 8 Offline Vector Charts &amp; :::collapse</span>
-            
-            <span class="badge rounded-pill" style="background: #fef3c7; color: #92400e; font-size: 0.68rem;">v1.1.1</span>
-            
-          </div>
-          <p class="small text-secondary mb-0 lh-base">Dedicated Chart toolbar, inline Edit/Delete &amp; WYSIWYG accordions</p>
-        </a>
+      <div class="ms-sh-kbd-row">
+        <span class="text-secondary">预览 ↔ 代码 / 1:1 分屏</span>
+        <span class="ms-sh-key">⌘/ · ⌥⌘3 / Ctrl+/</span>
       </div>
       
-      <div class="col-md-6">
-        <a href="/zh/syntax/extended/03-callouts.html" class="ms-sh-chapter-card">
-          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-            <span class="fw-bold small">2.3 Legacy Callouts (:::callout Compat)</span>
-            
-            <span class="badge rounded-pill" style="background: #fef3c7; color: #92400e; font-size: 0.68rem;">Legacy</span>
-            
-          </div>
-          <p class="small text-secondary mb-0 lh-base">Consolidated into 1.2 8-color &gt; quotes in v1.1.1 (existing docs still render)</p>
-        </a>
+      <div class="ms-sh-kbd-row">
+        <span class="text-secondary">将选中块拆分为独立 .md</span>
+        <span class="ms-sh-key">⌥⌘E</span>
+      </div>
+      
+      <div class="ms-sh-kbd-row">
+        <span class="text-secondary">带格式复制 / 智能粘贴</span>
+        <span class="ms-sh-key">⌥⌘C / ⇧⌥⌘V</span>
       </div>
       
     </div>
-  </div>
-
-  <!-- 7. WRITING & SYNTAX SHORTCUTS CHEAT-SHEET -->
-  <div id="syntax-shortcuts" class="mb-4" style="scroll-margin-top: 84px;">
-    <div class="p-4 rounded-4 border" style="background: #f8fafc;">
-      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-        <div>
-          <span class="ms-sh-pill mb-1" style="background: #fef3c7; color: #92400e;">WRITING &amp; SYNTAX SHORTCUTS</span>
-          <h2 class="h5 fw-bold text-dark mb-0">Fast Formatting Keyboard Shortcuts</h2>
-        </div>
-        <a href="/zh/start/productivity/03-settings-shortcuts.html" class="btn btn-sm btn-outline-dark rounded-pill px-3 bg-white fw-semibold">Full Shortcuts Reference →</a>
-      </div>
-      <div class="row g-2">
-        
-        <div class="col-md-6">
-          <div class="d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-3 bg-white border">
-            <span class="small text-dark fw-medium">Bold (**text**) / Italic (*text*)</span>
-            <span class="ms-sh-key">⌘B · ⌘I / Ctrl+B · I</span>
-          </div>
-        </div>
-        
-        <div class="col-md-6">
-          <div class="d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-3 bg-white border">
-            <span class="small text-dark fw-medium">Headings H1–H6 (# ~ ######)</span>
-            <span class="ms-sh-key">⌘1~6 / Ctrl+1~6</span>
-          </div>
-        </div>
-        
-        <div class="col-md-6">
-          <div class="d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-3 bg-white border">
-            <span class="small text-dark fw-medium">Inline Code (`code`) / Strikethrough</span>
-            <span class="ms-sh-key">⌘E · ⇧⌘X / Ctrl+E</span>
-          </div>
-        </div>
-        
-        <div class="col-md-6">
-          <div class="d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-3 bg-white border">
-            <span class="small text-dark fw-medium">Insert Link [text](url)</span>
-            <span class="ms-sh-key">⌘K / Ctrl+K</span>
-          </div>
-        </div>
-        
-        <div class="col-md-6">
-          <div class="d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-3 bg-white border">
-            <span class="small text-dark fw-medium">Insert Image ![]() / Code Block ```</span>
-            <span class="ms-sh-key">⇧⌘I / ⌥⌘K</span>
-          </div>
-        </div>
-        
-        <div class="col-md-6">
-          <div class="d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-3 bg-white border">
-            <span class="small text-dark fw-medium">Preview ↔ Code / 1:1 Split Sync</span>
-            <span class="ms-sh-key">⌘/ · ⌥⌘3 / Ctrl+/</span>
-          </div>
-        </div>
-        
-        <div class="col-md-6">
-          <div class="d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-3 bg-white border">
-            <span class="small text-dark fw-medium">Extract Selection to .md File</span>
-            <span class="ms-sh-key">⌥⌘E</span>
-          </div>
-        </div>
-        
-        <div class="col-md-6">
-          <div class="d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-3 bg-white border">
-            <span class="small text-dark fw-medium">Rich Copy / Smart Paste (HTML→MD)</span>
-            <span class="ms-sh-key">⌥⌘C / ⇧⌥⌘V</span>
-          </div>
-        </div>
-        
-      </div>
-    </div>
-  </div>
+  </section>
 &lt;/div&gt;
 
-</details></kbd></p></a></div></div></div></summary></details></div></div></div></div></div></div></div>
+</details></kbd></span></div></a></li></ul></section></summary></details></span></div></div></section></div>
 
     </div>
 

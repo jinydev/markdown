@@ -1,29 +1,167 @@
 ---
 layout: docs
-title: "2.6 オフライン Mermaid & 統合 ![]() メディア埋め込み"
+title: "2.6 オフライン Mermaid ダイアグラム＆統合 ![]() メディア埋め込み（YouTube・動画・音声）"
+section: 拡張 Markdown2 記法
+version: MarkSketch v1.1.1
 ---
 
-# 2.6 オフライン Mermaid 6 種 & 統合 `![]()` メディア埋め込み（YouTube・動画・音声）
+# 2.6 オフライン Mermaid ダイアグラム（6種）＆統合 `![]()` メディア埋め込み（YouTube・MP4・MP3）
 
-## 1. オフライン Mermaid 6 種
-インターネット不要で **フローチャート・シーケンス図・状態遷移図・マインドマップ・円グラフ・ER 図** を鮮明なベクターで描画します。
+技術ドキュメントや講義資料の作成において、構成図や参考動画・音声の組み込みは欠かせません。MarkSketch は **インターネットや CDN なしで 100% オフライン描画される純粋ネイティブ Mermaid ベクターエンジン** と、**標準 `![]()` 記法1つで画像・YouTube・動画（MP4）・音声（MP3）をすべてインライン再生できる統合メディア埋め込み** を標準搭載しています。
+
+---
+
+## 1. オフライン Pure-Native Mermaid ベクターダイアグラム（6種）
+
+外部 JavaScript CDN やネットワーク接続なしで ` ```mermaid ` コードブロックを記述するだけで、MarkSketch コアエンジンが鮮明なベクター SVG 図解として即座にレンダリングします。
+
+### 対応する6種類のダイアグラム
+
+#### 1. フローチャート（`flowchart TD` / `flowchart LR`）
+業務フロー、分岐ロジック、システムパイプラインをノードと矢印で表現します。
 
 ````markdown
 ```mermaid
-flowchart LR
-  Write[.md 執筆] --> Ink[.mkink 板書]
-  Ink --> Slides[16:9 スライド]
-  Slides --> MP4[MP4 自動結合]
+flowchart TD
+    A[Markdown 執筆] --> B{発表が必要か？}
+    B -->|はい| C[16:9 スライド発表 ⌥⌘P]
+    B -->|いいえ| D[PDF・HTML エクスポート]
+    C --> E[スライド別 MP4 録画＆自動結合]
 ```
 ````
 
-## 2. 統合 `![]()` メディア埋め込み（YouTube・動画 MP4・音声 MP3 · `v1.1.1`）
-標準の画像記法 `![]()` のまま、YouTube URL・外部/ローカル動画（`.mp4`, `.webm`, `.mov`, `.m4v`, `.ogv`）・音声（`.mp3`, `.wav`, `.m4a`, `.ogg`, `.aac`, `.flac`, `.opus`）をネイティブ HTML5 プレイヤー（ローカル Byte-Range ストリーミング対応）で直接再生できます。
+#### 2. シーケンス図（`sequenceDiagram`）
+クライアント・サーバー・データベース間のリクエストとレスポンス順序を時系列で可視化します。
+
+````markdown
+```mermaid
+sequenceDiagram
+    participant User as 執筆者
+    participant App as MarkSketch
+    participant Disk as ローカルフォルダ
+    User->>App: Preview 直接編集
+    App->>Disk: 純粋 .md 自動保存
+    User->>App: ライブ板書 (⌥⌘D)
+    App->>Disk: 非破壊 .mkink 保存
+```
+````
+
+#### 3. 状態遷移図（`stateDiagram-v2`）
+文書・タスク・注文などの状態遷移を直感的に整理します。
+
+````markdown
+```mermaid
+stateDiagram-v2
+    [*] --> 下書き作成
+    下書き作成 --> レビュー中
+    レビュー中 --> 公開完了
+    レビュー中 --> 下書き作成
+    公開完了 --> [*]
+```
+````
+
+#### 4. マインドマップ（`mindmap`）
+講義カリキュラムやブレインストーミングのアイデアを階層的な枝で展開します。
+
+````markdown
+```mermaid
+mindmap
+  root((MarkSketch))
+    執筆
+      Preview 直接編集
+      マルチドキュメントタブ
+    講義
+      スクロール連動板書
+      スライド発表
+      MP4 録画スタジオ
+    可視化
+      オフライン Mermaid
+      統合メディア埋め込み
+```
+````
+
+#### 5. 円グラフ（`pie`）
+比率や構成割合を一目で示す円グラフを描画します。
+
+````markdown
+```mermaid
+pie title 講義資料の構成比率
+    "基本概念の解説" : 45
+    "ハンズオン演習コード" : 35
+    "質疑応答とまとめ" : 20
+```
+````
+
+#### 6. ER 図（`erDiagram`）
+データベーステーブルやエンティティ間のリレーションを構造化して表現します。
+
+````markdown
+```mermaid
+erDiagram
+    WORKSPACE ||--o{ DOCUMENT : contains
+    DOCUMENT ||--o| MKINK : annotates
+    DOCUMENT ||--o{ SLIDE_CLIP : records
+```
+````
+
+### Preview インライン編集＆エクスポート保持
+- **Preview 即座編集**：描画された図解にカーソルを合わせると右上に **編集** ボタンが表示され、クリックしてその場で Mermaid コードを修正・即時反映できます。
+- **オフライン HTML・PDF エクスポート**：単体 HTML（`⇧⌘E`）、文書 PDF（`⇧⌘P`）、16:9 スライド PDF へ出力する際も、外部ネットワークなしでベクター SVG のまま鮮明に収録されます。
+
+---
+
+## 2. 統合 `![]()` メディア埋め込み — YouTube・動画（MP4）・音声（MP3）（`v1.1.1`）
+
+`v1.1.1` からは特殊な専用構文を覚えなくても、**標準 Markdown の画像記法 `![]()` 1つで画像・YouTube リンク・外部／ローカル動画・外部／ローカル音声をすべて埋め込めます** *(macOS・Windows・iOS・Android 全プラットフォーム対応)*。
+
+### 1つの記法に統一された4種メディア
 
 ```markdown
-![解説動画](https://youtu.be/dQw4w9WgXcQ)
-![デモ録画](./videos/demo.mp4)
-![音声ガイド](./audio/guide.mp3)
+<!-- 1. 標準画像 -->
+![アーキテクチャ図](./img/architecture.png)
+
+<!-- 2. YouTube 動画（16:9 ポスターカード → インライン再生） -->
+![](https://youtu.be/dQw4w9WgXcQ)
+![システム構成コアデモ](https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=90)
+
+<!-- 3. ローカル／外部動画（ネイティブ HTML5 <video> プレーヤー ＋ ローカル Byte-Range ストリーミング） -->
+![講義デモクリップ](./videos/demo.mp4)
+![発表録画](https://example.com/lecture.webm)
+
+<!-- 4. ローカル／外部音声（ネイティブ HTML5 <audio> プレーヤー ＋ ローカル Byte-Range ストリーミング） -->
+![英語発音解説](./audio/pronunciation.mp3)
+![ゼミ音声録音](./audio/session01.m4a)
 ```
 
-次へ：[2.7 オフライン8種チャート & 折りたたみ (:::collapse) →](./07-charts-collapse.html)
+### 対応メディア拡張子とローカルストリーミング
+- **動画（`<video controls>`）**：`.mp4`、`.webm`、`.mov`、`.m4v`、`.ogv`（外部 `https://` URL およびローカル相対パス `./videos/...` の双方に対応）
+- **音声（`<audio controls>`）**：`.mp3`、`.wav`、`.m4a`、`.ogg`、`.aac`、`.flac`、`.opus`（外部 URL およびローカル相対パス `./audio/...` の双方に対応）
+- **ローカル Byte-Range ストリーミング**：ローカルの動画・音声ファイルを HTTP `206 Partial Content` Byte-Range ストリーミングで配信するため、**大容量の MP4・MP3 でもシークバー移動や即時再生が途切れず滑らかに動作**します。
+- **Preview ＆ 16:9 スライド発表でのインライン再生**：別のプレーヤーアプリやブラウザへ切り替えず、文書本文や 16:9 発表画面の中でそのまま再生できます。
+
+### クイック挿入ダイアログ（YouTube 挿入ボタン・`書式 → YouTube 動画を挿入...`）
+1. 上部書式ツールバーの **YouTube 挿入** ボタン、メニュー **書式 → YouTube 動画を挿入...**、またはコマンドパレット（`⇧⌘K`）から起動します。
+2. クリップボードに YouTube URL がコピーされていれば、URL 入力欄へ **自動入力** されます。
+3. 必要に応じて表示タイトルや **開始時刻（`?t=90`、`1m30s` 等）** を指定して挿入すると、文書内にすっきりとした 16:9 ポスターカードが配置されます。
+
+### 従来の下位互換記法
+```markdown
+@[youtube](https://youtu.be/dQw4w9WgXcQ)
+@[youtube: システム構成コアデモ](https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=90)
+@youtube(https://youtu.be/dQw4w9WgXcQ)
+```
+```html
+<iframe src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ" title="YouTube video"></iframe>
+```
+
+### プライバシー重視のインライン再生＆GitHub 互換自動変換
+- **文書・スライド内インライン再生**：YouTube 16:9 ポスターカードをクリックすると、プライバシー強化ドメイン（`youtube-nocookie.com`）により文書内または 16:9 スライド発表画面内でそのまま再生されます。
+- **GitHub 互換標準 Markdown 自動変換**：**ファイル → エクスポート → GitHub 互換標準 Markdown（`.md`）** を実行すると、YouTube 埋め込みはクリック可能なサムネイルリンクへ、動画／音声埋め込みは互換リンク形式へ自動変換されます。
+
+```markdown
+[![システム構成コアデモ](https://img.youtube.com/vi/dQw4w9WgXcQ/hqdefault.jpg)](https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=90)
+```
+
+---
+
+[← 前へ：2.5 蛍光ペン・オフライン数式・Frontmatter・GitHub 互換変換]({{ '/jp/syntax/extended/05-highlight-math-yaml.html' | relative_url }}) | [拡張記法の概要]({{ '/jp/syntax/extended/index.html' | relative_url }}) | [次へ：2.7 オフライン 8種ベクターチャート＆折りたたみアコーディオン →]({{ '/jp/syntax/extended/07-charts-collapse.html' | relative_url }})

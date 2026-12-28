@@ -722,6 +722,126 @@
 
 
 
+<style>
+  /* Clean Box-Free Editorial Typography for Manual & Syntax Subpages */
+  .bd-content {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    color: #1e293b;
+  }
+  .ms-doc-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4f46e5;
+  }
+  .ms-doc-ver {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+  }
+  .ms-doc-banner-img {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    max-height: 248px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #eef2f6;
+  }
+  .ms-doc-key {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.16rem 0.48rem;
+    border-radius: 5px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+  .bd-content > h1:first-of-type {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    margin-top: 0.25rem;
+    margin-bottom: 1.15rem;
+  }
+  .bd-content > h2 {
+    font-size: 1.32rem;
+    font-weight: 750;
+    color: #0f172a;
+    margin-top: 2.35rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid #eef2f6;
+    letter-spacing: -0.015em;
+  }
+  .bd-content > h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 1.65rem;
+    margin-bottom: 0.6rem;
+  }
+  .bd-content > p,
+  .bd-content > ul li,
+  .bd-content > ol li {
+    line-height: 1.74;
+    color: #334155;
+  }
+  .bd-content blockquote {
+    border-left: 3px solid #6366f1;
+    background: #f8fafc;
+    padding: 0.85rem 1.15rem;
+    margin: 1.35rem 0;
+    border-radius: 0 10px 10px 0;
+    color: #334155;
+    font-size: 0.93rem;
+  }
+  .bd-content blockquote p:last-child { margin-bottom: 0; }
+  .bd-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-size: 0.9rem;
+  }
+  .bd-content table th {
+    text-align: left;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f8fafc;
+    padding: 0.68rem 0.85rem;
+    border-bottom: 1.5px solid #cbd5e1;
+  }
+  .bd-content table td {
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid #eef2f6;
+    color: #334155;
+    vertical-align: top;
+  }
+  .bd-content hr {
+    border: 0;
+    border-top: 1px solid #eef2f6;
+    margin: 2rem 0;
+    opacity: 1;
+  }
+  .bd-content pre {
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+  }
+  .bd-content code:not(pre code) {
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 0.12rem 0.38rem;
+    border-radius: 5px;
+    font-size: 0.86em;
+  }
+</style>
+
 <div class="container bd-gutter mt-3 my-md-4 bd-layout">
   <aside class="bd-sidebar scrollBar">
     <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="bdSidebar"
@@ -753,6 +873,33 @@
 
 
 
+<style>
+  #bd-docs-nav .bd-links-btn {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    text-align: left;
+  }
+  #bd-docs-nav .bd-links-btn-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  #bd-docs-nav .bd-links-btn svg {
+    flex-shrink: 0;
+  }
+  #bd-docs-nav a.bd-links-link {
+    display: block !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+</style>
+
 <nav class="bd-links w-100" id="bd-docs-nav" aria-label="Docs navigation">
   <ul class="bd-links-nav list-unstyled mb-0 pb-3 pb-md-2 pe-lg-2">
     <li class="bd-links-group py-2">
@@ -764,8 +911,9 @@
         <li>
           
             <a href="/jp/syntax/"
+              title="構文ガイドホーム"
               class="bd-links-link d-inline-block rounded ">
-              記法ガイドホーム
+              構文ガイドホーム
             </a>
           
         </li>
@@ -777,8 +925,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-2"
-              aria-expanded="true">
-              ① 標準 Markdown 記法
+              aria-expanded="true"
+              title="① 標準構文 (GFM)">
+              <span class="bd-links-btn-label">① 標準構文 (GFM)</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -790,36 +939,41 @@
                 
                 <li>
                   <a href="/jp/syntax/standard/"
+                    title="標準構文の概要"
                     class="bd-links-link d-inline-block rounded ">
-                    標準記法の概要と対応一覧
+                    標準構文の概要
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/standard/01-headings-emphasis.html"
+                    title="1.1 見出し・強調"
                     class="bd-links-link d-inline-block rounded active">
-                    1.1 見出し・段落・テキスト強調
+                    1.1 見出し・強調
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/standard/02-lists-quotes.html"
+                    title="1.2 リスト・色引用"
                     class="bd-links-link d-inline-block rounded ">
-                    1.2 リスト・チェックリスト・引用
+                    1.2 リスト・色引用
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/standard/03-links-images-tables.html"
+                    title="1.3 リンク・画像・表"
                     class="bd-links-link d-inline-block rounded ">
-                    1.3 リンク・標準画像・テーブル
+                    1.3 リンク・画像・表
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/standard/04-code-html.html"
+                    title="1.4 コード・HTML"
                     class="bd-links-link d-inline-block rounded ">
-                    1.4 コードブロック・Raw HTML
+                    1.4 コード・HTML
                   </a>
                 </li>
                 
@@ -835,8 +989,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-3"
-              aria-expanded="false">
-              ② 拡張 Markdown2 記法
+              aria-expanded="false"
+              title="② 拡張 (Markdown2)">
+              <span class="bd-links-btn-label">② 拡張 (Markdown2)</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -848,57 +1003,65 @@
                 
                 <li>
                   <a href="/jp/syntax/extended/"
+                    title="拡張構文の概要"
                     class="bd-links-link d-inline-block rounded ">
-                    Markdown2 の概要と設計原則
+                    拡張構文の概要
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/extended/01-image-layout.html"
+                    title="2.1 画像サイズ・配置"
                     class="bd-links-link d-inline-block rounded ">
-                    2.1 画像サイズ・配置・キャプション
+                    2.1 画像サイズ・配置
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/extended/02-columns.html"
+                    title="2.2 多段 (:::columns)"
                     class="bd-links-link d-inline-block rounded ">
-                    2.2 マルチカラム（:::columns）
+                    2.2 多段 (:::columns)
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/extended/03-callouts.html"
+                    title="2.3 コールアウト(互換)"
                     class="bd-links-link d-inline-block rounded ">
-                    2.3 コールアウト強調枠（:::callout）
+                    2.3 コールアウト(互換)
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/extended/04-includes.html"
+                    title="2.4 文書分割・結合"
                     class="bd-links-link d-inline-block rounded ">
-                    2.4 ドキュメント分割とインライン結合
+                    2.4 文書分割・結合
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/extended/05-highlight-math-yaml.html"
+                    title="2.5 蛍光ペン・数式"
                     class="bd-links-link d-inline-block rounded ">
-                    2.5 ハイライト・数式・Frontmatter
+                    2.5 蛍光ペン・数式
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/extended/06-mermaid-youtube.html"
+                    title="2.6 Mermaid・メディア"
                     class="bd-links-link d-inline-block rounded ">
-                    2.6 Mermaid & 統合 ![]() メディア
+                    2.6 Mermaid・メディア
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/extended/07-charts-collapse.html"
+                    title="2.7 8種チャート・折畳"
                     class="bd-links-link d-inline-block rounded ">
-                    2.7 8種チャート & 折りたたみ (:::collapse)
+                    2.7 8種チャート・折畳
                   </a>
                 </li>
                 
@@ -959,17 +1122,133 @@
 </nav>
 
     <div class="bd-content ps-lg-4">
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+  
+
+  <div class="ms-doc-visual-banner mb-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+      <span class="ms-doc-kicker">STANDARD MARKDOWN · COMMONMARK / GFM</span>
+      <span class="ms-doc-ver">MarkSketch v1.1.1</span>
+    </div>
+    <img src="/assets/img/features/manual_03_syntax.jpg"
+         alt="1.1 見出し・段落・テキスト強調"
+         class="ms-doc-banner-img"
+         loading="eager">
+  </div>
+
+
       <h1 id="11-見出し段落テキスト強調">1.1 見出し・段落・テキスト強調</h1>
 
-<p><code class="language-plaintext highlighter-rouge">#</code>〜<code class="language-plaintext highlighter-rouge">######</code> の見出しはリアルタイム目次（<code class="language-plaintext highlighter-rouge">⌃⌘2</code>）へ自動反映されます。</p>
+<h2 id="1-見出しheadings--完全対応">1. 見出し（Headings） — 完全対応</h2>
 
-<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gh"># 文書タイトル (H1)</span>
-<span class="gu">## セクション (H2)</span>
+<p><code class="language-plaintext highlighter-rouge">#</code> 記号を1個から6個まで並べて文書の階層構造を定義します。<code class="language-plaintext highlighter-rouge">#</code> の後ろには必ず半角スペースを1つ入れます。</p>
 
-<span class="gs">**太字**</span>、<span class="ge">*斜体*</span>、~~取り消し線~~、<span class="sb">`インラインコード`</span>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gh"># 見出し 1 (H1)</span>
+<span class="gu">## 見出し 2 (H2)</span>
+<span class="gu">### 見出し 3 (H3)</span>
+<span class="gu">#### 見出し 4 (H4)</span>
+<span class="gu">##### 見出し 5 (H5)</span>
+<span class="gu">###### 見出し 6 (H6)</span>
 </code></pre></div></div>
 
-<p><code class="language-plaintext highlighter-rouge">---</code> は文書内では水平線、16:9 スライド発表モード（<code class="language-plaintext highlighter-rouge">⌥⌘P</code>）ではスライド区切りとして機能します。</p>
+<ul>
+  <li><strong>ショートカット</strong>：<code class="language-plaintext highlighter-rouge">⌘1</code> 〜 <code class="language-plaintext highlighter-rouge">⌘6</code>（Windows Preview は <code class="language-plaintext highlighter-rouge">Ctrl+1</code> 〜 <code class="language-plaintext highlighter-rouge">Ctrl+6</code>）で現在行の見出しレベルを即座に設定できます。</li>
+  <li><strong>自動目次連携</strong>：MarkSketch はすべての見出しをリアルタイム解析して左の <strong>目次ツリー（<code class="language-plaintext highlighter-rouge">⌃⌘2</code>）</strong> に階層表示し、行番号モード（<code class="language-plaintext highlighter-rouge">⌥⌘L</code>）では各見出し横に <strong>折りたたみ／展開（<code class="language-plaintext highlighter-rouge">-</code> / <code class="language-plaintext highlighter-rouge">+</code>）</strong> ボタンを表示します。</li>
+  <li><strong>注意</strong>：下線型（Setext）見出し（<code class="language-plaintext highlighter-rouge">===</code>、<code class="language-plaintext highlighter-rouge">---</code>）には対応しておらず、<code class="language-plaintext highlighter-rouge">---</code> は水平区切り線として解釈されます。常に ATX（<code class="language-plaintext highlighter-rouge">#</code>）形式をお使いください。</li>
+</ul>
+
+<hr />
+
+<h2 id="2-段落および改行--完全対応">2. 段落および改行 — 完全対応</h2>
+
+<ul>
+  <li><strong>新しい段落</strong>：文章の間に <strong>空行を1行</strong> 入れると新しい段落（<code class="language-plaintext highlighter-rouge">&lt;p&gt;</code>）に分かれます。</li>
+  <li><strong>段落内改行</strong>：空行を入れず次の行へ続けて書くと <code class="language-plaintext highlighter-rouge">&lt;br /&gt;</code> で改行されます。</li>
+  <li><strong>Preview 編集</strong>：Preview モードで <code class="language-plaintext highlighter-rouge">Enter</code> を押すと自然に新しい段落が作成されます。</li>
+</ul>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>最初の段落です。
+同じ段落の中で改行されます。
+
+空行を入れると2番目の段落が始まります。
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="3-テキスト強調書式inline-formatting--完全対応">3. テキスト強調書式（Inline Formatting） — 完全対応</h2>
+
+<p>文章の中で太字・斜体・取り消し線・インラインコードを自由に組み合わせて使えます。</p>
+
+<ul>
+  <li><strong>太字</strong>：<code class="language-plaintext highlighter-rouge">**太字**</code> または <code class="language-plaintext highlighter-rouge">__太字__</code>（<code class="language-plaintext highlighter-rouge">⌘B</code> / <code class="language-plaintext highlighter-rouge">Ctrl+B</code>） → <strong>太字</strong></li>
+  <li><strong>斜体</strong>：<code class="language-plaintext highlighter-rouge">*斜体*</code> または <code class="language-plaintext highlighter-rouge">_斜体_</code>（<code class="language-plaintext highlighter-rouge">⌘I</code> / <code class="language-plaintext highlighter-rouge">Ctrl+I</code>） → <em>斜体</em></li>
+  <li><strong>太字かつ斜体</strong>：<code class="language-plaintext highlighter-rouge">***太字斜体***</code> → <strong><em>太字斜体</em></strong></li>
+  <li><strong>取り消し線（GFM）</strong>：<code class="language-plaintext highlighter-rouge">~~取り消し線~~</code>（<code class="language-plaintext highlighter-rouge">⇧⌘X</code> / 書式ツールバー） → <del>取り消し線</del></li>
+  <li><strong>インラインコード</strong>：<code class="language-plaintext highlighter-rouge">`let value = 42`</code>（<code class="language-plaintext highlighter-rouge">⌘E</code> / <code class="language-plaintext highlighter-rouge">Ctrl+E</code>） → <code class="language-plaintext highlighter-rouge">let value = 42</code></li>
+</ul>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gs">**太字**</span> または __太字__
+<span class="ge">*斜体*</span> または _斜体_
+<span class="ges">***太字斜体***</span>
+~~取り消し線~~
+インラインコードは <span class="sb">`let value = 42`</span> のようにバッククォートで囲みます。
+</code></pre></div></div>
+
+<blockquote>
+  <p><strong>実際のレンダリング結果：</strong><br />
+<strong>太字</strong> または <strong>太字</strong> / <em>斜体</em> または <em>斜体</em> / <strong><em>太字斜体</em></strong> / <del>取り消し線</del> / <code class="language-plaintext highlighter-rouge">let value = 42</code></p>
+</blockquote>
+
+<blockquote>
+  <p><strong>ヒント</strong>：蛍光ペン強調（<code class="language-plaintext highlighter-rouge">==強調==</code>）は標準 Markdown ではなく MarkSketch の拡張記法です。詳しくは <a href="/jp/syntax/extended/05-highlight-math-yaml.html">2.5 蛍光ペン・数式・Frontmatter</a> をご覧ください。</p>
+</blockquote>
+
+<hr />
+
+<h2 id="4-バックスラッシュエスケープ--完全対応">4. バックスラッシュエスケープ（<code class="language-plaintext highlighter-rouge">\</code>） — 完全対応</h2>
+
+<p>Markdown の書式記号を書式として解釈させず <strong>文字そのまま</strong> 表示したい場合は、記号の直前にバックスラッシュ（<code class="language-plaintext highlighter-rouge">\</code>）を付けます。</p>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="se">\*</span>アスタリスクをそのまま表示<span class="se">\*</span>
+<span class="se">\#</span> 見出しではないシャープ記号
+<span class="se">\|</span> 表の区切りではないパイプ記号
+</code></pre></div></div>
+
+<p><strong>レンダリング結果：</strong><br />
+*アスタリスクをそのまま表示* / # 見出しではないシャープ記号 / | 表の区切りではないパイプ記号</p>
+
+<ul>
+  <li>対応記号 17種：<code class="language-plaintext highlighter-rouge">\ * _ { } [ ] ( ) # + - . ! ~ $ | =</code></li>
+</ul>
+
+<hr />
+
+<table>
+  <tbody>
+    <tr>
+      <td><a href="/jp/syntax/standard/index.html">← 基本記法の概要</a></td>
+      <td><a href="/jp/syntax/index.html">記法ガイドトップ</a></td>
+      <td><a href="/jp/syntax/standard/02-lists-quotes.html">次へ：1.2 リスト・チェックリスト・引用 →</a></td>
+    </tr>
+  </tbody>
+</table>
 
     </div>
 

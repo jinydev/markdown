@@ -62,9 +62,9 @@
   </script>
 
   <!-- Begin Jekyll SEO tag v2.9.0 -->
-<title>② Extended Markdown2 Overview | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
+<title>Extended Syntax (Markdown2) Overview | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
 <meta name="generator" content="Jekyll v4.4.1" />
-<meta property="og:title" content="② Extended Markdown2 Overview" />
+<meta property="og:title" content="Extended Syntax (Markdown2) Overview" />
 <meta name="author" content="JinyDev" />
 <meta property="og:locale" content="en" />
 <meta name="description" content="Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android." />
@@ -76,9 +76,9 @@
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://mark.jiny.app/assets/img/marksketch_logo.png" />
-<meta name="twitter:title" content="② Extended Markdown2 Overview" />
+<meta name="twitter:title" content="Extended Syntax (Markdown2) Overview" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"② Extended Markdown2 Overview","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/syntax/extended/"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"Extended Syntax (Markdown2) Overview","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/syntax/extended/"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -722,6 +722,126 @@
 
 
 
+<style>
+  /* Clean Box-Free Editorial Typography for Manual & Syntax Subpages */
+  .bd-content {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    color: #1e293b;
+  }
+  .ms-doc-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4f46e5;
+  }
+  .ms-doc-ver {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+  }
+  .ms-doc-banner-img {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    max-height: 248px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #eef2f6;
+  }
+  .ms-doc-key {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.16rem 0.48rem;
+    border-radius: 5px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+  .bd-content > h1:first-of-type {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    margin-top: 0.25rem;
+    margin-bottom: 1.15rem;
+  }
+  .bd-content > h2 {
+    font-size: 1.32rem;
+    font-weight: 750;
+    color: #0f172a;
+    margin-top: 2.35rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid #eef2f6;
+    letter-spacing: -0.015em;
+  }
+  .bd-content > h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 1.65rem;
+    margin-bottom: 0.6rem;
+  }
+  .bd-content > p,
+  .bd-content > ul li,
+  .bd-content > ol li {
+    line-height: 1.74;
+    color: #334155;
+  }
+  .bd-content blockquote {
+    border-left: 3px solid #6366f1;
+    background: #f8fafc;
+    padding: 0.85rem 1.15rem;
+    margin: 1.35rem 0;
+    border-radius: 0 10px 10px 0;
+    color: #334155;
+    font-size: 0.93rem;
+  }
+  .bd-content blockquote p:last-child { margin-bottom: 0; }
+  .bd-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-size: 0.9rem;
+  }
+  .bd-content table th {
+    text-align: left;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f8fafc;
+    padding: 0.68rem 0.85rem;
+    border-bottom: 1.5px solid #cbd5e1;
+  }
+  .bd-content table td {
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid #eef2f6;
+    color: #334155;
+    vertical-align: top;
+  }
+  .bd-content hr {
+    border: 0;
+    border-top: 1px solid #eef2f6;
+    margin: 2rem 0;
+    opacity: 1;
+  }
+  .bd-content pre {
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+  }
+  .bd-content code:not(pre code) {
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 0.12rem 0.38rem;
+    border-radius: 5px;
+    font-size: 0.86em;
+  }
+</style>
+
 <div class="container bd-gutter mt-3 my-md-4 bd-layout">
   <aside class="bd-sidebar scrollBar">
     <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="bdSidebar"
@@ -753,6 +873,33 @@
 
 
 
+<style>
+  #bd-docs-nav .bd-links-btn {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    text-align: left;
+  }
+  #bd-docs-nav .bd-links-btn-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  #bd-docs-nav .bd-links-btn svg {
+    flex-shrink: 0;
+  }
+  #bd-docs-nav a.bd-links-link {
+    display: block !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+</style>
+
 <nav class="bd-links w-100" id="bd-docs-nav" aria-label="Docs navigation">
   <ul class="bd-links-nav list-unstyled mb-0 pb-3 pb-md-2 pe-lg-2">
     <li class="bd-links-group py-2">
@@ -764,6 +911,7 @@
         <li>
           
             <a href="/syntax/"
+              title="Syntax Guide Home"
               class="bd-links-link d-inline-block rounded ">
               Syntax Guide Home
             </a>
@@ -777,8 +925,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-2"
-              aria-expanded="false">
-              ① Standard Markdown
+              aria-expanded="false"
+              title="① Standard (GFM)">
+              <span class="bd-links-btn-label">① Standard (GFM)</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -790,36 +939,41 @@
                 
                 <li>
                   <a href="/syntax/standard/"
+                    title="Standard Overview"
                     class="bd-links-link d-inline-block rounded ">
-                    Overview & Compatibility
+                    Standard Overview
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/standard/01-headings-emphasis.html"
+                    title="1.1 Headings &amp; Style"
                     class="bd-links-link d-inline-block rounded ">
-                    1.1 Headings, Paragraphs & Emphasis
+                    1.1 Headings & Style
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/standard/02-lists-quotes.html"
+                    title="1.2 Lists &amp; Quotes"
                     class="bd-links-link d-inline-block rounded ">
-                    1.2 Lists, Checklists & Blockquotes
+                    1.2 Lists & Quotes
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/standard/03-links-images-tables.html"
+                    title="1.3 Links &amp; Tables"
                     class="bd-links-link d-inline-block rounded ">
-                    1.3 Links, Images & Tables
+                    1.3 Links & Tables
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/standard/04-code-html.html"
+                    title="1.4 Code &amp; HTML"
                     class="bd-links-link d-inline-block rounded ">
-                    1.4 Code Blocks & Raw HTML
+                    1.4 Code & HTML
                   </a>
                 </li>
                 
@@ -835,8 +989,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-3"
-              aria-expanded="true">
-              ② Extended Markdown2
+              aria-expanded="true"
+              title="② Markdown2">
+              <span class="bd-links-btn-label">② Markdown2</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -848,57 +1003,65 @@
                 
                 <li>
                   <a href="/syntax/extended/"
+                    title="Markdown2 Overview"
                     class="bd-links-link d-inline-block rounded active">
-                    Markdown2 Overview & Design
+                    Markdown2 Overview
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/01-image-layout.html"
+                    title="2.1 Image Layout"
                     class="bd-links-link d-inline-block rounded ">
-                    2.1 Image Sizing, Alignment & Captions
+                    2.1 Image Layout
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/02-columns.html"
+                    title="2.2 Columns (:::)"
                     class="bd-links-link d-inline-block rounded ">
-                    2.2 Multi-Column Layouts (:::columns)
+                    2.2 Columns (:::)
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/03-callouts.html"
+                    title="2.3 Callouts (Legacy)"
                     class="bd-links-link d-inline-block rounded ">
-                    2.3 Callout Boxes (:::callout)
+                    2.3 Callouts (Legacy)
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/04-includes.html"
+                    title="2.4 Doc Includes"
                     class="bd-links-link d-inline-block rounded ">
-                    2.4 Document Includes & Inline Merge
+                    2.4 Doc Includes
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/05-highlight-math-yaml.html"
+                    title="2.5 Highlight &amp; Math"
                     class="bd-links-link d-inline-block rounded ">
-                    2.5 Highlight, Math & Frontmatter
+                    2.5 Highlight & Math
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/06-mermaid-youtube.html"
+                    title="2.6 Mermaid &amp; Media"
                     class="bd-links-link d-inline-block rounded ">
-                    2.6 Offline Mermaid & Unified Media
+                    2.6 Mermaid & Media
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/07-charts-collapse.html"
+                    title="2.7 Charts &amp; Collapse"
                     class="bd-links-link d-inline-block rounded ">
-                    2.7 8-Type Charts & Collapse (:::collapse)
+                    2.7 Charts & Collapse
                   </a>
                 </li>
                 
@@ -943,7 +1106,7 @@
       
         
         
-          <li class="breadcrumb-item active" aria-current="page">② Extended Markdown2 Overview</li>
+          <li class="breadcrumb-item active" aria-current="page">2. Extended Syntax (Markdown2) Overview</li>
         
       
     
@@ -951,19 +1114,137 @@
 </nav>
 
     <div class="bd-content ps-lg-4">
-      <h1 id="-extended-markdown2-overview">② Extended Markdown2 Overview</h1>
+      
 
-<p><strong>Markdown2</strong> adds clean, human-readable visual layout blocks while keeping your files 100% plain text and easy to export to standard GitHub Markdown whenever needed.</p>
 
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+  
+
+  <div class="ms-doc-visual-banner mb-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+      <span class="ms-doc-kicker">MARKDOWN2 EXTENDED SYNTAX</span>
+      <span class="ms-doc-ver">MarkSketch v1.1.1</span>
+    </div>
+    <img src="/assets/img/features/syntax_extended_banner.jpg"
+         alt="2. Extended Syntax (Markdown2) Overview"
+         class="ms-doc-banner-img"
+         loading="eager">
+  </div>
+
+
+      <h1 id="2-extended-syntax-marksketch-markdown2-overview">2. Extended Syntax (MarkSketch Markdown2) Overview</h1>
+
+<p><strong>Markdown2</strong> is MarkSketch’s clean, human-readable extension layer built for lecture decks, technical specifications, and publication-grade reports—giving you rich visual layouts without messy HTML.</p>
+
+<blockquote>
+  <p><strong>Three Core Design Principles of Markdown2</strong></p>
+  <ol>
+    <li><strong>100% Backward Compatible with Standard Markdown</strong>: Existing CommonMark/GFM files work untouched without changing a single character.</li>
+    <li><strong>Unified <code class="language-plaintext highlighter-rouge">{...}</code> Attribute Grammar &amp; Direct Preview Controls</strong>: Images, columns, and collapsible containers share one consistent <code class="language-plaintext highlighter-rouge">{key=value shorthand}</code> syntax, and macOS Preview lets you resize or adjust attributes visually with your mouse.</li>
+    <li><strong>Zero Vendor Lock-In</strong>: One click on <strong>Export → GitHub-Compatible Standard Markdown (<code class="language-plaintext highlighter-rouge">.md</code>)</strong> automatically converts every Markdown2 block into clean standard Markdown + GitHub-safe HTML for GitHub and Notion.</li>
+  </ol>
+</blockquote>
+
+<hr />
+
+<h2 id="1-seven-core-markdown2-capabilities">1. Seven Core Markdown2 Capabilities</h2>
+
+<h3 id="1-image-sizing-alignment-aspect-ratio--captions-altimgapngw60-center">1. Image Sizing, Alignment, Aspect Ratio &amp; Captions (<code class="language-plaintext highlighter-rouge">![Alt](./img/a.png){w=60% center}</code>)</h3>
 <ul>
-  <li><a href="/syntax/extended/01-image-layout.html">2.1 Image Sizing, Alignment &amp; Captions</a></li>
-  <li><a href="/syntax/extended/02-columns.html">2.2 Multi-Column Layouts (<code class="language-plaintext highlighter-rouge">:::columns</code>)</a></li>
-  <li><a href="/syntax/extended/03-callouts.html">2.3 Callout Boxes (<code class="language-plaintext highlighter-rouge">:::callout</code>)</a></li>
-  <li><a href="/syntax/extended/04-includes.html">2.4 Document Includes &amp; Inline Merge</a></li>
-  <li><a href="/syntax/extended/05-highlight-math-yaml.html">2.5 Highlight, LaTeX Math &amp; YAML Frontmatter</a></li>
-  <li><a href="/syntax/extended/06-mermaid-youtube.html">2.6 Offline 6-Type Mermaid &amp; Unified <code class="language-plaintext highlighter-rouge">![]()</code> Media Embeds</a></li>
-  <li><a href="/syntax/extended/07-charts-collapse.html">2.7 Offline 8-Type Vector Charts (<code class="language-plaintext highlighter-rouge">chart</code>/<code class="language-plaintext highlighter-rouge">graph</code>) &amp; Collapsible Accordions (<code class="language-plaintext highlighter-rouge">:::collapse</code>)</a></li>
+  <li>Set width, alignment, shadows, rounded corners, aspect ratios, and figure captions cleanly—auto-exporting to <code class="language-plaintext highlighter-rouge">&lt;p align="center"&gt;&lt;img ...&gt;&lt;/p&gt;</code> for GitHub.</li>
+  <li>Place two images side by side on one line (<code class="language-plaintext highlighter-rouge">{w=48%}</code>) or open existing Obsidian pipe-size syntax (<code class="language-plaintext highlighter-rouge">![Alt|480x320](./a.png)</code>, Apple engine).</li>
 </ul>
+
+<h3 id="2-multi-column-layouts-columnsratio46-divider--">2. Multi-Column Layouts (<code class="language-plaintext highlighter-rouge">:::columns{ratio=4:6 divider}</code> + <code class="language-plaintext highlighter-rouge">|||</code>)</h3>
+<ul>
+  <li>Create 2- to 4-column side-by-side layouts and summary cards with zero <code class="language-plaintext highlighter-rouge">&lt;div&gt;</code> boilerplate—auto-exporting to standard HTML <code class="language-plaintext highlighter-rouge">&lt;table&gt;</code> layouts for GitHub.</li>
+</ul>
+
+<h3 id="3-semantic-callout-boxes-callouttip-titletip--multi-color--blockquotes">3. Semantic Callout Boxes (<code class="language-plaintext highlighter-rouge">:::callout{tip title="Tip"}</code>) &amp; Multi-Color <code class="language-plaintext highlighter-rouge">&gt;</code> Blockquotes</h3>
+<ul>
+  <li>Supports legacy 5-type callouts (<code class="language-plaintext highlighter-rouge">note</code>, <code class="language-plaintext highlighter-rouge">info</code>, <code class="language-plaintext highlighter-rouge">tip</code>, <code class="language-plaintext highlighter-rouge">warning</code>, <code class="language-plaintext highlighter-rouge">danger</code>) plus <strong>v1.1.1 8-color standard <code class="language-plaintext highlighter-rouge">&gt; [!color]</code> callout notes</strong>—both exporting cleanly to official GitHub Alerts (<code class="language-plaintext highlighter-rouge">&gt; [!TIP]</code>).</li>
+</ul>
+
+<h3 id="4-modular-document-includes-chapter-1ch1md">4. Modular Document Includes (<code class="language-plaintext highlighter-rouge">![Chapter 1](./ch1.md)</code>)</h3>
+<ul>
+  <li>Break long books or courses into clean chapter <code class="language-plaintext highlighter-rouge">.md</code> files, render them inline inside a master document, and flatten into a single <code class="language-plaintext highlighter-rouge">.md</code> anytime (<code class="language-plaintext highlighter-rouge">⇧⌘M</code>).</li>
+</ul>
+
+<h3 id="5-highlights-offline-latexmathml--yaml-frontmatter">5. Highlights, Offline LaTeX→MathML &amp; YAML Frontmatter</h3>
+<ul>
+  <li>Supports <code class="language-plaintext highlighter-rouge">==highlighted text==</code> yellow markers, Zero-CDN offline <code class="language-plaintext highlighter-rouge">$E=mc^2$</code> / <code class="language-plaintext highlighter-rouge">$$ ... $$</code> native MathML Core equations, and clean top-of-document YAML metadata cards (<code class="language-plaintext highlighter-rouge">--- ... ---</code>).</li>
+</ul>
+
+<h3 id="6-offline-6-type-mermaid-diagrams--unified--media-embeds-youtube--mp4--mp3">6. Offline 6-Type Mermaid Diagrams &amp; Unified <code class="language-plaintext highlighter-rouge">![]()</code> Media Embeds (YouTube · MP4 · MP3)</h3>
+<ul>
+  <li>Renders <code class="language-plaintext highlighter-rouge">flowchart</code>, <code class="language-plaintext highlighter-rouge">sequenceDiagram</code>, <code class="language-plaintext highlighter-rouge">stateDiagram-v2</code>, <code class="language-plaintext highlighter-rouge">mindmap</code>, <code class="language-plaintext highlighter-rouge">pie</code>, and <code class="language-plaintext highlighter-rouge">erDiagram</code> 100% offline as pure vector SVGs, and plays images, YouTube links, external/local videos (<code class="language-plaintext highlighter-rouge">.mp4</code>, <code class="language-plaintext highlighter-rouge">.webm</code>, <code class="language-plaintext highlighter-rouge">.mov</code>, <code class="language-plaintext highlighter-rouge">.m4v</code>, <code class="language-plaintext highlighter-rouge">.ogv</code>), and audio (<code class="language-plaintext highlighter-rouge">.mp3</code>, <code class="language-plaintext highlighter-rouge">.wav</code>, <code class="language-plaintext highlighter-rouge">.m4a</code>, <code class="language-plaintext highlighter-rouge">.ogg</code>, <code class="language-plaintext highlighter-rouge">.aac</code>, <code class="language-plaintext highlighter-rouge">.flac</code>, <code class="language-plaintext highlighter-rouge">.opus</code>) inline via standard <code class="language-plaintext highlighter-rouge">![]()</code> with local Byte-Range streaming.</li>
+</ul>
+
+<h3 id="7-offline-8-type-vector-charts--chart---graph---collapsible-accordions-collapse">7. Offline 8-Type Vector Charts (<code class="language-plaintext highlighter-rouge"> </code><code class="language-plaintext highlighter-rouge">chart ` / `</code><code class="language-plaintext highlighter-rouge">graph </code>) &amp; Collapsible Accordions (<code class="language-plaintext highlighter-rouge">:::collapse</code>)</h3>
+<ul>
+  <li>Renders <code class="language-plaintext highlighter-rouge">bar</code>, <code class="language-plaintext highlighter-rouge">hbar</code>, <code class="language-plaintext highlighter-rouge">line</code>, <code class="language-plaintext highlighter-rouge">area</code>, <code class="language-plaintext highlighter-rouge">pie</code>, <code class="language-plaintext highlighter-rouge">donut</code>, <code class="language-plaintext highlighter-rouge">radar</code>, and <code class="language-plaintext highlighter-rouge">scatter</code> charts 100% offline as crisp vector SVGs with a dedicated Chart toolbar menu and inline Preview Edit/Apply.</li>
+  <li><code class="language-plaintext highlighter-rouge">:::collapse Title</code>, <code class="language-plaintext highlighter-rouge">:::collapse{title="Title" open}</code>, and <code class="language-plaintext highlighter-rouge">:::details</code> support interactive Preview toggle, lossless round-trip editing, and automatic GitHub <code class="language-plaintext highlighter-rouge">&lt;details&gt;&lt;summary&gt;</code> export.</li>
+</ul>
+
+<hr />
+
+<h2 id="2-platform-support-matrix">2. Platform Support Matrix</h2>
+
+<h3 id="macos--ipad--iphone-shared-apple-marksketch-engine">macOS · iPad · iPhone (Shared Apple MarkSketch Engine)</h3>
+<ul>
+  <li><strong>Complete Markdown2 feature set</strong>, <strong>Modular Document Includes (<code class="language-plaintext highlighter-rouge">![Title](./sub.md)</code>)</strong>, <strong>Obsidian <code class="language-plaintext highlighter-rouge">|WxH</code> image sizing</strong>, and <strong>forever-free GitHub-Compatible Export</strong>.</li>
+  <li>macOS desktop additionally provides <strong>Preview drag-resize handles, floating column toolbars, Extract Selection to File (<code class="language-plaintext highlighter-rouge">⌥⌘E</code>), Auto-Split by <code class="language-plaintext highlighter-rouge">##</code>, and Merged Single <code class="language-plaintext highlighter-rouge">.md</code> Export (<code class="language-plaintext highlighter-rouge">⇧⌘M</code>)</strong>.</li>
+</ul>
+
+<h3 id="windows-marksketchcore-c">Windows (<code class="language-plaintext highlighter-rouge">MarkSketch.Core</code> C#)</h3>
+<ul>
+  <li><strong>Core Markdown2</strong> (<code class="language-plaintext highlighter-rouge">w=</code>, <code class="language-plaintext highlighter-rouge">center</code>, <code class="language-plaintext highlighter-rouge">shadow</code>, <code class="language-plaintext highlighter-rouge">rounded</code>, <code class="language-plaintext highlighter-rouge">caption=</code>, <code class="language-plaintext highlighter-rouge">:::columns</code>, <code class="language-plaintext highlighter-rouge">:::callout</code>, <code class="language-plaintext highlighter-rouge">==</code>, <code class="language-plaintext highlighter-rouge">$$</code>, Frontmatter, 8-type offline charts, <code class="language-plaintext highlighter-rouge">:::collapse</code>), <strong>Modular Document Includes (<code class="language-plaintext highlighter-rouge">![Title](./sub.md)</code>)</strong>, and <strong>forever-free GitHub-Compatible Export</strong>.</li>
+</ul>
+
+<h3 id="android-commarkquillappcore-pure-java">Android (<code class="language-plaintext highlighter-rouge">com.markquill.app.core</code> Pure Java)</h3>
+<ul>
+  <li><strong>Core Markdown2</strong> (<code class="language-plaintext highlighter-rouge">w=</code>, <code class="language-plaintext highlighter-rouge">center</code>, <code class="language-plaintext highlighter-rouge">right</code>, <code class="language-plaintext highlighter-rouge">shadow</code>, <code class="language-plaintext highlighter-rouge">border</code>, <code class="language-plaintext highlighter-rouge">round/radius</code>, <code class="language-plaintext highlighter-rouge">caption=</code>, <code class="language-plaintext highlighter-rouge">:::columns</code>, <code class="language-plaintext highlighter-rouge">:::callout</code>, <code class="language-plaintext highlighter-rouge">==</code>, <code class="language-plaintext highlighter-rouge">$$</code>, Frontmatter, 8-type offline charts, <code class="language-plaintext highlighter-rouge">:::collapse</code>) and <strong>forever-free GitHub-Compatible Export</strong>.</li>
+  <li><em>(Modular includes <code class="language-plaintext highlighter-rouge">![Title](./sub.md)</code> planned for a future update.)</em></li>
+</ul>
+
+<hr />
+
+<h2 id="3-extended-syntax-chapters">3. Extended Syntax Chapters</h2>
+<ol>
+  <li><a href="/syntax/extended/01-image-layout.html">2.1 Image Sizing, Alignment, Aspect Ratio &amp; Captions (<code class="language-plaintext highlighter-rouge">{...}</code>)</a></li>
+  <li><a href="/syntax/extended/02-columns.html">2.2 Multi-Column Layouts (<code class="language-plaintext highlighter-rouge">:::columns</code> + <code class="language-plaintext highlighter-rouge">|||</code>)</a></li>
+  <li><a href="/syntax/extended/03-callouts.html">2.3 Callout Boxes (<code class="language-plaintext highlighter-rouge">:::callout</code>)</a></li>
+  <li><a href="/syntax/extended/04-includes.html">2.4 Modular Document Split &amp; Inline Merge (<code class="language-plaintext highlighter-rouge">![Title](./file.html)</code>)</a></li>
+  <li><a href="/syntax/extended/05-highlight-math-yaml.html">2.5 Highlights, Offline LaTeX→MathML, Frontmatter &amp; GitHub Export</a></li>
+  <li><a href="/syntax/extended/06-mermaid-youtube.html">2.6 Offline 6-Type Mermaid Diagrams &amp; Unified <code class="language-plaintext highlighter-rouge">![]()</code> Media Embeds</a></li>
+  <li><a href="/syntax/extended/07-charts-collapse.html">2.7 Offline 8-Type Vector Charts (<code class="language-plaintext highlighter-rouge">chart</code>/<code class="language-plaintext highlighter-rouge">graph</code>) &amp; Collapsible Accordions (<code class="language-plaintext highlighter-rouge">:::collapse</code>)</a></li>
+</ol>
+
+<hr />
+
+<table>
+  <tbody>
+    <tr>
+      <td><a href="/syntax/">← Syntax Home</a></td>
+      <td><a href="/syntax/standard/">Standard Markdown Overview</a></td>
+      <td><a href="/syntax/extended/01-image-layout.html">Next: 2.1 Image Sizing &amp; Alignment →</a></td>
+    </tr>
+  </tbody>
+</table>
 
     </div>
 

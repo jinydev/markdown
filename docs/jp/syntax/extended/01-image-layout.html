@@ -62,9 +62,9 @@
   </script>
 
   <!-- Begin Jekyll SEO tag v2.9.0 -->
-<title>2.1 画像サイズ・配置・キャプション | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
+<title>2.1 画像サイズ・配置・比率・キャプション（Markdown2） | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
 <meta name="generator" content="Jekyll v4.4.1" />
-<meta property="og:title" content="2.1 画像サイズ・配置・キャプション" />
+<meta property="og:title" content="2.1 画像サイズ・配置・比率・キャプション（Markdown2）" />
 <meta name="author" content="JinyDev" />
 <meta property="og:locale" content="en" />
 <meta name="description" content="Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android." />
@@ -76,9 +76,9 @@
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://mark.jiny.app/assets/img/marksketch_logo.png" />
-<meta name="twitter:title" content="2.1 画像サイズ・配置・キャプション" />
+<meta name="twitter:title" content="2.1 画像サイズ・配置・比率・キャプション（Markdown2）" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"2.1 画像サイズ・配置・キャプション","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/jp/syntax/extended/01-image-layout.html"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"2.1 画像サイズ・配置・比率・キャプション（Markdown2）","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/jp/syntax/extended/01-image-layout.html"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -722,6 +722,126 @@
 
 
 
+<style>
+  /* Clean Box-Free Editorial Typography for Manual & Syntax Subpages */
+  .bd-content {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    color: #1e293b;
+  }
+  .ms-doc-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4f46e5;
+  }
+  .ms-doc-ver {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+  }
+  .ms-doc-banner-img {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    max-height: 248px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #eef2f6;
+  }
+  .ms-doc-key {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.16rem 0.48rem;
+    border-radius: 5px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+  .bd-content > h1:first-of-type {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    margin-top: 0.25rem;
+    margin-bottom: 1.15rem;
+  }
+  .bd-content > h2 {
+    font-size: 1.32rem;
+    font-weight: 750;
+    color: #0f172a;
+    margin-top: 2.35rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid #eef2f6;
+    letter-spacing: -0.015em;
+  }
+  .bd-content > h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 1.65rem;
+    margin-bottom: 0.6rem;
+  }
+  .bd-content > p,
+  .bd-content > ul li,
+  .bd-content > ol li {
+    line-height: 1.74;
+    color: #334155;
+  }
+  .bd-content blockquote {
+    border-left: 3px solid #6366f1;
+    background: #f8fafc;
+    padding: 0.85rem 1.15rem;
+    margin: 1.35rem 0;
+    border-radius: 0 10px 10px 0;
+    color: #334155;
+    font-size: 0.93rem;
+  }
+  .bd-content blockquote p:last-child { margin-bottom: 0; }
+  .bd-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-size: 0.9rem;
+  }
+  .bd-content table th {
+    text-align: left;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f8fafc;
+    padding: 0.68rem 0.85rem;
+    border-bottom: 1.5px solid #cbd5e1;
+  }
+  .bd-content table td {
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid #eef2f6;
+    color: #334155;
+    vertical-align: top;
+  }
+  .bd-content hr {
+    border: 0;
+    border-top: 1px solid #eef2f6;
+    margin: 2rem 0;
+    opacity: 1;
+  }
+  .bd-content pre {
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+  }
+  .bd-content code:not(pre code) {
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 0.12rem 0.38rem;
+    border-radius: 5px;
+    font-size: 0.86em;
+  }
+</style>
+
 <div class="container bd-gutter mt-3 my-md-4 bd-layout">
   <aside class="bd-sidebar scrollBar">
     <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="bdSidebar"
@@ -753,6 +873,33 @@
 
 
 
+<style>
+  #bd-docs-nav .bd-links-btn {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    text-align: left;
+  }
+  #bd-docs-nav .bd-links-btn-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  #bd-docs-nav .bd-links-btn svg {
+    flex-shrink: 0;
+  }
+  #bd-docs-nav a.bd-links-link {
+    display: block !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+</style>
+
 <nav class="bd-links w-100" id="bd-docs-nav" aria-label="Docs navigation">
   <ul class="bd-links-nav list-unstyled mb-0 pb-3 pb-md-2 pe-lg-2">
     <li class="bd-links-group py-2">
@@ -764,8 +911,9 @@
         <li>
           
             <a href="/jp/syntax/"
+              title="構文ガイドホーム"
               class="bd-links-link d-inline-block rounded ">
-              記法ガイドホーム
+              構文ガイドホーム
             </a>
           
         </li>
@@ -777,8 +925,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-2"
-              aria-expanded="false">
-              ① 標準 Markdown 記法
+              aria-expanded="false"
+              title="① 標準構文 (GFM)">
+              <span class="bd-links-btn-label">① 標準構文 (GFM)</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -790,36 +939,41 @@
                 
                 <li>
                   <a href="/jp/syntax/standard/"
+                    title="標準構文の概要"
                     class="bd-links-link d-inline-block rounded ">
-                    標準記法の概要と対応一覧
+                    標準構文の概要
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/standard/01-headings-emphasis.html"
+                    title="1.1 見出し・強調"
                     class="bd-links-link d-inline-block rounded ">
-                    1.1 見出し・段落・テキスト強調
+                    1.1 見出し・強調
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/standard/02-lists-quotes.html"
+                    title="1.2 リスト・色引用"
                     class="bd-links-link d-inline-block rounded ">
-                    1.2 リスト・チェックリスト・引用
+                    1.2 リスト・色引用
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/standard/03-links-images-tables.html"
+                    title="1.3 リンク・画像・表"
                     class="bd-links-link d-inline-block rounded ">
-                    1.3 リンク・標準画像・テーブル
+                    1.3 リンク・画像・表
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/standard/04-code-html.html"
+                    title="1.4 コード・HTML"
                     class="bd-links-link d-inline-block rounded ">
-                    1.4 コードブロック・Raw HTML
+                    1.4 コード・HTML
                   </a>
                 </li>
                 
@@ -835,8 +989,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-3"
-              aria-expanded="true">
-              ② 拡張 Markdown2 記法
+              aria-expanded="true"
+              title="② 拡張 (Markdown2)">
+              <span class="bd-links-btn-label">② 拡張 (Markdown2)</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -848,57 +1003,65 @@
                 
                 <li>
                   <a href="/jp/syntax/extended/"
+                    title="拡張構文の概要"
                     class="bd-links-link d-inline-block rounded ">
-                    Markdown2 の概要と設計原則
+                    拡張構文の概要
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/extended/01-image-layout.html"
+                    title="2.1 画像サイズ・配置"
                     class="bd-links-link d-inline-block rounded active">
-                    2.1 画像サイズ・配置・キャプション
+                    2.1 画像サイズ・配置
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/extended/02-columns.html"
+                    title="2.2 多段 (:::columns)"
                     class="bd-links-link d-inline-block rounded ">
-                    2.2 マルチカラム（:::columns）
+                    2.2 多段 (:::columns)
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/extended/03-callouts.html"
+                    title="2.3 コールアウト(互換)"
                     class="bd-links-link d-inline-block rounded ">
-                    2.3 コールアウト強調枠（:::callout）
+                    2.3 コールアウト(互換)
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/extended/04-includes.html"
+                    title="2.4 文書分割・結合"
                     class="bd-links-link d-inline-block rounded ">
-                    2.4 ドキュメント分割とインライン結合
+                    2.4 文書分割・結合
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/extended/05-highlight-math-yaml.html"
+                    title="2.5 蛍光ペン・数式"
                     class="bd-links-link d-inline-block rounded ">
-                    2.5 ハイライト・数式・Frontmatter
+                    2.5 蛍光ペン・数式
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/extended/06-mermaid-youtube.html"
+                    title="2.6 Mermaid・メディア"
                     class="bd-links-link d-inline-block rounded ">
-                    2.6 Mermaid & 統合 ![]() メディア
+                    2.6 Mermaid・メディア
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/extended/07-charts-collapse.html"
+                    title="2.7 8種チャート・折畳"
                     class="bd-links-link d-inline-block rounded ">
-                    2.7 8種チャート & 折りたたみ (:::collapse)
+                    2.7 8種チャート・折畳
                   </a>
                 </li>
                 
@@ -951,7 +1114,7 @@
       
         
         
-          <li class="breadcrumb-item active" aria-current="page">2.1 画像サイズ・配置・キャプション</li>
+          <li class="breadcrumb-item active" aria-current="page">2.1 画像サイズ・配置・比率・キャプション（Markdown2）</li>
         
       
     
@@ -959,12 +1122,134 @@
 </nav>
 
     <div class="bd-content ps-lg-4">
-      <h1 id="21-画像サイズ配置キャプション">2.1 画像サイズ・配置・キャプション</h1>
+      
 
-<p>HTML を書かずに画像の幅・配置・キャプションを指定でき、Preview 上のクリック操作でも直感的に調整できます。</p>
 
-<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">![</span><span class="nv">システム構成</span><span class="p">](</span><span class="sx">./diagram.png</span><span class="p">)</span>{width=75% align=center caption="図 1. ローカル優先の同期アーキテクチャ"}
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+  
+
+  <div class="ms-doc-visual-banner mb-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+      <span class="ms-doc-kicker">MARKDOWN2 EXTENDED SYNTAX</span>
+      <span class="ms-doc-ver">MarkSketch v1.1.1</span>
+    </div>
+    <img src="/assets/img/features/syntax_extended_banner.jpg"
+         alt="2.1 画像サイズ・配置・比率・キャプション（Markdown2）"
+         class="ms-doc-banner-img"
+         loading="eager">
+  </div>
+
+
+      <h1 id="21-画像サイズ配置比率キャプションalturl">2.1 画像サイズ・配置・比率・キャプション（<code class="language-plaintext highlighter-rouge">![alt](url){...}</code>）</h1>
+
+<p>標準 Markdown の <code class="language-plaintext highlighter-rouge">![alt](url)</code> では、画像のサイズ・配置・キャプションを指定できません。<br />
+MarkSketch は標準画像記法の直後に <strong><code class="language-plaintext highlighter-rouge">{...}</code> 属性ブロック</strong> を添える簡潔な拡張記法と、<strong>Preview クリックドラッグリサイズ・フローティングツールバー</strong> を提供しています。</p>
+
+<hr />
+
+<blockquote>
+  <p><strong>4プラットフォーム共通のコア属性</strong>：<code class="language-plaintext highlighter-rouge">w=&lt;N%|Npx&gt;</code>、<code class="language-plaintext highlighter-rouge">center</code>、<code class="language-plaintext highlighter-rouge">right</code>、<code class="language-plaintext highlighter-rouge">shadow</code>、<code class="language-plaintext highlighter-rouge">caption="..."</code> は <strong>macOS・Windows・iPad / iPhone・Android 全プラットフォーム</strong> で共通レンダリングされます。<code class="language-plaintext highlighter-rouge">ratio=</code>、<code class="language-plaintext highlighter-rouge">fit=</code>、<code class="language-plaintext highlighter-rouge">float=</code>、Obsidian <code class="language-plaintext highlighter-rouge">|WxH</code> 記法および下記3節の Preview ドラッグリサイズは <strong>macOS（MarkSketch エンジン）</strong> 拡張機能です <em>(角丸は macOS / iPadOS / Android が <code class="language-plaintext highlighter-rouge">round</code> / <code class="language-plaintext highlighter-rouge">radius=</code>、Windows が <code class="language-plaintext highlighter-rouge">rounded</code> に対応)</em>。</p>
+</blockquote>
+
+<h2 id="1-対応属性の全一覧">1. 対応属性の全一覧</h2>
+
+<h3 id="サイズおよび配置4プラットフォーム共通コア">サイズおよび配置（4プラットフォーム共通コア）</h3>
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">width=&lt;値&gt;</code> / <code class="language-plaintext highlighter-rouge">w=&lt;値&gt;</code></strong>：幅を指定します（<code class="language-plaintext highlighter-rouge">w=60%</code>、<code class="language-plaintext highlighter-rouge">w=480</code>、<code class="language-plaintext highlighter-rouge">w=480px</code>）。高さを省略すると元のアスペクト比を自動維持します。</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">align=&lt;方向&gt;</code> / <code class="language-plaintext highlighter-rouge">left</code>、<code class="language-plaintext highlighter-rouge">center</code>、<code class="language-plaintext highlighter-rouge">right</code></strong>：ブロック画像の水平揃えを指定します（既定値 <code class="language-plaintext highlighter-rouge">left</code>）。</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">caption="..."</code></strong>：画像の下に <code class="language-plaintext highlighter-rouge">&lt;figcaption&gt;</code> セマンティックキャプションを表示します（例：<code class="language-plaintext highlighter-rouge">caption="図 1. 構成図"</code>）。</li>
+</ul>
+
+<h3 id="装飾スタイル">装飾スタイル</h3>
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">shadow</code></strong>：自然な立体シャドウを適用します（全プラットフォーム）。</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">border</code></strong>：白背景スクリーンショットの境界を明確にする 1px 外枠を追加します（macOS・iPad / iPhone・Android）。</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">radius=&lt;px&gt;</code> / <code class="language-plaintext highlighter-rouge">round</code> / <code class="language-plaintext highlighter-rouge">rounded</code></strong>：角丸を適用します（macOS・iPadOS・Android は <code class="language-plaintext highlighter-rouge">round</code> / <code class="language-plaintext highlighter-rouge">radius=</code>、Windows は <code class="language-plaintext highlighter-rouge">rounded</code>）。</li>
+</ul>
+
+<h3 id="高度な比率回り込み配置macosipad--iphone-marksketch-エンジン">高度な比率・回り込み配置（macOS・iPad / iPhone MarkSketch エンジン）</h3>
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">height=&lt;値&gt;</code> / <code class="language-plaintext highlighter-rouge">h=&lt;値&gt;</code></strong>：高さを指定します（<code class="language-plaintext highlighter-rouge">h=300</code>、<code class="language-plaintext highlighter-rouge">h=300px</code>、<code class="language-plaintext highlighter-rouge">h=50vh</code>）。</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">ratio=&lt;比率&gt;</code> / <code class="language-plaintext highlighter-rouge">aspect=&lt;比率&gt;</code></strong>：CSS <code class="language-plaintext highlighter-rouge">aspect-ratio</code> で比率を固定します（<code class="language-plaintext highlighter-rouge">16:9</code>、<code class="language-plaintext highlighter-rouge">4:3</code>、<code class="language-plaintext highlighter-rouge">1:1</code>、<code class="language-plaintext highlighter-rouge">3:2</code>、<code class="language-plaintext highlighter-rouge">21:9</code>、<code class="language-plaintext highlighter-rouge">auto</code>、<code class="language-plaintext highlighter-rouge">free</code>）。</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">fit=&lt;方式&gt;</code></strong>：比率指定時のフィット方法を指定します（<code class="language-plaintext highlighter-rouge">contain</code> 既定、<code class="language-plaintext highlighter-rouge">cover</code>、<code class="language-plaintext highlighter-rouge">fill</code>）。</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">float=&lt;方向&gt;</code></strong>：本文テキストを画像の横へ回り込ませます（<code class="language-plaintext highlighter-rouge">float=left</code>、<code class="language-plaintext highlighter-rouge">float=right</code>）。</li>
+</ul>
+
+<hr />
+
+<h2 id="2-実践的な記述例">2. 実践的な記述例</h2>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">&lt;!-- 1. 幅 60% ＋ 中央揃え ＋ シャドウ --&gt;</span>
+<span class="p">![</span><span class="nv">アーキテクチャ</span><span class="p">](</span><span class="sx">./img/arch.png</span><span class="p">)</span>{w=60% center shadow}
+
+<span class="c">&lt;!-- 2. 16:9 比率トリミング ＋ 角丸 ＋ 枠線 ＋ キャプション --&gt;</span>
+<span class="p">![</span><span class="nv">講義表紙</span><span class="p">](</span><span class="sx">./img/cover.jpg</span><span class="p">)</span>{w=80% center ratio=16:9 fit=cover border radius=12 caption="図 1. MarkSketch 実行画面"}
+
+<span class="c">&lt;!-- 3. 2枚の画像を1行に横並び配置（比較画面に最適） --&gt;</span>
+<span class="p">![</span><span class="nv">改善前</span><span class="p">](</span><span class="sx">./img/before.png</span><span class="p">)</span>{w=48% border} !<span class="p">[</span><span class="nv">改善後</span><span class="p">](</span><span class="sx">./img/after.png</span><span class="p">)</span>{w=48% border}
+
+<span class="c">&lt;!-- 4. 文中の小型インラインアイコン --&gt;</span>
+保存ボタン !<span class="p">[</span><span class="nv">アイコン</span><span class="p">](</span><span class="sx">./img/save.png</span><span class="p">)</span>{h=18} をクリックします。
+
+<span class="c">&lt;!-- 5. Obsidian パイプサイズ記法（読み込み互換対応） --&gt;</span>
+<span class="p">![</span><span class="nv">スクリーンショット|480x320</span><span class="p">](</span><span class="sx">./img/shot.png</span><span class="p">)</span>
 </code></pre></div></div>
+
+<hr />
+
+<h2 id="3-preview-でマウス操作により直接編集するmacos-wysiwyg">3. Preview でマウス操作により直接編集する（macOS WYSIWYG）</h2>
+
+<p>属性記法を暗記する必要はありません。<strong>クリップボード貼り付け・ファイル挿入・ドラッグ＆ドロップで追加した画像は即座に <code class="language-plaintext highlighter-rouge">figure</code> ブロックとして構成</strong> され、どの画像でもワンクリックで揃え・サイズ・キャプションを直接調整できます。</p>
+
+<ul>
+  <li><strong>右下のドラッグリサイズハンドル</strong>：マウスドラッグでリアルタイムにサイズを変更できます（<code class="language-plaintext highlighter-rouge">Shift</code> キーを押しながらドラッグすると自由比率で変更）。</li>
+  <li><strong>境界認識ミニフローティングツールバー</strong>：左サイドバー（<code class="language-plaintext highlighter-rouge">--mq-left-inset</code>）と右スクロールバーを避け、常に見切れない 10px の上部余白で表示されます。
+    <ul>
+      <li><strong>配置</strong>：<code class="language-plaintext highlighter-rouge">[左]</code> <code class="language-plaintext highlighter-rouge">[中央]</code> <code class="language-plaintext highlighter-rouge">[右]</code></li>
+      <li><strong>幅プリセット</strong>：<code class="language-plaintext highlighter-rouge">[25%]</code> <code class="language-plaintext highlighter-rouge">[50%]</code> <code class="language-plaintext highlighter-rouge">[75%]</code> <code class="language-plaintext highlighter-rouge">[100%]</code> <code class="language-plaintext highlighter-rouge">[原寸]</code></li>
+      <li><strong>比率＆フィット</strong>：<code class="language-plaintext highlighter-rouge">[元比率]</code> <code class="language-plaintext highlighter-rouge">[16:9]</code> <code class="language-plaintext highlighter-rouge">[4:3]</code> <code class="language-plaintext highlighter-rouge">[1:1]</code> ＋ <code class="language-plaintext highlighter-rouge">[収める / 埋める]</code></li>
+      <li><strong>装飾</strong>：<code class="language-plaintext highlighter-rouge">[枠線]</code> <code class="language-plaintext highlighter-rouge">[影]</code> <code class="language-plaintext highlighter-rouge">[角丸]</code> <code class="language-plaintext highlighter-rouge">[キャプション]</code></li>
+    </ul>
+  </li>
+  <li><strong>自動クリーンアップ</strong>：すべての属性を既定値へ戻すと原文の <code class="language-plaintext highlighter-rouge">{...}</code> ブロックが自動除去され、クリーンな標準 Markdown に戻ります。</li>
+  <li><strong>元に戻す連携</strong>：リサイズや属性変更も統合元に戻す（<code class="language-plaintext highlighter-rouge">⌘Z</code> / <code class="language-plaintext highlighter-rouge">⇧⌘Z</code>）で即座に取り消せます。</li>
+</ul>
+
+<hr />
+
+<h2 id="4-誤認識防止とセキュリティルール">4. 誤認識防止とセキュリティルール</h2>
+
+<ul>
+  <li><strong>通常の波括弧との非競合</strong>：<code class="language-plaintext highlighter-rouge">![図](./a.png) {これは通常の注釈です}</code> のように有効な属性キーを含まない通常テキストは属性と誤認せず原文そのまま保持します。</li>
+  <li><strong>CSS インジェクション遮断</strong>：すべての長さ・比率・配置値は厳格なホワイトリスト正規表現と列挙型で検証し、任意 CSS の注入をブロックします。</li>
+  <li><strong>GitHub 互換変換</strong>：<strong>ファイル → エクスポート → GitHub 互換標準 Markdown（<code class="language-plaintext highlighter-rouge">.md</code>）</strong> を実行すると、<code class="language-plaintext highlighter-rouge">&lt;p align="center"&gt;&lt;img ...&gt;&lt;/p&gt;</code> の標準 HTML へ自動変換されます。</li>
+</ul>
+
+<hr />
+
+<table>
+  <tbody>
+    <tr>
+      <td><a href="/jp/syntax/extended/index.html">← 拡張記法の概要</a></td>
+      <td><a href="/jp/syntax/index.html">記法ガイドトップ</a></td>
+      <td><a href="/jp/syntax/extended/02-columns.html">次へ：2.2 マルチカラム段組みレイアウト（<code class="language-plaintext highlighter-rouge">:::columns</code>） →</a></td>
+    </tr>
+  </tbody>
+</table>
 
     </div>
 

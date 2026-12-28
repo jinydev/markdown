@@ -62,9 +62,9 @@
   </script>
 
   <!-- Begin Jekyll SEO tag v2.9.0 -->
-<title>2.4 Document Includes &amp; Inline Merge | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
+<title>2.4 Modular Document Split &amp; Inline Merge | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
 <meta name="generator" content="Jekyll v4.4.1" />
-<meta property="og:title" content="2.4 Document Includes &amp; Inline Merge" />
+<meta property="og:title" content="2.4 Modular Document Split &amp; Inline Merge" />
 <meta name="author" content="JinyDev" />
 <meta property="og:locale" content="en" />
 <meta name="description" content="Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android." />
@@ -76,9 +76,9 @@
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://mark.jiny.app/assets/img/marksketch_logo.png" />
-<meta name="twitter:title" content="2.4 Document Includes &amp; Inline Merge" />
+<meta name="twitter:title" content="2.4 Modular Document Split &amp; Inline Merge" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"2.4 Document Includes &amp; Inline Merge","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/syntax/extended/04-includes.html"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"2.4 Modular Document Split &amp; Inline Merge","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/syntax/extended/04-includes.html"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -722,6 +722,126 @@
 
 
 
+<style>
+  /* Clean Box-Free Editorial Typography for Manual & Syntax Subpages */
+  .bd-content {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    color: #1e293b;
+  }
+  .ms-doc-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4f46e5;
+  }
+  .ms-doc-ver {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+  }
+  .ms-doc-banner-img {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    max-height: 248px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #eef2f6;
+  }
+  .ms-doc-key {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.16rem 0.48rem;
+    border-radius: 5px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+  .bd-content > h1:first-of-type {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    margin-top: 0.25rem;
+    margin-bottom: 1.15rem;
+  }
+  .bd-content > h2 {
+    font-size: 1.32rem;
+    font-weight: 750;
+    color: #0f172a;
+    margin-top: 2.35rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid #eef2f6;
+    letter-spacing: -0.015em;
+  }
+  .bd-content > h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 1.65rem;
+    margin-bottom: 0.6rem;
+  }
+  .bd-content > p,
+  .bd-content > ul li,
+  .bd-content > ol li {
+    line-height: 1.74;
+    color: #334155;
+  }
+  .bd-content blockquote {
+    border-left: 3px solid #6366f1;
+    background: #f8fafc;
+    padding: 0.85rem 1.15rem;
+    margin: 1.35rem 0;
+    border-radius: 0 10px 10px 0;
+    color: #334155;
+    font-size: 0.93rem;
+  }
+  .bd-content blockquote p:last-child { margin-bottom: 0; }
+  .bd-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-size: 0.9rem;
+  }
+  .bd-content table th {
+    text-align: left;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f8fafc;
+    padding: 0.68rem 0.85rem;
+    border-bottom: 1.5px solid #cbd5e1;
+  }
+  .bd-content table td {
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid #eef2f6;
+    color: #334155;
+    vertical-align: top;
+  }
+  .bd-content hr {
+    border: 0;
+    border-top: 1px solid #eef2f6;
+    margin: 2rem 0;
+    opacity: 1;
+  }
+  .bd-content pre {
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+  }
+  .bd-content code:not(pre code) {
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 0.12rem 0.38rem;
+    border-radius: 5px;
+    font-size: 0.86em;
+  }
+</style>
+
 <div class="container bd-gutter mt-3 my-md-4 bd-layout">
   <aside class="bd-sidebar scrollBar">
     <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="bdSidebar"
@@ -753,6 +873,33 @@
 
 
 
+<style>
+  #bd-docs-nav .bd-links-btn {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    text-align: left;
+  }
+  #bd-docs-nav .bd-links-btn-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  #bd-docs-nav .bd-links-btn svg {
+    flex-shrink: 0;
+  }
+  #bd-docs-nav a.bd-links-link {
+    display: block !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+</style>
+
 <nav class="bd-links w-100" id="bd-docs-nav" aria-label="Docs navigation">
   <ul class="bd-links-nav list-unstyled mb-0 pb-3 pb-md-2 pe-lg-2">
     <li class="bd-links-group py-2">
@@ -764,6 +911,7 @@
         <li>
           
             <a href="/syntax/"
+              title="Syntax Guide Home"
               class="bd-links-link d-inline-block rounded ">
               Syntax Guide Home
             </a>
@@ -777,8 +925,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-2"
-              aria-expanded="false">
-              ① Standard Markdown
+              aria-expanded="false"
+              title="① Standard (GFM)">
+              <span class="bd-links-btn-label">① Standard (GFM)</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -790,36 +939,41 @@
                 
                 <li>
                   <a href="/syntax/standard/"
+                    title="Standard Overview"
                     class="bd-links-link d-inline-block rounded ">
-                    Overview & Compatibility
+                    Standard Overview
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/standard/01-headings-emphasis.html"
+                    title="1.1 Headings &amp; Style"
                     class="bd-links-link d-inline-block rounded ">
-                    1.1 Headings, Paragraphs & Emphasis
+                    1.1 Headings & Style
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/standard/02-lists-quotes.html"
+                    title="1.2 Lists &amp; Quotes"
                     class="bd-links-link d-inline-block rounded ">
-                    1.2 Lists, Checklists & Blockquotes
+                    1.2 Lists & Quotes
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/standard/03-links-images-tables.html"
+                    title="1.3 Links &amp; Tables"
                     class="bd-links-link d-inline-block rounded ">
-                    1.3 Links, Images & Tables
+                    1.3 Links & Tables
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/standard/04-code-html.html"
+                    title="1.4 Code &amp; HTML"
                     class="bd-links-link d-inline-block rounded ">
-                    1.4 Code Blocks & Raw HTML
+                    1.4 Code & HTML
                   </a>
                 </li>
                 
@@ -835,8 +989,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-3"
-              aria-expanded="true">
-              ② Extended Markdown2
+              aria-expanded="true"
+              title="② Markdown2">
+              <span class="bd-links-btn-label">② Markdown2</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -848,57 +1003,65 @@
                 
                 <li>
                   <a href="/syntax/extended/"
+                    title="Markdown2 Overview"
                     class="bd-links-link d-inline-block rounded ">
-                    Markdown2 Overview & Design
+                    Markdown2 Overview
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/01-image-layout.html"
+                    title="2.1 Image Layout"
                     class="bd-links-link d-inline-block rounded ">
-                    2.1 Image Sizing, Alignment & Captions
+                    2.1 Image Layout
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/02-columns.html"
+                    title="2.2 Columns (:::)"
                     class="bd-links-link d-inline-block rounded ">
-                    2.2 Multi-Column Layouts (:::columns)
+                    2.2 Columns (:::)
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/03-callouts.html"
+                    title="2.3 Callouts (Legacy)"
                     class="bd-links-link d-inline-block rounded ">
-                    2.3 Callout Boxes (:::callout)
+                    2.3 Callouts (Legacy)
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/04-includes.html"
+                    title="2.4 Doc Includes"
                     class="bd-links-link d-inline-block rounded active">
-                    2.4 Document Includes & Inline Merge
+                    2.4 Doc Includes
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/05-highlight-math-yaml.html"
+                    title="2.5 Highlight &amp; Math"
                     class="bd-links-link d-inline-block rounded ">
-                    2.5 Highlight, Math & Frontmatter
+                    2.5 Highlight & Math
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/06-mermaid-youtube.html"
+                    title="2.6 Mermaid &amp; Media"
                     class="bd-links-link d-inline-block rounded ">
-                    2.6 Offline Mermaid & Unified Media
+                    2.6 Mermaid & Media
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/07-charts-collapse.html"
+                    title="2.7 Charts &amp; Collapse"
                     class="bd-links-link d-inline-block rounded ">
-                    2.7 8-Type Charts & Collapse (:::collapse)
+                    2.7 Charts & Collapse
                   </a>
                 </li>
                 
@@ -951,7 +1114,7 @@
       
         
         
-          <li class="breadcrumb-item active" aria-current="page">2.4 Document Includes & Inline Merge</li>
+          <li class="breadcrumb-item active" aria-current="page">2.4 Modular Document Split & Inline Merge</li>
         
       
     
@@ -959,20 +1122,130 @@
 </nav>
 
     <div class="bd-content ps-lg-4">
-      <h1 id="24-document-includes--inline-merge">2.4 Document Includes &amp; Inline Merge</h1>
+      
 
-<p>Write large books, technical manuals, or multi-week courses as clean modular <code class="language-plaintext highlighter-rouge">.md</code> chapters, then assemble them seamlessly into a master document.</p>
 
-<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gh"># Complete Course Handbook</span>
 
-@<span class="p">[</span><span class="nv">include</span><span class="p">](</span><span class="sx">./chapters/01-intro.md</span><span class="p">)</span>
-@<span class="p">[</span><span class="nv">include</span><span class="p">](</span><span class="sx">./chapters/02-architecture.md</span><span class="p">)</span>
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+  
+
+  <div class="ms-doc-visual-banner mb-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+      <span class="ms-doc-kicker">MARKDOWN2 EXTENDED SYNTAX</span>
+      <span class="ms-doc-ver">MarkSketch v1.1.1</span>
+    </div>
+    <img src="/assets/img/features/syntax_extended_banner.jpg"
+         alt="2.4 Modular Document Split &amp; Inline Merge"
+         class="ms-doc-banner-img"
+         loading="eager">
+  </div>
+
+
+      <h1 id="24-modular-document-split--inline-merge-titlefilemd">2.4 Modular Document Split &amp; Inline Merge (<code class="language-plaintext highlighter-rouge">![Title](./file.md)</code>)</h1>
+
+<p>Manage long courses, technical books, and specifications as clean modular <code class="language-plaintext highlighter-rouge">.md</code> chapter files—while <strong>viewing, navigating, and exporting them inline as one seamless master document</strong>.</p>
+
+<blockquote>
+  <p><strong>Platform Support Status</strong>:</p>
+  <ul>
+    <li><strong>macOS</strong>: Full support (inline rendering, Extract Selection to File <code class="language-plaintext highlighter-rouge">⌥⌘E</code>, Auto-Split by <code class="language-plaintext highlighter-rouge">##</code>, inline card controls, and Merged Single <code class="language-plaintext highlighter-rouge">.md</code> Export <code class="language-plaintext highlighter-rouge">⇧⌘M</code>).</li>
+    <li><strong>iPad &amp; iPhone</strong>: Inline include rendering, unified Outline Tree, and circular-reference guards via the shared Apple MarkSketch Engine.</li>
+    <li><strong>Windows</strong>: Inline <code class="language-plaintext highlighter-rouge">![Title](./sub.md)</code> rendering plus flattening in Standalone HTML, Word <code class="language-plaintext highlighter-rouge">.docx</code>, and GitHub-Compatible exports.</li>
+    <li><strong>Android</strong>: Planned for a future update.</li>
+  </ul>
+</blockquote>
+
+<hr />
+
+<h2 id="1-basic-syntax">1. Basic Syntax</h2>
+
+<p>Place a standalone line matching image embed syntax (<code class="language-plaintext highlighter-rouge">![...]</code>) pointing to a <code class="language-plaintext highlighter-rouge">.md</code>, <code class="language-plaintext highlighter-rouge">.markdown</code>, or <code class="language-plaintext highlighter-rouge">.mkd</code> file. MarkSketch expands that file’s contents <strong>inline right at that position</strong>:</p>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gh"># Complete MarkSketch Course Handbook</span>
+
+<span class="p">![</span><span class="nv">Chapter 1. Getting Started</span><span class="p">](</span><span class="sx">./chapters/01_intro.md</span><span class="p">)</span>
+
+<span class="p">![</span><span class="nv">Chapter 2. Core Syntax</span><span class="p">](</span><span class="sx">./chapters/02_syntax.md</span><span class="p">)</span>
+
+<span class="p">![</span><span class="nv">Chapter 3. Practical Project</span><span class="p">](</span><span class="sx">./chapters/03_project.md</span><span class="p">)</span>
 </code></pre></div></div>
 
 <ul>
-  <li><strong>Live Preview</strong>: MarkSketch renders included chapters inline in real time.</li>
-  <li><strong>Merged Single <code class="language-plaintext highlighter-rouge">.md</code> Export</strong>: Export one flat, self-contained Markdown file whenever sharing externally.</li>
+  <li>Never conflicts with standard images (<code class="language-plaintext highlighter-rouge">![Diagram](./img/a.png)</code>): document inclusion triggers strictly when the path ends with <code class="language-plaintext highlighter-rouge">.md</code>, <code class="language-plaintext highlighter-rouge">.markdown</code>, or <code class="language-plaintext highlighter-rouge">.mkd</code>.</li>
 </ul>
+
+<hr />
+
+<h2 id="2-splitting--merging-workflow">2. Splitting &amp; Merging Workflow</h2>
+
+<h3 id="1-extract-selection-into-a-separate-file-e">1. Extract Selection into a Separate File (<code class="language-plaintext highlighter-rouge">⌥⌘E</code>)</h3>
+<ol>
+  <li>Highlight the lines or section you want to extract in Code or Preview mode.</li>
+  <li>Right-click → <strong>Extract Selection to Separate Markdown File &amp; Include…</strong> <em>(or press <strong><code class="language-plaintext highlighter-rouge">⌥⌘E</code></strong>)</em>.</li>
+  <li>MarkSketch writes the new <code class="language-plaintext highlighter-rouge">.md</code> file at your chosen path and replaces the selection with a clean <code class="language-plaintext highlighter-rouge">![Title](./new-file.md)</code> reference line automatically.</li>
+</ol>
+
+<h3 id="2-insert-an-existing-sub-document-inline">2. Insert an Existing Sub-Document Inline</h3>
+<ul>
+  <li>Pick an existing <code class="language-plaintext highlighter-rouge">.md</code> file from the formatting toolbar’s <strong>Document Split / Merge</strong> menu, or</li>
+  <li>Right-click any <code class="language-plaintext highlighter-rouge">.md</code> file in the left File Explorer and choose <strong>Include as Link in Active Document</strong> to insert a relative include immediately.</li>
+</ul>
+
+<h3 id="3-auto-split-by--headings">3. Auto-Split by <code class="language-plaintext highlighter-rouge">##</code> Headings</h3>
+<ul>
+  <li>Choose <strong>Format → Document Split &amp; Merge → Auto-Split into Files by <code class="language-plaintext highlighter-rouge">##</code> Headings…</strong> to generate numbered child files (<code class="language-plaintext highlighter-rouge">01_section.md</code>, <code class="language-plaintext highlighter-rouge">02_section.md</code>, …) for every <code class="language-plaintext highlighter-rouge">##</code> section and automatically replace the master document body with inline includes.</li>
+</ul>
+
+<h3 id="4-inline-preview-card-controls">4. Inline Preview Card Controls</h3>
+<p>Each expanded sub-document displays a compact control bar at the top in Preview:</p>
+<ul>
+  <li><strong>Collapse / Expand</strong>: Temporarily fold a lengthy included chapter out of the way.</li>
+  <li><strong>Open</strong>: Jump straight into editing the child <code class="language-plaintext highlighter-rouge">.md</code> file in its own tab.</li>
+  <li><strong>Merge Into Body</strong>: Flatten that single include back into the master document in place.</li>
+  <li><strong>Create New File</strong>: If you typed a path that does not exist yet on disk, click once to create the file automatically.</li>
+</ul>
+
+<h3 id="5-flatten-all-includes-or-export-merged-single-md">5. Flatten All Includes or Export Merged Single <code class="language-plaintext highlighter-rouge">.md</code></h3>
+<ul>
+  <li>Flatten into the current source file permanently: <strong>Format → Document Split &amp; Merge → Merge All Sub-Documents Into Body</strong>.</li>
+  <li>Keep your modular source files intact while generating one flat copy for sharing: <strong>File → Export → Merged Single Markdown (<code class="language-plaintext highlighter-rouge">⇧⌘M</code>)</strong> <em>(see <a href="/start/export/01-export-formats.html">5.1 7 Offline Export Formats</a>)</em>.</li>
+</ul>
+
+<hr />
+
+<h2 id="3-built-in-safety-guards">3. Built-In Safety Guards</h2>
+<ul>
+  <li><strong>Circular Include Protection</strong>: Automatically detects and safely halts cycles such as <code class="language-plaintext highlighter-rouge">A.md → B.md → A.md</code>.</li>
+  <li><strong>Maximum Nesting Depth</strong>: Caps recursion at 5 nested levels to prevent infinite loops.</li>
+  <li><strong>Child YAML Frontmatter Hiding</strong>: Strips duplicate <code class="language-plaintext highlighter-rouge">--- ... ---</code> frontmatter headers from included child files so prose flows uninterrupted.</li>
+  <li><strong>Relative Child Image Path Resolution</strong>: Images referenced as <code class="language-plaintext highlighter-rouge">./img/...</code> inside subfolder chapters resolve accurately inside the parent master document.</li>
+  <li><strong>Unified Outline Tree</strong>: Headings (<code class="language-plaintext highlighter-rouge">#</code>–<code class="language-plaintext highlighter-rouge">######</code>) inside included child documents automatically integrate into the master Outline Tree (<code class="language-plaintext highlighter-rouge">⌃⌘2</code>).</li>
+</ul>
+
+<hr />
+
+<table>
+  <tbody>
+    <tr>
+      <td><a href="/syntax/extended/03-callouts.html">← Previous: 2.3 Callout Boxes</a></td>
+      <td><a href="/syntax/extended/">Extended Overview</a></td>
+      <td><a href="/syntax/extended/05-highlight-math-yaml.html">Next: 2.5 Highlights, Offline LaTeX→MathML &amp; Frontmatter →</a></td>
+    </tr>
+  </tbody>
+</table>
 
     </div>
 

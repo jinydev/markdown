@@ -62,9 +62,9 @@
   </script>
 
   <!-- Begin Jekyll SEO tag v2.9.0 -->
-<title>7.3 GitHub リモート連携と PAT トークン発行・設定ガイド | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
+<title>7.3 リモートリポジトリ（GitHub）連携と PAT セキュリティ認証 | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
 <meta name="generator" content="Jekyll v4.4.1" />
-<meta property="og:title" content="7.3 GitHub リモート連携と PAT トークン発行・設定ガイド" />
+<meta property="og:title" content="7.3 リモートリポジトリ（GitHub）連携と PAT セキュリティ認証" />
 <meta name="author" content="JinyDev" />
 <meta property="og:locale" content="en" />
 <meta name="description" content="Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android." />
@@ -76,9 +76,9 @@
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://mark.jiny.app/assets/img/marksketch_logo.png" />
-<meta name="twitter:title" content="7.3 GitHub リモート連携と PAT トークン発行・設定ガイド" />
+<meta name="twitter:title" content="7.3 リモートリポジトリ（GitHub）連携と PAT セキュリティ認証" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"7.3 GitHub リモート連携と PAT トークン発行・設定ガイド","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/jp/start/git/03-remote-pat-security.html"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"7.3 リモートリポジトリ（GitHub）連携と PAT セキュリティ認証","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/jp/start/git/03-remote-pat-security.html"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -722,6 +722,126 @@
 
 
 
+<style>
+  /* Clean Box-Free Editorial Typography for Manual & Syntax Subpages */
+  .bd-content {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    color: #1e293b;
+  }
+  .ms-doc-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4f46e5;
+  }
+  .ms-doc-ver {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+  }
+  .ms-doc-banner-img {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    max-height: 248px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #eef2f6;
+  }
+  .ms-doc-key {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.16rem 0.48rem;
+    border-radius: 5px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+  .bd-content > h1:first-of-type {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    margin-top: 0.25rem;
+    margin-bottom: 1.15rem;
+  }
+  .bd-content > h2 {
+    font-size: 1.32rem;
+    font-weight: 750;
+    color: #0f172a;
+    margin-top: 2.35rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid #eef2f6;
+    letter-spacing: -0.015em;
+  }
+  .bd-content > h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 1.65rem;
+    margin-bottom: 0.6rem;
+  }
+  .bd-content > p,
+  .bd-content > ul li,
+  .bd-content > ol li {
+    line-height: 1.74;
+    color: #334155;
+  }
+  .bd-content blockquote {
+    border-left: 3px solid #6366f1;
+    background: #f8fafc;
+    padding: 0.85rem 1.15rem;
+    margin: 1.35rem 0;
+    border-radius: 0 10px 10px 0;
+    color: #334155;
+    font-size: 0.93rem;
+  }
+  .bd-content blockquote p:last-child { margin-bottom: 0; }
+  .bd-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-size: 0.9rem;
+  }
+  .bd-content table th {
+    text-align: left;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f8fafc;
+    padding: 0.68rem 0.85rem;
+    border-bottom: 1.5px solid #cbd5e1;
+  }
+  .bd-content table td {
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid #eef2f6;
+    color: #334155;
+    vertical-align: top;
+  }
+  .bd-content hr {
+    border: 0;
+    border-top: 1px solid #eef2f6;
+    margin: 2rem 0;
+    opacity: 1;
+  }
+  .bd-content pre {
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+  }
+  .bd-content code:not(pre code) {
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 0.12rem 0.38rem;
+    border-radius: 5px;
+    font-size: 0.86em;
+  }
+</style>
+
 <div class="container bd-gutter mt-3 my-md-4 bd-layout">
   <aside class="bd-sidebar scrollBar">
     <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="bdSidebar"
@@ -753,6 +873,33 @@
 
 
 
+<style>
+  #bd-docs-nav .bd-links-btn {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    text-align: left;
+  }
+  #bd-docs-nav .bd-links-btn-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  #bd-docs-nav .bd-links-btn svg {
+    flex-shrink: 0;
+  }
+  #bd-docs-nav a.bd-links-link {
+    display: block !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+</style>
+
 <nav class="bd-links w-100" id="bd-docs-nav" aria-label="Docs navigation">
   <ul class="bd-links-nav list-unstyled mb-0 pb-3 pb-md-2 pe-lg-2">
     <li class="bd-links-group py-2">
@@ -764,8 +911,9 @@
         <li>
           
             <a href="/jp/start/"
+              title="マニュアルホーム"
               class="bd-links-link d-inline-block rounded ">
-              マニュアルホーム（学習ロードマップ）
+              マニュアルホーム
             </a>
           
         </li>
@@ -777,8 +925,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-2"
-              aria-expanded="false">
-              1. 導入と画面構成
+              aria-expanded="false"
+              title="1. 開始・画面構成">
+              <span class="bd-links-btn-label">1. 開始・画面構成</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -790,22 +939,25 @@
                 
                 <li>
                   <a href="/jp/start/getting-started/01-install.html"
+                    title="1.1 インストール"
                     class="bd-links-link d-inline-block rounded ">
-                    1.1 インストールと初回起動（5大プラットフォーム）
+                    1.1 インストール
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/start/getting-started/02-layout.html"
+                    title="1.2 画面とメニュー"
                     class="bd-links-link d-inline-block rounded ">
-                    1.2 メニュー構造と6つの画面エリア
+                    1.2 画面とメニュー
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/start/getting-started/03-plans-restore.html"
+                    title="1.3 体験・購入復元"
                     class="bd-links-link d-inline-block rounded ">
-                    1.3 30日無料体験・プランと購入の復元
+                    1.3 体験・購入復元
                   </a>
                 </li>
                 
@@ -821,8 +973,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-3"
-              aria-expanded="false">
-              2. ワークスペースとファイル管理
+              aria-expanded="false"
+              title="2. ワークスペース">
+              <span class="bd-links-btn-label">2. ワークスペース</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -834,29 +987,33 @@
                 
                 <li>
                   <a href="/jp/start/workspace/01-workspace-explorer.html"
+                    title="2.1 フォルダ探索"
                     class="bd-links-link d-inline-block rounded ">
-                    2.1 ローカルフォルダとファイルエクスプローラー
+                    2.1 フォルダ探索
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/start/workspace/02-multitab-quickopen.html"
+                    title="2.2 タブ・クイック開く"
                     class="bd-links-link d-inline-block rounded ">
-                    2.2 マルチタブ・最近の履歴・クイックオープン
+                    2.2 タブ・クイック開く
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/start/workspace/03-cloud-sync.html"
+                    title="2.3 クラウド同期"
                     class="bd-links-link d-inline-block rounded ">
-                    2.3 クラウド同期戦略（iCloud・OneDrive・Drive）
+                    2.3 クラウド同期
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/start/workspace/04-mobile-swipe-move.html"
+                    title="2.4 モバイル移動"
                     class="bd-links-link d-inline-block rounded ">
-                    2.4 モバイルスワイプ作成・ファイル移動
+                    2.4 モバイル移動
                   </a>
                 </li>
                 
@@ -872,8 +1029,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-4"
-              aria-expanded="false">
-              3. ドキュメント編集と執筆マスター
+              aria-expanded="false"
+              title="3. 編集・執筆">
+              <span class="bd-links-btn-label">3. 編集・執筆</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -885,29 +1043,33 @@
                 
                 <li>
                   <a href="/jp/start/editing/01-editing-modes.html"
+                    title="3.1 Preview・分割"
                     class="bd-links-link d-inline-block rounded ">
-                    3.1 Preview 直接編集・Code・1:1 分割
+                    3.1 Preview・分割
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/start/editing/02-save-lock-reload.html"
+                    title="3.2 保存・ロック"
                     class="bd-links-link d-inline-block rounded ">
-                    3.2 保存・自動保存・編集ロック・再読み込み
+                    3.2 保存・ロック
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/start/editing/03-focus-folding-themes.html"
+                    title="3.3 集中・テーマ"
                     class="bd-links-link d-inline-block rounded ">
-                    3.3 集中ツール・折りたたみ・4種テーマ
+                    3.3 集中・テーマ
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/start/editing/04-rich-copy-links.html"
+                    title="3.4 書式コピー"
                     class="bd-links-link d-inline-block rounded ">
-                    3.4 書式付きコピー・スマート貼り付け・リンク
+                    3.4 書式コピー
                   </a>
                 </li>
                 
@@ -923,8 +1085,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-5"
-              aria-expanded="false">
-              4. 生産性機能と OS 統合
+              aria-expanded="false"
+              title="4. 生産性・OS連携">
+              <span class="bd-links-btn-label">4. 生産性・OS連携</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -936,22 +1099,25 @@
                 
                 <li>
                   <a href="/jp/start/productivity/01-command-palette-search.html"
+                    title="4.1 パレット・検索"
                     class="bd-links-link d-inline-block rounded ">
-                    4.1 コマンドパレットと全文検索
+                    4.1 パレット・検索
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/start/productivity/02-os-quicklook.html"
+                    title="4.2 Quick Look"
                     class="bd-links-link d-inline-block rounded ">
-                    4.2 Finder Quick Look と OS 連携
+                    4.2 Quick Look
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/start/productivity/03-settings-shortcuts.html"
+                    title="4.3 設定・ショートカット"
                     class="bd-links-link d-inline-block rounded ">
-                    4.3 環境設定・8言語切替・ショートカット一覧
+                    4.3 設定・ショートカット
                   </a>
                 </li>
                 
@@ -967,8 +1133,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-6"
-              aria-expanded="false">
-              5. エクスポートと共有
+              aria-expanded="false"
+              title="5. エクスポート">
+              <span class="bd-links-btn-label">5. エクスポート</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -980,8 +1147,9 @@
                 
                 <li>
                   <a href="/jp/start/export/01-export-formats.html"
+                    title="5.1 7種出力機能"
                     class="bd-links-link d-inline-block rounded ">
-                    5.1 7種類のエクスポート（PDF・PPTX・DOCX・HTML・MD）
+                    5.1 7種出力機能
                   </a>
                 </li>
                 
@@ -997,8 +1165,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-7"
-              aria-expanded="false">
-              6. 板書・スライド発表・MP4 録画
+              aria-expanded="false"
+              title="6. 板書・発表・録画">
+              <span class="bd-links-btn-label">6. 板書・発表・録画</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1010,36 +1179,41 @@
                 
                 <li>
                   <a href="/jp/start/annotation/01-tools-8types.html"
+                    title="6.1 8種ベクトル板書"
                     class="bd-links-link d-inline-block rounded ">
-                    6.1 板書モードと8種類のベクターツール
+                    6.1 8種ベクトル板書
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/start/annotation/02-scroll-mkink.html"
+                    title="6.2 .mkink 保存"
                     class="bd-links-link d-inline-block rounded ">
-                    6.2 スクロール連動と .mkink 非破壊保存
+                    6.2 .mkink 保存
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/start/annotation/03-lecture-pdf.html"
+                    title="6.3 講義・板書PDF"
                     class="bd-links-link d-inline-block rounded ">
-                    6.3 講義・発表活用と板書付き PDF
+                    6.3 講義・板書PDF
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/start/annotation/04-slides-mp4.html"
+                    title="6.4 16:9発表・MP4"
                     class="bd-links-link d-inline-block rounded ">
-                    6.4 16:9 スライド発表と MP4 講義録画
+                    6.4 16:9発表・MP4
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/start/annotation/05-pdf-viewer-ink.html"
+                    title="6.5 PDF閲覧・板書"
                     class="bd-links-link d-inline-block rounded ">
-                    6.5 PDF閲覧・.pdf.mkink板書・PDFプレゼン
+                    6.5 PDF閲覧・板書
                   </a>
                 </li>
                 
@@ -1055,8 +1229,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-8"
-              aria-expanded="true">
-              7. 内蔵 Git バージョン管理
+              aria-expanded="true"
+              title="7. 内蔵 Git 管理">
+              <span class="bd-links-btn-label">7. 内蔵 Git 管理</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1068,22 +1243,25 @@
                 
                 <li>
                   <a href="/jp/start/git/01-init-diff-staging.html"
+                    title="7.1 初期化・Diff"
                     class="bd-links-link d-inline-block rounded ">
-                    7.1 リポジトリ初期化・Diff・ステージング
+                    7.1 初期化・Diff
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/start/git/02-commits-snapshots-branches.html"
+                    title="7.2 コミット・復元"
                     class="bd-links-link d-inline-block rounded ">
-                    7.2 コミット・スナップショット復元・ブランチ
+                    7.2 コミット・復元
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/start/git/03-remote-pat-security.html"
+                    title="7.3 リモート・PAT"
                     class="bd-links-link d-inline-block rounded active">
-                    7.3 リモート連携と PAT セキュリティ認証
+                    7.3 リモート・PAT
                   </a>
                 </li>
                 
@@ -1099,8 +1277,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-9"
-              aria-expanded="false">
-              8. BYOK AI 協業・画像スタジオ
+              aria-expanded="false"
+              title="8. BYOK AI 執筆">
+              <span class="bd-links-btn-label">8. BYOK AI 執筆</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1112,22 +1291,25 @@
                 
                 <li>
                   <a href="/jp/start/ai/01-api-keys-security.html"
+                    title="8.1 API・ローカルLLM"
                     class="bd-links-link d-inline-block rounded ">
-                    8.1 API キーとローカル LLM の安全設定
+                    8.1 API・ローカルLLM
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/start/ai/02-ai-chat-confirm-diff.html"
+                    title="8.2 AIチャット・Diff"
                     class="bd-links-link d-inline-block rounded ">
-                    8.2 ストリーミング AI チャットと Confirm Diff
+                    8.2 AIチャット・Diff
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/start/ai/03-image-svg-styles.html"
+                    title="8.3 画像・SVG生成"
                     class="bd-links-link d-inline-block rounded ">
-                    8.3 デュアル画像/SVG 生成と6種スタイル
+                    8.3 画像・SVG生成
                   </a>
                 </li>
                 
@@ -1143,8 +1325,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-10"
-              aria-expanded="false">
-              9. 詳細記法リファレンス
+              aria-expanded="false"
+              title="9. 構文ガイド">
+              <span class="bd-links-btn-label">9. 構文ガイド</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1156,8 +1339,9 @@
                 
                 <li>
                   <a href="/jp/syntax/"
+                    title="構文ガイドを開く"
                     class="bd-links-link d-inline-block rounded ">
-                    Markdown・Markdown2・Mermaid ガイド
+                    構文ガイドを開く
                   </a>
                 </li>
                 
@@ -1169,8 +1353,9 @@
         <li>
           
             <a href="/jp/changelog.html"
+              title="アップデート (v1.1.1)"
               class="bd-links-link d-inline-block rounded ">
-              バージョン履歴・更新内容 (v1.1.1)
+              アップデート (v1.1.1)
             </a>
           
         </li>
@@ -1219,7 +1404,7 @@
       
         
         
-          <li class="breadcrumb-item active" aria-current="page">7.3 GitHub リモート連携と PAT トークン発行・設定ガイド</li>
+          <li class="breadcrumb-item active" aria-current="page">7.3 リモートリポジトリ（GitHub）連携と PAT セキュリティ認証</li>
         
       
     
@@ -1227,173 +1412,289 @@
 </nav>
 
     <div class="bd-content ps-lg-4">
-      <h1 id="73-github-リモート連携と-pat-トークン発行設定ガイド">7.3 GitHub リモート連携と PAT トークン発行・設定ガイド</h1>
+      
 
-<p>MarkSketch を GitHub と連携すると、<strong>macOS・Windows</strong> 間で Markdown 文書を安全にバックアップ・同期できます。初めて GitHub 連携を設定する方でも、以下の手順に沿って <strong>約 2 分</strong> で完了できます。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+  
+
+  <div class="ms-doc-visual-banner mb-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+      <span class="ms-doc-kicker">BUILT-IN GIT · GITHUB PAT & REMOTE SYNC</span>
+      <span class="ms-doc-ver">MarkSketch v1.1.1</span>
+    </div>
+    <img src="/assets/img/git/promo_git_github_sync.jpg"
+         alt="7.3 リモートリポジトリ（GitHub）連携と PAT セキュリティ認証"
+         class="ms-doc-banner-img"
+         loading="eager">
+  </div>
+
+
+      <h1 id="73-リモートリポジトリgithub連携と-pat-セキュリティ認証">7.3 リモートリポジトリ（GitHub）連携と PAT セキュリティ認証</h1>
+
+<p>GitHub のリモートリポジトリと連携すると、<strong>macOS・Windows</strong> の複数端末間で Markdown 文書と板書履歴を安全にバックアップ・同期できます <em>(iPad・iPhone はローカル Git バージョン管理中心、Android はクラウド SAF 同期を推奨)</em>。</p>
+
+<p>GitHub 連携が初めての方でも、以下の手順に沿って進めれば <strong>2分以内</strong> に設定を完了できます。</p>
 
 <hr />
 
-<figure class="my-4 bg-white border rounded-4 shadow-sm overflow-hidden" style="border-color:#e2e8f0 !important;">
-  <div class="px-3 px-md-4 py-3 border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2" style="background:#f8fafc;border-color:#e2e8f0 !important;">
+<figure class="ms-doc-figure my-4 pb-3" style="border-bottom: 1px solid #eef2f6;">
+  <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-2">
     <div>
-      <span class="badge rounded-pill text-uppercase fw-semibold mb-1" style="background:#e0e7ff;color:#1e40af;font-size:0.7rem;letter-spacing:0.04em;">実際の画面 · Git + 文書 + AI 3ペイン統合</span>
-      <div class="fw-bold text-dark" style="font-size:1.02rem;line-height:1.35;">左 Git スナップショット + 中央文書 + 右 AI の二重安全ワークフロー</div>
+      <div class="text-uppercase fw-bold" style="color: #4f46e5; font-size: 0.7rem; letter-spacing: 0.06em;">実際の画面 · Git + 文書 + AI 3ペイン統合</div>
+      <div class="fw-bold text-dark" style="font-size: 0.98rem; line-height: 1.4;">左 Git スナップショット + 中央文書 + 右 AI の二重安全ワークフロー</div>
     </div>
     
-    <span class="badge bg-dark-subtle text-dark border fw-semibold" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.78rem;">⌃⌘3 + ⌥⌘A</span>
+    <span class="ms-doc-key">⌃⌘3 + ⌥⌘A</span>
     
   </div>
-  <div class="p-2 p-md-3" style="background:#f1f5f9;">
-    <img src="/assets/img/screenshots/jp/git-ai-studio.png" alt="左 Git スナップショット + 中央文書 + 右 AI の二重安全ワークフロー" loading="lazy" class="img-fluid rounded-3 border w-100" style="display:block;border-color:#cbd5e1 !important;box-shadow:0 8px 24px rgba(15,23,42,0.08);" />
-  </div>
+  <img src="/assets/img/screenshots/jp/git-ai-studio.png" alt="左 Git スナップショット + 中央文書 + 右 AI の二重安全ワークフロー" loading="lazy" class="img-fluid w-100 my-2" style="display: block; border-radius: 12px; border: 1px solid #e2e8f0;" />
   
-  <figcaption class="px-3 px-md-4 py-3 bg-white border-top" style="border-color:#e2e8f0 !important;">
-    <div class="row g-3">
+  <figcaption class="mt-2 pt-1">
+    <ol class="list-unstyled mb-0">
       
-      <div class="col-12 col-md-4">
-        <div class="d-flex align-items-start gap-2">
-          <span class="badge rounded-circle flex-shrink-0 d-inline-flex align-items-center justify-content-center" style="width:22px;height:22px;background:#1e3a8a;color:#fff;font-size:0.72rem;margin-top:2px;">1</span>
-          <div>
-            <div class="fw-semibold text-dark" style="font-size:0.86rem;line-height:1.35;">AI 編集前の安心コミット</div>
-            <div class="text-secondary mt-1" style="font-size:0.8rem;line-height:1.45;">大規模な改稿や翻訳の前に左パネルで1秒スナップショットを固定できます。</div>
-          </div>
+      <li class="d-flex align-items-baseline gap-2 py-1" style="font-size: 0.85rem; line-height: 1.55;">
+        <span class="fw-bold flex-shrink-0" style="color: #4f46e5; font-size: 0.78rem; min-width: 1.2rem;">01</span>
+        <div class="text-secondary">
+          <strong class="text-dark">AI 編集前の安心コミット</strong> — 大規模な改稿や翻訳の前に左パネルで1秒スナップショットを固定できます。
         </div>
-      </div>
+      </li>
       
-      <div class="col-12 col-md-4">
-        <div class="d-flex align-items-start gap-2">
-          <span class="badge rounded-circle flex-shrink-0 d-inline-flex align-items-center justify-content-center" style="width:22px;height:22px;background:#1e3a8a;color:#fff;font-size:0.72rem;margin-top:2px;">2</span>
-          <div>
-            <div class="fw-semibold text-dark" style="font-size:0.86rem;line-height:1.35;">Confirm Diff 行単位承認</div>
-            <div class="text-secondary mt-1" style="font-size:0.8rem;line-height:1.45;">AI 提案は自動上書きせず、追加・削除行を視覚レビューしてから安全に適用します。</div>
-          </div>
+      <li class="d-flex align-items-baseline gap-2 py-1" style="font-size: 0.85rem; line-height: 1.55;">
+        <span class="fw-bold flex-shrink-0" style="color: #4f46e5; font-size: 0.78rem; min-width: 1.2rem;">02</span>
+        <div class="text-secondary">
+          <strong class="text-dark">Confirm Diff 行単位承認</strong> — AI 提案は自動上書きせず、追加・削除行を視覚レビューしてから安全に適用します。
         </div>
-      </div>
+      </li>
       
-      <div class="col-12 col-md-4">
-        <div class="d-flex align-items-start gap-2">
-          <span class="badge rounded-circle flex-shrink-0 d-inline-flex align-items-center justify-content-center" style="width:22px;height:22px;background:#1e3a8a;color:#fff;font-size:0.72rem;margin-top:2px;">3</span>
-          <div>
-            <div class="fw-semibold text-dark" style="font-size:0.86rem;line-height:1.35;">⌘Z 即時取消 &amp; 標準 .git</div>
-            <div class="text-secondary mt-1" style="font-size:0.8rem;line-height:1.45;">適用後の ⌘Z 取消と標準 Git 履歴により、常に100%の編集主導権を保てます。</div>
-          </div>
+      <li class="d-flex align-items-baseline gap-2 py-1" style="font-size: 0.85rem; line-height: 1.55;">
+        <span class="fw-bold flex-shrink-0" style="color: #4f46e5; font-size: 0.78rem; min-width: 1.2rem;">03</span>
+        <div class="text-secondary">
+          <strong class="text-dark">⌘Z 即時取消 &amp; 標準 .git</strong> — 適用後の ⌘Z 取消と標準 Git 履歴により、常に100%の編集主導権を保てます。
         </div>
-      </div>
+      </li>
       
-    </div>
+    </ol>
   </figcaption>
   
 </figure>
 
-<h2 id="なぜパスワードではなく-patトークンが必要なのですか">なぜパスワードではなく PAT（トークン）が必要なのですか？</h2>
+<h2 id="なぜ-github-パスワードではなくトークンpatを使うのか">なぜ GitHub パスワードではなく「トークン（PAT）」を使うのか</h2>
 
-<p>GitHub のセキュリティ方針により、通常のアカウントパスワードでは Git HTTPS の Push / Pull ができません。代わりにアプリ専用の鍵である <strong>Personal Access Token（PAT）</strong> を発行し、MarkSketch に一度だけ登録します。</p>
+<p>GitHub はセキュリティポリシー上、通常のログインパスワードを Git クライアント（HTTPS Push / Pull）で直接使用することを禁止しています。代わりにアプリ専用の鍵となる <strong>Personal Access Token（PAT）</strong> を GitHub で発行し、MarkSketch へ登録します。</p>
 
 <table>
   <thead>
     <tr>
-      <th style="text-align: left">トークンの種類</th>
+      <th style="text-align: left">トークン種別</th>
       <th style="text-align: left">先頭文字列</th>
       <th style="text-align: left">権限範囲</th>
-      <th style="text-align: left">おすすめの用途</th>
+      <th style="text-align: left">おすすめの対象</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td style="text-align: left"><strong>Classic トークン</strong> <em>（初心者おすすめ）</em></td>
+      <td style="text-align: left"><strong>Classic トークン</strong> <em>(初心者におすすめ)</em></td>
       <td style="text-align: left"><code class="language-plaintext highlighter-rouge">ghp_...</code></td>
-      <td style="text-align: left">すべてのリポジトリ（公開・非公開）</td>
-      <td style="text-align: left">複数の文書リポジトリを手軽に連携したい場合</td>
+      <td style="text-align: left">自分の全 GitHub リポジトリ（公開・非公開）</td>
+      <td style="text-align: left">複数の文書リポジトリを手軽にすぐ連携したい場合</td>
     </tr>
     <tr>
-      <td style="text-align: left"><strong>Fine-grained トークン</strong> <em>（最小権限）</em></td>
+      <td style="text-align: left"><strong>Fine-grained トークン</strong> <em>(高度なセキュリティ)</em></td>
       <td style="text-align: left"><code class="language-plaintext highlighter-rouge">github_pat_...</code></td>
-      <td style="text-align: left">指定したリポジトリのみ</td>
-      <td style="text-align: left">特定のリポジトリだけに権限を限定したい場合</td>
+      <td style="text-align: left">指定した特定リポジトリのみ許可</td>
+      <td style="text-align: left">特定のプロジェクト1〜2件だけに最小権限を付与したい場合</td>
     </tr>
   </tbody>
 </table>
 
+<blockquote>
+  <p><strong>初めて設定される方へ</strong>：最も手順が少なく迷いにくい <strong>方法 A（Classic トークン）</strong> をおすすめします。</p>
+</blockquote>
+
 <hr />
 
-<h2 id="step-1-github-で-pat-トークンを発行する">STEP 1. GitHub で PAT トークンを発行する</h2>
+<h2 id="step-1-github-でトークンpatを発行する">STEP 1. GitHub でトークン（PAT）を発行する</h2>
 
-<p>MarkSketch 左側の <strong>Git サイドバー</strong> を開き、上部の <strong>リモート / GitHub サインイン設定</strong> ボタンをクリックします。</p>
+<p>まず <strong>環境設定（<code class="language-plaintext highlighter-rouge">⌘,</code> / 設定） → <code class="language-plaintext highlighter-rouge">GitHub・Git</code> 共通タブ（<code class="language-plaintext highlighter-rouge">v1.1.1</code>）</strong> を開くか、左サイドバーの <strong>Git アイコン（ソース管理）</strong> 上部にある <strong>リモート連携アイコン</strong> をクリックして設定ウィンドウを開きます。</p>
 
-<h3 id="方法-a初心者おすすめ--classic-トークンghp_">方法 A：初心者おすすめ — Classic トークン（<code class="language-plaintext highlighter-rouge">ghp_...</code>）</h3>
+<blockquote>
+  <p><strong>共通 <code class="language-plaintext highlighter-rouge">GitHub・Git</code> 設定タブ（<code class="language-plaintext highlighter-rouge">v1.1.1</code>）</strong>：環境設定の <code class="language-plaintext highlighter-rouge">GitHub・Git</code> タブに PAT と既定コミット作成者を1回登録しておけば、登録済みのすべてのワークスペースで共通利用してすぐ Push / Pull できます。</p>
+</blockquote>
+
+<h3 id="方法-a初心者におすすめ--classic-トークン1分発行ghp_">方法 A：初心者におすすめ — Classic トークン1分発行（<code class="language-plaintext highlighter-rouge">ghp_...</code>）</h3>
 
 <ol>
-  <li>設定画面の <strong><code class="language-plaintext highlighter-rouge">GitHub にサインインしてトークン作成 (repo)</code></strong> リンクをクリックします。
+  <li>MarkSketch 設定画面上部の <strong>「GitHub ブラウザログイン後にトークンを発行（repo 権限）」</strong> リンクをクリックします。
     <ul>
-      <li>直接リンク：<a href="https://github.com/settings/tokens/new?description=MarkSketch&amp;scopes=repo">GitHub Classic トークン作成ページ</a></li>
+      <li><em>(Windows では <strong>「Classic PAT 発行を開く」</strong> ボタンをクリックします。)</em></li>
+      <li>直接アクセスリンク：<a href="https://github.com/settings/tokens/new?description=MarkSketch&amp;scopes=repo">GitHub Classic トークン発行ページを開く</a></li>
     </ul>
   </li>
-  <li>ブラウザで GitHub にサインインします（2要素認証を含む）。</li>
-  <li><strong>Note</strong> と <strong><code class="language-plaintext highlighter-rouge">repo</code></strong> チェックボックスが自動入力されていることを確認します。</li>
-  <li><strong>Expiration（有効期限）</strong> を選択します（例：<code class="language-plaintext highlighter-rouge">90 days</code> または <code class="language-plaintext highlighter-rouge">No expiration</code>）。</li>
-  <li>ページ下部の緑色ボタン <strong><code class="language-plaintext highlighter-rouge">Generate token</code></strong> をクリックし、表示された <strong><code class="language-plaintext highlighter-rouge">ghp_...</code></strong> をすぐにコピーします。</li>
+  <li>ブラウザが開いたら GitHub アカウントでサインインします <em>(2段階認証が有効な場合は認証コードを入力します)</em>。</li>
+  <li>ページが開くと以下の項目が <strong>自動入力された状態</strong> になっています。
+    <ul>
+      <li><strong>Note（トークンメモ）</strong>：<code class="language-plaintext highlighter-rouge">MarkSketch Mac</code> または <code class="language-plaintext highlighter-rouge">MarkSketch</code></li>
+      <li><strong>Select scopes（権限）</strong>：<strong><code class="language-plaintext highlighter-rouge">repo</code></strong> にあらかじめチェック済み <em>(プライベートリポジトリを含む読み書き権限)</em></li>
+    </ul>
+  </li>
+  <li><strong>Expiration（有効期限）</strong> を希望の期間に設定します <em>(例：<code class="language-plaintext highlighter-rouge">90 days</code>、<code class="language-plaintext highlighter-rouge">1 year</code>、または <code class="language-plaintext highlighter-rouge">No expiration</code>)</em>。</li>
+  <li>ページ最下部までスクロールし、緑色の <strong><code class="language-plaintext highlighter-rouge">Generate token</code></strong> ボタンをクリックします。</li>
+  <li>画面に生成された <strong><code class="language-plaintext highlighter-rouge">ghp_</code></strong> から始まる長い文字列の横にある <strong>コピーアイコン</strong> をクリックしてクリップボードへコピーします。</li>
 </ol>
 
 <blockquote>
-  <p>⚠️ <strong>注意：</strong> トークンは<strong>発行直後の画面に一度だけ</strong>表示されます。ページを閉じると再表示できないため、必ずすぐにコピーして MarkSketch に貼り付けてください。</p>
+  <p><strong>ご注意ください</strong>：発行されたトークンはセキュリティ上、<strong>生成直後の画面で一度しか表示されません</strong>。タブを閉じたり再読み込みしたりすると二度と確認できないため、必ずその場でコピーして STEP 2 へ進んでください <em>(誤って閉じた場合は既存トークンを削除し、新しく発行し直してください)</em>。</p>
 </blockquote>
 
-<h3 id="方法-b特定リポジトリ限定--fine-grained-トークンgithub_pat_">方法 B：特定リポジトリ限定 — Fine-grained トークン（<code class="language-plaintext highlighter-rouge">github_pat_...</code>）</h3>
-
-<ol>
-  <li>設定画面の <strong><code class="language-plaintext highlighter-rouge">Fine-grained トークン</code></strong> リンク（<a href="https://github.com/settings/personal-access-tokens/new">作成ページ</a>）を開きます。</li>
-  <li><strong>Token name</strong> と <strong>Expiration</strong>（初期値は <code class="language-plaintext highlighter-rouge">7 days</code> のため <code class="language-plaintext highlighter-rouge">90 days</code> 等を推奨）を設定し、<strong>Repository access</strong> で <strong><code class="language-plaintext highlighter-rouge">All repositories</code></strong> または <strong><code class="language-plaintext highlighter-rouge">Only select repositories</code></strong> を選びます。</li>
-  <li>下部の <strong>Permissions</strong> ボックス右上にある <strong><code class="language-plaintext highlighter-rouge">+ Add permissions</code></strong> ボタンをクリックします <em>（初期状態は <code class="language-plaintext highlighter-rouge">Repositories 0</code> のため必ず追加が必要です）</em>。</li>
-  <li>一覧から <strong><code class="language-plaintext highlighter-rouge">Contents</code></strong> にチェックを入れ、追加された <strong><code class="language-plaintext highlighter-rouge">Contents</code></strong> の権限を <strong><code class="language-plaintext highlighter-rouge">Read and write</code></strong> に変更します（<code class="language-plaintext highlighter-rouge">Metadata</code> は自動で <code class="language-plaintext highlighter-rouge">Read-only</code> になります）。</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">Generate token</code></strong> を押し、表示された <strong><code class="language-plaintext highlighter-rouge">github_pat_...</code></strong> をコピーします。</li>
-</ol>
-
 <hr />
 
-<h2 id="step-2-marksketch-でトークンを検証する">STEP 2. MarkSketch でトークンを検証する</h2>
+<h3 id="方法-b特定リポジトリのみ許可--fine-grained-トークン発行github_pat_">方法 B：特定リポジトリのみ許可 — Fine-grained トークン発行（<code class="language-plaintext highlighter-rouge">github_pat_...</code>）</h3>
+
+<p>特定の1〜2リポジトリだけにアクセス権を限定したい場合に使用します。</p>
 
 <ol>
-  <li>MarkSketch の設定画面に戻り、<strong>Personal Access Token (PAT)</strong> 欄にトークンを貼り付けます（ユーザー名欄は空欄のままで構いません）。</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">サインインして権限を確認</code></strong> ボタンをクリックします。</li>
-  <li>検証に成功すると、<strong>GitHub ユーザー名</strong>・<strong>コミット作成者情報</strong>・<strong>自分のリポジトリ一覧</strong> が自動で読み込まれます。</li>
-</ol>
-
-<hr />
-
-<h2 id="step-3-リモートリポジトリorigin接続と接続テスト">STEP 3. リモートリポジトリ（<code class="language-plaintext highlighter-rouge">origin</code>）接続と接続テスト</h2>
-
-<ol>
-  <li><strong>マイ GitHub リポジトリ</strong> のドロップダウンから接続先を選ぶか、<code class="language-plaintext highlighter-rouge">https://github.com/username/my-notes.git</code> のような <strong>HTTPS URL</strong> を貼り付けます。
+  <li>MarkSketch 設定画面上部の <strong>「Fine-grained トークン発行」</strong> リンクをクリックします。
     <ul>
-      <li><em>（<code class="language-plaintext highlighter-rouge">git@github.com:...</code> の SSH URL を貼った場合は、表示される HTTPS 変換ボタンでワンクリック変換できます）</em></li>
+      <li>直接アクセスリンク：<a href="https://github.com/settings/personal-access-tokens/new">GitHub Fine-grained トークン発行ページを開く</a></li>
     </ul>
   </li>
-  <li><strong><code class="language-plaintext highlighter-rouge">実際の接続テスト (HTTPS + 権限確認)</code></strong> をクリックして通信と書き込み権限を確認します。</li>
-  <li>右下の <strong><code class="language-plaintext highlighter-rouge">暗号化して保存</code></strong> をクリックして完了です。</li>
+  <li><strong>Token name</strong> に <code class="language-plaintext highlighter-rouge">MarkSketch</code> など分かりやすい名前を入力し、<strong>Expiration（有効期限）</strong> を選択します <em>(初期値は <code class="language-plaintext highlighter-rouge">7 days</code> のため、<code class="language-plaintext highlighter-rouge">90 days</code> または <code class="language-plaintext highlighter-rouge">Custom</code> で余裕を持たせることをおすすめします)</em>。</li>
+  <li><strong>Repository access</strong> で <strong><code class="language-plaintext highlighter-rouge">All repositories</code></strong> または <strong><code class="language-plaintext highlighter-rouge">Only select repositories</code></strong> を選び、連携するリポジトリを指定します。</li>
+  <li>下部 <strong>Permissions</strong> ボックス右上の <strong><code class="language-plaintext highlighter-rouge">+ Add permissions</code></strong> ボタンをクリックします <em>(初期状態は <code class="language-plaintext highlighter-rouge">Repositories 0</code> のため必ず手動追加してください)</em>。</li>
+  <li>一覧から <strong><code class="language-plaintext highlighter-rouge">Contents</code></strong> にチェックを入れ、追加された <strong><code class="language-plaintext highlighter-rouge">Contents</code></strong> の右側ドロップダウンを <strong><code class="language-plaintext highlighter-rouge">Read and write</code></strong> に変更します <em>(この際 <code class="language-plaintext highlighter-rouge">Metadata</code> は自動で <code class="language-plaintext highlighter-rouge">Read-only</code> として追加されます)</em>。</li>
+  <li>ページ最下部の <strong><code class="language-plaintext highlighter-rouge">Generate token</code></strong> をクリックし、発行された <strong><code class="language-plaintext highlighter-rouge">github_pat_...</code></strong> 文字列をコピーします。</li>
 </ol>
 
 <hr />
 
-<h2 id="step-4-日常の同期とセキュリティ">STEP 4. 日常の同期とセキュリティ</h2>
+<h2 id="step-2-marksketch-へトークンを貼り付けてアカウント自動検証">STEP 2. MarkSketch へトークンを貼り付けてアカウント自動検証</h2>
+
+<figure class="my-4">
+  <img src="/assets/img/git/promo_git_github_sync.jpg" alt="環境設定の共通 GitHub・Git タブに暗号化登録した PAT で全リポジトリを Push・Pull でき、リモート URL のクリックで標準ブラウザから GitHub をすぐ開けます。" loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
+  
+  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
+    環境設定の共通 GitHub・Git タブに暗号化登録した PAT で全リポジトリを Push・Pull でき、リモート URL のクリックで標準ブラウザから GitHub をすぐ開けます。
+  </figcaption>
+  
+</figure>
+
+<ol>
+  <li>MarkSketch の <strong>GitHub サインイン・リモートリポジトリ設定</strong> ウィンドウへ戻ります。</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">Personal Access Token (PAT)</code></strong> 入力欄に、先ほどコピーしたトークン（<code class="language-plaintext highlighter-rouge">ghp_...</code> または <code class="language-plaintext highlighter-rouge">github_pat_...</code>）を貼り付けます。
+    <ul>
+      <li>入力欄右側の表示切替アイコンをクリックすると、トークンが正しく貼り付いているか目視確認できます。</li>
+      <li><strong><code class="language-plaintext highlighter-rouge">GitHub ユーザー名</code> 欄は空欄のままで問題ありません</strong>。下の検証ボタンを押すと自動入力されます。</li>
+    </ul>
+  </li>
+  <li><strong>「GitHub サインイン＆権限確認」</strong> ボタンをクリックします。</li>
+  <li>数秒後に認証完了（緑表示）となり、以下の項目が <strong>自動で入力・取得</strong> されます。
+    <ul>
+      <li><strong>GitHub ユーザー名</strong> の自動入力</li>
+      <li><strong>既定コミット作成者名／メールアドレス</strong> の自動入力 <em>(未入力の場合)</em></li>
+      <li><strong>権限ステータスの確認</strong>（<code class="language-plaintext highlighter-rouge">repo</code> または <code class="language-plaintext highlighter-rouge">Fine-grained</code> 書き込み権限の有無）</li>
+      <li><strong>自分の GitHub リポジトリ一覧</strong> の自動取得</li>
+    </ul>
+  </li>
+</ol>
+
+<hr />
+
+<h2 id="step-3-リモートリポジトリorigin接続実接続テスト">STEP 3. リモートリポジトリ（<code class="language-plaintext highlighter-rouge">origin</code>）接続＆実接続テスト</h2>
+
+<p>まだ GitHub 上にリポジトリを作成していない場合は、先に <a href="https://github.com/new">github.com/new</a> で新規リポジトリ（公開または非公開）を作成しておいてください。</p>
+
+<ol>
+  <li><strong>リモートリポジトリ URL（<code class="language-plaintext highlighter-rouge">origin</code>）</strong> を指定する：
+    <ul>
+      <li><strong>最も簡単な方法（リポジトリ選択）</strong>：サインイン成功後に表示される <strong>「自分の GitHub リポジトリ」</strong> メニューから接続先を選ぶと HTTPS URL が自動入力されます。</li>
+      <li><strong>直接入力する方法</strong>：GitHub リポジトリ画面の緑色 <strong><code class="language-plaintext highlighter-rouge">&lt;&gt; Code</code> → <code class="language-plaintext highlighter-rouge">HTTPS</code></strong> タブからコピーした URL（例：<code class="language-plaintext highlighter-rouge">https://github.com/username/my-notes.git</code>）を貼り付けます。</li>
+      <li><em>(ヒント：<code class="language-plaintext highlighter-rouge">git@github.com:...</code> のような SSH URL を貼り付けた場合は <strong>「SSH URL を HTTPS へ変換」</strong> ボタンが表示され、ワンクリックで変換できます。)</em></li>
+    </ul>
+  </li>
+  <li><strong>「実接続テスト（HTTPS ＋ 権限確認）」</strong> ボタンをクリックし、リポジトリへのアクセスと書き込み権限が正常か確認します。</li>
+  <li>下部の <strong>コミット作成者情報（<code class="language-plaintext highlighter-rouge">user.name</code> / <code class="language-plaintext highlighter-rouge">user.email</code>）</strong> を確認し、右下の青い <strong>「暗号化して保存」</strong> をクリックすれば設定完了です。</li>
+</ol>
+
+<hr />
+
+<h2 id="step-4-日常の同期操作pull--push">STEP 4. 日常の同期操作：Pull ＆ Push</h2>
+
+<p>設定が完了すれば、ターミナルコマンドを使わずにボタン操作だけで同期できます。</p>
 
 <ul>
-  <li><strong>Pull / Push</strong>：Git パネル上部の <strong>Pull</strong>・<strong>Push</strong> ボタンで同期でき、ブランチバーの <strong><code class="language-plaintext highlighter-rouge">↑N</code> / <code class="language-plaintext highlighter-rouge">↓N</code></strong> バッジで未同期コミット数を確認できます。</li>
-  <li><strong>暗号化保管</strong>：PAT は作業フォルダや <code class="language-plaintext highlighter-rouge">.git/config</code> には一切平文保存されず、<strong>macOS は AES-256-GCM（権限 <code class="language-plaintext highlighter-rouge">0600</code>）</strong>、<strong>Windows はユーザー専用 DPAPI</strong> で安全に暗号化されます。</li>
+  <li><strong>Pull（リモート変更の取得）</strong>：他端末で編集した内容を取り込む際は上部 <strong>Pull</strong> ボタンを押します。履歴が分岐して手動確認が必要な場合はわかりやすい案内が表示されます。</li>
+  <li><strong>Commit ＆ Push（リモートへバックアップ）</strong>：変更ファイルをステージング（<code class="language-plaintext highlighter-rouge">+</code>）してコミットメッセージを入力し <strong>Commit</strong> した後、上部 <strong>Push</strong> ボタンを押すと GitHub へ即座に反映されます <em>(初回プッシュ時はアップストリームブランチも自動設定されます)</em>。</li>
+  <li><strong>同期ステータスバッジ</strong>：上部ブランチバーの <strong><code class="language-plaintext highlighter-rouge">↑N</code></strong>（未プッシュのコミット数）と <strong><code class="language-plaintext highlighter-rouge">↓N</code></strong>（未取得のコミット数）で同期状況を一目で把握できます。</li>
+  <li><strong>外部ブラウザで GitHub リポジトリを直接開く（<code class="language-plaintext highlighter-rouge">v1.1.1</code>）</strong>：Git サイドバーに表示された <strong><code class="language-plaintext highlighter-rouge">github.com/...</code> リモート URL</strong> をクリックするか、ファイルエクスプローラーで GitHub 連携済みワークスペースルートを右クリックして <strong>「GitHub — 既定のブラウザで開く」</strong> を選ぶと、OS 標準ブラウザでコミット履歴・Issue・PR を即座に開けます（プライベートリポジトリのブラウザログインセッションもそのまま活用可能）。</li>
 </ul>
 
 <hr />
 
-<h2 id="よくあるトラブルfaq">よくあるトラブル（FAQ）</h2>
+<h2 id="セキュリティの保護方式aes-256-gcmdpapi">セキュリティの保護方式（AES-256-GCM・DPAPI）</h2>
 
 <ul>
-  <li><strong>401 認証エラー</strong>：通常パスワードではなく PAT を貼り付けたか、前後に空白が入っていないか、有効期限切れでないか確認してください。</li>
-  <li><strong>403 Push 拒否エラー</strong>：Classic は <strong><code class="language-plaintext highlighter-rouge">repo</code></strong> チェック、Fine-grained は対象リポジトリ選択と <strong><code class="language-plaintext highlighter-rouge">+ Add permissions</code> → <code class="language-plaintext highlighter-rouge">Contents: Read and write</code></strong> の追加が必要です（<code class="language-plaintext highlighter-rouge">Repositories 0</code> のままだと <code class="language-plaintext highlighter-rouge">403</code> になります）。</li>
-  <li><strong>トークンを忘れた場合</strong>：GitHub の <em>Settings → Developer settings → Personal access tokens</em> で古いトークンを削除し、新しく発行してください。</li>
+  <li><strong>作業フォルダおよび <code class="language-plaintext highlighter-rouge">.git/config</code> への平文保存を一切禁止</strong>：登録した PAT が Markdown 作業フォルダや <code class="language-plaintext highlighter-rouge">.git/config</code> に平文で書き込まれることは決してないため、リポジトリを公開・共有してもトークンが漏洩しません。</li>
+  <li><strong>macOS</strong>：アプリ専用の非公開セキュリティファイル（所有者限定権限 <code class="language-plaintext highlighter-rouge">0600</code>）に <strong>AES-256-GCM</strong> で暗号化保管され、Push / Pull 実行時のみメモリ上で一時復号して HTTPS 認証を行います。</li>
+  <li><strong>Windows</strong>：現在の Windows ユーザーアカウントでのみ復号可能な <strong>Windows DPAPI</strong> 暗号化ストレージへ保管され、導入済みの <code class="language-plaintext highlighter-rouge">git.exe</code> と安全に連携します。</li>
 </ul>
 
 <hr />
 
-<p>次へ：<a href="/jp/start/ai/01-api-keys-security.html">8.1 API キーとローカル LLM の安全設定 →</a></p>
+<h2 id="よくある質問とトラブルシューティングfaq">よくある質問とトラブルシューティング（FAQ）</h2>
+
+<h3 id="q1-401-bad-credentials-または認証失敗エラーが出ます">Q1. <code class="language-plaintext highlighter-rouge">401 Bad credentials</code> または認証失敗エラーが出ます。</h3>
+<ul>
+  <li>通常の GitHub パスワードを入力しているか、トークンコピー時に前後へ空白文字が混入しているか、トークンの有効期限が切れています。</li>
+  <li>STEP 1 に戻って新規トークンを発行し、再度貼り付けて <strong>「GitHub サインイン＆権限確認」</strong> を実行してください。</li>
+</ul>
+
+<h3 id="q2-サインインは成功するのに-push-時に-403-permission-denied-エラーが出ます">Q2. サインインは成功するのに <code class="language-plaintext highlighter-rouge">Push</code> 時に <code class="language-plaintext highlighter-rouge">403 Permission denied</code> エラーが出ます。</h3>
+<ul>
+  <li>トークンにリポジトリの <strong>書き込み権限</strong> が不足しています。
+    <ul>
+      <li><strong>Classic トークン</strong>：発行時に <strong><code class="language-plaintext highlighter-rouge">repo</code></strong> にチェックが入っているか確認してください。</li>
+      <li><strong>Fine-grained トークン</strong>：<strong>Repository access</strong> が <code class="language-plaintext highlighter-rouge">All repositories</code> または対象リポジトリを含んでいるか、また <strong>Permissions → <code class="language-plaintext highlighter-rouge">+ Add permissions</code></strong> から <strong><code class="language-plaintext highlighter-rouge">Contents</code></strong> を追加して <strong><code class="language-plaintext highlighter-rouge">Read and write</code></strong> に設定しているか確認してください（<code class="language-plaintext highlighter-rouge">Repositories 0</code> のままだとサインインは通っても Push 時に <code class="language-plaintext highlighter-rouge">403</code> エラーとなります）。</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="q3-gitgithubcomusernamerepogit-を入力したら接続できません">Q3. <code class="language-plaintext highlighter-rouge">git@github.com:username/repo.git</code> を入力したら接続できません。</h3>
+<ul>
+  <li>MarkSketch は面倒な SSH 鍵管理なしで誰でもすぐ使えるよう <strong>HTTPS ＋ PAT 認証</strong> を採用しています。</li>
+  <li><code class="language-plaintext highlighter-rouge">https://github.com/username/repo.git</code> 形式で入力するか、入力欄の下に表示される <strong>「SSH URL を HTTPS へ変換」</strong> ボタンをクリックしてください。</li>
+</ul>
+
+<h3 id="q4-発行したトークンを紛失したまたは別の-pc-で再設定したいです">Q4. 発行したトークンを紛失した、または別の PC で再設定したいです。</h3>
+<ul>
+  <li>既存トークンの文字列は再表示できません。GitHub の <strong>Settings → Developer settings → Personal access tokens</strong> から新しいトークンを発行して設定し、不要になった旧トークンは削除（<code class="language-plaintext highlighter-rouge">Delete</code> / <code class="language-plaintext highlighter-rouge">Revoke</code>）して安全に管理してください。</li>
+</ul>
+
+<hr />
+
+<table>
+  <tbody>
+    <tr>
+      <td><a href="/jp/start/git/02-commits-snapshots-branches.html">← 前へ：7.2 コミット・スナップショット復元・ブランチ</a></td>
+      <td><a href="/jp/start/index.html">マニュアルトップ</a></td>
+      <td><a href="/jp/start/ai/01-api-keys-security.html">次へ：8.1 AI API キー・ローカル LLM とセキュリティ設定 →</a></td>
+    </tr>
+  </tbody>
+</table>
 
     </div>
 

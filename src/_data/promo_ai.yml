@@ -93,7 +93,7 @@ en:
       desc: Review green additions and red deletions before applying any edit so AI never overwrites your voice.
     cta_text: Read API Key & Local Ollama Setup Guide →
     cta_url: /start/ai/01-api-keys-security.html
-  personas_prompts: &id001
+  personas_prompts:
     eyebrow: 5 EXPERT PERSONAS · 9 QUICK PROMPTS · MULTI-FILE CONTEXT
     title: Stop Repeating Long Prompts — 5 Expert Roles & 9 One-Click Actions
     lead: Pick a tuned specialist persona, attach extra .md glossaries or specs via + Reference, and trigger instant editorial
@@ -130,7 +130,7 @@ en:
     - 🧱 2-Col Card
     - 🎨 Colored Quote
     - 🔀 Text → Mermaid
-  cost_security: &id002
+  cost_security:
     eyebrow: COST & PRIVACY COMPARISON · ZERO MARKUP
     title: Monthly AI Add-on Apps vs MarkSketch BYOK & Local Ollama
     lead: Never pay inflated recurring AI markups or funnel confidential specs through third-party proxy servers.
@@ -386,8 +386,66 @@ jp:
       desc: 追加・削除行を視覚的に確認してから反映するため、意図しない上書きを防ぎます。
     cta_text: APIキー・ローカルOllama設定ガイド →
     cta_url: /jp/start/ai/01-api-keys-security.html
-  personas_prompts: *id001
-  cost_security: *id002
+  personas_prompts:
+    eyebrow: 5 EXPERT PERSONAS · 9 QUICK PROMPTS · MULTI-FILE CONTEXT
+    title: 長いプロンプトは不要 — 5種の専門家ロール＆9種クイックアクション
+    lead: 目的に合わせた専門家ロールを選び、必要に応じて「+ 文書参照」で用語集や他章の .md を添付すれば、一貫したトーンで即座に執筆支援を受けられます。
+    roles:
+    - title: ✍️ チーフ編集者
+      tag: 推敲・文体
+      desc: 不自然な表現や冗長さを自然な出版文体へ整え、Markdown書式を完全に保持します。
+    - title: 💻 シニアコードレビュアー
+      tag: 技術検証
+      desc: コードブロックのバグや改善点を指摘し、そのまま使えるリファクタ例を提示します。
+    - title: 🎓 インストラクショナルデザイナー
+      tag: 講義・スライド
+      desc: 長文原稿を --- 区切りの16:9スライドや :::collapse 演習解説付き教材へ再構成します。
+    - title: 🌐 専門翻訳者
+      tag: 多言語展開
+      desc: コード・数式・Markdown2属性を壊さず自然な多言語翻訳を行います。
+    - title: 📐 ドキュメント設計者
+      tag: 図解・構造化
+      desc: 複雑な仕様書を表・:::columns・オフラインMermaid図・8種チャートへ変換します。
+    - title: 📎 複数 .md 参照 (+ Reference)
+      tag: 文脈統一
+      desc: 同一ワークスペース内の用語集や前章を同時参照し、書籍全体の表現を統一します。
+    chips_title: ⚡ 選択して1クリックで実行できる9種クイックプロンプト
+    chips_sub: 本文をドラッグ選択すると「選択ブロックモード」に自動切替されます。
+    chips:
+    - ✨ 文章を整える
+    - 🔍 校正・誤字チェック
+    - 📝 要約
+    - 🌐 多言語翻訳
+    - 📊 表に変換
+    - 📈 内容拡充
+    - 🧱 2段カード
+    - 🎨 色付き引用
+    - 🔀 Mermaid図化
+  cost_security:
+    eyebrow: COST & PRIVACY COMPARISON · ZERO MARKUP
+    title: 月額AI追加課金アプリ vs MarkSketch BYOK・ローカルOllama比較
+    lead: 高額なAI追加サブスクを二重払いしたり、機密文書を中継サーバーへ送る必要はありません。
+    old_title: ❌ 従来の月額AIアドオン型エディタ
+    old_items:
+    - 本体課金とは別に月$10〜$20のAI追加サブスクが必須
+    - 開発元の中継サーバー経由で社外秘データが送信される懸念
+    - 最新モデル対応が遅く、オフラインのローカルLLMは利用不可
+    - 生成画像が期限付き外部URLになり将来リンク切れを起こす
+    new_title: ✅ MarkSketch BYOK + ローカルOllamaスタジオ
+    new_items:
+    - MarkSketchのAI上乗せ料金は0円（実費APIまたは無料ローカルLLM）
+    - 端末からGoogle/OpenAIへ直結、またはローカルOllama完全オフライン(0バイト送信)
+    - ライブモデル取得で会話途中でも最新モデルへ即切替
+    - 生成画像とSVGフォールバックを ./img/ へローカル永続保存
+    specs:
+    - val: 追加AI料金 0円
+      label: BYOK直結＆無料ローカルOllama
+    - val: 外部送信 0バイト
+      label: 完全オフライン機密保護
+    - val: 6種スタイル + SVG
+      label: 上限時もベクトルSVG自動継続
+    - val: Confirm Diff + ⌘Z
+      label: 行単位承認＆Git二重安全網
 fr:
   hero:
     kicker: IA BYOK · OLLAMA LOCAL · DOUBLE MOTEUR IMAGE + SVG
@@ -475,8 +533,66 @@ fr:
       desc: Validez visuellement chaque ajout et suppression avant toute modification du texte.
     cta_text: Voir le guide clés API & Ollama local →
     cta_url: /fr/start/ai/01-api-keys-security.html
-  personas_prompts: *id001
-  cost_security: *id002
+  personas_prompts:
+    eyebrow: 5 RÔLES EXPERTS · 9 ACTIONS RAPIDES · CONTEXTE MULTI-FICHIERS
+    title: Fini les longs prompts — 5 rôles experts et 9 actions en un clic
+    lead: Choisissez un rôle spécialisé, joignez d'autres fichiers .md de référence et améliorez vos textes en un clic.
+    roles:
+    - title: ✍️ Éditeur Senior
+      tag: Clarté
+      desc: Affine le style tout en préservant votre voix et la syntaxe Markdown.
+    - title: 💻 Réviseur de Code
+      tag: Ingénierie
+      desc: Vérifie vos blocs de code et suggère des améliorations prêtes à intégrer.
+    - title: 🎓 Concepteur Pédagogique
+      tag: Cours & Slides
+      desc: Structure vos notes en diapositives 16:9 (---) et blocs pliables :::collapse.
+    - title: 🌐 Traducteur Technique
+      tag: Traduction
+      desc: Traduit fidèlement sans casser le code, les formules LaTeX ni Markdown2.
+    - title: 📐 Architecte Docs
+      tag: Diagrammes
+      desc: Transforme vos specs en tableaux, :::columns, Mermaid et 8 graphiques SVG.
+    - title: 📎 Références .md (+ Reference)
+      tag: Cohérence
+      desc: Joignez glossaires et chapitres voisins pour une terminologie uniforme.
+    chips_title: ⚡ 9 actions rapides en un clic
+    chips_sub: Sélectionnez un paragraphe pour passer automatiquement en mode bloc sélectionné.
+    chips:
+    - ✨ Peaufiner
+    - 🔍 Corriger
+    - 📝 Résumer
+    - 🌐 Traduire
+    - 📊 En tableau
+    - 📈 Développer
+    - 🧱 Carte 2 col.
+    - 🎨 Citation couleur
+    - 🔀 Texte → Mermaid
+  cost_security:
+    eyebrow: COÛT ET CONFIDENTIALITÉ · ZÉRO MARGE
+    title: Éditeurs IA par abonnement mensuel vs MarkSketch BYOK & Ollama local
+    lead: Ne payez plus de surcoût mensuel IA et ne confiez pas vos brouillons confidentiels à un proxy tiers.
+    old_title: ❌ Éditeurs à option IA mensuelle
+    old_items:
+    - Imposent 10 à 20 $/mois d'abonnement IA supplémentaire
+    - Font transiter vos documents via un serveur proxy tiers
+    - Aucun support des LLM locaux gratuits hors ligne
+    - Images générées liées à des URL temporaires
+    new_title: ✅ MarkSketch BYOK + Studio Ollama Local
+    new_items:
+    - '0 $ de marge MarkSketch : votre propre clé API ou Ollama gratuit'
+    - Connexion directe ou mode local 100 % hors ligne (0 octet sortant)
+    - Sélecteur de modèles en direct en cours de discussion
+    - Sauvegarde permanente des images et SVG dans ./img/
+    specs:
+    - val: 0 $ de Marge IA
+      label: BYOK direct ou Ollama gratuit
+    - val: 0 Octet Sortant
+      label: Confidentialité hors ligne totale
+    - val: 6 Styles + SVG
+      label: Repli vectoriel SVG automatique
+    - val: Confirm Diff + ⌘Z
+      label: Validation ligne à ligne + Git
 de:
   hero:
     kicker: BYOK-KI · LOKALES OLLAMA · DUAL BILD + SVG-ENGINE
@@ -565,8 +681,66 @@ de:
       desc: Prüfen Sie jede Änderung vor der Übernahme – volle redaktionelle Kontrolle.
     cta_text: Zum API-Key & Ollama-Setup-Guide →
     cta_url: /de/start/ai/01-api-keys-security.html
-  personas_prompts: *id001
-  cost_security: *id002
+  personas_prompts:
+    eyebrow: 5 EXPERTENROLLEN · 9 SCHNELLAKTIONEN · MULTI-DATEI-KONTEXT
+    title: Keine langen Prompts mehr – 5 Expertenrollen & 9 Ein-Klick-Aktionen
+    lead: Wählen Sie eine spezialisierte Rolle, hängen Sie Referenz-.md-Dateien an und verfeinern Sie Absätze per Klick.
+    roles:
+    - title: ✍️ Chefredakteur
+      tag: Stil & Klarheit
+      desc: Verfeinert Formulierungen unter voller Wahrung Ihrer Markdown-Struktur.
+    - title: 💻 Code-Reviewer
+      tag: Technik
+      desc: Prüft eingebettete Codeblöcke auf Fehler und schlägt saubere Verbesserungen vor.
+    - title: 🎓 Didaktik-Profi
+      tag: Lehre & Folien
+      desc: Wandelt Fließtext in 16:9-Folien (---), Quizfragen und :::collapse-Lösungen um.
+    - title: 🌐 Fachübersetzer
+      tag: Übersetzung
+      desc: Übersetzt präzise ohne Code, Formeln oder Markdown2-Syntax zu beschädigen.
+    - title: 📐 Doku-Architekt
+      tag: Diagramme
+      desc: Verwandelt Spezifikationen in Tabellen, :::columns, Mermaid-Diagramme & Charts.
+    - title: 📎 Referenz-.md (+ Reference)
+      tag: Konsistenz
+      desc: Bindet Glossare und Nachbarkapitel ein, damit Terminologie konsistent bleibt.
+    chips_title: ⚡ 9 Ein-Klick-Schnellaktionen
+    chips_sub: Markieren Sie einen Absatz für gezielte Bearbeitung im Auswahlmodus.
+    chips:
+    - ✨ Polieren
+    - 🔍 Korrekturlesen
+    - 📝 Zusammenfassen
+    - 🌐 Übersetzen
+    - 📊 Als Tabelle
+    - 📈 Erweitern
+    - 🧱 2-Spalten-Karte
+    - 🎨 Farbiges Zitat
+    - 🔀 Text → Mermaid
+  cost_security:
+    eyebrow: KOSTEN- & DATENSCHUTZVERGLEICH · 0 € AUFSCHLAG
+    title: Monatliche KI-Abos vs. MarkSketch BYOK & lokales Ollama
+    lead: Zahlen Sie keine überteuerten KI-Aufschläge und senden Sie keine vertraulichen Texte über Proxy-Server.
+    old_title: ❌ Übliche KI-Abo-Editoren
+    old_items:
+    - Zusätzliches $10–$20/Monat KI-Abo zusätzlich zur App
+    - Entwürfe laufen über intransparente Anbieter-Proxys
+    - Feste Modellauswahl ohne lokale Offline-LLMs
+    - Generierte Bilder hängen an ablaufenden Cloud-URLs
+    new_title: ✅ MarkSketch BYOK + lokales Ollama
+    new_items:
+    - $0 Aufschlag von MarkSketch – eigener API-Key oder kostenloses Ollama
+    - Direktverbindung oder 100 % Offline (0 Bytes verlassen den Rechner)
+    - Live-Modellliste mit Wechsel mitten im Gespräch
+    - Dauerhafte lokale Speicherung aller Bilder & SVGs in ./img/
+    specs:
+    - val: $0 KI-Aufschlag
+      label: Direktes BYOK oder kostenloses Ollama
+    - val: 0 Bytes Extern
+      label: Air-Gapped Datenschutz lokal
+    - val: 6 Stile + SVG
+      label: Automatischer Vektor-SVG-Fallback
+    - val: Confirm Diff + ⌘Z
+      label: Zeilenweise Freigabe + Git
 es:
   hero:
     kicker: IA BYOK · OLLAMA LOCAL · DOBLE MOTOR IMAGEN + SVG
@@ -653,8 +827,66 @@ es:
       desc: Revisa cada cambio antes de aplicarlo para mantener el 100% del control editorial.
     cta_text: Ver guía de claves API y Ollama local →
     cta_url: /es/start/ai/01-api-keys-security.html
-  personas_prompts: *id001
-  cost_security: *id002
+  personas_prompts:
+    eyebrow: 5 ROLES EXPERTOS · 9 ACCIONES RÁPIDAS · CONTEXTO MULTI-ARCHIVO
+    title: Olvida repetir prompts largos — 5 roles expertos y 9 acciones en un clic
+    lead: Elige un perfil especialista, adjunta archivos .md de referencia y mejora cualquier párrafo con control total.
+    roles:
+    - title: ✍️ Editor Senior
+      tag: Estilo
+      desc: Pule la redacción manteniendo intacta tu voz y la sintaxis Markdown.
+    - title: 💻 Revisor de Código
+      tag: Ingeniería
+      desc: Detecta fallos en bloques de código y propone mejoras listas para aplicar.
+    - title: 🎓 Diseñador Instruccional
+      tag: Clases y Slides
+      desc: Convierte texto largo en diapositivas 16:9 (---) y respuestas plegables :::collapse.
+    - title: 🌐 Traductor Técnico
+      tag: Idiomas
+      desc: Traduce con precisión respetando código, fórmulas LaTeX y atributos Markdown2.
+    - title: 📐 Arquitecto de Docs
+      tag: Diagramas
+      desc: Transforma requisitos en tablas, :::columns, diagramas Mermaid y 8 gráficos.
+    - title: 📎 Referencias .md (+ Reference)
+      tag: Coherencia
+      desc: Adjunta glosarios o capítulos previos para mantener la terminología unificada.
+    chips_title: ⚡ 9 botones de acción rápida en un clic
+    chips_sub: Selecciona cualquier fragmento para editar con precisión quirúrgica.
+    chips:
+    - ✨ Pulir
+    - 🔍 Corregir
+    - 📝 Resumir
+    - 🌐 Traducir
+    - 📊 Convertir a tabla
+    - 📈 Ampliar
+    - 🧱 Tarjeta 2 col.
+    - 🎨 Cita de color
+    - 🔀 Texto → Mermaid
+  cost_security:
+    eyebrow: COSTO Y PRIVACIDAD · CERO COMISIONES
+    title: Editores con suscripción IA mensual vs MarkSketch BYOK y Ollama local
+    lead: No pagues recargos mensuales por IA ni envíes borradores confidenciales por servidores intermediarios.
+    old_title: ❌ Editores tradicionales con complemento IA
+    old_items:
+    - Exigen $10–$20/mes adicionales sobre el plan del editor
+    - Enrutan tus textos por servidores proxy opacos
+    - Sin soporte para modelos locales gratuitos sin conexión
+    - Las imágenes dependen de URLs externas que caducan
+    new_title: ✅ MarkSketch BYOK + Estudio Ollama Local
+    new_items:
+    - '$0 de comisión en MarkSketch: usa tu API o Ollama 100% gratis'
+    - Conexión directa o modo local 100% offline (0 bytes salientes)
+    - Selector de modelos en vivo incluso a mitad de la conversación
+    - Guarda imágenes y SVG automáticos permanentemente en ./img/
+    specs:
+    - val: $0 Recargo IA
+      label: BYOK directo u Ollama gratis
+    - val: 0 Bytes Salientes
+      label: Privacidad total en modo local
+    - val: 6 Estilos + SVG
+      label: Respaldo automático a SVG
+    - val: Confirm Diff + ⌘Z
+      label: Aprobación línea por línea + Git
 zh:
   hero:
     kicker: BYOK 自带密钥 · 本地 OLLAMA · 云端生图 + 矢量 SVG 双引擎
@@ -738,5 +970,63 @@ zh:
       desc: 替换或追加前逐行预览增删差异，确保您的文字主权 100% 掌握在手中。
     cta_text: 查看 API 密钥与本地 Ollama 配置指南 →
     cta_url: /zh/start/ai/01-api-keys-security.html
-  personas_prompts: *id001
-  cost_security: *id002
+  personas_prompts:
+    eyebrow: 5 EXPERT PERSONAS · 9 QUICK PROMPTS · MULTI-FILE CONTEXT
+    title: 告别冗长提示词 — 5 种专家角色与 9 项一键快捷指令
+    lead: 选择契合场景的专家身份，并通过「+ 文档引用」附加术语表或其他 .md 章节，即可获得上下文高度一致的专业润色与改写。
+    roles:
+    - title: ✍️ 资深编辑
+      tag: 润色定稿
+      desc: 优化语句流畅度与出版质感，同时 100% 保留原有 Markdown 排版与语气。
+    - title: 💻 资深代码评审
+      tag: 技术校对
+      desc: 审查文档中的代码块漏洞与性能问题，并给出可直接替换的优化示例。
+    - title: 🎓 课程设计专家
+      tag: 课件 · 幻灯片
+      desc: 将长文重组为 --- 16:9 幻灯片结构、课堂测验及 :::collapse 折叠解析块。
+    - title: 🌐 专业技术译者
+      tag: 多语本地化
+      desc: 跨语种精准翻译，绝不破坏代码块、数学公式、链接与 Markdown2 属性。
+    - title: 📐 技术文档架构师
+      tag: 图表化整理
+      desc: 将复杂需求一键转为 GFM 表格、:::columns 卡片、Mermaid 流程图与 8 种矢量图表。
+    - title: 📎 多文件 .md 引用 (+ Reference)
+      tag: 全局一致
+      desc: 挂载工作区内的术语表或前序章节，让整本书籍与文档口径保持 100% 统一。
+    chips_title: ⚡ 选中即触发的 9 项一键快捷动作
+    chips_sub: 划选任意段落即自动进入“选中块模式”，精准微调局部内容。
+    chips:
+    - ✨ 润色表达
+    - 🔍 校对纠错
+    - 📝 提炼摘要
+    - 🌐 多语翻译
+    - 📊 转为表格
+    - 📈 扩写详述
+    - 🧱 双栏卡片
+    - 🎨 彩色引用
+    - 🔀 文本转 Mermaid
+  cost_security:
+    eyebrow: COST & PRIVACY COMPARISON · ZERO MARKUP
+    title: 按月加价 AI 编辑器 vs MarkSketch BYOK 与本地 Ollama 对比
+    lead: 无需为 AI 功能重复支付高昂月费，也无需将机密草稿交给不透明的中转服务器。
+    old_title: ❌ 传统按月加价 AI 编辑器
+    old_items:
+    - 在编辑器订阅之外强制加收每月 $10~$20 AI 附加费
+    - 提示词经由厂商代理服务器中转，存在商业机密外泄隐患
+    - 模型锁定更新慢，无法连接免费离线本地大模型
+    - 生成的配图仅存云端临时链接，日后易失效破图
+    new_title: ✅ MarkSketch BYOK + 本地 Ollama 工作室
+    new_items:
+    - MarkSketch 收取 0 加价 — 直付官方 API 成本或免费用本地 Ollama
+    - 本机直连 Google/OpenAI，或 100% 离线本地模型（0 字节外传）
+    - 实时拉取最新模型列表，对话中途亦可无缝切换
+    - 云端配图与自动矢量 SVG 全部永久存入本地 ./img/ 文件夹
+    specs:
+    - val: AI 附加费 ¥0
+      label: 直连 BYOK 或免费本地 Ollama
+    - val: 0 字节外传
+      label: 本地模式物理级保密
+    - val: 6 种画风 + SVG
+      label: 限额时自动切换矢量 SVG
+    - val: Confirm Diff + ⌘Z
+      label: 逐行审批与 Git 双保险

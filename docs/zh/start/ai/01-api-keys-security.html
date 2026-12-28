@@ -62,9 +62,9 @@
   </script>
 
   <!-- Begin Jekyll SEO tag v2.9.0 -->
-<title>8.1 API 密钥与本地 Ollama 安全设置 | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
+<title>8.1 AI API 密钥、本地 LLM 配置与各平台加密安全 | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
 <meta name="generator" content="Jekyll v4.4.1" />
-<meta property="og:title" content="8.1 API 密钥与本地 Ollama 安全设置" />
+<meta property="og:title" content="8.1 AI API 密钥、本地 LLM 配置与各平台加密安全" />
 <meta name="author" content="JinyDev" />
 <meta property="og:locale" content="en" />
 <meta name="description" content="Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android." />
@@ -76,9 +76,9 @@
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://mark.jiny.app/assets/img/marksketch_logo.png" />
-<meta name="twitter:title" content="8.1 API 密钥与本地 Ollama 安全设置" />
+<meta name="twitter:title" content="8.1 AI API 密钥、本地 LLM 配置与各平台加密安全" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"8.1 API 密钥与本地 Ollama 安全设置","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/zh/start/ai/01-api-keys-security.html"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"8.1 AI API 密钥、本地 LLM 配置与各平台加密安全","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/zh/start/ai/01-api-keys-security.html"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -722,6 +722,126 @@
 
 
 
+<style>
+  /* Clean Box-Free Editorial Typography for Manual & Syntax Subpages */
+  .bd-content {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    color: #1e293b;
+  }
+  .ms-doc-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4f46e5;
+  }
+  .ms-doc-ver {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+  }
+  .ms-doc-banner-img {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    max-height: 248px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #eef2f6;
+  }
+  .ms-doc-key {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.16rem 0.48rem;
+    border-radius: 5px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+  .bd-content > h1:first-of-type {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    margin-top: 0.25rem;
+    margin-bottom: 1.15rem;
+  }
+  .bd-content > h2 {
+    font-size: 1.32rem;
+    font-weight: 750;
+    color: #0f172a;
+    margin-top: 2.35rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid #eef2f6;
+    letter-spacing: -0.015em;
+  }
+  .bd-content > h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 1.65rem;
+    margin-bottom: 0.6rem;
+  }
+  .bd-content > p,
+  .bd-content > ul li,
+  .bd-content > ol li {
+    line-height: 1.74;
+    color: #334155;
+  }
+  .bd-content blockquote {
+    border-left: 3px solid #6366f1;
+    background: #f8fafc;
+    padding: 0.85rem 1.15rem;
+    margin: 1.35rem 0;
+    border-radius: 0 10px 10px 0;
+    color: #334155;
+    font-size: 0.93rem;
+  }
+  .bd-content blockquote p:last-child { margin-bottom: 0; }
+  .bd-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-size: 0.9rem;
+  }
+  .bd-content table th {
+    text-align: left;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f8fafc;
+    padding: 0.68rem 0.85rem;
+    border-bottom: 1.5px solid #cbd5e1;
+  }
+  .bd-content table td {
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid #eef2f6;
+    color: #334155;
+    vertical-align: top;
+  }
+  .bd-content hr {
+    border: 0;
+    border-top: 1px solid #eef2f6;
+    margin: 2rem 0;
+    opacity: 1;
+  }
+  .bd-content pre {
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+  }
+  .bd-content code:not(pre code) {
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 0.12rem 0.38rem;
+    border-radius: 5px;
+    font-size: 0.86em;
+  }
+</style>
+
 <div class="container bd-gutter mt-3 my-md-4 bd-layout">
   <aside class="bd-sidebar scrollBar">
     <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="bdSidebar"
@@ -753,6 +873,33 @@
 
 
 
+<style>
+  #bd-docs-nav .bd-links-btn {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    text-align: left;
+  }
+  #bd-docs-nav .bd-links-btn-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  #bd-docs-nav .bd-links-btn svg {
+    flex-shrink: 0;
+  }
+  #bd-docs-nav a.bd-links-link {
+    display: block !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+</style>
+
 <nav class="bd-links w-100" id="bd-docs-nav" aria-label="Docs navigation">
   <ul class="bd-links-nav list-unstyled mb-0 pb-3 pb-md-2 pe-lg-2">
     <li class="bd-links-group py-2">
@@ -764,8 +911,9 @@
         <li>
           
             <a href="/zh/start/"
+              title="手册首页"
               class="bd-links-link d-inline-block rounded ">
-              手册首页（学习路线）
+              手册首页
             </a>
           
         </li>
@@ -777,8 +925,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-2"
-              aria-expanded="false">
-              1. 入门与界面布局
+              aria-expanded="false"
+              title="1. 安装与界面">
+              <span class="bd-links-btn-label">1. 安装与界面</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -790,22 +939,25 @@
                 
                 <li>
                   <a href="/zh/start/getting-started/01-install.html"
+                    title="1.1 安装与启动"
                     class="bd-links-link d-inline-block rounded ">
-                    1.1 安装与首次启动（5 平台）
+                    1.1 安装与启动
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/getting-started/02-layout.html"
+                    title="1.2 菜单与6大区域"
                     class="bd-links-link d-inline-block rounded ">
-                    1.2 菜单结构与 6 大工作区
+                    1.2 菜单与6大区域
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/getting-started/03-plans-restore.html"
+                    title="1.3 试用与恢复购买"
                     class="bd-links-link d-inline-block rounded ">
-                    1.3 30 天试用、方案与购买恢复
+                    1.3 试用与恢复购买
                   </a>
                 </li>
                 
@@ -821,8 +973,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-3"
-              aria-expanded="false">
-              2. 工作区与文件管理
+              aria-expanded="false"
+              title="2. 工作区与文件">
+              <span class="bd-links-btn-label">2. 工作区与文件</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -834,29 +987,33 @@
                 
                 <li>
                   <a href="/zh/start/workspace/01-workspace-explorer.html"
+                    title="2.1 工作区浏览器"
                     class="bd-links-link d-inline-block rounded ">
-                    2.1 本地文件夹与资源管理器
+                    2.1 工作区浏览器
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/workspace/02-multitab-quickopen.html"
+                    title="2.2 多标签与快搜"
                     class="bd-links-link d-inline-block rounded ">
-                    2.2 多标签、最近记录与快速打开
+                    2.2 多标签与快搜
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/workspace/03-cloud-sync.html"
+                    title="2.3 云盘同步策略"
                     class="bd-links-link d-inline-block rounded ">
-                    2.3 云盘同步策略（iCloud · OneDrive · Drive）
+                    2.3 云盘同步策略
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/workspace/04-mobile-swipe-move.html"
+                    title="2.4 移动滑动操作"
                     class="bd-links-link d-inline-block rounded ">
-                    2.4 移动端左滑新建与文件移动
+                    2.4 移动滑动操作
                   </a>
                 </li>
                 
@@ -872,8 +1029,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-4"
-              aria-expanded="false">
-              3. 文档编辑与写作进阶
+              aria-expanded="false"
+              title="3. 编辑与写作">
+              <span class="bd-links-btn-label">3. 编辑与写作</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -885,29 +1043,33 @@
                 
                 <li>
                   <a href="/zh/start/editing/01-editing-modes.html"
+                    title="3.1 预览与分屏同步"
                     class="bd-links-link d-inline-block rounded ">
-                    3.1 预览直接编辑、代码与 1:1 分屏
+                    3.1 预览与分屏同步
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/editing/02-save-lock-reload.html"
+                    title="3.2 保存与锁定"
                     class="bd-links-link d-inline-block rounded ">
-                    3.2 保存、自动保存、锁定与重载
+                    3.2 保存与锁定
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/editing/03-focus-folding-themes.html"
+                    title="3.3 专注与4套主题"
                     class="bd-links-link d-inline-block rounded ">
-                    3.3 专注工具、折叠与 4 款主题
+                    3.3 专注与4套主题
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/editing/04-rich-copy-links.html"
+                    title="3.4 富文本复制"
                     class="bd-links-link d-inline-block rounded ">
-                    3.4 富文本复制、智能粘贴与链接
+                    3.4 富文本复制
                   </a>
                 </li>
                 
@@ -923,8 +1085,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-5"
-              aria-expanded="false">
-              4. 效率工具与系统集成
+              aria-expanded="false"
+              title="4. 效率与系统集成">
+              <span class="bd-links-btn-label">4. 效率与系统集成</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -936,22 +1099,25 @@
                 
                 <li>
                   <a href="/zh/start/productivity/01-command-palette-search.html"
+                    title="4.1 命令面板与搜索"
                     class="bd-links-link d-inline-block rounded ">
-                    4.1 命令面板与全局搜索
+                    4.1 命令面板与搜索
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/productivity/02-os-quicklook.html"
+                    title="4.2 Quick Look 集成"
                     class="bd-links-link d-inline-block rounded ">
-                    4.2 Finder 快速预览与系统集成
+                    4.2 Quick Look 集成
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/productivity/03-settings-shortcuts.html"
+                    title="4.3 设置与快捷键"
                     class="bd-links-link d-inline-block rounded ">
-                    4.3 设置、8 种语言与快捷键
+                    4.3 设置与快捷键
                   </a>
                 </li>
                 
@@ -967,8 +1133,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-6"
-              aria-expanded="false">
-              5. 文档导出与分享
+              aria-expanded="false"
+              title="5. 文档导出">
+              <span class="bd-links-btn-label">5. 文档导出</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -980,8 +1147,9 @@
                 
                 <li>
                   <a href="/zh/start/export/01-export-formats.html"
+                    title="5.1 7种格式导出"
                     class="bd-links-link d-inline-block rounded ">
-                    5.1 7 种导出格式（PDF · PPTX · DOCX · HTML · MD）
+                    5.1 7种格式导出
                   </a>
                 </li>
                 
@@ -997,8 +1165,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-7"
-              aria-expanded="false">
-              6. 批注、16:9 演示与 MP4 录课
+              aria-expanded="false"
+              title="6. 批注·演示·录课">
+              <span class="bd-links-btn-label">6. 批注·演示·录课</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1010,36 +1179,41 @@
                 
                 <li>
                   <a href="/zh/start/annotation/01-tools-8types.html"
+                    title="6.1 8种矢量工具"
                     class="bd-links-link d-inline-block rounded ">
-                    6.1 实时批注与 8 种矢量工具
+                    6.1 8种矢量工具
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/annotation/02-scroll-mkink.html"
+                    title="6.2 滚动与 .mkink"
                     class="bd-links-link d-inline-block rounded ">
-                    6.2 滚动同步与 .mkink 无损存储
+                    6.2 滚动与 .mkink
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/annotation/03-lecture-pdf.html"
+                    title="6.3 批注 PDF 导出"
                     class="bd-links-link d-inline-block rounded ">
-                    6.3 课堂演示与带批注 PDF 导出
+                    6.3 批注 PDF 导出
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/annotation/04-slides-mp4.html"
+                    title="6.4 16:9演示与MP4"
                     class="bd-links-link d-inline-block rounded ">
-                    6.4 16:9 幻灯片与分页 MP4 录课
+                    6.4 16:9演示与MP4
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/annotation/05-pdf-viewer-ink.html"
+                    title="6.5 PDF 批注与演示"
                     class="bd-links-link d-inline-block rounded ">
-                    6.5 PDF 阅读、.pdf.mkink 板书与演示
+                    6.5 PDF 批注与演示
                   </a>
                 </li>
                 
@@ -1055,8 +1229,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-8"
-              aria-expanded="false">
-              7. 内置可视化 Git
+              aria-expanded="false"
+              title="7. 内置 Git 管理">
+              <span class="bd-links-btn-label">7. 内置 Git 管理</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1068,22 +1243,25 @@
                 
                 <li>
                   <a href="/zh/start/git/01-init-diff-staging.html"
+                    title="7.1 初始化与 Diff"
                     class="bd-links-link d-inline-block rounded ">
-                    7.1 初始化仓库、Diff 与暂存
+                    7.1 初始化与 Diff
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/git/02-commits-snapshots-branches.html"
+                    title="7.2 提交与快照恢复"
                     class="bd-links-link d-inline-block rounded ">
-                    7.2 提交、快照回滚与分支管理
+                    7.2 提交与快照恢复
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/git/03-remote-pat-security.html"
+                    title="7.3 远程与 PAT 认证"
                     class="bd-links-link d-inline-block rounded ">
-                    7.3 远程同步与 PAT 安全认证
+                    7.3 远程与 PAT 认证
                   </a>
                 </li>
                 
@@ -1099,8 +1277,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-9"
-              aria-expanded="true">
-              8. BYOK AI 与绘图工作室
+              aria-expanded="true"
+              title="8. BYOK AI 协作">
+              <span class="bd-links-btn-label">8. BYOK AI 协作</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1112,22 +1291,25 @@
                 
                 <li>
                   <a href="/zh/start/ai/01-api-keys-security.html"
+                    title="8.1 API 与本地 LLM"
                     class="bd-links-link d-inline-block rounded active">
-                    8.1 API 密钥与本地 Ollama 安全设置
+                    8.1 API 与本地 LLM
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/ai/02-ai-chat-confirm-diff.html"
+                    title="8.2 AI 聊天与 Diff"
                     class="bd-links-link d-inline-block rounded ">
-                    8.2 流式 AI 对话与 Confirm Diff
+                    8.2 AI 聊天与 Diff
                   </a>
                 </li>
                 
                 <li>
                   <a href="/zh/start/ai/03-image-svg-styles.html"
+                    title="8.3 图片与 SVG 生成"
                     class="bd-links-link d-inline-block rounded ">
-                    8.3 图像/SVG 双引擎与 6 种风格
+                    8.3 图片与 SVG 生成
                   </a>
                 </li>
                 
@@ -1143,8 +1325,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-10"
-              aria-expanded="false">
-              9. 完整语法参考
+              aria-expanded="false"
+              title="9. 语法指南">
+              <span class="bd-links-btn-label">9. 语法指南</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1156,8 +1339,9 @@
                 
                 <li>
                   <a href="/zh/syntax/"
+                    title="查看语法指南"
                     class="bd-links-link d-inline-block rounded ">
-                    Markdown 与 Markdown2 指南
+                    查看语法指南
                   </a>
                 </li>
                 
@@ -1169,8 +1353,9 @@
         <li>
           
             <a href="/zh/changelog.html"
+              title="更新日志 (v1.1.1)"
               class="bd-links-link d-inline-block rounded ">
-              版本历史与更新日志 (v1.1.1)
+              更新日志 (v1.1.1)
             </a>
           
         </li>
@@ -1219,7 +1404,7 @@
       
         
         
-          <li class="breadcrumb-item active" aria-current="page">8.1 API 密钥与本地 Ollama 安全设置</li>
+          <li class="breadcrumb-item active" aria-current="page">8.1 AI API 密钥、本地 LLM 配置与各平台加密安全</li>
         
       
     
@@ -1227,62 +1412,200 @@
 </nav>
 
     <div class="bd-content ps-lg-4">
-      <h1 id="81-byok-api-密钥与本地-ollama-配置">8.1 BYOK API 密钥与本地 Ollama 配置</h1>
+      
 
-<p>支持 Gemini、OpenAI 及本地 Ollama（<code class="language-plaintext highlighter-rouge">http://localhost:11434</code>），所有密钥均加密存于本机系统保险库。</p>
 
-<figure class="my-4 bg-white border rounded-4 shadow-sm overflow-hidden" style="border-color:#e2e8f0 !important;">
-  <div class="px-3 px-md-4 py-3 border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2" style="background:#f8fafc;border-color:#e2e8f0 !important;">
-    <div>
-      <span class="badge rounded-pill text-uppercase fw-semibold mb-1" style="background:#e0e7ff;color:#1e40af;font-size:0.7rem;letter-spacing:0.04em;">真实软件界面 · 偏好设置与安全中心</span>
-      <div class="fw-bold text-dark" style="font-size:1.02rem;line-height:1.35;">偏好设置 (⌘,)：自动保存 · ./img/ 路径 · 8 国语言 · AI 密钥与套餐</div>
-    </div>
-    
-    <span class="badge bg-dark-subtle text-dark border fw-semibold" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.78rem;">⌘,</span>
-    
-  </div>
-  <div class="p-2 p-md-3" style="background:#f1f5f9;">
-    <img src="/assets/img/screenshots/zh/settings-sheet.png" alt="偏好设置 (⌘,)：自动保存 · ./img/ 路径 · 8 国语言 · AI 密钥与套餐" loading="lazy" class="img-fluid rounded-3 border w-100" style="display:block;border-color:#cbd5e1 !important;box-shadow:0 8px 24px rgba(15,23,42,0.08);" />
-  </div>
+
+
+
+
+
+
+
+
+
+
+
+
   
-  <figcaption class="px-3 px-md-4 py-3 bg-white border-top" style="border-color:#e2e8f0 !important;">
-    <div class="row g-3">
-      
-      <div class="col-12 col-md-4">
-        <div class="d-flex align-items-start gap-2">
-          <span class="badge rounded-circle flex-shrink-0 d-inline-flex align-items-center justify-content-center" style="width:22px;height:22px;background:#1e3a8a;color:#fff;font-size:0.72rem;margin-top:2px;">1</span>
-          <div>
-            <div class="fw-semibold text-dark" style="font-size:0.86rem;line-height:1.35;">自动保存与本地 ./img/</div>
-            <div class="text-secondary mt-1" style="font-size:0.8rem;line-height:1.45;">自定义保存间隔、默认编辑锁定以及粘贴图片的相对路径目录。</div>
-          </div>
-        </div>
-      </div>
-      
-      <div class="col-12 col-md-4">
-        <div class="d-flex align-items-start gap-2">
-          <span class="badge rounded-circle flex-shrink-0 d-inline-flex align-items-center justify-content-center" style="width:22px;height:22px;background:#1e3a8a;color:#fff;font-size:0.72rem;margin-top:2px;">2</span>
-          <div>
-            <div class="fw-semibold text-dark" style="font-size:0.86rem;line-height:1.35;">8 国语言与排版定制</div>
-            <div class="text-secondary mt-1" style="font-size:0.8rem;line-height:1.45;">随时切换界面语言，按需调整字号、行号与编辑器外观。</div>
-          </div>
-        </div>
-      </div>
-      
-      <div class="col-12 col-md-4">
-        <div class="d-flex align-items-start gap-2">
-          <span class="badge rounded-circle flex-shrink-0 d-inline-flex align-items-center justify-content-center" style="width:22px;height:22px;background:#1e3a8a;color:#fff;font-size:0.72rem;margin-top:2px;">3</span>
-          <div>
-            <div class="fw-semibold text-dark" style="font-size:0.86rem;line-height:1.35;">加密 AI 密钥与 30 天试用</div>
-            <div class="text-secondary mt-1" style="font-size:0.8rem;line-height:1.45;">安全配置 Gemini / OpenAI / 本地 Ollama，并管理订阅与恢复购买。</div>
-          </div>
-        </div>
-      </div>
-      
+  
+
+  
+
+  <div class="ms-doc-visual-banner mb-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+      <span class="ms-doc-kicker">BYOK AI & 100% PRIVATE LOCAL OLLAMA</span>
+      <span class="ms-doc-ver">MarkSketch v1.1.1</span>
     </div>
+    <img src="/assets/img/ai/promo_ai_byok_ollama.jpg"
+         alt="8.1 AI API 密钥、本地 LLM 配置与各平台加密安全"
+         class="ms-doc-banner-img"
+         loading="eager">
+  </div>
+
+
+      <h1 id="81-ai-api-密钥本地-llm-配置与各平台加密安全">8.1 AI API 密钥、本地 LLM 配置与各平台加密安全</h1>
+
+<p>MarkSketch 采用透明、无中转的 <strong>BYOK（Bring Your Own Key）</strong> 架构，绝不强制捆绑额外 AI 月费，也不经过任何第三方代理服务器。在 <strong>macOS · iPad · iPhone · Windows · Android 全平台</strong> 上，您的 API 密钥都经过系统级加密保存在本机，直接与 AI 服务商或本地 LLM 通信。</p>
+
+<hr />
+
+<figure class="ms-doc-figure my-4 pb-3" style="border-bottom: 1px solid #eef2f6;">
+  <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-2">
+    <div>
+      <div class="text-uppercase fw-bold" style="color: #4f46e5; font-size: 0.7rem; letter-spacing: 0.06em;">真实软件界面 · 偏好设置与安全中心</div>
+      <div class="fw-bold text-dark" style="font-size: 0.98rem; line-height: 1.4;">偏好设置 (⌘,)：自动保存 · ./img/ 路径 · 8 国语言 · AI 密钥与套餐</div>
+    </div>
+    
+    <span class="ms-doc-key">⌘,</span>
+    
+  </div>
+  <img src="/assets/img/screenshots/zh/settings-sheet.png" alt="偏好设置 (⌘,)：自动保存 · ./img/ 路径 · 8 国语言 · AI 密钥与套餐" loading="lazy" class="img-fluid w-100 my-2" style="display: block; border-radius: 12px; border: 1px solid #e2e8f0;" />
+  
+  <figcaption class="mt-2 pt-1">
+    <ol class="list-unstyled mb-0">
+      
+      <li class="d-flex align-items-baseline gap-2 py-1" style="font-size: 0.85rem; line-height: 1.55;">
+        <span class="fw-bold flex-shrink-0" style="color: #4f46e5; font-size: 0.78rem; min-width: 1.2rem;">01</span>
+        <div class="text-secondary">
+          <strong class="text-dark">自动保存与本地 ./img/</strong> — 自定义保存间隔、默认编辑锁定以及粘贴图片的相对路径目录。
+        </div>
+      </li>
+      
+      <li class="d-flex align-items-baseline gap-2 py-1" style="font-size: 0.85rem; line-height: 1.55;">
+        <span class="fw-bold flex-shrink-0" style="color: #4f46e5; font-size: 0.78rem; min-width: 1.2rem;">02</span>
+        <div class="text-secondary">
+          <strong class="text-dark">8 国语言与排版定制</strong> — 随时切换界面语言，按需调整字号、行号与编辑器外观。
+        </div>
+      </li>
+      
+      <li class="d-flex align-items-baseline gap-2 py-1" style="font-size: 0.85rem; line-height: 1.55;">
+        <span class="fw-bold flex-shrink-0" style="color: #4f46e5; font-size: 0.78rem; min-width: 1.2rem;">03</span>
+        <div class="text-secondary">
+          <strong class="text-dark">加密 AI 密钥与 30 天试用</strong> — 安全配置 Gemini / OpenAI / 本地 Ollama，并管理订阅与恢复购买。
+        </div>
+      </li>
+      
+    </ol>
   </figcaption>
   
 </figure>
 
+<h2 id="1-支持的-ai-服务商本地-llm-与实时模型列表">1. 支持的 AI 服务商、本地 LLM 与实时模型列表</h2>
+
+<figure class="my-4">
+  <img src="/assets/img/ai/promo_ai_byok_ollama.jpg" alt="无中转服务器直连 Gemini 与 OpenAI API，也可一键切换数据零外泄的 100% 离线本地 Ollama 与 LM Studio。" loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
+  
+  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
+    无中转服务器直连 Gemini 与 OpenAI API，也可一键切换数据零外泄的 100% 离线本地 Ollama 与 LM Studio。
+  </figcaption>
+  
+</figure>
+
+<p>打开设置界面（<strong>macOS <code class="language-plaintext highlighter-rouge">⌘,</code> → AI · 本地 LLM 标签页</strong> · <strong>iPad/iPhone/Windows/Android 设置</strong>）即可登记所需服务商与 API 密钥。macOS · iPad · iPhone 还支持 <strong>在线拉取实时模型列表</strong>，并可在 AI 面板顶部下拉菜单中不打开设置窗口就实时切换模型。</p>
+
+<h3 id="google-gemini-api">Google Gemini API</h3>
+<ul>
+  <li><strong>默认文本模型</strong>：<code class="language-plaintext highlighter-rouge">gemini-3.5-flash-lite</code> <em>（支持旧版默认模型自动迁移）</em></li>
+  <li><strong>默认图像模型</strong>：<code class="language-plaintext highlighter-rouge">gemini-nano-banana-3</code> <em>（支持云端生图，触及免费额度 429 限流时自动无缝回退至文本 AI 矢量 SVG 生成）</em></li>
+  <li><strong>核心优势</strong>：流式输出极快，擅长中文/多语种文档总结、提炼、翻译与概念图制作</li>
+</ul>
+
+<h3 id="openai-api">OpenAI API</h3>
+<ul>
+  <li><strong>默认文本模型</strong>：<code class="language-plaintext highlighter-rouge">gpt-4o-mini</code> · <code class="language-plaintext highlighter-rouge">gpt-4.1</code></li>
+  <li><strong>默认图像模型</strong>：<code class="language-plaintext highlighter-rouge">gpt-image-1</code></li>
+  <li><strong>核心优势</strong>：复杂指令遵循能力强，擅长结构化 Markdown 排版与数据表格生成</li>
+</ul>
+
+<h3 id="本地-llmollama--lm-studio与自定义-openai-兼容-api">本地 LLM（Ollama · LM Studio）与自定义 OpenAI 兼容 API</h3>
+<ul>
+  <li><strong>支持模型</strong>：自由选用 <code class="language-plaintext highlighter-rouge">llama3.2</code>、<code class="language-plaintext highlighter-rouge">qwen2.5</code>、<code class="language-plaintext highlighter-rouge">deepseek-r1</code>、<code class="language-plaintext highlighter-rouge">gemma3</code> 等任意本地服务模型</li>
+  <li><strong>核心优势</strong>：<strong>API 费用为 0、100% 离线与内网数据安全</strong>，同样完整支持流式 AI 对话与离线矢量 SVG 图表生成。<em>（若从 iPad/iPhone 连接同一局域网内 Mac/PC 上运行的 Ollama，请允许系统的“本地网络”访问权限。）</em></li>
+</ul>
+
+<hr />
+
+<figure class="ms-doc-figure my-4 pb-3" style="border-bottom: 1px solid #eef2f6;">
+  <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-2">
+    <div>
+      <div class="text-uppercase fw-bold" style="color: #4f46e5; font-size: 0.7rem; letter-spacing: 0.06em;">真实软件界面 · 右侧 BYOK AI 助手</div>
+      <div class="fw-bold text-dark" style="font-size: 0.98rem; line-height: 1.4;">自带 API 密钥 · 本地 Ollama · 9 项快捷指令与 6 风格生图/SVG</div>
+    </div>
+    
+    <span class="ms-doc-key">⌥⌘A</span>
+    
+  </div>
+  <img src="/assets/img/screenshots/zh/ai-studio.png" alt="自带 API 密钥 · 本地 Ollama · 9 项快捷指令与 6 风格生图/SVG" loading="lazy" class="img-fluid w-100 my-2" style="display: block; border-radius: 12px; border: 1px solid #e2e8f0;" />
+  
+  <figcaption class="mt-2 pt-1">
+    <ol class="list-unstyled mb-0">
+      
+      <li class="d-flex align-items-baseline gap-2 py-1" style="font-size: 0.85rem; line-height: 1.55;">
+        <span class="fw-bold flex-shrink-0" style="color: #4f46e5; font-size: 0.78rem; min-width: 1.2rem;">01</span>
+        <div class="text-secondary">
+          <strong class="text-dark">云端 API 与本地 Ollama 秒切</strong> — 零中间加价直连 Gemini / OpenAI，或切换至 100% 离线免费的本地 Ollama。
+        </div>
+      </li>
+      
+      <li class="d-flex align-items-baseline gap-2 py-1" style="font-size: 0.85rem; line-height: 1.55;">
+        <span class="fw-bold flex-shrink-0" style="color: #4f46e5; font-size: 0.78rem; min-width: 1.2rem;">02</span>
+        <div class="text-secondary">
+          <strong class="text-dark">选区 · 全文 · + 多文档引用</strong> — 拖选段落精准润色，或附加其他 .md 术语表与提纲共享上下文。
+        </div>
+      </li>
+      
+      <li class="d-flex align-items-baseline gap-2 py-1" style="font-size: 0.85rem; line-height: 1.55;">
+        <span class="fw-bold flex-shrink-0" style="color: #4f46e5; font-size: 0.78rem; min-width: 1.2rem;">03</span>
+        <div class="text-secondary">
+          <strong class="text-dark">9 项一键指令与绘图标签</strong> — 润色、校对、总结、翻译、图表化，或切入 6 种美术风格生图/SVG 工作室。
+        </div>
+      </li>
+      
+    </ol>
+  </figcaption>
+  
+</figure>
+
+<h2 id="2-各平台本地加密安全存储机制">2. 各平台本地加密安全存储机制</h2>
+
+<p>为杜绝 API 密钥被意外提交到 Markdown 工作区或 Git 仓库，所有平台均将密钥存放在 <strong>与文档目录彻底隔离的应用专属加密区域</strong>：</p>
+
+<h3 id="macos">macOS</h3>
+<ul>
+  <li><strong>AES-256-GCM 加密</strong>：以每次写入独立随机 Nonce 与完整性校验标签，密文保存在应用私有目录（仅所有者可读 <code class="language-plaintext highlighter-rouge">0600</code> 权限）。</li>
+</ul>
+
+<h3 id="ipad--iphone">iPad · iPhone</h3>
+<ul>
+  <li><strong>AES-256-GCM + 系统级文件保护</strong>：加密存储于应用沙盒私有空间。</li>
+</ul>
+
+<h3 id="windows">Windows</h3>
+<ul>
+  <li><strong>Windows 用户账户绑定加密（DPAPI）</strong>：仅限当前 Windows 登录账户解密，即使文件被复制到其他电脑也无法还原。</li>
+</ul>
+
+<h3 id="android">Android</h3>
+<ul>
+  <li><strong>本地 AES-256-GCM 加密</strong>：加密存储于应用私有安全存储区。</li>
+</ul>
+
+<blockquote>
+  <p>全平台仅在发起 API 请求的瞬间于内存短暂解密密钥，开发者服务器绝不收集或中转您的 API 密钥与任何文档正文。</p>
+</blockquote>
+
+<hr />
+
+<table>
+  <tbody>
+    <tr>
+      <td><a href="/zh/start/git/03-remote-pat-security.html">← 上一篇：7.3 远程仓库（GitHub）关联与 PAT 加密认证</a></td>
+      <td><a href="/zh/start/">手册首页</a></td>
+      <td><a href="/zh/start/ai/02-ai-chat-confirm-diff.html">下一篇：8.2 流式 AI 对话、5 种角色与 Confirm Diff 协作 →</a></td>
+    </tr>
+  </tbody>
+</table>
 
     </div>
 

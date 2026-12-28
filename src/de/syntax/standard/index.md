@@ -1,11 +1,63 @@
 ---
 layout: docs
-title: "① Standard-Markdown"
+title: "1. Standard-Markdown (CommonMark / GFM) Übersicht"
+section: "Syntax-Handbuch"
+version: MarkSketch v1.1.1
+standard: CommonMark / GFM (GitHub Flavored Markdown)
 ---
 
-# ① Standard-Markdown (GFM)
+# 1. Standard-Markdown (CommonMark / GFM)
 
-- [1.1 Überschriften & Formatierung]({{ '/de/syntax/standard/01-headings-emphasis.html' | relative_url }})
-- [1.2 Listen & Zitate]({{ '/de/syntax/standard/02-lists-quotes.html' | relative_url }})
-- [1.3 Links, Bilder & Tabellen]({{ '/de/syntax/standard/03-links-images-tables.html' | relative_url }})
-- [1.4 Codeblöcke & HTML]({{ '/de/syntax/standard/04-code-html.html' | relative_url }})
+**Standard-Markdown** umfasst die universelle Basis-Syntax, die in nahezu allen Markdown-Tools wie GitHub, Notion, Blogs und Wikis einheitlich eingesetzt wird. MarkSketch parst und rendert Standard-Markdown auf jeder Plattform mithilfe einer eigenen nativen Engine (**macOS/iPadOS MarkSketch Engine · Windows C# Core · Android Java Core**) besonders schnell und zuverlässig.
+
+---
+
+## Unterstützungsübersicht für Standard-Markdown
+
+### Vollständig unterstützt (plattformübergreifender Kern)
+
+#### Überschriften, Absätze & Textauszeichnung
+- **ATX-Überschriften (`#` bis `######`)**: Eindeutige Unicode-Slugs, Live-Gliederungsbaum und abschnittsweise Code-Faltung unter macOS
+- **Absätze & Zeilenumbrüche**: Leerzeile für neue Absätze, einfache Zeilenumbrüche als `<br />`, neuer Absatz per `Enter` in der Vorschau
+- **Fett (`**text**`, `__text__`)**: `⌘B` / `Ctrl+B` und Formatierungsleiste
+- **Kursiv (`*text*`, `_text_`)**: `⌘I` / `Ctrl+I` und Formatierungsleiste
+- **Durchgestrichen (`~~text~~`)**: `⇧⌘X` und Formatierungsleiste
+- **Inline-Code (`` `code` ``)**: `⌘E` / `Ctrl+E`, automatisches HTML-Escaping
+- **Backslash-Escaping (`\*`, `\#`, `\|`)**: Unterstützt 17 Sonderzeichen: `` \*_{}[]()#+-.!~$|= ``
+
+#### Listen, Zitate, Code & Trennlinien
+- **Aufgabenlisten (GFM `- [ ]`, `- [x]`)**: Direktes Abhaken per Klick/Tipp in der Vorschau mit zeilengenauer bidirektionaler Quelltext-Synchronisation
+- **Blockzitate (`> ...`)**: Rekursive Unterstützung für Überschriften, Listen, Code, verschachtelte Zitate (`>>`) sowie **8-farbige `>`-Zitate (`v1.1.1`)**
+- **Fenced Code Blocks (```` ```lang ```` / `~~~`)**: Sprach-Badge sowie Offline-Syntaxhervorhebung und Faltung unter macOS
+- **Horizontale Trennlinien (`---`, `***`, `___`)**: Sofortige Umwandlung in `<hr>` in der Vorschau
+
+#### Links, Bilder & GFM-Tabellen
+- **Inline-Links (`[Text](URL)`)**: `⌘K` / `Ctrl+K`, automatischer XSS-Schutz gegen `javascript:`
+- **Standard-Bilder (`![Beschreibung](Pfad)`)**: Externe URLs, relative Pfade (`./img/`), Klick-Platzhalter `![]()` unter macOS sowie **einheitliche `![]()`-Medieneinbettung (`v1.1.1`)**
+- **GFM-Tabellen**: Spaltenausrichtung über `:---` / `:---:` / `---:`, Inline-Formatierung in Zellen sowie **Offline-Import aus Excel (`.xlsx`) / CSV (`v1.1.1`)**
+
+---
+
+### Teilweise unterstützt bzw. plattformabhängig
+- **Aufzählungen & nummerierte Listen (`-`, `*`, `+`, `1.`)**: Einstufige Listen auf allen Plattformen vollständig unterstützt (mehrfach eingerückte Unterlisten werden abgeflacht)
+- **Raw HTML (`<details>`, `<kbd>`, `<u>` usw.)**: Unter **macOS, iPad & iPhone** nach Sicherheits-Sanitizing (`<script>`/`on*=` werden entfernt) gerendert *(Windows & Android escapen Raw HTML aus Sicherheitsgründen)*
+
+---
+
+### Bewusst nicht unterstützt (empfohlene Standard-Alternativen)
+- **Setext-Unterstreichungsüberschriften (`===` / `---`)**: Da `---` als horizontale Trennlinie dient, verwenden Sie bitte stets ATX-Überschriften (`#`).
+- **Eingerückte Code-Blöcke (4 Leerzeichen)**: Verwenden Sie bitte besser lesbare Fenced Code Blocks (```` ``` ````).
+- **Referenz- und Auto-Links (`[Home][1]`, `<https://...>`)**: Verwenden Sie bitte Inline-Links `[Text](URL)`.
+- **Fußnoten (`[^1]`)**: Für zukünftige Erweiterungen vorgemerkt.
+
+---
+
+## Detailkapitel Standard-Markdown
+1. [1.1 Überschriften, Absätze & Textauszeichnung]({{ '/de/syntax/standard/01-headings-emphasis.html' | relative_url }})
+2. [1.2 Listen, Checklisten, farbige Zitate & Trennlinien]({{ '/de/syntax/standard/02-lists-quotes.html' | relative_url }})
+3. [1.3 Links, Bilder, GFM-Tabellen & Excel/CSV-Import]({{ '/de/syntax/standard/03-links-images-tables.html' | relative_url }})
+4. [1.4 Codeblöcke & Raw HTML]({{ '/de/syntax/standard/04-code-html.html' | relative_url }})
+
+---
+
+[← Syntax-Startseite]({{ '/de/syntax/' | relative_url }}) | [Weiter: 1.1 Überschriften, Absätze & Textauszeichnung →]({{ '/de/syntax/standard/01-headings-emphasis.html' | relative_url }})

@@ -62,9 +62,9 @@
   </script>
 
   <!-- Begin Jekyll SEO tag v2.9.0 -->
-<title>1.3 Links, Images &amp; Tables | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
+<title>1.3 Links, Images, GFM Tables &amp; Excel/CSV Import | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
 <meta name="generator" content="Jekyll v4.4.1" />
-<meta property="og:title" content="1.3 Links, Images &amp; Tables" />
+<meta property="og:title" content="1.3 Links, Images, GFM Tables &amp; Excel/CSV Import" />
 <meta name="author" content="JinyDev" />
 <meta property="og:locale" content="en" />
 <meta name="description" content="Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android." />
@@ -76,9 +76,9 @@
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://mark.jiny.app/assets/img/marksketch_logo.png" />
-<meta name="twitter:title" content="1.3 Links, Images &amp; Tables" />
+<meta name="twitter:title" content="1.3 Links, Images, GFM Tables &amp; Excel/CSV Import" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"1.3 Links, Images &amp; Tables","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/syntax/standard/03-links-images-tables.html"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"1.3 Links, Images, GFM Tables &amp; Excel/CSV Import","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/syntax/standard/03-links-images-tables.html"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -722,6 +722,126 @@
 
 
 
+<style>
+  /* Clean Box-Free Editorial Typography for Manual & Syntax Subpages */
+  .bd-content {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    color: #1e293b;
+  }
+  .ms-doc-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4f46e5;
+  }
+  .ms-doc-ver {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+  }
+  .ms-doc-banner-img {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    max-height: 248px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #eef2f6;
+  }
+  .ms-doc-key {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.16rem 0.48rem;
+    border-radius: 5px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+  .bd-content > h1:first-of-type {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    margin-top: 0.25rem;
+    margin-bottom: 1.15rem;
+  }
+  .bd-content > h2 {
+    font-size: 1.32rem;
+    font-weight: 750;
+    color: #0f172a;
+    margin-top: 2.35rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid #eef2f6;
+    letter-spacing: -0.015em;
+  }
+  .bd-content > h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 1.65rem;
+    margin-bottom: 0.6rem;
+  }
+  .bd-content > p,
+  .bd-content > ul li,
+  .bd-content > ol li {
+    line-height: 1.74;
+    color: #334155;
+  }
+  .bd-content blockquote {
+    border-left: 3px solid #6366f1;
+    background: #f8fafc;
+    padding: 0.85rem 1.15rem;
+    margin: 1.35rem 0;
+    border-radius: 0 10px 10px 0;
+    color: #334155;
+    font-size: 0.93rem;
+  }
+  .bd-content blockquote p:last-child { margin-bottom: 0; }
+  .bd-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-size: 0.9rem;
+  }
+  .bd-content table th {
+    text-align: left;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f8fafc;
+    padding: 0.68rem 0.85rem;
+    border-bottom: 1.5px solid #cbd5e1;
+  }
+  .bd-content table td {
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid #eef2f6;
+    color: #334155;
+    vertical-align: top;
+  }
+  .bd-content hr {
+    border: 0;
+    border-top: 1px solid #eef2f6;
+    margin: 2rem 0;
+    opacity: 1;
+  }
+  .bd-content pre {
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+  }
+  .bd-content code:not(pre code) {
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 0.12rem 0.38rem;
+    border-radius: 5px;
+    font-size: 0.86em;
+  }
+</style>
+
 <div class="container bd-gutter mt-3 my-md-4 bd-layout">
   <aside class="bd-sidebar scrollBar">
     <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="bdSidebar"
@@ -753,6 +873,33 @@
 
 
 
+<style>
+  #bd-docs-nav .bd-links-btn {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    text-align: left;
+  }
+  #bd-docs-nav .bd-links-btn-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  #bd-docs-nav .bd-links-btn svg {
+    flex-shrink: 0;
+  }
+  #bd-docs-nav a.bd-links-link {
+    display: block !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+</style>
+
 <nav class="bd-links w-100" id="bd-docs-nav" aria-label="Docs navigation">
   <ul class="bd-links-nav list-unstyled mb-0 pb-3 pb-md-2 pe-lg-2">
     <li class="bd-links-group py-2">
@@ -764,6 +911,7 @@
         <li>
           
             <a href="/syntax/"
+              title="Syntax Guide Home"
               class="bd-links-link d-inline-block rounded ">
               Syntax Guide Home
             </a>
@@ -777,8 +925,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-2"
-              aria-expanded="true">
-              ① Standard Markdown
+              aria-expanded="true"
+              title="① Standard (GFM)">
+              <span class="bd-links-btn-label">① Standard (GFM)</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -790,36 +939,41 @@
                 
                 <li>
                   <a href="/syntax/standard/"
+                    title="Standard Overview"
                     class="bd-links-link d-inline-block rounded ">
-                    Overview & Compatibility
+                    Standard Overview
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/standard/01-headings-emphasis.html"
+                    title="1.1 Headings &amp; Style"
                     class="bd-links-link d-inline-block rounded ">
-                    1.1 Headings, Paragraphs & Emphasis
+                    1.1 Headings & Style
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/standard/02-lists-quotes.html"
+                    title="1.2 Lists &amp; Quotes"
                     class="bd-links-link d-inline-block rounded ">
-                    1.2 Lists, Checklists & Blockquotes
+                    1.2 Lists & Quotes
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/standard/03-links-images-tables.html"
+                    title="1.3 Links &amp; Tables"
                     class="bd-links-link d-inline-block rounded active">
-                    1.3 Links, Images & Tables
+                    1.3 Links & Tables
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/standard/04-code-html.html"
+                    title="1.4 Code &amp; HTML"
                     class="bd-links-link d-inline-block rounded ">
-                    1.4 Code Blocks & Raw HTML
+                    1.4 Code & HTML
                   </a>
                 </li>
                 
@@ -835,8 +989,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-3"
-              aria-expanded="false">
-              ② Extended Markdown2
+              aria-expanded="false"
+              title="② Markdown2">
+              <span class="bd-links-btn-label">② Markdown2</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -848,57 +1003,65 @@
                 
                 <li>
                   <a href="/syntax/extended/"
+                    title="Markdown2 Overview"
                     class="bd-links-link d-inline-block rounded ">
-                    Markdown2 Overview & Design
+                    Markdown2 Overview
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/01-image-layout.html"
+                    title="2.1 Image Layout"
                     class="bd-links-link d-inline-block rounded ">
-                    2.1 Image Sizing, Alignment & Captions
+                    2.1 Image Layout
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/02-columns.html"
+                    title="2.2 Columns (:::)"
                     class="bd-links-link d-inline-block rounded ">
-                    2.2 Multi-Column Layouts (:::columns)
+                    2.2 Columns (:::)
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/03-callouts.html"
+                    title="2.3 Callouts (Legacy)"
                     class="bd-links-link d-inline-block rounded ">
-                    2.3 Callout Boxes (:::callout)
+                    2.3 Callouts (Legacy)
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/04-includes.html"
+                    title="2.4 Doc Includes"
                     class="bd-links-link d-inline-block rounded ">
-                    2.4 Document Includes & Inline Merge
+                    2.4 Doc Includes
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/05-highlight-math-yaml.html"
+                    title="2.5 Highlight &amp; Math"
                     class="bd-links-link d-inline-block rounded ">
-                    2.5 Highlight, Math & Frontmatter
+                    2.5 Highlight & Math
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/06-mermaid-youtube.html"
+                    title="2.6 Mermaid &amp; Media"
                     class="bd-links-link d-inline-block rounded ">
-                    2.6 Offline Mermaid & Unified Media
+                    2.6 Mermaid & Media
                   </a>
                 </li>
                 
                 <li>
                   <a href="/syntax/extended/07-charts-collapse.html"
+                    title="2.7 Charts &amp; Collapse"
                     class="bd-links-link d-inline-block rounded ">
-                    2.7 8-Type Charts & Collapse (:::collapse)
+                    2.7 Charts & Collapse
                   </a>
                 </li>
                 
@@ -951,7 +1114,7 @@
       
         
         
-          <li class="breadcrumb-item active" aria-current="page">1.3 Links, Images & Tables</li>
+          <li class="breadcrumb-item active" aria-current="page">1.3 Links, Images, GFM Tables & Excel/CSV Import</li>
         
       
     
@@ -959,37 +1122,151 @@
 </nav>
 
     <div class="bd-content ps-lg-4">
-      <h1 id="13-links-standard-images--tables">1.3 Links, Standard Images &amp; Tables</h1>
+      
 
-<h2 id="external--local-links">External &amp; Local Links</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+  
+
+  <div class="ms-doc-visual-banner mb-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+      <span class="ms-doc-kicker">STANDARD MARKDOWN · COMMONMARK / GFM</span>
+      <span class="ms-doc-ver">MarkSketch v1.1.1</span>
+    </div>
+    <img src="/assets/img/features/manual_03_syntax.jpg"
+         alt="1.3 Links, Images, GFM Tables &amp; Excel/CSV Import"
+         class="ms-doc-banner-img"
+         loading="eager">
+  </div>
+
+
+      <h1 id="13-links-standard-images-tables--excelcsv-table-import">1.3 Links, Standard Images, Tables &amp; Excel/CSV Table Import</h1>
+
+<h2 id="1-inline-links-texturl--full-support">1. Inline Links (<code class="language-plaintext highlighter-rouge">[Text](URL)</code>) — Full Support</h2>
+
+<p>Place visible link text inside square brackets and the target URL or relative <code class="language-plaintext highlighter-rouge">.md</code> path inside parentheses.</p>
+
 <div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">[</span><span class="nv">MarkSketch Official Site</span><span class="p">](</span><span class="sx">https://mark.jiny.app</span><span class="p">)</span>
-<span class="p">[</span><span class="nv">Next Chapter</span><span class="p">](</span><span class="sx">./chapter2.md</span><span class="p">)</span>
-</code></pre></div></div>
-<p>Hold <code class="language-plaintext highlighter-rouge">⌘</code> (macOS) or <code class="language-plaintext highlighter-rouge">Ctrl</code> (Windows) and click any link in Preview to open URLs in your browser or local <code class="language-plaintext highlighter-rouge">.md</code> files in a new tab.</p>
-
-<h2 id="standard-images--unified--media-embeds-v111">Standard Images &amp; Unified <code class="language-plaintext highlighter-rouge">![]()</code> Media Embeds (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</h2>
-<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">![</span><span class="nv">Architecture overview</span><span class="p">](</span><span class="sx">./images/architecture.png</span><span class="p">)</span>
-<span class="p">![</span><span class="nv">Walkthrough</span><span class="p">](</span><span class="sx">https://youtu.be/dQw4w9WgXcQ</span><span class="p">)</span>
-<span class="p">![</span><span class="nv">Lecture clip</span><span class="p">](</span><span class="sx">./videos/demo.mp4</span><span class="p">)</span>
-<span class="p">![</span><span class="nv">Audio explanation</span><span class="p">](</span><span class="sx">./audio/notes.mp3</span><span class="p">)</span>
-</code></pre></div></div>
-<p>The same <code class="language-plaintext highlighter-rouge">![]()</code> syntax automatically detects images, YouTube links, video (<code class="language-plaintext highlighter-rouge">.mp4</code>, <code class="language-plaintext highlighter-rouge">.webm</code>, <code class="language-plaintext highlighter-rouge">.mov</code>, <code class="language-plaintext highlighter-rouge">.m4v</code>, <code class="language-plaintext highlighter-rouge">.ogv</code>), and audio (<code class="language-plaintext highlighter-rouge">.mp3</code>, <code class="language-plaintext highlighter-rouge">.wav</code>, <code class="language-plaintext highlighter-rouge">.m4a</code>, <code class="language-plaintext highlighter-rouge">.ogg</code>, <code class="language-plaintext highlighter-rouge">.aac</code>, <code class="language-plaintext highlighter-rouge">.flac</code>, <code class="language-plaintext highlighter-rouge">.opus</code>) with native HTML5 playback and local Byte-Range streaming. See <a href="../extended/06-mermaid-youtube.html">2.6 Unified Media Embeds</a>.</p>
-
-<h2 id="github-flavored-tables">GitHub Flavored Tables</h2>
-<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>| Plan | Billing | Key Focus |
-| :--- | :---: | :--- |
-| Basic | $9.99/yr | Writing, Markdown2, Git |
-| Pro | $19.99/yr | Vector Ink &amp; 16:9 Slides |
-| Premium | $29.99/yr | MP4 Recording &amp; BYOK AI |
 </code></pre></div></div>
 
-<h2 id="offline-excel-xlsx--csv--tsv--markdown-table-importer-v111">Offline Excel (<code class="language-plaintext highlighter-rouge">.xlsx</code>) / CSV / TSV → Markdown Table Importer (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</h2>
-<p>Convert spreadsheet files directly into clean GFM tables 100% offline across macOS, Windows, iOS, and Android:</p>
+<p><a href="https://mark.jiny.app">MarkSketch Official Site</a></p>
+
+<ul>
+  <li><strong>Shortcut</strong>: <code class="language-plaintext highlighter-rouge">⌘K</code> (macOS) / <code class="language-plaintext highlighter-rouge">Ctrl+K</code> (Windows &amp; Android) or the toolbar Link button.</li>
+  <li><strong>XSS Protection</strong>: Dangerous schemes such as <code class="language-plaintext highlighter-rouge">javascript:</code> and <code class="language-plaintext highlighter-rouge">vbscript:</code> are automatically neutralized (<code class="language-plaintext highlighter-rouge">#</code>) during rendering.</li>
+  <li><strong>Note</strong>: Reference-style links (<code class="language-plaintext highlighter-rouge">[link][id]</code>) and angle-bracket autolinks (<code class="language-plaintext highlighter-rouge">&lt;https://...&gt;</code>) are currently not supported; always use standard inline link syntax.</li>
+</ul>
+
+<hr />
+
+<h2 id="2-standard-images-alt-textpath--full-support">2. Standard Images (<code class="language-plaintext highlighter-rouge">![Alt Text](path)</code>) — Full Support</h2>
+
+<p>Prefix link syntax with an exclamation mark (<code class="language-plaintext highlighter-rouge">!</code>) to embed images.</p>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">![</span><span class="nv">Alt text</span><span class="p">](</span><span class="sx">./img/sample.png</span><span class="p">)</span>
+<span class="p">![</span><span class="nv">Remote image</span><span class="p">](</span><span class="sx">https://example.com/logo.png</span><span class="p">)</span>
+<span class="p">![](</span><span class="sx">)</span>
+</code></pre></div></div>
+
+<ul>
+  <li><strong>Shortcuts &amp; Clipboard Paste</strong>: Press <code class="language-plaintext highlighter-rouge">⇧⌘I</code> to choose an image file, or paste screenshots directly with <strong><code class="language-plaintext highlighter-rouge">⌘V</code></strong> to save them automatically into <code class="language-plaintext highlighter-rouge">./img/</code> and insert clean relative Markdown links.</li>
+  <li><strong>Interactive Empty Placeholder</strong>: Typing <code class="language-plaintext highlighter-rouge">![]()</code> renders a clickable badge in Preview so you can pick an image file in one click.</li>
+  <li><strong>Secure Local Asset Loading</strong>: Relative paths like <code class="language-plaintext highlighter-rouge">./img/...</code> load securely through MarkSketch’s internal asset scheme.</li>
+  <li><strong>Sizing, Alignment &amp; Captions</strong>: To control width, alignment, aspect ratios (<code class="language-plaintext highlighter-rouge">16:9</code>), shadows, borders, and captions, see <a href="/syntax/extended/01-image-layout.html">2.1 Image Sizing, Alignment &amp; Captions</a>.</li>
+  <li><strong>Unified <code class="language-plaintext highlighter-rouge">![]()</code> Media Embeds (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</strong>: Placing a YouTube URL, external/local video (<code class="language-plaintext highlighter-rouge">.mp4</code>, <code class="language-plaintext highlighter-rouge">.webm</code>, <code class="language-plaintext highlighter-rouge">.mov</code>, <code class="language-plaintext highlighter-rouge">.m4v</code>, <code class="language-plaintext highlighter-rouge">.ogv</code>), or audio file (<code class="language-plaintext highlighter-rouge">.mp3</code>, <code class="language-plaintext highlighter-rouge">.wav</code>, <code class="language-plaintext highlighter-rouge">.m4a</code>, <code class="language-plaintext highlighter-rouge">.ogg</code>, <code class="language-plaintext highlighter-rouge">.aac</code>, <code class="language-plaintext highlighter-rouge">.flac</code>, <code class="language-plaintext highlighter-rouge">.opus</code>) inside <code class="language-plaintext highlighter-rouge">![]()</code> renders native HTML5 players with local Byte-Range streaming. See <a href="/syntax/extended/06-mermaid-youtube.html">2.6 Offline Mermaid &amp; Unified Media Embeds</a>.</li>
+</ul>
+
+<hr />
+
+<h2 id="3-gfm-tables--full-support">3. GFM Tables — Full Support</h2>
+
+<p>Build tables using pipes (<code class="language-plaintext highlighter-rouge">|</code>) and hyphens (<code class="language-plaintext highlighter-rouge">-</code>), controlling column alignment with colons (<code class="language-plaintext highlighter-rouge">:</code>) in the separator row:</p>
+
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">:---</code> (or <code class="language-plaintext highlighter-rouge">---</code>)</strong>: Left-aligned (default)</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">:---:</code></strong>: Center-aligned</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">---:</code></strong>: Right-aligned</li>
+</ul>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>| Action | Shortcut | Alignment Example |
+|:---|:---:|---:|
+| Save | <span class="sb">`⌘S`</span> | 100% |
+| Undo | <span class="sb">`⌘Z`</span> | 150 steps |
+| Reload | <span class="sb">`⇧⌘R`</span> | Live watch |
+</code></pre></div></div>
+
+<p><strong>Rendered Result:</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Action</th>
+      <th style="text-align: center">Shortcut</th>
+      <th style="text-align: right">Alignment Example</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Save</td>
+      <td style="text-align: center"><code class="language-plaintext highlighter-rouge">⌘S</code></td>
+      <td style="text-align: right">100%</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Undo</td>
+      <td style="text-align: center"><code class="language-plaintext highlighter-rouge">⌘Z</code></td>
+      <td style="text-align: right">150 steps</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Reload</td>
+      <td style="text-align: center"><code class="language-plaintext highlighter-rouge">⇧⌘R</code></td>
+      <td style="text-align: right">Live watch</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li>Table cells support full inline formatting including <strong>bold</strong>, <em>italic</em>, <code class="language-plaintext highlighter-rouge">inline code</code>, and links.</li>
+</ul>
+
+<h3 id="31-offline-excel-xlsx--csv--tsv--markdown-table-importer-v111">3.1 Offline Excel (<code class="language-plaintext highlighter-rouge">.xlsx</code>) · CSV · TSV → Markdown Table Importer (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</h3>
+
+<p>Convert spreadsheet data directly into clean GFM tables <strong>100% offline</strong> across macOS, Windows, iOS/iPadOS, and Android—without typing a single pipe character:</p>
+
 <ol>
-  <li>Click the <strong>Table (<code class="language-plaintext highlighter-rouge">⊞</code>)</strong> dropdown in the formatting toolbar and choose <strong>Import Table from Excel (<code class="language-plaintext highlighter-rouge">.xlsx</code>) / CSV…</strong> <em>(or right-click any <code class="language-plaintext highlighter-rouge">.xlsx</code>, <code class="language-plaintext highlighter-rouge">.csv</code>, or <code class="language-plaintext highlighter-rouge">.tsv</code> file in the File Explorer)</em>.</li>
-  <li>Pick a worksheet (multi-sheet <code class="language-plaintext highlighter-rouge">.xlsx</code> supported), toggle <strong>First row as header</strong>, enable <strong>Auto right-align numbers (<code class="language-plaintext highlighter-rouge">---:</code>)</strong>, and verify the live preview.</li>
-  <li>Click <strong>Insert Table</strong> to paste properly escaped (<code class="language-plaintext highlighter-rouge">|</code> → <code class="language-plaintext highlighter-rouge">\|</code>, newlines → <code class="language-plaintext highlighter-rouge">&lt;br&gt;</code>) Markdown right at your cursor — with automatic UTF-8 BOM and Korean CP949/EUC-KR CSV detection.</li>
+  <li>Click the <strong>Table (<code class="language-plaintext highlighter-rouge">⊞</code>)</strong> button on the formatting toolbar → <strong>Import Table from Excel (<code class="language-plaintext highlighter-rouge">.xlsx</code>) / CSV…</strong> <em>(or right-click any <code class="language-plaintext highlighter-rouge">.xlsx</code>, <code class="language-plaintext highlighter-rouge">.csv</code>, or <code class="language-plaintext highlighter-rouge">.tsv</code> file directly in the File Explorer)</em>.</li>
+  <li>Select the target worksheet (multi-sheet <code class="language-plaintext highlighter-rouge">.xlsx</code> workbooks supported), toggle <strong>Use first row as table header</strong>, enable <strong>Auto right-align numeric columns (<code class="language-plaintext highlighter-rouge">---:</code>)</strong>, adjust max row limits, and verify the live preview.</li>
+  <li>Click <strong>Insert Table</strong> to insert a cleanly escaped (<code class="language-plaintext highlighter-rouge">|</code> → <code class="language-plaintext highlighter-rouge">\|</code>, line breaks → <code class="language-plaintext highlighter-rouge">&lt;br&gt;</code>) GFM table straight at your cursor.
+    <ul>
+      <li>Automatically decodes both <strong>UTF-8 BOM CSV</strong> and Windows Korean <strong>CP949 / EUC-KR CSV</strong> without garbled text.</li>
+    </ul>
+  </li>
 </ol>
+
+<hr />
+
+<table>
+  <tbody>
+    <tr>
+      <td><a href="/syntax/standard/02-lists-quotes.html">← Previous: 1.2 Lists, Checklists &amp; Blockquotes</a></td>
+      <td><a href="/syntax/standard/">Standard Overview</a></td>
+      <td><a href="/syntax/standard/04-code-html.html">Next: 1.4 Code Blocks &amp; Raw HTML →</a></td>
+    </tr>
+  </tbody>
+</table>
 
     </div>
 

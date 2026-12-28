@@ -1,10 +1,51 @@
 ---
 layout: docs
-title: "8.3 Double moteur Image/SVG & 6 styles"
+title: "8.3 Génération double Image/SVG & 6 guides de style"
+section: "Manuel Utilisateur"
+version: MarkSketch v1.1.1
 ---
 
-# 8.3 Double moteur Image Cloud + SVG vectoriel
+# 8.3 Génération double Image/SVG & 6 guides de style visuel
 
-Générez des visuels en 6 styles enregistrés dans votre dossier local avec bascule automatique vers le **SVG vectoriel** en cas de limite de quota.
+Plus besoin de quitter votre éditeur pour illustrer un support de cours ou un article technique : ouvrez **Panneau Assistant IA (`⌥⌘A`) → onglet `Génération d'images`** (**macOS · iPad · iPhone**) pour créer et insérer directement vos visuels. Chaque visuel généré est enregistré en chemin relatif standard (`./img/ai_....png` ou `.svg`) afin de s'afficher **à 100 % à l'identique sur les 5 plateformes**.
+
+---
 
 {% include manual_figure.html lang="fr" key="ai_drawer" %}
+
+## 1. Moteur double : Image Cloud + SVG vectoriel hors ligne
+
+{% include manual_visual.html img="/assets/img/ai/promo_ai_dual_image_svg.jpg" caption="Même si votre quota gratuit d'API d'image cloud est atteint, MarkSketch bascule automatiquement sur la génération de diagrammes SVG vectoriels enregistrés dans ./img/." %}
+
+- **Contexte automatique depuis la sélection** : si vous sélectionnez un paragraphe explicatif dans le document avant d'ouvrir l'onglet Génération d'images, le prompt s'enrichit automatiquement à partir de ce contexte.
+- **Bascule automatique en cas de quota gratuit (`HTTP 429`) ou de LLM local** : si vous atteignez la limite gratuite d'images cloud sur Gemini, ou si vous utilisez un LLM local (Ollama · LM Studio) sans génération raster, votre travail ne s'interrompt pas : MarkSketch **bascule automatiquement vers le moteur de génération vectorielle SVG par IA texte** et produit aussitôt un schéma `.svg` net.
+- **Carte de prévisualisation & insertion maîtrisée** : inspectez d'abord l'image ou le SVG généré dans le panneau, puis choisissez d'insérer sous le curseur ou d'ajouter en fin de document.
+
+---
+
+## 2. Six guides de style pour une identité visuelle cohérente
+
+Définissez une fois votre direction artistique dans **Paramètres (`⌘,` / `Paramètres`) → Guide de style d'image** afin que toutes les illustrations créées au fil de votre document partagent la même harmonie visuelle.
+
+### Les 6 styles prédéfinis
+- **Illustration éditoriale** : chroniques techniques, images de couverture de blog et couvertures de cours.
+- **Vecteur plat minimaliste** : schémas conceptuels et icônes épurés inspirés d'Apple Keynote.
+- **Diagramme d'architecture technique** : schémas système, pipelines logiciels et visuels technologiques isométriques.
+- **Aquarelle chaleureuse** : essais, supports pédagogiques et illustrations narratives douces.
+- **Photo photoréaliste** : mises en scène réalistes de produits ou de situations.
+- **Personnalisé (Custom)** : renseignez vos propres couleurs de marque, textures et règles typographiques.
+
+> Pour générer ponctuellement un visuel dans un autre style, utilisez simplement le champ de style complémentaire dans l'onglet `Génération d'images` afin de surcharger temporairement la règle par défaut.
+
+---
+
+## 3. Enregistrement automatique (`./img/`) & mise en page visuelle Markdown2
+
+1. Décrivez le visuel souhaité dans l'onglet `Génération d'images` puis cliquez sur **Générer**.
+2. Le fichier créé est enregistré automatiquement dans le dossier **`./img/`** à côté de votre document.
+3. Cliquez sur Insérer depuis la carte d'aperçu pour ajouter `![Description](./img/ai_....png)` dans le texte et le voir apparaître immédiatement dans l'Aperçu.
+4. Cliquez ensuite sur l'image dans l'Aperçu pour la **redimensionner à la souris** ou combinez-la avec **`{w=70% center}`** et **`:::columns{ratio=4:6}`** pour obtenir une mise en page éditoriale professionnelle ([Syntaxe de taille et mise en page d'images]({{ '/fr/syntax/extended/01-image-layout.html' | relative_url }})).
+
+---
+
+[← Précédent : 8.2 Chat IA en streaming · Confirm Diff]({{ '/fr/start/ai/02-ai-chat-confirm-diff.html' | relative_url }}) | [Accueil du manuel]({{ '/fr/start/index.html' | relative_url }}) | [Suivant : Guide complet de la syntaxe Markdown2 →]({{ '/fr/syntax/index.html' | relative_url }})

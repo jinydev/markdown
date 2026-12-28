@@ -1,27 +1,68 @@
 ---
 layout: docs
 title: "6.2 Scroll Sync & .mkink Non-Destructive Sidecar"
+section: User Manual
+version: MarkSketch v1.1.1
 ---
 
-# 6.2 Scroll Sync & `.mkink` Non-Destructive Sidecar
-
-Unlike screen-overlay tools that break the instant you scroll, MarkSketch anchors every stroke directly to your document's coordinate space.
-
----
+# 6.2 Scroll & Zoom Sync and `.mkink` Non-Destructive Storage
 
 {% include manual_figure.html lang="en" key="annotation" %}
 
-## Scroll-Synchronized Vector Canvas & Extended Margin Ink (`v1.0.4`)
-Scroll up or down freely through a 20-page lecture note — every highlight, arrow, and handwritten equation travels smoothly with the exact paragraph it belongs to and stays razor-sharp at any zoom level.
-- **Drawable Left & Right Margins**: On wide desktop windows (Windows · macOS), **iPad**, **Android tablets**, and **unfolded foldables (e.g., Galaxy Z Fold)**, the empty left and right margins outside the 780px reading column automatically expand into writable ink canvas space for margin notes, callout arrows, and sketches.
-- **Document-Anchored Cross-Platform Coordinates**: All strokes stay anchored to the document top-left `(0, 0)` (negative `x` in the left margin, `x > baseDocWidth` in the right margin), keeping ink aligned across window resizes and all platforms.
-- **Automatic Horizontal Scroll on Compact Screens**: When viewing a document with margin annotations on a narrow window, **iPhone**, or **compact/folded Android phone**, horizontal scrolling automatically activates (centering the document on load) so nothing is ever clipped — while documents without margin ink stay cleanly free of horizontal scrollbars.
+## 1. Document-Anchored 1:1 Scroll & Zoom Sync
 
-## Why `.mkink` Sidecar Files Matter
-When you annotate `lecture01.md`, MarkSketch saves your strokes into `lecture01.mkink` in the exact same folder:
-- **Zero Markdown Pollution**: `lecture01.md` remains 100% standard plain text readable in GitHub, VS Code, or any static site generator.
-- **Git & Cloud Ready**: `.mkink` files are lightweight JSON files that sync cleanly over iCloud Drive, OneDrive, Google Drive, and Git across all 5 platforms.
+Conventional screen-drawing tools float a transparent overlay above your monitor, so the moment you scroll or zoom, every annotation detaches from the text underneath.
+
+MarkSketch binds its vector ink layer **directly to the rendered Markdown document's coordinate space**:
+- **True Scroll Lock**: Scroll freely up and down a 20-page lecture note—every underline, arrow, and margin note stays glued to its exact sentence or code line.
+- **True Zoom Lock**: Zoom text up or down mid-lecture (`⌘+` / `⌘-` / `⌘0` on macOS, zoom buttons / `Ctrl+0` on Windows, pinch zoom on mobile) and every vector stroke scales proportionally with razor-sharp edges.
+- **Extended Left/Right Margin Ink & Wide Preview (`v1.0.4` → `v1.1.0`)**:
+  - Wide monitors and full-screen windows expand comfortable reading width (`1020px`), and **the entire empty left and right margin space outside the body column opens automatically as drawable ink canvas**. On desktop (macOS · Windows), **iPad**, **Galaxy Tab**, and **unfolded Galaxy Z Fold**, you can sketch side comments, callout arrows, and derivations right in the margins.
+  - Coordinates anchor strictly to the document's top-left origin `(0, 0)` (negative `x` in the left margin, `x > bodyWidth` in the right margin), preserving exact 1:1 alignment across window resizes and all 5 platforms.
+  - Opening a margin-annotated document on a compact screen (**narrow desktop window, iPhone, Galaxy phone, or folded Z Fold**) automatically enables **horizontal scrolling** so nothing is clipped—while ordinary notes without margin ink remain cleanly free of horizontal scrollbars.
 
 ---
 
-Next: [6.3 Lectures & Annotated PDF Export →]({{ '/start/annotation/03-lecture-pdf.html' | relative_url }})
+## 2. Non-Destructive `.mkink` Sidecar Files
+
+{% include manual_visual.html img="/assets/img/features/man_mkink_sidecar.jpg" caption="Your original .md prose stays 100% untouched while vector ink saves in a separate lightweight .mkink sidecar locked 1:1 to scroll coordinates." %}
+
+MarkSketch never injects proprietary markup or binary blobs inside your `.md` files:
+
+```text
+My_Lecture_Project/
+├── 01_architecture_intro.md        ← Pure standard Markdown (never polluted by ink)
+├── 01_architecture_intro.mkink     ← Markdown vector ink sidecar (v1)
+├── 01_architecture_intro.pdf       ← Original PDF (read-only · v1.1.0)
+├── 01_architecture_intro.pdf.mkink ← Multi-page PDF vector ink sidecar (v2 · zero collision)
+└── img/
+    └── diagram.png
+```
+
+- **Automatic Save & Restore**: Every stroke or erase automatically saves to `<document>.mkink` in the same folder and restores seamlessly the next time you open the note.
+- **Automatic Empty-File Cleanup**: Clearing all strokes on a document automatically removes the empty `.mkink` file from disk.
+- **Synchronized Move, Rename & Delete**:
+  - Moving or renaming a document inside MarkSketch on any platform moves or renames its paired `.mkink` sidecar automatically.
+  - Deleting a document cleans up its companion `.mkink` file cleanly too.
+- **5-Platform Cloud Continuity**: Store `.md` and `.mkink` together in iCloud Drive, OneDrive, Google Drive, or Git—**handwrite on iPad (Apple Pencil) or Galaxy Tab (S-Pen), then open on Mac or Windows desktop to present or export to PDF**.
+- **Safe Fallback Storage**: Even when opening a standalone file from a read-only or restricted folder, ink saves safely inside MarkSketch's private app storage.
+
+---
+
+## 3. Show / Hide Ink Layer Toggle (`⌥⌘H`)
+
+- Temporarily **hide or reveal your annotations on screen without erasing any strokes**.
+- **Shortcut**: **`⌥⌘H`** *(or click the Ink Eye icon on the formatting toolbar, or choose **View → Show Annotation Layer**)*.
+- Ideal when re-teaching a lecture from a clean slate or toggling your pre-drawn highlights back on during review.
+
+---
+
+## 4. Using `.mkink` Alongside Built-In Git
+
+When initializing a Git repository in the Built-in Git panel (`⌃⌘3`), you choose whether to **exclude `.mkink` files in `.gitignore`**:
+- **Personal Study Notes (Exclude Recommended)**: Add `*.mkink` to `.gitignore` so shared team repositories receive only pure `.md` prose.
+- **Shared Courseware & Team Reviews (Track Recommended)**: Track `.mkink` in Git to version-control, restore, and sync your lecture annotations across devices.
+
+---
+
+[← Previous: 6.1 Live Annotation & 8 Vector Tools]({{ '/start/annotation/01-tools-8types.html' | relative_url }}) | [Manual Home]({{ '/start/' | relative_url }}) | [Next: 6.3 Lectures & Annotated PDF Export →]({{ '/start/annotation/03-lecture-pdf.html' | relative_url }})

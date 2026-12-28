@@ -62,9 +62,9 @@
   </script>
 
   <!-- Begin Jekyll SEO tag v2.9.0 -->
-<title>8.1 Claves API y LLM local (Ollama) | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
+<title>8.1 Claves API de IA, LLM local y seguridad cifrada por SO | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
 <meta name="generator" content="Jekyll v4.4.1" />
-<meta property="og:title" content="8.1 Claves API y LLM local (Ollama)" />
+<meta property="og:title" content="8.1 Claves API de IA, LLM local y seguridad cifrada por SO" />
 <meta name="author" content="JinyDev" />
 <meta property="og:locale" content="en" />
 <meta name="description" content="Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android." />
@@ -76,9 +76,9 @@
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://mark.jiny.app/assets/img/marksketch_logo.png" />
-<meta name="twitter:title" content="8.1 Claves API y LLM local (Ollama)" />
+<meta name="twitter:title" content="8.1 Claves API de IA, LLM local y seguridad cifrada por SO" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"8.1 Claves API y LLM local (Ollama)","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/es/start/ai/01-api-keys-security.html"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"8.1 Claves API de IA, LLM local y seguridad cifrada por SO","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/es/start/ai/01-api-keys-security.html"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -722,6 +722,126 @@
 
 
 
+<style>
+  /* Clean Box-Free Editorial Typography for Manual & Syntax Subpages */
+  .bd-content {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    color: #1e293b;
+  }
+  .ms-doc-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4f46e5;
+  }
+  .ms-doc-ver {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+  }
+  .ms-doc-banner-img {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    max-height: 248px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #eef2f6;
+  }
+  .ms-doc-key {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.16rem 0.48rem;
+    border-radius: 5px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+  .bd-content > h1:first-of-type {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    margin-top: 0.25rem;
+    margin-bottom: 1.15rem;
+  }
+  .bd-content > h2 {
+    font-size: 1.32rem;
+    font-weight: 750;
+    color: #0f172a;
+    margin-top: 2.35rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid #eef2f6;
+    letter-spacing: -0.015em;
+  }
+  .bd-content > h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 1.65rem;
+    margin-bottom: 0.6rem;
+  }
+  .bd-content > p,
+  .bd-content > ul li,
+  .bd-content > ol li {
+    line-height: 1.74;
+    color: #334155;
+  }
+  .bd-content blockquote {
+    border-left: 3px solid #6366f1;
+    background: #f8fafc;
+    padding: 0.85rem 1.15rem;
+    margin: 1.35rem 0;
+    border-radius: 0 10px 10px 0;
+    color: #334155;
+    font-size: 0.93rem;
+  }
+  .bd-content blockquote p:last-child { margin-bottom: 0; }
+  .bd-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-size: 0.9rem;
+  }
+  .bd-content table th {
+    text-align: left;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f8fafc;
+    padding: 0.68rem 0.85rem;
+    border-bottom: 1.5px solid #cbd5e1;
+  }
+  .bd-content table td {
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid #eef2f6;
+    color: #334155;
+    vertical-align: top;
+  }
+  .bd-content hr {
+    border: 0;
+    border-top: 1px solid #eef2f6;
+    margin: 2rem 0;
+    opacity: 1;
+  }
+  .bd-content pre {
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+  }
+  .bd-content code:not(pre code) {
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 0.12rem 0.38rem;
+    border-radius: 5px;
+    font-size: 0.86em;
+  }
+</style>
+
 <div class="container bd-gutter mt-3 my-md-4 bd-layout">
   <aside class="bd-sidebar scrollBar">
     <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="bdSidebar"
@@ -753,6 +873,33 @@
 
 
 
+<style>
+  #bd-docs-nav .bd-links-btn {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    text-align: left;
+  }
+  #bd-docs-nav .bd-links-btn-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  #bd-docs-nav .bd-links-btn svg {
+    flex-shrink: 0;
+  }
+  #bd-docs-nav a.bd-links-link {
+    display: block !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+</style>
+
 <nav class="bd-links w-100" id="bd-docs-nav" aria-label="Docs navigation">
   <ul class="bd-links-nav list-unstyled mb-0 pb-3 pb-md-2 pe-lg-2">
     <li class="bd-links-group py-2">
@@ -764,8 +911,9 @@
         <li>
           
             <a href="/es/start/"
+              title="Inicio del Manual"
               class="bd-links-link d-inline-block rounded ">
-              Inicio del manual
+              Inicio del Manual
             </a>
           
         </li>
@@ -777,8 +925,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-2"
-              aria-expanded="false">
-              1. Inicio e Interfaz
+              aria-expanded="false"
+              title="1. Primeros Pasos">
+              <span class="bd-links-btn-label">1. Primeros Pasos</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -790,22 +939,25 @@
                 
                 <li>
                   <a href="/es/start/getting-started/01-install.html"
+                    title="1.1 Instalación"
                     class="bd-links-link d-inline-block rounded ">
-                    1.1 Instalación (5 plataformas)
+                    1.1 Instalación
                   </a>
                 </li>
                 
                 <li>
                   <a href="/es/start/getting-started/02-layout.html"
+                    title="1.2 Menús y Diseño"
                     class="bd-links-link d-inline-block rounded ">
-                    1.2 Menús y 6 áreas de trabajo
+                    1.2 Menús y Diseño
                   </a>
                 </li>
                 
                 <li>
                   <a href="/es/start/getting-started/03-plans-restore.html"
+                    title="1.3 Prueba y Planes"
                     class="bd-links-link d-inline-block rounded ">
-                    1.3 Prueba 30 días, Planes y Restauración
+                    1.3 Prueba y Planes
                   </a>
                 </li>
                 
@@ -821,8 +973,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-3"
-              aria-expanded="false">
-              2. Espacios y Archivos
+              aria-expanded="false"
+              title="2. Espacios">
+              <span class="bd-links-btn-label">2. Espacios</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -834,29 +987,33 @@
                 
                 <li>
                   <a href="/es/start/workspace/01-workspace-explorer.html"
+                    title="2.1 Carpetas"
                     class="bd-links-link d-inline-block rounded ">
-                    2.1 Carpetas locales y Explorador
+                    2.1 Carpetas
                   </a>
                 </li>
                 
                 <li>
                   <a href="/es/start/workspace/02-multitab-quickopen.html"
+                    title="2.2 Pestañas y Búsqueda"
                     class="bd-links-link d-inline-block rounded ">
-                    2.2 Multipestaña y Apertura rápida
+                    2.2 Pestañas y Búsqueda
                   </a>
                 </li>
                 
                 <li>
                   <a href="/es/start/workspace/03-cloud-sync.html"
+                    title="2.3 Nube y Sync"
                     class="bd-links-link d-inline-block rounded ">
-                    2.3 Estrategia de sincronización en la nube
+                    2.3 Nube y Sync
                   </a>
                 </li>
                 
                 <li>
                   <a href="/es/start/workspace/04-mobile-swipe-move.html"
+                    title="2.4 Gestos Móviles"
                     class="bd-links-link d-inline-block rounded ">
-                    2.4 Deslizar móvil y Mover archivos
+                    2.4 Gestos Móviles
                   </a>
                 </li>
                 
@@ -872,8 +1029,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-4"
-              aria-expanded="false">
-              3. Edición y Escritura
+              aria-expanded="false"
+              title="3. Edición">
+              <span class="bd-links-btn-label">3. Edición</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -885,29 +1043,33 @@
                 
                 <li>
                   <a href="/es/start/editing/01-editing-modes.html"
+                    title="3.1 Vista y División"
                     class="bd-links-link d-inline-block rounded ">
-                    3.1 Vista previa, Código y División 1:1
+                    3.1 Vista y División
                   </a>
                 </li>
                 
                 <li>
                   <a href="/es/start/editing/02-save-lock-reload.html"
+                    title="3.2 Guardar y Bloqueo"
                     class="bd-links-link d-inline-block rounded ">
-                    3.2 Guardado, Bloqueo y Recarga
+                    3.2 Guardar y Bloqueo
                   </a>
                 </li>
                 
                 <li>
                   <a href="/es/start/editing/03-focus-folding-themes.html"
+                    title="3.3 Enfoque y Temas"
                     class="bd-links-link d-inline-block rounded ">
-                    3.3 Enfoque, Plegado y 4 Temas
+                    3.3 Enfoque y Temas
                   </a>
                 </li>
                 
                 <li>
                   <a href="/es/start/editing/04-rich-copy-links.html"
+                    title="3.4 Copia y Enlaces"
                     class="bd-links-link d-inline-block rounded ">
-                    3.4 Copia enriquecida y Enlaces
+                    3.4 Copia y Enlaces
                   </a>
                 </li>
                 
@@ -923,8 +1085,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-5"
-              aria-expanded="false">
-              4. Productividad e Integración OS
+              aria-expanded="false"
+              title="4. Productividad">
+              <span class="bd-links-btn-label">4. Productividad</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -936,22 +1099,25 @@
                 
                 <li>
                   <a href="/es/start/productivity/01-command-palette-search.html"
+                    title="4.1 Paleta y Búsqueda"
                     class="bd-links-link d-inline-block rounded ">
-                    4.1 Paleta de comandos y Búsqueda global
+                    4.1 Paleta y Búsqueda
                   </a>
                 </li>
                 
                 <li>
                   <a href="/es/start/productivity/02-os-quicklook.html"
+                    title="4.2 Quick Look y SO"
                     class="bd-links-link d-inline-block rounded ">
-                    4.2 Finder Quick Look e Integración OS
+                    4.2 Quick Look y SO
                   </a>
                 </li>
                 
                 <li>
                   <a href="/es/start/productivity/03-settings-shortcuts.html"
+                    title="4.3 Ajustes y Atajos"
                     class="bd-links-link d-inline-block rounded ">
-                    4.3 Ajustes, 8 Idiomas y Atajos
+                    4.3 Ajustes y Atajos
                   </a>
                 </li>
                 
@@ -967,8 +1133,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-6"
-              aria-expanded="false">
-              5. Exportación y Publicación
+              aria-expanded="false"
+              title="5. Exportación">
+              <span class="bd-links-btn-label">5. Exportación</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -980,8 +1147,9 @@
                 
                 <li>
                   <a href="/es/start/export/01-export-formats.html"
+                    title="5.1 7 Formatos"
                     class="bd-links-link d-inline-block rounded ">
-                    5.1 7 formatos de exportación (PDF, PPTX, DOCX, HTML, MD)
+                    5.1 7 Formatos
                   </a>
                 </li>
                 
@@ -997,8 +1165,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-7"
-              aria-expanded="false">
-              6. Anotación, Diapositivas 16:9 y MP4
+              aria-expanded="false"
+              title="6. Tinta y Slides">
+              <span class="bd-links-btn-label">6. Tinta y Slides</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1010,36 +1179,41 @@
                 
                 <li>
                   <a href="/es/start/annotation/01-tools-8types.html"
+                    title="6.1 8 Herramientas"
                     class="bd-links-link d-inline-block rounded ">
-                    6.1 Anotación en vivo y 8 herramientas
+                    6.1 8 Herramientas
                   </a>
                 </li>
                 
                 <li>
                   <a href="/es/start/annotation/02-scroll-mkink.html"
+                    title="6.2 Scroll y .mkink"
                     class="bd-links-link d-inline-block rounded ">
-                    6.2 Desplazamiento y archivo .mkink
+                    6.2 Scroll y .mkink
                   </a>
                 </li>
                 
                 <li>
                   <a href="/es/start/annotation/03-lecture-pdf.html"
+                    title="6.3 PDF Anotado"
                     class="bd-links-link d-inline-block rounded ">
-                    6.3 Clases y PDF con anotaciones
+                    6.3 PDF Anotado
                   </a>
                 </li>
                 
                 <li>
                   <a href="/es/start/annotation/04-slides-mp4.html"
+                    title="6.4 16:9 y MP4"
                     class="bd-links-link d-inline-block rounded ">
-                    6.4 Diapositivas 16:9 y Estudio MP4
+                    6.4 16:9 y MP4
                   </a>
                 </li>
                 
                 <li>
                   <a href="/es/start/annotation/05-pdf-viewer-ink.html"
+                    title="6.5 Tinta en PDF"
                     class="bd-links-link d-inline-block rounded ">
-                    6.5 Visor PDF, .pdf.mkink y Presentación
+                    6.5 Tinta en PDF
                   </a>
                 </li>
                 
@@ -1055,8 +1229,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-8"
-              aria-expanded="false">
-              7. Git integrado
+              aria-expanded="false"
+              title="7. Git Integrado">
+              <span class="bd-links-btn-label">7. Git Integrado</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1068,22 +1243,25 @@
                 
                 <li>
                   <a href="/es/start/git/01-init-diff-staging.html"
+                    title="7.1 Init y Diff"
                     class="bd-links-link d-inline-block rounded ">
-                    7.1 Inicializar repo, Diff y Staging
+                    7.1 Init y Diff
                   </a>
                 </li>
                 
                 <li>
                   <a href="/es/start/git/02-commits-snapshots-branches.html"
+                    title="7.2 Commits y Ramas"
                     class="bd-links-link d-inline-block rounded ">
-                    7.2 Commits, Instantáneas y Ramas
+                    7.2 Commits y Ramas
                   </a>
                 </li>
                 
                 <li>
                   <a href="/es/start/git/03-remote-pat-security.html"
+                    title="7.3 Remoto y PAT"
                     class="bd-links-link d-inline-block rounded ">
-                    7.3 Sincronización remota y PAT seguro
+                    7.3 Remoto y PAT
                   </a>
                 </li>
                 
@@ -1099,8 +1277,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-9"
-              aria-expanded="true">
-              8. IA BYOK y Estudio de Imagen
+              aria-expanded="true"
+              title="8. Estudio IA BYOK">
+              <span class="bd-links-btn-label">8. Estudio IA BYOK</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1112,22 +1291,25 @@
                 
                 <li>
                   <a href="/es/start/ai/01-api-keys-security.html"
+                    title="8.1 API y LLM Local"
                     class="bd-links-link d-inline-block rounded active">
-                    8.1 Claves API y LLM local (Ollama)
+                    8.1 API y LLM Local
                   </a>
                 </li>
                 
                 <li>
                   <a href="/es/start/ai/02-ai-chat-confirm-diff.html"
+                    title="8.2 Chat IA y Diff"
                     class="bd-links-link d-inline-block rounded ">
-                    8.2 Chat IA y Confirm Diff
+                    8.2 Chat IA y Diff
                   </a>
                 </li>
                 
                 <li>
                   <a href="/es/start/ai/03-image-svg-styles.html"
+                    title="8.3 Imagen y SVG"
                     class="bd-links-link d-inline-block rounded ">
-                    8.3 Doble motor Imagen/SVG y 6 estilos
+                    8.3 Imagen y SVG
                   </a>
                 </li>
                 
@@ -1143,8 +1325,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-10"
-              aria-expanded="false">
-              9. Referencia de sintaxis
+              aria-expanded="false"
+              title="9. Sintaxis">
+              <span class="bd-links-btn-label">9. Sintaxis</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1156,8 +1339,9 @@
                 
                 <li>
                   <a href="/es/syntax/"
+                    title="Guía Markdown2"
                     class="bd-links-link d-inline-block rounded ">
-                    Guía Markdown y Markdown2
+                    Guía Markdown2
                   </a>
                 </li>
                 
@@ -1169,8 +1353,9 @@
         <li>
           
             <a href="/es/changelog.html"
+              title="Novedades (v1.1.1)"
               class="bd-links-link d-inline-block rounded ">
-              Historial de versiones (v1.1.1)
+              Novedades (v1.1.1)
             </a>
           
         </li>
@@ -1219,7 +1404,7 @@
       
         
         
-          <li class="breadcrumb-item active" aria-current="page">8.1 Claves API y LLM local (Ollama)</li>
+          <li class="breadcrumb-item active" aria-current="page">8.1 Claves API de IA, LLM local y seguridad cifrada por SO</li>
         
       
     
@@ -1227,62 +1412,200 @@
 </nav>
 
     <div class="bd-content ps-lg-4">
-      <h1 id="81-claves-api-byok-y-ollama-local">8.1 Claves API BYOK y Ollama local</h1>
+      
 
-<p>Configura Gemini, OpenAI u Ollama local (<code class="language-plaintext highlighter-rouge">http://localhost:11434</code>). Tus claves se guardan cifradas en la bóveda del OS.</p>
 
-<figure class="my-4 bg-white border rounded-4 shadow-sm overflow-hidden" style="border-color:#e2e8f0 !important;">
-  <div class="px-3 px-md-4 py-3 border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2" style="background:#f8fafc;border-color:#e2e8f0 !important;">
-    <div>
-      <span class="badge rounded-pill text-uppercase fw-semibold mb-1" style="background:#e0e7ff;color:#1e40af;font-size:0.7rem;letter-spacing:0.04em;">CAPTURA REAL · AJUSTES Y SEGURIDAD</span>
-      <div class="fw-bold text-dark" style="font-size:1.02rem;line-height:1.35;">Ajustes (⌘,): Autoguardado, carpeta ./img/, 8 idiomas, claves IA y plan</div>
-    </div>
-    
-    <span class="badge bg-dark-subtle text-dark border fw-semibold" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.78rem;">⌘,</span>
-    
-  </div>
-  <div class="p-2 p-md-3" style="background:#f1f5f9;">
-    <img src="/assets/img/screenshots/es/settings-sheet.png" alt="Ajustes (⌘,): Autoguardado, carpeta ./img/, 8 idiomas, claves IA y plan" loading="lazy" class="img-fluid rounded-3 border w-100" style="display:block;border-color:#cbd5e1 !important;box-shadow:0 8px 24px rgba(15,23,42,0.08);" />
-  </div>
+
+
+
+
+
+
+
+
+
+
+
+
   
-  <figcaption class="px-3 px-md-4 py-3 bg-white border-top" style="border-color:#e2e8f0 !important;">
-    <div class="row g-3">
-      
-      <div class="col-12 col-md-4">
-        <div class="d-flex align-items-start gap-2">
-          <span class="badge rounded-circle flex-shrink-0 d-inline-flex align-items-center justify-content-center" style="width:22px;height:22px;background:#1e3a8a;color:#fff;font-size:0.72rem;margin-top:2px;">1</span>
-          <div>
-            <div class="fw-semibold text-dark" style="font-size:0.86rem;line-height:1.35;">Autoguardado y ./img/</div>
-            <div class="text-secondary mt-1" style="font-size:0.8rem;line-height:1.45;">Configura intervalos, bloqueo inicial de edición y rutas relativas de imágenes.</div>
-          </div>
-        </div>
-      </div>
-      
-      <div class="col-12 col-md-4">
-        <div class="d-flex align-items-start gap-2">
-          <span class="badge rounded-circle flex-shrink-0 d-inline-flex align-items-center justify-content-center" style="width:22px;height:22px;background:#1e3a8a;color:#fff;font-size:0.72rem;margin-top:2px;">2</span>
-          <div>
-            <div class="fw-semibold text-dark" style="font-size:0.86rem;line-height:1.35;">8 idiomas y tipografía</div>
-            <div class="text-secondary mt-1" style="font-size:0.8rem;line-height:1.45;">Cambia el idioma de la interfaz al vuelo y personaliza fuente, líneas y apariencia.</div>
-          </div>
-        </div>
-      </div>
-      
-      <div class="col-12 col-md-4">
-        <div class="d-flex align-items-start gap-2">
-          <span class="badge rounded-circle flex-shrink-0 d-inline-flex align-items-center justify-content-center" style="width:22px;height:22px;background:#1e3a8a;color:#fff;font-size:0.72rem;margin-top:2px;">3</span>
-          <div>
-            <div class="fw-semibold text-dark" style="font-size:0.86rem;line-height:1.35;">Claves cifradas y licencia</div>
-            <div class="text-secondary mt-1" style="font-size:0.8rem;line-height:1.45;">Conecta Gemini, OpenAI u Ollama local y gestiona tu prueba gratuita de 30 días.</div>
-          </div>
-        </div>
-      </div>
-      
+  
+
+  
+
+  <div class="ms-doc-visual-banner mb-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+      <span class="ms-doc-kicker">BYOK AI & 100% PRIVATE LOCAL OLLAMA</span>
+      <span class="ms-doc-ver">MarkSketch v1.1.1</span>
     </div>
+    <img src="/assets/img/ai/promo_ai_byok_ollama.jpg"
+         alt="8.1 Claves API de IA, LLM local y seguridad cifrada por SO"
+         class="ms-doc-banner-img"
+         loading="eager">
+  </div>
+
+
+      <h1 id="81-claves-api-de-ia-configuración-de-llm-local-y-seguridad-cifrada-por-so">8.1 Claves API de IA, configuración de LLM local y seguridad cifrada por SO</h1>
+
+<p>MarkSketch adopta un modelo <strong>BYOK (Bring Your Own Key)</strong> que nunca te obliga a pagar servidores intermediarios ni suscripciones mensuales adicionales de IA. En <strong>las 5 plataformas (macOS · iPad · iPhone · Windows · Android)</strong> tus claves API se guardan cifradas dentro de tu propio dispositivo y se comunican directamente con tu proveedor de IA o tu LLM local.</p>
+
+<hr />
+
+<figure class="ms-doc-figure my-4 pb-3" style="border-bottom: 1px solid #eef2f6;">
+  <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-2">
+    <div>
+      <div class="text-uppercase fw-bold" style="color: #4f46e5; font-size: 0.7rem; letter-spacing: 0.06em;">CAPTURA REAL · AJUSTES Y SEGURIDAD</div>
+      <div class="fw-bold text-dark" style="font-size: 0.98rem; line-height: 1.4;">Ajustes (⌘,): Autoguardado, carpeta ./img/, 8 idiomas, claves IA y plan</div>
+    </div>
+    
+    <span class="ms-doc-key">⌘,</span>
+    
+  </div>
+  <img src="/assets/img/screenshots/es/settings-sheet.png" alt="Ajustes (⌘,): Autoguardado, carpeta ./img/, 8 idiomas, claves IA y plan" loading="lazy" class="img-fluid w-100 my-2" style="display: block; border-radius: 12px; border: 1px solid #e2e8f0;" />
+  
+  <figcaption class="mt-2 pt-1">
+    <ol class="list-unstyled mb-0">
+      
+      <li class="d-flex align-items-baseline gap-2 py-1" style="font-size: 0.85rem; line-height: 1.55;">
+        <span class="fw-bold flex-shrink-0" style="color: #4f46e5; font-size: 0.78rem; min-width: 1.2rem;">01</span>
+        <div class="text-secondary">
+          <strong class="text-dark">Autoguardado y ./img/</strong> — Configura intervalos, bloqueo inicial de edición y rutas relativas de imágenes.
+        </div>
+      </li>
+      
+      <li class="d-flex align-items-baseline gap-2 py-1" style="font-size: 0.85rem; line-height: 1.55;">
+        <span class="fw-bold flex-shrink-0" style="color: #4f46e5; font-size: 0.78rem; min-width: 1.2rem;">02</span>
+        <div class="text-secondary">
+          <strong class="text-dark">8 idiomas y tipografía</strong> — Cambia el idioma de la interfaz al vuelo y personaliza fuente, líneas y apariencia.
+        </div>
+      </li>
+      
+      <li class="d-flex align-items-baseline gap-2 py-1" style="font-size: 0.85rem; line-height: 1.55;">
+        <span class="fw-bold flex-shrink-0" style="color: #4f46e5; font-size: 0.78rem; min-width: 1.2rem;">03</span>
+        <div class="text-secondary">
+          <strong class="text-dark">Claves cifradas y licencia</strong> — Conecta Gemini, OpenAI u Ollama local y gestiona tu prueba gratuita de 30 días.
+        </div>
+      </li>
+      
+    </ol>
   </figcaption>
   
 </figure>
 
+<h2 id="1-proveedores-de-ia-llm-locales-y-lista-de-modelos-en-vivo">1. Proveedores de IA, LLM locales y lista de modelos en vivo</h2>
+
+<figure class="my-4">
+  <img src="/assets/img/ai/promo_ai_byok_ollama.jpg" alt="Conecta directamente tus claves de Gemini u OpenAI sin servidores intermediarios, o cambia al instante a Ollama y LM Studio 100 % sin conexión con cero envío de datos al exterior." loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
+  
+  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
+    Conecta directamente tus claves de Gemini u OpenAI sin servidores intermediarios, o cambia al instante a Ollama y LM Studio 100 % sin conexión con cero envío de datos al exterior.
+  </figcaption>
+  
+</figure>
+
+<p>Configura tu proveedor preferido y tu clave API en Ajustes (<strong>macOS <code class="language-plaintext highlighter-rouge">⌘,</code> → pestaña IA · LLM local</strong> · <strong>iPad/iPhone/Windows/Android <code class="language-plaintext highlighter-rouge">Ajustes</code></strong>). En macOS, iPad e iPhone puedes <strong>obtener la lista de modelos en vivo</strong> y cambiar de modelo directamente desde el desplegable superior del panel de IA sin abrir Ajustes.</p>
+
+<h3 id="google-gemini-api">Google Gemini API</h3>
+<ul>
+  <li><strong>Modelo de texto predeterminado</strong>: <code class="language-plaintext highlighter-rouge">gemini-3.5-flash-lite</code> <em>(con migración automática desde valores antiguos)</em></li>
+  <li><strong>Modelo de imagen predeterminado</strong>: <code class="language-plaintext highlighter-rouge">gemini-nano-banana-3</code> <em>(imagen en la nube + respaldo automático a SVG vectorial por IA de texto si se alcanza el límite gratuito 429)</em></li>
+  <li><strong>Ventajas</strong>: Streaming muy veloz y excelente rendimiento en resúmenes, edición, traducción multilingüe y diagramas.</li>
+</ul>
+
+<h3 id="openai-api">OpenAI API</h3>
+<ul>
+  <li><strong>Modelos de texto predeterminados</strong>: <code class="language-plaintext highlighter-rouge">gpt-4o-mini</code> · <code class="language-plaintext highlighter-rouge">gpt-4.1</code></li>
+  <li><strong>Modelo de imagen predeterminado</strong>: <code class="language-plaintext highlighter-rouge">gpt-image-1</code></li>
+  <li><strong>Ventajas</strong>: Alta precisión siguiendo instrucciones complejas y excelente generación de tablas y Markdown estructurado.</li>
+</ul>
+
+<h3 id="llm-local-ollama--lm-studio-y-apis-personalizadas-compatibles-con-openai">LLM local (Ollama · LM Studio) y APIs personalizadas compatibles con OpenAI</h3>
+<ul>
+  <li><strong>Modelos compatibles</strong>: Elige libremente modelos locales como <code class="language-plaintext highlighter-rouge">llama3.2</code>, <code class="language-plaintext highlighter-rouge">qwen2.5</code>, <code class="language-plaintext highlighter-rouge">deepseek-r1</code> o <code class="language-plaintext highlighter-rouge">gemma3</code>.</li>
+  <li><strong>Ventajas</strong>: <strong>Coste de API $0 y privacidad 100 % offline o en red interna</strong>, manteniendo el chat IA en streaming y la generación offline de diagramas vectoriales SVG <em>(para conectar desde iPad/iPhone a un Ollama ejecutándose en tu Mac/PC en la misma red Wi-Fi, concede el permiso de Red Local)</em>.</li>
+</ul>
+
+<hr />
+
+<figure class="ms-doc-figure my-4 pb-3" style="border-bottom: 1px solid #eef2f6;">
+  <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-2">
+    <div>
+      <div class="text-uppercase fw-bold" style="color: #4f46e5; font-size: 0.7rem; letter-spacing: 0.06em;">CAPTURA REAL · ASISTENTE IA BYOK</div>
+      <div class="fw-bold text-dark" style="font-size: 0.98rem; line-height: 1.4;">Clave API propia, Ollama local, 9 accesos rápidos y Estudio Imagen/SVG</div>
+    </div>
+    
+    <span class="ms-doc-key">⌥⌘A</span>
+    
+  </div>
+  <img src="/assets/img/screenshots/es/ai-studio.png" alt="Clave API propia, Ollama local, 9 accesos rápidos y Estudio Imagen/SVG" loading="lazy" class="img-fluid w-100 my-2" style="display: block; border-radius: 12px; border: 1px solid #e2e8f0;" />
+  
+  <figcaption class="mt-2 pt-1">
+    <ol class="list-unstyled mb-0">
+      
+      <li class="d-flex align-items-baseline gap-2 py-1" style="font-size: 0.85rem; line-height: 1.55;">
+        <span class="fw-bold flex-shrink-0" style="color: #4f46e5; font-size: 0.78rem; min-width: 1.2rem;">01</span>
+        <div class="text-secondary">
+          <strong class="text-dark">API Cloud y Ollama local</strong> — Usa Gemini/OpenAI sin sobrecostes o cambia a Ollama 100 % sin conexión.
+        </div>
+      </li>
+      
+      <li class="d-flex align-items-baseline gap-2 py-1" style="font-size: 0.85rem; line-height: 1.55;">
+        <span class="fw-bold flex-shrink-0" style="color: #4f46e5; font-size: 0.78rem; min-width: 1.2rem;">02</span>
+        <div class="text-secondary">
+          <strong class="text-dark">Selección y + Referencia</strong> — Trabaja sobre párrafos seleccionados o adjunta otros .md como contexto adicional.
+        </div>
+      </li>
+      
+      <li class="d-flex align-items-baseline gap-2 py-1" style="font-size: 0.85rem; line-height: 1.55;">
+        <span class="fw-bold flex-shrink-0" style="color: #4f46e5; font-size: 0.78rem; min-width: 1.2rem;">03</span>
+        <div class="text-secondary">
+          <strong class="text-dark">9 botones rápidos e Imágenes</strong> — Pulir, Corregir, Resumir, Traducir, Diagrama o generar gráficos en 6 estilos.
+        </div>
+      </li>
+      
+    </ol>
+  </figcaption>
+  
+</figure>
+
+<h2 id="2-almacenamiento-local-cifrado-por-plataforma">2. Almacenamiento local cifrado por plataforma</h2>
+
+<p>Para impedir cualquier fuga accidental de claves API hacia tus carpetas de trabajo Markdown o repositorios Git, todas las plataformas guardan las claves en <strong>un almacenamiento cifrado exclusivo de la aplicación totalmente separado de tus carpetas de documentos</strong>.</p>
+
+<h3 id="macos">macOS</h3>
+<ul>
+  <li><strong>Cifrado AES-256-GCM</strong>: Guardado en un archivo privado de la aplicación (permisos <code class="language-plaintext highlighter-rouge">0600</code> solo para el propietario) con Nonce aleatorio y etiqueta de integridad en cada escritura.</li>
+</ul>
+
+<h3 id="ipad--iphone">iPad · iPhone</h3>
+<ul>
+  <li><strong>AES-256-GCM + protección de archivos del dispositivo</strong>: Cifrado en el almacenamiento privado dentro del sandbox de la app.</li>
+</ul>
+
+<h3 id="windows">Windows</h3>
+<ul>
+  <li><strong>Cifrado vinculado a la cuenta de usuario (Windows DPAPI)</strong>: Solo puede descifrarse bajo tu sesión de usuario actual de Windows, permaneciendo protegido incluso si se copia a otro equipo.</li>
+</ul>
+
+<h3 id="android">Android</h3>
+<ul>
+  <li><strong>Cifrado local AES-256-GCM</strong>: Guardado en el área de seguridad privada de la aplicación.</li>
+</ul>
+
+<blockquote>
+  <p>En todas las plataformas, la clave se descifra brevemente en memoria solo al enviar la solicitud API; ni tus claves API ni el contenido de tus documentos se envían jamás a los servidores del desarrollador.</p>
+</blockquote>
+
+<hr />
+
+<table>
+  <tbody>
+    <tr>
+      <td><a href="/es/start/git/03-remote-pat-security.html">← Anterior: 7.3 Repositorio remoto y PAT</a></td>
+      <td><a href="/es/start/">Inicio del manual</a></td>
+      <td><a href="/es/start/ai/02-ai-chat-confirm-diff.html">Siguiente: 8.2 Chat IA en streaming, 5 roles y Confirm Diff →</a></td>
+    </tr>
+  </tbody>
+</table>
 
     </div>
 

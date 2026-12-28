@@ -4,8 +4,6 @@ section: 사용자 매뉴얼
 version: MarkSketch v1.1.0
 ---
 
-[홈](../../index.md) > [사용자 매뉴얼](../index.md) > 6. 판서 · 슬라이드 발표 · MP4 녹화 > **6.2 스크롤·확대 연동 및 `.mkink` 비파괴 저장**
-
 # 6.2 스크롤·확대 연동 및 `.mkink` 비파괴 저장
 
 {% include manual_figure.html lang="ko" key="annotation" %}
@@ -25,6 +23,8 @@ MarkSketch의 판서 레이어는 **마크다운 렌더링 문서의 내부 좌�
 ---
 
 ## 2. 원본 비파괴 `.mkink` 사이드카 파일 저장
+
+{% include manual_visual.html img="/assets/img/features/man_mkink_sidecar.jpg" caption="원본 .md 문서는 한 글자도 건드리지 않고, 투명 벡터 판서 레이어만 별도 .mkink 사이드카 파일로 분리 저장해 스크롤과 1:1 고정됩니다." %}
 
 MarkSketch는 판서 데이터를 마크다운 파일(`.md`) 내부에 섞어 넣지 않습니다.
 

@@ -62,9 +62,9 @@
   </script>
 
   <!-- Begin Jekyll SEO tag v2.9.0 -->
-<title>1.3 リンク・標準画像・テーブル | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
+<title>1.3 リンク・基本画像・テーブル（GFM Table）・Excel/CSV 表自動挿入 | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
 <meta name="generator" content="Jekyll v4.4.1" />
-<meta property="og:title" content="1.3 リンク・標準画像・テーブル" />
+<meta property="og:title" content="1.3 リンク・基本画像・テーブル（GFM Table）・Excel/CSV 表自動挿入" />
 <meta name="author" content="JinyDev" />
 <meta property="og:locale" content="en" />
 <meta name="description" content="Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android." />
@@ -76,9 +76,9 @@
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://mark.jiny.app/assets/img/marksketch_logo.png" />
-<meta name="twitter:title" content="1.3 リンク・標準画像・テーブル" />
+<meta name="twitter:title" content="1.3 リンク・基本画像・テーブル（GFM Table）・Excel/CSV 表自動挿入" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"1.3 リンク・標準画像・テーブル","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/jp/syntax/standard/03-links-images-tables.html"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"1.3 リンク・基本画像・テーブル（GFM Table）・Excel/CSV 表自動挿入","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/jp/syntax/standard/03-links-images-tables.html"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -722,6 +722,126 @@
 
 
 
+<style>
+  /* Clean Box-Free Editorial Typography for Manual & Syntax Subpages */
+  .bd-content {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    color: #1e293b;
+  }
+  .ms-doc-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4f46e5;
+  }
+  .ms-doc-ver {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+  }
+  .ms-doc-banner-img {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    max-height: 248px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #eef2f6;
+  }
+  .ms-doc-key {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.16rem 0.48rem;
+    border-radius: 5px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+  .bd-content > h1:first-of-type {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    margin-top: 0.25rem;
+    margin-bottom: 1.15rem;
+  }
+  .bd-content > h2 {
+    font-size: 1.32rem;
+    font-weight: 750;
+    color: #0f172a;
+    margin-top: 2.35rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid #eef2f6;
+    letter-spacing: -0.015em;
+  }
+  .bd-content > h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 1.65rem;
+    margin-bottom: 0.6rem;
+  }
+  .bd-content > p,
+  .bd-content > ul li,
+  .bd-content > ol li {
+    line-height: 1.74;
+    color: #334155;
+  }
+  .bd-content blockquote {
+    border-left: 3px solid #6366f1;
+    background: #f8fafc;
+    padding: 0.85rem 1.15rem;
+    margin: 1.35rem 0;
+    border-radius: 0 10px 10px 0;
+    color: #334155;
+    font-size: 0.93rem;
+  }
+  .bd-content blockquote p:last-child { margin-bottom: 0; }
+  .bd-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-size: 0.9rem;
+  }
+  .bd-content table th {
+    text-align: left;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f8fafc;
+    padding: 0.68rem 0.85rem;
+    border-bottom: 1.5px solid #cbd5e1;
+  }
+  .bd-content table td {
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid #eef2f6;
+    color: #334155;
+    vertical-align: top;
+  }
+  .bd-content hr {
+    border: 0;
+    border-top: 1px solid #eef2f6;
+    margin: 2rem 0;
+    opacity: 1;
+  }
+  .bd-content pre {
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+  }
+  .bd-content code:not(pre code) {
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 0.12rem 0.38rem;
+    border-radius: 5px;
+    font-size: 0.86em;
+  }
+</style>
+
 <div class="container bd-gutter mt-3 my-md-4 bd-layout">
   <aside class="bd-sidebar scrollBar">
     <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="bdSidebar"
@@ -753,6 +873,33 @@
 
 
 
+<style>
+  #bd-docs-nav .bd-links-btn {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    text-align: left;
+  }
+  #bd-docs-nav .bd-links-btn-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  #bd-docs-nav .bd-links-btn svg {
+    flex-shrink: 0;
+  }
+  #bd-docs-nav a.bd-links-link {
+    display: block !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+</style>
+
 <nav class="bd-links w-100" id="bd-docs-nav" aria-label="Docs navigation">
   <ul class="bd-links-nav list-unstyled mb-0 pb-3 pb-md-2 pe-lg-2">
     <li class="bd-links-group py-2">
@@ -764,8 +911,9 @@
         <li>
           
             <a href="/jp/syntax/"
+              title="構文ガイドホーム"
               class="bd-links-link d-inline-block rounded ">
-              記法ガイドホーム
+              構文ガイドホーム
             </a>
           
         </li>
@@ -777,8 +925,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-2"
-              aria-expanded="true">
-              ① 標準 Markdown 記法
+              aria-expanded="true"
+              title="① 標準構文 (GFM)">
+              <span class="bd-links-btn-label">① 標準構文 (GFM)</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -790,36 +939,41 @@
                 
                 <li>
                   <a href="/jp/syntax/standard/"
+                    title="標準構文の概要"
                     class="bd-links-link d-inline-block rounded ">
-                    標準記法の概要と対応一覧
+                    標準構文の概要
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/standard/01-headings-emphasis.html"
+                    title="1.1 見出し・強調"
                     class="bd-links-link d-inline-block rounded ">
-                    1.1 見出し・段落・テキスト強調
+                    1.1 見出し・強調
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/standard/02-lists-quotes.html"
+                    title="1.2 リスト・色引用"
                     class="bd-links-link d-inline-block rounded ">
-                    1.2 リスト・チェックリスト・引用
+                    1.2 リスト・色引用
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/standard/03-links-images-tables.html"
+                    title="1.3 リンク・画像・表"
                     class="bd-links-link d-inline-block rounded active">
-                    1.3 リンク・標準画像・テーブル
+                    1.3 リンク・画像・表
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/standard/04-code-html.html"
+                    title="1.4 コード・HTML"
                     class="bd-links-link d-inline-block rounded ">
-                    1.4 コードブロック・Raw HTML
+                    1.4 コード・HTML
                   </a>
                 </li>
                 
@@ -835,8 +989,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-3"
-              aria-expanded="false">
-              ② 拡張 Markdown2 記法
+              aria-expanded="false"
+              title="② 拡張 (Markdown2)">
+              <span class="bd-links-btn-label">② 拡張 (Markdown2)</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -848,57 +1003,65 @@
                 
                 <li>
                   <a href="/jp/syntax/extended/"
+                    title="拡張構文の概要"
                     class="bd-links-link d-inline-block rounded ">
-                    Markdown2 の概要と設計原則
+                    拡張構文の概要
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/extended/01-image-layout.html"
+                    title="2.1 画像サイズ・配置"
                     class="bd-links-link d-inline-block rounded ">
-                    2.1 画像サイズ・配置・キャプション
+                    2.1 画像サイズ・配置
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/extended/02-columns.html"
+                    title="2.2 多段 (:::columns)"
                     class="bd-links-link d-inline-block rounded ">
-                    2.2 マルチカラム（:::columns）
+                    2.2 多段 (:::columns)
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/extended/03-callouts.html"
+                    title="2.3 コールアウト(互換)"
                     class="bd-links-link d-inline-block rounded ">
-                    2.3 コールアウト強調枠（:::callout）
+                    2.3 コールアウト(互換)
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/extended/04-includes.html"
+                    title="2.4 文書分割・結合"
                     class="bd-links-link d-inline-block rounded ">
-                    2.4 ドキュメント分割とインライン結合
+                    2.4 文書分割・結合
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/extended/05-highlight-math-yaml.html"
+                    title="2.5 蛍光ペン・数式"
                     class="bd-links-link d-inline-block rounded ">
-                    2.5 ハイライト・数式・Frontmatter
+                    2.5 蛍光ペン・数式
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/extended/06-mermaid-youtube.html"
+                    title="2.6 Mermaid・メディア"
                     class="bd-links-link d-inline-block rounded ">
-                    2.6 Mermaid & 統合 ![]() メディア
+                    2.6 Mermaid・メディア
                   </a>
                 </li>
                 
                 <li>
                   <a href="/jp/syntax/extended/07-charts-collapse.html"
+                    title="2.7 8種チャート・折畳"
                     class="bd-links-link d-inline-block rounded ">
-                    2.7 8種チャート & 折りたたみ (:::collapse)
+                    2.7 8種チャート・折畳
                   </a>
                 </li>
                 
@@ -951,7 +1114,7 @@
       
         
         
-          <li class="breadcrumb-item active" aria-current="page">1.3 リンク・標準画像・テーブル</li>
+          <li class="breadcrumb-item active" aria-current="page">1.3 リンク・基本画像・テーブル（GFM Table）・Excel/CSV 表自動挿入</li>
         
       
     
@@ -959,14 +1122,151 @@
 </nav>
 
     <div class="bd-content ps-lg-4">
-      <h1 id="13-リンク標準画像テーブル">1.3 リンク・標準画像・テーブル</h1>
+      
 
-<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">[</span><span class="nv">MarkSketch 公式サイト</span><span class="p">](</span><span class="sx">https://mark.jiny.app</span><span class="p">)</span>
-<span class="p">[</span><span class="nv">次の章へ</span><span class="p">](</span><span class="sx">./chapter2.md</span><span class="p">)</span>
-<span class="p">![</span><span class="nv">構成図</span><span class="p">](</span><span class="sx">./images/architecture.png</span><span class="p">)</span>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+  
+
+  <div class="ms-doc-visual-banner mb-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+      <span class="ms-doc-kicker">STANDARD MARKDOWN · COMMONMARK / GFM</span>
+      <span class="ms-doc-ver">MarkSketch v1.1.1</span>
+    </div>
+    <img src="/assets/img/features/manual_03_syntax.jpg"
+         alt="1.3 リンク・基本画像・テーブル（GFM Table）・Excel/CSV 表自動挿入"
+         class="ms-doc-banner-img"
+         loading="eager">
+  </div>
+
+
+      <h1 id="13-リンク基本画像テーブルgfm-table">1.3 リンク・基本画像・テーブル（GFM Table）</h1>
+
+<h2 id="1-インラインリンクテキストurl--完全対応">1. インラインリンク（<code class="language-plaintext highlighter-rouge">[テキスト](URL)</code>） — 完全対応</h2>
+
+<p>角括弧に表示テキスト、丸括弧にリンク先 URL または相対ファイルパスを記述します。</p>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">[</span><span class="nv">MarkSketch GitHub リポジトリ</span><span class="p">](</span><span class="sx">https://github.com/jinydev/markquill_for_mac</span><span class="p">)</span>
 </code></pre></div></div>
 
-<p><code class="language-plaintext highlighter-rouge">⌘+クリック</code> で外部リンクはブラウザ、ローカル <code class="language-plaintext highlighter-rouge">.md</code> リンクは新しいタブで開きます。標準 GFM テーブルにも対応しています。</p>
+<p><a href="https://github.com/jinydev/markquill_for_mac">MarkSketch GitHub リポジトリ</a></p>
+
+<ul>
+  <li><strong>ショートカット</strong>：<code class="language-plaintext highlighter-rouge">⌘K</code>（Windows / Android は <code class="language-plaintext highlighter-rouge">Ctrl+K</code>、書式ツールバーのリンクアイコン）</li>
+  <li><strong>セキュリティ（XSS 防御）</strong>：<code class="language-plaintext highlighter-rouge">javascript:</code> および <code class="language-plaintext highlighter-rouge">vbscript:</code> スキームのリンクはレンダリング時に自動でブロック（<code class="language-plaintext highlighter-rouge">#</code>）されます。</li>
+  <li><strong>補足</strong>：参照形式リンク（<code class="language-plaintext highlighter-rouge">[リンク][id]</code>）および山括弧自動リンク（<code class="language-plaintext highlighter-rouge">&lt;https://...&gt;</code>）は非対応のため、インラインリンク形式をご利用ください。</li>
+</ul>
+
+<hr />
+
+<h2 id="2-基本画像代替テキストパス--完全対応">2. 基本画像（<code class="language-plaintext highlighter-rouge">![代替テキスト](パス)</code>） — 完全対応</h2>
+
+<p>リンク記法の先頭に感嘆符（<code class="language-plaintext highlighter-rouge">!</code>）を付けて画像を挿入します。</p>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">![</span><span class="nv">代替テキスト</span><span class="p">](</span><span class="sx">./img/sample.png</span><span class="p">)</span>
+<span class="p">![</span><span class="nv">外部画像</span><span class="p">](</span><span class="sx">https://example.com/logo.png</span><span class="p">)</span>
+<span class="p">![](</span><span class="sx">)</span>
+</code></pre></div></div>
+
+<ul>
+  <li><strong>ショートカット＆貼り付け</strong>：<code class="language-plaintext highlighter-rouge">⇧⌘I</code> で画像ファイルを選択するか、クリップボードの画像を <strong><code class="language-plaintext highlighter-rouge">⌘V</code>（<code class="language-plaintext highlighter-rouge">Ctrl+V</code>）で貼り付ける</strong> と、文書配下の <code class="language-plaintext highlighter-rouge">./img/</code> フォルダへ自動保存され相対パスが挿入されます。</li>
+  <li><strong>空画像プレースホルダー</strong>：パスが空の <code class="language-plaintext highlighter-rouge">![]()</code> を記述しておくと、Preview 上でワンクリックから画像ファイルを選べるプレースホルダーバッジとして表示されます。</li>
+  <li><strong>ローカルパスの安全な読み込み</strong>：<code class="language-plaintext highlighter-rouge">./img/...</code> 相対パスは MarkSketch 内部のカスタムスキーム（<code class="language-plaintext highlighter-rouge">markquill-local://</code>）で安全にレンダリングされます。</li>
+  <li><strong>サイズ・配置・キャプション調整</strong>：画像の幅、左／中央／右揃え、アスペクト比（<code class="language-plaintext highlighter-rouge">16:9</code>）、枠線・影・キャプションを指定したい場合は、拡張記法の <a href="/jp/syntax/extended/01-image-layout.html">2.1 画像サイズ・配置・比率・キャプション</a> をご覧ください。</li>
+  <li><strong>統合 <code class="language-plaintext highlighter-rouge">![]()</code> メディア埋め込み（<code class="language-plaintext highlighter-rouge">v1.1.1</code>）</strong>：同じ <code class="language-plaintext highlighter-rouge">![]()</code> 記法に YouTube URL、外部／ローカル動画（<code class="language-plaintext highlighter-rouge">.mp4</code>、<code class="language-plaintext highlighter-rouge">.webm</code>、<code class="language-plaintext highlighter-rouge">.mov</code>、<code class="language-plaintext highlighter-rouge">.m4v</code>、<code class="language-plaintext highlighter-rouge">.ogv</code>）、音声（<code class="language-plaintext highlighter-rouge">.mp3</code>、<code class="language-plaintext highlighter-rouge">.wav</code>、<code class="language-plaintext highlighter-rouge">.m4a</code>、<code class="language-plaintext highlighter-rouge">.ogg</code>、<code class="language-plaintext highlighter-rouge">.aac</code>、<code class="language-plaintext highlighter-rouge">.flac</code>、<code class="language-plaintext highlighter-rouge">.opus</code>）を指定すると、ネイティブ HTML5 プレーヤーとローカル Byte-Range ストリーミングで直接再生できます。詳しくは <a href="/jp/syntax/extended/06-mermaid-youtube.html">2.6 オフライン Mermaid ＆ 統合メディア埋め込み</a> をご覧ください。</li>
+</ul>
+
+<hr />
+
+<h2 id="3-テーブルgfm-tables--完全対応">3. テーブル（GFM Tables） — 完全対応</h2>
+
+<p>パイプ（<code class="language-plaintext highlighter-rouge">|</code>）とハイフン（<code class="language-plaintext highlighter-rouge">-</code>）で表を作成し、ヘッダー直下の区切り行でコロン（<code class="language-plaintext highlighter-rouge">:</code>）の位置により列の揃えを指定します。</p>
+
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">:---</code>（または <code class="language-plaintext highlighter-rouge">---</code>）</strong>：左揃え（既定）</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">:---:</code></strong>：中央揃え</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">---:</code></strong>：右揃え</li>
+</ul>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>| 機能 | ショートカット | 揃えの例 |
+|:---|:---:|---:|
+| 保存 | <span class="sb">`⌘S`</span> | 100% |
+| 元に戻す | <span class="sb">`⌘Z`</span> | 150段階 |
+| 再読み込み | <span class="sb">`⇧⌘R`</span> | リアルタイム検知 |
+</code></pre></div></div>
+
+<p><strong>実際のレンダリング結果：</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">機能</th>
+      <th style="text-align: center">ショートカット</th>
+      <th style="text-align: right">揃えの例</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">保存</td>
+      <td style="text-align: center"><code class="language-plaintext highlighter-rouge">⌘S</code></td>
+      <td style="text-align: right">100%</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">元に戻す</td>
+      <td style="text-align: center"><code class="language-plaintext highlighter-rouge">⌘Z</code></td>
+      <td style="text-align: right">150段階</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">再読み込み</td>
+      <td style="text-align: center"><code class="language-plaintext highlighter-rouge">⇧⌘R</code></td>
+      <td style="text-align: right">リアルタイム検知</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li>表のセル内でも <strong>太字</strong>、<em>斜体</em>、<code class="language-plaintext highlighter-rouge">インラインコード</code>、リンクなどのインライン書式を自由に利用できます。</li>
+</ul>
+
+<h3 id="31-オフライン-excelxlsxcsvtsv--markdown-表自動挿入v111">3.1 オフライン Excel（<code class="language-plaintext highlighter-rouge">.xlsx</code>）・CSV・TSV → Markdown 表自動挿入（<code class="language-plaintext highlighter-rouge">v1.1.1</code>）</h3>
+
+<p>パイプ記号（<code class="language-plaintext highlighter-rouge">|</code>）を手打ちせず、既存の Excel や CSV データを 100% オフラインで Markdown テーブルへ変換して即座に挿入できます <em>(macOS・Windows・iOS・Android 全プラットフォーム対応)</em>。</p>
+
+<ol>
+  <li>上部書式ツールバーの <strong>表アイコン</strong> をクリック → <strong>「Excel (.xlsx) / CSV ファイルから表を挿入…」</strong> を選択します <em>(左ファイルエクスプローラーで <code class="language-plaintext highlighter-rouge">.xlsx</code>、<code class="language-plaintext highlighter-rouge">.csv</code>、<code class="language-plaintext highlighter-rouge">.tsv</code> ファイルを右クリックして直接挿入することも可能です)</em>。</li>
+  <li><strong>シート選択</strong>（<code class="language-plaintext highlighter-rouge">.xlsx</code> マルチシート対応）、<strong>1行目を表ヘッダーとして使用</strong>、<strong>数値列の自動右揃え（<code class="language-plaintext highlighter-rouge">---:</code>）</strong>、<strong>最大挿入行数</strong> を調整しながらリアルタイムプレビューを確認します。</li>
+  <li><strong>「表を挿入」</strong> をクリックすると、現在のカーソル位置へ適切にエスケープされた（<code class="language-plaintext highlighter-rouge">|</code> → <code class="language-plaintext highlighter-rouge">\|</code>、セル内改行 → <code class="language-plaintext highlighter-rouge">&lt;br&gt;</code>）GFM Markdown テーブルが自動挿入されます。
+    <ul>
+      <li>Windows Excel 出力の <strong>Shift-JIS / CP949 / EUC-KR CSV</strong> や <strong>UTF-8 BOM 付き CSV</strong> も文字化けなく自動判別します。</li>
+    </ul>
+  </li>
+</ol>
+
+<hr />
+
+<table>
+  <tbody>
+    <tr>
+      <td><a href="/jp/syntax/standard/02-lists-quotes.html">← 前へ：1.2 リスト・チェックリスト・引用</a></td>
+      <td><a href="/jp/syntax/standard/index.html">基本記法の概要</a></td>
+      <td><a href="/jp/syntax/standard/04-code-html.html">次へ：1.4 コードブロック・Raw HTML →</a></td>
+    </tr>
+  </tbody>
+</table>
 
     </div>
 

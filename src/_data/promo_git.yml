@@ -94,7 +94,7 @@ en:
       desc: Push and pull both .md documents and .mkink ink sidecars seamlessly across Mac, Windows, iPad, iPhone, and Android.
     cta_text: Read GitHub PAT & Remote Sync Guide →
     cta_url: /start/git/03-remote-pat-security.html
-  lifecycle: &id001
+  lifecycle:
     eyebrow: 4-STEP VISUAL GIT PIPELINE
     title: Master Full Git Version Control in 4 Clicks — Zero Terminal Commands
     lead: Never memorize git init, add, commit, or push flags. Open Source Control (⌃⌘3) beside your live Markdown canvas
@@ -138,7 +138,7 @@ en:
       bg: '#f3e8ff'
       fg: '#7e22ce'
       desc: Behind — Remote commits ready to Pull
-  use_cases: &id002
+  use_cases:
     eyebrow: REAL-WORLD USE CASES & ZERO-PLAINTEXT SECURITY
     title: 4 Practical Git Workflows for Writers, Educators & Engineering Teams
     lead: 100% standard .git format means full interoperability with GitHub, GitLab, VS Code, and Xcode.
@@ -400,8 +400,71 @@ jp:
       desc: Mac・Windows・iPad・iPhone・Android 間で .md と .mkink を標準 Git で同期します。
     cta_text: GitHub トークン・リモート設定ガイド →
     cta_url: /jp/start/git/03-remote-pat-security.html
-  lifecycle: *id001
-  use_cases: *id002
+  lifecycle:
+    eyebrow: 4-STEP VISUAL GIT PIPELINE
+    title: ターミナルコマンド0行で完結する4ステップ・ビジュアルGit
+    lead: git init・add・commit・push を覚える必要はありません。左サイドバー（⌃⌘3）の4クリックで履歴保存から同期まで完了します。
+    steps:
+    - title: ワンクリック初期化
+      desc: ローカルフォルダを標準 .git リポジトリ化し、.mkink 板書の追跡/除外も選べます。
+    - title: 色別バッジ＆行Diff
+      desc: M/A/U/D バッジで変更を即把握。追加(緑)・削除(赤)を確認し不要な変更は ↩ で即戻せます。
+    - title: AI要約＆スナップショット
+      desc: ✨ボタンでコミット文を自動作成。全コミットが1秒で過去へ戻せる安全なスナップショットになります。
+    - title: 共有PAT＆リモート同期
+      desc: 設定の暗号化GitHub PATで ↑Push / ↓Pull を実行し、URLクリックで外部ブラウザからGitHubを開けます。
+    badges_title: 一目でわかる Git ステータスバッジ
+    badges:
+    - code: M
+      bg: '#fef3c7'
+      fg: '#92400e'
+      desc: Modified — 既存ファイルが変更されました
+    - code: A
+      bg: '#dcfce7'
+      fg: '#166534'
+      desc: Added — ステージ済みの新規ファイル
+    - code: U
+      bg: '#dbeafe'
+      fg: '#1d4ed8'
+      desc: Untracked — 未コミットの新規ファイル
+    - code: D
+      bg: '#fee2e2'
+      fg: '#b91c1c'
+      desc: Deleted — 作業フォルダから削除
+    - code: ↑N
+      bg: '#e0e7ff'
+      fg: '#3730a3'
+      desc: Ahead — リモートへPush待ちのコミット数
+    - code: ↓N
+      bg: '#f3e8ff'
+      fg: '#7e22ce'
+      desc: Behind — リモートからPull可能なコミット数
+  use_cases:
+    eyebrow: REAL-WORLD USE CASES & ZERO-PLAINTEXT SECURITY
+    title: 非エンジニア・作家・教員・チームのための4つの実践Git活用
+    lead: 100%標準 .git 形式のため GitHub・GitLab・VS Code・Xcode と完全に共存できます。
+    cards:
+    - title: 📚 執筆・論文のタイムマシン復元
+      tag: 作家・研究者
+      desc: 大幅な章立て変更前にコミットしておけば、数週間後でもクリック1回で特定ファイルだけ元に戻せます。
+    - title: 🌿 学期別・改訂版ブランチ管理
+      tag: 教授・講師
+      desc: 現行の main 講義ノートを保ったまま、別ブランチで次期カリキュラムを安心して改訂できます。
+    - title: 📱 Mac ↔ Windows ↔ iPad 自動同期
+      tag: クロスOS
+      desc: GitHubプライベートリポジトリを同期ハブにすれば、複数OS間で衝突なく最新状態を維持できます。
+    - title: 👥 チーム技術文書＆ブラウザPR作成
+      tag: 開発チーム
+      desc: WYSIWYGで素早く更新・Pushし、フォルダ右クリックから外部ブラウザで即座にPRを作成できます。
+    sec_title: 🔐 平文保存 0% — OSセキュリティ金庫で暗号化
+    sec_sub: PATトークンは設定ファイルに平文保存されず、HTTPS通信時のみメモリ内で認証されます。
+    sec_items:
+    - os: macOS · iPadOS · iOS
+      tech: Apple Keychain & CryptoKit AES-256-GCM
+    - os: Windows 10 / 11
+      tech: Windows ネイティブ DPAPI 暗号化
+    - os: Android 8.0+
+      tech: Android Keystore AES-256-GCM 保護
 fr:
   hero:
     kicker: GIT VISUEL INTÉGRÉ · ZÉRO TERMINAL
@@ -488,8 +551,71 @@ fr:
       desc: Synchronisez vos .md et .mkink via Git standard sur Mac, Windows, iPad, iPhone et Android.
     cta_text: Voir le guide PAT GitHub & synchro →
     cta_url: /fr/start/git/03-remote-pat-security.html
-  lifecycle: *id001
-  use_cases: *id002
+  lifecycle:
+    eyebrow: WORKFLOW GIT VISUEL EN 4 ÉTAPES
+    title: Maîtrisez Git en 4 clics — zéro ligne de commande
+    lead: Ouvrez le panneau Git (⌃⌘3) à côté de votre document pour suivre, valider et synchroniser visuellement.
+    steps:
+    - title: Initialisation en 1 clic
+      desc: Transformez tout dossier local en dépôt .git standard avec option de suivi .mkink.
+    - title: Badges couleur & Diff
+      desc: Repérez M/A/U/D immédiatement, vérifiez les ajouts/suppressions et annulez via ↩.
+    - title: Résumé IA & Instantané
+      desc: Cliquez sur ✨ pour rédiger le commit et créer un point de restauration en 1 clic.
+    - title: PAT partagé & Synchro
+      desc: Exécutez ↑ Push / ↓ Pull via votre coffre PAT chiffré et ouvrez GitHub dans le navigateur.
+    badges_title: Badges d'état Git en un coup d'œil
+    badges:
+    - code: M
+      bg: '#fef3c7'
+      fg: '#92400e'
+      desc: Modified — Document modifié
+    - code: A
+      bg: '#dcfce7'
+      fg: '#166534'
+      desc: Added — Nouveau fichier indexé
+    - code: U
+      bg: '#dbeafe'
+      fg: '#1d4ed8'
+      desc: Untracked — Nouveau fichier non validé
+    - code: D
+      bg: '#fee2e2'
+      fg: '#b91c1c'
+      desc: Deleted — Supprimé de l'espace
+    - code: ↑N
+      bg: '#e0e7ff'
+      fg: '#3730a3'
+      desc: Ahead — Commits prêts à pousser
+    - code: ↓N
+      bg: '#f3e8ff'
+      fg: '#7e22ce'
+      desc: Behind — Commits prêts à récupérer
+  use_cases:
+    eyebrow: USAGES CONCRETS & COFFRE CHIFFRÉ DU SYSTÈME
+    title: 4 usages Git concrets pour auteurs, enseignants et équipes
+    lead: Format .git 100 % standard compatible avec GitHub, GitLab, VS Code et Xcode.
+    cards:
+    - title: 📚 Machine à remonter le temps
+      tag: Auteurs
+      desc: Validez un jalon avant une refonte et restaurez n'importe quel fichier en un clic.
+    - title: 🌿 Branches par semestre ou édition
+      tag: Enseignants
+      desc: Préparez la prochaine session sur une branche dédiée sans toucher à main.
+    - title: 📱 Synchro Mac ↔ Windows ↔ iPad
+      tag: Multi-OS
+      desc: Utilisez un dépôt GitHub privé pour synchroniser proprement sans doublons de conflit.
+    - title: 👥 Docs d'équipe & PR navigateur
+      tag: Équipes
+      desc: Modifiez en WYSIWYG, poussez et ouvrez GitHub par clic droit sur le dossier racine.
+    sec_title: 🔐 Zéro texte clair — Chiffrement natif OS
+    sec_sub: Votre PAT n'est jamais écrit en clair et n'est injecté qu'en mémoire via HTTPS.
+    sec_items:
+    - os: macOS · iPadOS · iOS
+      tech: Trousseau Apple & CryptoKit AES-256-GCM
+    - os: Windows 10 / 11
+      tech: Coffre natif Windows DPAPI
+    - os: Android 8.0+
+      tech: Android Keystore AES-256-GCM
 de:
   hero:
     kicker: INTEGRIERTES VISUELLES GIT · OHNE TERMINAL
@@ -577,8 +703,71 @@ de:
       desc: Synchronisieren Sie .md-Dokumente und .mkink-Notizen nahtlos über Mac, Windows, iPad, iPhone & Android.
     cta_text: Zum GitHub-PAT & Remote-Guide →
     cta_url: /de/start/git/03-remote-pat-security.html
-  lifecycle: *id001
-  use_cases: *id002
+  lifecycle:
+    eyebrow: 4-SCHRITTE VISUELLE GIT-PIPELINE
+    title: Volle Git-Versionskontrolle in 4 Klicks – ganz ohne Terminal
+    lead: Öffnen Sie die Quellcodeverwaltung (⌃⌘3) direkt neben Ihrem Dokument und verwalten Sie Versionen rein visuell.
+    steps:
+    - title: Ein-Klick-Initialisierung
+      desc: Verwandelt jeden Ordner in ein Standard-.git-Repo inkl. Option für .mkink-Notizen.
+    - title: Status-Badges & Zeilen-Diff
+      desc: M/A/U/D-Badges zeigen Änderungen sofort; grüne/rote Diffs und ↩-Rücknahme pro Datei.
+    - title: KI-Commit & Snapshot
+      desc: ✨ erstellt prägnante Commit-Texte – jeder Commit sichert .md und .mkink als 1-Klick-Snapshot.
+    - title: Geteilter PAT & Remote-Sync
+      desc: ↑ Push & ↓ Pull über den verschlüsselten PAT-Tresor sowie direkter Browser-Sprung zu GitHub.
+    badges_title: Git-Status-Badges auf einen Blick
+    badges:
+    - code: M
+      bg: '#fef3c7'
+      fg: '#92400e'
+      desc: Modified — Dokument geändert
+    - code: A
+      bg: '#dcfce7'
+      fg: '#166534'
+      desc: Added — Neue Datei vorgemerkt
+    - code: U
+      bg: '#dbeafe'
+      fg: '#1d4ed8'
+      desc: Untracked — Noch nicht committet
+    - code: D
+      bg: '#fee2e2'
+      fg: '#b91c1c'
+      desc: Deleted — Aus Ordner entfernt
+    - code: ↑N
+      bg: '#e0e7ff'
+      fg: '#3730a3'
+      desc: Ahead — Bereit für Push
+    - code: ↓N
+      bg: '#f3e8ff'
+      fg: '#7e22ce'
+      desc: Behind — Bereit für Pull
+  use_cases:
+    eyebrow: PRAXISBEISPIELE & OS-SICHERHEITSTRESOR
+    title: 4 Git-Workflows für Autoren, Dozenten & Teams
+    lead: 100 % Standard-.git – voll kompatibel mit GitHub, GitLab, VS Code und Xcode.
+    cards:
+    - title: 📚 Zeitmaschine für Bücher & Paper
+      tag: Autoren
+      desc: Vor größeren Umstellungen committen und jede Datei jederzeit mit einem Klick wiederherstellen.
+    - title: 🌿 Semester- & Versions-Branches
+      tag: Dozenten
+      desc: Neues Semester auf eigenem Branch planen, während main unverändert bleibt.
+    - title: 📱 Mac ↔ Windows ↔ iPad über GitHub
+      tag: Cross-OS
+      desc: Privates GitHub-Repo als konfliktfreie Synchronisation zwischen Desktop und Tablet nutzen.
+    - title: 👥 Team-Doku & Browser-PR
+      tag: Teams
+      desc: Visuell bearbeiten, pushen und per Rechtsklick auf den Ordner direkt im Browser den PR öffnen.
+    sec_title: 🔐 0 % Klartext – OS-Verschlüsselung
+    sec_sub: PAT-Tokens liegen nie im Klartext auf der Festplatte und werden nur im Speicher per HTTPS genutzt.
+    sec_items:
+    - os: macOS · iPadOS · iOS
+      tech: Apple Keychain & CryptoKit AES-256-GCM
+    - os: Windows 10 / 11
+      tech: Nativer Windows-DPAPI-Tresor
+    - os: Android 8.0+
+      tech: Android Keystore AES-256-GCM
 es:
   hero:
     kicker: GIT VISUAL INTEGRADO · SIN TERMINAL
@@ -666,8 +855,71 @@ es:
       desc: Sincroniza .md y .mkink mediante Git estándar en Mac, Windows, iPad, iPhone y Android.
     cta_text: Ver guía de PAT de GitHub y sincronización →
     cta_url: /es/start/git/03-remote-pat-security.html
-  lifecycle: *id001
-  use_cases: *id002
+  lifecycle:
+    eyebrow: PIPELINE GIT VISUAL EN 4 PASOS
+    title: Control de versiones Git completo en 4 clics — sin terminal
+    lead: Abre Control de Código (⌃⌘3) junto a tu documento Markdown para revisar, guardar y sincronizar visualmente.
+    steps:
+    - title: Inicialización en 1 clic
+      desc: Convierte cualquier carpeta en un repo .git estándar eligiendo si incluir trazos .mkink.
+    - title: Insignias y Diff por línea
+      desc: Identifica M/A/U/D al instante, revisa cambios en verde/rojo y descarta con ↩.
+    - title: Resumen IA y Snapshot
+      desc: Pulsa ✨ para redactar el mensaje del commit y guarda una instantánea restaurable en 1 clic.
+    - title: PAT compartido y Sync
+      desc: Haz ↑ Push / ↓ Pull con tu PAT cifrado y abre GitHub en tu navegador externo al instante.
+    badges_title: Guía rápida de insignias Git
+    badges:
+    - code: M
+      bg: '#fef3c7'
+      fg: '#92400e'
+      desc: Modified — Documento editado
+    - code: A
+      bg: '#dcfce7'
+      fg: '#166534'
+      desc: Added — Nuevo archivo preparado
+    - code: U
+      bg: '#dbeafe'
+      fg: '#1d4ed8'
+      desc: Untracked — Nuevo archivo sin commit
+    - code: D
+      bg: '#fee2e2'
+      fg: '#b91c1c'
+      desc: Deleted — Eliminado del espacio
+    - code: ↑N
+      bg: '#e0e7ff'
+      fg: '#3730a3'
+      desc: Ahead — Commits listos para Push
+    - code: ↓N
+      bg: '#f3e8ff'
+      fg: '#7e22ce'
+      desc: Behind — Commits listos para Pull
+  use_cases:
+    eyebrow: CASOS PRÁCTICOS Y BÓVEDA CIFRADA DEL SO
+    title: 4 usos prácticos de Git para autores, docentes y equipos
+    lead: Formato .git 100% estándar interoperable con GitHub, GitLab, VS Code y Xcode.
+    cards:
+    - title: 📚 Máquina del tiempo para libros
+      tag: Escritores
+      desc: Guarda un hito antes de reestructurar y recupera cualquier archivo antiguo en un clic.
+    - title: 🌿 Ramas por semestre o edición
+      tag: Docentes
+      desc: Prepara el siguiente curso en una rama sin alterar los apuntes activos en main.
+    - title: 📱 Mac ↔ Windows ↔ iPad vía GitHub
+      tag: Multi-SO
+      desc: Usa un repositorio privado para sincronizar sin copias duplicadas por conflicto.
+    - title: 👥 Documentación de equipo y PRs
+      tag: Equipos
+      desc: Edita visualmente, haz Push y abre GitHub en tu navegador con clic derecho en la carpeta.
+    sec_title: 🔐 Cero texto plano — Cifrado nativo del SO
+    sec_sub: Tu PAT jamás se guarda en texto plano y se inyecta solo en memoria sobre HTTPS.
+    sec_items:
+    - os: macOS · iPadOS · iOS
+      tech: Apple Keychain y CryptoKit AES-256-GCM
+    - os: Windows 10 / 11
+      tech: Bóveda nativa Windows DPAPI
+    - os: Android 8.0+
+      tech: Android Keystore AES-256-GCM
 zh:
   hero:
     kicker: 内置可视化 GIT · 无需终端与命令行
@@ -751,5 +1003,68 @@ zh:
       desc: 在 Mac、Windows、iPad、iPhone 与 Android 间无缝同步 .md 与 .mkink 文件。
     cta_text: 查看 GitHub 令牌与远程同步指南 →
     cta_url: /zh/start/git/03-remote-pat-security.html
-  lifecycle: *id001
-  use_cases: *id002
+  lifecycle:
+    eyebrow: 4-STEP VISUAL GIT PIPELINE
+    title: 零终端命令 4 步可视化 Git 版本控制流程
+    lead: 无需记忆 git init、add、commit 或 push 指令，打开左侧源代码管理（⌃⌘3）四步完成版本留档与远程同步。
+    steps:
+    - title: 一键初始化仓库
+      desc: 点击即可将本地文件夹转为标准 .git 仓库，并可自由选择是否跟踪 .mkink 批注文件。
+    - title: 彩色徽章与行级 Diff
+      desc: M/A/U/D 清晰标识文件状态，绿色新增与红色删除一目了然，不满意处点 ↩ 秒速撤销。
+    - title: AI 自动摘要与快照
+      desc: 点击 ✨ 自动生成提交说明，每次提交都是可一键回滚的文档与批注双快照。
+    - title: 全局 PAT 与远程同步
+      desc: 通过设置中加密保存的共享 PAT 执行 ↑Push / ↓Pull，点击远程链接即可用外部浏览器打开 GitHub。
+    badges_title: Git 状态徽章速查
+    badges:
+    - code: M
+      bg: '#fef3c7'
+      fg: '#92400e'
+      desc: Modified — 已有文档内容已修改
+    - code: A
+      bg: '#dcfce7'
+      fg: '#166534'
+      desc: Added — 已暂存的新增文档
+    - code: U
+      bg: '#dbeafe'
+      fg: '#1d4ed8'
+      desc: Untracked — 尚未提交的新文件
+    - code: D
+      bg: '#fee2e2'
+      fg: '#b91c1c'
+      desc: Deleted — 已从工作区删除
+    - code: ↑N
+      bg: '#e0e7ff'
+      fg: '#3730a3'
+      desc: Ahead — 待 Push 到远程的提交数
+    - code: ↓N
+      bg: '#f3e8ff'
+      fg: '#7e22ce'
+      desc: Behind — 可从远程 Pull 的新提交数
+  use_cases:
+    eyebrow: REAL-WORLD USE CASES & ZERO-PLAINTEXT SECURITY
+    title: 面向写作者、教师与团队的 4 大实战 Git 场景
+    lead: 100% 标准 .git 仓库格式，与 GitHub、GitLab、VS Code 无缝互通。
+    cards:
+    - title: 📚 书籍与论文时光机回溯
+      tag: 作家 · 研究员
+      desc: 大改大纲前点一下提交，哪怕数周后仍可一键查看差异并精准恢复任意历史版本。
+    - title: 🌿 按学期与版本管理分支
+      tag: 教授 · 讲师
+      desc: 在新分支大胆改版下学期教案，正在授课的 main 主线分毫不受影响。
+    - title: 📱 Mac ↔ Windows ↔ iPad 跨端同步
+      tag: 多系统协同
+      desc: 利用私有 GitHub 仓库在桌面与平板间干净同步，彻底告别云盘冲突副本。
+    - title: 👥 团队文档协作与浏览器发起 PR
+      tag: 研发团队
+      desc: 在 MarkSketch 中所见即所得更新并 Push，右键根目录即可用外部浏览器直达 GitHub 创建 PR。
+    sec_title: 🔐 0 明文落盘 — 系统级安全金库加密
+    sec_sub: 个人访问令牌（PAT）绝不以明文写入配置文件，仅在内存 HTTPS 鉴权中使用。
+    sec_items:
+    - os: macOS · iPadOS · iOS
+      tech: Apple Keychain 与 CryptoKit AES-256-GCM
+    - os: Windows 10 / 11
+      tech: Windows 原生 DPAPI 账户级密钥保护
+    - os: Android 8.0+
+      tech: Android Keystore 硬件支持 AES-256-GCM

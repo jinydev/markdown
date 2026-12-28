@@ -4,8 +4,6 @@ section: 사용자 매뉴얼
 version: MarkSketch v1.0.3
 ---
 
-[홈](../../index.md) > [사용자 매뉴얼](../index.md) > 8. BYOK AI 협업 & 이미지 스튜디오 > **8.1 API 키 · 로컬 LLM 및 보안 설정**
-
 # 8.1 AI API 키 · 로컬 LLM 설정 및 OS별 암호화 보안
 
 MarkSketch는 중개 서버나 별도의 AI 월 구독을 강요하지 않는 **BYOK (Bring Your Own Key)** 방식입니다. **macOS · iPad · iPhone · Windows · Android 전 플랫폼**에서 본인의 API 키를 기기 내부에 암호화 보관하고 AI 공급자 서버 또는 로컬 LLM과 직접 통신합니다.
@@ -15,6 +13,8 @@ MarkSketch는 중개 서버나 별도의 AI 월 구독을 강요하지 않는 **
 {% include manual_figure.html lang="ko" key="settings" %}
 
 ## 1. 지원하는 AI 공급자 · 로컬 LLM & 실시간 모델 목록
+
+{% include manual_visual.html img="/assets/img/ai/promo_ai_byok_ollama.jpg" caption="중계 서버 없이 Gemini · OpenAI API 키를 직결하거나, 데이터 외부 전송 0바이트인 100% 오프라인 로컬 Ollama · LM Studio를 즉시 전환합니다." %}
 
 설정 화면(**macOS `⌘,` → AI · 로컬 LLM 탭** · **iPad/iPhone/Windows/Android `⚙️ 설정`**)에서 원하는 연결 방식과 API 키를 등록합니다. macOS · iPad · iPhone에서는 **라이브 모델 목록 불러오기**를 지원하며, AI 패널 상단 드롭다운에서 설정 창을 열지 않고도 실시간으로 모델을 전환할 수 있습니다.
 

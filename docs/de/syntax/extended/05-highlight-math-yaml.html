@@ -62,9 +62,9 @@
   </script>
 
   <!-- Begin Jekyll SEO tag v2.9.0 -->
-<title>2.5 Markierung, Mathe &amp; Frontmatter | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
+<title>2.5 Textmarker, Offline-MathML, Frontmatter &amp; GitHub-Export | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
 <meta name="generator" content="Jekyll v4.4.1" />
-<meta property="og:title" content="2.5 Markierung, Mathe &amp; Frontmatter" />
+<meta property="og:title" content="2.5 Textmarker, Offline-MathML, Frontmatter &amp; GitHub-Export" />
 <meta name="author" content="JinyDev" />
 <meta property="og:locale" content="en" />
 <meta name="description" content="Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android." />
@@ -76,9 +76,9 @@
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://mark.jiny.app/assets/img/marksketch_logo.png" />
-<meta name="twitter:title" content="2.5 Markierung, Mathe &amp; Frontmatter" />
+<meta name="twitter:title" content="2.5 Textmarker, Offline-MathML, Frontmatter &amp; GitHub-Export" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"2.5 Markierung, Mathe &amp; Frontmatter","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/de/syntax/extended/05-highlight-math-yaml.html"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"2.5 Textmarker, Offline-MathML, Frontmatter &amp; GitHub-Export","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/de/syntax/extended/05-highlight-math-yaml.html"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -722,6 +722,126 @@
 
 
 
+<style>
+  /* Clean Box-Free Editorial Typography for Manual & Syntax Subpages */
+  .bd-content {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    color: #1e293b;
+  }
+  .ms-doc-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4f46e5;
+  }
+  .ms-doc-ver {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+  }
+  .ms-doc-banner-img {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    max-height: 248px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #eef2f6;
+  }
+  .ms-doc-key {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.16rem 0.48rem;
+    border-radius: 5px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+  .bd-content > h1:first-of-type {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    margin-top: 0.25rem;
+    margin-bottom: 1.15rem;
+  }
+  .bd-content > h2 {
+    font-size: 1.32rem;
+    font-weight: 750;
+    color: #0f172a;
+    margin-top: 2.35rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid #eef2f6;
+    letter-spacing: -0.015em;
+  }
+  .bd-content > h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 1.65rem;
+    margin-bottom: 0.6rem;
+  }
+  .bd-content > p,
+  .bd-content > ul li,
+  .bd-content > ol li {
+    line-height: 1.74;
+    color: #334155;
+  }
+  .bd-content blockquote {
+    border-left: 3px solid #6366f1;
+    background: #f8fafc;
+    padding: 0.85rem 1.15rem;
+    margin: 1.35rem 0;
+    border-radius: 0 10px 10px 0;
+    color: #334155;
+    font-size: 0.93rem;
+  }
+  .bd-content blockquote p:last-child { margin-bottom: 0; }
+  .bd-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-size: 0.9rem;
+  }
+  .bd-content table th {
+    text-align: left;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f8fafc;
+    padding: 0.68rem 0.85rem;
+    border-bottom: 1.5px solid #cbd5e1;
+  }
+  .bd-content table td {
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid #eef2f6;
+    color: #334155;
+    vertical-align: top;
+  }
+  .bd-content hr {
+    border: 0;
+    border-top: 1px solid #eef2f6;
+    margin: 2rem 0;
+    opacity: 1;
+  }
+  .bd-content pre {
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+  }
+  .bd-content code:not(pre code) {
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 0.12rem 0.38rem;
+    border-radius: 5px;
+    font-size: 0.86em;
+  }
+</style>
+
 <div class="container bd-gutter mt-3 my-md-4 bd-layout">
   <aside class="bd-sidebar scrollBar">
     <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="bdSidebar"
@@ -753,6 +873,33 @@
 
 
 
+<style>
+  #bd-docs-nav .bd-links-btn {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    text-align: left;
+  }
+  #bd-docs-nav .bd-links-btn-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  #bd-docs-nav .bd-links-btn svg {
+    flex-shrink: 0;
+  }
+  #bd-docs-nav a.bd-links-link {
+    display: block !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+</style>
+
 <nav class="bd-links w-100" id="bd-docs-nav" aria-label="Docs navigation">
   <ul class="bd-links-nav list-unstyled mb-0 pb-3 pb-md-2 pe-lg-2">
     <li class="bd-links-group py-2">
@@ -764,8 +911,9 @@
         <li>
           
             <a href="/de/syntax/"
+              title="Syntax-Start"
               class="bd-links-link d-inline-block rounded ">
-              Syntax-Startseite
+              Syntax-Start
             </a>
           
         </li>
@@ -777,8 +925,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-2"
-              aria-expanded="false">
-              ① Standard-Markdown
+              aria-expanded="false"
+              title="① Standard (GFM)">
+              <span class="bd-links-btn-label">① Standard (GFM)</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -790,36 +939,41 @@
                 
                 <li>
                   <a href="/de/syntax/standard/"
+                    title="Übersicht"
                     class="bd-links-link d-inline-block rounded ">
-                    Überblick & Kompatibilität
+                    Übersicht
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/syntax/standard/01-headings-emphasis.html"
+                    title="1.1 Titel &amp; Text"
                     class="bd-links-link d-inline-block rounded ">
-                    1.1 Überschriften, Absätze & Formatierung
+                    1.1 Titel & Text
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/syntax/standard/02-lists-quotes.html"
+                    title="1.2 Listen &amp; Zitate"
                     class="bd-links-link d-inline-block rounded ">
-                    1.2 Listen, Checklisten & Zitate
+                    1.2 Listen & Zitate
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/syntax/standard/03-links-images-tables.html"
+                    title="1.3 Links &amp; Tabellen"
                     class="bd-links-link d-inline-block rounded ">
-                    1.3 Links, Bilder & Tabellen
+                    1.3 Links & Tabellen
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/syntax/standard/04-code-html.html"
+                    title="1.4 Code &amp; HTML"
                     class="bd-links-link d-inline-block rounded ">
-                    1.4 Codeblöcke & Raw-HTML
+                    1.4 Code & HTML
                   </a>
                 </li>
                 
@@ -835,8 +989,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-3"
-              aria-expanded="true">
-              ② Erweitertes Markdown2
+              aria-expanded="true"
+              title="② Markdown2">
+              <span class="bd-links-btn-label">② Markdown2</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -848,57 +1003,65 @@
                 
                 <li>
                   <a href="/de/syntax/extended/"
+                    title="Markdown2-Übersicht"
                     class="bd-links-link d-inline-block rounded ">
-                    Markdown2-Überblick
+                    Markdown2-Übersicht
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/syntax/extended/01-image-layout.html"
+                    title="2.1 Bild-Layout"
                     class="bd-links-link d-inline-block rounded ">
-                    2.1 Bildgröße, Ausrichtung & Bildunterschrift
+                    2.1 Bild-Layout
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/syntax/extended/02-columns.html"
+                    title="2.2 Spalten (:::)"
                     class="bd-links-link d-inline-block rounded ">
-                    2.2 Mehrspaltige Layouts (:::columns)
+                    2.2 Spalten (:::)
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/syntax/extended/03-callouts.html"
+                    title="2.3 Callouts (Alt)"
                     class="bd-links-link d-inline-block rounded ">
-                    2.3 Callout-Boxen (:::callout)
+                    2.3 Callouts (Alt)
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/syntax/extended/04-includes.html"
+                    title="2.4 Includes"
                     class="bd-links-link d-inline-block rounded ">
-                    2.4 Dokument-Includes & Zusammenführung
+                    2.4 Includes
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/syntax/extended/05-highlight-math-yaml.html"
+                    title="2.5 Marker &amp; Mathe"
                     class="bd-links-link d-inline-block rounded active">
-                    2.5 Markierung, Mathe & Frontmatter
+                    2.5 Marker & Mathe
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/syntax/extended/06-mermaid-youtube.html"
+                    title="2.6 Mermaid &amp; Medien"
                     class="bd-links-link d-inline-block rounded ">
-                    2.6 Mermaid & Einheitliche ![]()-Medien
+                    2.6 Mermaid & Medien
                   </a>
                 </li>
                 
                 <li>
                   <a href="/de/syntax/extended/07-charts-collapse.html"
+                    title="2.7 Charts &amp; Collapse"
                     class="bd-links-link d-inline-block rounded ">
-                    2.7 8 Diagramme & Akkordeon (:::collapse)
+                    2.7 Charts & Collapse
                   </a>
                 </li>
                 
@@ -951,7 +1114,7 @@
       
         
         
-          <li class="breadcrumb-item active" aria-current="page">2.5 Markierung, Mathe & Frontmatter</li>
+          <li class="breadcrumb-item active" aria-current="page">2.5 Textmarker, Offline-MathML, Frontmatter & GitHub-Export</li>
         
       
     
@@ -959,19 +1122,181 @@
 </nav>
 
     <div class="bd-content ps-lg-4">
-      <h1 id="25-textmarkierung-latex-mathe--yaml-frontmatter">2.5 Textmarkierung, LaTeX-Mathe &amp; YAML-Frontmatter</h1>
+      
 
-<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>==Wichtiger Hinweis== und Formel:
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+  
+
+  <div class="ms-doc-visual-banner mb-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+      <span class="ms-doc-kicker">MARKDOWN2 EXTENDED SYNTAX</span>
+      <span class="ms-doc-ver">MarkSketch v1.1.1</span>
+    </div>
+    <img src="/assets/img/features/syntax_extended_banner.jpg"
+         alt="2.5 Textmarker, Offline-MathML, Frontmatter &amp; GitHub-Export"
+         class="ms-doc-banner-img"
+         loading="eager">
+  </div>
+
+
+      <h1 id="25-textmarker-offline-latexmathml-frontmatter--github-export">2.5 Textmarker, Offline-LaTeX→MathML, Frontmatter &amp; GitHub-Export</h1>
+
+<h2 id="1-textmarker-hervorhebung-text--vollständig-unterstützt">1. Textmarker-Hervorhebung (<code class="language-plaintext highlighter-rouge">==Text==</code>) — Vollständig unterstützt</h2>
+
+<p>Um Schlüsselbegriffe oder Merksätze wie mit einem gelben Textmarker (<code class="language-plaintext highlighter-rouge">&lt;mark&gt;</code>) hervorzuheben, umschließen Sie den Text auf beiden Seiten mit <code class="language-plaintext highlighter-rouge">==</code>:</p>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>MarkSketch verbindet ==Vorschau-Direktbearbeitung== mit ==Markdown2-Erweiterungen==.
+</code></pre></div></div>
+
+<p><strong>Darstellungsergebnis:</strong><br />
+MarkSketch verbindet <mark>Vorschau-Direktbearbeitung</mark> mit <mark>Markdown2-Erweiterungen</mark>.</p>
+
+<hr />
+
+<h2 id="2-zero-cdn-100--offline-latex--natives-mathml-core-v104">2. Zero-CDN: 100 % Offline-LaTeX → natives MathML Core (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</h2>
+
+<p>Seit MarkSketch <code class="language-plaintext highlighter-rouge">v1.0.4</code> verzichtet die Formeldarstellung vollständig auf externe CDNs (KaTeX/MathJax) oder Internetzugriff: Auf <strong>allen 4 Plattformfamilien (macOS · iPad/iPhone · Windows · Android)</strong> übersetzt eine eingebaute Engine LaTeX direkt und <strong>100 % offline in natives W3C MathML Core</strong>.</p>
+
+<h3 id="vorteile-von-zero-cdn-mathml-core">Vorteile von Zero-CDN MathML Core</h3>
+<ul>
+  <li><strong>Sofortige Darstellung ohne Internet</strong>: Im Flugzeug, in abgesicherten Firmennetzen oder Offline-Hörsälen setzen WebKit, WebView2 und Chromium Formeln in Millisekunden gestochen scharf.</li>
+  <li><strong>Bleibt bei Kopieren &amp; Export erhalten</strong>: Beim formatierten Kopieren (<code class="language-plaintext highlighter-rouge">⌥⌘C</code>) sowie beim Export als eigenständiges HTML, Dokument-PDF oder in der 16:9-Folienpräsentation bleibt echtes MathML ohne externe Skripte erhalten.</li>
+  <li><strong>Kein Konflikt zwischen Unterstrich (<code class="language-plaintext highlighter-rouge">_</code>) und Kursivschrift</strong>: Mehrfache Indizes wie <code class="language-plaintext highlighter-rouge">y_{real,j}</code> oder <code class="language-plaintext highlighter-rouge">z_{\text{ling}}^{(t)}</code> werden im Parser sicher geschützt und niemals versehentlich als Markdown-Kursivschrift (<code class="language-plaintext highlighter-rouge">_..._</code>) fehlinterpretiert.</li>
+</ul>
+
+<h3 id="grundsyntax--inline---als-block">Grundsyntax (<code class="language-plaintext highlighter-rouge">$...$</code> inline · <code class="language-plaintext highlighter-rouge">$$...$$</code> als Block)</h3>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Einsteins Masse-Energie-Äquivalenz lautet $E = mc^2$, und ein Dozenten-Profil
+wird als $<span class="se">\m</span>athcal{P}_{<span class="se">\t</span>ext{inst}}^{(t)} = (z_{<span class="se">\t</span>ext{ling}}^{(t)}, z_{<span class="se">\t</span>ext{pros}}^{(t)})$ definiert.
+
 $$
-<span class="se">\i</span>nt_{0}^{<span class="se">\i</span>nfty} e^{-x^2}<span class="se">\,</span>dx = <span class="se">\f</span>rac{<span class="se">\s</span>qrt{<span class="se">\p</span>i}}{2}
+<span class="se">\i</span>nt_{0}^{<span class="se">\i</span>nfty} e^{-x^2}<span class="se">\,</span>dx = <span class="se">\f</span>rac{<span class="se">\s</span>qrt{<span class="se">\p</span>i}}{2}, <span class="se">\q</span>quad
+<span class="se">\h</span>at{<span class="se">\s</span>igma}_{F_0}^{(u)} = <span class="se">\s</span>qrt{<span class="se">\f</span>rac{1}{N} <span class="se">\s</span>um_{i=1}^{N} (x_i - <span class="se">\b</span>ar{x})^2}
 $$
 </code></pre></div></div>
 
-<h2 id="zero-cdn-100-offline-latex--native-mathml-core-v104">Zero-CDN 100% Offline LaTeX → Native MathML Core (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</h2>
+<p><strong>Darstellungsergebnis:</strong></p>
+
+<p>Einsteins Masse-Energie-Äquivalenz lautet (E = mc^2).</p>
+
+\[\int_{0}^{\infty} e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}\]
+
+<h3 id="unterstützte-latex-befehle-der-offline-mathml-engine-v104">Unterstützte LaTeX-Befehle der Offline-MathML-Engine (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Kategorie</th>
+      <th style="text-align: left">Beispielbefehle</th>
+      <th style="text-align: left">Beschreibung</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><strong>Brüche &amp; Wurzeln</strong></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">\frac{a}{b}</code>, <code class="language-plaintext highlighter-rouge">\dfrac{a}{b}</code>, <code class="language-plaintext highlighter-rouge">\sqrt{x}</code>, <code class="language-plaintext highlighter-rouge">\sqrt[n]{x}</code></td>
+      <td style="text-align: left">Verschachtelte Brüche und n-te Wurzeln</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Hoch-/Tiefstellung</strong></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">x^2</code>, <code class="language-plaintext highlighter-rouge">x_i</code>, <code class="language-plaintext highlighter-rouge">z_{\text{ling}}^{(t)}</code>, <code class="language-plaintext highlighter-rouge">A_{i,j}^{k}</code></td>
+      <td style="text-align: left">Mehrfache und gleichzeitige Indizes (<code class="language-plaintext highlighter-rouge">msubsup</code>)</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Große Operatoren</strong></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">\sum_{i=1}^{n}</code>, <code class="language-plaintext highlighter-rouge">\prod</code>, <code class="language-plaintext highlighter-rouge">\int_{a}^{b}</code>, <code class="language-plaintext highlighter-rouge">\lim_{x \to 0}</code></td>
+      <td style="text-align: left">Ober- und Untergrenzen (<code class="language-plaintext highlighter-rouge">munderover</code>) in Blockformeln</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Griechisch &amp; Symbole</strong></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">\alpha</code>–<code class="language-plaintext highlighter-rouge">\omega</code>, <code class="language-plaintext highlighter-rouge">\Gamma</code>–<code class="language-plaintext highlighter-rouge">\Omega</code>, <code class="language-plaintext highlighter-rouge">\infty</code>, <code class="language-plaintext highlighter-rouge">\pm</code>, <code class="language-plaintext highlighter-rouge">\le</code>, <code class="language-plaintext highlighter-rouge">\ge</code>, <code class="language-plaintext highlighter-rouge">\neq</code>, <code class="language-plaintext highlighter-rouge">\approx</code>, <code class="language-plaintext highlighter-rouge">\in</code>, <code class="language-plaintext highlighter-rouge">\subset</code>, <code class="language-plaintext highlighter-rouge">\to</code>, <code class="language-plaintext highlighter-rouge">\Rightarrow</code>, <code class="language-plaintext highlighter-rouge">\forall</code>, <code class="language-plaintext highlighter-rouge">\exists</code></td>
+      <td style="text-align: left">Vollständiger wissenschaftlicher und technischer Zeichensatz</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Schriften &amp; Text</strong></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">\mathbb{R}</code>, <code class="language-plaintext highlighter-rouge">\mathcal{D}</code>, <code class="language-plaintext highlighter-rouge">\mathrm{d}</code>, <code class="language-plaintext highlighter-rouge">\mathbf{x}</code>, <code class="language-plaintext highlighter-rouge">\text{Text}</code></td>
+      <td style="text-align: left">Mengensymbole, Kalligrafie, aufrechte Schrift und mehrsprachiger Text</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Akzente</strong></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">\hat{\sigma}</code>, <code class="language-plaintext highlighter-rouge">\bar{x}</code>, <code class="language-plaintext highlighter-rouge">\vec{v}</code>, <code class="language-plaintext highlighter-rouge">\tilde{y}</code>, <code class="language-plaintext highlighter-rouge">\dot{x}</code></td>
+      <td style="text-align: left">Präzise ausgerichtete Formelakzente (<code class="language-plaintext highlighter-rouge">mover</code>)</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Matrizen &amp; Klammern</strong></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">\begin{pmatrix}...\end{pmatrix}</code>, <code class="language-plaintext highlighter-rouge">bmatrix</code>, <code class="language-plaintext highlighter-rouge">vmatrix</code>, <code class="language-plaintext highlighter-rouge">cases</code>, <code class="language-plaintext highlighter-rouge">\left( ... \right)</code></td>
+      <td style="text-align: left">Matrizen, Fallunterscheidungen und mitwachsende Klammern</td>
+    </tr>
+  </tbody>
+</table>
+
+<blockquote>
+  <p><strong>Praxistipp</strong>: Für normale Währungsangaben wie <code class="language-plaintext highlighter-rouge">\$10</code> oder <code class="language-plaintext highlighter-rouge">\$20</code> im Fließtext maskieren Sie das Dollarzeichen mit <code class="language-plaintext highlighter-rouge">\$</code> oder lassen ein Leerzeichen danach. Innerhalb von Codeblöcken (<code class="language-plaintext highlighter-rouge">```</code>) bleiben <code class="language-plaintext highlighter-rouge">$</code>-Zeichen automatisch unverändert.</p>
+</blockquote>
+
+<hr />
+
+<h2 id="3-yaml-frontmatter-----------vollständig-unterstützt">3. YAML-Frontmatter (<code class="language-plaintext highlighter-rouge">--- ... ---</code>) — Vollständig unterstützt</h2>
+
+<p>Ein YAML-Metadatenblock ganz am Anfang eines Dokuments (eingeschlossen von <code class="language-plaintext highlighter-rouge">---</code>) wird in der Vorschau als <strong>dezente graue Metadatenkarte</strong> dargestellt und lässt sich im Zeilennummern-Modus (<code class="language-plaintext highlighter-rouge">⌥⌘L</code>) über <code class="language-plaintext highlighter-rouge">-</code>/<code class="language-plaintext highlighter-rouge">+</code> ein- und ausklappen.</p>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nn">---</span>
+<span class="na">title</span><span class="pi">:</span> <span class="s">MarkSketch Dokumentation</span>
+<span class="na">author</span><span class="pi">:</span> <span class="s">MarkSketch</span>
+<span class="na">tags</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">markdown2</span><span class="pi">,</span> <span class="nv">macos</span><span class="pi">]</span>
+<span class="nn">---</span>
+</code></pre></div></div>
+
 <ul>
-  <li>Rendert <code class="language-plaintext highlighter-rouge">$...$</code> und <code class="language-plaintext highlighter-rouge">$$...$$</code> komplett offline ohne externes CDN auf macOS, iOS/iPadOS, Windows und Android.</li>
-  <li>Unterstützt <code class="language-plaintext highlighter-rouge">\frac</code>, <code class="language-plaintext highlighter-rouge">\sqrt</code>, Indizes/Exponenten, griechische Zeichen, <code class="language-plaintext highlighter-rouge">\mathbb</code>/<code class="language-plaintext highlighter-rouge">\mathcal</code>, Matrizen (<code class="language-plaintext highlighter-rouge">pmatrix</code>/<code class="language-plaintext highlighter-rouge">bmatrix</code>) und Akzente (<code class="language-plaintext highlighter-rouge">\hat</code>/<code class="language-plaintext highlighter-rouge">\bar</code>/<code class="language-plaintext highlighter-rouge">\vec</code>) — erhalten bei Rich Copy, HTML/PDF-Export und 16:9-Folien.</li>
+  <li>Bei Dokument-Includes (<code class="language-plaintext highlighter-rouge">![Titel](./sub.md)</code>) und beim kombinierten Export (<code class="language-plaintext highlighter-rouge">⇧⌘M</code>) wird doppeltes Frontmatter aus Unterdateien automatisch ausgeblendet.</li>
 </ul>
+
+<hr />
+
+<h2 id="4-automatischer-export-als-github-kompatibles-standard-markdown-dauerhaft-kostenlos">4. Automatischer Export als GitHub-kompatibles Standard-Markdown (dauerhaft kostenlos)</h2>
+
+<p>Wenn Sie Dokumente mit Markdown2-Erweiterungen auf GitHub (<code class="language-plaintext highlighter-rouge">README.md</code>, Wiki) oder in Notion veröffentlichen möchten, nutzen Sie <strong>Exportieren → GitHub-kompatibles Standard-Markdown (<code class="language-plaintext highlighter-rouge">.md</code>)</strong> — dauerhaft kostenlos auf <strong>macOS, Windows, iPad, iPhone und Android</strong>.</p>
+
+<h3 id="automatische-umwandlungsregeln">Automatische Umwandlungsregeln</h3>
+<ul>
+  <li><strong>Erweiterte Bilder</strong> <code class="language-plaintext highlighter-rouge">![Alt](./a.png){w=60% center caption="Abb. 1"}</code> → <code class="language-plaintext highlighter-rouge">&lt;p align="center"&gt;&lt;img src="./a.png" alt="Alt" width="60%" /&gt;&lt;br /&gt;&lt;em&gt;Abb. 1&lt;/em&gt;&lt;/p&gt;</code></li>
+  <li><strong>Mehrspalten-Layouts</strong> <code class="language-plaintext highlighter-rouge">:::columns{ratio=4:6 middle}</code> + <code class="language-plaintext highlighter-rouge">|||</code> → <code class="language-plaintext highlighter-rouge">&lt;table width="100%"&gt;&lt;tr&gt;&lt;td width="40%" valign="middle"&gt;...&lt;/td&gt;&lt;td width="60%" valign="middle"&gt;...&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</code></li>
+  <li><strong>Callout-Boxen</strong> <code class="language-plaintext highlighter-rouge">:::callout{tip title="Tipp"}</code> / <code class="language-plaintext highlighter-rouge">:::tip</code> → Offizielle GitHub-Alerts (<code class="language-plaintext highlighter-rouge">&gt; [!TIP]</code>)</li>
+  <li><strong>Klappblöcke</strong> <code class="language-plaintext highlighter-rouge">:::collapse</code> / <code class="language-plaintext highlighter-rouge">:::details</code> → Standard-HTML <code class="language-plaintext highlighter-rouge">&lt;details&gt;&lt;summary&gt;...&lt;/summary&gt;...&lt;/details&gt;</code></li>
+  <li><strong>YouTube- &amp; Medien-Einbettungen</strong> <code class="language-plaintext highlighter-rouge">![](YouTube URL)</code> / <code class="language-plaintext highlighter-rouge">![Titel](URL)</code> → Anklickbare Vorschaubild-Links (<code class="language-plaintext highlighter-rouge">[![Titel](Vorschaubild)](URL)</code>)</li>
+  <li>
+    <p><strong>Unterdokument-Includes</strong> <code class="language-plaintext highlighter-rouge">![Kapitel 1](./ch1.md)</code> <em>(macOS · iPadOS · Windows)</em> → Rekursive Zusammenführung in ein Einzeldokument</p>
+  </li>
+  <li>Syntaxbeispiele innerhalb von Fenced Code Blocks (<code class="language-plaintext highlighter-rouge">```</code>) bleiben stets unverändert.</li>
+  <li>Alle Exportformate im Überblick finden Sie in Kapitel <a href="/de/start/export/01-export-formats.html">5.1 7 Dokument-Exportformate</a>.</li>
+</ul>
+
+<hr />
+
+<table>
+  <tbody>
+    <tr>
+      <td><a href="/de/syntax/extended/04-includes.html">← Zurück: 2.4 Modulare Dokument-Includes</a></td>
+      <td><a href="/de/syntax/extended/">Übersicht Erweitertes Markdown2</a></td>
+      <td><a href="/de/syntax/extended/06-mermaid-youtube.html">Weiter: 2.6 Mermaid &amp; einheitliche <code class="language-plaintext highlighter-rouge">![]()</code>-Medien →</a></td>
+    </tr>
+  </tbody>
+</table>
 
     </div>
 

@@ -62,9 +62,9 @@
   </script>
 
   <!-- Begin Jekyll SEO tag v2.9.0 -->
-<title>7.3 Synchro GitHub &amp; Guide de création du jeton PAT | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
+<title>7.3 Dépôt distant (GitHub) &amp; Authentification sécurisée PAT | MarkSketch — Pure Native Local Markdown &amp; Lecture Studio</title>
 <meta name="generator" content="Jekyll v4.4.1" />
-<meta property="og:title" content="7.3 Synchro GitHub &amp; Guide de création du jeton PAT" />
+<meta property="og:title" content="7.3 Dépôt distant (GitHub) &amp; Authentification sécurisée PAT" />
 <meta name="author" content="JinyDev" />
 <meta property="og:locale" content="en" />
 <meta name="description" content="Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android." />
@@ -76,9 +76,9 @@
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://mark.jiny.app/assets/img/marksketch_logo.png" />
-<meta name="twitter:title" content="7.3 Synchro GitHub &amp; Guide de création du jeton PAT" />
+<meta name="twitter:title" content="7.3 Dépôt distant (GitHub) &amp; Authentification sécurisée PAT" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"7.3 Synchro GitHub &amp; Guide de création du jeton PAT","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/fr/start/git/03-remote-pat-security.html"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"JinyDev"},"description":"Pure native local-first Markdown editor, live annotation (.mkink), 16:9 slide presentation, MP4 lecture recording, offline Mermaid, built-in Git, and BYOK AI studio for macOS, Windows, iPad, iPhone, and Android.","headline":"7.3 Dépôt distant (GitHub) &amp; Authentification sécurisée PAT","image":"https://mark.jiny.app/assets/img/marksketch_logo.png","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://mark.jiny.app/assets/img/marksketch_logo.png"},"name":"JinyDev"},"url":"https://mark.jiny.app/fr/start/git/03-remote-pat-security.html"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -722,6 +722,126 @@
 
 
 
+<style>
+  /* Clean Box-Free Editorial Typography for Manual & Syntax Subpages */
+  .bd-content {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    color: #1e293b;
+  }
+  .ms-doc-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4f46e5;
+  }
+  .ms-doc-ver {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+  }
+  .ms-doc-banner-img {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    max-height: 248px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #eef2f6;
+  }
+  .ms-doc-key {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.16rem 0.48rem;
+    border-radius: 5px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+  .bd-content > h1:first-of-type {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    margin-top: 0.25rem;
+    margin-bottom: 1.15rem;
+  }
+  .bd-content > h2 {
+    font-size: 1.32rem;
+    font-weight: 750;
+    color: #0f172a;
+    margin-top: 2.35rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid #eef2f6;
+    letter-spacing: -0.015em;
+  }
+  .bd-content > h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 1.65rem;
+    margin-bottom: 0.6rem;
+  }
+  .bd-content > p,
+  .bd-content > ul li,
+  .bd-content > ol li {
+    line-height: 1.74;
+    color: #334155;
+  }
+  .bd-content blockquote {
+    border-left: 3px solid #6366f1;
+    background: #f8fafc;
+    padding: 0.85rem 1.15rem;
+    margin: 1.35rem 0;
+    border-radius: 0 10px 10px 0;
+    color: #334155;
+    font-size: 0.93rem;
+  }
+  .bd-content blockquote p:last-child { margin-bottom: 0; }
+  .bd-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-size: 0.9rem;
+  }
+  .bd-content table th {
+    text-align: left;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f8fafc;
+    padding: 0.68rem 0.85rem;
+    border-bottom: 1.5px solid #cbd5e1;
+  }
+  .bd-content table td {
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid #eef2f6;
+    color: #334155;
+    vertical-align: top;
+  }
+  .bd-content hr {
+    border: 0;
+    border-top: 1px solid #eef2f6;
+    margin: 2rem 0;
+    opacity: 1;
+  }
+  .bd-content pre {
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+  }
+  .bd-content code:not(pre code) {
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 0.12rem 0.38rem;
+    border-radius: 5px;
+    font-size: 0.86em;
+  }
+</style>
+
 <div class="container bd-gutter mt-3 my-md-4 bd-layout">
   <aside class="bd-sidebar scrollBar">
     <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="bdSidebar"
@@ -753,6 +873,33 @@
 
 
 
+<style>
+  #bd-docs-nav .bd-links-btn {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    text-align: left;
+  }
+  #bd-docs-nav .bd-links-btn-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  #bd-docs-nav .bd-links-btn svg {
+    flex-shrink: 0;
+  }
+  #bd-docs-nav a.bd-links-link {
+    display: block !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+</style>
+
 <nav class="bd-links w-100" id="bd-docs-nav" aria-label="Docs navigation">
   <ul class="bd-links-nav list-unstyled mb-0 pb-3 pb-md-2 pe-lg-2">
     <li class="bd-links-group py-2">
@@ -764,8 +911,9 @@
         <li>
           
             <a href="/fr/start/"
+              title="Accueil Manuel"
               class="bd-links-link d-inline-block rounded ">
-              Accueil du manuel
+              Accueil Manuel
             </a>
           
         </li>
@@ -777,8 +925,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-2"
-              aria-expanded="false">
-              1. Démarrage & Interface
+              aria-expanded="false"
+              title="1. Démarrage">
+              <span class="bd-links-btn-label">1. Démarrage</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -790,22 +939,25 @@
                 
                 <li>
                   <a href="/fr/start/getting-started/01-install.html"
+                    title="1.1 Installation"
                     class="bd-links-link d-inline-block rounded ">
-                    1.1 Installation (5 plateformes)
+                    1.1 Installation
                   </a>
                 </li>
                 
                 <li>
                   <a href="/fr/start/getting-started/02-layout.html"
+                    title="1.2 Menus et Zones"
                     class="bd-links-link d-inline-block rounded ">
-                    1.2 Menus & 6 zones de travail
+                    1.2 Menus et Zones
                   </a>
                 </li>
                 
                 <li>
                   <a href="/fr/start/getting-started/03-plans-restore.html"
+                    title="1.3 Essai et Achat"
                     class="bd-links-link d-inline-block rounded ">
-                    1.3 Essai 30 jours, Plans & Restauration
+                    1.3 Essai et Achat
                   </a>
                 </li>
                 
@@ -821,8 +973,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-3"
-              aria-expanded="false">
-              2. Espaces de travail & Fichiers
+              aria-expanded="false"
+              title="2. Espaces Locaux">
+              <span class="bd-links-btn-label">2. Espaces Locaux</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -834,29 +987,33 @@
                 
                 <li>
                   <a href="/fr/start/workspace/01-workspace-explorer.html"
+                    title="2.1 Explorateur"
                     class="bd-links-link d-inline-block rounded ">
-                    2.1 Dossiers locaux & Explorateur
+                    2.1 Explorateur
                   </a>
                 </li>
                 
                 <li>
                   <a href="/fr/start/workspace/02-multitab-quickopen.html"
+                    title="2.2 Onglets et Accès"
                     class="bd-links-link d-inline-block rounded ">
-                    2.2 Multi-onglets & Ouverture rapide
+                    2.2 Onglets et Accès
                   </a>
                 </li>
                 
                 <li>
                   <a href="/fr/start/workspace/03-cloud-sync.html"
+                    title="2.3 Synchro Cloud"
                     class="bd-links-link d-inline-block rounded ">
-                    2.3 Stratégie de synchronisation Cloud
+                    2.3 Synchro Cloud
                   </a>
                 </li>
                 
                 <li>
                   <a href="/fr/start/workspace/04-mobile-swipe-move.html"
+                    title="2.4 Gestes Mobiles"
                     class="bd-links-link d-inline-block rounded ">
-                    2.4 Glissement mobile & Déplacement
+                    2.4 Gestes Mobiles
                   </a>
                 </li>
                 
@@ -872,8 +1029,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-4"
-              aria-expanded="false">
-              3. Édition & Maîtrise de l'écriture
+              aria-expanded="false"
+              title="3. Édition">
+              <span class="bd-links-btn-label">3. Édition</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -885,29 +1043,33 @@
                 
                 <li>
                   <a href="/fr/start/editing/01-editing-modes.html"
+                    title="3.1 Aperçu et Split"
                     class="bd-links-link d-inline-block rounded ">
-                    3.1 Aperçu direct, Code & Vue 1:1
+                    3.1 Aperçu et Split
                   </a>
                 </li>
                 
                 <li>
                   <a href="/fr/start/editing/02-save-lock-reload.html"
+                    title="3.2 Enregistrer"
                     class="bd-links-link d-inline-block rounded ">
-                    3.2 Enregistrement, Verrouillage & Rechargement
+                    3.2 Enregistrer
                   </a>
                 </li>
                 
                 <li>
                   <a href="/fr/start/editing/03-focus-folding-themes.html"
+                    title="3.3 Focus et Thèmes"
                     class="bd-links-link d-inline-block rounded ">
-                    3.3 Focus, Pliage & 4 Thèmes
+                    3.3 Focus et Thèmes
                   </a>
                 </li>
                 
                 <li>
                   <a href="/fr/start/editing/04-rich-copy-links.html"
+                    title="3.4 Copie et Liens"
                     class="bd-links-link d-inline-block rounded ">
-                    3.4 Copie enrichie, Collage & Liens
+                    3.4 Copie et Liens
                   </a>
                 </li>
                 
@@ -923,8 +1085,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-5"
-              aria-expanded="false">
-              4. Productivité & Intégration OS
+              aria-expanded="false"
+              title="4. Productivité">
+              <span class="bd-links-btn-label">4. Productivité</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -936,22 +1099,25 @@
                 
                 <li>
                   <a href="/fr/start/productivity/01-command-palette-search.html"
+                    title="4.1 Palette et Rec."
                     class="bd-links-link d-inline-block rounded ">
-                    4.1 Palette de commandes & Recherche
+                    4.1 Palette et Rec.
                   </a>
                 </li>
                 
                 <li>
                   <a href="/fr/start/productivity/02-os-quicklook.html"
+                    title="4.2 Quick Look et OS"
                     class="bd-links-link d-inline-block rounded ">
-                    4.2 Finder Quick Look & Intégration OS
+                    4.2 Quick Look et OS
                   </a>
                 </li>
                 
                 <li>
                   <a href="/fr/start/productivity/03-settings-shortcuts.html"
+                    title="4.3 Réglages et Clés"
                     class="bd-links-link d-inline-block rounded ">
-                    4.3 Paramètres, 8 Langues & Raccourcis
+                    4.3 Réglages et Clés
                   </a>
                 </li>
                 
@@ -967,8 +1133,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-6"
-              aria-expanded="false">
-              5. Export & Publication
+              aria-expanded="false"
+              title="5. Exportation">
+              <span class="bd-links-btn-label">5. Exportation</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -980,8 +1147,9 @@
                 
                 <li>
                   <a href="/fr/start/export/01-export-formats.html"
+                    title="5.1 7 Formats Export"
                     class="bd-links-link d-inline-block rounded ">
-                    5.1 7 formats d'export (PDF, PPTX, DOCX, HTML, MD)
+                    5.1 7 Formats Export
                   </a>
                 </li>
                 
@@ -997,8 +1165,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-7"
-              aria-expanded="false">
-              6. Annotation, Diapos 16:9 & MP4
+              aria-expanded="false"
+              title="6. Encre &amp; Slides">
+              <span class="bd-links-btn-label">6. Encre & Slides</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1010,36 +1179,41 @@
                 
                 <li>
                   <a href="/fr/start/annotation/01-tools-8types.html"
+                    title="6.1 8 Outils Encre"
                     class="bd-links-link d-inline-block rounded ">
-                    6.1 Annotation & 8 outils vectoriels
+                    6.1 8 Outils Encre
                   </a>
                 </li>
                 
                 <li>
                   <a href="/fr/start/annotation/02-scroll-mkink.html"
+                    title="6.2 Scroll &amp; .mkink"
                     class="bd-links-link d-inline-block rounded ">
-                    6.2 Défilement & Fichier .mkink
+                    6.2 Scroll & .mkink
                   </a>
                 </li>
                 
                 <li>
                   <a href="/fr/start/annotation/03-lecture-pdf.html"
+                    title="6.3 PDF Annoté"
                     class="bd-links-link d-inline-block rounded ">
-                    6.3 Cours & Export PDF annoté
+                    6.3 PDF Annoté
                   </a>
                 </li>
                 
                 <li>
                   <a href="/fr/start/annotation/04-slides-mp4.html"
+                    title="6.4 16:9 &amp; MP4"
                     class="bd-links-link d-inline-block rounded ">
-                    6.4 Diapos 16:9 & Studio MP4
+                    6.4 16:9 & MP4
                   </a>
                 </li>
                 
                 <li>
                   <a href="/fr/start/annotation/05-pdf-viewer-ink.html"
+                    title="6.5 Encre PDF"
                     class="bd-links-link d-inline-block rounded ">
-                    6.5 Lecteur PDF, .pdf.mkink & Présentation
+                    6.5 Encre PDF
                   </a>
                 </li>
                 
@@ -1055,8 +1229,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0  w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-8"
-              aria-expanded="true">
-              7. Git intégré
+              aria-expanded="true"
+              title="7. Git Intégré">
+              <span class="bd-links-btn-label">7. Git Intégré</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1068,22 +1243,25 @@
                 
                 <li>
                   <a href="/fr/start/git/01-init-diff-staging.html"
+                    title="7.1 Init &amp; Diff"
                     class="bd-links-link d-inline-block rounded ">
-                    7.1 Initialisation, Diff & Indexation
+                    7.1 Init & Diff
                   </a>
                 </li>
                 
                 <li>
                   <a href="/fr/start/git/02-commits-snapshots-branches.html"
+                    title="7.2 Commits &amp; Branch"
                     class="bd-links-link d-inline-block rounded ">
-                    7.2 Commits, Snapshots & Branches
+                    7.2 Commits & Branch
                   </a>
                 </li>
                 
                 <li>
                   <a href="/fr/start/git/03-remote-pat-security.html"
+                    title="7.3 Distant &amp; PAT"
                     class="bd-links-link d-inline-block rounded active">
-                    7.3 Synchro distante & PAT sécurisé
+                    7.3 Distant & PAT
                   </a>
                 </li>
                 
@@ -1099,8 +1277,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-9"
-              aria-expanded="false">
-              8. Studio IA BYOK & Images
+              aria-expanded="false"
+              title="8. Studio IA BYOK">
+              <span class="bd-links-btn-label">8. Studio IA BYOK</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1112,22 +1291,25 @@
                 
                 <li>
                   <a href="/fr/start/ai/01-api-keys-security.html"
+                    title="8.1 API &amp; LLM Local"
                     class="bd-links-link d-inline-block rounded ">
-                    8.1 Clés API & LLM local (Ollama)
+                    8.1 API & LLM Local
                   </a>
                 </li>
                 
                 <li>
                   <a href="/fr/start/ai/02-ai-chat-confirm-diff.html"
+                    title="8.2 Chat IA &amp; Diff"
                     class="bd-links-link d-inline-block rounded ">
-                    8.2 Chat IA & Confirm Diff
+                    8.2 Chat IA & Diff
                   </a>
                 </li>
                 
                 <li>
                   <a href="/fr/start/ai/03-image-svg-styles.html"
+                    title="8.3 Image &amp; SVG"
                     class="bd-links-link d-inline-block rounded ">
-                    8.3 Double moteur Image/SVG & 6 styles
+                    8.3 Image & SVG
                   </a>
                 </li>
                 
@@ -1143,8 +1325,9 @@
             <button
               class="bd-links-link bd-links-btn btn d-inline-flex align-items-center rounded border-0 collapsed w-100"
               data-bs-toggle="collapse" data-bs-target="#collapse-10"
-              aria-expanded="false">
-              9. Référence de syntaxe
+              aria-expanded="false"
+              title="9. Syntaxe">
+              <span class="bd-links-btn-label">9. Syntaxe</span>
               <svg class="bi ms-auto" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd"
@@ -1156,8 +1339,9 @@
                 
                 <li>
                   <a href="/fr/syntax/"
+                    title="Guide Markdown2"
                     class="bd-links-link d-inline-block rounded ">
-                    Guide Markdown & Markdown2
+                    Guide Markdown2
                   </a>
                 </li>
                 
@@ -1169,8 +1353,9 @@
         <li>
           
             <a href="/fr/changelog.html"
+              title="Mises à jour (v1.1.1)"
               class="bd-links-link d-inline-block rounded ">
-              Historique des versions (v1.1.1)
+              Mises à jour (v1.1.1)
             </a>
           
         </li>
@@ -1219,7 +1404,7 @@
       
         
         
-          <li class="breadcrumb-item active" aria-current="page">7.3 Synchro GitHub & Guide de création du jeton PAT</li>
+          <li class="breadcrumb-item active" aria-current="page">7.3 Dépôt distant (GitHub) & Authentification sécurisée PAT</li>
         
       
     
@@ -1227,170 +1412,289 @@
 </nav>
 
     <div class="bd-content ps-lg-4">
-      <h1 id="73-synchro-github--guide-de-création-du-jeton-pat">7.3 Synchro GitHub &amp; Guide de création du jeton PAT</h1>
+      
 
-<p>Connectez MarkSketch à GitHub pour sauvegarder et synchroniser vos documents Markdown entre <strong>macOS et Windows</strong> via HTTPS chiffré. Même si vous débutez avec GitHub, la configuration prend <strong>moins de 2 minutes</strong>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+  
+
+  <div class="ms-doc-visual-banner mb-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+      <span class="ms-doc-kicker">BUILT-IN GIT · GITHUB PAT & REMOTE SYNC</span>
+      <span class="ms-doc-ver">MarkSketch v1.1.1</span>
+    </div>
+    <img src="/assets/img/git/promo_git_github_sync.jpg"
+         alt="7.3 Dépôt distant (GitHub) &amp; Authentification sécurisée PAT"
+         class="ms-doc-banner-img"
+         loading="eager">
+  </div>
+
+
+      <h1 id="73-dépôt-distant-github--authentification-sécurisée-par-jeton-pat">7.3 Dépôt distant (GitHub) &amp; Authentification sécurisée par jeton PAT</h1>
+
+<p>En reliant votre espace de travail à un dépôt distant GitHub, vous sauvegardez et synchronisez en toute sécurité vos documents Markdown et vos annotations sur <strong>macOS et Windows</strong>. <em>(iPad et iPhone sont centrés sur le versionnage Git local ; sur Android, la synchronisation cloud SAF est recommandée.)</em></p>
+
+<p>Même si vous configurez GitHub pour la première fois, suivez les étapes ci-dessous : tout est prêt en <strong>moins de 2 minutes</strong>.</p>
 
 <hr />
 
-<figure class="my-4 bg-white border rounded-4 shadow-sm overflow-hidden" style="border-color:#e2e8f0 !important;">
-  <div class="px-3 px-md-4 py-3 border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2" style="background:#f8fafc;border-color:#e2e8f0 !important;">
+<figure class="ms-doc-figure my-4 pb-3" style="border-bottom: 1px solid #eef2f6;">
+  <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-2">
     <div>
-      <span class="badge rounded-pill text-uppercase fw-semibold mb-1" style="background:#e0e7ff;color:#1e40af;font-size:0.7rem;letter-spacing:0.04em;">CAPTURE RÉELLE · FLUX GIT + DOC + IA</span>
-      <div class="fw-bold text-dark" style="font-size:1.02rem;line-height:1.35;">Double sécurité : Instantané Git à gauche + Confirm Diff IA à droite</div>
+      <div class="text-uppercase fw-bold" style="color: #4f46e5; font-size: 0.7rem; letter-spacing: 0.06em;">CAPTURE RÉELLE · FLUX GIT + DOC + IA</div>
+      <div class="fw-bold text-dark" style="font-size: 0.98rem; line-height: 1.4;">Double sécurité : Instantané Git à gauche + Confirm Diff IA à droite</div>
     </div>
     
-    <span class="badge bg-dark-subtle text-dark border fw-semibold" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.78rem;">⌃⌘3 + ⌥⌘A</span>
+    <span class="ms-doc-key">⌃⌘3 + ⌥⌘A</span>
     
   </div>
-  <div class="p-2 p-md-3" style="background:#f1f5f9;">
-    <img src="/assets/img/screenshots/fr/git-ai-studio.png" alt="Double sécurité : Instantané Git à gauche + Confirm Diff IA à droite" loading="lazy" class="img-fluid rounded-3 border w-100" style="display:block;border-color:#cbd5e1 !important;box-shadow:0 8px 24px rgba(15,23,42,0.08);" />
-  </div>
+  <img src="/assets/img/screenshots/fr/git-ai-studio.png" alt="Double sécurité : Instantané Git à gauche + Confirm Diff IA à droite" loading="lazy" class="img-fluid w-100 my-2" style="display: block; border-radius: 12px; border: 1px solid #e2e8f0;" />
   
-  <figcaption class="px-3 px-md-4 py-3 bg-white border-top" style="border-color:#e2e8f0 !important;">
-    <div class="row g-3">
+  <figcaption class="mt-2 pt-1">
+    <ol class="list-unstyled mb-0">
       
-      <div class="col-12 col-md-4">
-        <div class="d-flex align-items-start gap-2">
-          <span class="badge rounded-circle flex-shrink-0 d-inline-flex align-items-center justify-content-center" style="width:22px;height:22px;background:#1e3a8a;color:#fff;font-size:0.72rem;margin-top:2px;">1</span>
-          <div>
-            <div class="fw-semibold text-dark" style="font-size:0.86rem;line-height:1.35;">Point de sauvegarde avant IA</div>
-            <div class="text-secondary mt-1" style="font-size:0.8rem;line-height:1.45;">Créez un commit Git en une seconde avant toute réécriture majeure.</div>
-          </div>
+      <li class="d-flex align-items-baseline gap-2 py-1" style="font-size: 0.85rem; line-height: 1.55;">
+        <span class="fw-bold flex-shrink-0" style="color: #4f46e5; font-size: 0.78rem; min-width: 1.2rem;">01</span>
+        <div class="text-secondary">
+          <strong class="text-dark">Point de sauvegarde avant IA</strong> — Créez un commit Git en une seconde avant toute réécriture majeure.
         </div>
-      </div>
+      </li>
       
-      <div class="col-12 col-md-4">
-        <div class="d-flex align-items-start gap-2">
-          <span class="badge rounded-circle flex-shrink-0 d-inline-flex align-items-center justify-content-center" style="width:22px;height:22px;background:#1e3a8a;color:#fff;font-size:0.72rem;margin-top:2px;">2</span>
-          <div>
-            <div class="fw-semibold text-dark" style="font-size:0.86rem;line-height:1.35;">Validation Confirm Diff</div>
-            <div class="text-secondary mt-1" style="font-size:0.8rem;line-height:1.45;">Inspectez chaque ajout et suppression ligne par ligne avant d'appliquer.</div>
-          </div>
+      <li class="d-flex align-items-baseline gap-2 py-1" style="font-size: 0.85rem; line-height: 1.55;">
+        <span class="fw-bold flex-shrink-0" style="color: #4f46e5; font-size: 0.78rem; min-width: 1.2rem;">02</span>
+        <div class="text-secondary">
+          <strong class="text-dark">Validation Confirm Diff</strong> — Inspectez chaque ajout et suppression ligne par ligne avant d'appliquer.
         </div>
-      </div>
+      </li>
       
-      <div class="col-12 col-md-4">
-        <div class="d-flex align-items-start gap-2">
-          <span class="badge rounded-circle flex-shrink-0 d-inline-flex align-items-center justify-content-center" style="width:22px;height:22px;background:#1e3a8a;color:#fff;font-size:0.72rem;margin-top:2px;">3</span>
-          <div>
-            <div class="fw-semibold text-dark" style="font-size:0.86rem;line-height:1.35;">Annulation ⌘Z + .git standard</div>
-            <div class="text-secondary mt-1" style="font-size:0.8rem;line-height:1.45;">Gardez un contrôle éditorial total avec retour arrière immédiat à tout moment.</div>
-          </div>
+      <li class="d-flex align-items-baseline gap-2 py-1" style="font-size: 0.85rem; line-height: 1.55;">
+        <span class="fw-bold flex-shrink-0" style="color: #4f46e5; font-size: 0.78rem; min-width: 1.2rem;">03</span>
+        <div class="text-secondary">
+          <strong class="text-dark">Annulation ⌘Z + .git standard</strong> — Gardez un contrôle éditorial total avec retour arrière immédiat à tout moment.
         </div>
-      </div>
+      </li>
       
-    </div>
+    </ol>
   </figcaption>
   
 </figure>
 
-<h2 id="pourquoi-utiliser-un-personal-access-token-pat-au-lieu-de-mon-mot-de-passe-">Pourquoi utiliser un Personal Access Token (PAT) au lieu de mon mot de passe ?</h2>
+<h2 id="pourquoi-utiliser-un-jeton-pat-plutôt-que-votre-mot-de-passe-github-">Pourquoi utiliser un jeton (PAT) plutôt que votre mot de passe GitHub ?</h2>
 
-<p>Par mesure de sécurité, GitHub n’accepte plus votre mot de passe habituel pour les opérations Git HTTPS (Push/Pull). Vous créez à la place un <strong>Personal Access Token (PAT)</strong> dédié, stocké de façon chiffrée dans MarkSketch.</p>
+<p>Par mesure de sécurité, GitHub interdit l’utilisation directe du mot de passe de compte pour les opérations Git (HTTPS Push/Pull). À la place, vous générez sur GitHub un <strong>Personal Access Token (PAT)</strong> — une clé dédiée à l’application — que vous enregistrez dans MarkSketch.</p>
 
 <table>
   <thead>
     <tr>
       <th style="text-align: left">Type de jeton</th>
       <th style="text-align: left">Préfixe</th>
-      <th style="text-align: left">Portée</th>
-      <th style="text-align: left">Idéal pour</th>
+      <th style="text-align: left">Portée des permissions</th>
+      <th style="text-align: left">Recommandé pour</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td style="text-align: left"><strong>Classic PAT</strong> <em>(Recommandé pour débuter)</em></td>
+      <td style="text-align: left"><strong>Jeton Classic</strong> <em>(recommandé pour débuter)</em></td>
       <td style="text-align: left"><code class="language-plaintext highlighter-rouge">ghp_...</code></td>
       <td style="text-align: left">Tous vos dépôts GitHub (publics et privés)</td>
-      <td style="text-align: left">Configuration rapide sur plusieurs dépôts de notes</td>
+      <td style="text-align: left">Connecter rapidement plusieurs dépôts de documentation</td>
     </tr>
     <tr>
-      <td style="text-align: left"><strong>Fine-grained PAT</strong> <em>(Accès minimal)</em></td>
+      <td style="text-align: left"><strong>Jeton Fine-grained</strong> <em>(sécurité avancée)</em></td>
       <td style="text-align: left"><code class="language-plaintext highlighter-rouge">github_pat_...</code></td>
-      <td style="text-align: left">Uniquement les dépôts sélectionnés</td>
-      <td style="text-align: left">Limiter l’accès à 1 ou 2 dépôts précis</td>
+      <td style="text-align: left">Uniquement les dépôts sélectionnés manuellement</td>
+      <td style="text-align: left">Restreindre l’accès à 1 ou 2 dépôts précis avec privilèges minimaux</td>
     </tr>
   </tbody>
 </table>
 
+<blockquote>
+  <p><strong>Première configuration ?</strong> Nous recommandons la <strong>Méthode A (jeton Classic)</strong>, la plus simple et la moins sujette aux erreurs.</p>
+</blockquote>
+
 <hr />
 
-<h2 id="étape-1-créer-un-jeton-pat-sur-github">ÉTAPE 1. Créer un jeton PAT sur GitHub</h2>
+<h2 id="étape-1-générer-un-jeton-pat-sur-github">ÉTAPE 1. Générer un jeton (PAT) sur GitHub</h2>
 
-<p>Ouvrez le <strong>panneau Git</strong> à gauche dans MarkSketch puis cliquez sur <strong>Paramètres distant / Connexion GitHub</strong>.</p>
+<p>Ouvrez d’abord <strong>Paramètres (<code class="language-plaintext highlighter-rouge">⌘,</code> / <code class="language-plaintext highlighter-rouge">Paramètres</code>) → onglet partagé <code class="language-plaintext highlighter-rouge">GitHub · Git</code> (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</strong>, ou cliquez sur l’icône <strong>Lien distant</strong> en haut du panneau <strong>Git (Contrôle de source)</strong> dans la barre latérale gauche.</p>
 
-<h3 id="option-a-recommandée-aux-débutants--classic-pat-ghp_">Option A. Recommandée aux débutants — Classic PAT (<code class="language-plaintext highlighter-rouge">ghp_...</code>)</h3>
+<blockquote>
+  <p><strong>Onglet partagé <code class="language-plaintext highlighter-rouge">GitHub · Git</code> (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</strong> : il vous suffit d’enregistrer une seule fois votre PAT et votre auteur de commit par défaut dans cet onglet pour effectuer des Push/Pull sur tous vos espaces de travail.</p>
+</blockquote>
+
+<h3 id="méthode-a-recommandée-pour-débuter--jeton-classic-en-1-minute-ghp_">Méthode A. Recommandée pour débuter — Jeton Classic en 1 minute (<code class="language-plaintext highlighter-rouge">ghp_...</code>)</h3>
 
 <ol>
-  <li>Cliquez sur le lien <strong><code class="language-plaintext highlighter-rouge">Se connecter sur GitHub et créer un jeton (repo)</code></strong> <em>(lien direct : <a href="https://github.com/settings/tokens/new?description=MarkSketch&amp;scopes=repo">Créer un Classic PAT</a>)</em>.</li>
-  <li>Connectez-vous à votre compte GitHub (avec 2FA si activée).</li>
-  <li>Vérifiez que <strong>Note</strong> et la case <strong><code class="language-plaintext highlighter-rouge">repo</code></strong> sont déjà pré-remplies.</li>
-  <li>Choisissez une durée <strong>Expiration</strong> (par ex. <code class="language-plaintext highlighter-rouge">90 days</code> ou <code class="language-plaintext highlighter-rouge">No expiration</code>).</li>
-  <li>Cliquez sur le bouton vert <strong><code class="language-plaintext highlighter-rouge">Generate token</code></strong> en bas de page et copiez immédiatement le jeton <strong><code class="language-plaintext highlighter-rouge">ghp_...</code></strong>.</li>
+  <li>Cliquez sur le lien <strong><code class="language-plaintext highlighter-rouge">Se connecter à GitHub et générer un jeton (portée repo)</code></strong> en haut de la fenêtre de configuration MarkSketch.
+    <ul>
+      <li><em>(Sur Windows, cliquez sur <strong><code class="language-plaintext highlighter-rouge">Ouvrir la création Classic PAT</code></strong>.)</em></li>
+      <li>Lien direct : <a href="https://github.com/settings/tokens/new?description=MarkSketch&amp;scopes=repo">Ouvrir la page de création de jeton Classic GitHub</a></li>
+    </ul>
+  </li>
+  <li>Connectez-vous à votre compte GitHub dans le navigateur <em>(saisissez votre code 2FA si l’authentification à deux facteurs est activée)</em>.</li>
+  <li>Les champs essentiels sont <strong>déjà préremplis</strong> :
+    <ul>
+      <li><strong>Note</strong> : <code class="language-plaintext highlighter-rouge">MarkSketch Mac</code> ou <code class="language-plaintext highlighter-rouge">MarkSketch</code></li>
+      <li><strong>Select scopes</strong> : la case <strong><code class="language-plaintext highlighter-rouge">repo</code></strong> est déjà cochée <em>(accès lecture/écriture, y compris dépôts privés)</em>.</li>
+    </ul>
+  </li>
+  <li>Choisissez la durée souhaitée dans <strong>Expiration</strong> <em>(par ex. <code class="language-plaintext highlighter-rouge">90 days</code>, <code class="language-plaintext highlighter-rouge">1 year</code> ou <code class="language-plaintext highlighter-rouge">No expiration</code>)</em>.</li>
+  <li>Descendez en bas de page et cliquez sur le bouton vert <strong><code class="language-plaintext highlighter-rouge">Generate token</code></strong>.</li>
+  <li>Cliquez sur l’icône <strong>Copier</strong> à côté de la longue chaîne commençant par <strong><code class="language-plaintext highlighter-rouge">ghp_</code></strong> pour la copier dans le presse-papiers.</li>
 </ol>
 
 <blockquote>
-  <p>⚠️ <strong>Important :</strong> GitHub n’affiche le jeton <strong>qu’une seule fois</strong>. Copiez-le tout de suite avant de fermer l’onglet (en cas de perte, supprimez l’ancien et générez-en un nouveau).</p>
+  <p><strong>Important</strong> : pour des raisons de sécurité, GitHub n’affiche le jeton <strong>qu’une seule fois juste après sa génération</strong>. Copiez-le immédiatement avant de fermer l’onglet et passez à l’ÉTAPE 2 <em>(si vous fermez la page par erreur, supprimez le jeton et générez-en un nouveau)</em>.</p>
 </blockquote>
 
-<h3 id="option-b-par-dépôt--fine-grained-pat-github_pat_">Option B. Par dépôt — Fine-grained PAT (<code class="language-plaintext highlighter-rouge">github_pat_...</code>)</h3>
-
-<ol>
-  <li>Cliquez sur <strong><code class="language-plaintext highlighter-rouge">Jeton granulaire</code></strong> <em>(lien direct : <a href="https://github.com/settings/personal-access-tokens/new">Créer un Fine-grained PAT</a>)</em>.</li>
-  <li>Saisissez un <strong>Token name</strong>, choisissez <strong>Expiration</strong> <em>(par défaut <code class="language-plaintext highlighter-rouge">7 days</code> ; préférez <code class="language-plaintext highlighter-rouge">90 days</code>)</em>, puis sélectionnez <strong><code class="language-plaintext highlighter-rouge">All repositories</code></strong> ou <strong><code class="language-plaintext highlighter-rouge">Only select repositories</code></strong> sous <strong>Repository access</strong>.</li>
-  <li>Dans l’encadré <strong>Permissions</strong>, cliquez sur <strong><code class="language-plaintext highlighter-rouge">+ Add permissions</code></strong> en haut à droite <em>(la liste démarre à <code class="language-plaintext highlighter-rouge">Repositories 0</code>)</em>.</li>
-  <li>Cochez <strong><code class="language-plaintext highlighter-rouge">Contents</code></strong>, puis changez son niveau d’accès en <strong><code class="language-plaintext highlighter-rouge">Read and write</code></strong> (<code class="language-plaintext highlighter-rouge">Metadata</code> passe automatiquement en <code class="language-plaintext highlighter-rouge">Read-only</code>).</li>
-  <li>Cliquez sur <strong><code class="language-plaintext highlighter-rouge">Generate token</code></strong> et copiez le jeton <strong><code class="language-plaintext highlighter-rouge">github_pat_...</code></strong>.</li>
-</ol>
-
 <hr />
 
-<h2 id="étape-2-coller-et-vérifier-le-jeton-dans-marksketch">ÉTAPE 2. Coller et vérifier le jeton dans MarkSketch</h2>
+<h3 id="méthode-b-accès-limité-à-certains-dépôts--jeton-fine-grained-github_pat_">Méthode B. Accès limité à certains dépôts — Jeton Fine-grained (<code class="language-plaintext highlighter-rouge">github_pat_...</code>)</h3>
+
+<p>Utilisez cette méthode pour n’autoriser l’accès qu’à un ou deux dépôts précis.</p>
 
 <ol>
-  <li>Revenez dans la fenêtre <strong>Connexion GitHub &amp; Dépôt distant</strong> de MarkSketch.</li>
-  <li>Collez le jeton dans <strong>Personal Access Token (PAT)</strong> <em>(laissez le nom d’utilisateur vide : il se remplit automatiquement)</em>.</li>
-  <li>Cliquez sur <strong><code class="language-plaintext highlighter-rouge">Se connecter et vérifier les autorisations</code></strong>.</li>
-  <li>MarkSketch remplit automatiquement votre <strong>nom d’utilisateur GitHub</strong>, vos <strong>informations d’auteur de commit</strong> et charge la <strong>liste de vos dépôts</strong>.</li>
-</ol>
-
-<hr />
-
-<h2 id="étape-3-associer-le-dépôt-origin-et-tester-la-connexion">ÉTAPE 3. Associer le dépôt (<code class="language-plaintext highlighter-rouge">origin</code>) et tester la connexion</h2>
-
-<ol>
-  <li>Choisissez votre dépôt dans le menu <strong>Mes dépôts GitHub</strong>, ou collez son URL <strong>HTTPS</strong> (ex. <code class="language-plaintext highlighter-rouge">https://github.com/utilisateur/mes-notes.git</code>).
+  <li>Cliquez sur <strong><code class="language-plaintext highlighter-rouge">Générer un jeton Fine-grained</code></strong> dans la fenêtre MarkSketch.
     <ul>
-      <li><em>(Si vous collez une URL SSH <code class="language-plaintext highlighter-rouge">git@github.com:...</code>, cliquez sur le bouton de conversion automatique vers HTTPS.)</em></li>
+      <li>Lien direct : <a href="https://github.com/settings/personal-access-tokens/new">Ouvrir la page de création de jeton Fine-grained GitHub</a></li>
     </ul>
   </li>
-  <li>Cliquez sur <strong><code class="language-plaintext highlighter-rouge">Tester la connexion réelle (HTTPS + autorisations)</code></strong>.</li>
-  <li>Cliquez sur <strong><code class="language-plaintext highlighter-rouge">Enregistrer chiffré</code></strong> pour terminer.</li>
+  <li>Donnez un nom reconnaissable dans <strong>Token name</strong> (ex. <code class="language-plaintext highlighter-rouge">MarkSketch</code>) et choisissez <strong>Expiration</strong> <em>(la valeur par défaut étant <code class="language-plaintext highlighter-rouge">7 days</code>, il est conseillé de sélectionner <code class="language-plaintext highlighter-rouge">90 days</code> ou <code class="language-plaintext highlighter-rouge">Custom</code>)</em>.</li>
+  <li>Dans <strong>Repository access</strong>, choisissez <strong><code class="language-plaintext highlighter-rouge">All repositories</code></strong> ou <strong><code class="language-plaintext highlighter-rouge">Only select repositories</code></strong> puis sélectionnez les dépôts souhaités.</li>
+  <li>Dans la section <strong>Permissions</strong>, cliquez sur <strong><code class="language-plaintext highlighter-rouge">+ Add permissions</code></strong> en haut à droite <em>(par défaut <code class="language-plaintext highlighter-rouge">Repositories 0</code> est vide : il est indispensable d’ajouter la permission !)</em>.</li>
+  <li>Cochez <strong><code class="language-plaintext highlighter-rouge">Contents</code></strong> dans la liste puis passez son menu déroulant sur <strong><code class="language-plaintext highlighter-rouge">Read and write</code></strong> <em>(<code class="language-plaintext highlighter-rouge">Metadata</code> s’ajoute automatiquement en <code class="language-plaintext highlighter-rouge">Read-only</code>)</em>.</li>
+  <li>Cliquez sur <strong><code class="language-plaintext highlighter-rouge">Generate token</code></strong> en bas de page et copiez la chaîne <strong><code class="language-plaintext highlighter-rouge">github_pat_...</code></strong>.</li>
 </ol>
 
 <hr />
 
-<h2 id="étape-4-synchronisation-quotidienne--sécurité">ÉTAPE 4. Synchronisation quotidienne &amp; Sécurité</h2>
+<h2 id="étape-2-coller-le-jeton-dans-marksketch--vérifier-le-compte-automatiquement">ÉTAPE 2. Coller le jeton dans MarkSketch &amp; vérifier le compte automatiquement</h2>
+
+<figure class="my-4">
+  <img src="/assets/img/git/promo_git_github_sync.jpg" alt="Enregistrez votre PAT chiffré une seule fois dans l&#39;onglet partagé GitHub · Git pour pousser et tirer tous vos dépôts, et ouvrez GitHub dans votre navigateur en un clic." loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
+  
+  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
+    Enregistrez votre PAT chiffré une seule fois dans l'onglet partagé GitHub · Git pour pousser et tirer tous vos dépôts, et ouvrez GitHub dans votre navigateur en un clic.
+  </figcaption>
+  
+</figure>
+
+<ol>
+  <li>Revenez dans la fenêtre <strong>Connexion GitHub · Dépôt distant</strong> de MarkSketch.</li>
+  <li>Collez votre jeton (<code class="language-plaintext highlighter-rouge">ghp_...</code> ou <code class="language-plaintext highlighter-rouge">github_pat_...</code>) dans le champ <strong><code class="language-plaintext highlighter-rouge">Personal Access Token (PAT)</code></strong>.
+    <ul>
+      <li>Cliquez sur l’icône <strong>Œil</strong> à droite du champ pour vérifier visuellement la saisie.</li>
+      <li><strong>Vous pouvez laisser le champ <code class="language-plaintext highlighter-rouge">Nom d'utilisateur GitHub</code> vide</strong> : il sera rempli automatiquement lors de la vérification.</li>
+    </ul>
+  </li>
+  <li>Cliquez sur <strong><code class="language-plaintext highlighter-rouge">Se connecter à GitHub et vérifier les autorisations</code></strong>.</li>
+  <li>Après un instant, un indicateur vert confirme la connexion et remplit automatiquement :
+    <ul>
+      <li><strong>Votre nom d’utilisateur GitHub</strong></li>
+      <li><strong>Votre nom et e-mail d’auteur de commit par défaut</strong> <em>(s’ils étaient vides)</em></li>
+      <li><strong>Le statut des autorisations</strong> (<code class="language-plaintext highlighter-rouge">repo</code> ou écriture <code class="language-plaintext highlighter-rouge">Fine-grained</code>)</li>
+      <li><strong>La liste de vos dépôts GitHub</strong></li>
+    </ul>
+  </li>
+</ol>
+
+<hr />
+
+<h2 id="étape-3-associer-le-dépôt-distant-origin--tester-la-connexion">ÉTAPE 3. Associer le dépôt distant (<code class="language-plaintext highlighter-rouge">origin</code>) &amp; tester la connexion</h2>
+
+<p>Si vous n’avez pas encore de dépôt sur GitHub, créez-en un (public ou privé) sur <a href="https://github.com/new">github.com/new</a>.</p>
+
+<ol>
+  <li><strong>Définir l’URL du dépôt distant (<code class="language-plaintext highlighter-rouge">origin</code>)</strong> :
+    <ul>
+      <li><strong>Méthode la plus simple</strong> : sélectionnez votre dépôt dans le menu <strong><code class="language-plaintext highlighter-rouge">Mes dépôts GitHub</code></strong> qui apparaît après connexion : son adresse HTTPS est remplie automatiquement.</li>
+      <li><strong>Saisie manuelle</strong> : collez l’URL copiée depuis l’onglet vert <strong><code class="language-plaintext highlighter-rouge">&lt;&gt; Code</code> → <code class="language-plaintext highlighter-rouge">HTTPS</code></strong> sur GitHub (ex. <code class="language-plaintext highlighter-rouge">https://github.com/username/my-notes.git</code>).</li>
+      <li><em>(Astuce : si vous collez une URL SSH <code class="language-plaintext highlighter-rouge">git@github.com:...</code>, un bouton <strong><code class="language-plaintext highlighter-rouge">Convertir l'URL SSH en HTTPS</code></strong> s’affiche pour la convertir en un clic.)</em></li>
+    </ul>
+  </li>
+  <li>Cliquez sur <strong><code class="language-plaintext highlighter-rouge">Tester la connexion réelle (HTTPS + autorisations)</code></strong> pour confirmer l’accès en lecture et écriture.</li>
+  <li>Vérifiez les informations d’auteur (<code class="language-plaintext highlighter-rouge">user.name</code> / <code class="language-plaintext highlighter-rouge">user.email</code>) puis cliquez sur <strong><code class="language-plaintext highlighter-rouge">Enregistrer chiffré</code></strong> en bas à droite : la configuration est terminée.</li>
+</ol>
+
+<hr />
+
+<h2 id="étape-4-synchronisation-quotidienne--pull--push">ÉTAPE 4. Synchronisation quotidienne : Pull &amp; Push</h2>
+
+<p>Une fois configuré, synchronisez vos documents en un clic sans ouvrir de terminal :</p>
 
 <ul>
-  <li><strong>Pull / Push</strong> : Synchronisez en un clic depuis la barre Git et surveillez les compteurs <strong><code class="language-plaintext highlighter-rouge">↑N</code> / <code class="language-plaintext highlighter-rouge">↓N</code></strong>.</li>
-  <li><strong>Stockage chiffré hors projet</strong> : Le PAT n’est jamais écrit en clair dans votre dossier ni dans <code class="language-plaintext highlighter-rouge">.git/config</code>. Il est chiffré en <strong>AES-256-GCM (<code class="language-plaintext highlighter-rouge">0600</code>) sur macOS</strong> et via <strong>DPAPI sur Windows</strong>.</li>
+  <li><strong>Pull (récupérer les modifications distantes)</strong> : cliquez sur <strong>Pull</strong> pour charger les changements effectués depuis un autre ordinateur. En cas de divergence d’historique nécessitant votre attention, un message clair vous guide.</li>
+  <li><strong>Commit &amp; Push (sauvegarder sur GitHub)</strong> : indexez (<code class="language-plaintext highlighter-rouge">+</code>) vos fichiers, saisissez un message, cliquez sur <strong>Committer</strong>, puis cliquez sur <strong>Push</strong> <em>(la branche amont est configurée automatiquement lors du premier Push)</em>.</li>
+  <li><strong>Badges de synchronisation</strong> : dans la barre de branche, <strong><code class="language-plaintext highlighter-rouge">↑N</code></strong> indique le nombre de commits à envoyer et <strong><code class="language-plaintext highlighter-rouge">↓N</code></strong> le nombre de commits à récupérer.</li>
+  <li><strong>Ouvrir le dépôt GitHub directement dans le navigateur (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</strong> : cliquez sur l’adresse <strong><code class="language-plaintext highlighter-rouge">github.com/...</code></strong> dans la barre latérale Git, ou faites un clic droit sur une racine d’espace de travail reliée à GitHub → <strong><code class="language-plaintext highlighter-rouge">GitHub — Ouvrir dans le navigateur par défaut</code></strong> pour consulter historique, issues et PR dans votre navigateur système (avec vos sessions actives pour les dépôts privés).</li>
 </ul>
 
 <hr />
 
-<h2 id="dépannage-rapide-faq">Dépannage rapide (FAQ)</h2>
+<h2 id="comment-la-sécurité-de-votre-jeton-est-elle-garantie--aes-256-gcm--dpapi">Comment la sécurité de votre jeton est-elle garantie ? (AES-256-GCM · DPAPI)</h2>
 
 <ul>
-  <li><strong><code class="language-plaintext highlighter-rouge">401 Bad credentials</code></strong> : Vérifiez que vous avez collé un PAT (pas votre mot de passe), sans espace superflu, et qu’il n’est pas expiré.</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">403 Permission denied</code> lors du Push</strong> : Vérifiez la case <strong><code class="language-plaintext highlighter-rouge">repo</code></strong> (Classic) ou cliquez sur <strong><code class="language-plaintext highlighter-rouge">+ Add permissions</code> → <code class="language-plaintext highlighter-rouge">Contents: Read and write</code></strong> + sélection du dépôt (Fine-grained, sinon <code class="language-plaintext highlighter-rouge">Repositories 0</code> provoque <code class="language-plaintext highlighter-rouge">403</code>).</li>
-  <li><strong>URL SSH refusée</strong> : Utilisez le format HTTPS <code class="language-plaintext highlighter-rouge">https://github.com/user/repo.git</code>.</li>
+  <li><strong>Jamais en clair dans le dossier ou <code class="language-plaintext highlighter-rouge">.git/config</code></strong> : votre PAT n’est jamais écrit en clair dans votre dossier de travail ni dans <code class="language-plaintext highlighter-rouge">.git/config</code> ; vous pouvez donc partager ou publier votre dépôt sans aucun risque de fuite.</li>
+  <li><strong>macOS</strong> : stocké dans un fichier privé dédié à l’application (permissions propriétaire <code class="language-plaintext highlighter-rouge">0600</code>) chiffré en <strong>AES-256-GCM</strong>, puis déchiffré uniquement en mémoire le temps d’un Push ou Pull HTTPS.</li>
+  <li><strong>Windows</strong> : protégé via <strong>Windows DPAPI</strong>, déchiffrable exclusivement par votre compte utilisateur Windows actuel, et relié de manière sécurisée au <code class="language-plaintext highlighter-rouge">git.exe</code> installé.</li>
 </ul>
 
 <hr />
 
-<p>Suivant : <a href="/fr/start/ai/01-api-keys-security.html">8.1 Clés API &amp; Sécurité LLM local →</a></p>
+<h2 id="foire-aux-questions--dépannage-faq">Foire aux questions &amp; dépannage (FAQ)</h2>
+
+<h3 id="q1-jobtiens-lerreur-401-bad-credentials-ou-un-échec-dauthentification">Q1. J’obtiens l’erreur <code class="language-plaintext highlighter-rouge">401 Bad credentials</code> ou un échec d’authentification.</h3>
+<ul>
+  <li>Vous avez saisi votre mot de passe GitHub habituel au lieu d’un PAT, un espace s’est glissé avant/après le jeton lors du copier-coller, ou le jeton a expiré.</li>
+  <li>Retournez à l’ÉTAPE 1 pour générer un nouveau jeton, collez-le puis cliquez sur <strong><code class="language-plaintext highlighter-rouge">Se connecter à GitHub et vérifier les autorisations</code></strong>.</li>
+</ul>
+
+<h3 id="q2-la-connexion-réussit-mais-le-push-échoue-avec-403-permission-denied">Q2. La connexion réussit, mais le <code class="language-plaintext highlighter-rouge">Push</code> échoue avec <code class="language-plaintext highlighter-rouge">403 Permission denied</code>.</h3>
+<ul>
+  <li>Il manque la permission d’<strong>écriture</strong> sur le dépôt :
+    <ul>
+      <li><strong>Jeton Classic</strong> : vérifiez que la case <strong><code class="language-plaintext highlighter-rouge">repo</code></strong> était bien cochée lors de la création.</li>
+      <li><strong>Jeton Fine-grained</strong> : vérifiez que <strong>Repository access</strong> inclut votre dépôt et que dans <strong>Permissions → <code class="language-plaintext highlighter-rouge">+ Add permissions</code></strong>, <strong><code class="language-plaintext highlighter-rouge">Contents</code></strong> est bien réglé sur <strong><code class="language-plaintext highlighter-rouge">Read and write</code></strong> <em>(si <code class="language-plaintext highlighter-rouge">Repositories 0</code> est resté vide, la connexion réussit mais le Push renvoie <code class="language-plaintext highlighter-rouge">403</code>)</em>.</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="q3-jai-saisi-gitgithubcomusernamerepogit-et-la-connexion-ne-fonctionne-pas">Q3. J’ai saisi <code class="language-plaintext highlighter-rouge">git@github.com:username/repo.git</code> et la connexion ne fonctionne pas.</h3>
+<ul>
+  <li>MarkSketch utilise <strong>HTTPS + PAT</strong> afin de fonctionner sans configuration manuelle de clés SSH.</li>
+  <li>Utilisez le format <code class="language-plaintext highlighter-rouge">https://github.com/username/repo.git</code> ou cliquez sur le bouton <strong><code class="language-plaintext highlighter-rouge">Convertir l'URL SSH en HTTPS</code></strong> sous le champ.</li>
+</ul>
+
+<h3 id="q4-jai-perdu-mon-jeton-ou-je-configure-un-deuxième-ordinateur">Q4. J’ai perdu mon jeton ou je configure un deuxième ordinateur.</h3>
+<ul>
+  <li>Un jeton existant ne peut pas être réaffiché par GitHub. Rendez-vous dans <strong>Settings → Developer settings → Personal access tokens</strong> sur GitHub pour générer un nouveau jeton et révoquer (<code class="language-plaintext highlighter-rouge">Delete</code> / <code class="language-plaintext highlighter-rouge">Revoke</code>) ceux que vous n’utilisez plus.</li>
+</ul>
+
+<hr />
+
+<table>
+  <tbody>
+    <tr>
+      <td><a href="/fr/start/git/02-commits-snapshots-branches.html">← Précédent : 7.2 Commits · Messages IA · Restauration d’instantanés · Branches</a></td>
+      <td><a href="/fr/start/index.html">Accueil du manuel</a></td>
+      <td><a href="/fr/start/ai/01-api-keys-security.html">Suivant : 8.1 Clés API IA, LLM local &amp; Sécurité →</a></td>
+    </tr>
+  </tbody>
+</table>
 
     </div>
 

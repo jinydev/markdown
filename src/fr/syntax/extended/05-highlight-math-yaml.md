@@ -1,17 +1,101 @@
 ---
 layout: docs
-title: "2.5 Surlignage, Maths & Frontmatter"
+title: "2.5 Surlignage · Formules LaTeX→MathML hors ligne · Frontmatter · Compatibilité GitHub"
+section: "Guide de syntaxe"
+version: MarkSketch v1.1.1
 ---
 
-# 2.5 Surlignage, Maths LaTeX & Frontmatter YAML
+# 2.5 Surlignage · Formules LaTeX→MathML hors ligne · Frontmatter · Compatibilité GitHub
+
+## 1. Surlignage au stabilo (`==texte==`) — Prise en charge complète
+
+Pour mettre en évidence un mot-clé ou un point à retenir avec un surlignage jaune (`<mark>`), entourez-le de doubles signes égal `==`.
 
 ```markdown
-Texte ==surligné== et équation :
+MarkSketch réunit ==l'édition directe en Aperçu== et ==la syntaxe étendue Markdown2==.
+```
+
+**Rendu dans MarkSketch :**  
+MarkSketch réunit <mark>l'édition directe en Aperçu</mark> et <mark>la syntaxe étendue Markdown2</mark>.
+
+---
+
+## 2. Formules LaTeX → MathML Core natif 100 % hors ligne Zero-CDN (`v1.0.4`)
+
+Depuis MarkSketch `v1.0.4`, aucune dépendance à un CDN externe (KaTeX/MathJax) ni à Internet n'est nécessaire : **un moteur intégré de conversion LaTeX → W3C MathML Core fonctionne à 100 % hors ligne sur macOS, iPad, iPhone, Windows et Android**.
+
+### Pourquoi le MathML Core natif sans CDN ?
+- **100 % hors ligne & latence nulle** : en avion, sur réseau sécurisé ou en amphithéâtre sans Wi-Fi, vos formules s'affichent instantanément grâce au moteur mathématique natif du système (WebKit / WebView2 / Chromium MathML Core).
+- **Préservé à la copie enrichie et à l'export** : la copie enrichie (`⌥⌘C`), l'HTML autonome, le PDF document et les diapositives 16:9 conservent la structure MathML nette sans script externe.
+- **Aucune collision avec `_` (italique)** : les indices multiples (`y_{real,j}`, `z_{\text{ling}}^{(t)}`) sont protégés dès l'analyse afin de ne jamais être interprétés comme de l'italique Markdown (`_..._`).
+
+### Syntaxe de base (`$...$` en ligne · `$$...$$` en bloc)
+
+```markdown
+La relation d'équivalence masse-énergie d'Einstein s'écrit $E = mc^2$, et le profil
+pédagogique se note $\mathcal{P}_{\text{inst}}^{(t)} = (z_{\text{ling}}^{(t)}, z_{\text{pros}}^{(t)})$.
+
 $$
-\int_{0}^{\infty} e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}
+\int_{0}^{\infty} e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}, \qquad
+\hat{\sigma}_{F_0}^{(u)} = \sqrt{\frac{1}{N} \sum_{i=1}^{N} (x_i - \bar{x})^2}
 $$
 ```
 
-## Moteur LaTeX → MathML Core 100% hors ligne sans CDN (`v1.0.4`)
-- Affiche `$...$` et `$$...$$` sans aucun CDN externe sur macOS, iOS/iPadOS, Windows et Android.
-- Prend en charge `\frac`, `\sqrt`, indices/exposants, symboles grecs, `\mathbb`/`\mathcal`, matrices (`pmatrix`/`bmatrix`) et accents (`\hat`/`\bar`/`\vec`), préservés en copie riche, export HTML/PDF et diapositives 16:9.
+**Rendu obtenu :**
+
+La relation d'équivalence masse-énergie d'Einstein s'écrit \(E = mc^2\).
+
+$$
+\int_{0}^{\infty} e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}
+$$
+
+### Principales commandes LaTeX prises en charge hors ligne (`v1.0.4`)
+
+| Catégorie | Exemples de commandes LaTeX | Description |
+| :--- | :--- | :--- |
+| **Fractions & racines** | `\frac{a}{b}`, `\dfrac{a}{b}`, `\sqrt{x}`, `\sqrt[n]{x}` | Fractions imbriquées et racines n-ièmes |
+| **Exposants & indices** | `x^2`, `x_i`, `z_{\text{ling}}^{(t)}`, `A_{i,j}^{k}` | Indices/exposants imbriqués et simultanés (`msubsup`) |
+| **Grands opérateurs** | `\sum_{i=1}^{n}`, `\prod`, `\int_{a}^{b}`, `\lim_{x \to 0}` | Bornes placées au-dessus et en dessous (`munderover`) en mode bloc |
+| **Lettres grecques & symboles** | `\alpha`–`\omega`, `\Gamma`–`\Omega`, `\infty`, `\pm`, `\le`, `\ge`, `\neq`, `\approx`, `\in`, `\subset`, `\to`, `\Rightarrow`, `\forall`, `\exists` | Symboles mathématiques standards scientifiques et d'ingénierie |
+| **Polices & texte** | `\mathbb{R}`, `\mathcal{D}`, `\mathrm{d}`, `\mathbf{x}`, `\text{Texte}` | Ajourée, calligraphique, droite, grasse et texte multilingue |
+| **Accents mathématiques** | `\hat{\sigma}`, `\bar{x}`, `\vec{v}`, `\tilde{y}`, `\dot{x}` | Alignement précis des accents (`mover`) |
+| **Matrices & délimiteurs** | `\begin{pmatrix}...\end{pmatrix}`, `bmatrix`, `vmatrix`, `cases`, `\left( ... \right)` | Matrices, systèmes par cas et parenthèses extensibles |
+
+> **Conseil de rédaction** : pour écrire un prix en dollars dans du texte courant (`\$10`, `\$20`), échappez le symbole avec `\$` ou placez une espace afin qu'il ne soit pas interprété comme une formule. Les signes `$` à l'intérieur des blocs de code (```` ``` ````) sont toujours laissés intacts.
+
+---
+
+## 3. YAML Frontmatter (`--- ... ---`) — Prise en charge complète
+
+Placer un bloc de métadonnées YAML encadré par `---` tout en haut du document affiche une **carte YAML grise discrète sans bordure** dans l'Aperçu MarkSketch, repliable avec `-`/`+` lorsque les numéros de ligne (`⌥⌘L`) sont activés.
+
+```markdown
+---
+title: Documentation MarkSketch
+author: MarkSketch
+tags: [markdown2, macos]
+---
+```
+
+- Lors d'une inclusion de sous-document (`![Titre](./sub.md)`) ou d'un export fusionné (`⇧⌘M`), les blocs Frontmatter redondants des sous-fichiers sont automatiquement masqués.
+
+---
+
+## 4. Conversion automatique en Markdown compatible GitHub (gratuit à vie)
+
+Avant de publier un document Markdown2 sur GitHub (`README.md`, Wiki) ou Notion, lancez **Exporter → Markdown compatible GitHub (`.md`)** — disponible gratuitement à vie sur **macOS, Windows, iPad, iPhone et Android**.
+
+### Règles de conversion automatique
+- **Image étendue** `![desc](./a.png){w=60% center caption="Figure 1"}` → `<p align="center"><img src="./a.png" alt="desc" width="60%" /><br /><em>Figure 1</em></p>`
+- **Colonnes multiples** `:::columns{ratio=4:6 middle}` + `|||` → `<table width="100%"><tr><td width="40%" valign="middle">...</td><td width="60%" valign="middle">...</td></tr></table>`
+- **Encadré Callout** `:::callout{tip title="Astuce"}` · `:::tip` → Alertes officielles GitHub (`> [!TIP]`)
+- **Accordéon pliable** `:::collapse` / `:::details` → `<details><summary>Titre</summary>...</details>`
+- **Vidéo YouTube** `![](URL YouTube)` / `![Titre](URL)` (et ancien `@[youtube](URL)`) → miniature cliquable `[![Titre](miniature)](URL)`
+- **Sous-document inclus** `![Chapitre 1](./ch1.md)` *(macOS · iPadOS · Windows)* → fusion récursive automatique
+
+- Les exemples de syntaxe placés dans des blocs de code clôturés (```` ``` ````) sont protégés et laissés intacts.
+- Pour tous les détails sur les 7 formats, consultez [5.1 7 formats d'export]({{ '/fr/start/export/01-export-formats.html' | relative_url }}).
+
+---
+
+[← Précédent : 2.4 Documents modulaires & inclusion en ligne]({{ '/fr/syntax/extended/04-includes.html' | relative_url }}) | [Vue d'ensemble Markdown2]({{ '/fr/syntax/extended/index.html' | relative_url }}) | [Suivant : 2.6 Diagrammes Mermaid & Médias unifiés →]({{ '/fr/syntax/extended/06-mermaid-youtube.html' | relative_url }})

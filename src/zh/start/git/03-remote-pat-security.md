@@ -1,82 +1,137 @@
 ---
 layout: docs
-title: "7.3 GitHub 远程同步与 PAT 令牌获取配置指南"
+title: "7.3 远程仓库（GitHub）关联与 PAT 加密认证"
+section: "用户手册"
+version: MarkSketch v1.1.1
 ---
 
-# 7.3 GitHub 远程同步与 PAT 令牌获取配置指南
+# 7.3 远程仓库（GitHub）关联与 PAT 加密认证
 
-将 MarkSketch 连接到 GitHub，即可在 **macOS 和 Windows** 之间通过加密 HTTPS 安全备份并同步 Markdown 文档。即使是首次配置的新手，按以下步骤也只需 **2 分钟** 即可完成。
+关联 GitHub 远程仓库后，即可在多台 **macOS · Windows** 设备之间安全备份并同步 Markdown 文档与批注历史。*（iPad · iPhone 以本地 Git 版本管理为主，Android 推荐使用云盘 SAF 同步）*
+
+即便是第一次配置 GitHub 远程同步的新手，按照下面四个步骤操作，**2 分钟内** 即可顺利完成。
 
 ---
 
 {% include manual_figure.html lang="zh" key="integrated_studio" %}
 
-## 为什么需要 PAT 令牌而不是账户密码？
+## 为什么要用“令牌（PAT）”而不是 GitHub 登录密码？
 
-出于安全政策，GitHub 已停止在 Git HTTPS Push/Pull 中直接使用登录密码。您只需在 GitHub 生成一次专用的 **Personal Access Token（个人访问令牌，PAT）** 并填入 MarkSketch，即可安全同步。
+出于安全政策要求，GitHub 已禁止在 Git 客户端（HTTPS Push/Pull）中直接使用账户登录密码，而是改用专为第三方应用签发的 **Personal Access Token（PAT，个人访问令牌）** 注册到 MarkSketch 中。
 
-| 令牌类型 | 前缀 | 权限范围 | 适用人群 |
+| 令牌类型 | 前缀标识 | 权限范围 | 推荐场景 |
 | :--- | :--- | :--- | :--- |
-| **Classic 令牌** *（新手推荐）* | `ghp_...` | 您的全部仓库（公开与私有） | 希望快速同步多个文档仓库的用户 |
-| **Fine-grained 令牌** *（最小权限）* | `github_pat_...` | 仅限指定的特定仓库 | 仅希望授权 1~2 个特定仓库的高级用户 |
+| **Classic 令牌** *（新手推荐）* | `ghp_...` | 账号下全部 GitHub 仓库（公开与私有） | 希望快速便捷地关联多个文档仓库 |
+| **Fine-grained 令牌** *（精细安全）* | `github_pat_...` | 仅限手动指定的个别仓库 | 仅开放 1–2 个特定项目仓库的最小权限控制 |
+
+> **第一次配置？** 强烈推荐流程最简单、最不易出错的 **方法 A（Classic 令牌）**。
 
 ---
 
-## 第 1 步：在 GitHub 获取 PAT 令牌
+## STEP 1. 在 GitHub 生成个人访问令牌（PAT）
 
-打开 MarkSketch 左侧 **Git 面板**，点击顶部的 **远程 / GitHub 登录设置** 按钮。
+首先打开 **偏好设置（`⌘,` / 设置）→ `GitHub · Git` 全局标签页（`v1.1.1`）**，或点击左侧 **Git 版本控制** 面板顶部的 **远程配置图标** 打开设置窗口。
 
-### 方式 A：新手推荐 — Classic 令牌（`ghp_...`）
+> **全局共享的 `GitHub · Git` 设置页（`v1.1.1`）**：只需在偏好设置的 `GitHub · Git` 标签页中一次性录入 PAT 与默认提交作者，所有已挂载的工作区仓库即可全局共用，直接 Push / Pull。
 
-1. 点击设置窗口中的 **`在 GitHub 登录并创建令牌 (repo)`** 链接（直达：[创建 Classic 令牌](https://github.com/settings/tokens/new?description=MarkSketch&scopes=repo)）。
-2. 在浏览器中登录您的 GitHub 账号（含双重验证）。
-3. 页面已自动填好 **Note（备注）** 并勾选 **`repo`** 权限。
-4. 在 **Expiration（有效期）** 中选择期限（如 `90 days` 或 `No expiration`）。
-5. 滚动到底部点击绿色的 **`Generate token`**，立即复制显示的 **`ghp_...`** 字符串。
+### 方法 A. 新手推荐 — 1 分钟生成 Classic 令牌（`ghp_...`）
 
-> ⚠️ **重要提示：** 令牌**仅在创建后的当前页面显示一次**。关闭页面后无法再次查看，请立刻复制并粘贴到 MarkSketch（如不慎遗失，删除旧令牌重新生成即可）。
+1. 点击 MarkSketch 设置窗顶部的 **`在浏览器登录 GitHub 并生成令牌（repo 权限）`** 链接。
+   - *（Windows 版点击 **`打开 Classic PAT 生成页面`** 按钮。）*
+   - 直达链接：[打开 GitHub Classic 令牌生成页](https://github.com/settings/tokens/new?description=MarkSketch&scopes=repo)
+2. 在打开的浏览器中登录您的 GitHub 账号。*（如开启了两步验证，请完成验证。）*
+3. 页面中以下配置已经 **为您自动填好**：
+   - **Note（备注名）**：`MarkSketch Mac` 或 `MarkSketch`
+   - **Select scopes（权限勾选）**：已自动勾选 **`repo`** *（包含私有仓库在内的读写权限）*
+4. 在 **Expiration（有效期）** 中按需选择期限*（例如 `90 days`、`1 year` 或 `No expiration`）*。
+5. 滚动到页面最底部，点击绿色 **`Generate token`** 按钮。
+6. 点击屏幕上以 **`ghp_`** 开头的长字符串右侧的 **复制按钮**，将其复制到剪贴板。
 
-### 方式 B：按仓库精细授权 — Fine-grained 令牌（`github_pat_...`）
-
-1. 点击设置窗口中的 **`Fine-grained 令牌`** 链接（直达：[创建 Fine-grained 令牌](https://github.com/settings/personal-access-tokens/new)）。
-2. 填写 **Token name** 与 **Expiration**（默认 `7 days`，建议改为 `90 days` 等），在 **Repository access** 中选择 **`All repositories`** 或 **`Only select repositories`**。
-3. 点击 **Permissions** 框右上角的 **`+ Add permissions`** 按钮 *（默认为 `Repositories 0`，必须手动添加写入权限）*。
-4. 勾选 **`Contents`**，并将新增的 **`Contents`** 权限下拉框改为 **`Read and write`**（`Metadata` 会自动设为 `Read-only`）。
-5. 点击 **`Generate token`** 并复制 **`github_pat_...`** 令牌。
-
----
-
-## 第 2 步：在 MarkSketch 中粘贴并验证
-
-1. 返回 MarkSketch 的 **GitHub 登录与远程仓库设置** 窗口。
-2. 将复制的令牌粘贴到 **Personal Access Token (PAT)** 输入框中（**GitHub 用户名**可留空，验证后自动填入）。
-3. 点击 **`登录并验证权限`** 按钮。
-4. 验证通过后，系统会自动填入 **GitHub 用户名**、**提交作者姓名/邮箱**，并加载**您的 GitHub 仓库列表**。
+> **重要提醒！** 出于安全考虑，刚生成的令牌 **仅在当前页面显示一次**。一旦关闭或刷新页面就无法再次查看，请务必立即复制并进入 STEP 2。*（若不慎关闭，直接删除旧令牌重新生成即可。）*
 
 ---
 
-## 第 3 步：连接远程仓库（`origin`）并测试
+### 方法 B. 仅授权特定仓库 — 生成 Fine-grained 令牌（`github_pat_...`）
 
-1. 从下拉菜单 **我的 GitHub 仓库** 中直接选择目标仓库，或手动粘贴 HTTPS 地址（例如 `https://github.com/username/my-notes.git`）。
-   - *（若粘贴了 `git@github.com:...` 格式的 SSH 地址，可点击下方按钮一键转换为 HTTPS）*
-2. 点击 **`实时连接测试 (HTTPS + 权限检查)`** 确认连接和写入权限正常。
-3. 点击右下角 **`加密保存`** 完成配置。
+适用于只想开放某 1–2 个指定仓库读写权限的进阶安全需求：
 
----
-
-## 第 4 步：日常 Pull / Push 与安全机制
-
-- **一键同步**：通过 Git 面板顶部的 **Pull**（拉取）和 **Push**（推送）按钮同步更改，分支栏中的 **`↑N` / `↓N`** 会实时显示领先/落后提交数。
-- **本地加密安全**：PAT 绝不会以明文写入项目目录或 `.git/config`。**macOS** 使用 `0600` 权限的 **AES-256-GCM** 加密存储；**Windows** 使用绑定当前用户的 **DPAPI** 加密存储。
+1. 点击 MarkSketch 设置窗顶部的 **`生成 Fine-grained 令牌`** 链接。
+   - 直达链接：[打开 GitHub Fine-grained 令牌生成页](https://github.com/settings/personal-access-tokens/new)
+2. 在 **Token name** 输入易于识别的名称（如 `MarkSketch`），并设置 **Expiration（有效期）**。*（默认仅 `7 days`，建议调整为 `90 days` 或自定义更长周期。）*
+3. 在 **Repository access** 中选择 **`All repositories`** 或 **`Only select repositories`** 并勾选需要同步的仓库。
+4. 点击下方 **Permissions** 框右上角的 **`+ Add permissions`** 按钮。*（默认处于 `Repositories 0` 无权限状态，务必手动添加！）*
+5. 在列表中找到并勾选 **`Contents`**，然后将 **`Contents`** 右侧下拉框修改为 **`Read and write`**。*（此时 `Metadata` 会自动附加为 `Read-only`。）*
+6. 滚动至底部点击 **`Generate token`**，复制生成的 **`github_pat_...`** 字符串。
 
 ---
 
-## 常见问题排查
+## STEP 2. 在 MarkSketch 粘贴令牌并自动核验账号
 
-- **401 认证失败**：请确认粘贴的是 PAT（而非账号密码）、前后没有多余空格且令牌未过期。
-- **403 推送被拒绝**：Classic 令牌需勾选 **`repo`**；Fine-grained 令牌需选中目标仓库并通过 **`+ Add permissions`** 添加 **`Contents: Read and write`**（若显示 `Repositories 0` 则推送会报 `403`）。
-- **SSH 地址无法连接**：MarkSketch 使用 HTTPS + PAT 认证，请改用 `https://github.com/user/repo.git`。
+{% include manual_visual.html img="/assets/img/git/promo_git_github_sync.jpg" caption="在偏好设置全局 GitHub·Git 标签页加密保存 PAT，即可跨仓库 Push·Pull，点击远程地址还能直达外部浏览器查看 GitHub。" %}
+
+1. 返回 MarkSketch 的 **GitHub 登录与远程仓库配置** 窗口。
+2. 在 **`Personal Access Token (PAT)`** 输入框中粘贴刚才复制的令牌（`ghp_...` 或 `github_pat_...`）。
+   - 点击输入框右侧的 **眼睛图标** 可明文核对粘贴是否完整。
+   - **`GitHub 用户名` 一栏无需手动填写**，点击下方验证按钮后会自动回填。
+3. 点击 **`登录 GitHub 并验证权限`** 按钮。
+4. 稍候片刻看到绿色验证通过提示后，以下信息会 **自动填充**：
+   - **GitHub 用户名** 自动获取
+   - **默认提交作者姓名 / 邮箱** 自动补齐*（若原先为空）*
+   - **权限状态校验**（确认具备 `repo` 或 `Fine-grained` 写入权限）
+   - **我的 GitHub 仓库列表** 自动加载
 
 ---
 
-下一步：[8.1 API 密钥与本地 LLM 安全设置 →]({{ '/zh/start/ai/01-api-keys-security.html' | relative_url }})
+## STEP 3. 绑定远程仓库（`origin`）与真实连通性测试
+
+若尚未在 GitHub 创建仓库，可先前往 [github.com/new](https://github.com/new) 新建一个公开或私有仓库。
+
+1. 指定 **远程仓库 URL（`origin`）**：
+   - **最省心方式（直接选择）**：验证通过后，从 **`我的 GitHub 仓库`** 下拉菜单中挑选目标仓库，自动填入 HTTPS 地址。
+   - **手动粘贴方式**：前往 GitHub 仓库页面点击绿色 **`<> Code` → `HTTPS`** 复制地址（如 `https://github.com/username/my-notes.git`）并粘贴。
+   - *（小提示：如果不小心粘贴了 `git@github.com:...` 形式的 SSH 地址，下方会自动出现 **`将 SSH URL 转换为 HTTPS`** 按钮，一键即可转换。）*
+2. 点击 **`真实连接测试（HTTPS + 权限核验）`** 按钮，确认仓库访问与写入权限全部正常。
+3. 核对底部的 **提交作者信息（`user.name` / `user.email`）** 后，点击右下角蓝色 **`加密保存`** 按钮即大功告成。
+
+---
+
+## STEP 4. 日常同步：Pull 与 Push
+
+配置完成后，无需敲击任何终端命令，点几下按钮即可顺畅同步：
+
+- **Pull（拉取远程更新）**：需要同步其他设备提交的内容时，点击顶部 **Pull** 按钮。若出现历史分叉需要人工处理，系统会给出清晰指引。
+- **Commit & Push（提交并推送到远程）**：暂存（`+`）已修改文件、输入提交信息并点击 **Commit**，再点击顶部 **Push** 即刻同步至 GitHub。*（首次推送会自动关联上游追踪分支。）*
+- **同步计数徽章**：顶部状态条上的 **`↑N`**（待推送本地提交数）与 **`↓N`**（待拉取远程提交数）让同步状态一目了然。
+- **在外部浏览器直达 GitHub 仓库（`v1.1.1`）**：点击 Git 侧边栏中的 **`github.com/...` 远程地址**，或在文件资源管理器中右键点击已关联 GitHub 的工作区根目录选择 **`GitHub — 在默认浏览器中打开`**，即可在系统默认外部浏览器直接查看提交记录、Issues 与 PR（自动复用私有仓库登录态）。
+
+---
+
+## 令牌安全性如何保障？（AES-256-GCM · DPAPI）
+
+- **绝不明文落盘至工作区或 `.git/config`**：您输入的 PAT 绝不会以明文形式写入 Markdown 工作文件夹或 `.git/config`，即使公开或分享仓库目录也不会泄露密钥。
+- **macOS**：采用 **AES-256-GCM** 加密保存在应用专属私有安全文件（仅所有者可读 `0600` 权限）中，仅在执行 Push/Pull 时于内存短暂解密完成 HTTPS 认证。
+- **Windows**：保存在与当前 Windows 账户绑定的 **Windows DPAPI** 加密存储中，并与系统安装的 `git.exe` 安全交互。
+
+---
+
+## 常见问题与排错指南（FAQ）
+
+### Q1. 提示 `401 Bad credentials` 或认证失败怎么办？
+- 常见原因包括误填了普通 GitHub 登录密码、复制令牌时前后带入了空格，或令牌已过期。
+- 请返回 STEP 1 重新生成令牌并重新粘贴，点击 **`登录 GitHub 并验证权限`** 进行核验。
+
+### Q2. 登录验证成功，但执行 `Push` 时报 `403 Permission denied`？
+- 这表示令牌缺少仓库的 **写入权限**：
+  - **Classic 令牌**：请确认生成时勾选了 **`repo`** 权限项。
+  - **Fine-grained 令牌**：请确认 **Repository access** 已覆盖目标仓库（`All repositories` 或选定该仓库），并且在 **Permissions → `+ Add permissions`** 中添加了 **`Contents`** 并设为 **`Read and write`**。（若保持默认的 `Repositories 0`，虽然能通过账号登录检查，但 Push 时会触发 `403`。）
+
+### Q3. 填入了 `git@github.com:username/repo.git` 却无法连接？
+- 为免去繁琐的 SSH 密钥配置，MarkSketch 统一采用开箱即用的 **HTTPS + PAT 认证**。
+- 请改用 `https://github.com/username/repo.git` 格式，或直接点击输入框下方弹出的 **`将 SSH URL 转换为 HTTPS`** 按钮。
+
+### Q4. 忘记了旧令牌或需要在另一台电脑重新配置？
+- GitHub 不会再次明文展示旧令牌。请前往 GitHub 的 **Settings → Developer settings → Personal access tokens** 生成新令牌填入，并及时删除/吊销（`Delete` / `Revoke`）不再使用的旧令牌。
+
+---
+
+[← 上一篇：7.2 提交、快照恢复与分支管理]({{ '/zh/start/git/02-commits-snapshots-branches.html' | relative_url }}) | [手册首页]({{ '/zh/start/' | relative_url }}) | [下一篇：8.1 AI API 密钥与本地加密安全设置 →]({{ '/zh/start/ai/01-api-keys-security.html' | relative_url }})
