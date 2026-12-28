@@ -59,8 +59,8 @@ MarkSketch ofrece dos métodos de instalación según tu entorno y preferencia d
 
 1. **Descargar el instalador y ejecutar el asistente**
    - Descarga el instalador correspondiente a la arquitectura de tu PC desde la sección superior:
-     - PC Windows de 64 bits Intel / AMD: [`MarkSketch_Setup_1.1.1_x64.exe`]({{ '/downloads/windows/MarkSketch_Setup_1.1.1_x64.exe' | relative_url }}) (`51.6 MB`)
-     - PC Windows ARM64 (Surface Pro 11 · Snapdragon X · Parallels): [`MarkSketch_Setup_1.1.1_ARM64.exe`]({{ '/downloads/windows/MarkSketch_Setup_1.1.1_ARM64.exe' | relative_url }}) (`47.4 MB`)
+     - PC Windows de 64 bits Intel / AMD: [`MarkSketch_Setup_1.1.1_x64.exe`]({{ site.data.stores.standalone.download_base }}{{ site.data.stores.standalone.win_x64_url }}) (`51.6 MB`)
+     - PC Windows ARM64 (Surface Pro 11 · Snapdragon X · Parallels): [`MarkSketch_Setup_1.1.1_ARM64.exe`]({{ site.data.stores.standalone.download_base }}{{ site.data.stores.standalone.win_arm64_url }}) (`47.4 MB`)
    - El asistente de instalación está disponible en **8 idiomas**, instala la app en `JinyDev\MarkSketch` y registra automáticamente las asociaciones de archivos `.md`/`.markdown` junto con la entrada de desinstalación en el Panel de control. Si lo ejecutas de nuevo en un equipo ya instalado, te permitirá elegir entre **Actualizar/Reinstalar** o **Desinstalar**.
    - *(Aviso de Windows SmartScreen)* Si aparece el aviso de protección de Windows al ejecutar el `.exe` por primera vez, haz clic en **`Más información → Ejecutar de todas formas`**.
 

@@ -59,8 +59,8 @@ MarkSketch offers two installation and licensing options tailored to your enviro
 
 1. **Download the Installer & Run the Setup Wizard**
    - Choose the installer matching your PC architecture from the section above:
-     - Standard Intel / AMD 64-bit Windows PC: [`MarkSketch_Setup_1.1.1_x64.exe`]({{ '/downloads/windows/MarkSketch_Setup_1.1.1_x64.exe' | relative_url }}) (`51.6 MB`)
-     - ARM64 Windows PC (Surface Pro 11 · Snapdragon X · Parallels): [`MarkSketch_Setup_1.1.1_ARM64.exe`]({{ '/downloads/windows/MarkSketch_Setup_1.1.1_ARM64.exe' | relative_url }}) (`47.4 MB`)
+     - Standard Intel / AMD 64-bit Windows PC: [`MarkSketch_Setup_1.1.1_x64.exe`]({{ site.data.stores.standalone.download_base }}{{ site.data.stores.standalone.win_x64_url }}) (`51.6 MB`)
+     - ARM64 Windows PC (Surface Pro 11 · Snapdragon X · Parallels): [`MarkSketch_Setup_1.1.1_ARM64.exe`]({{ site.data.stores.standalone.download_base }}{{ site.data.stores.standalone.win_arm64_url }}) (`47.4 MB`)
    - The setup wizard supports **8 languages**, installs into `JinyDev\MarkSketch`, registers `.md` / `.markdown` file associations, and adds standard Windows Control Panel uninstall support. Re-running the wizard on an installed PC lets you choose **Update / Reinstall** or **Uninstall**.
    - *(Windows SmartScreen Notice)* If Windows Defender SmartScreen appears on first launch of a direct `.exe` installer, click **More info → Run anyway** to proceed.
 

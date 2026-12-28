@@ -177,7 +177,8 @@
         </div>
 
         <div class="d-flex flex-column gap-2 flex-grow-1">
-          <a href="{{ sd.win_x64_url | relative_url }}" download="{{ sd.win_x64_filename }}" class="mq-direct-dl-btn">
+          {%- assign dl_base = sd.download_base | default: "" -%}
+          <a href="{% if dl_base != '' %}{{ dl_base }}{{ sd.win_x64_url }}{% else %}{{ sd.win_x64_url | relative_url }}{% endif %}" download="{{ sd.win_x64_filename }}" data-track-dl="win_x64" class="mq-direct-dl-btn">
             <div class="min-w-0">
               <div class="fw-bold text-dark" style="font-size: 0.9rem;">
                 {% if site_lang == "ko" %}Windows x64 설치 마법사{% else %}Windows x64 Installer{% endif %}
@@ -188,7 +189,7 @@
             <span class="badge text-bg-dark rounded-pill flex-shrink-0">↓ {{ sd.win_x64_size }}</span>
           </a>
 
-          <a href="{{ sd.win_arm64_url | relative_url }}" download="{{ sd.win_arm64_filename }}" class="mq-direct-dl-btn">
+          <a href="{% if dl_base != '' %}{{ dl_base }}{{ sd.win_arm64_url }}{% else %}{{ sd.win_arm64_url | relative_url }}{% endif %}" download="{{ sd.win_arm64_filename }}" data-track-dl="win_arm64" class="mq-direct-dl-btn">
             <div class="min-w-0">
               <div class="fw-bold text-dark" style="font-size: 0.9rem;">
                 {% if site_lang == "ko" %}Windows ARM64 설치 마법사{% else %}Windows ARM64 Installer{% endif %}
@@ -229,7 +230,7 @@
         </div>
 
         <div class="d-flex flex-column gap-2 flex-grow-1">
-          <a href="{{ sd.mac_arm64_url | relative_url }}" download="{{ sd.mac_arm64_filename }}" class="mq-direct-dl-btn">
+          <a href="{% if dl_base != '' %}{{ dl_base }}{{ sd.mac_arm64_url }}{% else %}{{ sd.mac_arm64_url | relative_url }}{% endif %}" download="{{ sd.mac_arm64_filename }}" data-track-dl="mac_arm64" class="mq-direct-dl-btn">
             <div class="min-w-0">
               <div class="fw-bold text-dark" style="font-size: 0.9rem;">
                 Apple Silicon (.dmg)
@@ -240,7 +241,7 @@
             <span class="badge text-bg-dark rounded-pill flex-shrink-0">↓ {{ sd.mac_arm64_size }}</span>
           </a>
 
-          <a href="{{ sd.mac_x64_url | relative_url }}" download="{{ sd.mac_x64_filename }}" class="mq-direct-dl-btn">
+          <a href="{% if dl_base != '' %}{{ dl_base }}{{ sd.mac_x64_url }}{% else %}{{ sd.mac_x64_url | relative_url }}{% endif %}" download="{{ sd.mac_x64_filename }}" data-track-dl="mac_x64" class="mq-direct-dl-btn">
             <div class="min-w-0">
               <div class="fw-bold text-dark" style="font-size: 0.9rem;">
                 Intel Mac (.dmg)

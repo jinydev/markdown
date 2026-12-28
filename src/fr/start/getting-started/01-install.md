@@ -59,8 +59,8 @@ MarkSketch propose deux méthodes d'installation adaptées à votre environnemen
 
 1. **Télécharger l'installateur et lancer l'assistant**
    - Téléchargez et exécutez l'installateur correspondant à l'architecture de votre PC :
-     - PC Windows 64 bits standard (Intel / AMD) : [`MarkSketch_Setup_1.1.1_x64.exe`]({{ '/downloads/windows/MarkSketch_Setup_1.1.1_x64.exe' | relative_url }}) (`51.6 MB`)
-     - PC Windows ARM64 (Surface Pro 11 · Snapdragon X · Parallels) : [`MarkSketch_Setup_1.1.1_ARM64.exe`]({{ '/downloads/windows/MarkSketch_Setup_1.1.1_ARM64.exe' | relative_url }}) (`47.4 MB`)
+     - PC Windows 64 bits standard (Intel / AMD) : [`MarkSketch_Setup_1.1.1_x64.exe`]({{ site.data.stores.standalone.download_base }}{{ site.data.stores.standalone.win_x64_url }}) (`51.6 MB`)
+     - PC Windows ARM64 (Surface Pro 11 · Snapdragon X · Parallels) : [`MarkSketch_Setup_1.1.1_ARM64.exe`]({{ site.data.stores.standalone.download_base }}{{ site.data.stores.standalone.win_arm64_url }}) (`47.4 MB`)
    - L'assistant d'installation prend en charge **8 langues**, installe l'application dans `JinyDev\MarkSketch` et enregistre automatiquement l'association des fichiers `.md`/`.markdown` ainsi que la désinstallation dans le Panneau de configuration. Si vous relancez l'assistant sur un PC déjà équipé, vous pouvez choisir **Mettre à jour / Réinstaller** ou **Désinstaller**.
    - *(Remarque Windows SmartScreen)* Lors du tout premier lancement d'un fichier `.exe` distribué directement, si la fenêtre Windows Defender SmartScreen s'affiche, cliquez sur **`Informations complémentaires → Exécuter quand même`** pour poursuivre.
 

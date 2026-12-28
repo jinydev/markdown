@@ -66,14 +66,36 @@
 
   {% seo %}
 
-  <link rel="alternate" hreflang="en" href="https://mark.jiny.app/">
-  <link rel="alternate" hreflang="ko" href="https://mark.jiny.app/ko/">
-  <link rel="alternate" hreflang="ja" href="https://mark.jiny.app/jp/">
-  <link rel="alternate" hreflang="fr" href="https://mark.jiny.app/fr/">
-  <link rel="alternate" hreflang="de" href="https://mark.jiny.app/de/">
-  <link rel="alternate" hreflang="es" href="https://mark.jiny.app/es/">
-  <link rel="alternate" hreflang="zh-Hans" href="https://mark.jiny.app/zh/">
-  <link rel="alternate" hreflang="x-default" href="https://mark.jiny.app/">
+  {%- assign _u = page.url | default: '/' | replace: 'index.html', '' -%}
+  {%- assign _rel = _u -%}
+  {%- assign _cur_hreflang = 'en' -%}
+  {%- if _u == '/ko' or _u == '/ko/' -%}{%- assign _rel = '/' -%}{%- assign _cur_hreflang = 'ko' -%}
+  {%- elsif _u contains '/ko/' -%}{%- assign _rel = _u | remove_first: '/ko' -%}{%- assign _cur_hreflang = 'ko' -%}
+  {%- elsif _u == '/jp' or _u == '/jp/' -%}{%- assign _rel = '/' -%}{%- assign _cur_hreflang = 'ja' -%}
+  {%- elsif _u contains '/jp/' -%}{%- assign _rel = _u | remove_first: '/jp' -%}{%- assign _cur_hreflang = 'ja' -%}
+  {%- elsif _u == '/fr' or _u == '/fr/' -%}{%- assign _rel = '/' -%}{%- assign _cur_hreflang = 'fr' -%}
+  {%- elsif _u contains '/fr/' -%}{%- assign _rel = _u | remove_first: '/fr' -%}{%- assign _cur_hreflang = 'fr' -%}
+  {%- elsif _u == '/de' or _u == '/de/' -%}{%- assign _rel = '/' -%}{%- assign _cur_hreflang = 'de' -%}
+  {%- elsif _u contains '/de/' -%}{%- assign _rel = _u | remove_first: '/de' -%}{%- assign _cur_hreflang = 'de' -%}
+  {%- elsif _u == '/es' or _u == '/es/' -%}{%- assign _rel = '/' -%}{%- assign _cur_hreflang = 'es' -%}
+  {%- elsif _u contains '/es/' -%}{%- assign _rel = _u | remove_first: '/es' -%}{%- assign _cur_hreflang = 'es' -%}
+  {%- elsif _u == '/zh' or _u == '/zh/' -%}{%- assign _rel = '/' -%}{%- assign _cur_hreflang = 'zh-Hans' -%}
+  {%- elsif _u contains '/zh/' -%}{%- assign _rel = _u | remove_first: '/zh' -%}{%- assign _cur_hreflang = 'zh-Hans' -%}
+  {%- endif -%}
+  {%- assign _shared_pages = "|/|/feature.html|/pricing.html|/download.html|/changelog.html|/annotation/|/git/|/ai/|/support.html|/privacy.html|/terms.html|/start/|/syntax/|" -%}
+  {%- assign _probe = "|" | append: _rel | append: "|" -%}
+  {%- if _shared_pages contains _probe -%}
+  <link rel="alternate" hreflang="en" href="{{ site.url }}{{ _rel }}">
+  <link rel="alternate" hreflang="ko" href="{{ site.url }}/ko{{ _rel }}">
+  <link rel="alternate" hreflang="ja" href="{{ site.url }}/jp{{ _rel }}">
+  <link rel="alternate" hreflang="fr" href="{{ site.url }}/fr{{ _rel }}">
+  <link rel="alternate" hreflang="de" href="{{ site.url }}/de{{ _rel }}">
+  <link rel="alternate" hreflang="es" href="{{ site.url }}/es{{ _rel }}">
+  <link rel="alternate" hreflang="zh-Hans" href="{{ site.url }}/zh{{ _rel }}">
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ _rel }}">
+  {%- else -%}
+  <link rel="alternate" hreflang="{{ _cur_hreflang }}" href="{{ site.url }}{{ _u }}">
+  {%- endif -%}
 
   <link href="{{ '/assets/css/bootstrap.min.css' | relative_url }}" rel="stylesheet" />
   <link href="{{ '/assets/css/docs.css' | relative_url }}" rel="stylesheet" />
@@ -700,6 +722,10 @@
       });
     })();
   </script>
+  {%- assign _cf_token = site.data.stores.cloudflare_beacon_token | default: "" -%}
+  {%- if _cf_token != "" -%}
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ _cf_token }}"}'></script>
+  {%- endif -%}
 </body>
 
 </html>

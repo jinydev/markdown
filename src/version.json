@@ -6,6 +6,8 @@ permalink: /version.json
 {%- assign s = site.data.stores -%}
 {%- assign sd = s.standalone -%}
 {%- assign base = site.url -%}
+{%- assign dl_base = sd.download_base | default: "" -%}
+{%- if dl_base == "" -%}{%- assign dl_base = base -%}{%- endif -%}
 {
   "schemaVersion": {{ m.schema_version | default: 1 }},
   "updatedAt": {{ m.updated_at | jsonify }},
@@ -16,8 +18,8 @@ permalink: /version.json
         "build": {{ m.macos.standalone.build }},
         "releasedAt": {{ m.macos.standalone.released_at | jsonify }},
         "minOS": {{ m.macos.standalone.min_os | jsonify }},
-        "downloadArm64": {{ base | append: sd.mac_arm64_url | jsonify }},
-        "downloadX64": {{ base | append: sd.mac_x64_url | jsonify }},
+        "downloadArm64": {{ dl_base | append: sd.mac_arm64_url | jsonify }},
+        "downloadX64": {{ dl_base | append: sd.mac_x64_url | jsonify }},
         "downloadPage": {{ base | append: "/download.html" | jsonify }},
         "downloadPageKo": {{ base | append: "/ko/download.html" | jsonify }},
         "changelogUrl": {{ base | append: "/changelog.html" | jsonify }},
@@ -41,8 +43,8 @@ permalink: /version.json
         "build": {{ m.windows.standalone.build }},
         "releasedAt": {{ m.windows.standalone.released_at | jsonify }},
         "minOS": {{ m.windows.standalone.min_os | jsonify }},
-        "downloadX64": {{ base | append: sd.win_x64_url | jsonify }},
-        "downloadArm64": {{ base | append: sd.win_arm64_url | jsonify }},
+        "downloadX64": {{ dl_base | append: sd.win_x64_url | jsonify }},
+        "downloadArm64": {{ dl_base | append: sd.win_arm64_url | jsonify }},
         "downloadPage": {{ base | append: "/download.html" | jsonify }},
         "downloadPageKo": {{ base | append: "/ko/download.html" | jsonify }},
         "changelogUrl": {{ base | append: "/changelog.html" | jsonify }},

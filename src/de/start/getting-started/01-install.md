@@ -59,8 +59,8 @@ MarkSketch bietet Ihnen je nach Betriebssystem und bevorzugter Bezahlmethode zwe
 
 1. **Installationsdatei herunterladen & Installationsassistent starten**
    - Laden Sie oben den passenden Installer für Ihre PC-Architektur herunter und führen Sie ihn aus:
-     - Reguläre Intel-/AMD-64-Bit-Windows-PCs: [`MarkSketch_Setup_1.1.1_x64.exe`]({{ '/downloads/windows/MarkSketch_Setup_1.1.1_x64.exe' | relative_url }}) (`51.6 MB`)
-     - ARM64-Windows-PCs (Surface Pro 11 · Snapdragon X · Parallels): [`MarkSketch_Setup_1.1.1_ARM64.exe`]({{ '/downloads/windows/MarkSketch_Setup_1.1.1_ARM64.exe' | relative_url }}) (`47.4 MB`)
+     - Reguläre Intel-/AMD-64-Bit-Windows-PCs: [`MarkSketch_Setup_1.1.1_x64.exe`]({{ site.data.stores.standalone.download_base }}{{ site.data.stores.standalone.win_x64_url }}) (`51.6 MB`)
+     - ARM64-Windows-PCs (Surface Pro 11 · Snapdragon X · Parallels): [`MarkSketch_Setup_1.1.1_ARM64.exe`]({{ site.data.stores.standalone.download_base }}{{ site.data.stores.standalone.win_arm64_url }}) (`47.4 MB`)
    - Der Installationsassistent unterstützt **8 Sprachen**, installiert MarkSketch unter `JinyDev\MarkSketch` und registriert automatisch die Dateizuordnung für `.md`/`.markdown` sowie den Eintrag in der Systemsteuerung. Wenn Sie den Installer auf einem bereits eingerichteten PC erneut ausführen, können Sie zwischen **Aktualisieren/Reparieren** und **Deinstallieren** wählen.
    - *(Hinweis zu Windows SmartScreen)* Falls beim ersten Start der direkt heruntergeladenen `.exe`-Datei der Windows-Schutzhinweis erscheint, klicken Sie auf **`Weitere Informationen → Trotzdem ausführen`**.
 

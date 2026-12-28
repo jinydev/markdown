@@ -1,0 +1,18 @@
+# Cloudflare Pages Edge Cache & Security Headers for mark.jiny.app
+# Deployed automatically from docs/_headers
+
+# 1) App auto-update feed: keep TTL short (5 min) so new releases appear immediately
+/version.json
+  Cache-Control: public, max-age=300, must-revalidate
+  Access-Control-Allow-Origin: *
+
+# 2) Static web assets: long edge + browser cache for fast LCP under ad/YouTube spikes
+/assets/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+# 3) Global security headers
+/*
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()

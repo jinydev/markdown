@@ -59,8 +59,8 @@ MarkSketch 根据用户的使用环境与偏好的购买方式，提供 **1. 官
 
 1. **下载安装包并运行安装向导**
    - 在上方卡片中根据您的 PC 架构下载对应安装向导并运行：
-     - 常规 Intel / AMD 64 位 Windows PC：[`MarkSketch_Setup_1.1.1_x64.exe`]({{ '/downloads/windows/MarkSketch_Setup_1.1.1_x64.exe' | relative_url }})（`51.6 MB`）
-     - ARM64 Windows PC（Surface Pro 11 · Snapdragon X · Parallels）：[`MarkSketch_Setup_1.1.1_ARM64.exe`]({{ '/downloads/windows/MarkSketch_Setup_1.1.1_ARM64.exe' | relative_url }})（`47.4 MB`）
+     - 常规 Intel / AMD 64 位 Windows PC：[`MarkSketch_Setup_1.1.1_x64.exe`]({{ site.data.stores.standalone.download_base }}{{ site.data.stores.standalone.win_x64_url }})（`51.6 MB`）
+     - ARM64 Windows PC（Surface Pro 11 · Snapdragon X · Parallels）：[`MarkSketch_Setup_1.1.1_ARM64.exe`]({{ site.data.stores.standalone.download_base }}{{ site.data.stores.standalone.win_arm64_url }})（`47.4 MB`）
    - 安装向导支持 **8 种语言**，默认安装至 `JinyDev\MarkSketch` 目录，自动关联 `.md` / `.markdown` 文件并注册控制面板卸载项。在已安装本应用的 PC 上再次运行时，可选择 **更新/重新安装** 或 **卸载** 模式。
    - *（Windows SmartScreen 提示）* 首次运行直接分发的 `.exe` 安装包时，若出现 Windows 保护提示框，点击 **`更多信息 → 仍要运行`** 即可继续。
 

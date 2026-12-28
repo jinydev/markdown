@@ -59,8 +59,8 @@ MarkSketch はご利用の環境やお好みの購入方法に合わせて、**1
 
 1. **インストーラーのダウンロードと実行**
    - 上記の案内から、お使いの PC アーキテクチャに合ったインストーラーをダウンロードして実行します。
-     - 一般的な Intel / AMD 64ビット Windows PC：[`MarkSketch_Setup_1.1.1_x64.exe`]({{ '/downloads/windows/MarkSketch_Setup_1.1.1_x64.exe' | relative_url }})（`51.6 MB`）
-     - ARM64 Windows PC（Surface Pro 11・Snapdragon X・Parallels など）：[`MarkSketch_Setup_1.1.1_ARM64.exe`]({{ '/downloads/windows/MarkSketch_Setup_1.1.1_ARM64.exe' | relative_url }})（`47.4 MB`）
+     - 一般的な Intel / AMD 64ビット Windows PC：[`MarkSketch_Setup_1.1.1_x64.exe`]({{ site.data.stores.standalone.download_base }}{{ site.data.stores.standalone.win_x64_url }})（`51.6 MB`）
+     - ARM64 Windows PC（Surface Pro 11・Snapdragon X・Parallels など）：[`MarkSketch_Setup_1.1.1_ARM64.exe`]({{ site.data.stores.standalone.download_base }}{{ site.data.stores.standalone.win_arm64_url }})（`47.4 MB`）
    - インストールウィザードは **8言語** に対応しており、`JinyDev\MarkSketch` フォルダへインストールされ、`.md` / `.markdown` ファイルの関連付けとコントロールパネルからのアンインストールが自動登録されます。すでにインストール済みの PC で再実行すると、**アップデート／再インストール**または**アンインストール**を選択できます。
    - *(Windows SmartScreen について)* 直接配布版 `.exe` の初回実行時に Windows 保護画面が表示された場合は、**「詳細情報」→「実行」** をクリックして続行してください。
 

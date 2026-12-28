@@ -472,7 +472,8 @@
         </div>
         <div class="mq-dl-row-actions">
           <span class="mq-dl-size">{{ sd.win_x64_size }}</span>
-          <a href="{{ sd.win_x64_url | relative_url }}" download="{{ sd.win_x64_filename }}" class="mq-dl-btn mq-dl-btn-primary">
+          {%- assign dl_base = sd.download_base | default: "" -%}
+          <a href="{% if dl_base != '' %}{{ dl_base }}{{ sd.win_x64_url }}{% else %}{{ sd.win_x64_url | relative_url }}{% endif %}" download="{{ sd.win_x64_filename }}" data-track-dl="win_x64" class="mq-dl-btn mq-dl-btn-primary">
             ⬇️ {% if site_lang == "ko" %}다운로드{% else %}Download{% endif %}
           </a>
         </div>
@@ -502,7 +503,7 @@
         </div>
         <div class="mq-dl-row-actions">
           <span class="mq-dl-size">{{ sd.win_arm64_size }}</span>
-          <a href="{{ sd.win_arm64_url | relative_url }}" download="{{ sd.win_arm64_filename }}" class="mq-dl-btn mq-dl-btn-primary">
+          <a href="{% if dl_base != '' %}{{ dl_base }}{{ sd.win_arm64_url }}{% else %}{{ sd.win_arm64_url | relative_url }}{% endif %}" download="{{ sd.win_arm64_filename }}" data-track-dl="win_arm64" class="mq-dl-btn mq-dl-btn-primary">
             ⬇️ {% if site_lang == "ko" %}다운로드{% else %}Download{% endif %}
           </a>
         </div>
@@ -530,7 +531,7 @@
         <div class="mq-dl-row-actions">
           <span class="mq-dl-size">{{ sd.mac_arm64_size }}</span>
           {% if has_mac_arm64 %}
-            <a href="{{ sd.mac_arm64_url | relative_url }}" download="{{ sd.mac_arm64_filename }}" class="mq-dl-btn mq-dl-btn-primary">
+            <a href="{% if dl_base != '' %}{{ dl_base }}{{ sd.mac_arm64_url }}{% else %}{{ sd.mac_arm64_url | relative_url }}{% endif %}" download="{{ sd.mac_arm64_filename }}" data-track-dl="mac_arm64" class="mq-dl-btn mq-dl-btn-primary">
               ⬇️ {% if site_lang == "ko" %}다운로드{% else %}Download{% endif %}
             </a>
           {% else %}
@@ -563,7 +564,7 @@
         <div class="mq-dl-row-actions">
           <span class="mq-dl-size">{{ sd.mac_x64_size }}</span>
           {% if has_mac_x64 %}
-            <a href="{{ sd.mac_x64_url | relative_url }}" download="{{ sd.mac_x64_filename }}" class="mq-dl-btn mq-dl-btn-primary">
+            <a href="{% if dl_base != '' %}{{ dl_base }}{{ sd.mac_x64_url }}{% else %}{{ sd.mac_x64_url | relative_url }}{% endif %}" download="{{ sd.mac_x64_filename }}" data-track-dl="mac_x64" class="mq-dl-btn mq-dl-btn-primary">
               ⬇️ {% if site_lang == "ko" %}다운로드{% else %}Download{% endif %}
             </a>
           {% else %}
