@@ -770,22 +770,190 @@
     margin-top: 0.25rem;
     margin-bottom: 1.15rem;
   }
-  .bd-content > h2 {
-    font-size: 1.32rem;
-    font-weight: 750;
+  .bd-content > h2,
+  .bd-content section.ms-doc-section > h2,
+  .bd-content section.ms-doc-major > h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
     color: #0f172a;
     margin-top: 2.35rem;
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.45rem;
-    border-bottom: 1px solid #eef2f6;
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
     letter-spacing: -0.015em;
   }
-  .bd-content > h3 {
+  .bd-content > h3,
+  .bd-content article.ms-doc-article > h3,
+  .bd-content section.ms-doc-topic > h3 {
     font-size: 1.08rem;
     font-weight: 700;
-    color: #1e293b;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 0.95rem;
+  }
+  .bd-content > h3 {
     margin-top: 1.65rem;
     margin-bottom: 0.6rem;
+  }
+  /* Semantic editorial hierarchy:
+     - <section class="ms-doc-section"> (##): Title -> Wide Visual Image -> Overview Explanation -> nested <article>s
+     - <article class="ms-doc-article"> (###): Title -> Left Thumbnail + generous 2rem gap + Right Lead & Bullets
+       (Mobile <768px: Title -> Thumbnail -> Lead -> Bullets vertically) */
+  .ms-doc-section {
+    padding: 0.6rem 0 1.4rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+  .ms-doc-section > h2 {
+    margin-top: 1.35rem !important;
+  }
+  .ms-doc-section-media {
+    margin: 0.95rem 0 1rem;
+  }
+  .ms-doc-section-media img {
+    width: 100%;
+    aspect-ratio: 16 / 8.5;
+    max-height: 300px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-section-intro {
+    margin-bottom: 1.35rem;
+  }
+  .ms-doc-section-intro p {
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-section-intro p:first-child {
+    font-weight: 500;
+    color: #1e293b;
+  }
+  .ms-doc-section-intro p:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article,
+  .ms-doc-topic {
+    padding: 1.45rem 0 1.55rem;
+    border-top: 1px solid #eef2f6;
+  }
+  .ms-doc-article:last-child {
+    padding-bottom: 0.45rem;
+  }
+  .ms-doc-article-grid,
+  .ms-doc-topic-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .ms-doc-article-media,
+  .ms-doc-topic-media {
+    width: 215px;
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .ms-doc-article-media img,
+  .ms-doc-topic-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-article-body,
+  .ms-doc-topic-body {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .ms-doc-article-lead,
+  .ms-doc-article-body > p:first-child,
+  .ms-doc-topic-lead {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1.65;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+  }
+  .ms-doc-article-body ul,
+  .ms-doc-article-body ol,
+  .ms-doc-topic-body ul,
+  .ms-doc-topic-body ol {
+    margin-bottom: 0;
+    padding-left: 1.2rem;
+  }
+  .ms-doc-article-body li,
+  .ms-doc-topic-body li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-body li:last-child,
+  .ms-doc-topic-body li:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article-body > p:not(.ms-doc-article-lead) {
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide {
+    margin-top: 0.95rem;
+  }
+  .ms-doc-article-wide ul,
+  .ms-doc-article-wide ol {
+    margin-bottom: 0.5rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-article-wide li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-wide p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide > :last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-section-intro ul,
+  .ms-doc-section-intro ol {
+    margin-bottom: 0.65rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-section-intro li {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-section-intro > :last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 767.98px) {
+    .ms-doc-section-media img {
+      aspect-ratio: 16 / 9.5;
+      max-height: 220px;
+    }
+    .ms-doc-article-grid,
+    .ms-doc-topic-grid {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .ms-doc-article-media,
+    .ms-doc-topic-media {
+      width: 100%;
+    }
   }
   .bd-content > p,
   .bd-content > ul li,
@@ -829,16 +997,96 @@
     margin: 2rem 0;
     opacity: 1;
   }
-  .bd-content pre {
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
+  .bd-content div.highlighter-rouge {
+    margin: 1.15rem 0;
   }
+  .bd-content div.highlight,
+  .bd-content .highlight {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0;
+    border-radius: 0;
+  }
+  .bd-content pre,
+  .bd-content .highlight pre {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    padding: 1.05rem 1.25rem !important;
+    margin: 0 !important;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.68;
+  }
+  .bd-content pre code,
+  .bd-content .highlight pre code {
+    background: transparent !important;
+    color: #f1f5f9 !important;
+    padding: 0 !important;
+    font-size: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  /* High-contrast Dark Studio Rouge Syntax Palette (WCAG AAA on #0f172a) */
+  .bd-content .highlight .p,
+  .bd-content .highlight .pi { color: #38bdf8 !important; font-weight: 600; }
+  .bd-content .highlight .gh,
+  .bd-content .highlight .gu { color: #93c5fd !important; font-weight: 700; }
+  .bd-content .highlight .gs { color: #ffffff !important; font-weight: 700; }
+  .bd-content .highlight .ge,
+  .bd-content .highlight .ges { color: #e2e8f0 !important; font-style: italic; }
+  .bd-content .highlight .gt { color: #a5b4fc !important; }
+  .bd-content .highlight .sb,
+  .bd-content .highlight .s,
+  .bd-content .highlight .s1,
+  .bd-content .highlight .s2,
+  .bd-content .highlight .sc,
+  .bd-content .highlight .sh,
+  .bd-content .highlight .si,
+  .bd-content .highlight .sr,
+  .bd-content .highlight .ss,
+  .bd-content .highlight .sx { color: #86efac !important; }
+  .bd-content .highlight .nv,
+  .bd-content .highlight .na,
+  .bd-content .highlight .nl { color: #fcd34d !important; }
+  .bd-content .highlight .se { color: #f9a8d4 !important; font-weight: 600; }
+  .bd-content .highlight .nt,
+  .bd-content .highlight .k,
+  .bd-content .highlight .kc,
+  .bd-content .highlight .kd,
+  .bd-content .highlight .kn,
+  .bd-content .highlight .kp,
+  .bd-content .highlight .kr,
+  .bd-content .highlight .kt,
+  .bd-content .highlight .o { color: #c4b5fd !important; }
+  .bd-content .highlight .m,
+  .bd-content .highlight .mi,
+  .bd-content .highlight .mf,
+  .bd-content .highlight .mh,
+  .bd-content .highlight .mo,
+  .bd-content .highlight .nb,
+  .bd-content .highlight .nc,
+  .bd-content .highlight .nf,
+  .bd-content .highlight .nn,
+  .bd-content .highlight .no { color: #7dd3fc !important; }
+  .bd-content .highlight .c,
+  .bd-content .highlight .c1,
+  .bd-content .highlight .cm,
+  .bd-content .highlight .cp,
+  .bd-content .highlight .cs,
+  .bd-content .highlight .go,
+  .bd-content .highlight .gp { color: #94a3b8 !important; }
+  .bd-content .highlight .gd,
+  .bd-content .highlight .err,
+  .bd-content .highlight .gr { color: #fca5a5 !important; }
+  .bd-content .highlight .gi { color: #86efac !important; }
   .bd-content code:not(pre code) {
     background: #f1f5f9;
-    color: #1e293b;
-    padding: 0.12rem 0.38rem;
+    color: #0f172a;
+    padding: 0.14rem 0.42rem;
     border-radius: 5px;
     font-size: 0.86em;
+    border: 1px solid #e2e8f0;
   }
 </style>
 
@@ -1448,48 +1696,60 @@
 
 <p>MarkSketch 根据用户的使用环境与偏好的购买方式，提供 <strong>1. 官方应用商店版</strong> 与 <strong>2. 独立安装包直购版（Standalone · Polar 一次性买断）</strong> 两种安装途径。<strong>两种方式的应用功能 100% 完全一致</strong>，仅在授权验证与更新机制上有所不同。</p>
 
-<h2 id="两种安装与购买方式对比">两种安装与购买方式对比</h2>
+<section class="ms-doc-section">
+  <h2 id="section">两种安装与购买方式对比</h2>
 
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">项目</th>
-      <th style="text-align: left">方式 1 · 官方应用商店版</th>
-      <th style="text-align: left">方式 2 · 独立安装包直购版（Windows Standalone）</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left"><strong>分发渠道</strong></td>
-      <td style="text-align: left"><strong>Apple App Store · Microsoft Store · Google Play</strong></td>
-      <td style="text-align: left">官方网站（<code class="language-plaintext highlighter-rouge">mark.jiny.app</code>）直接下载 <strong>macOS <code class="language-plaintext highlighter-rouge">.dmg</code> · Windows <code class="language-plaintext highlighter-rouge">.exe</code></strong></td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>功能差异</strong></td>
-      <td style="text-align: left"><strong>100% 完全一致</strong>（编辑、扩展边距批注、黑板、16:9 演示、MP4 录课、语音听写、Git、AI）</td>
-      <td style="text-align: left"><strong>100% 完全一致</strong></td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>付款与授权</strong></td>
-      <td style="text-align: left">商店应用内购买（<strong>订阅制 Basic / Pro / Premium</strong> + 永久会员可选）</td>
-      <td style="text-align: left"><strong>无订阅 · 仅提供一次性买断永久版（$79.99，Polar.sh MoR）</strong> → 序列号激活<em>（含离线密钥 <code class="language-plaintext highlighter-rouge">MSK1-...</code>）</em></td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>自动更新</strong></td>
-      <td style="text-align: left">由各官方应用商店后台自动更新</td>
-      <td style="text-align: left">运行新版安装向导时自动检测现有安装（可选更新或卸载）</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>适用人群</strong></td>
-      <td style="text-align: left">偏好自动更新与商店统一账号管理的用户</td>
-      <td style="text-align: left">希望无订阅一次买断，或处于应用商店访问受限环境的 Windows PC 与机构</td>
-    </tr>
-  </tbody>
-</table>
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/download/download_hero_desktop.jpg" alt="两种安装与购买方式对比" loading="lazy" />
+</figure>
 
-<h3 id="方式-1--官方应用商店审核上架后可直接跳转至各商店页面">方式 1 · 官方应用商店（审核上架后可直接跳转至各商店页面）</h3>
+  <div class="ms-doc-section-intro">
 
-<style>
+    <table>
+      <thead>
+        <tr>
+          <th style="text-align: left">项目</th>
+          <th style="text-align: left">方式 1 · 官方应用商店版</th>
+          <th style="text-align: left">方式 2 · 独立安装包直购版（Windows Standalone）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="text-align: left"><strong>分发渠道</strong></td>
+          <td style="text-align: left"><strong>Apple App Store · Microsoft Store · Google Play</strong></td>
+          <td style="text-align: left">官方网站（<code class="language-plaintext highlighter-rouge">mark.jiny.app</code>）直接下载 <strong>macOS <code class="language-plaintext highlighter-rouge">.dmg</code> · Windows <code class="language-plaintext highlighter-rouge">.exe</code></strong></td>
+        </tr>
+        <tr>
+          <td style="text-align: left"><strong>功能差异</strong></td>
+          <td style="text-align: left"><strong>100% 完全一致</strong>（编辑、扩展边距批注、黑板、16:9 演示、MP4 录课、语音听写、Git、AI）</td>
+          <td style="text-align: left"><strong>100% 完全一致</strong></td>
+        </tr>
+        <tr>
+          <td style="text-align: left"><strong>付款与授权</strong></td>
+          <td style="text-align: left">商店应用内购买（<strong>订阅制 Basic / Pro / Premium</strong> + 永久会员可选）</td>
+          <td style="text-align: left"><strong>无订阅 · 仅提供一次性买断永久版（$79.99，Polar.sh MoR）</strong> → 序列号激活<em>（含离线密钥 <code class="language-plaintext highlighter-rouge">MSK1-...</code>）</em></td>
+        </tr>
+        <tr>
+          <td style="text-align: left"><strong>自动更新</strong></td>
+          <td style="text-align: left">由各官方应用商店后台自动更新</td>
+          <td style="text-align: left">运行新版安装向导时自动检测现有安装（可选更新或卸载）</td>
+        </tr>
+        <tr>
+          <td style="text-align: left"><strong>适用人群</strong></td>
+          <td style="text-align: left">偏好自动更新与商店统一账号管理的用户</td>
+          <td style="text-align: left">希望无订阅一次买断，或处于应用商店访问受限环境的 Windows PC 与机构</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+  <article class="ms-doc-article">
+    <h3 id="section-1">方式 1 · 官方应用商店（审核上架后可直接跳转至各商店页面）</h3>
+
+    <div class="ms-doc-article-wide">
+
+      <style>
 .mq-store-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1614,7 +1874,7 @@
 }
 </style>
 
-<div class="mq-store-grid my-3">
+      <div class="mq-store-grid my-3">
   <!-- Windows Microsoft Store (LIVE) -->
   <a href="https://apps.microsoft.com/detail/9NLJ1FL3M3QT" target="_blank" rel="noopener" class="mq-store-badge mq-store-badge-live" aria-label="Microsoft Store">
     <span class="mq-store-icon" aria-hidden="true">
@@ -1682,9 +1942,15 @@
   </a>
 </div>
 
-<h3 id="方式-2--直接下载与-polar-一次性永久授权购买windows-standalone"><a id="install-direct"></a>方式 2 · 直接下载与 Polar 一次性永久授权购买（Windows Standalone）</h3>
+    </div>
+  </article>
 
-<style>
+  <article class="ms-doc-article">
+    <h3 id="polar-windows-standalone"><a id="install-direct"></a>方式 2 · 直接下载与 Polar 一次性永久授权购买（Windows Standalone）</h3>
+
+    <div class="ms-doc-article-wide">
+
+      <style>
 .mq-direct-box {
   background: #ffffff;
   border: 1px solid #dbe4f0;
@@ -1796,7 +2062,7 @@
 }
 </style>
 
-<div id="direct-purchase" class="mq-direct-box" style="scroll-margin-top: 84px;">
+      <div id="direct-purchase" class="mq-direct-box" style="scroll-margin-top: 84px;">
   <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
     <div style="max-width: 680px;">
       <span class="mq-pill-tag mb-2" style="background: #eef2ff; color: #3730a3;">
@@ -1962,46 +2228,60 @@
   </div>
 </div>
 
-<hr />
+    </div>
+  </article>
 
-<h3 id="windows-独立安装包直购与-polar-序列号激活指南">Windows 独立安装包直购与 Polar 序列号激活指南</h3>
+  <article class="ms-doc-article">
+    <h3 id="windows--polar-">Windows 独立安装包直购与 Polar 序列号激活指南</h3>
 
-<ol>
-  <li><strong>下载安装包并运行安装向导</strong>
-    <ul>
-      <li>在上方卡片中根据您的 PC 架构下载对应安装向导并运行：
-        <ul>
-          <li>常规 Intel / AMD 64 位 Windows PC：<a href="/downloads/windows/MarkSketch_Setup_1.1.1_x64.exe"><code class="language-plaintext highlighter-rouge">MarkSketch_Setup_1.1.1_x64.exe</code></a>（<code class="language-plaintext highlighter-rouge">51.6 MB</code>）</li>
-          <li>ARM64 Windows PC（Surface Pro 11 · Snapdragon X · Parallels）：<a href="/downloads/windows/MarkSketch_Setup_1.1.1_ARM64.exe"><code class="language-plaintext highlighter-rouge">MarkSketch_Setup_1.1.1_ARM64.exe</code></a>（<code class="language-plaintext highlighter-rouge">47.4 MB</code>）</li>
-        </ul>
-      </li>
-      <li>安装向导支持 <strong>8 种语言</strong>，默认安装至 <code class="language-plaintext highlighter-rouge">JinyDev\MarkSketch</code> 目录，自动关联 <code class="language-plaintext highlighter-rouge">.md</code> / <code class="language-plaintext highlighter-rouge">.markdown</code> 文件并注册控制面板卸载项。在已安装本应用的 PC 上再次运行时，可选择 <strong>更新/重新安装</strong> 或 <strong>卸载</strong> 模式。</li>
-      <li><em>（Windows SmartScreen 提示）</em> 首次运行直接分发的 <code class="language-plaintext highlighter-rouge">.exe</code> 安装包时，若出现 Windows 保护提示框，点击 <strong><code class="language-plaintext highlighter-rouge">更多信息 → 仍要运行</code></strong> 即可继续。</li>
-    </ul>
-  </li>
-  <li><strong>开启 30 天全功能免费试用</strong>
-    <ul>
-      <li>安装完成后无需绑定银行卡，即可自由体验全部 Premium 功能长达 30 天。</li>
-    </ul>
-  </li>
-  <li><strong>在 Polar.sh（MoR）购买一次性永久授权</strong>
-    <ul>
-      <li>点击上方的 <strong><code class="language-plaintext highlighter-rouge">在 Polar 购买永久授权</code></strong> 按钮（或应用内的 <strong><code class="language-plaintext highlighter-rouge">通过 Polar 购买</code></strong> 按钮），前往 <strong>Polar.sh</strong> 结账页面。</li>
-      <li>Polar 作为官方 <strong>Merchant of Record（MoR）</strong> 安全处理国际银行卡支付与税务（VAT/GST）发票；付款完成后，<strong>专属序列号将立即自动发送至您的邮箱</strong>。</li>
-    </ul>
-  </li>
-  <li><strong>在应用中激活序列号与跨 PC 迁移（解绑）</strong>
-    <ul>
-      <li>点击 MarkSketch 右上角的试用徽章（或 <strong><code class="language-plaintext highlighter-rouge">设置 → 输入序列号 / 购买</code></strong>），粘贴 <strong>从 Polar 收到的序列号</strong> 并点击 <strong><code class="language-plaintext highlighter-rouge">[激活序列号]</code></strong>，即可永久解锁全部 Premium 功能。</li>
-      <li><em>（内测用户 / 亲友 / 机构发放）</em> 开发者签发的离线签名密钥（<code class="language-plaintext highlighter-rouge">MSK1-...</code>）同样可在该输入框中离线即时验证。</li>
-      <li>更换新电脑时，只需前往 <strong><code class="language-plaintext highlighter-rouge">设置 → 授权信息 / 解绑 → 在此 PC 上解绑授权</code></strong>（或通过 <strong>Polar 客户门户</strong>）解除旧设备激活，再于新 PC 上重新输入即可。</li>
-    </ul>
-  </li>
-</ol>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/pricing_polar_license.jpg" alt="Windows 独立安装包直购与 Polar 序列号激活指南" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<hr />
+        <ol>
+          <li><strong>下载安装包并运行安装向导</strong>
+            <ul>
+              <li>在上方卡片中根据您的 PC 架构下载对应安装向导并运行：
+                <ul>
+                  <li>常规 Intel / AMD 64 位 Windows PC：<a href="/downloads/windows/MarkSketch_Setup_1.1.1_x64.exe"><code class="language-plaintext highlighter-rouge">MarkSketch_Setup_1.1.1_x64.exe</code></a>（<code class="language-plaintext highlighter-rouge">51.6 MB</code>）</li>
+                  <li>ARM64 Windows PC（Surface Pro 11 · Snapdragon X · Parallels）：<a href="/downloads/windows/MarkSketch_Setup_1.1.1_ARM64.exe"><code class="language-plaintext highlighter-rouge">MarkSketch_Setup_1.1.1_ARM64.exe</code></a>（<code class="language-plaintext highlighter-rouge">47.4 MB</code>）</li>
+                </ul>
+              </li>
+              <li>安装向导支持 <strong>8 种语言</strong>，默认安装至 <code class="language-plaintext highlighter-rouge">JinyDev\MarkSketch</code> 目录，自动关联 <code class="language-plaintext highlighter-rouge">.md</code> / <code class="language-plaintext highlighter-rouge">.markdown</code> 文件并注册控制面板卸载项。在已安装本应用的 PC 上再次运行时，可选择 <strong>更新/重新安装</strong> 或 <strong>卸载</strong> 模式。</li>
+              <li><em>（Windows SmartScreen 提示）</em> 首次运行直接分发的 <code class="language-plaintext highlighter-rouge">.exe</code> 安装包时，若出现 Windows 保护提示框，点击 <strong><code class="language-plaintext highlighter-rouge">更多信息 → 仍要运行</code></strong> 即可继续。</li>
+            </ul>
+          </li>
+        </ol>
 
-<figure class="ms-doc-figure my-4 pb-3" style="border-bottom: 1px solid #eef2f6;">
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ol start="2">
+        <li><strong>开启 30 天全功能免费试用</strong>
+          <ul>
+            <li>安装完成后无需绑定银行卡，即可自由体验全部 Premium 功能长达 30 天。</li>
+          </ul>
+        </li>
+        <li><strong>在 Polar.sh（MoR）购买一次性永久授权</strong>
+          <ul>
+            <li>点击上方的 <strong><code class="language-plaintext highlighter-rouge">在 Polar 购买永久授权</code></strong> 按钮（或应用内的 <strong><code class="language-plaintext highlighter-rouge">通过 Polar 购买</code></strong> 按钮），前往 <strong>Polar.sh</strong> 结账页面。</li>
+            <li>Polar 作为官方 <strong>Merchant of Record（MoR）</strong> 安全处理国际银行卡支付与税务（VAT/GST）发票；付款完成后，<strong>专属序列号将立即自动发送至您的邮箱</strong>。</li>
+          </ul>
+        </li>
+        <li><strong>在应用中激活序列号与跨 PC 迁移（解绑）</strong>
+          <ul>
+            <li>点击 MarkSketch 右上角的试用徽章（或 <strong><code class="language-plaintext highlighter-rouge">设置 → 输入序列号 / 购买</code></strong>），粘贴 <strong>从 Polar 收到的序列号</strong> 并点击 <strong><code class="language-plaintext highlighter-rouge">[激活序列号]</code></strong>，即可永久解锁全部 Premium 功能。</li>
+            <li><em>（内测用户 / 亲友 / 机构发放）</em> 开发者签发的离线签名密钥（<code class="language-plaintext highlighter-rouge">MSK1-...</code>）同样可在该输入框中离线即时验证。</li>
+            <li>更换新电脑时，只需前往 <strong><code class="language-plaintext highlighter-rouge">设置 → 授权信息 / 解绑 → 在此 PC 上解绑授权</code></strong>（或通过 <strong>Polar 客户门户</strong>）解除旧设备激活，再于新 PC 上重新输入即可。</li>
+          </ul>
+        </li>
+      </ol>
+
+      <figure class="ms-doc-figure my-4 pb-3" style="border-bottom: 1px solid #eef2f6;">
   <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-2">
     <div>
       <div class="text-uppercase fw-bold" style="color: #4f46e5; font-size: 0.7rem; letter-spacing: 0.06em;">真实软件界面 · 六大工作区与资源管理器</div>
@@ -2042,188 +2322,397 @@
   
 </figure>
 
-<h2 id="1-各平台系统要求">1. 各平台系统要求</h2>
+    </div>
+  </article>
+</section>
 
-<h3 id="macos">macOS</h3>
-<ul>
-  <li><strong>支持系统</strong>：macOS 14.0（Sonoma）及以上（Apple Silicon · Intel）</li>
-  <li><strong>核心特性</strong>：macOS 纯原生应用 · 内置 Git 版本控制 · Finder Quick Look · 支持 8 种语言</li>
-  <li><strong>分发渠道</strong>：<strong>Apple App Store</strong>（与 iPad · iPhone 统一订阅）及 DMG 直接分发版</li>
-</ul>
+<section class="ms-doc-section">
+  <h2 id="section-2">1. 各平台系统要求</h2>
 
-<h3 id="windows">Windows</h3>
-<ul>
-  <li><strong>支持系统</strong>：Windows 10（19041+）/ Windows 11（<code class="language-plaintext highlighter-rouge">x64</code> · <code class="language-plaintext highlighter-rouge">ARM64</code> 原生）</li>
-  <li><strong>原生技术栈</strong>：WinUI 3 + Windows App SDK 1.6 + 系统内置 Edge WebView2（Mica 材质界面）</li>
-  <li><strong>分发渠道</strong>：<strong>Microsoft Store</strong> 官方 MSIX 安装包 + <strong>独立安装包（Standalone <code class="language-plaintext highlighter-rouge">.exe</code>）直接下载与 Polar 一次性买断</strong></li>
-</ul>
-
-<h3 id="ipad--iphone">iPad · iPhone</h3>
-<ul>
-  <li><strong>支持系统</strong>：iPadOS 17.0 及以上 · iOS 17.0 及以上（通用应用）</li>
-  <li><strong>核心特性</strong>：iPadOS · iOS 纯原生应用 · Apple Pencil 防误触 · 内置 Git · 支持 8 种语言</li>
-  <li><strong>分发渠道</strong>：<strong>Apple App Store</strong>（与 Mac 共享一次订阅）</li>
-</ul>
-
-<h3 id="android">Android</h3>
-<ul>
-  <li><strong>支持系统</strong>：Android 8.0（API 26）及以上 — 直板手机 · 折叠屏 · 14 英寸平板</li>
-  <li><strong>原生技术栈</strong>：100% 纯 Java 17 + AndroidX + Material 3 + WebView</li>
-  <li><strong>分发渠道</strong>：<strong>Google Play</strong>（全形态设备统一适配）</li>
-</ul>
-
-<blockquote>
-  <p><strong>安装即享 30 天 Premium 全功能免费试用</strong>：在任意商店安装后，无需绑定支付方式即可畅享 30 天全部功能。试用期结束后，现有本地 <code class="language-plaintext highlighter-rouge">.md</code> 文档的只读查阅及 4 种基础导出（PDF · HTML · GitHub <code class="language-plaintext highlighter-rouge">.md</code> · 合并 <code class="language-plaintext highlighter-rouge">.md</code>）仍永久免费。</p>
-</blockquote>
-
-<hr />
-
-<h2 id="2-各平台详细下载与安装步骤">2. 各平台详细下载与安装步骤</h2>
-
-<figure class="my-4">
-  <img src="/assets/img/features/platform_02_windows.jpg" alt="在 Windows（Microsoft Store · .exe）与 macOS（App Store · Apple 公证 .dmg）一键安装，立即畅享 30 天全功能试用。" loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
-  
-  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
-    在 Windows（Microsoft Store · .exe）与 macOS（App Store · Apple 公证 .dmg）一键安装，立即畅享 30 天全功能试用。
-  </figcaption>
-  
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/start-ecosystem.jpg" alt="1. 各平台系统要求" loading="lazy" />
 </figure>
 
-<h3 id="1-apple-app-store--macos--ipad--iphone"><a id="install-apple"></a>1. Apple App Store — macOS · iPad · iPhone</h3>
+  <article class="ms-doc-article">
+    <h3 id="macos">macOS</h3>
 
-<p>在 <strong>Mac App Store</strong> 与 <strong>iOS/iPadOS App Store</strong> 中以统一应用形式提供。</p>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_01_mac.jpg" alt="macOS" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<h4 id="macos-安装步骤">macOS 安装步骤</h4>
-<ol>
-  <li>在 Mac 上打开 <strong>App Store</strong> 并搜索 <strong><code class="language-plaintext highlighter-rouge">MarkSketch</code></strong>。</li>
-  <li>点击 <strong><code class="language-plaintext highlighter-rouge">获取（安装）</code></strong>，通过 Apple 签名验证后将自动安装至 <code class="language-plaintext highlighter-rouge">应用程序（Applications）</code> 文件夹。</li>
-  <li>首次启动后，在左侧资源管理器中点击 <strong><code class="language-plaintext highlighter-rouge">添加文件夹到工作区</code>（<code class="language-plaintext highlighter-rouge">⇧⌘O</code>）</strong>，即可直接接入现有的本地 Markdown 目录或 <strong>iCloud Drive</strong> 文件夹。</li>
-  <li><em>（使用直接分发版时）</em> Apple Silicon Mac 下载 <code class="language-plaintext highlighter-rouge">MarkSketch-1.1.1-Standalone-arm64.dmg</code>，Intel Mac 下载 <code class="language-plaintext highlighter-rouge">MarkSketch-1.1.1-Standalone-x86_64.dmg</code>（均通过 Apple 官方公证），双击打开后将 <code class="language-plaintext highlighter-rouge">MarkSketch.app</code> 拖入 <code class="language-plaintext highlighter-rouge">Applications</code> 文件夹即可完成安装。</li>
-</ol>
+        <ul>
+          <li><strong>支持系统</strong>：macOS 14.0（Sonoma）及以上（Apple Silicon · Intel）</li>
+          <li><strong>核心特性</strong>：macOS 纯原生应用 · 内置 Git 版本控制 · Finder Quick Look · 支持 8 种语言</li>
+          <li><strong>分发渠道</strong>：<strong>Apple App Store</strong>（与 iPad · iPhone 统一订阅）及 DMG 直接分发版</li>
+        </ul>
 
-<h4 id="ipad--iphone-安装步骤">iPad · iPhone 安装步骤</h4>
-<ol>
-  <li>在 iPad 或 iPhone 的 <strong>App Store</strong> 中搜索 <strong><code class="language-plaintext highlighter-rouge">MarkSketch</code></strong> 并轻点 <strong><code class="language-plaintext highlighter-rouge">获取</code></strong>。</li>
-  <li>安装后打开应用，默认文档库与欢迎指南会立即就绪，您可在 <strong>应用内置文档库、设备本地外部文件夹、iCloud Drive</strong> 三种存储空间中自由切换。</li>
-  <li>若已在 Mac 上购买年度统一订阅，只需前往 <strong><code class="language-plaintext highlighter-rouge">设置 → 恢复之前购买</code></strong> 一键同步，即可在 iPad 与 iPhone 上免费解锁相同权限。</li>
-</ol>
+      </div>
+</div>
+  </article>
 
-<hr />
+  <article class="ms-doc-article">
+    <h3 id="windows">Windows</h3>
 
-<h3 id="2-microsoft-store--windows-10--11x64--arm64"><a id="install-windows"></a>2. Microsoft Store — Windows 10 / 11（<code class="language-plaintext highlighter-rouge">x64</code> · <code class="language-plaintext highlighter-rouge">ARM64</code>）</h3>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_02_windows.jpg" alt="Windows" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<p>Windows 商店版通过微软官方 <strong>MSIX 安装包</strong> 分发，无需手动安装额外运行时，即可干净地完成安装、更新与卸载。</p>
+        <ul>
+          <li><strong>支持系统</strong>：Windows 10（19041+）/ Windows 11（<code class="language-plaintext highlighter-rouge">x64</code> · <code class="language-plaintext highlighter-rouge">ARM64</code> 原生）</li>
+          <li><strong>原生技术栈</strong>：WinUI 3 + Windows App SDK 1.6 + 系统内置 Edge WebView2（Mica 材质界面）</li>
+          <li><strong>分发渠道</strong>：<strong>Microsoft Store</strong> 官方 MSIX 安装包 + <strong>独立安装包（Standalone <code class="language-plaintext highlighter-rouge">.exe</code>）直接下载与 Polar 一次性买断</strong></li>
+        </ul>
 
-<ol>
-  <li>在 Windows 开始菜单打开 <strong>Microsoft Store</strong> 并搜索 <strong><code class="language-plaintext highlighter-rouge">MarkSketch</code></strong>。</li>
-  <li>点击 <strong><code class="language-plaintext highlighter-rouge">下载 / 安装</code></strong>，系统将自动安装匹配当前 PC 架构（<code class="language-plaintext highlighter-rouge">x64</code> Intel/AMD 或 <code class="language-plaintext highlighter-rouge">ARM64</code> Snapdragon X）的原生安装包。</li>
-  <li>安装完成后将自动配置以下集成项：
-    <ul>
-      <li><strong>Windows 资源管理器文件关联</strong>：双击 <code class="language-plaintext highlighter-rouge">.md</code>、<code class="language-plaintext highlighter-rouge">.markdown</code>、<code class="language-plaintext highlighter-rouge">.mkd</code> 文件即可直接用 MarkSketch 打开。</li>
-      <li><strong>默认文档库与 OneDrive 自动检测</strong>：自动初始化 <code class="language-plaintext highlighter-rouge">文档（Documents）\MarkSketch</code> 默认工作区；若存在 <code class="language-plaintext highlighter-rouge">%OneDrive%\MarkSketch</code> 目录，将自动注册至工作区。</li>
-      <li><strong>调用系统内置 Edge WebView2</strong>：充分利用 Windows 11 原生内置的 Edge WebView2 与 Mica 视觉材质，启动轻快、渲染清晰。</li>
-    </ul>
-  </li>
-</ol>
+      </div>
+</div>
+  </article>
 
-<hr />
+  <article class="ms-doc-article">
+    <h3 id="ipad--iphone">iPad · iPhone</h3>
 
-<h3 id="3-google-play--android-手机--折叠屏--14-英寸平板"><a id="install-android"></a>3. Google Play — Android 手机 · 折叠屏 · 14 英寸平板</h3>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_03_ios.jpg" alt="iPad · iPhone" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<p>Android 版不依赖 Kotlin 或 Flutter，采用 <strong>100% 纯 Java 17 原生架构</strong> 打造，从早期手机（Android 8.0 / Galaxy Note 8 级别）到最新折叠屏（Galaxy Z Fold）与 14 英寸大屏平板均可流畅安装运行。</p>
+        <ul>
+          <li><strong>支持系统</strong>：iPadOS 17.0 及以上 · iOS 17.0 及以上（通用应用）</li>
+          <li><strong>核心特性</strong>：iPadOS · iOS 纯原生应用 · Apple Pencil 防误触 · 内置 Git · 支持 8 种语言</li>
+          <li><strong>分发渠道</strong>：<strong>Apple App Store</strong>（与 Mac 共享一次订阅）</li>
+        </ul>
 
-<ol>
-  <li>在手机或平板上打开 <strong>Google Play 商店</strong> 并搜索 <strong><code class="language-plaintext highlighter-rouge">MarkSketch</code></strong>。</li>
-  <li>轻点 <strong><code class="language-plaintext highlighter-rouge">安装</code></strong>，下载后启动应用，界面会根据屏幕尺寸自动匹配最佳布局：
-    <ul>
-      <li><strong>直板手机</strong>：单手友好的单栏资源管理器 + 顶部图标工具栏 + 左滑快速新建文档</li>
-      <li><strong>折叠屏手机</strong>：折叠态（单栏）与展开态（双栏资源管理器 + 分屏编辑）无损自动切换</li>
-      <li><strong>14 英寸平板 / Samsung DeX</strong>：桌面级双栏资源管理器 + 分屏编辑 + 外接键盘快捷键</li>
-    </ul>
-  </li>
-  <li>通过资源管理器底部操作项调用 Android 官方文件选择器（SAF），即可挂载 <strong>设备本地文件夹</strong> 或 <strong>Google Drive · OneDrive</strong> 目录/文件，直接管理云端的 <code class="language-plaintext highlighter-rouge">.md</code> 与 <code class="language-plaintext highlighter-rouge">.mkink</code> 批注文件。</li>
-</ol>
+      </div>
+</div>
+  </article>
 
-<hr />
+  <article class="ms-doc-article">
+    <h3 id="android">Android</h3>
 
-<h2 id="3-桌面端界面布局macos--windows-通用-6-大区域">3. 桌面端界面布局（macOS · Windows 通用 6 大区域）</h2>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_04_android.jpg" alt="Android" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<p><img src="/assets/img/screenshots/zh/main-preview.png" alt="MarkSketch 桌面端 6 大界面区域" /></p>
+        <ul>
+          <li><strong>支持系统</strong>：Android 8.0（API 26）及以上 — 直板手机 · 折叠屏 · 14 英寸平板</li>
+          <li><strong>原生技术栈</strong>：100% 纯 Java 17 + AndroidX + Material 3 + WebView</li>
+          <li><strong>分发渠道</strong>：<strong>Google Play</strong>（全形态设备统一适配）</li>
+        </ul>
 
-<p>macOS 与 Windows 版本均围绕减少干扰、专注本地 Markdown 管理与写作而打造，采用 <strong>一致的 6 大功能区域</strong>：</p>
+        <blockquote>
+          <p><strong>安装即享 30 天 Premium 全功能免费试用</strong>：在任意商店安装后，无需绑定支付方式即可畅享 30 天全部功能。试用期结束后，现有本地 <code class="language-plaintext highlighter-rouge">.md</code> 文档的只读查阅及 4 种基础导出（PDF · HTML · GitHub <code class="language-plaintext highlighter-rouge">.md</code> · 合并 <code class="language-plaintext highlighter-rouge">.md</code>）仍永久免费。</p>
+        </blockquote>
 
-<h3 id="1-顶部标题栏窗口最上方">1. 顶部标题栏（窗口最上方）</h3>
-<ul>
-  <li>单击文件名即可原地重命名，并一行排布 <strong><code class="language-plaintext highlighter-rouge">保存</code></strong>（<code class="language-plaintext highlighter-rouge">⌘S</code> / <code class="language-plaintext highlighter-rouge">Ctrl+S</code>）、外部变更提醒 <strong><code class="language-plaintext highlighter-rouge">重新加载</code></strong>（<code class="language-plaintext highlighter-rouge">⇧⌘R</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+R</code>）、文内查找（<code class="language-plaintext highlighter-rouge">⌘F</code> / <code class="language-plaintext highlighter-rouge">Ctrl+F</code>）、AI 面板（<code class="language-plaintext highlighter-rouge">⌥⌘A</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+A</code>）与设置（<code class="language-plaintext highlighter-rouge">⌘,</code> / 设置图标）。</li>
-</ul>
+      </div>
+</div>
+  </article>
+</section>
 
-<h3 id="2-格式工具栏标题栏下方">2. 格式工具栏（标题栏下方）</h3>
-<ul>
-  <li>提供撤销（<code class="language-plaintext highlighter-rouge">⌘Z</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Z</code>）、重做、H1–H3 标题、强调格式、列表、链接、图片、<strong>Markdown2 多栏/提示框</strong>、表格、代码块与数学公式按钮。</li>
-  <li>右侧末端可快速切换缩放比例、行号边栏及课堂批注模式（<code class="language-plaintext highlighter-rouge">⌥⌘D</code> / <code class="language-plaintext highlighter-rouge">Ctrl+D</code>）。</li>
-</ul>
+<section class="ms-doc-section">
+  <h2 id="section-3">2. 各平台详细下载与安装步骤</h2>
 
-<h3 id="3-左侧极简侧轨窗口最左侧">3. 左侧极简侧轨（窗口最左侧）</h3>
-<ul>
-  <li>固定放置工作区（<code class="language-plaintext highlighter-rouge">⌃⌘1</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+1</code>）、大纲目录树（<code class="language-plaintext highlighter-rouge">⌃⌘2</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+2</code>）、Git 版本控制（<code class="language-plaintext highlighter-rouge">⌃⌘3</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+3</code>）、编辑锁、批注与设置入口图标。</li>
-</ul>
-
-<h3 id="4-覆盖式动画抽屉紧邻极简侧轨">4. 覆盖式动画抽屉（紧邻极简侧轨）</h3>
-<ul>
-  <li>工作区浏览器、层级大纲（H1–H6）与 Git 面板以平滑的覆盖动画展开或收起，最大程度减少 Preview 正文重排引起的闪烁。</li>
-</ul>
-
-<h3 id="5-主画布编辑区中央">5. 主画布编辑区（中央）</h3>
-<ul>
-  <li>可在 <strong>Preview 直接编辑（默认开启编辑锁保护）</strong> / <strong>Code 源码</strong> / <strong>1:1 分屏模式</strong> 间自由切换，专注撰写与审阅文档。</li>
-</ul>
-
-<h3 id="6-底部状态栏窗口最下方">6. 底部状态栏（窗口最下方）</h3>
-<ul>
-  <li>集成 <strong>编辑锁胶囊按钮（只读保护 ↔ 编辑中）</strong>、字数/字符/行数/预计阅读时间统计、自动保存状态、视图切换（<code class="language-plaintext highlighter-rouge">Preview / Code / 分屏</code>）、专注/打字机模式与 4 套主题选择。</li>
-</ul>
-
-<hr />
-
-<h2 id="4-平板--折叠屏--手机自适应界面布局ipad--iphone--android">4. 平板 · 折叠屏 · 手机自适应界面布局（iPad · iPhone · Android）</h2>
-
-<figure class="my-4">
-  <img src="/assets/img/features/man_mobile_swipe.jpg" alt="根据 iPad、iPhone 与 Android 手机、折叠屏、14 英寸平板屏幕尺寸自动适配的纯原生交互界面。" loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
-  
-  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
-    根据 iPad、iPhone 与 Android 手机、折叠屏、14 英寸平板屏幕尺寸自动适配的纯原生交互界面。
-  </figcaption>
-  
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/platform_02_windows.jpg" alt="2. 各平台详细下载与安装步骤" loading="lazy" />
 </figure>
 
-<p><img src="/assets/img/screenshots/android-tablet-split.png" alt="MarkSketch 平板分屏编辑与课堂批注" /></p>
+  <div class="ms-doc-section-intro">
 
-<h3 id="ipad--14-英寸-android-平板含-dex">iPad · 14 英寸 Android 平板（含 DeX）</h3>
-<ul>
-  <li><strong>资源管理器</strong>：左侧文件栏与右侧实时预览并排呈现的 <strong>双栏浏览器</strong>。</li>
-  <li><strong>编辑器</strong>：顶部显示当前文件名，支持 <strong>Preview / Code / 1:1 分屏</strong>、Apple Pencil / S-Pen 硬件防误触，以及 Magic Keyboard 与外接键盘快捷键。</li>
-</ul>
+    <p>在 Windows（Microsoft Store · .exe）与 macOS（App Store · Apple 公证 .dmg）一键安装，立即畅享 30 天全功能试用。</p>
 
-<h3 id="折叠屏手机如-galaxy-z-fold">折叠屏手机（如 Galaxy Z Fold）</h3>
-<ul>
-  <li><strong>连续性布局</strong>：外屏折叠态呈现单栏浏览器，展开内屏后自动切换为 <strong>双栏浏览器 + 分屏编辑</strong>，当前编辑与滚动状态完全保留。</li>
-</ul>
+  </div>
 
-<h3 id="iphone--直板智能手机如-galaxy-note">iPhone · 直板智能手机（如 Galaxy Note）</h3>
-<ul>
-  <li><strong>单手移动端优化</strong>：简洁单栏列表与顶部图标按钮（设置、新建文件夹、<code class="language-plaintext highlighter-rouge">+</code>），支持 <strong>左滑快速新建文档</strong>、左侧滑出大纲抽屉、默认编辑锁及底部胶囊一键解锁、单指书写 / 双指滚动。</li>
-</ul>
+  <article class="ms-doc-article">
+    <h3 id="apple-app-store--macos--ipad--iphone"><a id="install-apple"></a>1. Apple App Store — macOS · iPad · iPhone</h3>
 
-<hr />
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_01_mac.jpg" alt="1. Apple App Store — macOS · iPad · iPhone" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<table>
-  <tbody>
-    <tr>
-      <td><a href="/zh/start/">← 手册首页</a></td>
-      <td><a href="/zh/start/getting-started/02-layout.html">下一篇：1.2 菜单结构与 6 大工作区 →</a></td>
-    </tr>
-  </tbody>
-</table>
+        <p>在 <strong>Mac App Store</strong> 与 <strong>iOS/iPadOS App Store</strong> 中以统一应用形式提供。</p>
+
+        <h4 id="macos-">macOS 安装步骤</h4>
+
+        <ol>
+          <li>在 Mac 上打开 <strong>App Store</strong> 并搜索 <strong><code class="language-plaintext highlighter-rouge">MarkSketch</code></strong>。</li>
+          <li>点击 <strong><code class="language-plaintext highlighter-rouge">获取（安装）</code></strong>，通过 Apple 签名验证后将自动安装至 <code class="language-plaintext highlighter-rouge">应用程序（Applications）</code> 文件夹。</li>
+          <li>首次启动后，在左侧资源管理器中点击 <strong><code class="language-plaintext highlighter-rouge">添加文件夹到工作区</code>（<code class="language-plaintext highlighter-rouge">⇧⌘O</code>）</strong>，即可直接接入现有的本地 Markdown 目录或 <strong>iCloud Drive</strong> 文件夹。</li>
+          <li><em>（使用直接分发版时）</em> Apple Silicon Mac 下载 <code class="language-plaintext highlighter-rouge">MarkSketch-1.1.1-Standalone-arm64.dmg</code>，Intel Mac 下载 <code class="language-plaintext highlighter-rouge">MarkSketch-1.1.1-Standalone-x86_64.dmg</code>（均通过 Apple 官方公证），双击打开后将 <code class="language-plaintext highlighter-rouge">MarkSketch.app</code> 拖入 <code class="language-plaintext highlighter-rouge">Applications</code> 文件夹即可完成安装。</li>
+        </ol>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <h4 id="ipad--iphone-">iPad · iPhone 安装步骤</h4>
+
+      <ol>
+        <li>在 iPad 或 iPhone 的 <strong>App Store</strong> 中搜索 <strong><code class="language-plaintext highlighter-rouge">MarkSketch</code></strong> 并轻点 <strong><code class="language-plaintext highlighter-rouge">获取</code></strong>。</li>
+        <li>安装后打开应用，默认文档库与欢迎指南会立即就绪，您可在 <strong>应用内置文档库、设备本地外部文件夹、iCloud Drive</strong> 三种存储空间中自由切换。</li>
+        <li>若已在 Mac 上购买年度统一订阅，只需前往 <strong><code class="language-plaintext highlighter-rouge">设置 → 恢复之前购买</code></strong> 一键同步，即可在 iPad 与 iPhone 上免费解锁相同权限。</li>
+      </ol>
+
+    </div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="microsoft-store--windows-10--11x64--arm64"><a id="install-windows"></a>2. Microsoft Store — Windows 10 / 11（<code class="language-plaintext highlighter-rouge">x64</code> · <code class="language-plaintext highlighter-rouge">ARM64</code>）</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_02_windows.jpg" alt="2. Microsoft Store — Windows 10 / 11（x64 · ARM64）" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>Windows 商店版通过微软官方 <strong>MSIX 安装包</strong> 分发，无需手动安装额外运行时，即可干净地完成安装、更新与卸载。</p>
+
+        <ol>
+          <li>在 Windows 开始菜单打开 <strong>Microsoft Store</strong> 并搜索 <strong><code class="language-plaintext highlighter-rouge">MarkSketch</code></strong>。</li>
+          <li>点击 <strong><code class="language-plaintext highlighter-rouge">下载 / 安装</code></strong>，系统将自动安装匹配当前 PC 架构（<code class="language-plaintext highlighter-rouge">x64</code> Intel/AMD 或 <code class="language-plaintext highlighter-rouge">ARM64</code> Snapdragon X）的原生安装包。</li>
+          <li>安装完成后将自动配置以下集成项：
+            <ul>
+              <li><strong>Windows 资源管理器文件关联</strong>：双击 <code class="language-plaintext highlighter-rouge">.md</code>、<code class="language-plaintext highlighter-rouge">.markdown</code>、<code class="language-plaintext highlighter-rouge">.mkd</code> 文件即可直接用 MarkSketch 打开。</li>
+              <li><strong>默认文档库与 OneDrive 自动检测</strong>：自动初始化 <code class="language-plaintext highlighter-rouge">文档（Documents）\MarkSketch</code> 默认工作区；若存在 <code class="language-plaintext highlighter-rouge">%OneDrive%\MarkSketch</code> 目录，将自动注册至工作区。</li>
+              <li><strong>调用系统内置 Edge WebView2</strong>：充分利用 Windows 11 原生内置的 Edge WebView2 与 Mica 视觉材质，启动轻快、渲染清晰。</li>
+            </ul>
+          </li>
+        </ol>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="google-play--android-----14-"><a id="install-android"></a>3. Google Play — Android 手机 · 折叠屏 · 14 英寸平板</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_04_android.jpg" alt="3. Google Play — Android 手机 · 折叠屏 · 14 英寸平板" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>Android 版不依赖 Kotlin 或 Flutter，采用 <strong>100% 纯 Java 17 原生架构</strong> 打造，从早期手机（Android 8.0 / Galaxy Note 8 级别）到最新折叠屏（Galaxy Z Fold）与 14 英寸大屏平板均可流畅安装运行。</p>
+
+        <ol>
+          <li>在手机或平板上打开 <strong>Google Play 商店</strong> 并搜索 <strong><code class="language-plaintext highlighter-rouge">MarkSketch</code></strong>。</li>
+          <li>轻点 <strong><code class="language-plaintext highlighter-rouge">安装</code></strong>，下载后启动应用，界面会根据屏幕尺寸自动匹配最佳布局：
+            <ul>
+              <li><strong>直板手机</strong>：单手友好的单栏资源管理器 + 顶部图标工具栏 + 左滑快速新建文档</li>
+              <li><strong>折叠屏手机</strong>：折叠态（单栏）与展开态（双栏资源管理器 + 分屏编辑）无损自动切换</li>
+              <li><strong>14 英寸平板 / Samsung DeX</strong>：桌面级双栏资源管理器 + 分屏编辑 + 外接键盘快捷键</li>
+            </ul>
+          </li>
+          <li>通过资源管理器底部操作项调用 Android 官方文件选择器（SAF），即可挂载 <strong>设备本地文件夹</strong> 或 <strong>Google Drive · OneDrive</strong> 目录/文件，直接管理云端的 <code class="language-plaintext highlighter-rouge">.md</code> 与 <code class="language-plaintext highlighter-rouge">.mkink</code> 批注文件。</li>
+        </ol>
+
+      </div>
+</div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="macos--windows--6-">3. 桌面端界面布局（macOS · Windows 通用 6 大区域）</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/manual_01_start.jpg" alt="3. 桌面端界面布局（macOS · Windows 通用 6 大区域）" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p><img src="/assets/img/screenshots/zh/main-preview.png" alt="MarkSketch 桌面端 6 大界面区域" /></p>
+
+    <p>macOS 与 Windows 版本均围绕减少干扰、专注本地 Markdown 管理与写作而打造，采用 <strong>一致的 6 大功能区域</strong>：</p>
+
+  </div>
+
+  <article class="ms-doc-article">
+    <h3 id="section-4">1. 顶部标题栏（窗口最上方）</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_autosave_lock.jpg" alt="1. 顶部标题栏（窗口最上方）" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>单击文件名即可原地重命名，并一行排布 <strong><code class="language-plaintext highlighter-rouge">保存</code></strong>（<code class="language-plaintext highlighter-rouge">⌘S</code> / <code class="language-plaintext highlighter-rouge">Ctrl+S</code>）、外部变更提醒 <strong><code class="language-plaintext highlighter-rouge">重新加载</code></strong>（<code class="language-plaintext highlighter-rouge">⇧⌘R</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+R</code>）、文内查找（<code class="language-plaintext highlighter-rouge">⌘F</code> / <code class="language-plaintext highlighter-rouge">Ctrl+F</code>）、AI 面板（<code class="language-plaintext highlighter-rouge">⌥⌘A</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+A</code>）与设置（<code class="language-plaintext highlighter-rouge">⌘,</code> / 设置图标）。</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="section-5">2. 格式工具栏（标题栏下方）</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/manual_02_editing.jpg" alt="2. 格式工具栏（标题栏下方）" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>提供撤销（<code class="language-plaintext highlighter-rouge">⌘Z</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Z</code>）、重做、H1–H3 标题、强调格式、列表、链接、图片、<strong>Markdown2 多栏/提示框</strong>、表格、代码块与数学公式按钮。</li>
+          <li>右侧末端可快速切换缩放比例、行号边栏及课堂批注模式（<code class="language-plaintext highlighter-rouge">⌥⌘D</code> / <code class="language-plaintext highlighter-rouge">Ctrl+D</code>）。</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="section-6">3. 左侧极简侧轨（窗口最左侧）</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_explorer_drag.jpg" alt="3. 左侧极简侧轨（窗口最左侧）" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>固定放置工作区（<code class="language-plaintext highlighter-rouge">⌃⌘1</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+1</code>）、大纲目录树（<code class="language-plaintext highlighter-rouge">⌃⌘2</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+2</code>）、Git 版本控制（<code class="language-plaintext highlighter-rouge">⌃⌘3</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+3</code>）、编辑锁、批注与设置入口图标。</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="section-7">4. 覆盖式动画抽屉（紧邻极简侧轨）</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/feature_productivity_tools.jpg" alt="4. 覆盖式动画抽屉（紧邻极简侧轨）" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>工作区浏览器、层级大纲（H1–H6）与 Git 面板以平滑的覆盖动画展开或收起，最大程度减少 Preview 正文重排引起的闪烁。</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="section-8">5. 主画布编辑区（中央）</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/feature_preview_split.jpg" alt="5. 主画布编辑区（中央）" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>可在 <strong>Preview 直接编辑（默认开启编辑锁保护）</strong> / <strong>Code 源码</strong> / <strong>1:1 分屏模式</strong> 间自由切换，专注撰写与审阅文档。</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="section-9">6. 底部状态栏（窗口最下方）</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_themes_four.jpg" alt="6. 底部状态栏（窗口最下方）" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>集成 <strong>编辑锁胶囊按钮（只读保护 ↔ 编辑中）</strong>、字数/字符/行数/预计阅读时间统计、自动保存状态、视图切换（<code class="language-plaintext highlighter-rouge">Preview / Code / 分屏</code>）、专注/打字机模式与 4 套主题选择。</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="ipad--iphone--android">4. 平板 · 折叠屏 · 手机自适应界面布局（iPad · iPhone · Android）</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/man_mobile_swipe.jpg" alt="4. 平板 · 折叠屏 · 手机自适应界面布局（iPad · iPhone · Android）" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>根据 iPad、iPhone 与 Android 手机、折叠屏、14 英寸平板屏幕尺寸自动适配的纯原生交互界面。</p>
+
+    <p><img src="/assets/img/screenshots/android-tablet-split.png" alt="MarkSketch 平板分屏编辑与课堂批注" /></p>
+
+  </div>
+
+  <article class="ms-doc-article">
+    <h3 id="ipad--14--android--dex">iPad · 14 英寸 Android 平板（含 DeX）</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_03_ios.jpg" alt="iPad · 14 英寸 Android 平板（含 DeX）" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>资源管理器</strong>：左侧文件栏与右侧实时预览并排呈现的 <strong>双栏浏览器</strong>。</li>
+          <li><strong>编辑器</strong>：顶部显示当前文件名，支持 <strong>Preview / Code / 1:1 分屏</strong>、Apple Pencil / S-Pen 硬件防误触，以及 Magic Keyboard 与外接键盘快捷键。</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="galaxy-z-fold">折叠屏手机（如 Galaxy Z Fold）</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_04_android.jpg" alt="折叠屏手机（如 Galaxy Z Fold）" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>连续性布局</strong>：外屏折叠态呈现单栏浏览器，展开内屏后自动切换为 <strong>双栏浏览器 + 分屏编辑</strong>，当前编辑与滚动状态完全保留。</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="iphone---galaxy-note">iPhone · 直板智能手机（如 Galaxy Note）</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_mobile_swipe.jpg" alt="iPhone · 直板智能手机（如 Galaxy Note）" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>单手移动端优化</strong>：简洁单栏列表与顶部图标按钮（设置、新建文件夹、<code class="language-plaintext highlighter-rouge">+</code>），支持 <strong>左滑快速新建文档</strong>、左侧滑出大纲抽屉、默认编辑锁及底部胶囊一键解锁、单指书写 / 双指滚动。</li>
+        </ul>
+
+        <table>
+          <tbody>
+            <tr>
+              <td><a href="/zh/start/">← 手册首页</a></td>
+              <td><a href="/zh/start/getting-started/02-layout.html">下一篇：1.2 菜单结构与 6 大工作区 →</a></td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+</div>
+  </article>
+</section>
 
     </div>
 
@@ -2324,23 +2813,54 @@
     background: #4ade80;
     display: inline-block;
   }
-  .mq-footer-mail {
+  .mq-footer-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .mq-footer-mail-inline {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 5px;
+    color: #475569;
     font-weight: 600;
-    color: #334155;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 999px;
-    padding: 4px 12px;
     text-decoration: none;
-    transition: border-color 0.14s ease, color 0.14s ease;
+    transition: color 0.14s ease;
   }
-  .mq-footer-mail:hover {
-    border-color: #2563eb;
+  .mq-footer-mail-inline:hover {
     color: #2563eb;
+  }
+  .mq-footer-langs {
+    border-top: 1px solid #eef2f6;
+    padding: 0.85rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.79rem;
+  }
+  .mq-footer-lang-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.79rem;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.14s ease, background 0.14s ease;
+  }
+  .mq-footer-lang-link:hover {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.06);
+  }
+  .mq-footer-lang-link.is-active {
+    color: #0f172a;
+    font-weight: 700;
+    background: #e2e8f0;
   }
   .mq-footer-bottom {
     border-top: 1px solid #e2e8f0;
@@ -2362,9 +2882,9 @@
 
 <footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 pb-4 align-items-start">
-      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
-      <div class="col-lg-4">
+    <div class="row g-4 pb-4 align-items-start justify-content-between">
+      <!-- 좌측: 브랜드 소개 + 공식 스토어 버튼 + 5대 플랫폼 목록 -->
+      <div class="col-lg-5">
         <div class="d-flex align-items-center gap-2 mb-2">
           <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
@@ -2405,113 +2925,106 @@
           </a>
         </div>
 
-        <a href="mailto:support@jiny.app" class="mq-footer-mail">
-          <i class="bi bi-envelope"></i>
-          <span>support@jiny.app</span>
-        </a>
+        <!-- 5대 플랫폼 목록 (스토어 버튼 하단) -->
+        <div class="mq-footer-platforms">
+          <span>macOS</span><span>·</span><span>Windows</span><span>·</span><span>iPad</span><span>·</span><span>iPhone</span><span>·</span><span>Android</span>
+        </div>
       </div>
 
-      <!-- 2열: 제품 -->
-      <div class="col-6 col-md-4 col-lg-2">
-        <div class="mq-footer-heading">产品</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/zh/feature.html" class="mq-footer-link">核心功能</a>
-          </li>
-          
-          <li>
-            <a href="/zh/pricing.html" class="mq-footer-link">价格与方案</a>
-          </li>
-          
-          <li>
-            <a href="/zh/download.html" class="mq-footer-link">下载中心</a>
-          </li>
-          
-          <li>
-            <a href="/zh/start/getting-started/01-install.html" class="mq-footer-link">安装与上手</a>
-          </li>
-          
-          <li>
-            <a href="/zh/changelog.html" class="mq-footer-link">更新日志 (v1.1.1)</a>
-          </li>
-          
-        </ul>
-      </div>
+      <!-- 우측: 제품 & 매뉴얼 2열 배치 -->
+      <div class="col-lg-6 ms-lg-auto">
+        <div class="row g-4 justify-content-lg-end">
+          <div class="col-6 col-sm-5 col-lg-5">
+            <div class="mq-footer-heading">产品</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/zh/feature.html" class="mq-footer-link">核心功能</a>
+              </li>
+              
+              <li>
+                <a href="/zh/pricing.html" class="mq-footer-link">价格与方案</a>
+              </li>
+              
+              <li>
+                <a href="/zh/download.html" class="mq-footer-link">下载中心</a>
+              </li>
+              
+              <li>
+                <a href="/zh/start/getting-started/01-install.html" class="mq-footer-link">安装与上手</a>
+              </li>
+              
+              <li>
+                <a href="/zh/changelog.html" class="mq-footer-link">更新日志 (v1.1.1)</a>
+              </li>
+              
+            </ul>
+          </div>
 
-      <!-- 3열: 매뉴얼 -->
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">使用文档</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/zh/start/"
-               
-               class="mq-footer-link">用户手册</a>
-          </li>
-          
-          <li>
-            <a href="/zh/syntax/"
-               
-               class="mq-footer-link">标准与扩展语法</a>
-          </li>
-          
-          <li>
-            <a href="/zh/syntax/extended/07-charts-collapse.html"
-               
-               class="mq-footer-link">8 类离线图表与折叠块</a>
-          </li>
-          
-          <li>
-            <a href="/zh/start/export/01-export-formats.html"
-               
-               class="mq-footer-link">7 种文档导出 (PPTX·DOCX)</a>
-          </li>
-          
-          <li>
-            <a href="/zh/start/workspace/01-workspace-explorer.html"
-               
-               class="mq-footer-link">工作区与文件管理</a>
-          </li>
-          
-        </ul>
-      </div>
-
-      <!-- 4열: 특화 기능 · 지원 -->
-      <div class="col-12 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">特色工具 · 支持</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/zh/annotation/" class="mq-footer-link">批注 · 演示 · MP4 录课</a>
-          </li>
-          
-          <li>
-            <a href="/zh/git/" class="mq-footer-link">内置可视化 Git</a>
-          </li>
-          
-          <li>
-            <a href="/zh/ai/" class="mq-footer-link">BYOK AI 工作室</a>
-          </li>
-          
-          <li>
-            <a href="/zh/support.html" class="mq-footer-link">技术支持 · FAQ</a>
-          </li>
-          
-          <li>
-            <a href="/zh/privacy.html" class="mq-footer-link">条款与隐私政策</a>
-          </li>
-          
-        </ul>
+          <div class="col-6 col-sm-6 col-lg-5">
+            <div class="mq-footer-heading">使用文档</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/zh/start/"
+                   
+                   class="mq-footer-link">用户手册</a>
+              </li>
+              
+              <li>
+                <a href="/zh/syntax/"
+                   
+                   class="mq-footer-link">标准与扩展语法</a>
+              </li>
+              
+              <li>
+                <a href="/zh/syntax/extended/07-charts-collapse.html"
+                   
+                   class="mq-footer-link">8 类离线图表与折叠块</a>
+              </li>
+              
+              <li>
+                <a href="/zh/start/export/01-export-formats.html"
+                   
+                   class="mq-footer-link">7 种文档导出 (PPTX·DOCX)</a>
+              </li>
+              
+              <li>
+                <a href="/zh/start/workspace/01-workspace-explorer.html"
+                   
+                   class="mq-footer-link">工作区与文件管理</a>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <!-- 하단 언어 선택 바 (7개 국어 · 중앙 배치) -->
+    <div class="mq-footer-langs" aria-label="Language selection">
+      <a href="/" class="mq-footer-lang-link " data-lang="en">English</a>
+      <a href="/ko/" class="mq-footer-lang-link " data-lang="ko">한국어</a>
+      <a href="/jp/" class="mq-footer-lang-link " data-lang="jp">日本語</a>
+      <a href="/zh/" class="mq-footer-lang-link is-active" data-lang="zh">中文</a>
+      <a href="/de/" class="mq-footer-lang-link " data-lang="de">Deutsch</a>
+      <a href="/es/" class="mq-footer-lang-link " data-lang="es">Español</a>
+      <a href="/fr/" class="mq-footer-lang-link " data-lang="fr">Français</a>
+    </div>
+
+    <!-- 하단 바: 그레이스케일 로고 + 저작권 + 문의 메일 + 정책 링크 -->
     <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mq-footer-gray-brand text-secondary">
         <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
         <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. 保留所有权利。</span>
-        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
+        <span class="text-muted">·</span>
+        <a href="mailto:support@jiny.app" class="mq-footer-mail-inline">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>support@jiny.app</span>
+        </a>
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
         <a href="/zh/support.html" class="mq-footer-link" style="font-size: 0.79rem;">技术支持</a>

@@ -9,46 +9,114 @@ version: MarkSketch v1.1.1
 
 {% include manual_figure.html lang="fr" key="annotation" %}
 
+<section class="ms-doc-section" markdown="1">
 ## 1. Activer / désactiver le mode annotation (`⌥⌘D` / `Ctrl+D` / icône Stylo)
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/annotation/promo_annotation_hero.jpg' | relative_url }}" alt="1. Activer / désactiver le mode annotation (⌥⌘D / Ctrl+D / icône Stylo)" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
+
 - **macOS** : icône Stylo à droite de la barre de mise en forme ou raccourci **`⌥⌘D`**
 - **Windows** : icône Stylo à droite de la barre de mise en forme ou raccourci **`Ctrl+D`**
 - **iPad · iPhone · Android** : icône **Stylo** en haut de l'éditeur (ou `Ctrl+D` / `⌥⌘D` sur clavier externe)
 - Si vous activez l'annotation depuis le mode Code seul, MarkSketch **bascule automatiquement en mode Aperçu** pour vous permettre d'écrire sans attendre.
 
----
+</div>
+</section>
 
+<section class="ms-doc-section" markdown="1">
 ## 2. Saisie au stylet, au doigt & rejet de la paume par plateforme
 
-{% include manual_visual.html img="/assets/img/annotation/promo_8tools_palm_rejection.jpg" caption="Le rejet matériel de la paume pour Apple Pencil, Surface Pen et S-Pen combiné aux 8 outils vectoriels permet de poser naturellement la main sur l'écran." %}
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/annotation/promo_8tools_palm_rejection.jpg' | relative_url }}" alt="2. Saisie au stylet, au doigt & rejet de la paume par plateforme" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
+
+Le rejet matériel de la paume pour Apple Pencil, Surface Pen et S-Pen combiné aux 8 outils vectoriels permet de poser naturellement la main sur l'écran.
 
 - **iPad (Apple Pencil)** : activez l'option **Apple Pencil uniquement** dans la barre d'annotation pour ignorer totalement votre paume (rejet de la paume) : écrivez au Pencil tout en faisant défiler le document au doigt.
 - **iPhone (optimisation tactile)** : **1 doigt pour annoter, 2 doigts pour faire défiler**, avec blocage automatique du geste système « retour » pendant l'écriture. Utilisez la bascule **Mode Déplacement / Main** pour parcourir le document d'une seule main.
 - **Android (S-Pen & tactile)** : activez le **rejet de la paume S-Pen / stylet uniquement** dans les paramètres (optimisé Galaxy Note et tablettes) ; au doigt, 1 doigt annote, 2 doigts font défiler et le bouton **Défilement** permet de basculer à tout moment.
 - **Windows (Surface Pen & souris)** : activez **Annotation stylet uniquement** dans les paramètres pour activer le rejet de la paume tactile, et utilisez le bouton **Défilement** dans la barre d'annotation pour passer immédiatement au défilement souris/tactile.
 
----
+</div>
+</section>
 
+<section class="ms-doc-section" markdown="1">
 ## 3. Les 8 outils vectoriels de précision
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/thumb_ink_8tools.jpg' | relative_url }}" alt="3. Les 8 outils vectoriels de précision" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 Chaque trait est enregistré en **vecteurs haute résolution ancrés aux coordonnées du document (`.mkink`)** : vos tracés restent parfaitement nets sur écran 4K, en fort zoom et à l'impression PDF. *(8 outils complets sur macOS, Windows, iPad et iPhone ; 6 outils sur Android.)*
 
+</div>
+
+<article class="ms-doc-article" markdown="1">
 ### Écriture libre & mise en valeur
+
+<div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="{{ '/assets/img/features/thumb_ink_8tools.jpg' | relative_url }}" alt="Écriture libre & mise en valeur" loading="lazy">
+</figure>
+<div class="ms-doc-article-body" markdown="1">
+
 - **Stylo (Pen)** : écriture manuscrite libre, résolution d'équations, soulignement et cerclage de termes clés.
 - **Surligneur (Highlighter)** : bande semi-transparente qui met en évidence phrases et lignes de code sans masquer le texte dessous.
 
+</div>
+</div>
+</article>
+
+<article class="ms-doc-article" markdown="1">
 ### Formes & pointeurs
+
+<div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="{{ '/assets/img/features/feature_ink_annotation.jpg' | relative_url }}" alt="Formes & pointeurs" loading="lazy">
+</figure>
+<div class="ms-doc-article-body" markdown="1">
+
 - **Ligne droite (Line)** : soulignements propres, séparateurs et axes de référence.
 - **Flèche (Arrow)** : flux de code, pipelines de données et liens de causalité.
 - **Rectangle (Rectangle)** : encadrement de blocs de code, formules clés ou zones d'interface.
 - **Cercle / Ellipse (Ellipse)** : mise en avant de mots-clés, variables ou points importants d'un schéma.
 
+</div>
+</div>
+</article>
+
+<article class="ms-doc-article" markdown="1">
 ### Notes & correction
+
+<div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="{{ '/assets/img/annotation/promo_8tools_palm_rejection.jpg' | relative_url }}" alt="Notes & correction" loading="lazy">
+</figure>
+<div class="ms-doc-article-body" markdown="1">
+
 - **Note texte (Text)** : cliquez à l'endroit voulu pour saisir au clavier un commentaire ou une explication soignée.
 - **Gomme vectorielle (Eraser)** : efface proprement par trait entier en touchant le trait ou la forme à retirer.
 
----
+</div>
+</div>
+</article>
+</section>
 
+<section class="ms-doc-section" markdown="1">
 ## 4. Astuces de tracé précis
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/feature_ink_annotation.jpg' | relative_url }}" alt="4. Astuces de tracé précis" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 - **Aimantation `Shift` (angles et proportions parfaites)** :
   - Maintenez `Shift` en traçant une **ligne** ou une **flèche** pour la verrouiller à 0°, 45° ou 90°.
@@ -57,9 +125,17 @@ Chaque trait est enregistré en **vecteurs haute résolution ancrés aux coordon
 - **Annuler dédié à l'annotation (`⌘Z` / `⇧⌘Z`)** : tant que le mode annotation est activé, `⌘Z` et `⇧⌘Z` annulent ou rétablissent **trait par trait** ; dès que vous quittez le mode annotation, ils reviennent à l'historique d'édition du texte.
 - **Tout effacer** : réinitialisez d'un clic toutes les annotations du document actif depuis la barre d'annotation.
 
----
+</div>
+</section>
 
+<section class="ms-doc-section" markdown="1">
 ## 5. Tableau noir, tableau blanc & papier quadrillé autonomes (`v1.0.4`)
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/course_02_educator.jpg' | relative_url }}" alt="5. Tableau noir, tableau blanc & papier quadrillé autonomes (v1.0.4)" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 En complément de l'annotation directe sur le document (`.mkink`), ouvrez instantanément un **tableau autonome** depuis la vue document pour développer une démonstration mathématique, un schéma d'architecture ou une explication détaillée.
 
@@ -76,3 +152,6 @@ En complément de l'annotation directe sur le document (`.mkink`), ouvrez instan
 ---
 
 [← Précédent : 5.1 7 formats d'export]({{ '/fr/start/export/01-export-formats.html' | relative_url }}) | [Accueil du manuel]({{ '/fr/start/index.html' | relative_url }}) | [Suivant : 6.2 Défilement synchronisé & Stockage .mkink →]({{ '/fr/start/annotation/02-scroll-mkink.html' | relative_url }})
+
+</div>
+</section>

@@ -770,22 +770,190 @@
     margin-top: 0.25rem;
     margin-bottom: 1.15rem;
   }
-  .bd-content > h2 {
-    font-size: 1.32rem;
-    font-weight: 750;
+  .bd-content > h2,
+  .bd-content section.ms-doc-section > h2,
+  .bd-content section.ms-doc-major > h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
     color: #0f172a;
     margin-top: 2.35rem;
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.45rem;
-    border-bottom: 1px solid #eef2f6;
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
     letter-spacing: -0.015em;
   }
-  .bd-content > h3 {
+  .bd-content > h3,
+  .bd-content article.ms-doc-article > h3,
+  .bd-content section.ms-doc-topic > h3 {
     font-size: 1.08rem;
     font-weight: 700;
-    color: #1e293b;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 0.95rem;
+  }
+  .bd-content > h3 {
     margin-top: 1.65rem;
     margin-bottom: 0.6rem;
+  }
+  /* Semantic editorial hierarchy:
+     - <section class="ms-doc-section"> (##): Title -> Wide Visual Image -> Overview Explanation -> nested <article>s
+     - <article class="ms-doc-article"> (###): Title -> Left Thumbnail + generous 2rem gap + Right Lead & Bullets
+       (Mobile <768px: Title -> Thumbnail -> Lead -> Bullets vertically) */
+  .ms-doc-section {
+    padding: 0.6rem 0 1.4rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+  .ms-doc-section > h2 {
+    margin-top: 1.35rem !important;
+  }
+  .ms-doc-section-media {
+    margin: 0.95rem 0 1rem;
+  }
+  .ms-doc-section-media img {
+    width: 100%;
+    aspect-ratio: 16 / 8.5;
+    max-height: 300px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-section-intro {
+    margin-bottom: 1.35rem;
+  }
+  .ms-doc-section-intro p {
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-section-intro p:first-child {
+    font-weight: 500;
+    color: #1e293b;
+  }
+  .ms-doc-section-intro p:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article,
+  .ms-doc-topic {
+    padding: 1.45rem 0 1.55rem;
+    border-top: 1px solid #eef2f6;
+  }
+  .ms-doc-article:last-child {
+    padding-bottom: 0.45rem;
+  }
+  .ms-doc-article-grid,
+  .ms-doc-topic-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .ms-doc-article-media,
+  .ms-doc-topic-media {
+    width: 215px;
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .ms-doc-article-media img,
+  .ms-doc-topic-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-article-body,
+  .ms-doc-topic-body {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .ms-doc-article-lead,
+  .ms-doc-article-body > p:first-child,
+  .ms-doc-topic-lead {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1.65;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+  }
+  .ms-doc-article-body ul,
+  .ms-doc-article-body ol,
+  .ms-doc-topic-body ul,
+  .ms-doc-topic-body ol {
+    margin-bottom: 0;
+    padding-left: 1.2rem;
+  }
+  .ms-doc-article-body li,
+  .ms-doc-topic-body li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-body li:last-child,
+  .ms-doc-topic-body li:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article-body > p:not(.ms-doc-article-lead) {
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide {
+    margin-top: 0.95rem;
+  }
+  .ms-doc-article-wide ul,
+  .ms-doc-article-wide ol {
+    margin-bottom: 0.5rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-article-wide li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-wide p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide > :last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-section-intro ul,
+  .ms-doc-section-intro ol {
+    margin-bottom: 0.65rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-section-intro li {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-section-intro > :last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 767.98px) {
+    .ms-doc-section-media img {
+      aspect-ratio: 16 / 9.5;
+      max-height: 220px;
+    }
+    .ms-doc-article-grid,
+    .ms-doc-topic-grid {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .ms-doc-article-media,
+    .ms-doc-topic-media {
+      width: 100%;
+    }
   }
   .bd-content > p,
   .bd-content > ul li,
@@ -829,16 +997,96 @@
     margin: 2rem 0;
     opacity: 1;
   }
-  .bd-content pre {
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
+  .bd-content div.highlighter-rouge {
+    margin: 1.15rem 0;
   }
+  .bd-content div.highlight,
+  .bd-content .highlight {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0;
+    border-radius: 0;
+  }
+  .bd-content pre,
+  .bd-content .highlight pre {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    padding: 1.05rem 1.25rem !important;
+    margin: 0 !important;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.68;
+  }
+  .bd-content pre code,
+  .bd-content .highlight pre code {
+    background: transparent !important;
+    color: #f1f5f9 !important;
+    padding: 0 !important;
+    font-size: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  /* High-contrast Dark Studio Rouge Syntax Palette (WCAG AAA on #0f172a) */
+  .bd-content .highlight .p,
+  .bd-content .highlight .pi { color: #38bdf8 !important; font-weight: 600; }
+  .bd-content .highlight .gh,
+  .bd-content .highlight .gu { color: #93c5fd !important; font-weight: 700; }
+  .bd-content .highlight .gs { color: #ffffff !important; font-weight: 700; }
+  .bd-content .highlight .ge,
+  .bd-content .highlight .ges { color: #e2e8f0 !important; font-style: italic; }
+  .bd-content .highlight .gt { color: #a5b4fc !important; }
+  .bd-content .highlight .sb,
+  .bd-content .highlight .s,
+  .bd-content .highlight .s1,
+  .bd-content .highlight .s2,
+  .bd-content .highlight .sc,
+  .bd-content .highlight .sh,
+  .bd-content .highlight .si,
+  .bd-content .highlight .sr,
+  .bd-content .highlight .ss,
+  .bd-content .highlight .sx { color: #86efac !important; }
+  .bd-content .highlight .nv,
+  .bd-content .highlight .na,
+  .bd-content .highlight .nl { color: #fcd34d !important; }
+  .bd-content .highlight .se { color: #f9a8d4 !important; font-weight: 600; }
+  .bd-content .highlight .nt,
+  .bd-content .highlight .k,
+  .bd-content .highlight .kc,
+  .bd-content .highlight .kd,
+  .bd-content .highlight .kn,
+  .bd-content .highlight .kp,
+  .bd-content .highlight .kr,
+  .bd-content .highlight .kt,
+  .bd-content .highlight .o { color: #c4b5fd !important; }
+  .bd-content .highlight .m,
+  .bd-content .highlight .mi,
+  .bd-content .highlight .mf,
+  .bd-content .highlight .mh,
+  .bd-content .highlight .mo,
+  .bd-content .highlight .nb,
+  .bd-content .highlight .nc,
+  .bd-content .highlight .nf,
+  .bd-content .highlight .nn,
+  .bd-content .highlight .no { color: #7dd3fc !important; }
+  .bd-content .highlight .c,
+  .bd-content .highlight .c1,
+  .bd-content .highlight .cm,
+  .bd-content .highlight .cp,
+  .bd-content .highlight .cs,
+  .bd-content .highlight .go,
+  .bd-content .highlight .gp { color: #94a3b8 !important; }
+  .bd-content .highlight .gd,
+  .bd-content .highlight .err,
+  .bd-content .highlight .gr { color: #fca5a5 !important; }
+  .bd-content .highlight .gi { color: #86efac !important; }
   .bd-content code:not(pre code) {
     background: #f1f5f9;
-    color: #1e293b;
-    padding: 0.12rem 0.38rem;
+    color: #0f172a;
+    padding: 0.14rem 0.42rem;
     border-radius: 5px;
     font-size: 0.86em;
+    border: 1px solid #e2e8f0;
   }
 </style>
 
@@ -1491,97 +1739,263 @@
   
 </figure>
 
-<h2 id="1-多文档标签栏t----拖拽重排--ctrl">1. 多文档标签栏（<code class="language-plaintext highlighter-rouge">⌘T</code> · <code class="language-plaintext highlighter-rouge">+</code> · 拖拽重排 · <code class="language-plaintext highlighter-rouge">⌘/Ctrl+←/→</code>）</h2>
+<section class="ms-doc-section">
+  <h2 id="t------ctrl">1. 多文档标签栏（<code class="language-plaintext highlighter-rouge">⌘T</code> · <code class="language-plaintext highlighter-rouge">+</code> · 拖拽重排 · <code class="language-plaintext highlighter-rouge">⌘/Ctrl+←/→</code>）</h2>
 
-<figure class="my-4">
-  <img src="/assets/img/features/strength_01_local_tabs.jpg" alt="以多标签页并行打开多篇 .md 文档，通过 ⌘/Ctrl+←·→ 快捷键或拖拽重排顺畅切换。" loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
-  
-  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
-    以多标签页并行打开多篇 .md 文档，通过 ⌘/Ctrl+←·→ 快捷键或拖拽重排顺畅切换。
-  </figcaption>
-  
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/man_tab_reorder.jpg" alt="自由拖拽调整标签页顺序，点击右侧 + 按钮即使在只读模式下也能立刻新建可编辑标签页，并用 ⌘/Ctrl+←/→ 或双指滑动瞬间切换。" loading="lazy" />
 </figure>
 
-<h3 id="并行对照与多文档编辑">并行对照与多文档编辑</h3>
-<ul>
-  <li>可将参考资料放在左侧标签，将正在撰写的讲义或技术规格放在右侧标签，通过点击或快捷键瞬间切换。</li>
-  <li><strong>独立上下文记忆</strong>：每个标签页都独立保存各自的 <strong>撤销（Undo）历史、滚动位置、光标位置与批注图层（<code class="language-plaintext highlighter-rouge">.mkink</code>）状态</strong>。切换到其他标签查阅后再返回，刚才阅读的行与工作状态丝毫不乱。</li>
-</ul>
+  <div class="ms-doc-section-intro">
 
-<h3 id="只读模式--一键新建空白标签页与常驻标签栏v104">只读模式 <code class="language-plaintext highlighter-rouge">+</code> 一键新建空白标签页与常驻标签栏（<code class="language-plaintext highlighter-rouge">v1.0.4</code>）</h3>
-<ul>
-  <li><strong>只读（锁定）状态下亦可秒建新文档</strong>：即便正在只读浏览或开启了编辑锁，只要点击顶部标签栏右侧的 <strong><code class="language-plaintext highlighter-rouge">+</code></strong> 按钮，就会立即打开一个 <strong>已自动解除编辑锁的空白新标签页</strong> 并聚焦编辑器，可直接开始输入。</li>
-  <li><strong>iPhone · iPad 常驻标签栏</strong>：即使仅打开 1 篇文档或处于空白页，iPhone 与 iPad 顶部也会常驻带有 <code class="language-plaintext highlighter-rouge">+</code> 按钮的标签栏，无需展开侧边栏即可随时开启新笔记。</li>
-  <li><strong>未保存草稿自动保护</strong>：新建标签时不会影响原有标签页中尚未保存的更改；关闭标签（<code class="language-plaintext highlighter-rouge">⌘W</code> / <code class="language-plaintext highlighter-rouge">Ctrl+W</code>）时若存在未保存修改，系统会弹出确认提示防止误丢。</li>
-</ul>
+    <p>自由拖拽调整标签页顺序，点击右侧 + 按钮即使在只读模式下也能立刻新建可编辑标签页，并用 ⌘/Ctrl+←/→ 或双指滑动瞬间切换。</p>
 
-<h3 id="拖拽调整标签顺序与右键菜单v104">拖拽调整标签顺序与右键菜单（<code class="language-plaintext highlighter-rouge">v1.0.4</code>）</h3>
-<ul>
-  <li><strong>iPad · iPhone</strong>：<strong>长按目标标签并左右拖动</strong>，即可实时调整标签排列顺序。</li>
-  <li><strong>Windows（WinUI 3）</strong>：支持 <strong>鼠标拖拽标签</strong> 至任意位置（包括最末尾）；<strong>右键点击标签</strong> 可调出 <strong>向左移动、向右移动、关闭其他所有标签</strong> 菜单；标签数量较多时会自动横向滚动至当前活动标签。</li>
-  <li><strong>Android</strong>：在顶部标签栏长按拖拽或通过菜单即可轻松整理标签顺序。</li>
-</ul>
+  </div>
 
-<h3 id="核心标签快捷键键盘滚动与移动端手势v104">核心标签快捷键、键盘滚动与移动端手势（<code class="language-plaintext highlighter-rouge">v1.0.4</code>）</h3>
-<ul>
-  <li><strong>新建空白标签</strong>：顶部 <strong><code class="language-plaintext highlighter-rouge">+</code></strong> 按钮 · <code class="language-plaintext highlighter-rouge">⌘T</code>（macOS · iPad 外接键盘）· <code class="language-plaintext highlighter-rouge">Ctrl+T</code>（Windows）</li>
-  <li><strong>关闭当前标签</strong>：<code class="language-plaintext highlighter-rouge">⌘W</code>（macOS · iPad）/ <code class="language-plaintext highlighter-rouge">Ctrl+W</code>（Windows）</li>
-  <li><strong>快速切换上/下一个标签（<code class="language-plaintext highlighter-rouge">v1.0.4</code>）</strong>：
-    <ul>
-      <li><strong>macOS / iPad 外接键盘</strong>：<strong><code class="language-plaintext highlighter-rouge">⌘ + ←</code></strong>（上一个标签）/ <strong><code class="language-plaintext highlighter-rouge">⌘ + →</code></strong>（下一个标签）</li>
-      <li><strong>Windows / Android 外接键盘与 DeX</strong>：<strong><code class="language-plaintext highlighter-rouge">Ctrl + ←</code></strong>（上一个标签）/ <strong><code class="language-plaintext highlighter-rouge">Ctrl + →</code></strong>（下一个标签）</li>
-      <li><strong>iPhone · iPad · Android 触控</strong>：<strong>双指左右滑动</strong>（左滑 → 下一个标签，右滑 → 上一个标签）——Preview 与 Code 模式通用，且智能避开双指捏合缩放、竖向滚动与扩展边距横向滚动，互不冲突。</li>
-    </ul>
-  </li>
-  <li><strong>硬件键盘文档滚动（<code class="language-plaintext highlighter-rouge">v1.0.4</code>）</strong>：
-    <ul>
-      <li><strong>只读与批注模式</strong>：使用 <code class="language-plaintext highlighter-rouge">↑</code> / <code class="language-plaintext highlighter-rouge">↓</code> / <code class="language-plaintext highlighter-rouge">←</code> / <code class="language-plaintext highlighter-rouge">→</code>、<code class="language-plaintext highlighter-rouge">PageUp</code> / <code class="language-plaintext highlighter-rouge">PageDown</code>、<code class="language-plaintext highlighter-rouge">Home</code> / <code class="language-plaintext highlighter-rouge">End</code>、<code class="language-plaintext highlighter-rouge">Space</code> / <code class="language-plaintext highlighter-rouge">Shift+Space</code> 在 Preview 与 Code 视图中平滑滚动<em>（macOS 批注模式的 <code class="language-plaintext highlighter-rouge">Space+拖拽</code> 画布平移保持不变）</em>。</li>
-      <li><strong>编辑中（Preview · Code · 分屏通用）</strong>：按下 <strong><code class="language-plaintext highlighter-rouge">Ctrl + ↑</code> / <code class="language-plaintext highlighter-rouge">↓</code></strong>（Windows · Android）或 <strong><code class="language-plaintext highlighter-rouge">⌘ + ↑</code> / <code class="language-plaintext highlighter-rouge">↓</code></strong> · <strong><code class="language-plaintext highlighter-rouge">⌥⌘ + ↑</code> / <code class="language-plaintext highlighter-rouge">↓</code></strong>（macOS · iPad 外接键盘），在不丢失打字光标位置的情况下上下滚动文档。</li>
-    </ul>
-  </li>
-  <li><strong>从资源管理器打开标签</strong>：点击文件树中的 <code class="language-plaintext highlighter-rouge">.md</code> 文件时，若该文件已在标签栏打开则直接跳转，否则自动以新标签页打开。</li>
-</ul>
+  <article class="ms-doc-article">
+    <h3 id="section">并行对照与多文档编辑</h3>
 
-<hr />
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/strength_01_local_tabs.jpg" alt="每个标签页独立保存各自的撤销栈、滚动位置、光标与 .mkink 批注图层状态。" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<h2 id="2-最近文件历史4与置顶固定">2. 最近文件历史（<code class="language-plaintext highlighter-rouge">⌃⌘4</code>）与置顶固定</h2>
+        <p>每个标签页独立保存各自的撤销栈、滚动位置、光标与 .mkink 批注图层状态。</p>
 
-<p>当挂载了多个工作区文件夹时，再也不必回忆“昨晚修改的那篇文档存在哪个目录”。</p>
+        <ul>
+          <li>可将参考资料放在左侧标签，将正在撰写的讲义或技术规格放在右侧标签，通过点击或快捷键瞬间切换。</li>
+          <li><strong>独立上下文记忆</strong>：每个标签页都独立保存各自的 <strong>撤销（Undo）历史、滚动位置、光标位置与批注图层（<code class="language-plaintext highlighter-rouge">.mkink</code>）状态</strong>。切换到其他标签查阅后再返回，刚才阅读的行与工作状态丝毫不乱。</li>
+        </ul>
 
-<h3 id="按时间线查看-vs-按文件夹分组查看">按时间线查看 vs 按文件夹分组查看</h3>
-<ul>
-  <li>点击左侧极简侧轨的 <strong>时钟图标（<code class="language-plaintext highlighter-rouge">⌃⌘4</code>）</strong>，即可按最近访问时间倒序列出所有近期文档。</li>
-  <li>通过顶部切换按钮，可在 <strong>时间线列表</strong> 与 <strong>工作区文件夹分组视图</strong> 之间自由切换。</li>
-</ul>
+      </div>
+</div>
+  </article>
 
-<h3 id="常用文档顶部置顶pin">常用文档顶部置顶（Pin）</h3>
-<ul>
-  <li>为每天都会打开的 <code class="language-plaintext highlighter-rouge">TODO.md</code>、本学期核心讲义或项目索引文档点击右侧 <strong>图钉图标</strong>，即可将其永久固定在最近列表最上方。</li>
-  <li>即使文档随后被重命名或移动到其他文件夹，历史记录也会自动追踪最新路径。</li>
-</ul>
+  <article class="ms-doc-article">
+    <h3 id="v104">只读模式 <code class="language-plaintext highlighter-rouge">+</code> 一键新建空白标签页与常驻标签栏（<code class="language-plaintext highlighter-rouge">v1.0.4</code>）</h3>
 
-<hr />
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_tab_plus_unlock.jpg" alt="即使处于只读锁定状态，点击右侧 + 按钮也能立刻新建可编辑的空白文档标签页。" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<h2 id="3-极速模糊匹配fuzzy快速打开p">3. 极速模糊匹配（Fuzzy）快速打开（<code class="language-plaintext highlighter-rouge">⌘P</code>）</h2>
+        <p>即使处于只读锁定状态，点击右侧 + 按钮也能立刻新建可编辑的空白文档标签页。</p>
 
-<p>熟悉 VS Code 或专业 IDE 的用户一定会爱上这个功能：双手无需离开键盘，0.1 秒内直达任意工作区的任何文档。</p>
+        <ul>
+          <li><strong>只读（锁定）状态下亦可秒建新文档</strong>：即便正在只读浏览或开启了编辑锁，只要点击顶部标签栏右侧的 <strong><code class="language-plaintext highlighter-rouge">+</code></strong> 按钮，就会立即打开一个 <strong>已自动解除编辑锁的空白新标签页</strong> 并聚焦编辑器，可直接开始输入。</li>
+          <li><strong>iPhone · iPad 常驻标签栏</strong>：即使仅打开 1 篇文档或处于空白页，iPhone 与 iPad 顶部也会常驻带有 <code class="language-plaintext highlighter-rouge">+</code> 按钮的标签栏，无需展开侧边栏即可随时开启新笔记。</li>
+          <li><strong>未保存草稿自动保护</strong>：新建标签时不会影响原有标签页中尚未保存的更改；关闭标签（<code class="language-plaintext highlighter-rouge">⌘W</code> / <code class="language-plaintext highlighter-rouge">Ctrl+W</code>）时若存在未保存修改，系统会弹出确认提示防止误丢。</li>
+        </ul>
 
-<h3 id="模糊搜索仅输入零散字符即可精准命中">模糊搜索：仅输入零散字符即可精准命中</h3>
-<ul>
-  <li>按下 <code class="language-plaintext highlighter-rouge">⌘P</code> 后输入文件名的任意片段即可。例如要打开 <code class="language-plaintext highlighter-rouge">04-slides-mp4.md</code> 或 <code class="language-plaintext highlighter-rouge">2026-架构设计-讲义.md</code>，只需输入 <code class="language-plaintext highlighter-rouge">架构 讲义</code> 或 <code class="language-plaintext highlighter-rouge">04 mp4</code> 这样跳字组合，模糊匹配引擎便会将最符合的文件排在首位。</li>
-  <li>使用 <code class="language-plaintext highlighter-rouge">↑</code> / <code class="language-plaintext highlighter-rouge">↓</code> 方向键选中并按 <code class="language-plaintext highlighter-rouge">Enter</code>，立即在新标签页中打开。</li>
-</ul>
+      </div>
+</div>
+  </article>
 
-<h3 id="同一搜索框内支持--标题跳转与--命令执行">同一搜索框内支持 <code class="language-plaintext highlighter-rouge">#</code> 标题跳转与 <code class="language-plaintext highlighter-rouge">&gt;</code> 命令执行</h3>
-<p>在 <code class="language-plaintext highlighter-rouge">⌘P</code> 搜索框开头加上一个前缀符号，即可即时切换模式：</p>
-<ul>
-  <li><strong>输入 <code class="language-plaintext highlighter-rouge">#</code>（当前文档目录跳转）</strong>：在 <code class="language-plaintext highlighter-rouge">#</code> 后输入标题关键字，快速滚动定位到长文档中的指定 <code class="language-plaintext highlighter-rouge">H1–H6</code> 章节。</li>
-  <li><strong>输入 <code class="language-plaintext highlighter-rouge">&gt;</code>（切换命令面板）</strong>：输入 <code class="language-plaintext highlighter-rouge">&gt;</code> 即刻转为 <strong>命令面板（<code class="language-plaintext highlighter-rouge">⇧⌘K</code>）</strong> 模式，直接搜索并执行切换主题、启动幻灯片演示、插入 Mermaid、导出文档等全部应用命令。</li>
-</ul>
+  <article class="ms-doc-article">
+    <h3 id="v104-1">拖拽调整标签顺序与右键菜单（<code class="language-plaintext highlighter-rouge">v1.0.4</code>）</h3>
 
-<blockquote>
-  <p><strong>效率养成建议</strong>：翻找左侧目录树之前，先试试按下 <strong><code class="language-plaintext highlighter-rouge">⌘P</code></strong>。坚持使用三天，您的文档切换与导航速度会有肉眼可见的翻倍提升。</p>
-</blockquote>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_tab_context_menu.jpg" alt="自由拖拽调整标签顺序，或右键菜单一键左移、右移及关闭其他标签页。" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>自由拖拽调整标签顺序，或右键菜单一键左移、右移及关闭其他标签页。</p>
+
+        <ul>
+          <li><strong>iPad · iPhone</strong>：<strong>长按目标标签并左右拖动</strong>，即可实时调整标签排列顺序。</li>
+          <li><strong>Windows（WinUI 3）</strong>：支持 <strong>鼠标拖拽标签</strong> 至任意位置（包括最末尾）；<strong>右键点击标签</strong> 可调出 <strong>向左移动、向右移动、关闭其他所有标签</strong> 菜单；标签数量较多时会自动横向滚动至当前活动标签。</li>
+          <li><strong>Android</strong>：在顶部标签栏长按拖拽或通过菜单即可轻松整理标签顺序。</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="v104-2">新建、关闭与快捷键切换标签（<code class="language-plaintext highlighter-rouge">v1.0.4</code>）</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_tab_shortcuts.jpg" alt="双手无需离开键盘，即可快速新建空白标签、关闭当前标签并在相邻标签间极速跳转。" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>双手无需离开键盘，即可快速新建空白标签、关闭当前标签并在相邻标签间极速跳转。</p>
+
+        <ul>
+          <li><strong>新建空白标签</strong>：顶部 <strong><code class="language-plaintext highlighter-rouge">+</code></strong> 按钮 · <code class="language-plaintext highlighter-rouge">⌘T</code>（macOS · iPad 外接键盘）· <code class="language-plaintext highlighter-rouge">Ctrl+T</code>（Windows）</li>
+          <li><strong>关闭当前标签</strong>：<code class="language-plaintext highlighter-rouge">⌘W</code>（macOS · iPad）/ <code class="language-plaintext highlighter-rouge">Ctrl+W</code>（Windows）</li>
+          <li><strong>切换上/下一个标签</strong>：macOS · iPad 外接键盘用 <strong><code class="language-plaintext highlighter-rouge">⌘ + ← / →</code></strong>，Windows · Android · DeX 用 <strong><code class="language-plaintext highlighter-rouge">Ctrl + ← / →</code></strong></li>
+          <li><strong>资源管理器联动</strong>：点击文件树中的 <code class="language-plaintext highlighter-rouge">.md</code> 时，若已打开则直接跳转至该标签，否则新建标签打开。</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="v104-3">移动端双指左右滑动切换标签（<code class="language-plaintext highlighter-rouge">v1.0.4</code>）</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_two_finger_swipe.jpg" alt="在 iPhone、iPad 与 Android 上通过双指横向滑动，像翻页一样自然切换已打开的文档标签。" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>在 iPhone、iPad 与 Android 上通过双指横向滑动，像翻页一样自然切换已打开的文档标签。</p>
+
+        <ul>
+          <li><strong>直观滑动方向</strong>：双指 <strong>向左滑 → 下一个标签</strong>，<strong>向右滑 → 上一个标签</strong>，单手或平板握持时都极易操作。</li>
+          <li><strong>零手势冲突</strong>：Preview 与 Code 模式通用，智能避开双指捏合缩放、竖向滚动与扩展边距横向滚动。</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="v104-4">硬件键盘平滑滚动文档（<code class="language-plaintext highlighter-rouge">v1.0.4</code>）</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_kbd_scroll.jpg" alt="无论在只读、批注还是编辑状态下，都能用实体键盘流畅浏览长文档且不丢失光标位置。" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>无论在只读、批注还是编辑状态下，都能用实体键盘流畅浏览长文档且不丢失光标位置。</p>
+
+        <ul>
+          <li><strong>只读与批注模式</strong>：支持 <code class="language-plaintext highlighter-rouge">↑</code>/<code class="language-plaintext highlighter-rouge">↓</code>/<code class="language-plaintext highlighter-rouge">←</code>/<code class="language-plaintext highlighter-rouge">→</code>、<code class="language-plaintext highlighter-rouge">PageUp</code>/<code class="language-plaintext highlighter-rouge">PageDown</code>、<code class="language-plaintext highlighter-rouge">Home</code>/<code class="language-plaintext highlighter-rouge">End</code>、<code class="language-plaintext highlighter-rouge">Space</code>/<code class="language-plaintext highlighter-rouge">Shift+Space</code> 在 Preview 与 Code 视图平滑滚动<em>（macOS 批注模式保留 <code class="language-plaintext highlighter-rouge">Space+拖拽</code> 平移）</em>。</li>
+          <li><strong>编辑中（Preview · Code · 分屏通用）</strong>：按下 <strong><code class="language-plaintext highlighter-rouge">Ctrl + ↑ / ↓</code></strong>（Windows · Android）或 <strong><code class="language-plaintext highlighter-rouge">⌘ + ↑ / ↓</code></strong> · <strong><code class="language-plaintext highlighter-rouge">⌥⌘ + ↑ / ↓</code></strong>（macOS · iPad 外接键盘），在不丢失打字光标的情况下上下滚动。</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="section-1">2. 最近文件历史（<code class="language-plaintext highlighter-rouge">⌃⌘4</code>）与置顶固定</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/man_recent_pin.jpg" alt="在最近文件历史（⌃⌘4）中自由切换时间顺序与文件夹分组视图，并将常用核心文档置顶固定。" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>在最近文件历史（⌃⌘4）中自由切换时间顺序与文件夹分组视图，并将常用核心文档置顶固定。</p>
+
+    <p>当挂载了多个工作区文件夹时，再也不必回忆“昨晚修改的那篇文档存在哪个目录”。</p>
+
+  </div>
+
+  <article class="ms-doc-article">
+    <h3 id="vs-">按时间线查看 vs 按文件夹分组查看</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_recent_view_toggle.jpg" alt="一键切换按最近打开时间排列的时间线视图与按工作区文件夹分组视图。" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>一键切换按最近打开时间排列的时间线视图与按工作区文件夹分组视图。</p>
+
+        <ul>
+          <li>点击左侧极简侧轨的 <strong>时钟图标（<code class="language-plaintext highlighter-rouge">⌃⌘4</code>）</strong>，即可按最近访问时间倒序列出所有近期文档。</li>
+          <li>通过顶部切换按钮，可在 <strong>时间线列表</strong> 与 <strong>工作区文件夹分组视图</strong> 之间自由切换。</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="pin">常用文档顶部置顶（Pin）</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_recent_pin.jpg" alt="点击常用文档旁的图钉图标，即可将其永久置顶固定在最近文件列表最上方。" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>点击常用文档旁的图钉图标，即可将其永久置顶固定在最近文件列表最上方。</p>
+
+        <ul>
+          <li>为每天都会打开的 <code class="language-plaintext highlighter-rouge">TODO.md</code>、本学期核心讲义或项目索引文档点击右侧 <strong>图钉图标</strong>，即可将其永久固定在最近列表最上方。</li>
+          <li>即使文档随后被重命名或移动到其他文件夹，历史记录也会自动追踪最新路径。</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="fuzzyp">3. 极速模糊匹配（Fuzzy）快速打开（<code class="language-plaintext highlighter-rouge">⌘P</code>）</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/man_quickopen_modes.jpg" alt="仅用 ⌘P 快速打开搜索框即可一键切换 3 种模式：模糊搜索文件、输入 # 跳转文档标题、输入 &gt; 直达命令面板执行任意操作。" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>仅用 ⌘P 快速打开搜索框即可一键切换 3 种模式：模糊搜索文件、输入 # 跳转文档标题、输入 &gt; 直达命令面板执行任意操作。</p>
+
+    <p>熟悉 VS Code 或专业 IDE 的用户一定会爱上这个功能：双手无需离开键盘，0.1 秒内直达任意工作区的任何文档。</p>
+
+  </div>
+
+  <article class="ms-doc-article">
+    <h3 id="section-2">模糊搜索：仅输入零散字符即可精准命中</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_quickopen_modes.jpg" alt="按下 ⌘P 仅需输入文件名的零散字符，模糊匹配引擎即可瞬间定位目标文档。" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>按下 ⌘P 仅需输入文件名的零散字符，模糊匹配引擎即可瞬间定位目标文档。</p>
+
+        <ul>
+          <li>按下 <code class="language-plaintext highlighter-rouge">⌘P</code> 后输入文件名的任意片段即可。例如要打开 <code class="language-plaintext highlighter-rouge">04-slides-mp4.md</code> 或 <code class="language-plaintext highlighter-rouge">2026-架构设计-讲义.md</code>，只需输入 <code class="language-plaintext highlighter-rouge">架构 讲义</code> 或 <code class="language-plaintext highlighter-rouge">04 mp4</code> 这样跳字组合，模糊匹配引擎便会将最符合的文件排在首位。</li>
+          <li>使用 <code class="language-plaintext highlighter-rouge">↑</code> / <code class="language-plaintext highlighter-rouge">↓</code> 方向键选中并按 <code class="language-plaintext highlighter-rouge">Enter</code>，立即在新标签页中打开。</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="section-3">同一搜索框内支持 <code class="language-plaintext highlighter-rouge">#</code> 标题跳转与 <code class="language-plaintext highlighter-rouge">&gt;</code> 命令执行</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/manual_shortcuts_hero.jpg" alt="在同一 ⌘P 搜索框中输入 # 跳转标题大纲，输入 &gt; 瞬间切换至命令面板。" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>在同一 ⌘P 搜索框中输入 # 跳转标题大纲，输入 &gt; 瞬间切换至命令面板。</p>
+
+        <p>在 <code class="language-plaintext highlighter-rouge">⌘P</code> 搜索框开头加上一个前缀符号，即可即时切换模式：</p>
+        <ul>
+          <li><strong>输入 <code class="language-plaintext highlighter-rouge">#</code>（当前文档目录跳转）</strong>：在 <code class="language-plaintext highlighter-rouge">#</code> 后输入标题关键字，快速滚动定位到长文档中的指定 <code class="language-plaintext highlighter-rouge">H1–H6</code> 章节。</li>
+          <li><strong>输入 <code class="language-plaintext highlighter-rouge">&gt;</code>（切换命令面板）</strong>：输入 <code class="language-plaintext highlighter-rouge">&gt;</code> 即刻转为 <strong>命令面板（<code class="language-plaintext highlighter-rouge">⇧⌘K</code>）</strong> 模式，直接搜索并执行切换主题、启动幻灯片演示、插入 Mermaid、导出文档等全部应用命令。</li>
+        </ul>
+
+        <blockquote>
+          <p><strong>效率养成建议</strong>：翻找左侧目录树之前，先试试按下 <strong><code class="language-plaintext highlighter-rouge">⌘P</code></strong>。坚持使用三天，您的文档切换与导航速度会有肉眼可见的翻倍提升。</p>
+        </blockquote>
+
+      </div>
+</div>
+  </article>
+
+</section>
 
 <hr />
 
@@ -1694,23 +2108,54 @@
     background: #4ade80;
     display: inline-block;
   }
-  .mq-footer-mail {
+  .mq-footer-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .mq-footer-mail-inline {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 5px;
+    color: #475569;
     font-weight: 600;
-    color: #334155;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 999px;
-    padding: 4px 12px;
     text-decoration: none;
-    transition: border-color 0.14s ease, color 0.14s ease;
+    transition: color 0.14s ease;
   }
-  .mq-footer-mail:hover {
-    border-color: #2563eb;
+  .mq-footer-mail-inline:hover {
     color: #2563eb;
+  }
+  .mq-footer-langs {
+    border-top: 1px solid #eef2f6;
+    padding: 0.85rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.79rem;
+  }
+  .mq-footer-lang-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.79rem;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.14s ease, background 0.14s ease;
+  }
+  .mq-footer-lang-link:hover {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.06);
+  }
+  .mq-footer-lang-link.is-active {
+    color: #0f172a;
+    font-weight: 700;
+    background: #e2e8f0;
   }
   .mq-footer-bottom {
     border-top: 1px solid #e2e8f0;
@@ -1732,9 +2177,9 @@
 
 <footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 pb-4 align-items-start">
-      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
-      <div class="col-lg-4">
+    <div class="row g-4 pb-4 align-items-start justify-content-between">
+      <!-- 좌측: 브랜드 소개 + 공식 스토어 버튼 + 5대 플랫폼 목록 -->
+      <div class="col-lg-5">
         <div class="d-flex align-items-center gap-2 mb-2">
           <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
@@ -1775,113 +2220,106 @@
           </a>
         </div>
 
-        <a href="mailto:support@jiny.app" class="mq-footer-mail">
-          <i class="bi bi-envelope"></i>
-          <span>support@jiny.app</span>
-        </a>
+        <!-- 5대 플랫폼 목록 (스토어 버튼 하단) -->
+        <div class="mq-footer-platforms">
+          <span>macOS</span><span>·</span><span>Windows</span><span>·</span><span>iPad</span><span>·</span><span>iPhone</span><span>·</span><span>Android</span>
+        </div>
       </div>
 
-      <!-- 2열: 제품 -->
-      <div class="col-6 col-md-4 col-lg-2">
-        <div class="mq-footer-heading">产品</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/zh/feature.html" class="mq-footer-link">核心功能</a>
-          </li>
-          
-          <li>
-            <a href="/zh/pricing.html" class="mq-footer-link">价格与方案</a>
-          </li>
-          
-          <li>
-            <a href="/zh/download.html" class="mq-footer-link">下载中心</a>
-          </li>
-          
-          <li>
-            <a href="/zh/start/getting-started/01-install.html" class="mq-footer-link">安装与上手</a>
-          </li>
-          
-          <li>
-            <a href="/zh/changelog.html" class="mq-footer-link">更新日志 (v1.1.1)</a>
-          </li>
-          
-        </ul>
-      </div>
+      <!-- 우측: 제품 & 매뉴얼 2열 배치 -->
+      <div class="col-lg-6 ms-lg-auto">
+        <div class="row g-4 justify-content-lg-end">
+          <div class="col-6 col-sm-5 col-lg-5">
+            <div class="mq-footer-heading">产品</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/zh/feature.html" class="mq-footer-link">核心功能</a>
+              </li>
+              
+              <li>
+                <a href="/zh/pricing.html" class="mq-footer-link">价格与方案</a>
+              </li>
+              
+              <li>
+                <a href="/zh/download.html" class="mq-footer-link">下载中心</a>
+              </li>
+              
+              <li>
+                <a href="/zh/start/getting-started/01-install.html" class="mq-footer-link">安装与上手</a>
+              </li>
+              
+              <li>
+                <a href="/zh/changelog.html" class="mq-footer-link">更新日志 (v1.1.1)</a>
+              </li>
+              
+            </ul>
+          </div>
 
-      <!-- 3열: 매뉴얼 -->
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">使用文档</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/zh/start/"
-               
-               class="mq-footer-link">用户手册</a>
-          </li>
-          
-          <li>
-            <a href="/zh/syntax/"
-               
-               class="mq-footer-link">标准与扩展语法</a>
-          </li>
-          
-          <li>
-            <a href="/zh/syntax/extended/07-charts-collapse.html"
-               
-               class="mq-footer-link">8 类离线图表与折叠块</a>
-          </li>
-          
-          <li>
-            <a href="/zh/start/export/01-export-formats.html"
-               
-               class="mq-footer-link">7 种文档导出 (PPTX·DOCX)</a>
-          </li>
-          
-          <li>
-            <a href="/zh/start/workspace/01-workspace-explorer.html"
-               
-               class="mq-footer-link">工作区与文件管理</a>
-          </li>
-          
-        </ul>
-      </div>
-
-      <!-- 4열: 특화 기능 · 지원 -->
-      <div class="col-12 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">特色工具 · 支持</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/zh/annotation/" class="mq-footer-link">批注 · 演示 · MP4 录课</a>
-          </li>
-          
-          <li>
-            <a href="/zh/git/" class="mq-footer-link">内置可视化 Git</a>
-          </li>
-          
-          <li>
-            <a href="/zh/ai/" class="mq-footer-link">BYOK AI 工作室</a>
-          </li>
-          
-          <li>
-            <a href="/zh/support.html" class="mq-footer-link">技术支持 · FAQ</a>
-          </li>
-          
-          <li>
-            <a href="/zh/privacy.html" class="mq-footer-link">条款与隐私政策</a>
-          </li>
-          
-        </ul>
+          <div class="col-6 col-sm-6 col-lg-5">
+            <div class="mq-footer-heading">使用文档</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/zh/start/"
+                   
+                   class="mq-footer-link">用户手册</a>
+              </li>
+              
+              <li>
+                <a href="/zh/syntax/"
+                   
+                   class="mq-footer-link">标准与扩展语法</a>
+              </li>
+              
+              <li>
+                <a href="/zh/syntax/extended/07-charts-collapse.html"
+                   
+                   class="mq-footer-link">8 类离线图表与折叠块</a>
+              </li>
+              
+              <li>
+                <a href="/zh/start/export/01-export-formats.html"
+                   
+                   class="mq-footer-link">7 种文档导出 (PPTX·DOCX)</a>
+              </li>
+              
+              <li>
+                <a href="/zh/start/workspace/01-workspace-explorer.html"
+                   
+                   class="mq-footer-link">工作区与文件管理</a>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <!-- 하단 언어 선택 바 (7개 국어 · 중앙 배치) -->
+    <div class="mq-footer-langs" aria-label="Language selection">
+      <a href="/" class="mq-footer-lang-link " data-lang="en">English</a>
+      <a href="/ko/" class="mq-footer-lang-link " data-lang="ko">한국어</a>
+      <a href="/jp/" class="mq-footer-lang-link " data-lang="jp">日本語</a>
+      <a href="/zh/" class="mq-footer-lang-link is-active" data-lang="zh">中文</a>
+      <a href="/de/" class="mq-footer-lang-link " data-lang="de">Deutsch</a>
+      <a href="/es/" class="mq-footer-lang-link " data-lang="es">Español</a>
+      <a href="/fr/" class="mq-footer-lang-link " data-lang="fr">Français</a>
+    </div>
+
+    <!-- 하단 바: 그레이스케일 로고 + 저작권 + 문의 메일 + 정책 링크 -->
     <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mq-footer-gray-brand text-secondary">
         <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
         <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. 保留所有权利。</span>
-        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
+        <span class="text-muted">·</span>
+        <a href="mailto:support@jiny.app" class="mq-footer-mail-inline">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>support@jiny.app</span>
+        </a>
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
         <a href="/zh/support.html" class="mq-footer-link" style="font-size: 0.79rem;">技术支持</a>

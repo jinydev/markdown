@@ -770,22 +770,190 @@
     margin-top: 0.25rem;
     margin-bottom: 1.15rem;
   }
-  .bd-content > h2 {
-    font-size: 1.32rem;
-    font-weight: 750;
+  .bd-content > h2,
+  .bd-content section.ms-doc-section > h2,
+  .bd-content section.ms-doc-major > h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
     color: #0f172a;
     margin-top: 2.35rem;
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.45rem;
-    border-bottom: 1px solid #eef2f6;
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
     letter-spacing: -0.015em;
   }
-  .bd-content > h3 {
+  .bd-content > h3,
+  .bd-content article.ms-doc-article > h3,
+  .bd-content section.ms-doc-topic > h3 {
     font-size: 1.08rem;
     font-weight: 700;
-    color: #1e293b;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 0.95rem;
+  }
+  .bd-content > h3 {
     margin-top: 1.65rem;
     margin-bottom: 0.6rem;
+  }
+  /* Semantic editorial hierarchy:
+     - <section class="ms-doc-section"> (##): Title -> Wide Visual Image -> Overview Explanation -> nested <article>s
+     - <article class="ms-doc-article"> (###): Title -> Left Thumbnail + generous 2rem gap + Right Lead & Bullets
+       (Mobile <768px: Title -> Thumbnail -> Lead -> Bullets vertically) */
+  .ms-doc-section {
+    padding: 0.6rem 0 1.4rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+  .ms-doc-section > h2 {
+    margin-top: 1.35rem !important;
+  }
+  .ms-doc-section-media {
+    margin: 0.95rem 0 1rem;
+  }
+  .ms-doc-section-media img {
+    width: 100%;
+    aspect-ratio: 16 / 8.5;
+    max-height: 300px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-section-intro {
+    margin-bottom: 1.35rem;
+  }
+  .ms-doc-section-intro p {
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-section-intro p:first-child {
+    font-weight: 500;
+    color: #1e293b;
+  }
+  .ms-doc-section-intro p:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article,
+  .ms-doc-topic {
+    padding: 1.45rem 0 1.55rem;
+    border-top: 1px solid #eef2f6;
+  }
+  .ms-doc-article:last-child {
+    padding-bottom: 0.45rem;
+  }
+  .ms-doc-article-grid,
+  .ms-doc-topic-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .ms-doc-article-media,
+  .ms-doc-topic-media {
+    width: 215px;
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .ms-doc-article-media img,
+  .ms-doc-topic-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-article-body,
+  .ms-doc-topic-body {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .ms-doc-article-lead,
+  .ms-doc-article-body > p:first-child,
+  .ms-doc-topic-lead {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1.65;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+  }
+  .ms-doc-article-body ul,
+  .ms-doc-article-body ol,
+  .ms-doc-topic-body ul,
+  .ms-doc-topic-body ol {
+    margin-bottom: 0;
+    padding-left: 1.2rem;
+  }
+  .ms-doc-article-body li,
+  .ms-doc-topic-body li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-body li:last-child,
+  .ms-doc-topic-body li:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article-body > p:not(.ms-doc-article-lead) {
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide {
+    margin-top: 0.95rem;
+  }
+  .ms-doc-article-wide ul,
+  .ms-doc-article-wide ol {
+    margin-bottom: 0.5rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-article-wide li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-wide p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide > :last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-section-intro ul,
+  .ms-doc-section-intro ol {
+    margin-bottom: 0.65rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-section-intro li {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-section-intro > :last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 767.98px) {
+    .ms-doc-section-media img {
+      aspect-ratio: 16 / 9.5;
+      max-height: 220px;
+    }
+    .ms-doc-article-grid,
+    .ms-doc-topic-grid {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .ms-doc-article-media,
+    .ms-doc-topic-media {
+      width: 100%;
+    }
   }
   .bd-content > p,
   .bd-content > ul li,
@@ -829,16 +997,96 @@
     margin: 2rem 0;
     opacity: 1;
   }
-  .bd-content pre {
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
+  .bd-content div.highlighter-rouge {
+    margin: 1.15rem 0;
   }
+  .bd-content div.highlight,
+  .bd-content .highlight {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0;
+    border-radius: 0;
+  }
+  .bd-content pre,
+  .bd-content .highlight pre {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    padding: 1.05rem 1.25rem !important;
+    margin: 0 !important;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.68;
+  }
+  .bd-content pre code,
+  .bd-content .highlight pre code {
+    background: transparent !important;
+    color: #f1f5f9 !important;
+    padding: 0 !important;
+    font-size: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  /* High-contrast Dark Studio Rouge Syntax Palette (WCAG AAA on #0f172a) */
+  .bd-content .highlight .p,
+  .bd-content .highlight .pi { color: #38bdf8 !important; font-weight: 600; }
+  .bd-content .highlight .gh,
+  .bd-content .highlight .gu { color: #93c5fd !important; font-weight: 700; }
+  .bd-content .highlight .gs { color: #ffffff !important; font-weight: 700; }
+  .bd-content .highlight .ge,
+  .bd-content .highlight .ges { color: #e2e8f0 !important; font-style: italic; }
+  .bd-content .highlight .gt { color: #a5b4fc !important; }
+  .bd-content .highlight .sb,
+  .bd-content .highlight .s,
+  .bd-content .highlight .s1,
+  .bd-content .highlight .s2,
+  .bd-content .highlight .sc,
+  .bd-content .highlight .sh,
+  .bd-content .highlight .si,
+  .bd-content .highlight .sr,
+  .bd-content .highlight .ss,
+  .bd-content .highlight .sx { color: #86efac !important; }
+  .bd-content .highlight .nv,
+  .bd-content .highlight .na,
+  .bd-content .highlight .nl { color: #fcd34d !important; }
+  .bd-content .highlight .se { color: #f9a8d4 !important; font-weight: 600; }
+  .bd-content .highlight .nt,
+  .bd-content .highlight .k,
+  .bd-content .highlight .kc,
+  .bd-content .highlight .kd,
+  .bd-content .highlight .kn,
+  .bd-content .highlight .kp,
+  .bd-content .highlight .kr,
+  .bd-content .highlight .kt,
+  .bd-content .highlight .o { color: #c4b5fd !important; }
+  .bd-content .highlight .m,
+  .bd-content .highlight .mi,
+  .bd-content .highlight .mf,
+  .bd-content .highlight .mh,
+  .bd-content .highlight .mo,
+  .bd-content .highlight .nb,
+  .bd-content .highlight .nc,
+  .bd-content .highlight .nf,
+  .bd-content .highlight .nn,
+  .bd-content .highlight .no { color: #7dd3fc !important; }
+  .bd-content .highlight .c,
+  .bd-content .highlight .c1,
+  .bd-content .highlight .cm,
+  .bd-content .highlight .cp,
+  .bd-content .highlight .cs,
+  .bd-content .highlight .go,
+  .bd-content .highlight .gp { color: #94a3b8 !important; }
+  .bd-content .highlight .gd,
+  .bd-content .highlight .err,
+  .bd-content .highlight .gr { color: #fca5a5 !important; }
+  .bd-content .highlight .gi { color: #86efac !important; }
   .bd-content code:not(pre code) {
     background: #f1f5f9;
-    color: #1e293b;
-    padding: 0.12rem 0.38rem;
+    color: #0f172a;
+    padding: 0.14rem 0.42rem;
     border-radius: 5px;
     font-size: 0.86em;
+    border: 1px solid #e2e8f0;
   }
 </style>
 
@@ -1448,48 +1696,60 @@
 
 <p>MarkSketch ofrece dos métodos de instalación según tu entorno y preferencia de pago: <strong>1. Tiendas oficiales de aplicaciones</strong> y <strong>2. Descarga directa con licencia perpetua (Standalone · compra única en Polar)</strong>. <strong>Ambos métodos incluyen el 100 % de las mismas funciones</strong>; solo cambian el sistema de activación de licencia y el método de actualización.</p>
 
-<h2 id="comparativa-de-los-dos-métodos-de-instalación-y-compra">Comparativa de los dos métodos de instalación y compra</h2>
+<section class="ms-doc-section">
+  <h2 id="comparativa-de-los-dos-mtodos-de-instalacin-y-compra">Comparativa de los dos métodos de instalación y compra</h2>
 
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Criterio</th>
-      <th style="text-align: left">Método 1 · Tiendas oficiales</th>
-      <th style="text-align: left">Método 2 · Compra directa (Windows Standalone)</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left"><strong>Canal de distribución</strong></td>
-      <td style="text-align: left"><strong>Apple App Store · Microsoft Store · Google Play</strong></td>
-      <td style="text-align: left">Descarga directa de <code class="language-plaintext highlighter-rouge">.dmg</code> para macOS y <code class="language-plaintext highlighter-rouge">.exe</code> para Windows desde el sitio oficial (<code class="language-plaintext highlighter-rouge">mark.jiny.app</code>)</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>Diferencia de funciones</strong></td>
-      <td style="text-align: left"><strong>100 % idénticas</strong> (edición · anotación con margen expandido · pizarra · presentación 16:9 · grabación MP4 · dictado · Git · IA)</td>
-      <td style="text-align: left"><strong>100 % idénticas</strong></td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>Pago y licencia</strong></td>
-      <td style="text-align: left">Compras dentro de la app (<strong>suscripción Basic/Pro/Premium</strong> + opción Vitalicia)</td>
-      <td style="text-align: left"><strong>Sin suscripción · licencia perpetua de pago único ($79.99, Polar.sh MoR)</strong> → activación por clave de serie <em>(incluye claves sin conexión <code class="language-plaintext highlighter-rouge">MSK1-...</code>)</em></td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>Actualizaciones</strong></td>
-      <td style="text-align: left">Actualización automática en segundo plano desde cada tienda oficial</td>
-      <td style="text-align: left">El instalador detecta la instalación existente automáticamente (actualizar o desinstalar)</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>Recomendado para</strong></td>
-      <td style="text-align: left">Quienes prefieren actualizaciones automáticas y una cuenta unificada de tienda</td>
-      <td style="text-align: left">Quienes desean compra única sin suscripción o PCs/instituciones Windows con acceso restringido a la tienda</td>
-    </tr>
-  </tbody>
-</table>
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/download/download_hero_desktop.jpg" alt="Comparativa de los dos métodos de instalación y compra" loading="lazy" />
+</figure>
 
-<h3 id="método-1--tiendas-oficiales-acceso-directo-a-cada-tienda-tras-aprobación">Método 1 · Tiendas oficiales (acceso directo a cada tienda tras aprobación)</h3>
+  <div class="ms-doc-section-intro">
 
-<style>
+    <table>
+      <thead>
+        <tr>
+          <th style="text-align: left">Criterio</th>
+          <th style="text-align: left">Método 1 · Tiendas oficiales</th>
+          <th style="text-align: left">Método 2 · Compra directa (Windows Standalone)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="text-align: left"><strong>Canal de distribución</strong></td>
+          <td style="text-align: left"><strong>Apple App Store · Microsoft Store · Google Play</strong></td>
+          <td style="text-align: left">Descarga directa de <code class="language-plaintext highlighter-rouge">.dmg</code> para macOS y <code class="language-plaintext highlighter-rouge">.exe</code> para Windows desde el sitio oficial (<code class="language-plaintext highlighter-rouge">mark.jiny.app</code>)</td>
+        </tr>
+        <tr>
+          <td style="text-align: left"><strong>Diferencia de funciones</strong></td>
+          <td style="text-align: left"><strong>100 % idénticas</strong> (edición · anotación con margen expandido · pizarra · presentación 16:9 · grabación MP4 · dictado · Git · IA)</td>
+          <td style="text-align: left"><strong>100 % idénticas</strong></td>
+        </tr>
+        <tr>
+          <td style="text-align: left"><strong>Pago y licencia</strong></td>
+          <td style="text-align: left">Compras dentro de la app (<strong>suscripción Basic/Pro/Premium</strong> + opción Vitalicia)</td>
+          <td style="text-align: left"><strong>Sin suscripción · licencia perpetua de pago único ($79.99, Polar.sh MoR)</strong> → activación por clave de serie <em>(incluye claves sin conexión <code class="language-plaintext highlighter-rouge">MSK1-...</code>)</em></td>
+        </tr>
+        <tr>
+          <td style="text-align: left"><strong>Actualizaciones</strong></td>
+          <td style="text-align: left">Actualización automática en segundo plano desde cada tienda oficial</td>
+          <td style="text-align: left">El instalador detecta la instalación existente automáticamente (actualizar o desinstalar)</td>
+        </tr>
+        <tr>
+          <td style="text-align: left"><strong>Recomendado para</strong></td>
+          <td style="text-align: left">Quienes prefieren actualizaciones automáticas y una cuenta unificada de tienda</td>
+          <td style="text-align: left">Quienes desean compra única sin suscripción o PCs/instituciones Windows con acceso restringido a la tienda</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+  <article class="ms-doc-article">
+    <h3 id="mtodo-1--tiendas-oficiales-acceso-directo-a-cada-tienda-tras-aprobacin">Método 1 · Tiendas oficiales (acceso directo a cada tienda tras aprobación)</h3>
+
+    <div class="ms-doc-article-wide">
+
+      <style>
 .mq-store-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1614,7 +1874,7 @@
 }
 </style>
 
-<div class="mq-store-grid my-3">
+      <div class="mq-store-grid my-3">
   <!-- Windows Microsoft Store (LIVE) -->
   <a href="https://apps.microsoft.com/detail/9NLJ1FL3M3QT" target="_blank" rel="noopener" class="mq-store-badge mq-store-badge-live" aria-label="Microsoft Store">
     <span class="mq-store-icon" aria-hidden="true">
@@ -1682,9 +1942,15 @@
   </a>
 </div>
 
-<h3 id="install-direct">Método 2 · Descarga directa y licencia perpetua de pago único en Polar (Windows Standalone)</h3>
+    </div>
+  </article>
 
-<style>
+  <article class="ms-doc-article">
+    <h3 id="install-direct">Método 2 · Descarga directa y licencia perpetua de pago único en Polar (Windows Standalone)</h3>
+
+    <div class="ms-doc-article-wide">
+
+      <style>
 .mq-direct-box {
   background: #ffffff;
   border: 1px solid #dbe4f0;
@@ -1796,7 +2062,7 @@
 }
 </style>
 
-<div id="direct-purchase" class="mq-direct-box" style="scroll-margin-top: 84px;">
+      <div id="direct-purchase" class="mq-direct-box" style="scroll-margin-top: 84px;">
   <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
     <div style="max-width: 680px;">
       <span class="mq-pill-tag mb-2" style="background: #eef2ff; color: #3730a3;">
@@ -1962,46 +2228,60 @@
   </div>
 </div>
 
-<hr />
+    </div>
+  </article>
 
-<h3 id="guía-de-compra-directa-para-windows-standalone-y-activación-por-clave-de-polar">Guía de compra directa para Windows Standalone y activación por clave de Polar</h3>
+  <article class="ms-doc-article">
+    <h3 id="gua-de-compra-directa-para-windows-standalone-y-activacin-por-clave-de-polar">Guía de compra directa para Windows Standalone y activación por clave de Polar</h3>
 
-<ol>
-  <li><strong>Descargar el instalador y ejecutar el asistente</strong>
-    <ul>
-      <li>Descarga el instalador correspondiente a la arquitectura de tu PC desde la sección superior:
-        <ul>
-          <li>PC Windows de 64 bits Intel / AMD: <a href="/downloads/windows/MarkSketch_Setup_1.1.1_x64.exe"><code class="language-plaintext highlighter-rouge">MarkSketch_Setup_1.1.1_x64.exe</code></a> (<code class="language-plaintext highlighter-rouge">51.6 MB</code>)</li>
-          <li>PC Windows ARM64 (Surface Pro 11 · Snapdragon X · Parallels): <a href="/downloads/windows/MarkSketch_Setup_1.1.1_ARM64.exe"><code class="language-plaintext highlighter-rouge">MarkSketch_Setup_1.1.1_ARM64.exe</code></a> (<code class="language-plaintext highlighter-rouge">47.4 MB</code>)</li>
-        </ul>
-      </li>
-      <li>El asistente de instalación está disponible en <strong>8 idiomas</strong>, instala la app en <code class="language-plaintext highlighter-rouge">JinyDev\MarkSketch</code> y registra automáticamente las asociaciones de archivos <code class="language-plaintext highlighter-rouge">.md</code>/<code class="language-plaintext highlighter-rouge">.markdown</code> junto con la entrada de desinstalación en el Panel de control. Si lo ejecutas de nuevo en un equipo ya instalado, te permitirá elegir entre <strong>Actualizar/Reinstalar</strong> o <strong>Desinstalar</strong>.</li>
-      <li><em>(Aviso de Windows SmartScreen)</em> Si aparece el aviso de protección de Windows al ejecutar el <code class="language-plaintext highlighter-rouge">.exe</code> por primera vez, haz clic en <strong><code class="language-plaintext highlighter-rouge">Más información → Ejecutar de todas formas</code></strong>.</li>
-    </ul>
-  </li>
-  <li><strong>Iniciar la prueba gratuita completa de 30 días</strong>
-    <ul>
-      <li>Nada más instalar la aplicación, disfruta de todas las funciones Premium durante 30 días sin registrar ninguna tarjeta de pago.</li>
-    </ul>
-  </li>
-  <li><strong>Adquirir la licencia perpetua de pago único en Polar.sh (MoR)</strong>
-    <ul>
-      <li>Haz clic en el botón <strong><code class="language-plaintext highlighter-rouge">Comprar licencia vitalicia en Polar</code></strong> (o en <strong><code class="language-plaintext highlighter-rouge">Comprar en Polar</code></strong> dentro de la app) para ir a la página de pago de <strong>Polar.sh</strong>.</li>
-      <li>Polar actúa como <strong>Merchant of Record (MoR)</strong> oficial, gestionando pagos con tarjeta internacionales e impuestos (VAT/GST) con factura, y envía automáticamente tu <strong>clave de serie personal por correo electrónico</strong> al instante.</li>
-    </ul>
-  </li>
-  <li><strong>Activar la clave en la app y transferirla a otro PC</strong>
-    <ul>
-      <li>Haz clic en la insignia de prueba en la esquina superior derecha de MarkSketch (o ve a <strong><code class="language-plaintext highlighter-rouge">Ajustes → Introducir clave de serie / Comprar</code></strong>), pega la <strong>clave recibida de Polar</strong> y pulsa <strong><code class="language-plaintext highlighter-rouge">[Activar clave de serie]</code></strong> para desbloquear de forma permanente todas las funciones Premium.</li>
-      <li><em>(Claves para beta testers, colaboradores o instituciones)</em> Las claves firmadas sin conexión (<code class="language-plaintext highlighter-rouge">MSK1-...</code>) emitidas por el desarrollador se validan al instante en el mismo campo sin necesidad de conexión a Internet.</li>
-      <li>Para migrar a un nuevo equipo, ve a <strong><code class="language-plaintext highlighter-rouge">Ajustes → Información / Liberar licencia → Liberar licencia en este PC</code></strong> (o utiliza el <strong>portal de clientes de Polar</strong>) para desactivar el equipo anterior y vuelve a introducir tu clave en el nuevo PC.</li>
-    </ul>
-  </li>
-</ol>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/pricing_polar_license.jpg" alt="Guía de compra directa para Windows Standalone y activación por clave de Polar" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<hr />
+        <ol>
+          <li><strong>Descargar el instalador y ejecutar el asistente</strong>
+            <ul>
+              <li>Descarga el instalador correspondiente a la arquitectura de tu PC desde la sección superior:
+                <ul>
+                  <li>PC Windows de 64 bits Intel / AMD: <a href="/downloads/windows/MarkSketch_Setup_1.1.1_x64.exe"><code class="language-plaintext highlighter-rouge">MarkSketch_Setup_1.1.1_x64.exe</code></a> (<code class="language-plaintext highlighter-rouge">51.6 MB</code>)</li>
+                  <li>PC Windows ARM64 (Surface Pro 11 · Snapdragon X · Parallels): <a href="/downloads/windows/MarkSketch_Setup_1.1.1_ARM64.exe"><code class="language-plaintext highlighter-rouge">MarkSketch_Setup_1.1.1_ARM64.exe</code></a> (<code class="language-plaintext highlighter-rouge">47.4 MB</code>)</li>
+                </ul>
+              </li>
+              <li>El asistente de instalación está disponible en <strong>8 idiomas</strong>, instala la app en <code class="language-plaintext highlighter-rouge">JinyDev\MarkSketch</code> y registra automáticamente las asociaciones de archivos <code class="language-plaintext highlighter-rouge">.md</code>/<code class="language-plaintext highlighter-rouge">.markdown</code> junto con la entrada de desinstalación en el Panel de control. Si lo ejecutas de nuevo en un equipo ya instalado, te permitirá elegir entre <strong>Actualizar/Reinstalar</strong> o <strong>Desinstalar</strong>.</li>
+              <li><em>(Aviso de Windows SmartScreen)</em> Si aparece el aviso de protección de Windows al ejecutar el <code class="language-plaintext highlighter-rouge">.exe</code> por primera vez, haz clic en <strong><code class="language-plaintext highlighter-rouge">Más información → Ejecutar de todas formas</code></strong>.</li>
+            </ul>
+          </li>
+        </ol>
 
-<figure class="ms-doc-figure my-4 pb-3" style="border-bottom: 1px solid #eef2f6;">
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ol start="2">
+        <li><strong>Iniciar la prueba gratuita completa de 30 días</strong>
+          <ul>
+            <li>Nada más instalar la aplicación, disfruta de todas las funciones Premium durante 30 días sin registrar ninguna tarjeta de pago.</li>
+          </ul>
+        </li>
+        <li><strong>Adquirir la licencia perpetua de pago único en Polar.sh (MoR)</strong>
+          <ul>
+            <li>Haz clic en el botón <strong><code class="language-plaintext highlighter-rouge">Comprar licencia vitalicia en Polar</code></strong> (o en <strong><code class="language-plaintext highlighter-rouge">Comprar en Polar</code></strong> dentro de la app) para ir a la página de pago de <strong>Polar.sh</strong>.</li>
+            <li>Polar actúa como <strong>Merchant of Record (MoR)</strong> oficial, gestionando pagos con tarjeta internacionales e impuestos (VAT/GST) con factura, y envía automáticamente tu <strong>clave de serie personal por correo electrónico</strong> al instante.</li>
+          </ul>
+        </li>
+        <li><strong>Activar la clave en la app y transferirla a otro PC</strong>
+          <ul>
+            <li>Haz clic en la insignia de prueba en la esquina superior derecha de MarkSketch (o ve a <strong><code class="language-plaintext highlighter-rouge">Ajustes → Introducir clave de serie / Comprar</code></strong>), pega la <strong>clave recibida de Polar</strong> y pulsa <strong><code class="language-plaintext highlighter-rouge">[Activar clave de serie]</code></strong> para desbloquear de forma permanente todas las funciones Premium.</li>
+            <li><em>(Claves para beta testers, colaboradores o instituciones)</em> Las claves firmadas sin conexión (<code class="language-plaintext highlighter-rouge">MSK1-...</code>) emitidas por el desarrollador se validan al instante en el mismo campo sin necesidad de conexión a Internet.</li>
+            <li>Para migrar a un nuevo equipo, ve a <strong><code class="language-plaintext highlighter-rouge">Ajustes → Información / Liberar licencia → Liberar licencia en este PC</code></strong> (o utiliza el <strong>portal de clientes de Polar</strong>) para desactivar el equipo anterior y vuelve a introducir tu clave en el nuevo PC.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <figure class="ms-doc-figure my-4 pb-3" style="border-bottom: 1px solid #eef2f6;">
   <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-2">
     <div>
       <div class="text-uppercase fw-bold" style="color: #4f46e5; font-size: 0.7rem; letter-spacing: 0.06em;">CAPTURA REAL · ESPACIO DE TRABAJO</div>
@@ -2042,188 +2322,422 @@
   
 </figure>
 
-<h2 id="1-requisitos-del-sistema-por-plataforma">1. Requisitos del sistema por plataforma</h2>
+    </div>
+  </article>
+</section>
 
-<h3 id="macos">macOS</h3>
-<ul>
-  <li><strong>SO compatible</strong>: macOS 14.0 (Sonoma) o posterior (Apple Silicon · Intel)</li>
-  <li><strong>Características</strong>: App 100 % nativa de macOS · control de versiones Git integrado · Vista rápida en Finder (Quick Look) · 8 idiomas</li>
-  <li><strong>Distribución</strong>: <strong>Apple App Store</strong> (suscripción unificada con iPad e iPhone) e instalador directo <code class="language-plaintext highlighter-rouge">.dmg</code></li>
-</ul>
+<section class="ms-doc-section">
+  <h2 id="requisitos-del-sistema-por-plataforma">1. Requisitos del sistema por plataforma</h2>
 
-<h3 id="windows">Windows</h3>
-<ul>
-  <li><strong>SO compatible</strong>: Windows 10 (19041+) / Windows 11 (<code class="language-plaintext highlighter-rouge">x64</code> · <code class="language-plaintext highlighter-rouge">ARM64</code> nativo)</li>
-  <li><strong>Tecnología nativa</strong>: WinUI 3 + Windows App SDK 1.6 + Edge WebView2 integrado en el SO (interfaz Mica)</li>
-  <li><strong>Distribución</strong>: Paquete oficial MSIX en <strong>Microsoft Store</strong> + <strong>instalador independiente Standalone <code class="language-plaintext highlighter-rouge">.exe</code> con compra única en Polar</strong></li>
-</ul>
-
-<h3 id="ipad--iphone">iPad · iPhone</h3>
-<ul>
-  <li><strong>SO compatible</strong>: iPadOS 17.0 o posterior · iOS 17.0 o posterior (app Universal)</li>
-  <li><strong>Características</strong>: App nativa de iPadOS e iOS · rechazo de palma con Apple Pencil · Git integrado · 8 idiomas</li>
-  <li><strong>Distribución</strong>: <strong>Apple App Store</strong> (incluido en la misma suscripción que Mac)</li>
-</ul>
-
-<h3 id="android">Android</h3>
-<ul>
-  <li><strong>SO compatible</strong>: Android 8.0 (API 26) o posterior — teléfonos clásicos · plegables · tablets de 14”</li>
-  <li><strong>Tecnología nativa</strong>: Java 17 puro + AndroidX + Material 3 + WebView</li>
-  <li><strong>Distribución</strong>: <strong>Google Play</strong> (unificado para todos los factores de forma)</li>
-</ul>
-
-<blockquote>
-  <p><strong>Prueba gratuita de 30 días con todas las funciones Premium</strong>: Al instalar la aplicación desde cualquier tienda, dispones de 30 días de acceso completo sin introducir datos de pago. Una vez finalizada la prueba, la lectura de tus archivos <code class="language-plaintext highlighter-rouge">.md</code> locales (solo lectura) y las 4 exportaciones básicas (PDF · HTML · <code class="language-plaintext highlighter-rouge">.md</code> compatible con GitHub · <code class="language-plaintext highlighter-rouge">.md</code> combinado) siguen siendo gratuitas para siempre.</p>
-</blockquote>
-
-<hr />
-
-<h2 id="2-descarga-e-instalación-detallada-por-plataforma">2. Descarga e instalación detallada por plataforma</h2>
-
-<figure class="my-4">
-  <img src="/assets/img/features/platform_02_windows.jpg" alt="Instala con un clic desde las tiendas oficiales o mediante los instaladores directos (.exe en Windows y .dmg notarizado por Apple en macOS) con 30 días de prueba Premium completa." loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
-  
-  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
-    Instala con un clic desde las tiendas oficiales o mediante los instaladores directos (.exe en Windows y .dmg notarizado por Apple en macOS) con 30 días de prueba Premium completa.
-  </figcaption>
-  
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/start-ecosystem.jpg" alt="1. Requisitos del sistema por plataforma" loading="lazy" />
 </figure>
 
-<h3 id="install-apple">Apple App Store — macOS · iPad · iPhone</h3>
+  <article class="ms-doc-article">
+    <h3 id="macos">macOS</h3>
 
-<p>Disponible como una sola aplicación universal en <strong>Mac App Store</strong> e <strong>iOS/iPadOS App Store</strong>.</p>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_01_mac.jpg" alt="macOS" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<h4 id="instalación-en-macos">Instalación en macOS</h4>
-<ol>
-  <li>Abre la app <strong>App Store</strong> en tu Mac y busca <strong><code class="language-plaintext highlighter-rouge">MarkSketch</code></strong>.</li>
-  <li>Haz clic en <strong><code class="language-plaintext highlighter-rouge">Obtener</code></strong> para descargarla con verificación de firma de Apple directamente en la carpeta <code class="language-plaintext highlighter-rouge">Aplicaciones</code>.</li>
-  <li>Tras el primer inicio, selecciona <strong><code class="language-plaintext highlighter-rouge">Añadir carpeta al espacio de trabajo</code> (<code class="language-plaintext highlighter-rouge">⇧⌘O</code>)</strong> en el explorador izquierdo para vincular de inmediato tus carpetas locales de Markdown o de <strong>iCloud Drive</strong>.</li>
-  <li><em>(Instalación con paquete directo)</em> Abre <code class="language-plaintext highlighter-rouge">MarkSketch-1.1.1-Standalone-arm64.dmg</code> (Apple Silicon) o <code class="language-plaintext highlighter-rouge">MarkSketch-1.1.1-Standalone-x86_64.dmg</code> (Intel), ambos notarizados oficialmente por Apple, y arrastra <code class="language-plaintext highlighter-rouge">MarkSketch.app</code> a la carpeta <code class="language-plaintext highlighter-rouge">Applications</code>.</li>
-</ol>
+        <ul>
+          <li><strong>SO compatible</strong>: macOS 14.0 (Sonoma) o posterior (Apple Silicon · Intel)</li>
+          <li><strong>Características</strong>: App 100 % nativa de macOS · control de versiones Git integrado · Vista rápida en Finder (Quick Look) · 8 idiomas</li>
+          <li><strong>Distribución</strong>: <strong>Apple App Store</strong> (suscripción unificada con iPad e iPhone) e instalador directo <code class="language-plaintext highlighter-rouge">.dmg</code></li>
+        </ul>
 
-<h4 id="instalación-en-ipad--iphone">Instalación en iPad · iPhone</h4>
-<ol>
-  <li>Abre la <strong>App Store</strong> en tu iPad o iPhone, busca <strong><code class="language-plaintext highlighter-rouge">MarkSketch</code></strong> y toca <strong><code class="language-plaintext highlighter-rouge">Obtener</code></strong>.</li>
-  <li>Al abrir la app, tendrás listos tu biblioteca predeterminada y la guía de bienvenida, con tres espacios de almacenamiento a elegir: <strong>1. Biblioteca interna de la app, 2. Carpetas locales externas del dispositivo y 3. iCloud Drive</strong>.</li>
-  <li>Si ya cuentas con una suscripción anual unificada en Mac, toca <strong><code class="language-plaintext highlighter-rouge">Ajustes → Restaurar compras anteriores</code></strong> para activarla al instante en iPad e iPhone sin coste adicional.</li>
-</ol>
+      </div>
+</div>
+  </article>
 
-<hr />
+  <article class="ms-doc-article">
+    <h3 id="windows">Windows</h3>
 
-<h3 id="install-windows">Microsoft Store — Windows 10 / 11 (<code class="language-plaintext highlighter-rouge">x64</code> · <code class="language-plaintext highlighter-rouge">ARM64</code>)</h3>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_02_windows.jpg" alt="Windows" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<p>La edición de Windows se distribuye como paquete oficial <strong>MSIX</strong> de Microsoft para una instalación, actualización y desinstalación limpias sin instalar runtimes manualmente.</p>
+        <ul>
+          <li><strong>SO compatible</strong>: Windows 10 (19041+) / Windows 11 (<code class="language-plaintext highlighter-rouge">x64</code> · <code class="language-plaintext highlighter-rouge">ARM64</code> nativo)</li>
+          <li><strong>Tecnología nativa</strong>: WinUI 3 + Windows App SDK 1.6 + Edge WebView2 integrado en el SO (interfaz Mica)</li>
+          <li><strong>Distribución</strong>: Paquete oficial MSIX en <strong>Microsoft Store</strong> + <strong>instalador independiente Standalone <code class="language-plaintext highlighter-rouge">.exe</code> con compra única en Polar</strong></li>
+        </ul>
 
-<ol>
-  <li>Abre <strong>Microsoft Store</strong> desde el menú Inicio de Windows y busca <strong><code class="language-plaintext highlighter-rouge">MarkSketch</code></strong>.</li>
-  <li>Haz clic en <strong><code class="language-plaintext highlighter-rouge">Descargar / Instalar</code></strong> para instalar automáticamente el paquete nativo correspondiente a tu arquitectura (<code class="language-plaintext highlighter-rouge">x64</code> Intel/AMD o <code class="language-plaintext highlighter-rouge">ARM64</code> Snapdragon X).</li>
-  <li>Al completar la instalación, se configuran automáticamente las siguientes integraciones:
-    <ul>
-      <li><strong>Asociación en el Explorador de Windows</strong>: Al hacer doble clic en archivos <code class="language-plaintext highlighter-rouge">.md</code>, <code class="language-plaintext highlighter-rouge">.markdown</code> o <code class="language-plaintext highlighter-rouge">.mkd</code>, se abren directamente en MarkSketch.</li>
-      <li><strong>Carpeta predeterminada y detección de OneDrive</strong>: Se prepara automáticamente <code class="language-plaintext highlighter-rouge">Documentos\MarkSketch</code> y, si existe <code class="language-plaintext highlighter-rouge">%OneDrive%\MarkSketch</code>, se añade de forma automática a tu espacio de trabajo.</li>
-      <li><strong>Edge WebView2 nativo del sistema</strong>: Aprovecha Edge WebView2 y el material Mica integrados en Windows 11 para ofrecer un rendimiento ligero y nítido.</li>
-    </ul>
-  </li>
-</ol>
+      </div>
+</div>
+  </article>
 
-<hr />
+  <article class="ms-doc-article">
+    <h3 id="ipad--iphone">iPad · iPhone</h3>
 
-<h3 id="install-android">Google Play — Teléfonos Android · Plegables · Tablets de 14”</h3>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_03_ios.jpg" alt="iPad · iPhone" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<p>La edición de Android está desarrollada en <strong>Java 17 puro y nativo</strong> (sin Kotlin ni Flutter), lo que le permite ejecutarse con fluidez desde teléfonos veteranos (Android 8.0) hasta los últimos plegables y tablets de gran formato de 14 pulgadas.</p>
+        <ul>
+          <li><strong>SO compatible</strong>: iPadOS 17.0 o posterior · iOS 17.0 o posterior (app Universal)</li>
+          <li><strong>Características</strong>: App nativa de iPadOS e iOS · rechazo de palma con Apple Pencil · Git integrado · 8 idiomas</li>
+          <li><strong>Distribución</strong>: <strong>Apple App Store</strong> (incluido en la misma suscripción que Mac)</li>
+        </ul>
 
-<ol>
-  <li>Abre <strong>Google Play Store</strong> en tu teléfono o tablet y busca <strong><code class="language-plaintext highlighter-rouge">MarkSketch</code></strong>.</li>
-  <li>Toca <strong><code class="language-plaintext highlighter-rouge">Instalar</code></strong> y abre la app; la interfaz se adaptará automáticamente al tamaño de tu pantalla:
-    <ul>
-      <li><strong>Teléfono clásico</strong>: Explorador de 1 columna optimizado para una mano + barra superior de iconos + gesto de deslizar a la izquierda para crear documento nuevo.</li>
-      <li><strong>Teléfono plegable</strong>: Transición fluida sin pérdida de contexto entre pantalla externa (1 columna) y pantalla desplegada (explorador de 2 paneles + edición dividida).</li>
-      <li><strong>Tablet de 14” / Samsung DeX</strong>: Explorador de 2 paneles de nivel escritorio + edición dividida + atajos de teclado externo.</li>
-    </ul>
-  </li>
-  <li>Desde las acciones inferiores del explorador, conecta <strong>carpetas locales del dispositivo</strong> o carpetas/archivos de <strong>Google Drive y OneDrive</strong> mediante el selector oficial de Android (SAF) para gestionar tus <code class="language-plaintext highlighter-rouge">.md</code> y anotaciones <code class="language-plaintext highlighter-rouge">.mkink</code> en la nube.</li>
-</ol>
+      </div>
+</div>
+  </article>
 
-<hr />
+  <article class="ms-doc-article">
+    <h3 id="android">Android</h3>
 
-<h2 id="3-interfaz-de-escritorio-6-áreas-unificadas-en-macos-y-windows">3. Interfaz de escritorio (6 áreas unificadas en macOS y Windows)</h2>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_04_android.jpg" alt="Android" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<p><img src="/assets/img/screenshots/es/main-preview.png" alt="Las 6 áreas principales de escritorio de MarkSketch" /></p>
+        <ul>
+          <li><strong>SO compatible</strong>: Android 8.0 (API 26) o posterior — teléfonos clásicos · plegables · tablets de 14”</li>
+          <li><strong>Tecnología nativa</strong>: Java 17 puro + AndroidX + Material 3 + WebView</li>
+          <li><strong>Distribución</strong>: <strong>Google Play</strong> (unificado para todos los factores de forma)</li>
+        </ul>
 
-<p>Las versiones de macOS y Windows comparten las mismas <strong>6 áreas de trabajo</strong> diseñadas para eliminar distracciones y centrarte en la escritura y la gestión local de Markdown.</p>
+      </div>
+</div>
 
-<h3 id="1-barra-de-título-superior">1. Barra de título superior</h3>
-<ul>
-  <li>Renombrado en línea al hacer clic en el nombre del archivo, botón <strong><code class="language-plaintext highlighter-rouge">Guardar</code></strong> (<code class="language-plaintext highlighter-rouge">⌘S</code> / <code class="language-plaintext highlighter-rouge">Ctrl+S</code>), <strong><code class="language-plaintext highlighter-rouge">Recargar</code></strong> (<code class="language-plaintext highlighter-rouge">⇧⌘R</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+R</code>) al detectar cambios externos, búsqueda en el documento (<code class="language-plaintext highlighter-rouge">⌘F</code> / <code class="language-plaintext highlighter-rouge">Ctrl+F</code>), panel de IA (<code class="language-plaintext highlighter-rouge">⌥⌘A</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+A</code>) y Ajustes (<code class="language-plaintext highlighter-rouge">⌘,</code> / icono de engranaje).</li>
-</ul>
+    <div class="ms-doc-article-wide">
 
-<h3 id="2-barra-de-herramientas-de-formato">2. Barra de herramientas de formato</h3>
-<ul>
-  <li>Deshacer (<code class="language-plaintext highlighter-rouge">⌘Z</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Z</code>) y rehacer, encabezados H1–H3, estilos de énfasis, listas, enlaces, imágenes, <strong>columnas y bloques destacados de Markdown2</strong>, tablas, código y fórmulas matemáticas.</li>
-  <li>En el extremo derecho permite alternar al instante el zoom, la columna de números de línea y el modo de anotación (<code class="language-plaintext highlighter-rouge">⌥⌘D</code> / <code class="language-plaintext highlighter-rouge">Ctrl+D</code>).</li>
-</ul>
+      <blockquote>
+        <p><strong>Prueba gratuita de 30 días con todas las funciones Premium</strong>: Al instalar la aplicación desde cualquier tienda, dispones de 30 días de acceso completo sin introducir datos de pago. Una vez finalizada la prueba, la lectura de tus archivos <code class="language-plaintext highlighter-rouge">.md</code> locales (solo lectura) y las 4 exportaciones básicas (PDF · HTML · <code class="language-plaintext highlighter-rouge">.md</code> compatible con GitHub · <code class="language-plaintext highlighter-rouge">.md</code> combinado) siguen siendo gratuitas para siempre.</p>
+      </blockquote>
 
-<h3 id="3-mini-carril-lateral-izquierdo">3. Mini carril lateral izquierdo</h3>
-<ul>
-  <li>Acceso fijo a Espacio de trabajo (<code class="language-plaintext highlighter-rouge">⌃⌘1</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+1</code>), Esquema (<code class="language-plaintext highlighter-rouge">⌃⌘2</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+2</code>), Control de código fuente Git (<code class="language-plaintext highlighter-rouge">⌃⌘3</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+3</code>), bloqueo de edición, anotación y ajustes.</li>
-</ul>
+    </div>
+  </article>
+</section>
 
-<h3 id="4-cajón-deslizante-superpuesto">4. Cajón deslizante superpuesto</h3>
-<ul>
-  <li>El explorador del espacio de trabajo, el esquema jerárquico (H1–H6) y el panel de Git se abren y cierran mediante una animación superpuesta suave para evitar saltos o parpadeos en el reflujo de la vista previa.</li>
-</ul>
+<section class="ms-doc-section">
+  <h2 id="descarga-e-instalacin-detallada-por-plataforma">2. Descarga e instalación detallada por plataforma</h2>
 
-<h3 id="5-lienzo-principal-del-documento">5. Lienzo principal del documento</h3>
-<ul>
-  <li>Alterna entre <strong>Vista previa editable directamente (protegida por defecto contra ediciones accidentales)</strong>, <strong>Código fuente</strong> y <strong>Modo dividido 1:1</strong> para redactar con máxima concentración.</li>
-</ul>
-
-<h3 id="6-barra-de-estado-inferior">6. Barra de estado inferior</h3>
-<ul>
-  <li>Incluye la píldora de <strong>bloqueo de edición (<code class="language-plaintext highlighter-rouge">Solo lectura</code> ↔ <code class="language-plaintext highlighter-rouge">Editando</code>)</strong>, recuento de palabras, caracteres, líneas y tiempo estimado de lectura, estado de autoguardado, selector de vista (<code class="language-plaintext highlighter-rouge">Vista previa / Código / Dividido</code>), modo enfoque/máquina de escribir y selector de 4 temas.</li>
-</ul>
-
-<hr />
-
-<h2 id="4-interfaz-adaptable-en-tablets-plegables-y-teléfonos-ipad--iphone--android">4. Interfaz adaptable en tablets, plegables y teléfonos (iPad · iPhone · Android)</h2>
-
-<figure class="my-4">
-  <img src="/assets/img/features/man_mobile_swipe.jpg" alt="Interfaz 100 % nativa que se adapta automáticamente a iPad, iPhone, teléfonos Android, dispositivos plegables y tablets de 14 pulgadas." loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
-  
-  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
-    Interfaz 100 % nativa que se adapta automáticamente a iPad, iPhone, teléfonos Android, dispositivos plegables y tablets de 14 pulgadas.
-  </figcaption>
-  
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/platform_02_windows.jpg" alt="2. Descarga e instalación detallada por plataforma" loading="lazy" />
 </figure>
 
-<p><img src="/assets/img/screenshots/android-tablet-split.png" alt="Edición dividida y anotación en tablet con MarkSketch" /></p>
+  <div class="ms-doc-section-intro">
 
-<h3 id="ipad--tablets-android-de-14-incluido-dex">iPad · Tablets Android de 14” (incluido DeX)</h3>
-<ul>
-  <li><strong>Explorador</strong>: Diseño de <strong>2 paneles</strong> con barra lateral izquierda y vista previa en vivo a la derecha.</li>
-  <li><strong>Editor</strong>: Muestra el nombre del archivo en la parte superior y ofrece <strong>Vista previa / Código / División 1:1</strong>, rechazo de palma con Apple Pencil y S-Pen, además de atajos con Magic Keyboard y teclados externos.</li>
-</ul>
+    <p>Instala con un clic desde las tiendas oficiales o mediante los instaladores directos (.exe en Windows y .dmg notarizado por Apple en macOS) con 30 días de prueba Premium completa.</p>
 
-<h3 id="teléfonos-plegables-galaxy-z-fold-etc">Teléfonos plegables (Galaxy Z Fold, etc.)</h3>
-<ul>
-  <li><strong>Continuidad de diseño</strong>: Cambia al instante sin perder tu posición entre 1 columna en la pantalla de cubierta y <strong>2 paneles + edición dividida</strong> al desplegar el dispositivo.</li>
-</ul>
+  </div>
 
-<h3 id="iphone--teléfonos-android-clásicos">iPhone · Teléfonos Android clásicos</h3>
-<ul>
-  <li><strong>Optimizado para una mano</strong>: Lista limpia en 1 columna, barra superior de iconos (Ajustes, nueva carpeta, <code class="language-plaintext highlighter-rouge">+</code>), <strong>deslizar a la izquierda para nota rápida</strong>, cajón deslizable izquierdo de esquema, bloqueo de edición por defecto con desbloqueo de un toque en la píldora inferior y escritura con 1 dedo / desplazamiento con 2 dedos.</li>
-</ul>
+  <article class="ms-doc-article">
+    <h3 id="install-apple">Apple App Store — macOS · iPad · iPhone</h3>
 
-<hr />
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_01_mac.jpg" alt="Apple App Store — macOS · iPad · iPhone {#install-apple}" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<table>
-  <tbody>
-    <tr>
-      <td><a href="/es/start/">← Inicio del manual</a></td>
-      <td><a href="/es/start/getting-started/02-layout.html">Siguiente: 1.2 Menús y 6 áreas de trabajo →</a></td>
-    </tr>
-  </tbody>
-</table>
+        <p>Disponible como una sola aplicación universal en <strong>Mac App Store</strong> e <strong>iOS/iPadOS App Store</strong>.</p>
+
+        <h4 id="instalacin-en-macos">Instalación en macOS</h4>
+
+        <ol>
+          <li>Abre la app <strong>App Store</strong> en tu Mac y busca <strong><code class="language-plaintext highlighter-rouge">MarkSketch</code></strong>.</li>
+          <li>Haz clic en <strong><code class="language-plaintext highlighter-rouge">Obtener</code></strong> para descargarla con verificación de firma de Apple directamente en la carpeta <code class="language-plaintext highlighter-rouge">Aplicaciones</code>.</li>
+        </ol>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ol start="3">
+        <li>Tras el primer inicio, selecciona <strong><code class="language-plaintext highlighter-rouge">Añadir carpeta al espacio de trabajo</code> (<code class="language-plaintext highlighter-rouge">⇧⌘O</code>)</strong> en el explorador izquierdo para vincular de inmediato tus carpetas locales de Markdown o de <strong>iCloud Drive</strong>.</li>
+        <li><em>(Instalación con paquete directo)</em> Abre <code class="language-plaintext highlighter-rouge">MarkSketch-1.1.1-Standalone-arm64.dmg</code> (Apple Silicon) o <code class="language-plaintext highlighter-rouge">MarkSketch-1.1.1-Standalone-x86_64.dmg</code> (Intel), ambos notarizados oficialmente por Apple, y arrastra <code class="language-plaintext highlighter-rouge">MarkSketch.app</code> a la carpeta <code class="language-plaintext highlighter-rouge">Applications</code>.</li>
+      </ol>
+
+      <h4 id="instalacin-en-ipad--iphone">Instalación en iPad · iPhone</h4>
+
+      <ol>
+        <li>Abre la <strong>App Store</strong> en tu iPad o iPhone, busca <strong><code class="language-plaintext highlighter-rouge">MarkSketch</code></strong> y toca <strong><code class="language-plaintext highlighter-rouge">Obtener</code></strong>.</li>
+        <li>Al abrir la app, tendrás listos tu biblioteca predeterminada y la guía de bienvenida, con tres espacios de almacenamiento a elegir: <strong>1. Biblioteca interna de la app, 2. Carpetas locales externas del dispositivo y 3. iCloud Drive</strong>.</li>
+        <li>Si ya cuentas con una suscripción anual unificada en Mac, toca <strong><code class="language-plaintext highlighter-rouge">Ajustes → Restaurar compras anteriores</code></strong> para activarla al instante en iPad e iPhone sin coste adicional.</li>
+      </ol>
+
+    </div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="install-windows">Microsoft Store — Windows 10 / 11 (<code class="language-plaintext highlighter-rouge">x64</code> · <code class="language-plaintext highlighter-rouge">ARM64</code>)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_02_windows.jpg" alt="Microsoft Store — Windows 10 / 11 (x64 · ARM64) {#install-windows}" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>La edición de Windows se distribuye como paquete oficial <strong>MSIX</strong> de Microsoft para una instalación, actualización y desinstalación limpias sin instalar runtimes manualmente.</p>
+
+        <ol>
+          <li>Abre <strong>Microsoft Store</strong> desde el menú Inicio de Windows y busca <strong><code class="language-plaintext highlighter-rouge">MarkSketch</code></strong>.</li>
+          <li>Haz clic en <strong><code class="language-plaintext highlighter-rouge">Descargar / Instalar</code></strong> para instalar automáticamente el paquete nativo correspondiente a tu arquitectura (<code class="language-plaintext highlighter-rouge">x64</code> Intel/AMD o <code class="language-plaintext highlighter-rouge">ARM64</code> Snapdragon X).</li>
+        </ol>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ol start="3">
+        <li>Al completar la instalación, se configuran automáticamente las siguientes integraciones:
+          <ul>
+            <li><strong>Asociación en el Explorador de Windows</strong>: Al hacer doble clic en archivos <code class="language-plaintext highlighter-rouge">.md</code>, <code class="language-plaintext highlighter-rouge">.markdown</code> o <code class="language-plaintext highlighter-rouge">.mkd</code>, se abren directamente en MarkSketch.</li>
+            <li><strong>Carpeta predeterminada y detección de OneDrive</strong>: Se prepara automáticamente <code class="language-plaintext highlighter-rouge">Documentos\MarkSketch</code> y, si existe <code class="language-plaintext highlighter-rouge">%OneDrive%\MarkSketch</code>, se añade de forma automática a tu espacio de trabajo.</li>
+            <li><strong>Edge WebView2 nativo del sistema</strong>: Aprovecha Edge WebView2 y el material Mica integrados en Windows 11 para ofrecer un rendimiento ligero y nítido.</li>
+          </ul>
+        </li>
+      </ol>
+
+    </div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="install-android">Google Play — Teléfonos Android · Plegables · Tablets de 14”</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_04_android.jpg" alt="Google Play — Teléfonos Android · Plegables · Tablets de 14&quot; {#install-android}" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>La edición de Android está desarrollada en <strong>Java 17 puro y nativo</strong> (sin Kotlin ni Flutter), lo que le permite ejecutarse con fluidez desde teléfonos veteranos (Android 8.0) hasta los últimos plegables y tablets de gran formato de 14 pulgadas.</p>
+
+        <ol>
+          <li>Abre <strong>Google Play Store</strong> en tu teléfono o tablet y busca <strong><code class="language-plaintext highlighter-rouge">MarkSketch</code></strong>.</li>
+        </ol>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ol start="2">
+        <li>Toca <strong><code class="language-plaintext highlighter-rouge">Instalar</code></strong> y abre la app; la interfaz se adaptará automáticamente al tamaño de tu pantalla:
+          <ul>
+            <li><strong>Teléfono clásico</strong>: Explorador de 1 columna optimizado para una mano + barra superior de iconos + gesto de deslizar a la izquierda para crear documento nuevo.</li>
+            <li><strong>Teléfono plegable</strong>: Transición fluida sin pérdida de contexto entre pantalla externa (1 columna) y pantalla desplegada (explorador de 2 paneles + edición dividida).</li>
+            <li><strong>Tablet de 14” / Samsung DeX</strong>: Explorador de 2 paneles de nivel escritorio + edición dividida + atajos de teclado externo.</li>
+          </ul>
+        </li>
+        <li>Desde las acciones inferiores del explorador, conecta <strong>carpetas locales del dispositivo</strong> o carpetas/archivos de <strong>Google Drive y OneDrive</strong> mediante el selector oficial de Android (SAF) para gestionar tus <code class="language-plaintext highlighter-rouge">.md</code> y anotaciones <code class="language-plaintext highlighter-rouge">.mkink</code> en la nube.</li>
+      </ol>
+
+    </div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="interfaz-de-escritorio-6-reas-unificadas-en-macos-y-windows">3. Interfaz de escritorio (6 áreas unificadas en macOS y Windows)</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/manual_01_start.jpg" alt="3. Interfaz de escritorio (6 áreas unificadas en macOS y Windows)" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p><img src="/assets/img/screenshots/es/main-preview.png" alt="Las 6 áreas principales de escritorio de MarkSketch" /></p>
+
+    <p>Las versiones de macOS y Windows comparten las mismas <strong>6 áreas de trabajo</strong> diseñadas para eliminar distracciones y centrarte en la escritura y la gestión local de Markdown.</p>
+
+  </div>
+
+  <article class="ms-doc-article">
+    <h3 id="barra-de-ttulo-superior">1. Barra de título superior</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_autosave_lock.jpg" alt="1. Barra de título superior" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>Renombrado en línea al hacer clic en el nombre del archivo, botón <strong><code class="language-plaintext highlighter-rouge">Guardar</code></strong> (<code class="language-plaintext highlighter-rouge">⌘S</code> / <code class="language-plaintext highlighter-rouge">Ctrl+S</code>), <strong><code class="language-plaintext highlighter-rouge">Recargar</code></strong> (<code class="language-plaintext highlighter-rouge">⇧⌘R</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+R</code>) al detectar cambios externos, búsqueda en el documento (<code class="language-plaintext highlighter-rouge">⌘F</code> / <code class="language-plaintext highlighter-rouge">Ctrl+F</code>), panel de IA (<code class="language-plaintext highlighter-rouge">⌥⌘A</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+A</code>) y Ajustes (<code class="language-plaintext highlighter-rouge">⌘,</code> / icono de engranaje).</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="barra-de-herramientas-de-formato">2. Barra de herramientas de formato</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/manual_02_editing.jpg" alt="2. Barra de herramientas de formato" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>Deshacer (<code class="language-plaintext highlighter-rouge">⌘Z</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Z</code>) y rehacer, encabezados H1–H3, estilos de énfasis, listas, enlaces, imágenes, <strong>columnas y bloques destacados de Markdown2</strong>, tablas, código y fórmulas matemáticas.</li>
+          <li>En el extremo derecho permite alternar al instante el zoom, la columna de números de línea y el modo de anotación (<code class="language-plaintext highlighter-rouge">⌥⌘D</code> / <code class="language-plaintext highlighter-rouge">Ctrl+D</code>).</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="mini-carril-lateral-izquierdo">3. Mini carril lateral izquierdo</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_explorer_drag.jpg" alt="3. Mini carril lateral izquierdo" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>Acceso fijo a Espacio de trabajo (<code class="language-plaintext highlighter-rouge">⌃⌘1</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+1</code>), Esquema (<code class="language-plaintext highlighter-rouge">⌃⌘2</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+2</code>), Control de código fuente Git (<code class="language-plaintext highlighter-rouge">⌃⌘3</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+3</code>), bloqueo de edición, anotación y ajustes.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="cajn-deslizante-superpuesto">4. Cajón deslizante superpuesto</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/feature_productivity_tools.jpg" alt="4. Cajón deslizante superpuesto" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>El explorador del espacio de trabajo, el esquema jerárquico (H1–H6) y el panel de Git se abren y cierran mediante una animación superpuesta suave para evitar saltos o parpadeos en el reflujo de la vista previa.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="lienzo-principal-del-documento">5. Lienzo principal del documento</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/feature_preview_split.jpg" alt="5. Lienzo principal del documento" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>Alterna entre <strong>Vista previa editable directamente (protegida por defecto contra ediciones accidentales)</strong>, <strong>Código fuente</strong> y <strong>Modo dividido 1:1</strong> para redactar con máxima concentración.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="barra-de-estado-inferior">6. Barra de estado inferior</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_themes_four.jpg" alt="6. Barra de estado inferior" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>Incluye la píldora de <strong>bloqueo de edición (<code class="language-plaintext highlighter-rouge">Solo lectura</code> ↔ <code class="language-plaintext highlighter-rouge">Editando</code>)</strong>, recuento de palabras, caracteres, líneas y tiempo estimado de lectura, estado de autoguardado, selector de vista (<code class="language-plaintext highlighter-rouge">Vista previa / Código / Dividido</code>), modo enfoque/máquina de escribir y selector de 4 temas.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="interfaz-adaptable-en-tablets-plegables-y-telfonos-ipad--iphone--android">4. Interfaz adaptable en tablets, plegables y teléfonos (iPad · iPhone · Android)</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/man_mobile_swipe.jpg" alt="4. Interfaz adaptable en tablets, plegables y teléfonos (iPad · iPhone · Android)" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>Interfaz 100 % nativa que se adapta automáticamente a iPad, iPhone, teléfonos Android, dispositivos plegables y tablets de 14 pulgadas.</p>
+
+    <p><img src="/assets/img/screenshots/android-tablet-split.png" alt="Edición dividida y anotación en tablet con MarkSketch" /></p>
+
+  </div>
+
+  <article class="ms-doc-article">
+    <h3 id="ipad--tablets-android-de-14-incluido-dex">iPad · Tablets Android de 14” (incluido DeX)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_03_ios.jpg" alt="iPad · Tablets Android de 14&quot; (incluido DeX)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>Explorador</strong>: Diseño de <strong>2 paneles</strong> con barra lateral izquierda y vista previa en vivo a la derecha.</li>
+          <li><strong>Editor</strong>: Muestra el nombre del archivo en la parte superior y ofrece <strong>Vista previa / Código / División 1:1</strong>, rechazo de palma con Apple Pencil y S-Pen, además de atajos con Magic Keyboard y teclados externos.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="telfonos-plegables-galaxy-z-fold-etc">Teléfonos plegables (Galaxy Z Fold, etc.)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_04_android.jpg" alt="Teléfonos plegables (Galaxy Z Fold, etc.)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>Continuidad de diseño</strong>: Cambia al instante sin perder tu posición entre 1 columna en la pantalla de cubierta y <strong>2 paneles + edición dividida</strong> al desplegar el dispositivo.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="iphone--telfonos-android-clsicos">iPhone · Teléfonos Android clásicos</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_mobile_swipe.jpg" alt="iPhone · Teléfonos Android clásicos" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>Optimizado para una mano</strong>: Lista limpia en 1 columna, barra superior de iconos (Ajustes, nueva carpeta, <code class="language-plaintext highlighter-rouge">+</code>), <strong>deslizar a la izquierda para nota rápida</strong>, cajón deslizable izquierdo de esquema, bloqueo de edición por defecto con desbloqueo de un toque en la píldora inferior y escritura con 1 dedo / desplazamiento con 2 dedos.</li>
+        </ul>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <table>
+        <tbody>
+          <tr>
+            <td><a href="/es/start/">← Inicio del manual</a></td>
+            <td><a href="/es/start/getting-started/02-layout.html">Siguiente: 1.2 Menús y 6 áreas de trabajo →</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+  </article>
+</section>
 
     </div>
 
@@ -2324,23 +2838,54 @@
     background: #4ade80;
     display: inline-block;
   }
-  .mq-footer-mail {
+  .mq-footer-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .mq-footer-mail-inline {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 5px;
+    color: #475569;
     font-weight: 600;
-    color: #334155;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 999px;
-    padding: 4px 12px;
     text-decoration: none;
-    transition: border-color 0.14s ease, color 0.14s ease;
+    transition: color 0.14s ease;
   }
-  .mq-footer-mail:hover {
-    border-color: #2563eb;
+  .mq-footer-mail-inline:hover {
     color: #2563eb;
+  }
+  .mq-footer-langs {
+    border-top: 1px solid #eef2f6;
+    padding: 0.85rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.79rem;
+  }
+  .mq-footer-lang-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.79rem;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.14s ease, background 0.14s ease;
+  }
+  .mq-footer-lang-link:hover {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.06);
+  }
+  .mq-footer-lang-link.is-active {
+    color: #0f172a;
+    font-weight: 700;
+    background: #e2e8f0;
   }
   .mq-footer-bottom {
     border-top: 1px solid #e2e8f0;
@@ -2362,9 +2907,9 @@
 
 <footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 pb-4 align-items-start">
-      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
-      <div class="col-lg-4">
+    <div class="row g-4 pb-4 align-items-start justify-content-between">
+      <!-- 좌측: 브랜드 소개 + 공식 스토어 버튼 + 5대 플랫폼 목록 -->
+      <div class="col-lg-5">
         <div class="d-flex align-items-center gap-2 mb-2">
           <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
@@ -2405,113 +2950,106 @@
           </a>
         </div>
 
-        <a href="mailto:support@jiny.app" class="mq-footer-mail">
-          <i class="bi bi-envelope"></i>
-          <span>support@jiny.app</span>
-        </a>
+        <!-- 5대 플랫폼 목록 (스토어 버튼 하단) -->
+        <div class="mq-footer-platforms">
+          <span>macOS</span><span>·</span><span>Windows</span><span>·</span><span>iPad</span><span>·</span><span>iPhone</span><span>·</span><span>Android</span>
+        </div>
       </div>
 
-      <!-- 2열: 제품 -->
-      <div class="col-6 col-md-4 col-lg-2">
-        <div class="mq-footer-heading">Producto</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/es/feature.html" class="mq-footer-link">Funciones</a>
-          </li>
-          
-          <li>
-            <a href="/es/pricing.html" class="mq-footer-link">Precios y planes</a>
-          </li>
-          
-          <li>
-            <a href="/es/download.html" class="mq-footer-link">Centro de descargas</a>
-          </li>
-          
-          <li>
-            <a href="/es/start/getting-started/01-install.html" class="mq-footer-link">Instalación</a>
-          </li>
-          
-          <li>
-            <a href="/es/changelog.html" class="mq-footer-link">Historial (v1.1.1)</a>
-          </li>
-          
-        </ul>
-      </div>
+      <!-- 우측: 제품 & 매뉴얼 2열 배치 -->
+      <div class="col-lg-6 ms-lg-auto">
+        <div class="row g-4 justify-content-lg-end">
+          <div class="col-6 col-sm-5 col-lg-5">
+            <div class="mq-footer-heading">Producto</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/es/feature.html" class="mq-footer-link">Funciones</a>
+              </li>
+              
+              <li>
+                <a href="/es/pricing.html" class="mq-footer-link">Precios y planes</a>
+              </li>
+              
+              <li>
+                <a href="/es/download.html" class="mq-footer-link">Centro de descargas</a>
+              </li>
+              
+              <li>
+                <a href="/es/start/getting-started/01-install.html" class="mq-footer-link">Instalación</a>
+              </li>
+              
+              <li>
+                <a href="/es/changelog.html" class="mq-footer-link">Historial (v1.1.1)</a>
+              </li>
+              
+            </ul>
+          </div>
 
-      <!-- 3열: 매뉴얼 -->
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">Documentación</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/es/start/"
-               
-               class="mq-footer-link">Manual de usuario</a>
-          </li>
-          
-          <li>
-            <a href="/es/syntax/"
-               
-               class="mq-footer-link">Sintaxis estándar y extendida</a>
-          </li>
-          
-          <li>
-            <a href="/es/syntax/extended/07-charts-collapse.html"
-               
-               class="mq-footer-link">8 gráficos offline y acordeón</a>
-          </li>
-          
-          <li>
-            <a href="/es/start/export/01-export-formats.html"
-               
-               class="mq-footer-link">7 exportaciones (PPTX·DOCX)</a>
-          </li>
-          
-          <li>
-            <a href="/es/start/workspace/01-workspace-explorer.html"
-               
-               class="mq-footer-link">Espacios de trabajo</a>
-          </li>
-          
-        </ul>
-      </div>
-
-      <!-- 4열: 특화 기능 · 지원 -->
-      <div class="col-12 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">Herramientas y soporte</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/es/annotation/" class="mq-footer-link">Tinta, diapos y MP4</a>
-          </li>
-          
-          <li>
-            <a href="/es/git/" class="mq-footer-link">Git visual integrado</a>
-          </li>
-          
-          <li>
-            <a href="/es/ai/" class="mq-footer-link">Estudio IA BYOK</a>
-          </li>
-          
-          <li>
-            <a href="/es/support.html" class="mq-footer-link">Soporte y FAQ</a>
-          </li>
-          
-          <li>
-            <a href="/es/privacy.html" class="mq-footer-link">Términos y privacidad</a>
-          </li>
-          
-        </ul>
+          <div class="col-6 col-sm-6 col-lg-5">
+            <div class="mq-footer-heading">Documentación</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/es/start/"
+                   
+                   class="mq-footer-link">Manual de usuario</a>
+              </li>
+              
+              <li>
+                <a href="/es/syntax/"
+                   
+                   class="mq-footer-link">Sintaxis estándar y extendida</a>
+              </li>
+              
+              <li>
+                <a href="/es/syntax/extended/07-charts-collapse.html"
+                   
+                   class="mq-footer-link">8 gráficos offline y acordeón</a>
+              </li>
+              
+              <li>
+                <a href="/es/start/export/01-export-formats.html"
+                   
+                   class="mq-footer-link">7 exportaciones (PPTX·DOCX)</a>
+              </li>
+              
+              <li>
+                <a href="/es/start/workspace/01-workspace-explorer.html"
+                   
+                   class="mq-footer-link">Espacios de trabajo</a>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <!-- 하단 언어 선택 바 (7개 국어 · 중앙 배치) -->
+    <div class="mq-footer-langs" aria-label="Language selection">
+      <a href="/" class="mq-footer-lang-link " data-lang="en">English</a>
+      <a href="/ko/" class="mq-footer-lang-link " data-lang="ko">한국어</a>
+      <a href="/jp/" class="mq-footer-lang-link " data-lang="jp">日本語</a>
+      <a href="/zh/" class="mq-footer-lang-link " data-lang="zh">中文</a>
+      <a href="/de/" class="mq-footer-lang-link " data-lang="de">Deutsch</a>
+      <a href="/es/" class="mq-footer-lang-link is-active" data-lang="es">Español</a>
+      <a href="/fr/" class="mq-footer-lang-link " data-lang="fr">Français</a>
+    </div>
+
+    <!-- 하단 바: 그레이스케일 로고 + 저작권 + 문의 메일 + 정책 링크 -->
     <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mq-footer-gray-brand text-secondary">
         <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
         <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. Todos los derechos reservados.</span>
-        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
+        <span class="text-muted">·</span>
+        <a href="mailto:support@jiny.app" class="mq-footer-mail-inline">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>support@jiny.app</span>
+        </a>
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
         <a href="/es/support.html" class="mq-footer-link" style="font-size: 0.79rem;">Soporte</a>

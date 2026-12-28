@@ -8,7 +8,14 @@ version: MarkSketch v1.1.0
 
 {% include manual_figure.html lang="ko" key="annotation" %}
 
+<section class="ms-doc-section" markdown="1">
 ## 1. 문서 좌표계 1:1 스크롤 · 확대 연동
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/feature_ink_annotation.jpg' | relative_url }}" alt="1. 문서 좌표계 1:1 스크롤 · 확대 연동" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 일반적인 화면 판서 도구는 모니터 위에 투명 창을 덮어씌우는 방식이라, 문서를 조금만 스크롤하거나 확대하면 필기가 글자에서 벗어나 버립니다.
 
@@ -20,11 +27,19 @@ MarkSketch의 판서 레이어는 **마크다운 렌더링 문서의 내부 좌�
   - 모든 좌표는 본문 좌상단 `(0, 0)` 원점 기준으로 저장(좌측 여백은 음수 `x`, 우측 여백은 본문 너비 초과 `x`)되므로 창 크기를 조절하거나 기기를 바꿔도 본문과 필기가 1:1 정렬됩니다.
   - 여백 필기가 포함된 문서를 **작은 창, iPhone, Galaxy 폰, 접힌 Z Fold**처럼 좁은 화면에서 열면 **가로 스크롤**이 자동 활성화되어 잘림 없이 전체 필기를 확인할 수 있으며, 여백 필기가 없는 일반 문서에서는 불필요한 가로 스크롤바가 생기지 않습니다.
 
----
+</div>
+</section>
 
+<section class="ms-doc-section" markdown="1">
 ## 2. 원본 비파괴 `.mkink` 사이드카 파일 저장
 
-{% include manual_visual.html img="/assets/img/features/man_mkink_sidecar.jpg" caption="원본 .md 문서는 한 글자도 건드리지 않고, 투명 벡터 판서 레이어만 별도 .mkink 사이드카 파일로 분리 저장해 스크롤과 1:1 고정됩니다." %}
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/man_mkink_sidecar.jpg' | relative_url }}" alt="2. 원본 비파괴 .mkink 사이드카 파일 저장" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
+
+원본 .md 문서는 한 글자도 건드리지 않고, 투명 벡터 판서 레이어만 별도 .mkink 사이드카 파일로 분리 저장해 스크롤과 1:1 고정됩니다.
 
 MarkSketch는 판서 데이터를 마크다운 파일(`.md`) 내부에 섞어 넣지 않습니다.
 
@@ -46,17 +61,33 @@ MarkSketch는 판서 데이터를 마크다운 파일(`.md`) 내부에 섞어 �
 - **5대 플랫폼 클라우드 이어쓰기**: iCloud Drive, OneDrive, Google Drive, Git 폴더에 `.md`와 `.mkink`를 함께 두면 **iPad(Apple Pencil)나 갤럭시 탭(S-Pen)에서 필기한 내용을 Mac·Windows 데스크톱에서 그대로 열어 발표·PDF 출력**할 수 있습니다.
 - **안전 폴백 저장**: 쓰기 권한이 제한된 단독 파일 열기 상황에서도 앱 내부 보안 저장소에 판서를 안전하게 보관합니다.
 
----
+</div>
+</section>
 
+<section class="ms-doc-section" markdown="1">
 ## 3. 판서 레이어 표시 / 숨김 토글 (`⌥⌘H`)
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/annotation/promo_annotation_hero.jpg' | relative_url }}" alt="3. 판서 레이어 표시 / 숨김 토글 (⌥⌘H)" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 - 필기 데이터는 지우지 않고 그대로 보관한 채 **화면에서만 판서를 잠시 숨기거나 다시 표시**할 수 있습니다.
 - **단축키**: **`⌥⌘H`** (또는 서식 툴바 판서 눈 아이콘, 메뉴 **보기 → 판서 레이어 표시**)
 - 강의를 새로 시작할 때 판서를 숨긴 깨끗한 화면으로 설명을 시작하거나, 복습할 때 이전 판서를 다시 켜서 보여주는 용도로 매우 유용합니다.
 
----
+</div>
+</section>
 
+<section class="ms-doc-section" markdown="1">
 ## 4. 내장 Git과 `.mkink` 함께 쓰기
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/git/promo_git_hero.jpg' | relative_url }}" alt="4. 내장 Git과 .mkink 함께 쓰기" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 내장 Git 패널(`⌃⌘3`)에서 새 저장소를 초기화할 때 **`.mkink` 판서 파일 제외(`.gitignore`)** 옵션을 선택할 수 있습니다.
 - **개인 필기용(제외 권장)**: `.gitignore`에 `*.mkink`를 추가해 팀 Git 저장소에는 순수 `.md` 원고만 커밋합니다.
@@ -65,3 +96,6 @@ MarkSketch는 판서 데이터를 마크다운 파일(`.md`) 내부에 섞어 �
 ---
 
 [← 이전: 6.1 판서 시작 및 8종 벡터 도구](./01-판서시작-및-도구8종.md) | [매뉴얼 홈](../index.md) | [다음: 6.3 강의 활용 및 PDF 내보내기 →](./03-강의활용-및-PDF내보내기.md)
+
+</div>
+</section>

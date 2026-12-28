@@ -770,22 +770,190 @@
     margin-top: 0.25rem;
     margin-bottom: 1.15rem;
   }
-  .bd-content > h2 {
-    font-size: 1.32rem;
-    font-weight: 750;
+  .bd-content > h2,
+  .bd-content section.ms-doc-section > h2,
+  .bd-content section.ms-doc-major > h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
     color: #0f172a;
     margin-top: 2.35rem;
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.45rem;
-    border-bottom: 1px solid #eef2f6;
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
     letter-spacing: -0.015em;
   }
-  .bd-content > h3 {
+  .bd-content > h3,
+  .bd-content article.ms-doc-article > h3,
+  .bd-content section.ms-doc-topic > h3 {
     font-size: 1.08rem;
     font-weight: 700;
-    color: #1e293b;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 0.95rem;
+  }
+  .bd-content > h3 {
     margin-top: 1.65rem;
     margin-bottom: 0.6rem;
+  }
+  /* Semantic editorial hierarchy:
+     - <section class="ms-doc-section"> (##): Title -> Wide Visual Image -> Overview Explanation -> nested <article>s
+     - <article class="ms-doc-article"> (###): Title -> Left Thumbnail + generous 2rem gap + Right Lead & Bullets
+       (Mobile <768px: Title -> Thumbnail -> Lead -> Bullets vertically) */
+  .ms-doc-section {
+    padding: 0.6rem 0 1.4rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+  .ms-doc-section > h2 {
+    margin-top: 1.35rem !important;
+  }
+  .ms-doc-section-media {
+    margin: 0.95rem 0 1rem;
+  }
+  .ms-doc-section-media img {
+    width: 100%;
+    aspect-ratio: 16 / 8.5;
+    max-height: 300px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-section-intro {
+    margin-bottom: 1.35rem;
+  }
+  .ms-doc-section-intro p {
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-section-intro p:first-child {
+    font-weight: 500;
+    color: #1e293b;
+  }
+  .ms-doc-section-intro p:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article,
+  .ms-doc-topic {
+    padding: 1.45rem 0 1.55rem;
+    border-top: 1px solid #eef2f6;
+  }
+  .ms-doc-article:last-child {
+    padding-bottom: 0.45rem;
+  }
+  .ms-doc-article-grid,
+  .ms-doc-topic-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .ms-doc-article-media,
+  .ms-doc-topic-media {
+    width: 215px;
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .ms-doc-article-media img,
+  .ms-doc-topic-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-article-body,
+  .ms-doc-topic-body {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .ms-doc-article-lead,
+  .ms-doc-article-body > p:first-child,
+  .ms-doc-topic-lead {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1.65;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+  }
+  .ms-doc-article-body ul,
+  .ms-doc-article-body ol,
+  .ms-doc-topic-body ul,
+  .ms-doc-topic-body ol {
+    margin-bottom: 0;
+    padding-left: 1.2rem;
+  }
+  .ms-doc-article-body li,
+  .ms-doc-topic-body li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-body li:last-child,
+  .ms-doc-topic-body li:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article-body > p:not(.ms-doc-article-lead) {
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide {
+    margin-top: 0.95rem;
+  }
+  .ms-doc-article-wide ul,
+  .ms-doc-article-wide ol {
+    margin-bottom: 0.5rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-article-wide li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-wide p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide > :last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-section-intro ul,
+  .ms-doc-section-intro ol {
+    margin-bottom: 0.65rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-section-intro li {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-section-intro > :last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 767.98px) {
+    .ms-doc-section-media img {
+      aspect-ratio: 16 / 9.5;
+      max-height: 220px;
+    }
+    .ms-doc-article-grid,
+    .ms-doc-topic-grid {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .ms-doc-article-media,
+    .ms-doc-topic-media {
+      width: 100%;
+    }
   }
   .bd-content > p,
   .bd-content > ul li,
@@ -829,16 +997,96 @@
     margin: 2rem 0;
     opacity: 1;
   }
-  .bd-content pre {
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
+  .bd-content div.highlighter-rouge {
+    margin: 1.15rem 0;
   }
+  .bd-content div.highlight,
+  .bd-content .highlight {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0;
+    border-radius: 0;
+  }
+  .bd-content pre,
+  .bd-content .highlight pre {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    padding: 1.05rem 1.25rem !important;
+    margin: 0 !important;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.68;
+  }
+  .bd-content pre code,
+  .bd-content .highlight pre code {
+    background: transparent !important;
+    color: #f1f5f9 !important;
+    padding: 0 !important;
+    font-size: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  /* High-contrast Dark Studio Rouge Syntax Palette (WCAG AAA on #0f172a) */
+  .bd-content .highlight .p,
+  .bd-content .highlight .pi { color: #38bdf8 !important; font-weight: 600; }
+  .bd-content .highlight .gh,
+  .bd-content .highlight .gu { color: #93c5fd !important; font-weight: 700; }
+  .bd-content .highlight .gs { color: #ffffff !important; font-weight: 700; }
+  .bd-content .highlight .ge,
+  .bd-content .highlight .ges { color: #e2e8f0 !important; font-style: italic; }
+  .bd-content .highlight .gt { color: #a5b4fc !important; }
+  .bd-content .highlight .sb,
+  .bd-content .highlight .s,
+  .bd-content .highlight .s1,
+  .bd-content .highlight .s2,
+  .bd-content .highlight .sc,
+  .bd-content .highlight .sh,
+  .bd-content .highlight .si,
+  .bd-content .highlight .sr,
+  .bd-content .highlight .ss,
+  .bd-content .highlight .sx { color: #86efac !important; }
+  .bd-content .highlight .nv,
+  .bd-content .highlight .na,
+  .bd-content .highlight .nl { color: #fcd34d !important; }
+  .bd-content .highlight .se { color: #f9a8d4 !important; font-weight: 600; }
+  .bd-content .highlight .nt,
+  .bd-content .highlight .k,
+  .bd-content .highlight .kc,
+  .bd-content .highlight .kd,
+  .bd-content .highlight .kn,
+  .bd-content .highlight .kp,
+  .bd-content .highlight .kr,
+  .bd-content .highlight .kt,
+  .bd-content .highlight .o { color: #c4b5fd !important; }
+  .bd-content .highlight .m,
+  .bd-content .highlight .mi,
+  .bd-content .highlight .mf,
+  .bd-content .highlight .mh,
+  .bd-content .highlight .mo,
+  .bd-content .highlight .nb,
+  .bd-content .highlight .nc,
+  .bd-content .highlight .nf,
+  .bd-content .highlight .nn,
+  .bd-content .highlight .no { color: #7dd3fc !important; }
+  .bd-content .highlight .c,
+  .bd-content .highlight .c1,
+  .bd-content .highlight .cm,
+  .bd-content .highlight .cp,
+  .bd-content .highlight .cs,
+  .bd-content .highlight .go,
+  .bd-content .highlight .gp { color: #94a3b8 !important; }
+  .bd-content .highlight .gd,
+  .bd-content .highlight .err,
+  .bd-content .highlight .gr { color: #fca5a5 !important; }
+  .bd-content .highlight .gi { color: #86efac !important; }
   .bd-content code:not(pre code) {
     background: #f1f5f9;
-    color: #1e293b;
-    padding: 0.12rem 0.38rem;
+    color: #0f172a;
+    padding: 0.14rem 0.42rem;
     border-radius: 5px;
     font-size: 0.86em;
+    border: 1px solid #e2e8f0;
   }
 </style>
 
@@ -1487,91 +1735,118 @@
   
 </figure>
 
-<h2 id="1-문서-좌표계-11-스크롤--확대-연동">1. 문서 좌표계 1:1 스크롤 · 확대 연동</h2>
+<section class="ms-doc-section">
+  <h2 id="section">1. 문서 좌표계 1:1 스크롤 · 확대 연동</h2>
 
-<p>일반적인 화면 판서 도구는 모니터 위에 투명 창을 덮어씌우는 방식이라, 문서를 조금만 스크롤하거나 확대하면 필기가 글자에서 벗어나 버립니다.</p>
-
-<p>MarkSketch의 판서 레이어는 <strong>마크다운 렌더링 문서의 내부 좌표계에 직접 결합</strong>되어 있습니다.</p>
-<ul>
-  <li><strong>스크롤 연동</strong>: 문서를 위아래로 자유롭게 스크롤해도 밑줄, 화살표, 텍스트 메모가 해당 문장과 코드 위치에 정확히 붙어 함께 움직입니다.</li>
-  <li><strong>확대·축소 연동</strong>: 강의 중 글자를 키우거나 줄여도(macOS <code class="language-plaintext highlighter-rouge">⌘+</code>/<code class="language-plaintext highlighter-rouge">⌘-</code>/<code class="language-plaintext highlighter-rouge">⌘0</code>, Windows 줌 버튼/<code class="language-plaintext highlighter-rouge">Ctrl+0</code>, 모바일 핀치 줌) 판서가 동일한 비율과 위치로 선명하게 유지됩니다.</li>
-  <li><strong>좌우 여백 확장 필기 &amp; 와이드 프리뷰 (<code class="language-plaintext highlighter-rouge">v1.0.4</code> → <code class="language-plaintext highlighter-rouge">v1.1.0</code>)</strong>:
-    <ul>
-      <li>와이드 모니터·전체 화면에서 본문 가독 폭(<code class="language-plaintext highlighter-rouge">1020px</code>)을 넉넉하게 확장했으며, 본문 위뿐만 아니라 <strong>문서 좌우 여백 전체가 필기 가능한 확장 영역</strong>으로 자동 개방됩니다. 데스크톱(Windows · macOS), <strong>iPad</strong>, <strong>Galaxy Tab</strong>, <strong>펼친 Galaxy Z Fold</strong>처럼 좌우 여백이 넓은 화면에서는 본문 옆 여백에 주석·화살표·보충 필기를 자유롭게 작성할 수 있습니다.</li>
-      <li>모든 좌표는 본문 좌상단 <code class="language-plaintext highlighter-rouge">(0, 0)</code> 원점 기준으로 저장(좌측 여백은 음수 <code class="language-plaintext highlighter-rouge">x</code>, 우측 여백은 본문 너비 초과 <code class="language-plaintext highlighter-rouge">x</code>)되므로 창 크기를 조절하거나 기기를 바꿔도 본문과 필기가 1:1 정렬됩니다.</li>
-      <li>여백 필기가 포함된 문서를 <strong>작은 창, iPhone, Galaxy 폰, 접힌 Z Fold</strong>처럼 좁은 화면에서 열면 <strong>가로 스크롤</strong>이 자동 활성화되어 잘림 없이 전체 필기를 확인할 수 있으며, 여백 필기가 없는 일반 문서에서는 불필요한 가로 스크롤바가 생기지 않습니다.</li>
-    </ul>
-  </li>
-</ul>
-
-<hr />
-
-<h2 id="2-원본-비파괴-mkink-사이드카-파일-저장">2. 원본 비파괴 <code class="language-plaintext highlighter-rouge">.mkink</code> 사이드카 파일 저장</h2>
-
-<figure class="my-4">
-  <img src="/assets/img/features/man_mkink_sidecar.jpg" alt="원본 .md 문서는 한 글자도 건드리지 않고, 투명 벡터 판서 레이어만 별도 .mkink 사이드카 파일로 분리 저장해 스크롤과 1:1 고정됩니다." loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
-  
-  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
-    원본 .md 문서는 한 글자도 건드리지 않고, 투명 벡터 판서 레이어만 별도 .mkink 사이드카 파일로 분리 저장해 스크롤과 1:1 고정됩니다.
-  </figcaption>
-  
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/feature_ink_annotation.jpg" alt="1. 문서 좌표계 1:1 스크롤 · 확대 연동" loading="lazy" />
 </figure>
 
-<p>MarkSketch는 판서 데이터를 마크다운 파일(<code class="language-plaintext highlighter-rouge">.md</code>) 내부에 섞어 넣지 않습니다.</p>
+  <div class="ms-doc-section-intro">
 
-<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>내_강의_프로젝트/
+    <p>일반적인 화면 판서 도구는 모니터 위에 투명 창을 덮어씌우는 방식이라, 문서를 조금만 스크롤하거나 확대하면 필기가 글자에서 벗어나 버립니다.</p>
+
+    <p>MarkSketch의 판서 레이어는 <strong>마크다운 렌더링 문서의 내부 좌표계에 직접 결합</strong>되어 있습니다.</p>
+    <ul>
+      <li><strong>스크롤 연동</strong>: 문서를 위아래로 자유롭게 스크롤해도 밑줄, 화살표, 텍스트 메모가 해당 문장과 코드 위치에 정확히 붙어 함께 움직입니다.</li>
+      <li><strong>확대·축소 연동</strong>: 강의 중 글자를 키우거나 줄여도(macOS <code class="language-plaintext highlighter-rouge">⌘+</code>/<code class="language-plaintext highlighter-rouge">⌘-</code>/<code class="language-plaintext highlighter-rouge">⌘0</code>, Windows 줌 버튼/<code class="language-plaintext highlighter-rouge">Ctrl+0</code>, 모바일 핀치 줌) 판서가 동일한 비율과 위치로 선명하게 유지됩니다.</li>
+      <li><strong>좌우 여백 확장 필기 &amp; 와이드 프리뷰 (<code class="language-plaintext highlighter-rouge">v1.0.4</code> → <code class="language-plaintext highlighter-rouge">v1.1.0</code>)</strong>:
+        <ul>
+          <li>와이드 모니터·전체 화면에서 본문 가독 폭(<code class="language-plaintext highlighter-rouge">1020px</code>)을 넉넉하게 확장했으며, 본문 위뿐만 아니라 <strong>문서 좌우 여백 전체가 필기 가능한 확장 영역</strong>으로 자동 개방됩니다. 데스크톱(Windows · macOS), <strong>iPad</strong>, <strong>Galaxy Tab</strong>, <strong>펼친 Galaxy Z Fold</strong>처럼 좌우 여백이 넓은 화면에서는 본문 옆 여백에 주석·화살표·보충 필기를 자유롭게 작성할 수 있습니다.</li>
+          <li>모든 좌표는 본문 좌상단 <code class="language-plaintext highlighter-rouge">(0, 0)</code> 원점 기준으로 저장(좌측 여백은 음수 <code class="language-plaintext highlighter-rouge">x</code>, 우측 여백은 본문 너비 초과 <code class="language-plaintext highlighter-rouge">x</code>)되므로 창 크기를 조절하거나 기기를 바꿔도 본문과 필기가 1:1 정렬됩니다.</li>
+          <li>여백 필기가 포함된 문서를 <strong>작은 창, iPhone, Galaxy 폰, 접힌 Z Fold</strong>처럼 좁은 화면에서 열면 <strong>가로 스크롤</strong>이 자동 활성화되어 잘림 없이 전체 필기를 확인할 수 있으며, 여백 필기가 없는 일반 문서에서는 불필요한 가로 스크롤바가 생기지 않습니다.</li>
+        </ul>
+      </li>
+    </ul>
+
+  </div>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="mkink---">2. 원본 비파괴 <code class="language-plaintext highlighter-rouge">.mkink</code> 사이드카 파일 저장</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/man_mkink_sidecar.jpg" alt="2. 원본 비파괴 .mkink 사이드카 파일 저장" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>원본 .md 문서는 한 글자도 건드리지 않고, 투명 벡터 판서 레이어만 별도 .mkink 사이드카 파일로 분리 저장해 스크롤과 1:1 고정됩니다.</p>
+
+    <p>MarkSketch는 판서 데이터를 마크다운 파일(<code class="language-plaintext highlighter-rouge">.md</code>) 내부에 섞어 넣지 않습니다.</p>
+
+    <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>내_강의_프로젝트/
 ├── 01_아키텍처_소개.md        ← 순수 표준 마크다운 (판서로 절대 오염되지 않음)
 ├── 01_아키텍처_소개.mkink     ← 마크다운 판서 벡터 데이터 (v1)
 ├── 01_아키텍처_소개.pdf       ← 원본 PDF (읽기 전용 · v1.1.0)
 ├── 01_아키텍처_소개.pdf.mkink ← PDF 멀티페이지 판서 벡터 데이터 (v2 · 충돌 없음)
 └── img/
     └── diagram.png
-</code></pre></div></div>
+</code></pre></div>    </div>
 
-<ul>
-  <li><strong>자동 저장 및 복원</strong>: 판서를 그리거나 지우면 같은 폴더의 <code class="language-plaintext highlighter-rouge">&lt;문서명&gt;.mkink</code> 파일에 자동으로 저장되고, 다음에 문서를 다시 열 때 그대로 복원됩니다.</li>
-  <li><strong>빈 파일 자동 정리</strong>: 문서의 판서를 모두 지우면 불필요한 <code class="language-plaintext highlighter-rouge">.mkink</code> 파일이 디스크에서 자동으로 정리됩니다.</li>
-  <li><strong>파일 이동 · 이름 변경 · 삭제 동반 처리</strong>:
     <ul>
-      <li>모든 플랫폼에서 문서를 이동하거나 이름을 바꾸면 동반 <code class="language-plaintext highlighter-rouge">.mkink</code> 파일도 새 경로·이름에 맞춰 자동으로 함께 이동합니다.</li>
-      <li>문서를 삭제할 때도 동반 <code class="language-plaintext highlighter-rouge">.mkink</code> 파일이 함께 안전하게 정리됩니다.</li>
+      <li><strong>자동 저장 및 복원</strong>: 판서를 그리거나 지우면 같은 폴더의 <code class="language-plaintext highlighter-rouge">&lt;문서명&gt;.mkink</code> 파일에 자동으로 저장되고, 다음에 문서를 다시 열 때 그대로 복원됩니다.</li>
+      <li><strong>빈 파일 자동 정리</strong>: 문서의 판서를 모두 지우면 불필요한 <code class="language-plaintext highlighter-rouge">.mkink</code> 파일이 디스크에서 자동으로 정리됩니다.</li>
+      <li><strong>파일 이동 · 이름 변경 · 삭제 동반 처리</strong>:
+        <ul>
+          <li>모든 플랫폼에서 문서를 이동하거나 이름을 바꾸면 동반 <code class="language-plaintext highlighter-rouge">.mkink</code> 파일도 새 경로·이름에 맞춰 자동으로 함께 이동합니다.</li>
+          <li>문서를 삭제할 때도 동반 <code class="language-plaintext highlighter-rouge">.mkink</code> 파일이 함께 안전하게 정리됩니다.</li>
+        </ul>
+      </li>
+      <li><strong>5대 플랫폼 클라우드 이어쓰기</strong>: iCloud Drive, OneDrive, Google Drive, Git 폴더에 <code class="language-plaintext highlighter-rouge">.md</code>와 <code class="language-plaintext highlighter-rouge">.mkink</code>를 함께 두면 <strong>iPad(Apple Pencil)나 갤럭시 탭(S-Pen)에서 필기한 내용을 Mac·Windows 데스크톱에서 그대로 열어 발표·PDF 출력</strong>할 수 있습니다.</li>
+      <li><strong>안전 폴백 저장</strong>: 쓰기 권한이 제한된 단독 파일 열기 상황에서도 앱 내부 보안 저장소에 판서를 안전하게 보관합니다.</li>
     </ul>
-  </li>
-  <li><strong>5대 플랫폼 클라우드 이어쓰기</strong>: iCloud Drive, OneDrive, Google Drive, Git 폴더에 <code class="language-plaintext highlighter-rouge">.md</code>와 <code class="language-plaintext highlighter-rouge">.mkink</code>를 함께 두면 <strong>iPad(Apple Pencil)나 갤럭시 탭(S-Pen)에서 필기한 내용을 Mac·Windows 데스크톱에서 그대로 열어 발표·PDF 출력</strong>할 수 있습니다.</li>
-  <li><strong>안전 폴백 저장</strong>: 쓰기 권한이 제한된 단독 파일 열기 상황에서도 앱 내부 보안 저장소에 판서를 안전하게 보관합니다.</li>
-</ul>
 
-<hr />
+  </div>
+</section>
 
-<h2 id="3-판서-레이어-표시--숨김-토글-h">3. 판서 레이어 표시 / 숨김 토글 (<code class="language-plaintext highlighter-rouge">⌥⌘H</code>)</h2>
+<section class="ms-doc-section">
+  <h2 id="h">3. 판서 레이어 표시 / 숨김 토글 (<code class="language-plaintext highlighter-rouge">⌥⌘H</code>)</h2>
 
-<ul>
-  <li>필기 데이터는 지우지 않고 그대로 보관한 채 <strong>화면에서만 판서를 잠시 숨기거나 다시 표시</strong>할 수 있습니다.</li>
-  <li><strong>단축키</strong>: <strong><code class="language-plaintext highlighter-rouge">⌥⌘H</code></strong> (또는 서식 툴바 판서 눈 아이콘, 메뉴 <strong>보기 → 판서 레이어 표시</strong>)</li>
-  <li>강의를 새로 시작할 때 판서를 숨긴 깨끗한 화면으로 설명을 시작하거나, 복습할 때 이전 판서를 다시 켜서 보여주는 용도로 매우 유용합니다.</li>
-</ul>
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/annotation/promo_annotation_hero.jpg" alt="3. 판서 레이어 표시 / 숨김 토글 (⌥⌘H)" loading="lazy" />
+</figure>
 
-<hr />
+  <div class="ms-doc-section-intro">
 
-<h2 id="4-내장-git과-mkink-함께-쓰기">4. 내장 Git과 <code class="language-plaintext highlighter-rouge">.mkink</code> 함께 쓰기</h2>
+    <ul>
+      <li>필기 데이터는 지우지 않고 그대로 보관한 채 <strong>화면에서만 판서를 잠시 숨기거나 다시 표시</strong>할 수 있습니다.</li>
+      <li><strong>단축키</strong>: <strong><code class="language-plaintext highlighter-rouge">⌥⌘H</code></strong> (또는 서식 툴바 판서 눈 아이콘, 메뉴 <strong>보기 → 판서 레이어 표시</strong>)</li>
+      <li>강의를 새로 시작할 때 판서를 숨긴 깨끗한 화면으로 설명을 시작하거나, 복습할 때 이전 판서를 다시 켜서 보여주는 용도로 매우 유용합니다.</li>
+    </ul>
 
-<p>내장 Git 패널(<code class="language-plaintext highlighter-rouge">⌃⌘3</code>)에서 새 저장소를 초기화할 때 <strong><code class="language-plaintext highlighter-rouge">.mkink</code> 판서 파일 제외(<code class="language-plaintext highlighter-rouge">.gitignore</code>)</strong> 옵션을 선택할 수 있습니다.</p>
-<ul>
-  <li><strong>개인 필기용(제외 권장)</strong>: <code class="language-plaintext highlighter-rouge">.gitignore</code>에 <code class="language-plaintext highlighter-rouge">*.mkink</code>를 추가해 팀 Git 저장소에는 순수 <code class="language-plaintext highlighter-rouge">.md</code> 원고만 커밋합니다.</li>
-  <li><strong>강의 교안·팀 공유용(추적 권장)</strong>: <code class="language-plaintext highlighter-rouge">.mkink</code>를 Git으로 함께 추적하면 강의 판서 변경 이력까지 커밋·복원하고 여러 기기에서 동기화할 수 있습니다.</li>
-</ul>
+  </div>
+</section>
 
-<hr />
+<section class="ms-doc-section">
+  <h2 id="git-mkink--">4. 내장 Git과 <code class="language-plaintext highlighter-rouge">.mkink</code> 함께 쓰기</h2>
 
-<table>
-  <tbody>
-    <tr>
-      <td><a href="./01-판서시작-및-도구8종.html">← 이전: 6.1 판서 시작 및 8종 벡터 도구</a></td>
-      <td><a href="../">매뉴얼 홈</a></td>
-      <td><a href="./03-강의활용-및-PDF내보내기.html">다음: 6.3 강의 활용 및 PDF 내보내기 →</a></td>
-    </tr>
-  </tbody>
-</table>
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/git/promo_git_hero.jpg" alt="4. 내장 Git과 .mkink 함께 쓰기" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>내장 Git 패널(<code class="language-plaintext highlighter-rouge">⌃⌘3</code>)에서 새 저장소를 초기화할 때 <strong><code class="language-plaintext highlighter-rouge">.mkink</code> 판서 파일 제외(<code class="language-plaintext highlighter-rouge">.gitignore</code>)</strong> 옵션을 선택할 수 있습니다.</p>
+    <ul>
+      <li><strong>개인 필기용(제외 권장)</strong>: <code class="language-plaintext highlighter-rouge">.gitignore</code>에 <code class="language-plaintext highlighter-rouge">*.mkink</code>를 추가해 팀 Git 저장소에는 순수 <code class="language-plaintext highlighter-rouge">.md</code> 원고만 커밋합니다.</li>
+      <li><strong>강의 교안·팀 공유용(추적 권장)</strong>: <code class="language-plaintext highlighter-rouge">.mkink</code>를 Git으로 함께 추적하면 강의 판서 변경 이력까지 커밋·복원하고 여러 기기에서 동기화할 수 있습니다.</li>
+    </ul>
+
+    <hr />
+
+    <table>
+      <tbody>
+        <tr>
+          <td><a href="./01-판서시작-및-도구8종.html">← 이전: 6.1 판서 시작 및 8종 벡터 도구</a></td>
+          <td><a href="../">매뉴얼 홈</a></td>
+          <td><a href="./03-강의활용-및-PDF내보내기.html">다음: 6.3 강의 활용 및 PDF 내보내기 →</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+</section>
 
     </div>
 
@@ -1672,23 +1947,54 @@
     background: #4ade80;
     display: inline-block;
   }
-  .mq-footer-mail {
+  .mq-footer-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .mq-footer-mail-inline {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 5px;
+    color: #475569;
     font-weight: 600;
-    color: #334155;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 999px;
-    padding: 4px 12px;
     text-decoration: none;
-    transition: border-color 0.14s ease, color 0.14s ease;
+    transition: color 0.14s ease;
   }
-  .mq-footer-mail:hover {
-    border-color: #2563eb;
+  .mq-footer-mail-inline:hover {
     color: #2563eb;
+  }
+  .mq-footer-langs {
+    border-top: 1px solid #eef2f6;
+    padding: 0.85rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.79rem;
+  }
+  .mq-footer-lang-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.79rem;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.14s ease, background 0.14s ease;
+  }
+  .mq-footer-lang-link:hover {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.06);
+  }
+  .mq-footer-lang-link.is-active {
+    color: #0f172a;
+    font-weight: 700;
+    background: #e2e8f0;
   }
   .mq-footer-bottom {
     border-top: 1px solid #e2e8f0;
@@ -1710,9 +2016,9 @@
 
 <footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 pb-4 align-items-start">
-      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
-      <div class="col-lg-4">
+    <div class="row g-4 pb-4 align-items-start justify-content-between">
+      <!-- 좌측: 브랜드 소개 + 공식 스토어 버튼 + 5대 플랫폼 목록 -->
+      <div class="col-lg-5">
         <div class="d-flex align-items-center gap-2 mb-2">
           <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
@@ -1753,113 +2059,106 @@
           </a>
         </div>
 
-        <a href="mailto:support@jiny.app" class="mq-footer-mail">
-          <i class="bi bi-envelope"></i>
-          <span>support@jiny.app</span>
-        </a>
+        <!-- 5대 플랫폼 목록 (스토어 버튼 하단) -->
+        <div class="mq-footer-platforms">
+          <span>macOS</span><span>·</span><span>Windows</span><span>·</span><span>iPad</span><span>·</span><span>iPhone</span><span>·</span><span>Android</span>
+        </div>
       </div>
 
-      <!-- 2열: 제품 -->
-      <div class="col-6 col-md-4 col-lg-2">
-        <div class="mq-footer-heading">제품</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/ko/feature.html" class="mq-footer-link">주요 기능 소개</a>
-          </li>
-          
-          <li>
-            <a href="/ko/pricing.html" class="mq-footer-link">가격 및 플랜</a>
-          </li>
-          
-          <li>
-            <a href="/ko/download.html" class="mq-footer-link">다운로드 센터</a>
-          </li>
-          
-          <li>
-            <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html" class="mq-footer-link">설치 및 화면 구성</a>
-          </li>
-          
-          <li>
-            <a href="/ko/changelog.html" class="mq-footer-link">업데이트 (v1.1.1)</a>
-          </li>
-          
-        </ul>
-      </div>
+      <!-- 우측: 제품 & 매뉴얼 2열 배치 -->
+      <div class="col-lg-6 ms-lg-auto">
+        <div class="row g-4 justify-content-lg-end">
+          <div class="col-6 col-sm-5 col-lg-5">
+            <div class="mq-footer-heading">제품</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/ko/feature.html" class="mq-footer-link">주요 기능 소개</a>
+              </li>
+              
+              <li>
+                <a href="/ko/pricing.html" class="mq-footer-link">가격 및 플랜</a>
+              </li>
+              
+              <li>
+                <a href="/ko/download.html" class="mq-footer-link">다운로드 센터</a>
+              </li>
+              
+              <li>
+                <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html" class="mq-footer-link">설치 및 화면 구성</a>
+              </li>
+              
+              <li>
+                <a href="/ko/changelog.html" class="mq-footer-link">업데이트 (v1.1.1)</a>
+              </li>
+              
+            </ul>
+          </div>
 
-      <!-- 3열: 매뉴얼 -->
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">매뉴얼</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/ko/start/"
-               
-               class="mq-footer-link">사용자 매뉴얼 홈</a>
-          </li>
-          
-          <li>
-            <a href="/ko/syntax/"
-               
-               class="mq-footer-link">표준 · 확장 문법</a>
-          </li>
-          
-          <li>
-            <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html"
-               
-               class="mq-footer-link">8종 차트 · 접기 문법</a>
-          </li>
-          
-          <li>
-            <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html"
-               
-               class="mq-footer-link">7종 문서 내보내기 (PPTX·DOCX)</a>
-          </li>
-          
-          <li>
-            <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html"
-               
-               class="mq-footer-link">환경 설정 · 단축키</a>
-          </li>
-          
-        </ul>
-      </div>
-
-      <!-- 4열: 특화 기능 · 지원 -->
-      <div class="col-12 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">특화 기능 · 지원</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/ko/annotation/" class="mq-footer-link">판서 · 발표 · MP4 녹화</a>
-          </li>
-          
-          <li>
-            <a href="/ko/git/" class="mq-footer-link">내장 Git 소스 제어</a>
-          </li>
-          
-          <li>
-            <a href="/ko/ai/" class="mq-footer-link">BYOK AI · 이미지 생성</a>
-          </li>
-          
-          <li>
-            <a href="/ko/support.html" class="mq-footer-link">고객 지원 · FAQ</a>
-          </li>
-          
-          <li>
-            <a href="/ko/privacy.html" class="mq-footer-link">이용약관 · 개인정보방침</a>
-          </li>
-          
-        </ul>
+          <div class="col-6 col-sm-6 col-lg-5">
+            <div class="mq-footer-heading">매뉴얼</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/ko/start/"
+                   
+                   class="mq-footer-link">사용자 매뉴얼 홈</a>
+              </li>
+              
+              <li>
+                <a href="/ko/syntax/"
+                   
+                   class="mq-footer-link">표준 · 확장 문법</a>
+              </li>
+              
+              <li>
+                <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html"
+                   
+                   class="mq-footer-link">8종 차트 · 접기 문법</a>
+              </li>
+              
+              <li>
+                <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html"
+                   
+                   class="mq-footer-link">7종 문서 내보내기 (PPTX·DOCX)</a>
+              </li>
+              
+              <li>
+                <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html"
+                   
+                   class="mq-footer-link">환경 설정 · 단축키</a>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <!-- 하단 언어 선택 바 (7개 국어 · 중앙 배치) -->
+    <div class="mq-footer-langs" aria-label="Language selection">
+      <a href="/" class="mq-footer-lang-link " data-lang="en">English</a>
+      <a href="/ko/" class="mq-footer-lang-link is-active" data-lang="ko">한국어</a>
+      <a href="/jp/" class="mq-footer-lang-link " data-lang="jp">日本語</a>
+      <a href="/zh/" class="mq-footer-lang-link " data-lang="zh">中文</a>
+      <a href="/de/" class="mq-footer-lang-link " data-lang="de">Deutsch</a>
+      <a href="/es/" class="mq-footer-lang-link " data-lang="es">Español</a>
+      <a href="/fr/" class="mq-footer-lang-link " data-lang="fr">Français</a>
+    </div>
+
+    <!-- 하단 바: 그레이스케일 로고 + 저작권 + 문의 메일 + 정책 링크 -->
     <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mq-footer-gray-brand text-secondary">
         <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
         <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. All Rights Reserved.</span>
-        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
+        <span class="text-muted">·</span>
+        <a href="mailto:support@jiny.app" class="mq-footer-mail-inline">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>support@jiny.app</span>
+        </a>
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
         <a href="/ko/support.html" class="mq-footer-link" style="font-size: 0.79rem;">고객 지원</a>

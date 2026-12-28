@@ -770,22 +770,190 @@
     margin-top: 0.25rem;
     margin-bottom: 1.15rem;
   }
-  .bd-content > h2 {
-    font-size: 1.32rem;
-    font-weight: 750;
+  .bd-content > h2,
+  .bd-content section.ms-doc-section > h2,
+  .bd-content section.ms-doc-major > h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
     color: #0f172a;
     margin-top: 2.35rem;
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.45rem;
-    border-bottom: 1px solid #eef2f6;
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
     letter-spacing: -0.015em;
   }
-  .bd-content > h3 {
+  .bd-content > h3,
+  .bd-content article.ms-doc-article > h3,
+  .bd-content section.ms-doc-topic > h3 {
     font-size: 1.08rem;
     font-weight: 700;
-    color: #1e293b;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 0.95rem;
+  }
+  .bd-content > h3 {
     margin-top: 1.65rem;
     margin-bottom: 0.6rem;
+  }
+  /* Semantic editorial hierarchy:
+     - <section class="ms-doc-section"> (##): Title -> Wide Visual Image -> Overview Explanation -> nested <article>s
+     - <article class="ms-doc-article"> (###): Title -> Left Thumbnail + generous 2rem gap + Right Lead & Bullets
+       (Mobile <768px: Title -> Thumbnail -> Lead -> Bullets vertically) */
+  .ms-doc-section {
+    padding: 0.6rem 0 1.4rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+  .ms-doc-section > h2 {
+    margin-top: 1.35rem !important;
+  }
+  .ms-doc-section-media {
+    margin: 0.95rem 0 1rem;
+  }
+  .ms-doc-section-media img {
+    width: 100%;
+    aspect-ratio: 16 / 8.5;
+    max-height: 300px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-section-intro {
+    margin-bottom: 1.35rem;
+  }
+  .ms-doc-section-intro p {
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-section-intro p:first-child {
+    font-weight: 500;
+    color: #1e293b;
+  }
+  .ms-doc-section-intro p:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article,
+  .ms-doc-topic {
+    padding: 1.45rem 0 1.55rem;
+    border-top: 1px solid #eef2f6;
+  }
+  .ms-doc-article:last-child {
+    padding-bottom: 0.45rem;
+  }
+  .ms-doc-article-grid,
+  .ms-doc-topic-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .ms-doc-article-media,
+  .ms-doc-topic-media {
+    width: 215px;
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .ms-doc-article-media img,
+  .ms-doc-topic-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-article-body,
+  .ms-doc-topic-body {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .ms-doc-article-lead,
+  .ms-doc-article-body > p:first-child,
+  .ms-doc-topic-lead {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1.65;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+  }
+  .ms-doc-article-body ul,
+  .ms-doc-article-body ol,
+  .ms-doc-topic-body ul,
+  .ms-doc-topic-body ol {
+    margin-bottom: 0;
+    padding-left: 1.2rem;
+  }
+  .ms-doc-article-body li,
+  .ms-doc-topic-body li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-body li:last-child,
+  .ms-doc-topic-body li:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article-body > p:not(.ms-doc-article-lead) {
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide {
+    margin-top: 0.95rem;
+  }
+  .ms-doc-article-wide ul,
+  .ms-doc-article-wide ol {
+    margin-bottom: 0.5rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-article-wide li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-wide p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide > :last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-section-intro ul,
+  .ms-doc-section-intro ol {
+    margin-bottom: 0.65rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-section-intro li {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-section-intro > :last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 767.98px) {
+    .ms-doc-section-media img {
+      aspect-ratio: 16 / 9.5;
+      max-height: 220px;
+    }
+    .ms-doc-article-grid,
+    .ms-doc-topic-grid {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .ms-doc-article-media,
+    .ms-doc-topic-media {
+      width: 100%;
+    }
   }
   .bd-content > p,
   .bd-content > ul li,
@@ -829,16 +997,96 @@
     margin: 2rem 0;
     opacity: 1;
   }
-  .bd-content pre {
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
+  .bd-content div.highlighter-rouge {
+    margin: 1.15rem 0;
   }
+  .bd-content div.highlight,
+  .bd-content .highlight {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0;
+    border-radius: 0;
+  }
+  .bd-content pre,
+  .bd-content .highlight pre {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    padding: 1.05rem 1.25rem !important;
+    margin: 0 !important;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.68;
+  }
+  .bd-content pre code,
+  .bd-content .highlight pre code {
+    background: transparent !important;
+    color: #f1f5f9 !important;
+    padding: 0 !important;
+    font-size: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  /* High-contrast Dark Studio Rouge Syntax Palette (WCAG AAA on #0f172a) */
+  .bd-content .highlight .p,
+  .bd-content .highlight .pi { color: #38bdf8 !important; font-weight: 600; }
+  .bd-content .highlight .gh,
+  .bd-content .highlight .gu { color: #93c5fd !important; font-weight: 700; }
+  .bd-content .highlight .gs { color: #ffffff !important; font-weight: 700; }
+  .bd-content .highlight .ge,
+  .bd-content .highlight .ges { color: #e2e8f0 !important; font-style: italic; }
+  .bd-content .highlight .gt { color: #a5b4fc !important; }
+  .bd-content .highlight .sb,
+  .bd-content .highlight .s,
+  .bd-content .highlight .s1,
+  .bd-content .highlight .s2,
+  .bd-content .highlight .sc,
+  .bd-content .highlight .sh,
+  .bd-content .highlight .si,
+  .bd-content .highlight .sr,
+  .bd-content .highlight .ss,
+  .bd-content .highlight .sx { color: #86efac !important; }
+  .bd-content .highlight .nv,
+  .bd-content .highlight .na,
+  .bd-content .highlight .nl { color: #fcd34d !important; }
+  .bd-content .highlight .se { color: #f9a8d4 !important; font-weight: 600; }
+  .bd-content .highlight .nt,
+  .bd-content .highlight .k,
+  .bd-content .highlight .kc,
+  .bd-content .highlight .kd,
+  .bd-content .highlight .kn,
+  .bd-content .highlight .kp,
+  .bd-content .highlight .kr,
+  .bd-content .highlight .kt,
+  .bd-content .highlight .o { color: #c4b5fd !important; }
+  .bd-content .highlight .m,
+  .bd-content .highlight .mi,
+  .bd-content .highlight .mf,
+  .bd-content .highlight .mh,
+  .bd-content .highlight .mo,
+  .bd-content .highlight .nb,
+  .bd-content .highlight .nc,
+  .bd-content .highlight .nf,
+  .bd-content .highlight .nn,
+  .bd-content .highlight .no { color: #7dd3fc !important; }
+  .bd-content .highlight .c,
+  .bd-content .highlight .c1,
+  .bd-content .highlight .cm,
+  .bd-content .highlight .cp,
+  .bd-content .highlight .cs,
+  .bd-content .highlight .go,
+  .bd-content .highlight .gp { color: #94a3b8 !important; }
+  .bd-content .highlight .gd,
+  .bd-content .highlight .err,
+  .bd-content .highlight .gr { color: #fca5a5 !important; }
+  .bd-content .highlight .gi { color: #86efac !important; }
   .bd-content code:not(pre code) {
     background: #f1f5f9;
-    color: #1e293b;
-    padding: 0.12rem 0.38rem;
+    color: #0f172a;
+    padding: 0.14rem 0.42rem;
     border-radius: 5px;
     font-size: 0.86em;
+    border: 1px solid #e2e8f0;
   }
 </style>
 
@@ -1448,130 +1696,317 @@
 
 <p>MarkSketch를 처음 열었을 때 각 버튼과 패널이 어디에 있고 어떤 역할을 하는지 알면, 첫날부터 전문가처럼 빠르게 작업할 수 있습니다. 데스크톱(<strong>macOS · Windows</strong>)은 6대 워크벤치 구조로, 모바일·태블릿(<strong>iPad · iPhone · Android</strong>)은 화면 크기에 맞춰 자동 적응하는 네이티브 탐색기와 아이콘 툴바로 구성되어 있습니다.</p>
 
-<hr />
+<section class="ms-doc-section">
+  <h2 id="macos--windows">1. 데스크톱 6대 화면 영역 (macOS · Windows)</h2>
 
-<h2 id="1-데스크톱-6대-화면-영역-macos--windows">1. 데스크톱 6대 화면 영역 (macOS · Windows)</h2>
-
-<h3 id="-상단-제목바-titlebar--quick-actions">① 상단 제목바 (Titlebar &amp; Quick Actions)</h3>
-<ul>
-  <li><strong>파일명 배지 (인라인 이름 변경)</strong>: 현재 열린 문서 이름을 클릭하면 별도 대화상자 없이 바로 이름을 바꿀 수 있으며, 동반 <code class="language-plaintext highlighter-rouge">.mkink</code> 판서 파일도 자동으로 함께 이름이 바뀝니다.</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">저장</code> (<code class="language-plaintext highlighter-rouge">⌘S</code>) &amp; <code class="language-plaintext highlighter-rouge">다시읽기</code> (<code class="language-plaintext highlighter-rouge">⇧⌘R</code>)</strong>: 미저장 상태일 때 저장 표시가 활성화되며, VS Code·클라우드 등 외부에서 파일이 바뀌면 <code class="language-plaintext highlighter-rouge">다시읽기</code> 버튼에 주황색 알림 점이 켜집니다.</li>
-  <li><strong>검색 · AI 패널 · 설정 버튼</strong>: 우측에서 문서 내 검색, AI 협업 패널(<code class="language-plaintext highlighter-rouge">⌥⌘A</code>), 환경 설정(<code class="language-plaintext highlighter-rouge">⌘,</code>)을 즉시 열 수 있습니다.</li>
-</ul>
-
-<h3 id="-상단-멀티-문서-탭-바--서식-툴바">② 상단 멀티 문서 탭 바 &amp; 서식 툴바</h3>
-<ul>
-  <li><strong>멀티 탭 바</strong>: 여러 <code class="language-plaintext highlighter-rouge">.md</code> 문서를 브라우저 탭처럼 나란히 열어 두고 전환·드래그 정렬·개별 닫기를 수행합니다.</li>
-  <li><strong>서식 툴바</strong>: 실행 취소/다시 실행, 제목(<code class="language-plaintext highlighter-rouge">H1~H6</code>), 굵게/기울임/코드, 링크, 이미지(<code class="language-plaintext highlighter-rouge">⇧⌘I</code>), YouTube 임베드(<code class="language-plaintext highlighter-rouge">▶</code>), Markdown2 다단(<code class="language-plaintext highlighter-rouge">:::columns</code>)·5종 콜아웃 삽입 버튼이 직관적으로 배치되어 있습니다.</li>
-  <li><strong>우측 빠른 토글</strong>: 글꼴 확대/축소 배율, 줄번호·코드 폴딩(<code class="language-plaintext highlighter-rouge">⌥⌘L</code>), 강의 판서 모드(<code class="language-plaintext highlighter-rouge">⌥⌘D</code>), <strong>원클릭 16:9 슬라이드 발표(<code class="language-plaintext highlighter-rouge">⌥⌘P</code>)</strong> 버튼이 위치합니다.</li>
-</ul>
-
-<h3 id="-왼쪽-미니-레일-activity-rail">③ 왼쪽 미니 레일 (Activity Rail)</h3>
-<p>좁은 세로 아이콘 레일에서 핵심 사이드바 패널을 한 번에 전환합니다.</p>
-<ul>
-  <li><strong>파일 탐색기 (<code class="language-plaintext highlighter-rouge">⌃⌘1</code>)</strong>: 무제한 작업 영역 폴더와 하위 <code class="language-plaintext highlighter-rouge">.md</code>/이미지 파일을 트리 구조로 탐색합니다.</li>
-  <li><strong>계층 목차 트리 (<code class="language-plaintext highlighter-rouge">⌃⌘2</code>)</strong>: 문서의 <code class="language-plaintext highlighter-rouge">#</code>~<code class="language-plaintext highlighter-rouge">######</code> 제목을 실시간 계층 트리로 보여 주며, 클릭 시 해당 문단으로 부드럽게 이동합니다.</li>
-  <li><strong>내장 Git 소스 제어 (<code class="language-plaintext highlighter-rouge">⌃⌘3</code>)</strong>: 변경된 파일 수 배지와 함께 Diff · 커밋 · 브랜치 · 원격 Push/Pull을 관리합니다.</li>
-  <li><strong>최근 파일 히스토리 (<code class="language-plaintext highlighter-rouge">⌃⌘4</code>)</strong>: 방금 작업한 문서를 시간순·폴더 그룹별로 조회하고 자주 쓰는 문서를 상단에 핀 고정합니다.</li>
-  <li><strong>수정 잠금 · 판서 · 설정 아이콘</strong>: 하단에서 읽기 전용 보호 잠금, 판서 모드, 설정을 즉시 조작합니다.</li>
-</ul>
-
-<h3 id="-오버레이-애니메이션-드로어-좌측--우측-슬라이드-패널">④ 오버레이 애니메이션 드로어 (좌측 · 우측 슬라이드 패널)</h3>
-<ul>
-  <li>탐색기·목차·Git·최근 파일 좌측 패널과 우측 <strong>BYOK AI 협업 패널</strong>은 본문을 밀어내어 레이아웃이 깜빡이지 않도록 부드러운 오버레이 애니메이션으로 열리고 닫힙니다.</li>
-  <li>글쓰기에 완전히 집중하고 싶을 때는 <code class="language-plaintext highlighter-rouge">⌥⌘S</code>로 모든 좌측 사이드바를 0.1초 만에 감출 수 있습니다.</li>
-</ul>
-
-<h3 id="-메인-본문-영역-preview--code--11-분할">⑤ 메인 본문 영역 (Preview · Code · 1:1 분할)</h3>
-<ul>
-  <li>기본 <strong>Preview 직접 편집</strong> 화면에서 워드프로세서처럼 문서를 보면서 바로 수정하거나, <strong>Code 원문</strong> / <strong>1:1 양방향 분할 모드</strong>로 전환해 정밀하게 작업합니다.</li>
-  <li>탐색기에서 이미지 파일(<code class="language-plaintext highlighter-rouge">.png</code>, <code class="language-plaintext highlighter-rouge">.jpg</code>, <code class="language-plaintext highlighter-rouge">.svg</code>)을 클릭하면 본문 영역에 깔끔한 네이티브 이미지 뷰어가 표시됩니다.</li>
-</ul>
-
-<h3 id="-하단-상태바-status-bar">⑥ 하단 상태바 (Status Bar)</h3>
-<ul>
-  <li><strong>수정 잠금 알약 (<code class="language-plaintext highlighter-rouge">🔒 읽기 전용</code> / <code class="language-plaintext highlighter-rouge">🔓 편집 중</code>)</strong>: 클릭 한 번으로 문서 보호 잠금을 전환합니다.</li>
-  <li><strong>실시간 문서 통계</strong>: 단어 수, 글자 수, 줄 수, 예상 읽기 시간을 실시간으로 표시합니다.</li>
-  <li><strong>자동저장 · 모드 · 집중 도구 · 테마</strong>: 최근 자동저장 시각, <code class="language-plaintext highlighter-rouge">Preview / Code / 분할</code> 전환, 포커스·타자기 모드, 4종 에디토리얼 테마 선택, 현재 플랜 상태 배지가 한눈에 정리되어 있습니다.</li>
-</ul>
-
-<hr />
-
-<h2 id="2-데스크톱-상단-메뉴바-핵심-지도">2. 데스크톱 상단 메뉴바 핵심 지도</h2>
-
-<h3 id="marksketch-앱-메뉴"><code class="language-plaintext highlighter-rouge">MarkSketch</code> (앱 메뉴)</h3>
-<ul>
-  <li><strong>환경 설정 (<code class="language-plaintext highlighter-rouge">⌘,</code>)</strong>: 일반, 이미지 저장 경로, 8개국어 전환, AI/로컬 LLM 설정, Finder 기본 앱 연동, 버전 정보를 관리합니다.</li>
-  <li><strong>MarkSketch 구독 관리…</strong>: 30일 체험 잔여일, Basic/Pro/Premium/평생회원 업그레이드, 구매 복원, 오퍼 코드를 관리합니다.</li>
-</ul>
-
-<h3 id="파일-file"><code class="language-plaintext highlighter-rouge">파일</code> (File)</h3>
-<ul>
-  <li>새 문서(<code class="language-plaintext highlighter-rouge">⌘N</code>), 새 탭(<code class="language-plaintext highlighter-rouge">⌘T</code>), 빠른 파일 열기(<code class="language-plaintext highlighter-rouge">⌘P</code>), 파일 열기(<code class="language-plaintext highlighter-rouge">⌘O</code>), 작업 영역 폴더 추가(<code class="language-plaintext highlighter-rouge">⇧⌘O</code>), 저장(<code class="language-plaintext highlighter-rouge">⌘S</code>), 다른 이름으로 저장(<code class="language-plaintext highlighter-rouge">⇧⌘S</code>), 디스크에서 다시읽기(<code class="language-plaintext highlighter-rouge">⇧⌘R</code>), <strong>5종 문서 내보내기(PDF · 16:9 슬라이드 PDF · HTML · GitHub <code class="language-plaintext highlighter-rouge">.md</code> · 결합 <code class="language-plaintext highlighter-rouge">.md</code>)</strong>.</li>
-</ul>
-
-<h3 id="편집--서식-edit--format"><code class="language-plaintext highlighter-rouge">편집</code> · <code class="language-plaintext highlighter-rouge">서식</code> (Edit &amp; Format)</h3>
-<ul>
-  <li>통합 실행 취소(<code class="language-plaintext highlighter-rouge">⌘Z</code>) · 다시 실행(<code class="language-plaintext highlighter-rouge">⇧⌘Z</code>), <strong>서식 유지 복사(<code class="language-plaintext highlighter-rouge">⌥⌘C</code>)</strong>, <strong>스마트 붙여넣기(<code class="language-plaintext highlighter-rouge">⇧⌥⌘V</code>)</strong>, 텍스트 강조, 제목 <code class="language-plaintext highlighter-rouge">H1~H6</code>, 링크/이미지/YouTube/Mermaid 코드 블록, Markdown2 다단·콜아웃, <strong>문서 분할 및 인라인 결합(<code class="language-plaintext highlighter-rouge">⌥⌘E</code>)</strong>.</li>
-</ul>
-
-<h3 id="보기-view"><code class="language-plaintext highlighter-rouge">보기</code> (View)</h3>
-<ul>
-  <li>현재 문서 찾기(<code class="language-plaintext highlighter-rouge">⌘F</code>), <strong>작업 영역 전체 검색(<code class="language-plaintext highlighter-rouge">⇧⌘F</code>)</strong>, <strong>커맨드 팔레트(<code class="language-plaintext highlighter-rouge">⇧⌘K</code>)</strong>, 보기 모드 전환(<code class="language-plaintext highlighter-rouge">⌥⌘1</code>/<code class="language-plaintext highlighter-rouge">2</code>/<code class="language-plaintext highlighter-rouge">3</code>, <code class="language-plaintext highlighter-rouge">⌘/</code>), 라인 번호·폴딩(<code class="language-plaintext highlighter-rouge">⌥⌘L</code>), 판서 모드(<code class="language-plaintext highlighter-rouge">⌥⌘D</code>), 판서 레이어 표시/숨김(<code class="language-plaintext highlighter-rouge">⌥⌘H</code>), <strong>16:9 슬라이드 발표 시작(<code class="language-plaintext highlighter-rouge">⌥⌘P</code>)</strong>, 포커스(<code class="language-plaintext highlighter-rouge">⌥⌘F</code>), 타자기(<code class="language-plaintext highlighter-rouge">⇧⌘T</code>), 4종 테마.</li>
-</ul>
-
-<hr />
-
-<h2 id="3-태블릿--폴더블--스마트폰-화면-구성-ipad--iphone--android">3. 태블릿 · 폴더블 · 스마트폰 화면 구성 (iPad · iPhone · Android)</h2>
-
-<figure class="my-4">
-  <img src="/assets/img/features/man_mobile_swipe.jpg" alt="모바일·태블릿에서는 왼쪽 스와이프 새 문서 작성과 두 손가락 탭 전환 제스처로 데스크톱 못지않은 속도로 작업할 수 있습니다." loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
-  
-  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
-    모바일·태블릿에서는 왼쪽 스와이프 새 문서 작성과 두 손가락 탭 전환 제스처로 데스크톱 못지않은 속도로 작업할 수 있습니다.
-  </figcaption>
-  
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/manual_01_start.jpg" alt="1. 데스크톱 6대 화면 영역 (macOS · Windows)" loading="lazy" />
 </figure>
 
-<h3 id="적응형-1단--2단-네이티브-레이아웃">적응형 1단 · 2단 네이티브 레이아웃</h3>
-<ul>
-  <li><strong>iPad · 폴더블 펼침(<code class="language-plaintext highlighter-rouge">580dp+</code>) · 14인치 Android 태블릿(<code class="language-plaintext highlighter-rouge">840dp+</code>)</strong>: 좌측 파일 탐색기 사이드바와 우측 문서 편집 화면이 나란히 열리는 2단 분할 레이아웃으로 자동 최적화됩니다.</li>
-  <li><strong>iPhone · 스마트폰 · 폴더블 접힘</strong>: 탐색기 목록과 문서 편집기가 깔끔한 1단 화면으로 전환되어 한 손으로도 쾌적하게 탐색·편집합니다.</li>
-</ul>
+  <article class="ms-doc-article">
+    <h3 id="titlebar--quick-actions">① 상단 제목바 (Titlebar &amp; Quick Actions)</h3>
 
-<h3 id="통일된-상단-아이콘-툴바">통일된 상단 아이콘 툴바</h3>
-<ul>
-  <li><strong>탐색기 상단</strong>: <code class="language-plaintext highlighter-rouge">⚙️ 설정</code>, <code class="language-plaintext highlighter-rouge">새 폴더</code>, <code class="language-plaintext highlighter-rouge">+</code>(새 문서) 아이콘으로 직관적으로 배치되어 있습니다.</li>
-  <li><strong>문서 편집기 상단</strong>: <code class="language-plaintext highlighter-rouge">←</code>(뒤로/목록), <code class="language-plaintext highlighter-rouge">미리보기 / 코드 / 분할</code> 전환, <code class="language-plaintext highlighter-rouge">🔒 수정 잠금</code>, <code class="language-plaintext highlighter-rouge">목차</code> 드로어, <code class="language-plaintext highlighter-rouge">✏️ 판서</code>, <code class="language-plaintext highlighter-rouge">▶ 슬라이드 발표</code>, <code class="language-plaintext highlighter-rouge">⋯ 더보기</code>(내보내기·Git·AI·검색) 아이콘으로 macOS와 동일한 흐름으로 동작합니다.</li>
-</ul>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_autosave_lock.jpg" alt="① 상단 제목바 (Titlebar &amp; Quick Actions)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<hr />
+        <ul>
+          <li><strong>파일명 배지 (인라인 이름 변경)</strong>: 현재 열린 문서 이름을 클릭하면 별도 대화상자 없이 바로 이름을 바꿀 수 있으며, 동반 <code class="language-plaintext highlighter-rouge">.mkink</code> 판서 파일도 자동으로 함께 이름이 바뀝니다.</li>
+          <li><strong><code class="language-plaintext highlighter-rouge">저장</code> (<code class="language-plaintext highlighter-rouge">⌘S</code>) &amp; <code class="language-plaintext highlighter-rouge">다시읽기</code> (<code class="language-plaintext highlighter-rouge">⇧⌘R</code>)</strong>: 미저장 상태일 때 저장 표시가 활성화되며, VS Code·클라우드 등 외부에서 파일이 바뀌면 <code class="language-plaintext highlighter-rouge">다시읽기</code> 버튼에 주황색 알림 점이 켜집니다.</li>
+          <li><strong>검색 · AI 패널 · 설정 버튼</strong>: 우측에서 문서 내 검색, AI 협업 패널(<code class="language-plaintext highlighter-rouge">⌥⌘A</code>), 환경 설정(<code class="language-plaintext highlighter-rouge">⌘,</code>)을 즉시 열 수 있습니다.</li>
+        </ul>
 
-<table>
-  <tbody>
-    <tr>
-      <td><a href="../01-설치-및-화면구성.html">← 이전: 1.1 설치 및 첫 실행</a></td>
-      <td><a href="../">매뉴얼 홈</a></td>
-      <td><a href="../04-무료-Pro-및-구매복원.html">다음: 1.3 30일 무료 · 플랜 및 구매 복원 →</a></td>
-    </tr>
-  </tbody>
-</table>
+      </div>
+</div>
+  </article>
 
-<hr />
+  <article class="ms-doc-article">
+    <h3 id="section">② 상단 멀티 문서 탭 바 &amp; 서식 툴바</h3>
 
-<h2 id="실제-앱-화면으로-보는-4대-핵심-화면-구성-한국어-ui">실제 앱 화면으로 보는 4대 핵심 화면 구성 (한국어 UI)</h2>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_tab_reorder.jpg" alt="② 상단 멀티 문서 탭 바 &amp; 서식 툴바" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<h3 id="a-메인-작업-화면-작업-영역--실시간-목차--preview-직접-편집">A. 메인 작업 화면 (작업 영역 · 실시간 목차 · Preview 직접 편집)</h3>
-<p><img src="/assets/img/screenshots/ko/main-preview.png" alt="MarkSketch 한국어 메인 작업 화면" /></p>
+        <ul>
+          <li><strong>멀티 탭 바</strong>: 여러 <code class="language-plaintext highlighter-rouge">.md</code> 문서를 브라우저 탭처럼 나란히 열어 두고 전환·드래그 정렬·개별 닫기를 수행합니다.</li>
+          <li><strong>서식 툴바</strong>: 실행 취소/다시 실행, 제목(<code class="language-plaintext highlighter-rouge">H1~H6</code>), 굵게/기울임/코드, 링크, 이미지(<code class="language-plaintext highlighter-rouge">⇧⌘I</code>), YouTube 임베드(<code class="language-plaintext highlighter-rouge">▶</code>), Markdown2 다단(<code class="language-plaintext highlighter-rouge">:::columns</code>)·5종 콜아웃 삽입 버튼이 직관적으로 배치되어 있습니다.</li>
+          <li><strong>우측 빠른 토글</strong>: 글꼴 확대/축소 배율, 줄번호·코드 폴딩(<code class="language-plaintext highlighter-rouge">⌥⌘L</code>), 강의 판서 모드(<code class="language-plaintext highlighter-rouge">⌥⌘D</code>), <strong>원클릭 16:9 슬라이드 발표(<code class="language-plaintext highlighter-rouge">⌥⌘P</code>)</strong> 버튼이 위치합니다.</li>
+        </ul>
 
-<h3 id="b-11-양방향-분할-동기화-마크다운-코드--실시간-미리보기">B. 1:1 양방향 분할 동기화 (마크다운 코드 + 실시간 미리보기)</h3>
-<p><img src="/assets/img/screenshots/ko/split-sync.png" alt="MarkSketch 한국어 1:1 분할 동기화 화면" /></p>
+      </div>
+</div>
+  </article>
 
-<h3 id="c-문서-위-라이브-벡터-판서-모드-8종-도구--mkink">C. 문서 위 라이브 벡터 판서 모드 (8종 도구 + <code class="language-plaintext highlighter-rouge">.mkink</code>)</h3>
-<p><img src="/assets/img/screenshots/ko/annotation-ink.png" alt="MarkSketch 한국어 라이브 판서 화면" /></p>
+  <article class="ms-doc-article">
+    <h3 id="activity-rail">③ 왼쪽 미니 레일 (Activity Rail)</h3>
 
-<h3 id="d-좌측-내장-git-소스-제어--우측-byok-ai-어시스턴트">D. 좌측 내장 Git 소스 제어 + 우측 BYOK AI 어시스턴트</h3>
-<p><img src="/assets/img/screenshots/ko/git-ai-studio.png" alt="MarkSketch 한국어 내장 Git 및 AI 어시스턴트 화면" /></p>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_explorer_drag.jpg" alt="③ 왼쪽 미니 레일 (Activity Rail)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>좁은 세로 아이콘 레일에서 핵심 사이드바 패널을 한 번에 전환합니다.</p>
+
+        <ul>
+          <li><strong>파일 탐색기 (<code class="language-plaintext highlighter-rouge">⌃⌘1</code>)</strong>: 무제한 작업 영역 폴더와 하위 <code class="language-plaintext highlighter-rouge">.md</code>/이미지 파일을 트리 구조로 탐색합니다.</li>
+          <li><strong>계층 목차 트리 (<code class="language-plaintext highlighter-rouge">⌃⌘2</code>)</strong>: 문서의 <code class="language-plaintext highlighter-rouge">#</code>~<code class="language-plaintext highlighter-rouge">######</code> 제목을 실시간 계층 트리로 보여 주며, 클릭 시 해당 문단으로 부드럽게 이동합니다.</li>
+          <li><strong>내장 Git 소스 제어 (<code class="language-plaintext highlighter-rouge">⌃⌘3</code>)</strong>: 변경된 파일 수 배지와 함께 Diff · 커밋 · 브랜치 · 원격 Push/Pull을 관리합니다.</li>
+        </ul>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ul>
+        <li><strong>최근 파일 히스토리 (<code class="language-plaintext highlighter-rouge">⌃⌘4</code>)</strong>: 방금 작업한 문서를 시간순·폴더 그룹별로 조회하고 자주 쓰는 문서를 상단에 핀 고정합니다.</li>
+        <li><strong>수정 잠금 · 판서 · 설정 아이콘</strong>: 하단에서 읽기 전용 보호 잠금, 판서 모드, 설정을 즉시 조작합니다.</li>
+      </ul>
+
+    </div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="section-1">④ 오버레이 애니메이션 드로어 (좌측 · 우측 슬라이드 패널)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/feature_productivity_tools.jpg" alt="④ 오버레이 애니메이션 드로어 (좌측 · 우측 슬라이드 패널)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>탐색기·목차·Git·최근 파일 좌측 패널과 우측 <strong>BYOK AI 협업 패널</strong>은 본문을 밀어내어 레이아웃이 깜빡이지 않도록 부드러운 오버레이 애니메이션으로 열리고 닫힙니다.</li>
+          <li>글쓰기에 완전히 집중하고 싶을 때는 <code class="language-plaintext highlighter-rouge">⌥⌘S</code>로 모든 좌측 사이드바를 0.1초 만에 감출 수 있습니다.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="preview--code--11-">⑤ 메인 본문 영역 (Preview · Code · 1:1 분할)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/feature_preview_split.jpg" alt="⑤ 메인 본문 영역 (Preview · Code · 1:1 분할)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>기본 <strong>Preview 직접 편집</strong> 화면에서 워드프로세서처럼 문서를 보면서 바로 수정하거나, <strong>Code 원문</strong> / <strong>1:1 양방향 분할 모드</strong>로 전환해 정밀하게 작업합니다.</li>
+          <li>탐색기에서 이미지 파일(<code class="language-plaintext highlighter-rouge">.png</code>, <code class="language-plaintext highlighter-rouge">.jpg</code>, <code class="language-plaintext highlighter-rouge">.svg</code>)을 클릭하면 본문 영역에 깔끔한 네이티브 이미지 뷰어가 표시됩니다.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="status-bar">⑥ 하단 상태바 (Status Bar)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_themes_four.jpg" alt="⑥ 하단 상태바 (Status Bar)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>수정 잠금 알약 (<code class="language-plaintext highlighter-rouge">🔒 읽기 전용</code> / <code class="language-plaintext highlighter-rouge">🔓 편집 중</code>)</strong>: 클릭 한 번으로 문서 보호 잠금을 전환합니다.</li>
+          <li><strong>실시간 문서 통계</strong>: 단어 수, 글자 수, 줄 수, 예상 읽기 시간을 실시간으로 표시합니다.</li>
+          <li><strong>자동저장 · 모드 · 집중 도구 · 테마</strong>: 최근 자동저장 시각, <code class="language-plaintext highlighter-rouge">Preview / Code / 분할</code> 전환, 포커스·타자기 모드, 4종 에디토리얼 테마 선택, 현재 플랜 상태 배지가 한눈에 정리되어 있습니다.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="section-2">2. 데스크톱 상단 메뉴바 핵심 지도</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/manual_shortcuts_hero.jpg" alt="2. 데스크톱 상단 메뉴바 핵심 지도" loading="lazy" />
+</figure>
+
+  <article class="ms-doc-article">
+    <h3 id="marksketch--"><code class="language-plaintext highlighter-rouge">MarkSketch</code> (앱 메뉴)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/course_01_beginner.jpg" alt="MarkSketch (앱 메뉴)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>환경 설정 (<code class="language-plaintext highlighter-rouge">⌘,</code>)</strong>: 일반, 이미지 저장 경로, 8개국어 전환, AI/로컬 LLM 설정, Finder 기본 앱 연동, 버전 정보를 관리합니다.</li>
+          <li><strong>MarkSketch 구독 관리…</strong>: 30일 체험 잔여일, Basic/Pro/Premium/평생회원 업그레이드, 구매 복원, 오퍼 코드를 관리합니다.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="file"><code class="language-plaintext highlighter-rouge">파일</code> (File)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_pptx_docx_export.jpg" alt="파일 (File)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>새 문서(<code class="language-plaintext highlighter-rouge">⌘N</code>), 새 탭(<code class="language-plaintext highlighter-rouge">⌘T</code>), 빠른 파일 열기(<code class="language-plaintext highlighter-rouge">⌘P</code>), 파일 열기(<code class="language-plaintext highlighter-rouge">⌘O</code>), 작업 영역 폴더 추가(<code class="language-plaintext highlighter-rouge">⇧⌘O</code>), 저장(<code class="language-plaintext highlighter-rouge">⌘S</code>), 다른 이름으로 저장(<code class="language-plaintext highlighter-rouge">⇧⌘S</code>), 디스크에서 다시읽기(<code class="language-plaintext highlighter-rouge">⇧⌘R</code>), <strong>5종 문서 내보내기(PDF · 16:9 슬라이드 PDF · HTML · GitHub <code class="language-plaintext highlighter-rouge">.md</code> · 결합 <code class="language-plaintext highlighter-rouge">.md</code>)</strong>.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="edit--format"><code class="language-plaintext highlighter-rouge">편집</code> · <code class="language-plaintext highlighter-rouge">서식</code> (Edit &amp; Format)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_rich_copy_paste.jpg" alt="편집 · 서식 (Edit &amp; Format)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>통합 실행 취소(<code class="language-plaintext highlighter-rouge">⌘Z</code>) · 다시 실행(<code class="language-plaintext highlighter-rouge">⇧⌘Z</code>), <strong>서식 유지 복사(<code class="language-plaintext highlighter-rouge">⌥⌘C</code>)</strong>, <strong>스마트 붙여넣기(<code class="language-plaintext highlighter-rouge">⇧⌥⌘V</code>)</strong>, 텍스트 강조, 제목 <code class="language-plaintext highlighter-rouge">H1~H6</code>, 링크/이미지/YouTube/Mermaid 코드 블록, Markdown2 다단·콜아웃, <strong>문서 분할 및 인라인 결합(<code class="language-plaintext highlighter-rouge">⌥⌘E</code>)</strong>.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="view"><code class="language-plaintext highlighter-rouge">보기</code> (View)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_editing_focus.jpg" alt="보기 (View)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>현재 문서 찾기(<code class="language-plaintext highlighter-rouge">⌘F</code>), <strong>작업 영역 전체 검색(<code class="language-plaintext highlighter-rouge">⇧⌘F</code>)</strong>, <strong>커맨드 팔레트(<code class="language-plaintext highlighter-rouge">⇧⌘K</code>)</strong>, 보기 모드 전환(<code class="language-plaintext highlighter-rouge">⌥⌘1</code>/<code class="language-plaintext highlighter-rouge">2</code>/<code class="language-plaintext highlighter-rouge">3</code>, <code class="language-plaintext highlighter-rouge">⌘/</code>), 라인 번호·폴딩(<code class="language-plaintext highlighter-rouge">⌥⌘L</code>), 판서 모드(<code class="language-plaintext highlighter-rouge">⌥⌘D</code>), 판서 레이어 표시/숨김(<code class="language-plaintext highlighter-rouge">⌥⌘H</code>), <strong>16:9 슬라이드 발표 시작(<code class="language-plaintext highlighter-rouge">⌥⌘P</code>)</strong>, 포커스(<code class="language-plaintext highlighter-rouge">⌥⌘F</code>), 타자기(<code class="language-plaintext highlighter-rouge">⇧⌘T</code>), 4종 테마.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="ipad--iphone--android">3. 태블릿 · 폴더블 · 스마트폰 화면 구성 (iPad · iPhone · Android)</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/man_mobile_swipe.jpg" alt="3. 태블릿 · 폴더블 · 스마트폰 화면 구성 (iPad · iPhone · Android)" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>모바일·태블릿에서는 왼쪽 스와이프 새 문서 작성과 두 손가락 탭 전환 제스처로 데스크톱 못지않은 속도로 작업할 수 있습니다.</p>
+
+  </div>
+
+  <article class="ms-doc-article">
+    <h3 id="section-3">적응형 1단 · 2단 네이티브 레이아웃</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_03_ios.jpg" alt="적응형 1단 · 2단 네이티브 레이아웃" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>iPad · 폴더블 펼침(<code class="language-plaintext highlighter-rouge">580dp+</code>) · 14인치 Android 태블릿(<code class="language-plaintext highlighter-rouge">840dp+</code>)</strong>: 좌측 파일 탐색기 사이드바와 우측 문서 편집 화면이 나란히 열리는 2단 분할 레이아웃으로 자동 최적화됩니다.</li>
+          <li><strong>iPhone · 스마트폰 · 폴더블 접힘</strong>: 탐색기 목록과 문서 편집기가 깔끔한 1단 화면으로 전환되어 한 손으로도 쾌적하게 탐색·편집합니다.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="section-4">통일된 상단 아이콘 툴바</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_04_android.jpg" alt="통일된 상단 아이콘 툴바" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>탐색기 상단</strong>: <code class="language-plaintext highlighter-rouge">⚙️ 설정</code>, <code class="language-plaintext highlighter-rouge">새 폴더</code>, <code class="language-plaintext highlighter-rouge">+</code>(새 문서) 아이콘으로 직관적으로 배치되어 있습니다.</li>
+          <li><strong>문서 편집기 상단</strong>: <code class="language-plaintext highlighter-rouge">←</code>(뒤로/목록), <code class="language-plaintext highlighter-rouge">미리보기 / 코드 / 분할</code> 전환, <code class="language-plaintext highlighter-rouge">🔒 수정 잠금</code>, <code class="language-plaintext highlighter-rouge">목차</code> 드로어, <code class="language-plaintext highlighter-rouge">✏️ 판서</code>, <code class="language-plaintext highlighter-rouge">▶ 슬라이드 발표</code>, <code class="language-plaintext highlighter-rouge">⋯ 더보기</code>(내보내기·Git·AI·검색) 아이콘으로 macOS와 동일한 흐름으로 동작합니다.</li>
+        </ul>
+
+        <table>
+          <tbody>
+            <tr>
+              <td><a href="../01-설치-및-화면구성.html">← 이전: 1.1 설치 및 첫 실행</a></td>
+              <td><a href="../">매뉴얼 홈</a></td>
+              <td><a href="../04-무료-Pro-및-구매복원.html">다음: 1.3 30일 무료 · 플랜 및 구매 복원 →</a></td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+</div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="ui">실제 앱 화면으로 보는 4대 핵심 화면 구성 (한국어 UI)</h2>
+
+  <article class="ms-doc-article">
+    <h3 id="a----------preview--">A. 메인 작업 화면 (작업 영역 · 실시간 목차 · Preview 직접 편집)</h3>
+
+    <div class="ms-doc-article-wide">
+
+      <p><img src="/assets/img/screenshots/ko/main-preview.png" alt="MarkSketch 한국어 메인 작업 화면" /></p>
+
+    </div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="b-11--------">B. 1:1 양방향 분할 동기화 (마크다운 코드 + 실시간 미리보기)</h3>
+
+    <div class="ms-doc-article-wide">
+
+      <p><img src="/assets/img/screenshots/ko/split-sync.png" alt="MarkSketch 한국어 1:1 분할 동기화 화면" /></p>
+
+    </div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="c-------8---mkink">C. 문서 위 라이브 벡터 판서 모드 (8종 도구 + <code class="language-plaintext highlighter-rouge">.mkink</code>)</h3>
+
+    <div class="ms-doc-article-wide">
+
+      <p><img src="/assets/img/screenshots/ko/annotation-ink.png" alt="MarkSketch 한국어 라이브 판서 화면" /></p>
+
+    </div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="d---git-----byok-ai-">D. 좌측 내장 Git 소스 제어 + 우측 BYOK AI 어시스턴트</h3>
+
+    <div class="ms-doc-article-wide">
+
+      <p><img src="/assets/img/screenshots/ko/git-ai-studio.png" alt="MarkSketch 한국어 내장 Git 및 AI 어시스턴트 화면" /></p>
+
+    </div>
+  </article>
+</section>
 
     </div>
 
@@ -1672,23 +2107,54 @@
     background: #4ade80;
     display: inline-block;
   }
-  .mq-footer-mail {
+  .mq-footer-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .mq-footer-mail-inline {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 5px;
+    color: #475569;
     font-weight: 600;
-    color: #334155;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 999px;
-    padding: 4px 12px;
     text-decoration: none;
-    transition: border-color 0.14s ease, color 0.14s ease;
+    transition: color 0.14s ease;
   }
-  .mq-footer-mail:hover {
-    border-color: #2563eb;
+  .mq-footer-mail-inline:hover {
     color: #2563eb;
+  }
+  .mq-footer-langs {
+    border-top: 1px solid #eef2f6;
+    padding: 0.85rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.79rem;
+  }
+  .mq-footer-lang-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.79rem;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.14s ease, background 0.14s ease;
+  }
+  .mq-footer-lang-link:hover {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.06);
+  }
+  .mq-footer-lang-link.is-active {
+    color: #0f172a;
+    font-weight: 700;
+    background: #e2e8f0;
   }
   .mq-footer-bottom {
     border-top: 1px solid #e2e8f0;
@@ -1710,9 +2176,9 @@
 
 <footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 pb-4 align-items-start">
-      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
-      <div class="col-lg-4">
+    <div class="row g-4 pb-4 align-items-start justify-content-between">
+      <!-- 좌측: 브랜드 소개 + 공식 스토어 버튼 + 5대 플랫폼 목록 -->
+      <div class="col-lg-5">
         <div class="d-flex align-items-center gap-2 mb-2">
           <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
@@ -1753,113 +2219,106 @@
           </a>
         </div>
 
-        <a href="mailto:support@jiny.app" class="mq-footer-mail">
-          <i class="bi bi-envelope"></i>
-          <span>support@jiny.app</span>
-        </a>
+        <!-- 5대 플랫폼 목록 (스토어 버튼 하단) -->
+        <div class="mq-footer-platforms">
+          <span>macOS</span><span>·</span><span>Windows</span><span>·</span><span>iPad</span><span>·</span><span>iPhone</span><span>·</span><span>Android</span>
+        </div>
       </div>
 
-      <!-- 2열: 제품 -->
-      <div class="col-6 col-md-4 col-lg-2">
-        <div class="mq-footer-heading">제품</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/ko/feature.html" class="mq-footer-link">주요 기능 소개</a>
-          </li>
-          
-          <li>
-            <a href="/ko/pricing.html" class="mq-footer-link">가격 및 플랜</a>
-          </li>
-          
-          <li>
-            <a href="/ko/download.html" class="mq-footer-link">다운로드 센터</a>
-          </li>
-          
-          <li>
-            <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html" class="mq-footer-link">설치 및 화면 구성</a>
-          </li>
-          
-          <li>
-            <a href="/ko/changelog.html" class="mq-footer-link">업데이트 (v1.1.1)</a>
-          </li>
-          
-        </ul>
-      </div>
+      <!-- 우측: 제품 & 매뉴얼 2열 배치 -->
+      <div class="col-lg-6 ms-lg-auto">
+        <div class="row g-4 justify-content-lg-end">
+          <div class="col-6 col-sm-5 col-lg-5">
+            <div class="mq-footer-heading">제품</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/ko/feature.html" class="mq-footer-link">주요 기능 소개</a>
+              </li>
+              
+              <li>
+                <a href="/ko/pricing.html" class="mq-footer-link">가격 및 플랜</a>
+              </li>
+              
+              <li>
+                <a href="/ko/download.html" class="mq-footer-link">다운로드 센터</a>
+              </li>
+              
+              <li>
+                <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html" class="mq-footer-link">설치 및 화면 구성</a>
+              </li>
+              
+              <li>
+                <a href="/ko/changelog.html" class="mq-footer-link">업데이트 (v1.1.1)</a>
+              </li>
+              
+            </ul>
+          </div>
 
-      <!-- 3열: 매뉴얼 -->
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">매뉴얼</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/ko/start/"
-               
-               class="mq-footer-link">사용자 매뉴얼 홈</a>
-          </li>
-          
-          <li>
-            <a href="/ko/syntax/"
-               
-               class="mq-footer-link">표준 · 확장 문법</a>
-          </li>
-          
-          <li>
-            <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html"
-               
-               class="mq-footer-link">8종 차트 · 접기 문법</a>
-          </li>
-          
-          <li>
-            <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html"
-               
-               class="mq-footer-link">7종 문서 내보내기 (PPTX·DOCX)</a>
-          </li>
-          
-          <li>
-            <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html"
-               
-               class="mq-footer-link">환경 설정 · 단축키</a>
-          </li>
-          
-        </ul>
-      </div>
-
-      <!-- 4열: 특화 기능 · 지원 -->
-      <div class="col-12 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">특화 기능 · 지원</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/ko/annotation/" class="mq-footer-link">판서 · 발표 · MP4 녹화</a>
-          </li>
-          
-          <li>
-            <a href="/ko/git/" class="mq-footer-link">내장 Git 소스 제어</a>
-          </li>
-          
-          <li>
-            <a href="/ko/ai/" class="mq-footer-link">BYOK AI · 이미지 생성</a>
-          </li>
-          
-          <li>
-            <a href="/ko/support.html" class="mq-footer-link">고객 지원 · FAQ</a>
-          </li>
-          
-          <li>
-            <a href="/ko/privacy.html" class="mq-footer-link">이용약관 · 개인정보방침</a>
-          </li>
-          
-        </ul>
+          <div class="col-6 col-sm-6 col-lg-5">
+            <div class="mq-footer-heading">매뉴얼</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/ko/start/"
+                   
+                   class="mq-footer-link">사용자 매뉴얼 홈</a>
+              </li>
+              
+              <li>
+                <a href="/ko/syntax/"
+                   
+                   class="mq-footer-link">표준 · 확장 문법</a>
+              </li>
+              
+              <li>
+                <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html"
+                   
+                   class="mq-footer-link">8종 차트 · 접기 문법</a>
+              </li>
+              
+              <li>
+                <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html"
+                   
+                   class="mq-footer-link">7종 문서 내보내기 (PPTX·DOCX)</a>
+              </li>
+              
+              <li>
+                <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html"
+                   
+                   class="mq-footer-link">환경 설정 · 단축키</a>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <!-- 하단 언어 선택 바 (7개 국어 · 중앙 배치) -->
+    <div class="mq-footer-langs" aria-label="Language selection">
+      <a href="/" class="mq-footer-lang-link " data-lang="en">English</a>
+      <a href="/ko/" class="mq-footer-lang-link is-active" data-lang="ko">한국어</a>
+      <a href="/jp/" class="mq-footer-lang-link " data-lang="jp">日本語</a>
+      <a href="/zh/" class="mq-footer-lang-link " data-lang="zh">中文</a>
+      <a href="/de/" class="mq-footer-lang-link " data-lang="de">Deutsch</a>
+      <a href="/es/" class="mq-footer-lang-link " data-lang="es">Español</a>
+      <a href="/fr/" class="mq-footer-lang-link " data-lang="fr">Français</a>
+    </div>
+
+    <!-- 하단 바: 그레이스케일 로고 + 저작권 + 문의 메일 + 정책 링크 -->
     <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mq-footer-gray-brand text-secondary">
         <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
         <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. All Rights Reserved.</span>
-        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
+        <span class="text-muted">·</span>
+        <a href="mailto:support@jiny.app" class="mq-footer-mail-inline">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>support@jiny.app</span>
+        </a>
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
         <a href="/ko/support.html" class="mq-footer-link" style="font-size: 0.79rem;">고객 지원</a>

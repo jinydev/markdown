@@ -770,22 +770,190 @@
     margin-top: 0.25rem;
     margin-bottom: 1.15rem;
   }
-  .bd-content > h2 {
-    font-size: 1.32rem;
-    font-weight: 750;
+  .bd-content > h2,
+  .bd-content section.ms-doc-section > h2,
+  .bd-content section.ms-doc-major > h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
     color: #0f172a;
     margin-top: 2.35rem;
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.45rem;
-    border-bottom: 1px solid #eef2f6;
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
     letter-spacing: -0.015em;
   }
-  .bd-content > h3 {
+  .bd-content > h3,
+  .bd-content article.ms-doc-article > h3,
+  .bd-content section.ms-doc-topic > h3 {
     font-size: 1.08rem;
     font-weight: 700;
-    color: #1e293b;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 0.95rem;
+  }
+  .bd-content > h3 {
     margin-top: 1.65rem;
     margin-bottom: 0.6rem;
+  }
+  /* Semantic editorial hierarchy:
+     - <section class="ms-doc-section"> (##): Title -> Wide Visual Image -> Overview Explanation -> nested <article>s
+     - <article class="ms-doc-article"> (###): Title -> Left Thumbnail + generous 2rem gap + Right Lead & Bullets
+       (Mobile <768px: Title -> Thumbnail -> Lead -> Bullets vertically) */
+  .ms-doc-section {
+    padding: 0.6rem 0 1.4rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+  .ms-doc-section > h2 {
+    margin-top: 1.35rem !important;
+  }
+  .ms-doc-section-media {
+    margin: 0.95rem 0 1rem;
+  }
+  .ms-doc-section-media img {
+    width: 100%;
+    aspect-ratio: 16 / 8.5;
+    max-height: 300px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-section-intro {
+    margin-bottom: 1.35rem;
+  }
+  .ms-doc-section-intro p {
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-section-intro p:first-child {
+    font-weight: 500;
+    color: #1e293b;
+  }
+  .ms-doc-section-intro p:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article,
+  .ms-doc-topic {
+    padding: 1.45rem 0 1.55rem;
+    border-top: 1px solid #eef2f6;
+  }
+  .ms-doc-article:last-child {
+    padding-bottom: 0.45rem;
+  }
+  .ms-doc-article-grid,
+  .ms-doc-topic-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .ms-doc-article-media,
+  .ms-doc-topic-media {
+    width: 215px;
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .ms-doc-article-media img,
+  .ms-doc-topic-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-article-body,
+  .ms-doc-topic-body {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .ms-doc-article-lead,
+  .ms-doc-article-body > p:first-child,
+  .ms-doc-topic-lead {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1.65;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+  }
+  .ms-doc-article-body ul,
+  .ms-doc-article-body ol,
+  .ms-doc-topic-body ul,
+  .ms-doc-topic-body ol {
+    margin-bottom: 0;
+    padding-left: 1.2rem;
+  }
+  .ms-doc-article-body li,
+  .ms-doc-topic-body li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-body li:last-child,
+  .ms-doc-topic-body li:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article-body > p:not(.ms-doc-article-lead) {
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide {
+    margin-top: 0.95rem;
+  }
+  .ms-doc-article-wide ul,
+  .ms-doc-article-wide ol {
+    margin-bottom: 0.5rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-article-wide li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-wide p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide > :last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-section-intro ul,
+  .ms-doc-section-intro ol {
+    margin-bottom: 0.65rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-section-intro li {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-section-intro > :last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 767.98px) {
+    .ms-doc-section-media img {
+      aspect-ratio: 16 / 9.5;
+      max-height: 220px;
+    }
+    .ms-doc-article-grid,
+    .ms-doc-topic-grid {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .ms-doc-article-media,
+    .ms-doc-topic-media {
+      width: 100%;
+    }
   }
   .bd-content > p,
   .bd-content > ul li,
@@ -829,16 +997,96 @@
     margin: 2rem 0;
     opacity: 1;
   }
-  .bd-content pre {
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
+  .bd-content div.highlighter-rouge {
+    margin: 1.15rem 0;
   }
+  .bd-content div.highlight,
+  .bd-content .highlight {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0;
+    border-radius: 0;
+  }
+  .bd-content pre,
+  .bd-content .highlight pre {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    padding: 1.05rem 1.25rem !important;
+    margin: 0 !important;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.68;
+  }
+  .bd-content pre code,
+  .bd-content .highlight pre code {
+    background: transparent !important;
+    color: #f1f5f9 !important;
+    padding: 0 !important;
+    font-size: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  /* High-contrast Dark Studio Rouge Syntax Palette (WCAG AAA on #0f172a) */
+  .bd-content .highlight .p,
+  .bd-content .highlight .pi { color: #38bdf8 !important; font-weight: 600; }
+  .bd-content .highlight .gh,
+  .bd-content .highlight .gu { color: #93c5fd !important; font-weight: 700; }
+  .bd-content .highlight .gs { color: #ffffff !important; font-weight: 700; }
+  .bd-content .highlight .ge,
+  .bd-content .highlight .ges { color: #e2e8f0 !important; font-style: italic; }
+  .bd-content .highlight .gt { color: #a5b4fc !important; }
+  .bd-content .highlight .sb,
+  .bd-content .highlight .s,
+  .bd-content .highlight .s1,
+  .bd-content .highlight .s2,
+  .bd-content .highlight .sc,
+  .bd-content .highlight .sh,
+  .bd-content .highlight .si,
+  .bd-content .highlight .sr,
+  .bd-content .highlight .ss,
+  .bd-content .highlight .sx { color: #86efac !important; }
+  .bd-content .highlight .nv,
+  .bd-content .highlight .na,
+  .bd-content .highlight .nl { color: #fcd34d !important; }
+  .bd-content .highlight .se { color: #f9a8d4 !important; font-weight: 600; }
+  .bd-content .highlight .nt,
+  .bd-content .highlight .k,
+  .bd-content .highlight .kc,
+  .bd-content .highlight .kd,
+  .bd-content .highlight .kn,
+  .bd-content .highlight .kp,
+  .bd-content .highlight .kr,
+  .bd-content .highlight .kt,
+  .bd-content .highlight .o { color: #c4b5fd !important; }
+  .bd-content .highlight .m,
+  .bd-content .highlight .mi,
+  .bd-content .highlight .mf,
+  .bd-content .highlight .mh,
+  .bd-content .highlight .mo,
+  .bd-content .highlight .nb,
+  .bd-content .highlight .nc,
+  .bd-content .highlight .nf,
+  .bd-content .highlight .nn,
+  .bd-content .highlight .no { color: #7dd3fc !important; }
+  .bd-content .highlight .c,
+  .bd-content .highlight .c1,
+  .bd-content .highlight .cm,
+  .bd-content .highlight .cp,
+  .bd-content .highlight .cs,
+  .bd-content .highlight .go,
+  .bd-content .highlight .gp { color: #94a3b8 !important; }
+  .bd-content .highlight .gd,
+  .bd-content .highlight .err,
+  .bd-content .highlight .gr { color: #fca5a5 !important; }
+  .bd-content .highlight .gi { color: #86efac !important; }
   .bd-content code:not(pre code) {
     background: #f1f5f9;
-    color: #1e293b;
-    padding: 0.12rem 0.38rem;
+    color: #0f172a;
+    padding: 0.14rem 0.42rem;
     border-radius: 5px;
     font-size: 0.86em;
+    border: 1px solid #e2e8f0;
   }
 </style>
 
@@ -1492,76 +1740,165 @@
   
 </figure>
 
-<h2 id="1-내-기기-조합별-최적-클라우드-추천">1. 내 기기 조합별 최적 클라우드 추천</h2>
+<section class="ms-doc-section">
+  <h2 id="section">1. 내 기기 조합별 최적 클라우드 추천</h2>
 
-<figure class="my-4">
-  <img src="/assets/img/features/man_cloud_sync.jpg" alt="Apple 생태계는 iCloud Drive, Windows 혼합 환경은 OneDrive, Android 중심은 Google Drive 또는 내장 Git 저장소로 충돌 없이 동기화합니다." loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
-  
-  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
-    Apple 생태계는 iCloud Drive, Windows 혼합 환경은 OneDrive, Android 중심은 Google Drive 또는 내장 Git 저장소로 충돌 없이 동기화합니다.
-  </figcaption>
-  
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/man_cloud_sync.jpg" alt="1. 내 기기 조합별 최적 클라우드 추천" loading="lazy" />
 </figure>
 
-<h3 id="-apple-생태계-중심-mac--ipad--iphone--icloud-drive">① Apple 생태계 중심 (Mac · iPad · iPhone) → <strong>iCloud Drive</strong></h3>
-<ul>
-  <li><strong>Mac</strong>: <code class="language-plaintext highlighter-rouge">⇧⌘O</code>로 <code class="language-plaintext highlighter-rouge">iCloud Drive/MarkSketch</code>(또는 원하는 iCloud 폴더)를 작업 영역으로 등록합니다.</li>
-  <li><strong>iPad · iPhone</strong>: 탐색기 <code class="language-plaintext highlighter-rouge">+</code> → <strong><code class="language-plaintext highlighter-rouge">iCloud Drive 폴더 연결</code></strong>로 동일한 폴더를 연결합니다.</li>
-  <li><strong>실전 워크플로우</strong>: Mac에서 키보드로 강의안을 작성하고, 강의실에 갈 때 iPad를 열면 방금 저장한 문서가 그대로 열려 있어 Apple Pencil로 바로 판서(<code class="language-plaintext highlighter-rouge">.mkink</code>)하고 16:9 슬라이드 발표를 진행할 수 있습니다.</li>
-</ul>
+  <div class="ms-doc-section-intro">
 
-<h3 id="-windows-pc--mac--android-혼합-사용--microsoft-onedrive">② Windows PC + Mac + Android 혼합 사용 → <strong>Microsoft OneDrive</strong></h3>
-<ul>
-  <li><strong>Windows</strong>: MarkSketch 설치 시 <code class="language-plaintext highlighter-rouge">%OneDrive%\MarkSketch</code> 폴더를 자동으로 감지해 원클릭으로 연결할 수 있습니다.</li>
-  <li><strong>macOS</strong>: Mac용 OneDrive 동기화 폴더를 <code class="language-plaintext highlighter-rouge">⇧⌘O</code>로 작업 영역에 추가합니다.</li>
-  <li><strong>Android</strong>: 탐색기 <code class="language-plaintext highlighter-rouge">+</code> → <strong>클라우드 폴더 연결</strong>에서 OneDrive 앱과 연동해 바로 열어 편집합니다.</li>
-</ul>
+    <p>Apple 생태계는 iCloud Drive, Windows 혼합 환경은 OneDrive, Android 중심은 Google Drive 또는 내장 Git 저장소로 충돌 없이 동기화합니다.</p>
 
-<h3 id="-android-스마트폰--폴더블--14-태블릿-중심--google-drive">③ Android 스마트폰 · 폴더블 · 14” 태블릿 중심 → <strong>Google Drive</strong></h3>
-<ul>
-  <li><strong>Android</strong>: 시스템 파일 선택기(SAF)를 통해 Google Drive 폴더를 작업 영역으로 등록해 Bar 스마트폰, 갤럭시 폴드, 14인치 태블릿 어디서나 문서를 이어 씁니다.</li>
-  <li><strong>데스크톱 연동</strong>: Mac/Windows에 Google Drive 데스크톱 앱을 설치해 로컬 미러 폴더를 작업 영역으로 등록하면 완벽하게 동기화됩니다.</li>
-</ul>
+  </div>
 
-<h3 id="-개발자--기술-문서-팀-협업--내장-git--github--gitlab">④ 개발자 · 기술 문서 팀 협업 → <strong>내장 Git + GitHub / GitLab</strong></h3>
-<ul>
-  <li>클라우드 파일 충돌 없이 브랜치와 커밋 이력까지 완벽하게 관리하고 싶다면 작업 영역 폴더를 Git 저장소로 관리하세요.</li>
-  <li>상세 방법은 <a href="../../git/">내장 Git 소스 제어 가이드</a>에서 확인할 수 있습니다.</li>
-</ul>
+  <article class="ms-doc-article">
+    <h3 id="apple---mac--ipad--iphone--icloud-drive">① Apple 생태계 중심 (Mac · iPad · iPhone) → <strong>iCloud Drive</strong></h3>
 
-<hr />
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_01_mac.jpg" alt="① Apple 생태계 중심 (Mac · iPad · iPhone) → iCloud Drive" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<h2 id="2-여러-기기에서-동시-작업할-때-충돌을-피하는-3가지-프로-팁">2. 여러 기기에서 동시 작업할 때 충돌을 피하는 3가지 프로 팁</h2>
+        <ul>
+          <li><strong>Mac</strong>: <code class="language-plaintext highlighter-rouge">⇧⌘O</code>로 <code class="language-plaintext highlighter-rouge">iCloud Drive/MarkSketch</code>(또는 원하는 iCloud 폴더)를 작업 영역으로 등록합니다.</li>
+          <li><strong>iPad · iPhone</strong>: 탐색기 <code class="language-plaintext highlighter-rouge">+</code> → <strong><code class="language-plaintext highlighter-rouge">iCloud Drive 폴더 연결</code></strong>로 동일한 폴더를 연결합니다.</li>
+          <li><strong>실전 워크플로우</strong>: Mac에서 키보드로 강의안을 작성하고, 강의실에 갈 때 iPad를 열면 방금 저장한 문서가 그대로 열려 있어 Apple Pencil로 바로 판서(<code class="language-plaintext highlighter-rouge">.mkink</code>)하고 16:9 슬라이드 발표를 진행할 수 있습니다.</li>
+        </ul>
 
-<h3 id="-외부-변경-알림-점이-뜨면-바로-다시읽기-r">① 외부 변경 알림 점이 뜨면 바로 <code class="language-plaintext highlighter-rouge">다시읽기</code> (<code class="language-plaintext highlighter-rouge">⇧⌘R</code>)</h3>
-<ul>
-  <li>iPad에서 필기하고 저장한 뒤 Mac으로 돌아오면, Mac 상단의 <strong><code class="language-plaintext highlighter-rouge">다시읽기</code></strong> 버튼에 주황색 알림 점이 자동으로 켜집니다.</li>
-  <li>편집을 시작하기 전에 <code class="language-plaintext highlighter-rouge">⇧⌘R</code>을 눌러 최신 <code class="language-plaintext highlighter-rouge">.md</code>와 <code class="language-plaintext highlighter-rouge">.mkink</code> 판서를 먼저 불러오면 파일 충돌 없이 깔끔하게 이어서 작업할 수 있습니다.</li>
-</ul>
+      </div>
+</div>
+  </article>
 
-<h3 id="-이미지-경로는-항상-상대경로-img-유지">② 이미지 경로는 항상 상대경로 (<code class="language-plaintext highlighter-rouge">./img/</code>) 유지</h3>
-<ul>
-  <li>MarkSketch는 이미지를 붙여넣을 때 문서 바로 아래의 <code class="language-plaintext highlighter-rouge">./img/</code> 상대경로로 저장합니다.</li>
-  <li>절대경로(<code class="language-plaintext highlighter-rouge">/Users/이름/...</code>)를 쓰지 않기 때문에 Mac에서 넣은 이미지가 iPad, Windows, Android에서도 깨지지 않고 100% 똑같이 표시됩니다.</li>
-</ul>
+  <article class="ms-doc-article">
+    <h3 id="windows-pc--mac--android----microsoft-onedrive">② Windows PC + Mac + Android 혼합 사용 → <strong>Microsoft OneDrive</strong></h3>
 
-<h3 id="-문서와-mkink-판서-파일은-반드시-같은-폴더에-보관">③ 문서와 <code class="language-plaintext highlighter-rouge">.mkink</code> 판서 파일은 반드시 같은 폴더에 보관</h3>
-<ul>
-  <li><code class="language-plaintext highlighter-rouge">lecture.md</code>와 <code class="language-plaintext highlighter-rouge">lecture.mkink</code>는 같은 폴더 안에 쌍으로 저장됩니다.</li>
-  <li>MarkSketch 내부에서 파일 이름을 바꾸거나 이동하면 <code class="language-plaintext highlighter-rouge">.mkink</code>도 자동으로 함께 처리되므로, 파일 정리는 가급적 MarkSketch 탐색기 안에서 진행하는 것을 권장합니다.</li>
-</ul>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_02_windows.jpg" alt="② Windows PC + Mac + Android 혼합 사용 → Microsoft OneDrive" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<hr />
+        <ul>
+          <li><strong>Windows</strong>: MarkSketch 설치 시 <code class="language-plaintext highlighter-rouge">%OneDrive%\MarkSketch</code> 폴더를 자동으로 감지해 원클릭으로 연결할 수 있습니다.</li>
+          <li><strong>macOS</strong>: Mac용 OneDrive 동기화 폴더를 <code class="language-plaintext highlighter-rouge">⇧⌘O</code>로 작업 영역에 추가합니다.</li>
+          <li><strong>Android</strong>: 탐색기 <code class="language-plaintext highlighter-rouge">+</code> → <strong>클라우드 폴더 연결</strong>에서 OneDrive 앱과 연동해 바로 열어 편집합니다.</li>
+        </ul>
 
-<table>
-  <tbody>
-    <tr>
-      <td><a href="./02-멀티탭-최근기록-빠른열기.html">← 이전: 2.2 멀티 탭 · 최근 기록 · 빠른 열기</a></td>
-      <td><a href="../">매뉴얼 홈</a></td>
-      <td><a href="./04-모바일-스와이프-및-파일이동.html">다음: 2.4 모바일 스와이프 · 파일 이동 →</a></td>
-    </tr>
-  </tbody>
-</table>
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="android-----14----google-drive">③ Android 스마트폰 · 폴더블 · 14” 태블릿 중심 → <strong>Google Drive</strong></h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_04_android.jpg" alt="③ Android 스마트폰 · 폴더블 · 14&quot; 태블릿 중심 → Google Drive" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>Android</strong>: 시스템 파일 선택기(SAF)를 통해 Google Drive 폴더를 작업 영역으로 등록해 Bar 스마트폰, 갤럭시 폴드, 14인치 태블릿 어디서나 문서를 이어 씁니다.</li>
+          <li><strong>데스크톱 연동</strong>: Mac/Windows에 Google Drive 데스크톱 앱을 설치해 로컬 미러 폴더를 작업 영역으로 등록하면 완벽하게 동기화됩니다.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="git--github--gitlab">④ 개발자 · 기술 문서 팀 협업 → <strong>내장 Git + GitHub / GitLab</strong></h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/git/promo_git_github_sync.jpg" alt="④ 개발자 · 기술 문서 팀 협업 → 내장 Git + GitHub / GitLab" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>클라우드 파일 충돌 없이 브랜치와 커밋 이력까지 완벽하게 관리하고 싶다면 작업 영역 폴더를 Git 저장소로 관리하세요.</li>
+          <li>상세 방법은 <a href="../../git/">내장 Git 소스 제어 가이드</a>에서 확인할 수 있습니다.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="section-1">2. 여러 기기에서 동시 작업할 때 충돌을 피하는 3가지 프로 팁</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/thumb_autosave_lock.jpg" alt="2. 여러 기기에서 동시 작업할 때 충돌을 피하는 3가지 프로 팁" loading="lazy" />
+</figure>
+
+  <article class="ms-doc-article">
+    <h3 id="r">① 외부 변경 알림 점이 뜨면 바로 <code class="language-plaintext highlighter-rouge">다시읽기</code> (<code class="language-plaintext highlighter-rouge">⇧⌘R</code>)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_autosave_lock.jpg" alt="① 외부 변경 알림 점이 뜨면 바로 다시읽기 (⇧⌘R)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>iPad에서 필기하고 저장한 뒤 Mac으로 돌아오면, Mac 상단의 <strong><code class="language-plaintext highlighter-rouge">다시읽기</code></strong> 버튼에 주황색 알림 점이 자동으로 켜집니다.</li>
+          <li>편집을 시작하기 전에 <code class="language-plaintext highlighter-rouge">⇧⌘R</code>을 눌러 최신 <code class="language-plaintext highlighter-rouge">.md</code>와 <code class="language-plaintext highlighter-rouge">.mkink</code> 판서를 먼저 불러오면 파일 충돌 없이 깔끔하게 이어서 작업할 수 있습니다.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="img-">② 이미지 경로는 항상 상대경로 (<code class="language-plaintext highlighter-rouge">./img/</code>) 유지</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_rich_copy_paste.jpg" alt="② 이미지 경로는 항상 상대경로 (./img/) 유지" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>MarkSketch는 이미지를 붙여넣을 때 문서 바로 아래의 <code class="language-plaintext highlighter-rouge">./img/</code> 상대경로로 저장합니다.</li>
+          <li>절대경로(<code class="language-plaintext highlighter-rouge">/Users/이름/...</code>)를 쓰지 않기 때문에 Mac에서 넣은 이미지가 iPad, Windows, Android에서도 깨지지 않고 100% 똑같이 표시됩니다.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="mkink------">③ 문서와 <code class="language-plaintext highlighter-rouge">.mkink</code> 판서 파일은 반드시 같은 폴더에 보관</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_mkink_sidecar.jpg" alt="③ 문서와 .mkink 판서 파일은 반드시 같은 폴더에 보관" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><code class="language-plaintext highlighter-rouge">lecture.md</code>와 <code class="language-plaintext highlighter-rouge">lecture.mkink</code>는 같은 폴더 안에 쌍으로 저장됩니다.</li>
+          <li>MarkSketch 내부에서 파일 이름을 바꾸거나 이동하면 <code class="language-plaintext highlighter-rouge">.mkink</code>도 자동으로 함께 처리되므로, 파일 정리는 가급적 MarkSketch 탐색기 안에서 진행하는 것을 권장합니다.</li>
+        </ul>
+
+        <table>
+          <tbody>
+            <tr>
+              <td><a href="./02-멀티탭-최근기록-빠른열기.html">← 이전: 2.2 멀티 탭 · 최근 기록 · 빠른 열기</a></td>
+              <td><a href="../">매뉴얼 홈</a></td>
+              <td><a href="./04-모바일-스와이프-및-파일이동.html">다음: 2.4 모바일 스와이프 · 파일 이동 →</a></td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+</div>
+  </article>
+</section>
 
     </div>
 
@@ -1662,23 +1999,54 @@
     background: #4ade80;
     display: inline-block;
   }
-  .mq-footer-mail {
+  .mq-footer-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .mq-footer-mail-inline {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 5px;
+    color: #475569;
     font-weight: 600;
-    color: #334155;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 999px;
-    padding: 4px 12px;
     text-decoration: none;
-    transition: border-color 0.14s ease, color 0.14s ease;
+    transition: color 0.14s ease;
   }
-  .mq-footer-mail:hover {
-    border-color: #2563eb;
+  .mq-footer-mail-inline:hover {
     color: #2563eb;
+  }
+  .mq-footer-langs {
+    border-top: 1px solid #eef2f6;
+    padding: 0.85rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.79rem;
+  }
+  .mq-footer-lang-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.79rem;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.14s ease, background 0.14s ease;
+  }
+  .mq-footer-lang-link:hover {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.06);
+  }
+  .mq-footer-lang-link.is-active {
+    color: #0f172a;
+    font-weight: 700;
+    background: #e2e8f0;
   }
   .mq-footer-bottom {
     border-top: 1px solid #e2e8f0;
@@ -1700,9 +2068,9 @@
 
 <footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 pb-4 align-items-start">
-      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
-      <div class="col-lg-4">
+    <div class="row g-4 pb-4 align-items-start justify-content-between">
+      <!-- 좌측: 브랜드 소개 + 공식 스토어 버튼 + 5대 플랫폼 목록 -->
+      <div class="col-lg-5">
         <div class="d-flex align-items-center gap-2 mb-2">
           <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
@@ -1743,113 +2111,106 @@
           </a>
         </div>
 
-        <a href="mailto:support@jiny.app" class="mq-footer-mail">
-          <i class="bi bi-envelope"></i>
-          <span>support@jiny.app</span>
-        </a>
+        <!-- 5대 플랫폼 목록 (스토어 버튼 하단) -->
+        <div class="mq-footer-platforms">
+          <span>macOS</span><span>·</span><span>Windows</span><span>·</span><span>iPad</span><span>·</span><span>iPhone</span><span>·</span><span>Android</span>
+        </div>
       </div>
 
-      <!-- 2열: 제품 -->
-      <div class="col-6 col-md-4 col-lg-2">
-        <div class="mq-footer-heading">제품</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/ko/feature.html" class="mq-footer-link">주요 기능 소개</a>
-          </li>
-          
-          <li>
-            <a href="/ko/pricing.html" class="mq-footer-link">가격 및 플랜</a>
-          </li>
-          
-          <li>
-            <a href="/ko/download.html" class="mq-footer-link">다운로드 센터</a>
-          </li>
-          
-          <li>
-            <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html" class="mq-footer-link">설치 및 화면 구성</a>
-          </li>
-          
-          <li>
-            <a href="/ko/changelog.html" class="mq-footer-link">업데이트 (v1.1.1)</a>
-          </li>
-          
-        </ul>
-      </div>
+      <!-- 우측: 제품 & 매뉴얼 2열 배치 -->
+      <div class="col-lg-6 ms-lg-auto">
+        <div class="row g-4 justify-content-lg-end">
+          <div class="col-6 col-sm-5 col-lg-5">
+            <div class="mq-footer-heading">제품</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/ko/feature.html" class="mq-footer-link">주요 기능 소개</a>
+              </li>
+              
+              <li>
+                <a href="/ko/pricing.html" class="mq-footer-link">가격 및 플랜</a>
+              </li>
+              
+              <li>
+                <a href="/ko/download.html" class="mq-footer-link">다운로드 센터</a>
+              </li>
+              
+              <li>
+                <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html" class="mq-footer-link">설치 및 화면 구성</a>
+              </li>
+              
+              <li>
+                <a href="/ko/changelog.html" class="mq-footer-link">업데이트 (v1.1.1)</a>
+              </li>
+              
+            </ul>
+          </div>
 
-      <!-- 3열: 매뉴얼 -->
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">매뉴얼</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/ko/start/"
-               
-               class="mq-footer-link">사용자 매뉴얼 홈</a>
-          </li>
-          
-          <li>
-            <a href="/ko/syntax/"
-               
-               class="mq-footer-link">표준 · 확장 문법</a>
-          </li>
-          
-          <li>
-            <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html"
-               
-               class="mq-footer-link">8종 차트 · 접기 문법</a>
-          </li>
-          
-          <li>
-            <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html"
-               
-               class="mq-footer-link">7종 문서 내보내기 (PPTX·DOCX)</a>
-          </li>
-          
-          <li>
-            <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html"
-               
-               class="mq-footer-link">환경 설정 · 단축키</a>
-          </li>
-          
-        </ul>
-      </div>
-
-      <!-- 4열: 특화 기능 · 지원 -->
-      <div class="col-12 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">특화 기능 · 지원</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/ko/annotation/" class="mq-footer-link">판서 · 발표 · MP4 녹화</a>
-          </li>
-          
-          <li>
-            <a href="/ko/git/" class="mq-footer-link">내장 Git 소스 제어</a>
-          </li>
-          
-          <li>
-            <a href="/ko/ai/" class="mq-footer-link">BYOK AI · 이미지 생성</a>
-          </li>
-          
-          <li>
-            <a href="/ko/support.html" class="mq-footer-link">고객 지원 · FAQ</a>
-          </li>
-          
-          <li>
-            <a href="/ko/privacy.html" class="mq-footer-link">이용약관 · 개인정보방침</a>
-          </li>
-          
-        </ul>
+          <div class="col-6 col-sm-6 col-lg-5">
+            <div class="mq-footer-heading">매뉴얼</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/ko/start/"
+                   
+                   class="mq-footer-link">사용자 매뉴얼 홈</a>
+              </li>
+              
+              <li>
+                <a href="/ko/syntax/"
+                   
+                   class="mq-footer-link">표준 · 확장 문법</a>
+              </li>
+              
+              <li>
+                <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html"
+                   
+                   class="mq-footer-link">8종 차트 · 접기 문법</a>
+              </li>
+              
+              <li>
+                <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html"
+                   
+                   class="mq-footer-link">7종 문서 내보내기 (PPTX·DOCX)</a>
+              </li>
+              
+              <li>
+                <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html"
+                   
+                   class="mq-footer-link">환경 설정 · 단축키</a>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <!-- 하단 언어 선택 바 (7개 국어 · 중앙 배치) -->
+    <div class="mq-footer-langs" aria-label="Language selection">
+      <a href="/" class="mq-footer-lang-link " data-lang="en">English</a>
+      <a href="/ko/" class="mq-footer-lang-link is-active" data-lang="ko">한국어</a>
+      <a href="/jp/" class="mq-footer-lang-link " data-lang="jp">日本語</a>
+      <a href="/zh/" class="mq-footer-lang-link " data-lang="zh">中文</a>
+      <a href="/de/" class="mq-footer-lang-link " data-lang="de">Deutsch</a>
+      <a href="/es/" class="mq-footer-lang-link " data-lang="es">Español</a>
+      <a href="/fr/" class="mq-footer-lang-link " data-lang="fr">Français</a>
+    </div>
+
+    <!-- 하단 바: 그레이스케일 로고 + 저작권 + 문의 메일 + 정책 링크 -->
     <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mq-footer-gray-brand text-secondary">
         <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
         <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. All Rights Reserved.</span>
-        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
+        <span class="text-muted">·</span>
+        <a href="mailto:support@jiny.app" class="mq-footer-mail-inline">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>support@jiny.app</span>
+        </a>
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
         <a href="/ko/support.html" class="mq-footer-link" style="font-size: 0.79rem;">고객 지원</a>

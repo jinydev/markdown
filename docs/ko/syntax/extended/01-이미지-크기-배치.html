@@ -770,22 +770,190 @@
     margin-top: 0.25rem;
     margin-bottom: 1.15rem;
   }
-  .bd-content > h2 {
-    font-size: 1.32rem;
-    font-weight: 750;
+  .bd-content > h2,
+  .bd-content section.ms-doc-section > h2,
+  .bd-content section.ms-doc-major > h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
     color: #0f172a;
     margin-top: 2.35rem;
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.45rem;
-    border-bottom: 1px solid #eef2f6;
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
     letter-spacing: -0.015em;
   }
-  .bd-content > h3 {
+  .bd-content > h3,
+  .bd-content article.ms-doc-article > h3,
+  .bd-content section.ms-doc-topic > h3 {
     font-size: 1.08rem;
     font-weight: 700;
-    color: #1e293b;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 0.95rem;
+  }
+  .bd-content > h3 {
     margin-top: 1.65rem;
     margin-bottom: 0.6rem;
+  }
+  /* Semantic editorial hierarchy:
+     - <section class="ms-doc-section"> (##): Title -> Wide Visual Image -> Overview Explanation -> nested <article>s
+     - <article class="ms-doc-article"> (###): Title -> Left Thumbnail + generous 2rem gap + Right Lead & Bullets
+       (Mobile <768px: Title -> Thumbnail -> Lead -> Bullets vertically) */
+  .ms-doc-section {
+    padding: 0.6rem 0 1.4rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+  .ms-doc-section > h2 {
+    margin-top: 1.35rem !important;
+  }
+  .ms-doc-section-media {
+    margin: 0.95rem 0 1rem;
+  }
+  .ms-doc-section-media img {
+    width: 100%;
+    aspect-ratio: 16 / 8.5;
+    max-height: 300px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-section-intro {
+    margin-bottom: 1.35rem;
+  }
+  .ms-doc-section-intro p {
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-section-intro p:first-child {
+    font-weight: 500;
+    color: #1e293b;
+  }
+  .ms-doc-section-intro p:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article,
+  .ms-doc-topic {
+    padding: 1.45rem 0 1.55rem;
+    border-top: 1px solid #eef2f6;
+  }
+  .ms-doc-article:last-child {
+    padding-bottom: 0.45rem;
+  }
+  .ms-doc-article-grid,
+  .ms-doc-topic-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .ms-doc-article-media,
+  .ms-doc-topic-media {
+    width: 215px;
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .ms-doc-article-media img,
+  .ms-doc-topic-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-article-body,
+  .ms-doc-topic-body {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .ms-doc-article-lead,
+  .ms-doc-article-body > p:first-child,
+  .ms-doc-topic-lead {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1.65;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+  }
+  .ms-doc-article-body ul,
+  .ms-doc-article-body ol,
+  .ms-doc-topic-body ul,
+  .ms-doc-topic-body ol {
+    margin-bottom: 0;
+    padding-left: 1.2rem;
+  }
+  .ms-doc-article-body li,
+  .ms-doc-topic-body li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-body li:last-child,
+  .ms-doc-topic-body li:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article-body > p:not(.ms-doc-article-lead) {
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide {
+    margin-top: 0.95rem;
+  }
+  .ms-doc-article-wide ul,
+  .ms-doc-article-wide ol {
+    margin-bottom: 0.5rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-article-wide li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-wide p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide > :last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-section-intro ul,
+  .ms-doc-section-intro ol {
+    margin-bottom: 0.65rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-section-intro li {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-section-intro > :last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 767.98px) {
+    .ms-doc-section-media img {
+      aspect-ratio: 16 / 9.5;
+      max-height: 220px;
+    }
+    .ms-doc-article-grid,
+    .ms-doc-topic-grid {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .ms-doc-article-media,
+    .ms-doc-topic-media {
+      width: 100%;
+    }
   }
   .bd-content > p,
   .bd-content > ul li,
@@ -829,16 +997,96 @@
     margin: 2rem 0;
     opacity: 1;
   }
-  .bd-content pre {
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
+  .bd-content div.highlighter-rouge {
+    margin: 1.15rem 0;
   }
+  .bd-content div.highlight,
+  .bd-content .highlight {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0;
+    border-radius: 0;
+  }
+  .bd-content pre,
+  .bd-content .highlight pre {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    padding: 1.05rem 1.25rem !important;
+    margin: 0 !important;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.68;
+  }
+  .bd-content pre code,
+  .bd-content .highlight pre code {
+    background: transparent !important;
+    color: #f1f5f9 !important;
+    padding: 0 !important;
+    font-size: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  /* High-contrast Dark Studio Rouge Syntax Palette (WCAG AAA on #0f172a) */
+  .bd-content .highlight .p,
+  .bd-content .highlight .pi { color: #38bdf8 !important; font-weight: 600; }
+  .bd-content .highlight .gh,
+  .bd-content .highlight .gu { color: #93c5fd !important; font-weight: 700; }
+  .bd-content .highlight .gs { color: #ffffff !important; font-weight: 700; }
+  .bd-content .highlight .ge,
+  .bd-content .highlight .ges { color: #e2e8f0 !important; font-style: italic; }
+  .bd-content .highlight .gt { color: #a5b4fc !important; }
+  .bd-content .highlight .sb,
+  .bd-content .highlight .s,
+  .bd-content .highlight .s1,
+  .bd-content .highlight .s2,
+  .bd-content .highlight .sc,
+  .bd-content .highlight .sh,
+  .bd-content .highlight .si,
+  .bd-content .highlight .sr,
+  .bd-content .highlight .ss,
+  .bd-content .highlight .sx { color: #86efac !important; }
+  .bd-content .highlight .nv,
+  .bd-content .highlight .na,
+  .bd-content .highlight .nl { color: #fcd34d !important; }
+  .bd-content .highlight .se { color: #f9a8d4 !important; font-weight: 600; }
+  .bd-content .highlight .nt,
+  .bd-content .highlight .k,
+  .bd-content .highlight .kc,
+  .bd-content .highlight .kd,
+  .bd-content .highlight .kn,
+  .bd-content .highlight .kp,
+  .bd-content .highlight .kr,
+  .bd-content .highlight .kt,
+  .bd-content .highlight .o { color: #c4b5fd !important; }
+  .bd-content .highlight .m,
+  .bd-content .highlight .mi,
+  .bd-content .highlight .mf,
+  .bd-content .highlight .mh,
+  .bd-content .highlight .mo,
+  .bd-content .highlight .nb,
+  .bd-content .highlight .nc,
+  .bd-content .highlight .nf,
+  .bd-content .highlight .nn,
+  .bd-content .highlight .no { color: #7dd3fc !important; }
+  .bd-content .highlight .c,
+  .bd-content .highlight .c1,
+  .bd-content .highlight .cm,
+  .bd-content .highlight .cp,
+  .bd-content .highlight .cs,
+  .bd-content .highlight .go,
+  .bd-content .highlight .gp { color: #94a3b8 !important; }
+  .bd-content .highlight .gd,
+  .bd-content .highlight .err,
+  .bd-content .highlight .gr { color: #fca5a5 !important; }
+  .bd-content .highlight .gi { color: #86efac !important; }
   .bd-content code:not(pre code) {
     background: #f1f5f9;
-    color: #1e293b;
-    padding: 0.12rem 0.38rem;
+    color: #0f172a;
+    padding: 0.14rem 0.42rem;
     border-radius: 5px;
     font-size: 0.86em;
+    border: 1px solid #e2e8f0;
   }
 </style>
 
@@ -1165,35 +1413,82 @@ MarkSketch는 표준 이미지 문법 바로 뒤에 <strong><code class="languag
   <p><strong>4개 플랫폼 공통 핵심 속성</strong>: <code class="language-plaintext highlighter-rouge">w=&lt;N%|Npx&gt;</code>, <code class="language-plaintext highlighter-rouge">center</code>, <code class="language-plaintext highlighter-rouge">right</code>, <code class="language-plaintext highlighter-rouge">shadow</code>, <code class="language-plaintext highlighter-rouge">caption="..."</code>은 <strong>macOS · Windows · iPad/iPhone · Android 전 플랫폼</strong>에서 공통으로 렌더링됩니다. <code class="language-plaintext highlighter-rouge">ratio=</code>, <code class="language-plaintext highlighter-rouge">fit=</code>, <code class="language-plaintext highlighter-rouge">float=</code>, Obsidian <code class="language-plaintext highlighter-rouge">|WxH</code> 표기 및 아래 3절의 Preview 드래그 리사이즈는 <strong>macOS (MarkSketch 엔진)</strong> 확장 기능입니다. <em>(둥근 모서리는 macOS/iPadOS/Android <code class="language-plaintext highlighter-rouge">round</code>/<code class="language-plaintext highlighter-rouge">radius=</code>, Windows <code class="language-plaintext highlighter-rouge">rounded</code> 지원)</em></p>
 </blockquote>
 
-<h2 id="1-지원-속성-전체-목록">1. 지원 속성 전체 목록</h2>
+<section class="ms-doc-section">
+  <h2 id="section">1. 지원 속성 전체 목록</h2>
 
-<h3 id="크기-및-정렬-4플랫폼-핵심">크기 및 정렬 (4플랫폼 핵심)</h3>
-<ul>
-  <li><strong><code class="language-plaintext highlighter-rouge">width=&lt;값&gt;</code> / <code class="language-plaintext highlighter-rouge">w=&lt;값&gt;</code></strong>: 너비 지정 (<code class="language-plaintext highlighter-rouge">w=60%</code>, <code class="language-plaintext highlighter-rouge">w=480</code>, <code class="language-plaintext highlighter-rouge">w=480px</code>). 높이를 생략하면 원본 비율을 자동 유지합니다.</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">align=&lt;방향&gt;</code> / <code class="language-plaintext highlighter-rouge">left</code>, <code class="language-plaintext highlighter-rouge">center</code>, <code class="language-plaintext highlighter-rouge">right</code></strong>: 블록 이미지의 수평 정렬을 지정합니다(기본값 <code class="language-plaintext highlighter-rouge">left</code>).</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">caption="..."</code></strong>: 이미지 아래 <code class="language-plaintext highlighter-rouge">&lt;figcaption&gt;</code> 시맨틱 캡션을 표시합니다(예: <code class="language-plaintext highlighter-rouge">caption="그림 1. 구조도"</code>).</li>
-</ul>
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/thumb_ai_image_svg.jpg" alt="1. 지원 속성 전체 목록" loading="lazy" />
+</figure>
 
-<h3 id="꾸미기-스타일">꾸미기 스타일</h3>
-<ul>
-  <li><strong><code class="language-plaintext highlighter-rouge">shadow</code></strong>: 은은한 입체 그림자를 적용합니다(전 플랫폼).</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">border</code></strong>: 흰 배경 스크린샷 구분에 유용한 1px 외곽선을 추가합니다(macOS · iPad/iPhone · Android).</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">radius=&lt;px&gt;</code> / <code class="language-plaintext highlighter-rouge">round</code> / <code class="language-plaintext highlighter-rouge">rounded</code></strong>: 모서리 둥글기 적용(macOS·iPadOS·Android <code class="language-plaintext highlighter-rouge">round</code>/<code class="language-plaintext highlighter-rouge">radius=</code>, Windows <code class="language-plaintext highlighter-rouge">rounded</code>).</li>
-</ul>
+  <article class="ms-doc-article">
+    <h3 id="section-1">크기 및 정렬 (4플랫폼 핵심)</h3>
 
-<h3 id="고급-비율--배치-macos--ipadiphone-marksketch-엔진">고급 비율 · 배치 (macOS · iPad/iPhone MarkSketch 엔진)</h3>
-<ul>
-  <li><strong><code class="language-plaintext highlighter-rouge">height=&lt;값&gt;</code> / <code class="language-plaintext highlighter-rouge">h=&lt;값&gt;</code></strong>: 높이 지정 (<code class="language-plaintext highlighter-rouge">h=300</code>, <code class="language-plaintext highlighter-rouge">h=300px</code>, <code class="language-plaintext highlighter-rouge">h=50vh</code>).</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">ratio=&lt;비율&gt;</code> / <code class="language-plaintext highlighter-rouge">aspect=&lt;비율&gt;</code></strong>: CSS <code class="language-plaintext highlighter-rouge">aspect-ratio</code> 강제 비율 지정 (<code class="language-plaintext highlighter-rouge">16:9</code>, <code class="language-plaintext highlighter-rouge">4:3</code>, <code class="language-plaintext highlighter-rouge">1:1</code>, <code class="language-plaintext highlighter-rouge">3:2</code>, <code class="language-plaintext highlighter-rouge">21:9</code>, <code class="language-plaintext highlighter-rouge">auto</code>, <code class="language-plaintext highlighter-rouge">free</code>).</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">fit=&lt;방식&gt;</code></strong>: 비율 지정 시 채움 방식 (<code class="language-plaintext highlighter-rouge">contain</code> 기본, <code class="language-plaintext highlighter-rouge">cover</code>, <code class="language-plaintext highlighter-rouge">fill</code>).</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">float=&lt;방향&gt;</code></strong>: 본문 텍스트가 이미지 옆으로 흐르도록 배치 (<code class="language-plaintext highlighter-rouge">float=left</code>, <code class="language-plaintext highlighter-rouge">float=right</code>).</li>
-</ul>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_syntax_columns_layout.jpg" alt="크기 및 정렬 (4플랫폼 핵심)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<hr />
+        <ul>
+          <li><strong><code class="language-plaintext highlighter-rouge">width=&lt;값&gt;</code> / <code class="language-plaintext highlighter-rouge">w=&lt;값&gt;</code></strong>: 너비 지정 (<code class="language-plaintext highlighter-rouge">w=60%</code>, <code class="language-plaintext highlighter-rouge">w=480</code>, <code class="language-plaintext highlighter-rouge">w=480px</code>). 높이를 생략하면 원본 비율을 자동 유지합니다.</li>
+          <li><strong><code class="language-plaintext highlighter-rouge">align=&lt;방향&gt;</code> / <code class="language-plaintext highlighter-rouge">left</code>, <code class="language-plaintext highlighter-rouge">center</code>, <code class="language-plaintext highlighter-rouge">right</code></strong>: 블록 이미지의 수평 정렬을 지정합니다(기본값 <code class="language-plaintext highlighter-rouge">left</code>).</li>
+          <li><strong><code class="language-plaintext highlighter-rouge">caption="..."</code></strong>: 이미지 아래 <code class="language-plaintext highlighter-rouge">&lt;figcaption&gt;</code> 시맨틱 캡션을 표시합니다(예: <code class="language-plaintext highlighter-rouge">caption="그림 1. 구조도"</code>).</li>
+        </ul>
 
-<h2 id="2-실전-작성-예시">2. 실전 작성 예시</h2>
+      </div>
+</div>
+  </article>
 
-<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">&lt;!-- 1. 너비 60% + 중앙 정렬 + 그림자 --&gt;</span>
+  <article class="ms-doc-article">
+    <h3 id="section-2">꾸미기 스타일</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_ai_image_svg.jpg" alt="꾸미기 스타일" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong><code class="language-plaintext highlighter-rouge">shadow</code></strong>: 은은한 입체 그림자를 적용합니다(전 플랫폼).</li>
+          <li><strong><code class="language-plaintext highlighter-rouge">border</code></strong>: 흰 배경 스크린샷 구분에 유용한 1px 외곽선을 추가합니다(macOS · iPad/iPhone · Android).</li>
+          <li><strong><code class="language-plaintext highlighter-rouge">radius=&lt;px&gt;</code> / <code class="language-plaintext highlighter-rouge">round</code> / <code class="language-plaintext highlighter-rouge">rounded</code></strong>: 모서리 둥글기 적용(macOS·iPadOS·Android <code class="language-plaintext highlighter-rouge">round</code>/<code class="language-plaintext highlighter-rouge">radius=</code>, Windows <code class="language-plaintext highlighter-rouge">rounded</code>).</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="macos--ipadiphone-marksketch-">고급 비율 · 배치 (macOS · iPad/iPhone MarkSketch 엔진)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_01_mac.jpg" alt="고급 비율 · 배치 (macOS · iPad/iPhone MarkSketch 엔진)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong><code class="language-plaintext highlighter-rouge">height=&lt;값&gt;</code> / <code class="language-plaintext highlighter-rouge">h=&lt;값&gt;</code></strong>: 높이 지정 (<code class="language-plaintext highlighter-rouge">h=300</code>, <code class="language-plaintext highlighter-rouge">h=300px</code>, <code class="language-plaintext highlighter-rouge">h=50vh</code>).</li>
+          <li><strong><code class="language-plaintext highlighter-rouge">ratio=&lt;비율&gt;</code> / <code class="language-plaintext highlighter-rouge">aspect=&lt;비율&gt;</code></strong>: CSS <code class="language-plaintext highlighter-rouge">aspect-ratio</code> 강제 비율 지정 (<code class="language-plaintext highlighter-rouge">16:9</code>, <code class="language-plaintext highlighter-rouge">4:3</code>, <code class="language-plaintext highlighter-rouge">1:1</code>, <code class="language-plaintext highlighter-rouge">3:2</code>, <code class="language-plaintext highlighter-rouge">21:9</code>, <code class="language-plaintext highlighter-rouge">auto</code>, <code class="language-plaintext highlighter-rouge">free</code>).</li>
+          <li><strong><code class="language-plaintext highlighter-rouge">fit=&lt;방식&gt;</code></strong>: 비율 지정 시 채움 방식 (<code class="language-plaintext highlighter-rouge">contain</code> 기본, <code class="language-plaintext highlighter-rouge">cover</code>, <code class="language-plaintext highlighter-rouge">fill</code>).</li>
+          <li><strong><code class="language-plaintext highlighter-rouge">float=&lt;방향&gt;</code></strong>: 본문 텍스트가 이미지 옆으로 흐르도록 배치 (<code class="language-plaintext highlighter-rouge">float=left</code>, <code class="language-plaintext highlighter-rouge">float=right</code>).</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="section-3">2. 실전 작성 예시</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/thumb_syntax_columns_layout.jpg" alt="2. 실전 작성 예시" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">&lt;!-- 1. 너비 60% + 중앙 정렬 + 그림자 --&gt;</span>
 <span class="p">![</span><span class="nv">아키텍처</span><span class="p">](</span><span class="sx">./img/arch.png</span><span class="p">)</span>{w=60% center shadow}
 
 <span class="c">&lt;!-- 2. 16:9 비율 크롭 + 둥근 모서리 + 테두리 + 캡션 --&gt;</span>
@@ -1207,49 +1502,68 @@ MarkSketch는 표준 이미지 문법 바로 뒤에 <strong><code class="languag
 
 <span class="c">&lt;!-- 5. Obsidian 파이프 크기 표기 (읽기 호환 지원) --&gt;</span>
 <span class="p">![</span><span class="nv">스크린샷|480x320</span><span class="p">](</span><span class="sx">./img/shot.png</span><span class="p">)</span>
-</code></pre></div></div>
+</code></pre></div>    </div>
 
-<hr />
+  </div>
+</section>
 
-<h2 id="3-preview에서-마우스로-바로-편집하기-macos-wysiwyg">3. Preview에서 마우스로 바로 편집하기 (macOS WYSIWYG)</h2>
+<section class="ms-doc-section">
+  <h2 id="preview----macos-wysiwyg">3. Preview에서 마우스로 바로 편집하기 (macOS WYSIWYG)</h2>
 
-<p>속성 문법을 외울 필요가 없습니다. <strong>클립보드 붙여넣기 · 파일 삽입 · 드래그 앤 드롭으로 추가한 이미지는 즉시 <code class="language-plaintext highlighter-rouge">figure</code> 블록으로 구성</strong>되어, 모든 이미지에서 클릭 한 번으로 정렬·크기·캡션을 바로 편집할 수 있습니다.</p>
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/strength_02_live_preview.jpg" alt="3. Preview에서 마우스로 바로 편집하기 (macOS WYSIWYG)" loading="lazy" />
+</figure>
 
-<ul>
-  <li><strong>우하단 드래그 리사이즈 핸들</strong>: 마우스로 드래그해 이미지 크기를 실시간 조절 (<code class="language-plaintext highlighter-rouge">Shift</code> 키를 누르고 드래그하면 자유 비율 조절)</li>
-  <li><strong>경계 인식 미니 플로팅 툴바</strong>: 좌측 사이드바(<code class="language-plaintext highlighter-rouge">--mq-left-inset</code>)와 우측 스크롤바를 피해 항상 일정한 10px 상단 간격으로 잘림 없이 표시됩니다.
+  <div class="ms-doc-section-intro">
+
+    <p>속성 문법을 외울 필요가 없습니다. <strong>클립보드 붙여넣기 · 파일 삽입 · 드래그 앤 드롭으로 추가한 이미지는 즉시 <code class="language-plaintext highlighter-rouge">figure</code> 블록으로 구성</strong>되어, 모든 이미지에서 클릭 한 번으로 정렬·크기·캡션을 바로 편집할 수 있습니다.</p>
+
     <ul>
-      <li><strong>배치</strong>: <code class="language-plaintext highlighter-rouge">[좌]</code> <code class="language-plaintext highlighter-rouge">[중앙]</code> <code class="language-plaintext highlighter-rouge">[우]</code></li>
-      <li><strong>너비 프리셋</strong>: <code class="language-plaintext highlighter-rouge">[25%]</code> <code class="language-plaintext highlighter-rouge">[50%]</code> <code class="language-plaintext highlighter-rouge">[75%]</code> <code class="language-plaintext highlighter-rouge">[100%]</code> <code class="language-plaintext highlighter-rouge">[원본]</code></li>
-      <li><strong>비율 &amp; 채움</strong>: <code class="language-plaintext highlighter-rouge">[원본비율]</code> <code class="language-plaintext highlighter-rouge">[16:9]</code> <code class="language-plaintext highlighter-rouge">[4:3]</code> <code class="language-plaintext highlighter-rouge">[1:1]</code> + <code class="language-plaintext highlighter-rouge">[맞춤 / 채움]</code></li>
-      <li><strong>꾸미기</strong>: <code class="language-plaintext highlighter-rouge">[테두리]</code> <code class="language-plaintext highlighter-rouge">[그림자]</code> <code class="language-plaintext highlighter-rouge">[둥글게]</code> <code class="language-plaintext highlighter-rouge">[캡션]</code></li>
+      <li><strong>우하단 드래그 리사이즈 핸들</strong>: 마우스로 드래그해 이미지 크기를 실시간 조절 (<code class="language-plaintext highlighter-rouge">Shift</code> 키를 누르고 드래그하면 자유 비율 조절)</li>
+      <li><strong>경계 인식 미니 플로팅 툴바</strong>: 좌측 사이드바(<code class="language-plaintext highlighter-rouge">--mq-left-inset</code>)와 우측 스크롤바를 피해 항상 일정한 10px 상단 간격으로 잘림 없이 표시됩니다.
+        <ul>
+          <li><strong>배치</strong>: <code class="language-plaintext highlighter-rouge">[좌]</code> <code class="language-plaintext highlighter-rouge">[중앙]</code> <code class="language-plaintext highlighter-rouge">[우]</code></li>
+          <li><strong>너비 프리셋</strong>: <code class="language-plaintext highlighter-rouge">[25%]</code> <code class="language-plaintext highlighter-rouge">[50%]</code> <code class="language-plaintext highlighter-rouge">[75%]</code> <code class="language-plaintext highlighter-rouge">[100%]</code> <code class="language-plaintext highlighter-rouge">[원본]</code></li>
+          <li><strong>비율 &amp; 채움</strong>: <code class="language-plaintext highlighter-rouge">[원본비율]</code> <code class="language-plaintext highlighter-rouge">[16:9]</code> <code class="language-plaintext highlighter-rouge">[4:3]</code> <code class="language-plaintext highlighter-rouge">[1:1]</code> + <code class="language-plaintext highlighter-rouge">[맞춤 / 채움]</code></li>
+          <li><strong>꾸미기</strong>: <code class="language-plaintext highlighter-rouge">[테두리]</code> <code class="language-plaintext highlighter-rouge">[그림자]</code> <code class="language-plaintext highlighter-rouge">[둥글게]</code> <code class="language-plaintext highlighter-rouge">[캡션]</code></li>
+        </ul>
+      </li>
+      <li><strong>자동 정리</strong>: 모든 속성을 기본값으로 되돌리면 원문의 <code class="language-plaintext highlighter-rouge">{...}</code> 블록이 자동으로 제거되어 깨끗한 표준 마크다운으로 돌아갑니다.</li>
+      <li><strong>실행 취소 연동</strong>: 크기 조절이나 속성 변경도 통합 실행 취소(<code class="language-plaintext highlighter-rouge">⌘Z</code> / <code class="language-plaintext highlighter-rouge">⇧⌘Z</code>)로 즉시 되돌릴 수 있습니다.</li>
     </ul>
-  </li>
-  <li><strong>자동 정리</strong>: 모든 속성을 기본값으로 되돌리면 원문의 <code class="language-plaintext highlighter-rouge">{...}</code> 블록이 자동으로 제거되어 깨끗한 표준 마크다운으로 돌아갑니다.</li>
-  <li><strong>실행 취소 연동</strong>: 크기 조절이나 속성 변경도 통합 실행 취소(<code class="language-plaintext highlighter-rouge">⌘Z</code> / <code class="language-plaintext highlighter-rouge">⇧⌘Z</code>)로 즉시 되돌릴 수 있습니다.</li>
-</ul>
 
-<hr />
+  </div>
+</section>
 
-<h2 id="4-혼동-방지-및-보안-규칙">4. 혼동 방지 및 보안 규칙</h2>
+<section class="ms-doc-section">
+  <h2 id="section-4">4. 혼동 방지 및 보안 규칙</h2>
 
-<ul>
-  <li><strong>일반 중괄호 비충돌</strong>: <code class="language-plaintext highlighter-rouge">![그림](./a.png) {이것은 일반 설명입니다}</code>처럼 유효한 속성 키가 아닌 일반 텍스트는 속성으로 오인식하지 않고 원문 그대로 보존합니다.</li>
-  <li><strong>CSS Injection 차단</strong>: 모든 길이·비율·정렬 값은 엄격한 화이트리스트 정규식과 열거형으로 검증해 임의 CSS 주입을 차단합니다.</li>
-  <li><strong>GitHub 호환 변환</strong>: <strong>파일 → 내보내기 → GitHub 호환 표준 마크다운 (<code class="language-plaintext highlighter-rouge">.md</code>)</strong> 실행 시 <code class="language-plaintext highlighter-rouge">&lt;p align="center"&gt;&lt;img ...&gt;&lt;/p&gt;</code> 표준 HTML로 자동 변환됩니다.</li>
-</ul>
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/thumb_autosave_lock.jpg" alt="4. 혼동 방지 및 보안 규칙" loading="lazy" />
+</figure>
 
-<hr />
+  <div class="ms-doc-section-intro">
 
-<table>
-  <tbody>
-    <tr>
-      <td><a href="./">← 확장 문법 개요</a></td>
-      <td><a href="../">문법 홈</a></td>
-      <td><a href="./02-다단-레이아웃.html">다음: 2.2 다단 레이아웃 (<code class="language-plaintext highlighter-rouge">:::columns</code>) →</a></td>
-    </tr>
-  </tbody>
-</table>
+    <ul>
+      <li><strong>일반 중괄호 비충돌</strong>: <code class="language-plaintext highlighter-rouge">![그림](./a.png) {이것은 일반 설명입니다}</code>처럼 유효한 속성 키가 아닌 일반 텍스트는 속성으로 오인식하지 않고 원문 그대로 보존합니다.</li>
+      <li><strong>CSS Injection 차단</strong>: 모든 길이·비율·정렬 값은 엄격한 화이트리스트 정규식과 열거형으로 검증해 임의 CSS 주입을 차단합니다.</li>
+      <li><strong>GitHub 호환 변환</strong>: <strong>파일 → 내보내기 → GitHub 호환 표준 마크다운 (<code class="language-plaintext highlighter-rouge">.md</code>)</strong> 실행 시 <code class="language-plaintext highlighter-rouge">&lt;p align="center"&gt;&lt;img ...&gt;&lt;/p&gt;</code> 표준 HTML로 자동 변환됩니다.</li>
+    </ul>
+
+    <hr />
+
+    <table>
+      <tbody>
+        <tr>
+          <td><a href="./">← 확장 문법 개요</a></td>
+          <td><a href="../">문법 홈</a></td>
+          <td><a href="./02-다단-레이아웃.html">다음: 2.2 다단 레이아웃 (<code class="language-plaintext highlighter-rouge">:::columns</code>) →</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+</section>
 
     </div>
 
@@ -1350,23 +1664,54 @@ MarkSketch는 표준 이미지 문법 바로 뒤에 <strong><code class="languag
     background: #4ade80;
     display: inline-block;
   }
-  .mq-footer-mail {
+  .mq-footer-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .mq-footer-mail-inline {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 5px;
+    color: #475569;
     font-weight: 600;
-    color: #334155;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 999px;
-    padding: 4px 12px;
     text-decoration: none;
-    transition: border-color 0.14s ease, color 0.14s ease;
+    transition: color 0.14s ease;
   }
-  .mq-footer-mail:hover {
-    border-color: #2563eb;
+  .mq-footer-mail-inline:hover {
     color: #2563eb;
+  }
+  .mq-footer-langs {
+    border-top: 1px solid #eef2f6;
+    padding: 0.85rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.79rem;
+  }
+  .mq-footer-lang-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.79rem;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.14s ease, background 0.14s ease;
+  }
+  .mq-footer-lang-link:hover {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.06);
+  }
+  .mq-footer-lang-link.is-active {
+    color: #0f172a;
+    font-weight: 700;
+    background: #e2e8f0;
   }
   .mq-footer-bottom {
     border-top: 1px solid #e2e8f0;
@@ -1388,9 +1733,9 @@ MarkSketch는 표준 이미지 문법 바로 뒤에 <strong><code class="languag
 
 <footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 pb-4 align-items-start">
-      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
-      <div class="col-lg-4">
+    <div class="row g-4 pb-4 align-items-start justify-content-between">
+      <!-- 좌측: 브랜드 소개 + 공식 스토어 버튼 + 5대 플랫폼 목록 -->
+      <div class="col-lg-5">
         <div class="d-flex align-items-center gap-2 mb-2">
           <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
@@ -1431,113 +1776,106 @@ MarkSketch는 표준 이미지 문법 바로 뒤에 <strong><code class="languag
           </a>
         </div>
 
-        <a href="mailto:support@jiny.app" class="mq-footer-mail">
-          <i class="bi bi-envelope"></i>
-          <span>support@jiny.app</span>
-        </a>
+        <!-- 5대 플랫폼 목록 (스토어 버튼 하단) -->
+        <div class="mq-footer-platforms">
+          <span>macOS</span><span>·</span><span>Windows</span><span>·</span><span>iPad</span><span>·</span><span>iPhone</span><span>·</span><span>Android</span>
+        </div>
       </div>
 
-      <!-- 2열: 제품 -->
-      <div class="col-6 col-md-4 col-lg-2">
-        <div class="mq-footer-heading">제품</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/ko/feature.html" class="mq-footer-link">주요 기능 소개</a>
-          </li>
-          
-          <li>
-            <a href="/ko/pricing.html" class="mq-footer-link">가격 및 플랜</a>
-          </li>
-          
-          <li>
-            <a href="/ko/download.html" class="mq-footer-link">다운로드 센터</a>
-          </li>
-          
-          <li>
-            <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html" class="mq-footer-link">설치 및 화면 구성</a>
-          </li>
-          
-          <li>
-            <a href="/ko/changelog.html" class="mq-footer-link">업데이트 (v1.1.1)</a>
-          </li>
-          
-        </ul>
-      </div>
+      <!-- 우측: 제품 & 매뉴얼 2열 배치 -->
+      <div class="col-lg-6 ms-lg-auto">
+        <div class="row g-4 justify-content-lg-end">
+          <div class="col-6 col-sm-5 col-lg-5">
+            <div class="mq-footer-heading">제품</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/ko/feature.html" class="mq-footer-link">주요 기능 소개</a>
+              </li>
+              
+              <li>
+                <a href="/ko/pricing.html" class="mq-footer-link">가격 및 플랜</a>
+              </li>
+              
+              <li>
+                <a href="/ko/download.html" class="mq-footer-link">다운로드 센터</a>
+              </li>
+              
+              <li>
+                <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html" class="mq-footer-link">설치 및 화면 구성</a>
+              </li>
+              
+              <li>
+                <a href="/ko/changelog.html" class="mq-footer-link">업데이트 (v1.1.1)</a>
+              </li>
+              
+            </ul>
+          </div>
 
-      <!-- 3열: 매뉴얼 -->
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">매뉴얼</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/ko/start/"
-               
-               class="mq-footer-link">사용자 매뉴얼 홈</a>
-          </li>
-          
-          <li>
-            <a href="/ko/syntax/"
-               
-               class="mq-footer-link">표준 · 확장 문법</a>
-          </li>
-          
-          <li>
-            <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html"
-               
-               class="mq-footer-link">8종 차트 · 접기 문법</a>
-          </li>
-          
-          <li>
-            <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html"
-               
-               class="mq-footer-link">7종 문서 내보내기 (PPTX·DOCX)</a>
-          </li>
-          
-          <li>
-            <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html"
-               
-               class="mq-footer-link">환경 설정 · 단축키</a>
-          </li>
-          
-        </ul>
-      </div>
-
-      <!-- 4열: 특화 기능 · 지원 -->
-      <div class="col-12 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">특화 기능 · 지원</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/ko/annotation/" class="mq-footer-link">판서 · 발표 · MP4 녹화</a>
-          </li>
-          
-          <li>
-            <a href="/ko/git/" class="mq-footer-link">내장 Git 소스 제어</a>
-          </li>
-          
-          <li>
-            <a href="/ko/ai/" class="mq-footer-link">BYOK AI · 이미지 생성</a>
-          </li>
-          
-          <li>
-            <a href="/ko/support.html" class="mq-footer-link">고객 지원 · FAQ</a>
-          </li>
-          
-          <li>
-            <a href="/ko/privacy.html" class="mq-footer-link">이용약관 · 개인정보방침</a>
-          </li>
-          
-        </ul>
+          <div class="col-6 col-sm-6 col-lg-5">
+            <div class="mq-footer-heading">매뉴얼</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/ko/start/"
+                   
+                   class="mq-footer-link">사용자 매뉴얼 홈</a>
+              </li>
+              
+              <li>
+                <a href="/ko/syntax/"
+                   
+                   class="mq-footer-link">표준 · 확장 문법</a>
+              </li>
+              
+              <li>
+                <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html"
+                   
+                   class="mq-footer-link">8종 차트 · 접기 문법</a>
+              </li>
+              
+              <li>
+                <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html"
+                   
+                   class="mq-footer-link">7종 문서 내보내기 (PPTX·DOCX)</a>
+              </li>
+              
+              <li>
+                <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html"
+                   
+                   class="mq-footer-link">환경 설정 · 단축키</a>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <!-- 하단 언어 선택 바 (7개 국어 · 중앙 배치) -->
+    <div class="mq-footer-langs" aria-label="Language selection">
+      <a href="/" class="mq-footer-lang-link " data-lang="en">English</a>
+      <a href="/ko/" class="mq-footer-lang-link is-active" data-lang="ko">한국어</a>
+      <a href="/jp/" class="mq-footer-lang-link " data-lang="jp">日本語</a>
+      <a href="/zh/" class="mq-footer-lang-link " data-lang="zh">中文</a>
+      <a href="/de/" class="mq-footer-lang-link " data-lang="de">Deutsch</a>
+      <a href="/es/" class="mq-footer-lang-link " data-lang="es">Español</a>
+      <a href="/fr/" class="mq-footer-lang-link " data-lang="fr">Français</a>
+    </div>
+
+    <!-- 하단 바: 그레이스케일 로고 + 저작권 + 문의 메일 + 정책 링크 -->
     <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mq-footer-gray-brand text-secondary">
         <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
         <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. All Rights Reserved.</span>
-        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
+        <span class="text-muted">·</span>
+        <a href="mailto:support@jiny.app" class="mq-footer-mail-inline">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>support@jiny.app</span>
+        </a>
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
         <a href="/ko/support.html" class="mq-footer-link" style="font-size: 0.79rem;">고객 지원</a>

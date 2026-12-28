@@ -770,22 +770,190 @@
     margin-top: 0.25rem;
     margin-bottom: 1.15rem;
   }
-  .bd-content > h2 {
-    font-size: 1.32rem;
-    font-weight: 750;
+  .bd-content > h2,
+  .bd-content section.ms-doc-section > h2,
+  .bd-content section.ms-doc-major > h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
     color: #0f172a;
     margin-top: 2.35rem;
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.45rem;
-    border-bottom: 1px solid #eef2f6;
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
     letter-spacing: -0.015em;
   }
-  .bd-content > h3 {
+  .bd-content > h3,
+  .bd-content article.ms-doc-article > h3,
+  .bd-content section.ms-doc-topic > h3 {
     font-size: 1.08rem;
     font-weight: 700;
-    color: #1e293b;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 0.95rem;
+  }
+  .bd-content > h3 {
     margin-top: 1.65rem;
     margin-bottom: 0.6rem;
+  }
+  /* Semantic editorial hierarchy:
+     - <section class="ms-doc-section"> (##): Title -> Wide Visual Image -> Overview Explanation -> nested <article>s
+     - <article class="ms-doc-article"> (###): Title -> Left Thumbnail + generous 2rem gap + Right Lead & Bullets
+       (Mobile <768px: Title -> Thumbnail -> Lead -> Bullets vertically) */
+  .ms-doc-section {
+    padding: 0.6rem 0 1.4rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+  .ms-doc-section > h2 {
+    margin-top: 1.35rem !important;
+  }
+  .ms-doc-section-media {
+    margin: 0.95rem 0 1rem;
+  }
+  .ms-doc-section-media img {
+    width: 100%;
+    aspect-ratio: 16 / 8.5;
+    max-height: 300px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-section-intro {
+    margin-bottom: 1.35rem;
+  }
+  .ms-doc-section-intro p {
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-section-intro p:first-child {
+    font-weight: 500;
+    color: #1e293b;
+  }
+  .ms-doc-section-intro p:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article,
+  .ms-doc-topic {
+    padding: 1.45rem 0 1.55rem;
+    border-top: 1px solid #eef2f6;
+  }
+  .ms-doc-article:last-child {
+    padding-bottom: 0.45rem;
+  }
+  .ms-doc-article-grid,
+  .ms-doc-topic-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .ms-doc-article-media,
+  .ms-doc-topic-media {
+    width: 215px;
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .ms-doc-article-media img,
+  .ms-doc-topic-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-article-body,
+  .ms-doc-topic-body {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .ms-doc-article-lead,
+  .ms-doc-article-body > p:first-child,
+  .ms-doc-topic-lead {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1.65;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+  }
+  .ms-doc-article-body ul,
+  .ms-doc-article-body ol,
+  .ms-doc-topic-body ul,
+  .ms-doc-topic-body ol {
+    margin-bottom: 0;
+    padding-left: 1.2rem;
+  }
+  .ms-doc-article-body li,
+  .ms-doc-topic-body li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-body li:last-child,
+  .ms-doc-topic-body li:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article-body > p:not(.ms-doc-article-lead) {
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide {
+    margin-top: 0.95rem;
+  }
+  .ms-doc-article-wide ul,
+  .ms-doc-article-wide ol {
+    margin-bottom: 0.5rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-article-wide li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-wide p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide > :last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-section-intro ul,
+  .ms-doc-section-intro ol {
+    margin-bottom: 0.65rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-section-intro li {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-section-intro > :last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 767.98px) {
+    .ms-doc-section-media img {
+      aspect-ratio: 16 / 9.5;
+      max-height: 220px;
+    }
+    .ms-doc-article-grid,
+    .ms-doc-topic-grid {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .ms-doc-article-media,
+    .ms-doc-topic-media {
+      width: 100%;
+    }
   }
   .bd-content > p,
   .bd-content > ul li,
@@ -829,16 +997,96 @@
     margin: 2rem 0;
     opacity: 1;
   }
-  .bd-content pre {
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
+  .bd-content div.highlighter-rouge {
+    margin: 1.15rem 0;
   }
+  .bd-content div.highlight,
+  .bd-content .highlight {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0;
+    border-radius: 0;
+  }
+  .bd-content pre,
+  .bd-content .highlight pre {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    padding: 1.05rem 1.25rem !important;
+    margin: 0 !important;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.68;
+  }
+  .bd-content pre code,
+  .bd-content .highlight pre code {
+    background: transparent !important;
+    color: #f1f5f9 !important;
+    padding: 0 !important;
+    font-size: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  /* High-contrast Dark Studio Rouge Syntax Palette (WCAG AAA on #0f172a) */
+  .bd-content .highlight .p,
+  .bd-content .highlight .pi { color: #38bdf8 !important; font-weight: 600; }
+  .bd-content .highlight .gh,
+  .bd-content .highlight .gu { color: #93c5fd !important; font-weight: 700; }
+  .bd-content .highlight .gs { color: #ffffff !important; font-weight: 700; }
+  .bd-content .highlight .ge,
+  .bd-content .highlight .ges { color: #e2e8f0 !important; font-style: italic; }
+  .bd-content .highlight .gt { color: #a5b4fc !important; }
+  .bd-content .highlight .sb,
+  .bd-content .highlight .s,
+  .bd-content .highlight .s1,
+  .bd-content .highlight .s2,
+  .bd-content .highlight .sc,
+  .bd-content .highlight .sh,
+  .bd-content .highlight .si,
+  .bd-content .highlight .sr,
+  .bd-content .highlight .ss,
+  .bd-content .highlight .sx { color: #86efac !important; }
+  .bd-content .highlight .nv,
+  .bd-content .highlight .na,
+  .bd-content .highlight .nl { color: #fcd34d !important; }
+  .bd-content .highlight .se { color: #f9a8d4 !important; font-weight: 600; }
+  .bd-content .highlight .nt,
+  .bd-content .highlight .k,
+  .bd-content .highlight .kc,
+  .bd-content .highlight .kd,
+  .bd-content .highlight .kn,
+  .bd-content .highlight .kp,
+  .bd-content .highlight .kr,
+  .bd-content .highlight .kt,
+  .bd-content .highlight .o { color: #c4b5fd !important; }
+  .bd-content .highlight .m,
+  .bd-content .highlight .mi,
+  .bd-content .highlight .mf,
+  .bd-content .highlight .mh,
+  .bd-content .highlight .mo,
+  .bd-content .highlight .nb,
+  .bd-content .highlight .nc,
+  .bd-content .highlight .nf,
+  .bd-content .highlight .nn,
+  .bd-content .highlight .no { color: #7dd3fc !important; }
+  .bd-content .highlight .c,
+  .bd-content .highlight .c1,
+  .bd-content .highlight .cm,
+  .bd-content .highlight .cp,
+  .bd-content .highlight .cs,
+  .bd-content .highlight .go,
+  .bd-content .highlight .gp { color: #94a3b8 !important; }
+  .bd-content .highlight .gd,
+  .bd-content .highlight .err,
+  .bd-content .highlight .gr { color: #fca5a5 !important; }
+  .bd-content .highlight .gi { color: #86efac !important; }
   .bd-content code:not(pre code) {
     background: #f1f5f9;
-    color: #1e293b;
-    padding: 0.12rem 0.38rem;
+    color: #0f172a;
+    padding: 0.14rem 0.42rem;
     border-radius: 5px;
     font-size: 0.86em;
+    border: 1px solid #e2e8f0;
   }
 </style>
 
@@ -1483,86 +1731,175 @@
   
 </figure>
 
-<h2 id="1-플랫폼별-로컬--클라우드-작업-영역-구조">1. 플랫폼별 로컬 · 클라우드 작업 영역 구조</h2>
+<section class="ms-doc-section">
+  <h2 id="section">1. 플랫폼별 로컬 · 클라우드 작업 영역 구조</h2>
 
-<figure class="my-4">
-  <img src="/assets/img/features/man_cloud_sync.jpg" alt="macOS · Windows · iPad · iPhone · Android 5대 플랫폼의 로컬 폴더와 iCloud · OneDrive · Google Drive를 그대로 연결해 .md와 .mkink를 동기화합니다." loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
-  
-  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
-    macOS · Windows · iPad · iPhone · Android 5대 플랫폼의 로컬 폴더와 iCloud · OneDrive · Google Drive를 그대로 연결해 .md와 .mkink를 동기화합니다.
-  </figcaption>
-  
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/man_cloud_sync.jpg" alt="1. 플랫폼별 로컬 · 클라우드 작업 영역 구조" loading="lazy" />
 </figure>
 
-<h3 id="macos">macOS</h3>
-<ul>
-  <li><strong>멀티-루트 폴더 등록</strong>: <code class="language-plaintext highlighter-rouge">⇧⌘O</code> 또는 탐색기 우클릭으로 임의의 로컬 폴더를 개수 제한 없이 추가합니다(Security-Scoped Bookmark 영구 보관).</li>
-  <li><strong>단독 파일 열기 시 자동 작업 영역 등록 제안 (<code class="language-plaintext highlighter-rouge">v1.1.0</code>)</strong>: Finder에서 <code class="language-plaintext highlighter-rouge">.md</code>나 <code class="language-plaintext highlighter-rouge">.pdf</code> 파일을 직접 열었을 때 해당 폴더가 아직 작업 영역에 등록되어 있지 않다면, 한 번만 등록 여부를 물어보고 승인 시 같은 폴더와 하위 문서를 사이드바에서 바로 탐색할 수 있습니다 <em>(이미 등록된 폴더는 중복 질문하지 않음)</em>.</li>
-  <li><strong>클라우드 동기화 연동</strong>: <strong>iCloud Drive</strong> · OneDrive · Dropbox · Google Drive 로컬 동기화 폴더를 그대로 작업 영역으로 등록해 사용합니다.</li>
-</ul>
+  <div class="ms-doc-section-intro">
 
-<h3 id="windows">Windows</h3>
-<ul>
-  <li><strong>기본 문서함 자동 생성</strong>: <code class="language-plaintext highlighter-rouge">%USERPROFILE%\Documents\MarkSketch</code> 폴더가 기본 작업 영역으로 준비되며, Windows 탐색기에서 <code class="language-plaintext highlighter-rouge">.md</code>/<code class="language-plaintext highlighter-rouge">.markdown</code>/<code class="language-plaintext highlighter-rouge">.mkd</code>/<code class="language-plaintext highlighter-rouge">.pdf</code> 열기를 지원합니다.</li>
-  <li><strong>단독 파일 열기 시 자동 작업 영역 등록 제안 (<code class="language-plaintext highlighter-rouge">v1.1.0</code>)</strong>: 작업 영역에 등록되지 않은 폴더의 파일을 열면 상위 폴더를 작업 영역에 추가할지 1회 제안해 하위 폴더·문서를 자연스럽게 이어서 읽을 수 있습니다.</li>
-  <li><strong>OneDrive 자동 감지</strong>: <code class="language-plaintext highlighter-rouge">%OneDrive%\MarkSketch</code> 폴더가 있으면 자동으로 작업 영역에 등록되며, <code class="language-plaintext highlighter-rouge">Ctrl+Shift+O</code>로 임의의 로컬/클라우드 폴더를 무제한 추가할 수 있습니다.</li>
-</ul>
+    <p>macOS · Windows · iPad · iPhone · Android 5대 플랫폼의 로컬 폴더와 iCloud · OneDrive · Google Drive를 그대로 연결해 .md와 .mkink를 동기화합니다.</p>
 
-<h3 id="ipad--iphone-3가지-저장-공간">iPad · iPhone (3가지 저장 공간)</h3>
-<ul>
-  <li><strong>① 앱 내부 기본 문서함</strong>: 별도 설정 없이 바로 작성하는 기본 공간</li>
-  <li><strong>② 기기 로컬 외부 폴더</strong>: 나의 iPad/iPhone 외부 폴더를 연결해 앱 삭제 후에도 파일 보존</li>
-  <li><strong>③ iCloud Drive</strong>: Mac · iPad · iPhone 간 <code class="language-plaintext highlighter-rouge">.md</code> 문서와 <code class="language-plaintext highlighter-rouge">.mkink</code> 강의 판서를 자동 동기화</li>
-</ul>
+  </div>
 
-<h3 id="android-3가지-저장-공간--saf">Android (3가지 저장 공간 · SAF)</h3>
-<ul>
-  <li><strong>① 앱 내부 기본 문서함 (<code class="language-plaintext highlighter-rouge">MarkSketchDocs</code>)</strong>: 즉시 작성하고 관리하는 기본 공간</li>
-  <li><strong>② 내 기기 로컬 폴더</strong>: Android 공식 파일 선택기(SAF)로 내부 저장소·SD카드 폴더 등록(앱 삭제 후에도 보존)</li>
-  <li><strong>③ 클라우드 저장소 (Google Drive · OneDrive · Dropbox)</strong>: 클라우드 폴더 등록 또는 단일 파일 바로 열기 지원</li>
-</ul>
+  <article class="ms-doc-article">
+    <h3 id="macos">macOS</h3>
 
-<blockquote>
-  <p><strong>작업 영역 연결 해제 시 안전 보장</strong>: 루트 폴더를 작업 영역 목록에서 제거해도 실제 디스크나 클라우드의 파일은 절대 삭제되지 않고 앱의 목록 연결만 해제됩니다.</p>
-</blockquote>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_01_mac.jpg" alt="macOS" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<hr />
+        <ul>
+          <li><strong>멀티-루트 폴더 등록</strong>: <code class="language-plaintext highlighter-rouge">⇧⌘O</code> 또는 탐색기 우클릭으로 임의의 로컬 폴더를 개수 제한 없이 추가합니다(Security-Scoped Bookmark 영구 보관).</li>
+          <li><strong>단독 파일 열기 시 자동 작업 영역 등록 제안 (<code class="language-plaintext highlighter-rouge">v1.1.0</code>)</strong>: Finder에서 <code class="language-plaintext highlighter-rouge">.md</code>나 <code class="language-plaintext highlighter-rouge">.pdf</code> 파일을 직접 열었을 때 해당 폴더가 아직 작업 영역에 등록되어 있지 않다면, 한 번만 등록 여부를 물어보고 승인 시 같은 폴더와 하위 문서를 사이드바에서 바로 탐색할 수 있습니다 <em>(이미 등록된 폴더는 중복 질문하지 않음)</em>.</li>
+          <li><strong>클라우드 동기화 연동</strong>: <strong>iCloud Drive</strong> · OneDrive · Dropbox · Google Drive 로컬 동기화 폴더를 그대로 작업 영역으로 등록해 사용합니다.</li>
+        </ul>
 
-<h2 id="2-빠른-파일-관리--모바일-스와이프-새-문서--폴더-이동">2. 빠른 파일 관리 · 모바일 스와이프 새 문서 &amp; 폴더 이동</h2>
+      </div>
+</div>
+  </article>
 
-<figure class="my-4">
-  <img src="/assets/img/features/man_explorer_drag.jpg" alt="v1.1.1 파일 탐색기 Pro: 서브폴더 생성, 작업 영역 내·간 드래그 이동(.mkink 동반 이동), .md 자동 보호 이름 변경, Excel/CSV 우클릭 삽입을 지원합니다." loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
-  
-  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
-    v1.1.1 파일 탐색기 Pro: 서브폴더 생성, 작업 영역 내·간 드래그 이동(.mkink 동반 이동), .md 자동 보호 이름 변경, Excel/CSV 우클릭 삽입을 지원합니다.
-  </figcaption>
-  
+  <article class="ms-doc-article">
+    <h3 id="windows">Windows</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_02_windows.jpg" alt="Windows" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>기본 문서함 자동 생성</strong>: <code class="language-plaintext highlighter-rouge">%USERPROFILE%\Documents\MarkSketch</code> 폴더가 기본 작업 영역으로 준비되며, Windows 탐색기에서 <code class="language-plaintext highlighter-rouge">.md</code>/<code class="language-plaintext highlighter-rouge">.markdown</code>/<code class="language-plaintext highlighter-rouge">.mkd</code>/<code class="language-plaintext highlighter-rouge">.pdf</code> 열기를 지원합니다.</li>
+          <li><strong>단독 파일 열기 시 자동 작업 영역 등록 제안 (<code class="language-plaintext highlighter-rouge">v1.1.0</code>)</strong>: 작업 영역에 등록되지 않은 폴더의 파일을 열면 상위 폴더를 작업 영역에 추가할지 1회 제안해 하위 폴더·문서를 자연스럽게 이어서 읽을 수 있습니다.</li>
+          <li><strong>OneDrive 자동 감지</strong>: <code class="language-plaintext highlighter-rouge">%OneDrive%\MarkSketch</code> 폴더가 있으면 자동으로 작업 영역에 등록되며, <code class="language-plaintext highlighter-rouge">Ctrl+Shift+O</code>로 임의의 로컬/클라우드 폴더를 무제한 추가할 수 있습니다.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="ipad--iphone-3--">iPad · iPhone (3가지 저장 공간)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_03_ios.jpg" alt="iPad · iPhone (3가지 저장 공간)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>① 앱 내부 기본 문서함</strong>: 별도 설정 없이 바로 작성하는 기본 공간</li>
+          <li><strong>② 기기 로컬 외부 폴더</strong>: 나의 iPad/iPhone 외부 폴더를 연결해 앱 삭제 후에도 파일 보존</li>
+          <li><strong>③ iCloud Drive</strong>: Mac · iPad · iPhone 간 <code class="language-plaintext highlighter-rouge">.md</code> 문서와 <code class="language-plaintext highlighter-rouge">.mkink</code> 강의 판서를 자동 동기화</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="android-3----saf">Android (3가지 저장 공간 · SAF)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_04_android.jpg" alt="Android (3가지 저장 공간 · SAF)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>① 앱 내부 기본 문서함 (<code class="language-plaintext highlighter-rouge">MarkSketchDocs</code>)</strong>: 즉시 작성하고 관리하는 기본 공간</li>
+          <li><strong>② 내 기기 로컬 폴더</strong>: Android 공식 파일 선택기(SAF)로 내부 저장소·SD카드 폴더 등록(앱 삭제 후에도 보존)</li>
+          <li><strong>③ 클라우드 저장소 (Google Drive · OneDrive · Dropbox)</strong>: 클라우드 폴더 등록 또는 단일 파일 바로 열기 지원</li>
+        </ul>
+
+        <blockquote>
+          <p><strong>작업 영역 연결 해제 시 안전 보장</strong>: 루트 폴더를 작업 영역 목록에서 제거해도 실제 디스크나 클라우드의 파일은 절대 삭제되지 않고 앱의 목록 연결만 해제됩니다.</p>
+        </blockquote>
+
+      </div>
+</div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="section-1">2. 빠른 파일 관리 · 모바일 스와이프 새 문서 &amp; 폴더 이동</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/man_explorer_drag.jpg" alt="2. 빠른 파일 관리 · 모바일 스와이프 새 문서 &amp; 폴더 이동" loading="lazy" />
 </figure>
 
-<h3 id="-파일--폴더-생성-이동-이름-변경-삭제-v111-탐색기-pro">① 파일 · 폴더 생성, 이동, 이름 변경, 삭제 (<code class="language-plaintext highlighter-rouge">v1.1.1 탐색기 Pro</code>)</h3>
-<ul>
-  <li><strong>선택 폴더 기준 새 파일 / 서브폴더 생성</strong>: 작업 영역 루트 또는 하위 폴더를 선택한 상태에서 우클릭하거나 탐색기 헤더의 <strong><code class="language-plaintext highlighter-rouge">새 파일</code> / <code class="language-plaintext highlighter-rouge">새 폴더</code> 아이콘</strong>을 누르면 현재 선택한 폴더 안에 파일·서브폴더(중첩 경로 <code class="language-plaintext highlighter-rouge">chapters/week01</code> 포함)를 즉시 생성합니다.</li>
-  <li><strong>작업 영역 내·간 드래그 앤 드롭 이동 &amp; 이동 메뉴 (<code class="language-plaintext highlighter-rouge">.mkink</code> 동반 동기화)</strong>: 파일이나 폴더를 <strong>같은 작업 영역 내 다른 폴더는 물론 다른 작업 영역으로도 드래그 앤 드롭 또는 우클릭 <code class="language-plaintext highlighter-rouge">이동...</code></strong>으로 안전하게 옮길 수 있습니다. 순환 이동(부모 폴더를 자기 하위로 이동)을 자동 차단하며, 동반 <code class="language-plaintext highlighter-rouge">.mkink</code> / <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> 판서 파일과 열린 탭 경로까지 자동으로 함께 갱신됩니다.</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">.md</code> 확장자 자동 보호 이름 변경 &amp; 복제</strong>: 마크다운 파일의 이름을 바꿀 때 <code class="language-plaintext highlighter-rouge">.md</code> 확장자를 자동으로 숨기고 저장 시 다시 붙여 주므로 확장자를 실수로 지울 걱정이 없습니다. 우클릭 <strong><code class="language-plaintext highlighter-rouge">복제</code></strong> 시 <code class="language-plaintext highlighter-rouge">.mkink</code> 판서도 함께 복제됩니다.</li>
-  <li><strong>빠른 필터 · 4종 정렬 · 숨김 파일 토글 · 경로 복사</strong>: 파일명 실시간 필터 검색, 4가지 정렬(이름 오름/내림차순 · 최근 수정순 · 파일 형식순), 숨김 파일 표시 토글, 전체 펼치기/접기, 절대/상대 경로 복사를 지원합니다.</li>
-  <li><strong>작업 영역 루트 우클릭 → GitHub 저장소 바로 열기 (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</strong>: GitHub 원격(<code class="language-plaintext highlighter-rouge">origin</code>)이 연결된 작업 영역 루트를 우클릭해 <strong><code class="language-plaintext highlighter-rouge">GitHub — 기본 브라우저에서 열기</code></strong>를 선택하면 시스템 기본 외부 브라우저에서 해당 저장소를 바로 열 수 있습니다(비공개 저장소 로그인 세션 완벽 호환).</li>
-  <li><strong>Excel(<code class="language-plaintext highlighter-rouge">.xlsx</code>) / CSV 파일 우클릭 표 삽입 (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</strong>: 탐색기에서 <code class="language-plaintext highlighter-rouge">.xlsx</code>, <code class="language-plaintext highlighter-rouge">.csv</code>, <code class="language-plaintext highlighter-rouge">.tsv</code> 파일을 우클릭해 현재 마크다운 문서에 표로 바로 삽입할 수 있습니다.</li>
-  <li><strong>OS 파일 관리자 열기</strong>: 데스크톱에서 우클릭 → <strong><code class="language-plaintext highlighter-rouge">Finder에서 보기</code>(macOS)</strong> 또는 <strong><code class="language-plaintext highlighter-rouge">Windows 탐색기에서 열기</code>(Windows)</strong>로 실제 로컬 폴더 위치를 바로 확인할 수 있습니다.</li>
-</ul>
+  <div class="ms-doc-section-intro">
 
-<h3 id="-왼쪽-스와이프-빠른-새-문서-작성-ipad--iphone--android">② 왼쪽 스와이프 빠른 새 문서 작성 (iPad · iPhone · Android)</h3>
-<p>모바일과 태블릿에서 <code class="language-plaintext highlighter-rouge">+</code> 버튼을 눌러 파일명을 먼저 고민할 필요 없이 즉시 아이디어를 기록할 수 있습니다.</p>
-<ol>
-  <li>파일/폴더 목록 화면에서 <strong>왼쪽으로 스와이프</strong>하면 빈 새 문서 편집창이 즉시 열립니다. (14인치 Android 태블릿에서는 <strong>분할 모드</strong>로 자동 진입)</li>
-  <li>바로 내용을 작성하거나 판서한 뒤 뒤로가기(이탈)를 누르면 <strong>저장 다이얼로그</strong>가 나타납니다.</li>
-  <li>작성한 본문의 <strong>첫 <code class="language-plaintext highlighter-rouge">#</code> 제목이 파일명으로 자동 추천</strong>되며, 저장할 대상 폴더(앱 내부 · 로컬 · iCloud/Google Drive/OneDrive)를 골라 한 번에 저장합니다.</li>
-</ol>
+    <p>v1.1.1 파일 탐색기 Pro: 서브폴더 생성, 작업 영역 내·간 드래그 이동(.mkink 동반 이동), .md 자동 보호 이름 변경, Excel/CSV 우클릭 삽입을 지원합니다.</p>
 
-<hr />
+  </div>
 
-<h2 id="3-전체-검색--네이티브-이미지-뷰어--pdf-읽기-전용-뷰어-v110">3. 전체 검색 · 네이티브 이미지 뷰어 · PDF 읽기 전용 뷰어 (<code class="language-plaintext highlighter-rouge">v1.1.0</code>)</h2>
+  <article class="ms-doc-article">
+    <h3 id="v111--pro">① 파일 · 폴더 생성, 이동, 이름 변경, 삭제 (<code class="language-plaintext highlighter-rouge">v1.1.1 탐색기 Pro</code>)</h3>
 
-<figure class="ms-doc-figure my-4 pb-3" style="border-bottom: 1px solid #eef2f6;">
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_explorer_drag.jpg" alt="① 파일 · 폴더 생성, 이동, 이름 변경, 삭제 (v1.1.1 탐색기 Pro)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>선택 폴더 기준 새 파일 / 서브폴더 생성</strong>: 작업 영역 루트 또는 하위 폴더를 선택한 상태에서 우클릭하거나 탐색기 헤더의 <strong><code class="language-plaintext highlighter-rouge">새 파일</code> / <code class="language-plaintext highlighter-rouge">새 폴더</code> 아이콘</strong>을 누르면 현재 선택한 폴더 안에 파일·서브폴더(중첩 경로 <code class="language-plaintext highlighter-rouge">chapters/week01</code> 포함)를 즉시 생성합니다.</li>
+          <li><strong>작업 영역 내·간 드래그 앤 드롭 이동 &amp; 이동 메뉴 (<code class="language-plaintext highlighter-rouge">.mkink</code> 동반 동기화)</strong>: 파일이나 폴더를 <strong>같은 작업 영역 내 다른 폴더는 물론 다른 작업 영역으로도 드래그 앤 드롭 또는 우클릭 <code class="language-plaintext highlighter-rouge">이동...</code></strong>으로 안전하게 옮길 수 있습니다. 순환 이동(부모 폴더를 자기 하위로 이동)을 자동 차단하며, 동반 <code class="language-plaintext highlighter-rouge">.mkink</code> / <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> 판서 파일과 열린 탭 경로까지 자동으로 함께 갱신됩니다.</li>
+        </ul>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ul>
+        <li><strong><code class="language-plaintext highlighter-rouge">.md</code> 확장자 자동 보호 이름 변경 &amp; 복제</strong>: 마크다운 파일의 이름을 바꿀 때 <code class="language-plaintext highlighter-rouge">.md</code> 확장자를 자동으로 숨기고 저장 시 다시 붙여 주므로 확장자를 실수로 지울 걱정이 없습니다. 우클릭 <strong><code class="language-plaintext highlighter-rouge">복제</code></strong> 시 <code class="language-plaintext highlighter-rouge">.mkink</code> 판서도 함께 복제됩니다.</li>
+        <li><strong>빠른 필터 · 4종 정렬 · 숨김 파일 토글 · 경로 복사</strong>: 파일명 실시간 필터 검색, 4가지 정렬(이름 오름/내림차순 · 최근 수정순 · 파일 형식순), 숨김 파일 표시 토글, 전체 펼치기/접기, 절대/상대 경로 복사를 지원합니다.</li>
+        <li><strong>작업 영역 루트 우클릭 → GitHub 저장소 바로 열기 (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</strong>: GitHub 원격(<code class="language-plaintext highlighter-rouge">origin</code>)이 연결된 작업 영역 루트를 우클릭해 <strong><code class="language-plaintext highlighter-rouge">GitHub — 기본 브라우저에서 열기</code></strong>를 선택하면 시스템 기본 외부 브라우저에서 해당 저장소를 바로 열 수 있습니다(비공개 저장소 로그인 세션 완벽 호환).</li>
+        <li><strong>Excel(<code class="language-plaintext highlighter-rouge">.xlsx</code>) / CSV 파일 우클릭 표 삽입 (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</strong>: 탐색기에서 <code class="language-plaintext highlighter-rouge">.xlsx</code>, <code class="language-plaintext highlighter-rouge">.csv</code>, <code class="language-plaintext highlighter-rouge">.tsv</code> 파일을 우클릭해 현재 마크다운 문서에 표로 바로 삽입할 수 있습니다.</li>
+        <li><strong>OS 파일 관리자 열기</strong>: 데스크톱에서 우클릭 → <strong><code class="language-plaintext highlighter-rouge">Finder에서 보기</code>(macOS)</strong> 또는 <strong><code class="language-plaintext highlighter-rouge">Windows 탐색기에서 열기</code>(Windows)</strong>로 실제 로컬 폴더 위치를 바로 확인할 수 있습니다.</li>
+      </ul>
+
+    </div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="ipad--iphone--android">② 왼쪽 스와이프 빠른 새 문서 작성 (iPad · iPhone · Android)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_mobile_swipe.jpg" alt="② 왼쪽 스와이프 빠른 새 문서 작성 (iPad · iPhone · Android)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>모바일과 태블릿에서 <code class="language-plaintext highlighter-rouge">+</code> 버튼을 눌러 파일명을 먼저 고민할 필요 없이 즉시 아이디어를 기록할 수 있습니다.</p>
+
+        <ol>
+          <li>파일/폴더 목록 화면에서 <strong>왼쪽으로 스와이프</strong>하면 빈 새 문서 편집창이 즉시 열립니다. (14인치 Android 태블릿에서는 <strong>분할 모드</strong>로 자동 진입)</li>
+          <li>바로 내용을 작성하거나 판서한 뒤 뒤로가기(이탈)를 누르면 <strong>저장 다이얼로그</strong>가 나타납니다.</li>
+          <li>작성한 본문의 <strong>첫 <code class="language-plaintext highlighter-rouge">#</code> 제목이 파일명으로 자동 추천</strong>되며, 저장할 대상 폴더(앱 내부 · 로컬 · iCloud/Google Drive/OneDrive)를 골라 한 번에 저장합니다.</li>
+        </ol>
+
+      </div>
+</div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="pdf----v110">3. 전체 검색 · 네이티브 이미지 뷰어 · PDF 읽기 전용 뷰어 (<code class="language-plaintext highlighter-rouge">v1.1.0</code>)</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/feat_showcase_pdf_ink.jpg" alt="3. 전체 검색 · 네이티브 이미지 뷰어 · PDF 읽기 전용 뷰어 (v1.1.0)" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <figure class="ms-doc-figure my-4 pb-3" style="border-bottom: 1px solid #eef2f6;">
   <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-2">
     <div>
       <div class="text-uppercase fw-bold" style="color: #4f46e5; font-size: 0.7rem; letter-spacing: 0.06em;">실제 앱 화면 · 작업 영역 전체 검색</div>
@@ -1603,32 +1940,69 @@
   
 </figure>
 
-<h3 id="작업-영역-전체-검색-f">작업 영역 전체 검색 (<code class="language-plaintext highlighter-rouge">⇧⌘F</code>)</h3>
-<ul>
-  <li>macOS에서는 등록된 모든 작업 영역의 마크다운 본문을 한 번에 검색해 해당 줄로 즉시 이동합니다.</li>
-</ul>
+  </div>
 
-<h3 id="본문-네이티브-이미지-뷰어-10--500">본문 네이티브 이미지 뷰어 (<code class="language-plaintext highlighter-rouge">10% ~ 500%</code>)</h3>
-<ul>
-  <li>macOS 탐색기에서 이미지 파일(<code class="language-plaintext highlighter-rouge">png</code>, <code class="language-plaintext highlighter-rouge">jpg</code>, <code class="language-plaintext highlighter-rouge">webp</code>, <code class="language-plaintext highlighter-rouge">heic</code>, <code class="language-plaintext highlighter-rouge">svg</code> 등)을 클릭하면 편집 중인 문서를 유지한 채 네이티브 이미지 뷰어(배율 슬라이더 · 핀치 줌 · 체커보드 배경 · <strong><code class="language-plaintext highlighter-rouge">문서에 삽입</code></strong> 버튼)가 열립니다.</li>
-</ul>
+  <article class="ms-doc-article">
+    <h3 id="f">작업 영역 전체 검색 (<code class="language-plaintext highlighter-rouge">⇧⌘F</code>)</h3>
 
-<h3 id="pdf-읽기-전용-뷰어--pdfmkink-판서-전-플랫폼--macos--windows--ipadosios--android-v110">PDF 읽기 전용 뷰어 &amp; <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> 판서 (전 플랫폼 · macOS · Windows · iPadOS/iOS · Android <code class="language-plaintext highlighter-rouge">v1.1.0</code>)</h3>
-<ul>
-  <li>작업 영역 파일 트리에서 <code class="language-plaintext highlighter-rouge">.pdf</code> 파일을 클릭하면 원본을 수정하지 않는 읽기 전용 뷰어로 즉시 열리며, <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> 멀티페이지 판서와 16:9 PDF 발표를 바로 시작할 수 있습니다. 자세한 내용은 <a href="./annotation/05-PDF-읽기-판서-및-프레젠테이션.html">6.5 PDF 읽기 · <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> 판서 · PDF 발표</a>를 참고하세요.</li>
-</ul>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_quickopen_modes.jpg" alt="작업 영역 전체 검색 (⇧⌘F)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<hr />
+        <ul>
+          <li>macOS에서는 등록된 모든 작업 영역의 마크다운 본문을 한 번에 검색해 해당 줄로 즉시 이동합니다.</li>
+        </ul>
 
-<table>
-  <tbody>
-    <tr>
-      <td><a href="./04-무료-Pro-및-구매복원.html">← 이전: 1.3 30일 무료 · 플랜 및 복원</a></td>
-      <td><a href="./">매뉴얼 홈</a></td>
-      <td><a href="./workspace/02-멀티탭-최근기록-빠른열기.html">다음: 2.2 멀티 탭 · 최근 기록 · 빠른 열기 →</a></td>
-    </tr>
-  </tbody>
-</table>
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="section-2">본문 네이티브 이미지 뷰어 (<code class="language-plaintext highlighter-rouge">10% ~ 500%</code>)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_ai_image_svg.jpg" alt="본문 네이티브 이미지 뷰어 (10% ~ 500%)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>macOS 탐색기에서 이미지 파일(<code class="language-plaintext highlighter-rouge">png</code>, <code class="language-plaintext highlighter-rouge">jpg</code>, <code class="language-plaintext highlighter-rouge">webp</code>, <code class="language-plaintext highlighter-rouge">heic</code>, <code class="language-plaintext highlighter-rouge">svg</code> 등)을 클릭하면 편집 중인 문서를 유지한 채 네이티브 이미지 뷰어(배율 슬라이더 · 핀치 줌 · 체커보드 배경 · <strong><code class="language-plaintext highlighter-rouge">문서에 삽입</code></strong> 버튼)가 열립니다.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="pdf-----pdfmkink-----macos--windows--ipadosios--android-v110">PDF 읽기 전용 뷰어 &amp; <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> 판서 (전 플랫폼 · macOS · Windows · iPadOS/iOS · Android <code class="language-plaintext highlighter-rouge">v1.1.0</code>)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/feat_showcase_pdf_ink.jpg" alt="PDF 읽기 전용 뷰어 &amp; .pdf.mkink 판서 (전 플랫폼 · macOS · Windows · iPadOS/iOS · Android v1.1.0)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>작업 영역 파일 트리에서 <code class="language-plaintext highlighter-rouge">.pdf</code> 파일을 클릭하면 원본을 수정하지 않는 읽기 전용 뷰어로 즉시 열리며, <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> 멀티페이지 판서와 16:9 PDF 발표를 바로 시작할 수 있습니다. 자세한 내용은 <a href="./annotation/05-PDF-읽기-판서-및-프레젠테이션.html">6.5 PDF 읽기 · <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> 판서 · PDF 발표</a>를 참고하세요.</li>
+        </ul>
+
+        <table>
+          <tbody>
+            <tr>
+              <td><a href="./04-무료-Pro-및-구매복원.html">← 이전: 1.3 30일 무료 · 플랜 및 복원</a></td>
+              <td><a href="./">매뉴얼 홈</a></td>
+              <td><a href="./workspace/02-멀티탭-최근기록-빠른열기.html">다음: 2.2 멀티 탭 · 최근 기록 · 빠른 열기 →</a></td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+</div>
+  </article>
+</section>
 
     </div>
 
@@ -1729,23 +2103,54 @@
     background: #4ade80;
     display: inline-block;
   }
-  .mq-footer-mail {
+  .mq-footer-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .mq-footer-mail-inline {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 5px;
+    color: #475569;
     font-weight: 600;
-    color: #334155;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 999px;
-    padding: 4px 12px;
     text-decoration: none;
-    transition: border-color 0.14s ease, color 0.14s ease;
+    transition: color 0.14s ease;
   }
-  .mq-footer-mail:hover {
-    border-color: #2563eb;
+  .mq-footer-mail-inline:hover {
     color: #2563eb;
+  }
+  .mq-footer-langs {
+    border-top: 1px solid #eef2f6;
+    padding: 0.85rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.79rem;
+  }
+  .mq-footer-lang-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.79rem;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.14s ease, background 0.14s ease;
+  }
+  .mq-footer-lang-link:hover {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.06);
+  }
+  .mq-footer-lang-link.is-active {
+    color: #0f172a;
+    font-weight: 700;
+    background: #e2e8f0;
   }
   .mq-footer-bottom {
     border-top: 1px solid #e2e8f0;
@@ -1767,9 +2172,9 @@
 
 <footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 pb-4 align-items-start">
-      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
-      <div class="col-lg-4">
+    <div class="row g-4 pb-4 align-items-start justify-content-between">
+      <!-- 좌측: 브랜드 소개 + 공식 스토어 버튼 + 5대 플랫폼 목록 -->
+      <div class="col-lg-5">
         <div class="d-flex align-items-center gap-2 mb-2">
           <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
@@ -1810,113 +2215,106 @@
           </a>
         </div>
 
-        <a href="mailto:support@jiny.app" class="mq-footer-mail">
-          <i class="bi bi-envelope"></i>
-          <span>support@jiny.app</span>
-        </a>
+        <!-- 5대 플랫폼 목록 (스토어 버튼 하단) -->
+        <div class="mq-footer-platforms">
+          <span>macOS</span><span>·</span><span>Windows</span><span>·</span><span>iPad</span><span>·</span><span>iPhone</span><span>·</span><span>Android</span>
+        </div>
       </div>
 
-      <!-- 2열: 제품 -->
-      <div class="col-6 col-md-4 col-lg-2">
-        <div class="mq-footer-heading">제품</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/ko/feature.html" class="mq-footer-link">주요 기능 소개</a>
-          </li>
-          
-          <li>
-            <a href="/ko/pricing.html" class="mq-footer-link">가격 및 플랜</a>
-          </li>
-          
-          <li>
-            <a href="/ko/download.html" class="mq-footer-link">다운로드 센터</a>
-          </li>
-          
-          <li>
-            <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html" class="mq-footer-link">설치 및 화면 구성</a>
-          </li>
-          
-          <li>
-            <a href="/ko/changelog.html" class="mq-footer-link">업데이트 (v1.1.1)</a>
-          </li>
-          
-        </ul>
-      </div>
+      <!-- 우측: 제품 & 매뉴얼 2열 배치 -->
+      <div class="col-lg-6 ms-lg-auto">
+        <div class="row g-4 justify-content-lg-end">
+          <div class="col-6 col-sm-5 col-lg-5">
+            <div class="mq-footer-heading">제품</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/ko/feature.html" class="mq-footer-link">주요 기능 소개</a>
+              </li>
+              
+              <li>
+                <a href="/ko/pricing.html" class="mq-footer-link">가격 및 플랜</a>
+              </li>
+              
+              <li>
+                <a href="/ko/download.html" class="mq-footer-link">다운로드 센터</a>
+              </li>
+              
+              <li>
+                <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html" class="mq-footer-link">설치 및 화면 구성</a>
+              </li>
+              
+              <li>
+                <a href="/ko/changelog.html" class="mq-footer-link">업데이트 (v1.1.1)</a>
+              </li>
+              
+            </ul>
+          </div>
 
-      <!-- 3열: 매뉴얼 -->
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">매뉴얼</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/ko/start/"
-               
-               class="mq-footer-link">사용자 매뉴얼 홈</a>
-          </li>
-          
-          <li>
-            <a href="/ko/syntax/"
-               
-               class="mq-footer-link">표준 · 확장 문법</a>
-          </li>
-          
-          <li>
-            <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html"
-               
-               class="mq-footer-link">8종 차트 · 접기 문법</a>
-          </li>
-          
-          <li>
-            <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html"
-               
-               class="mq-footer-link">7종 문서 내보내기 (PPTX·DOCX)</a>
-          </li>
-          
-          <li>
-            <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html"
-               
-               class="mq-footer-link">환경 설정 · 단축키</a>
-          </li>
-          
-        </ul>
-      </div>
-
-      <!-- 4열: 특화 기능 · 지원 -->
-      <div class="col-12 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">특화 기능 · 지원</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/ko/annotation/" class="mq-footer-link">판서 · 발표 · MP4 녹화</a>
-          </li>
-          
-          <li>
-            <a href="/ko/git/" class="mq-footer-link">내장 Git 소스 제어</a>
-          </li>
-          
-          <li>
-            <a href="/ko/ai/" class="mq-footer-link">BYOK AI · 이미지 생성</a>
-          </li>
-          
-          <li>
-            <a href="/ko/support.html" class="mq-footer-link">고객 지원 · FAQ</a>
-          </li>
-          
-          <li>
-            <a href="/ko/privacy.html" class="mq-footer-link">이용약관 · 개인정보방침</a>
-          </li>
-          
-        </ul>
+          <div class="col-6 col-sm-6 col-lg-5">
+            <div class="mq-footer-heading">매뉴얼</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/ko/start/"
+                   
+                   class="mq-footer-link">사용자 매뉴얼 홈</a>
+              </li>
+              
+              <li>
+                <a href="/ko/syntax/"
+                   
+                   class="mq-footer-link">표준 · 확장 문법</a>
+              </li>
+              
+              <li>
+                <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html"
+                   
+                   class="mq-footer-link">8종 차트 · 접기 문법</a>
+              </li>
+              
+              <li>
+                <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html"
+                   
+                   class="mq-footer-link">7종 문서 내보내기 (PPTX·DOCX)</a>
+              </li>
+              
+              <li>
+                <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html"
+                   
+                   class="mq-footer-link">환경 설정 · 단축키</a>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <!-- 하단 언어 선택 바 (7개 국어 · 중앙 배치) -->
+    <div class="mq-footer-langs" aria-label="Language selection">
+      <a href="/" class="mq-footer-lang-link " data-lang="en">English</a>
+      <a href="/ko/" class="mq-footer-lang-link is-active" data-lang="ko">한국어</a>
+      <a href="/jp/" class="mq-footer-lang-link " data-lang="jp">日本語</a>
+      <a href="/zh/" class="mq-footer-lang-link " data-lang="zh">中文</a>
+      <a href="/de/" class="mq-footer-lang-link " data-lang="de">Deutsch</a>
+      <a href="/es/" class="mq-footer-lang-link " data-lang="es">Español</a>
+      <a href="/fr/" class="mq-footer-lang-link " data-lang="fr">Français</a>
+    </div>
+
+    <!-- 하단 바: 그레이스케일 로고 + 저작권 + 문의 메일 + 정책 링크 -->
     <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mq-footer-gray-brand text-secondary">
         <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
         <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. All Rights Reserved.</span>
-        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
+        <span class="text-muted">·</span>
+        <a href="mailto:support@jiny.app" class="mq-footer-mail-inline">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>support@jiny.app</span>
+        </a>
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
         <a href="/ko/support.html" class="mq-footer-link" style="font-size: 0.79rem;">고객 지원</a>

@@ -9,9 +9,14 @@ version: MarkSketch v1.1.1
 
 Desde `v1.1.1`, **todas las plataformas (macOS · Windows · iOS · Android)** incorporan de serie **8 tipos de gráficos de datos vectoriales SVG 100 % sin conexión** (sin Internet ni CDNs de JavaScript) y **bloques plegables tipo acordeón (`:::collapse`)** para organizar explicaciones largas, soluciones, fragmentos de código o preguntas frecuentes.
 
----
-
+<section class="ms-doc-section" markdown="1">
 ## 1. Ocho gráficos vectoriales sin conexión (` ```chart ` / ` ```graph `)
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/strength_04_charts_media.jpg' | relative_url }}" alt="1. Ocho gráficos vectoriales sin conexión ( chart / graph )" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 Escribe tus datos en formato clave-valor conciso dentro de un bloque ` ```chart ` o ` ```graph `, y el motor nativo de MarkSketch lo dibuja al instante como **gráfico vectorial SVG 100 % sin conexión**.
 
@@ -19,9 +24,15 @@ Escribe tus datos en formato clave-valor conciso dentro de un bloque ` ```chart 
 - **Edición en línea desde Vista previa (Editar / Aplicar)**: Haz clic en **Editar (Edit)** en la esquina superior derecha del gráfico para modificar los datos sin cambiar a modo Código y pulsa **Aplicar (Apply)** para actualizar al instante.
 - **Temas y exportación totalmente sincronizados**: Adapta automáticamente su paleta a los 4 temas claros/oscuros y se conserva al exportar a **HTML autónomo, PDF de documento, presentación 16:9, PowerPoint (`.pptx`) y Microsoft Word (`.docx`, convertido en tabla de datos nativa)**.
 
+</div>
+
+<article class="ms-doc-article" markdown="1">
 ### Los 8 tipos de gráficos disponibles
 
+<div class="ms-doc-article-wide" markdown="1">
+
 #### 1. Barras verticales (`type: bar`) — Comparación simple o multiserie agrupada
+
 ````markdown
 ```chart
 type: bar
@@ -36,6 +47,7 @@ series:
 ````
 
 #### 2. Barras horizontales (`type: hbar`) — Comparativa de benchmarks y rankings
+
 ````markdown
 ```chart
 type: hbar
@@ -50,6 +62,7 @@ data:
 ````
 
 #### 3. Gráfico de líneas (`type: line`) — Tendencias en series temporales
+
 ````markdown
 ```chart
 type: line
@@ -64,6 +77,7 @@ series:
 ````
 
 #### 4. Gráfico de áreas (`type: area`) — Evolución acumulada y volumen
+
 ````markdown
 ```chart
 type: area
@@ -78,6 +92,7 @@ series:
 ````
 
 #### 5. Gráfico circular (`type: pie`) — Porcentajes por categoría con leyenda
+
 ````markdown
 ```chart
 type: pie
@@ -91,6 +106,7 @@ data:
 ````
 
 #### 6. Gráfico de anillo (`type: donut`) — Total central destacado y leyenda
+
 ````markdown
 ```chart
 type: donut
@@ -104,6 +120,7 @@ data:
 ````
 
 #### 7. Gráfico radar (`type: radar`) — Comparativa multieje y multiserie
+
 ````markdown
 ```chart
 type: radar
@@ -116,6 +133,7 @@ series:
 ````
 
 #### 8. Diagrama de dispersión (`type: scatter`) — Distribución por coordenadas `(x, y)`
+
 ````markdown
 ```chart
 type: scatter
@@ -128,13 +146,27 @@ series:
 ```
 ````
 
----
+</div>
+</article>
+</section>
 
+<section class="ms-doc-section" markdown="1">
 ## 2. Acordeón plegable de Markdown2 (`:::collapse` / `:::details`)
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/syntax_extended_banner.jpg' | relative_url }}" alt="2. Acordeón plegable de Markdown2 (:::collapse / :::details)" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 Oculta explicaciones extensas, respuestas a ejercicios, registros de código o preguntas frecuentes en bloques desplegables que el lector abre solo cuando lo necesita.
 
+</div>
+
+<article class="ms-doc-article" markdown="1">
 ### Las 3 sintaxis admitidas
+
+<div class="ms-doc-article-wide" markdown="1">
 
 ```markdown
 <!-- 1. Sintaxis abreviada concisa (cerrada por defecto) -->
@@ -154,12 +186,31 @@ Para quienes prefieren la convención HTML `<details>`, el alias `:::details` fu
 :::
 ```
 
+</div>
+</article>
+
+<article class="ms-doc-article" markdown="1">
 ### Edición WYSIWYG, ida y vuelta sin pérdida y exportación compatible
+
+<div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="{{ '/assets/img/git/promo_git_github_sync.jpg' | relative_url }}" alt="Edición WYSIWYG, ida y vuelta sin pérdida y exportación compatible" loading="lazy">
+</figure>
+<div class="ms-doc-article-body" markdown="1">
+
 - **Alternancia con clic y edición directa en Vista previa**: Despliega o contrae el bloque haciendo clic en su título; al desbloquear la edición puedes modificar tanto el encabezado como el cuerpo interior directamente en Vista previa.
+
+</div>
+</div>
+
+<div class="ms-doc-article-wide" markdown="1">
+
 - **Ida y vuelta sin pérdida (Lossless Round-Trip)**: Al editar y guardar desde Vista previa se conservan intactos la sintaxis original (`:::collapse`, `:::collapse{title="..." open}` o `:::details`) y su estado `open`.
 - **Conversión automática compatible con GitHub**: Al exportar a **Markdown estándar compatible con GitHub (`.md`)**, se transforma automáticamente en `<details><summary>Título</summary> ... </details>` listo para GitHub y Notion.
 - **Conservación en PowerPoint (`.pptx`), Word (`.docx`), PDF y HTML**: El título y contenido del bloque plegable se preservan de forma estructurada en todas las exportaciones.
 
----
-
 [← Anterior: 2.6 Diagramas Mermaid e incrustación multimedia]({{ '/es/syntax/extended/06-mermaid-youtube.html' | relative_url }}) | [Resumen de sintaxis extendida]({{ '/es/syntax/extended/' | relative_url }}) | [Siguiente: Anotación vectorial `.mkink` →]({{ '/es/annotation/' | relative_url }})
+
+</div>
+</article>
+</section>

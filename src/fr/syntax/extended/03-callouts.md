@@ -11,9 +11,14 @@ version: MarkSketch v1.1.1
 
 Cette syntaxe étendue MarkSketch permet de mettre en valeur conseils de cours, informations clés, mises en garde et alertes critiques dans un **encadré coloré avec titre**.
 
----
-
+<section class="ms-doc-section" markdown="1">
 ## 1. Structure de base, raccourcis & 5 types pris en charge
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/thumb_syntax_lists_quotes.jpg' | relative_url }}" alt="1. Structure de base, raccourcis & 5 types pris en charge" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 En plus de la syntaxe complète `:::callout{type title="Titre"}`, vous pouvez utiliser la **syntaxe abrégée sans accolades (`:::tip Titre`, `:::warning Attention`, `:::caution`, `:::info`, `:::note`)**.
 
@@ -28,19 +33,43 @@ Rédigez le contenu mis en avant (listes, code et liens Markdown pris en charge)
 :::
 ```
 
+</div>
+
+<article class="ms-doc-article" markdown="1">
 ### Les 5 types de callout
+
+<div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="{{ '/assets/img/features/thumb_syntax_lists_quotes.jpg' | relative_url }}" alt="Les 5 types de callout" loading="lazy">
+</figure>
+<div class="ms-doc-article-body" markdown="1">
+
 - **`note` (titre par défaut : Remarque)** — précisions et contexte → export GitHub `> [!NOTE]`
 - **`info` (titre par défaut : Information)** — guide et points importants → export GitHub `> [!NOTE]` *(macOS · iPad/iPhone · Windows)*
 - **`tip` (titre par défaut : Astuce)** — bonnes pratiques et raccourcis → export GitHub `> [!TIP]`
+
+</div>
+</div>
+
+<div class="ms-doc-article-wide" markdown="1">
+
 - **`warning` (titre par défaut : Attention)** — pièges fréquents et précautions → export GitHub `> [!WARNING]`
 - **`danger` (titre par défaut : Alerte)** — perte de données, sécurité → export GitHub `> [!CAUTION]` *(Android accepte également les alias `important` et `caution`)*
-
 - Si `title="..."` est omis, le titre par défaut localisé s'affiche automatiquement.
 - **Compatibilité 4 plateformes** : `note`, `tip`, `warning` et `danger` s'affichent de façon homogène sur **macOS, Windows, iPad/iPhone et Android**, et l'export compatible GitHub convertit automatiquement chaque encadré en alerte GitHub officielle.
 
----
+</div>
+</article>
+</section>
 
+<section class="ms-doc-section" markdown="1">
 ## 2. Exemples pratiques
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/manual_03_syntax.jpg' | relative_url }}" alt="2. Exemples pratiques" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 ```markdown
 :::callout{tip title="Astuce pratique"}
@@ -72,9 +101,17 @@ Ne saisissez jamais de clé API ou de Personal Access Token (PAT) directement da
   <div class="small text-dark">Ne saisissez jamais de clé API ou de Personal Access Token (PAT) directement dans le texte Markdown : utilisez toujours le coffre chiffré dans <strong>Paramètres (<code>⌘,</code>)</strong>.</div>
 </div>
 
----
+</div>
+</section>
 
+<section class="ms-doc-section" markdown="1">
 ## 3. Édition en Aperçu & partage externe
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/git/promo_git_github_sync.jpg' | relative_url }}" alt="3. Édition en Aperçu & partage externe" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 - **Édition directe** : cliquez dans un encadré en mode Aperçu pour en modifier immédiatement le texte.
 - **Export compatible GitHub** : **Fichier → Exporter → Markdown compatible GitHub (`.md`)** convertit automatiquement les blocs en alertes GitHub (`> [!TIP]`, `> [!WARNING]`, `> [!CAUTION]`).
@@ -83,3 +120,6 @@ Ne saisissez jamais de clé API ou de Personal Access Token (PAT) directement da
 ---
 
 [← Précédent : 2.2 Mise en page multi-colonnes]({{ '/fr/syntax/extended/02-columns.html' | relative_url }}) | [Vue d'ensemble Markdown2]({{ '/fr/syntax/extended/index.html' | relative_url }}) | [Suivant : 2.4 Documents modulaires & inclusion en ligne →]({{ '/fr/syntax/extended/04-includes.html' | relative_url }})
+
+</div>
+</section>

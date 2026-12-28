@@ -1409,23 +1409,54 @@
     background: #4ade80;
     display: inline-block;
   }
-  .mq-footer-mail {
+  .mq-footer-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .mq-footer-mail-inline {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 5px;
+    color: #475569;
     font-weight: 600;
-    color: #334155;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 999px;
-    padding: 4px 12px;
     text-decoration: none;
-    transition: border-color 0.14s ease, color 0.14s ease;
+    transition: color 0.14s ease;
   }
-  .mq-footer-mail:hover {
-    border-color: #2563eb;
+  .mq-footer-mail-inline:hover {
     color: #2563eb;
+  }
+  .mq-footer-langs {
+    border-top: 1px solid #eef2f6;
+    padding: 0.85rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.79rem;
+  }
+  .mq-footer-lang-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.79rem;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.14s ease, background 0.14s ease;
+  }
+  .mq-footer-lang-link:hover {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.06);
+  }
+  .mq-footer-lang-link.is-active {
+    color: #0f172a;
+    font-weight: 700;
+    background: #e2e8f0;
   }
   .mq-footer-bottom {
     border-top: 1px solid #e2e8f0;
@@ -1447,9 +1478,9 @@
 
 <footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 pb-4 align-items-start">
-      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
-      <div class="col-lg-4">
+    <div class="row g-4 pb-4 align-items-start justify-content-between">
+      <!-- 좌측: 브랜드 소개 + 공식 스토어 버튼 + 5대 플랫폼 목록 -->
+      <div class="col-lg-5">
         <div class="d-flex align-items-center gap-2 mb-2">
           <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
@@ -1490,113 +1521,106 @@
           </a>
         </div>
 
-        <a href="mailto:support@jiny.app" class="mq-footer-mail">
-          <i class="bi bi-envelope"></i>
-          <span>support@jiny.app</span>
-        </a>
+        <!-- 5대 플랫폼 목록 (스토어 버튼 하단) -->
+        <div class="mq-footer-platforms">
+          <span>macOS</span><span>·</span><span>Windows</span><span>·</span><span>iPad</span><span>·</span><span>iPhone</span><span>·</span><span>Android</span>
+        </div>
       </div>
 
-      <!-- 2열: 제품 -->
-      <div class="col-6 col-md-4 col-lg-2">
-        <div class="mq-footer-heading">Produkt</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/de/feature.html" class="mq-footer-link">Funktionen</a>
-          </li>
-          
-          <li>
-            <a href="/de/pricing.html" class="mq-footer-link">Preise & Pläne</a>
-          </li>
-          
-          <li>
-            <a href="/de/download.html" class="mq-footer-link">Download-Center</a>
-          </li>
-          
-          <li>
-            <a href="/de/start/getting-started/01-install.html" class="mq-footer-link">Installation</a>
-          </li>
-          
-          <li>
-            <a href="/de/changelog.html" class="mq-footer-link">Änderungsprotokoll (v1.1.1)</a>
-          </li>
-          
-        </ul>
-      </div>
+      <!-- 우측: 제품 & 매뉴얼 2열 배치 -->
+      <div class="col-lg-6 ms-lg-auto">
+        <div class="row g-4 justify-content-lg-end">
+          <div class="col-6 col-sm-5 col-lg-5">
+            <div class="mq-footer-heading">Produkt</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/de/feature.html" class="mq-footer-link">Funktionen</a>
+              </li>
+              
+              <li>
+                <a href="/de/pricing.html" class="mq-footer-link">Preise & Pläne</a>
+              </li>
+              
+              <li>
+                <a href="/de/download.html" class="mq-footer-link">Download-Center</a>
+              </li>
+              
+              <li>
+                <a href="/de/start/getting-started/01-install.html" class="mq-footer-link">Installation</a>
+              </li>
+              
+              <li>
+                <a href="/de/changelog.html" class="mq-footer-link">Änderungsprotokoll (v1.1.1)</a>
+              </li>
+              
+            </ul>
+          </div>
 
-      <!-- 3열: 매뉴얼 -->
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">Dokumentation</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/de/start/"
-               
-               class="mq-footer-link">Benutzerhandbuch</a>
-          </li>
-          
-          <li>
-            <a href="/de/syntax/"
-               
-               class="mq-footer-link">Standard- & Markdown2-Syntax</a>
-          </li>
-          
-          <li>
-            <a href="/de/syntax/extended/07-charts-collapse.html"
-               
-               class="mq-footer-link">8 Offline-Charts & Collapse</a>
-          </li>
-          
-          <li>
-            <a href="/de/start/export/01-export-formats.html"
-               
-               class="mq-footer-link">7 Exportformate (PPTX·DOCX)</a>
-          </li>
-          
-          <li>
-            <a href="/de/start/workspace/01-workspace-explorer.html"
-               
-               class="mq-footer-link">Arbeitsbereiche</a>
-          </li>
-          
-        </ul>
-      </div>
-
-      <!-- 4열: 특화 기능 · 지원 -->
-      <div class="col-12 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">Tools & Support</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/de/annotation/" class="mq-footer-link">Tinte, Folien & MP4</a>
-          </li>
-          
-          <li>
-            <a href="/de/git/" class="mq-footer-link">Integriertes Git</a>
-          </li>
-          
-          <li>
-            <a href="/de/ai/" class="mq-footer-link">BYOK-KI-Studio</a>
-          </li>
-          
-          <li>
-            <a href="/de/support.html" class="mq-footer-link">Support & FAQ</a>
-          </li>
-          
-          <li>
-            <a href="/de/privacy.html" class="mq-footer-link">AGB & Datenschutz</a>
-          </li>
-          
-        </ul>
+          <div class="col-6 col-sm-6 col-lg-5">
+            <div class="mq-footer-heading">Dokumentation</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/de/start/"
+                   
+                   class="mq-footer-link">Benutzerhandbuch</a>
+              </li>
+              
+              <li>
+                <a href="/de/syntax/"
+                   
+                   class="mq-footer-link">Standard- & Markdown2-Syntax</a>
+              </li>
+              
+              <li>
+                <a href="/de/syntax/extended/07-charts-collapse.html"
+                   
+                   class="mq-footer-link">8 Offline-Charts & Collapse</a>
+              </li>
+              
+              <li>
+                <a href="/de/start/export/01-export-formats.html"
+                   
+                   class="mq-footer-link">7 Exportformate (PPTX·DOCX)</a>
+              </li>
+              
+              <li>
+                <a href="/de/start/workspace/01-workspace-explorer.html"
+                   
+                   class="mq-footer-link">Arbeitsbereiche</a>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <!-- 하단 언어 선택 바 (7개 국어 · 중앙 배치) -->
+    <div class="mq-footer-langs" aria-label="Language selection">
+      <a href="/" class="mq-footer-lang-link " data-lang="en">English</a>
+      <a href="/ko/" class="mq-footer-lang-link " data-lang="ko">한국어</a>
+      <a href="/jp/" class="mq-footer-lang-link " data-lang="jp">日本語</a>
+      <a href="/zh/" class="mq-footer-lang-link " data-lang="zh">中文</a>
+      <a href="/de/" class="mq-footer-lang-link is-active" data-lang="de">Deutsch</a>
+      <a href="/es/" class="mq-footer-lang-link " data-lang="es">Español</a>
+      <a href="/fr/" class="mq-footer-lang-link " data-lang="fr">Français</a>
+    </div>
+
+    <!-- 하단 바: 그레이스케일 로고 + 저작권 + 문의 메일 + 정책 링크 -->
     <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mq-footer-gray-brand text-secondary">
         <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
         <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. Alle Rechte vorbehalten.</span>
-        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
+        <span class="text-muted">·</span>
+        <a href="mailto:support@jiny.app" class="mq-footer-mail-inline">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>support@jiny.app</span>
+        </a>
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
         <a href="/de/support.html" class="mq-footer-link" style="font-size: 0.79rem;">Support</a>

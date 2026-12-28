@@ -770,22 +770,190 @@
     margin-top: 0.25rem;
     margin-bottom: 1.15rem;
   }
-  .bd-content > h2 {
-    font-size: 1.32rem;
-    font-weight: 750;
+  .bd-content > h2,
+  .bd-content section.ms-doc-section > h2,
+  .bd-content section.ms-doc-major > h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
     color: #0f172a;
     margin-top: 2.35rem;
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.45rem;
-    border-bottom: 1px solid #eef2f6;
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
     letter-spacing: -0.015em;
   }
-  .bd-content > h3 {
+  .bd-content > h3,
+  .bd-content article.ms-doc-article > h3,
+  .bd-content section.ms-doc-topic > h3 {
     font-size: 1.08rem;
     font-weight: 700;
-    color: #1e293b;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 0.95rem;
+  }
+  .bd-content > h3 {
     margin-top: 1.65rem;
     margin-bottom: 0.6rem;
+  }
+  /* Semantic editorial hierarchy:
+     - <section class="ms-doc-section"> (##): Title -> Wide Visual Image -> Overview Explanation -> nested <article>s
+     - <article class="ms-doc-article"> (###): Title -> Left Thumbnail + generous 2rem gap + Right Lead & Bullets
+       (Mobile <768px: Title -> Thumbnail -> Lead -> Bullets vertically) */
+  .ms-doc-section {
+    padding: 0.6rem 0 1.4rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+  .ms-doc-section > h2 {
+    margin-top: 1.35rem !important;
+  }
+  .ms-doc-section-media {
+    margin: 0.95rem 0 1rem;
+  }
+  .ms-doc-section-media img {
+    width: 100%;
+    aspect-ratio: 16 / 8.5;
+    max-height: 300px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-section-intro {
+    margin-bottom: 1.35rem;
+  }
+  .ms-doc-section-intro p {
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-section-intro p:first-child {
+    font-weight: 500;
+    color: #1e293b;
+  }
+  .ms-doc-section-intro p:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article,
+  .ms-doc-topic {
+    padding: 1.45rem 0 1.55rem;
+    border-top: 1px solid #eef2f6;
+  }
+  .ms-doc-article:last-child {
+    padding-bottom: 0.45rem;
+  }
+  .ms-doc-article-grid,
+  .ms-doc-topic-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .ms-doc-article-media,
+  .ms-doc-topic-media {
+    width: 215px;
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .ms-doc-article-media img,
+  .ms-doc-topic-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-article-body,
+  .ms-doc-topic-body {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .ms-doc-article-lead,
+  .ms-doc-article-body > p:first-child,
+  .ms-doc-topic-lead {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1.65;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+  }
+  .ms-doc-article-body ul,
+  .ms-doc-article-body ol,
+  .ms-doc-topic-body ul,
+  .ms-doc-topic-body ol {
+    margin-bottom: 0;
+    padding-left: 1.2rem;
+  }
+  .ms-doc-article-body li,
+  .ms-doc-topic-body li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-body li:last-child,
+  .ms-doc-topic-body li:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article-body > p:not(.ms-doc-article-lead) {
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide {
+    margin-top: 0.95rem;
+  }
+  .ms-doc-article-wide ul,
+  .ms-doc-article-wide ol {
+    margin-bottom: 0.5rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-article-wide li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-wide p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide > :last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-section-intro ul,
+  .ms-doc-section-intro ol {
+    margin-bottom: 0.65rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-section-intro li {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-section-intro > :last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 767.98px) {
+    .ms-doc-section-media img {
+      aspect-ratio: 16 / 9.5;
+      max-height: 220px;
+    }
+    .ms-doc-article-grid,
+    .ms-doc-topic-grid {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .ms-doc-article-media,
+    .ms-doc-topic-media {
+      width: 100%;
+    }
   }
   .bd-content > p,
   .bd-content > ul li,
@@ -829,16 +997,96 @@
     margin: 2rem 0;
     opacity: 1;
   }
-  .bd-content pre {
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
+  .bd-content div.highlighter-rouge {
+    margin: 1.15rem 0;
   }
+  .bd-content div.highlight,
+  .bd-content .highlight {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0;
+    border-radius: 0;
+  }
+  .bd-content pre,
+  .bd-content .highlight pre {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    padding: 1.05rem 1.25rem !important;
+    margin: 0 !important;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.68;
+  }
+  .bd-content pre code,
+  .bd-content .highlight pre code {
+    background: transparent !important;
+    color: #f1f5f9 !important;
+    padding: 0 !important;
+    font-size: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  /* High-contrast Dark Studio Rouge Syntax Palette (WCAG AAA on #0f172a) */
+  .bd-content .highlight .p,
+  .bd-content .highlight .pi { color: #38bdf8 !important; font-weight: 600; }
+  .bd-content .highlight .gh,
+  .bd-content .highlight .gu { color: #93c5fd !important; font-weight: 700; }
+  .bd-content .highlight .gs { color: #ffffff !important; font-weight: 700; }
+  .bd-content .highlight .ge,
+  .bd-content .highlight .ges { color: #e2e8f0 !important; font-style: italic; }
+  .bd-content .highlight .gt { color: #a5b4fc !important; }
+  .bd-content .highlight .sb,
+  .bd-content .highlight .s,
+  .bd-content .highlight .s1,
+  .bd-content .highlight .s2,
+  .bd-content .highlight .sc,
+  .bd-content .highlight .sh,
+  .bd-content .highlight .si,
+  .bd-content .highlight .sr,
+  .bd-content .highlight .ss,
+  .bd-content .highlight .sx { color: #86efac !important; }
+  .bd-content .highlight .nv,
+  .bd-content .highlight .na,
+  .bd-content .highlight .nl { color: #fcd34d !important; }
+  .bd-content .highlight .se { color: #f9a8d4 !important; font-weight: 600; }
+  .bd-content .highlight .nt,
+  .bd-content .highlight .k,
+  .bd-content .highlight .kc,
+  .bd-content .highlight .kd,
+  .bd-content .highlight .kn,
+  .bd-content .highlight .kp,
+  .bd-content .highlight .kr,
+  .bd-content .highlight .kt,
+  .bd-content .highlight .o { color: #c4b5fd !important; }
+  .bd-content .highlight .m,
+  .bd-content .highlight .mi,
+  .bd-content .highlight .mf,
+  .bd-content .highlight .mh,
+  .bd-content .highlight .mo,
+  .bd-content .highlight .nb,
+  .bd-content .highlight .nc,
+  .bd-content .highlight .nf,
+  .bd-content .highlight .nn,
+  .bd-content .highlight .no { color: #7dd3fc !important; }
+  .bd-content .highlight .c,
+  .bd-content .highlight .c1,
+  .bd-content .highlight .cm,
+  .bd-content .highlight .cp,
+  .bd-content .highlight .cs,
+  .bd-content .highlight .go,
+  .bd-content .highlight .gp { color: #94a3b8 !important; }
+  .bd-content .highlight .gd,
+  .bd-content .highlight .err,
+  .bd-content .highlight .gr { color: #fca5a5 !important; }
+  .bd-content .highlight .gi { color: #86efac !important; }
   .bd-content code:not(pre code) {
     background: #f1f5f9;
-    color: #1e293b;
-    padding: 0.12rem 0.38rem;
+    color: #0f172a;
+    padding: 0.14rem 0.42rem;
     border-radius: 5px;
     font-size: 0.86em;
+    border: 1px solid #e2e8f0;
   }
 </style>
 
@@ -1491,97 +1739,263 @@
   
 </figure>
 
-<h2 id="1-multi-document-tab-bar-t----drag-reorder--ctrl">1. Multi-Document Tab Bar (<code class="language-plaintext highlighter-rouge">⌘T</code> · <code class="language-plaintext highlighter-rouge">+</code> · Drag Reorder · <code class="language-plaintext highlighter-rouge">⌘/Ctrl+←/→</code>)</h2>
+<section class="ms-doc-section">
+  <h2 id="multi-document-tab-bar-t----drag-reorder--ctrl">1. Multi-Document Tab Bar (<code class="language-plaintext highlighter-rouge">⌘T</code> · <code class="language-plaintext highlighter-rouge">+</code> · Drag Reorder · <code class="language-plaintext highlighter-rouge">⌘/Ctrl+←/→</code>)</h2>
 
-<figure class="my-4">
-  <img src="/assets/img/features/strength_01_local_tabs.jpg" alt="Keep multiple .md notes open side by side, reorder tabs via drag-and-drop, and switch effortlessly with ⌘/Ctrl+←/→ or ⌘P Quick Open." loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
-  
-  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
-    Keep multiple .md notes open side by side, reorder tabs via drag-and-drop, and switch effortlessly with ⌘/Ctrl+←/→ or ⌘P Quick Open.
-  </figcaption>
-  
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/man_tab_reorder.jpg" alt="Drag tabs to reorder freely, click + on the right to open a fresh unlocked draft even from Read-Only mode, and switch tabs instantly with ⌘/Ctrl+←/→ or a two-finger swipe." loading="lazy" />
 </figure>
 
-<h3 id="reference--edit-multiple-notes-in-parallel">Reference &amp; Edit Multiple Notes in Parallel</h3>
-<ul>
-  <li>Keep reference specs in your left tabs while authoring a lecture deck or technical guide on the right, switching instantly by click, shortcut, or swipe.</li>
-  <li><strong>Independent Per-Tab State</strong>: Every tab preserves its own <strong>Undo history, scroll offset, cursor position, and <code class="language-plaintext highlighter-rouge">.mkink</code> annotation layer</strong>—returning to any tab puts you right back on the exact line you left.</li>
-</ul>
+  <div class="ms-doc-section-intro">
 
-<h3 id="reading-mode--instant-writable-tab--always-visible-tab-bar-v104">Reading-Mode <code class="language-plaintext highlighter-rouge">+</code> Instant Writable Tab &amp; Always-Visible Tab Bar (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</h3>
-<ul>
-  <li><strong>Start a New Note Even While Read-Only Locked</strong>: Clicking or tapping the <strong><code class="language-plaintext highlighter-rouge">+</code></strong> button at the right end of the top tab bar opens a fresh <strong>unlocked blank draft tab</strong> with editor focus ready for immediate typing—even if the previous document was locked in Read-Only mode.</li>
-  <li><strong>Always-Visible iPhone &amp; iPad Tab Bar</strong>: The top tab bar and its <code class="language-plaintext highlighter-rouge">+</code> button remain visible on iPhone and iPad even with just one open document or an empty state, so you can start a note without opening the sidebar.</li>
-  <li><strong>Unsaved Draft Protection</strong>: Opening a new tab never discards unsaved edits in existing tabs, and closing a tab (<code class="language-plaintext highlighter-rouge">⌘W</code> / <code class="language-plaintext highlighter-rouge">Ctrl+W</code>) always prompts before discarding unsaved changes.</li>
-</ul>
+    <p>Drag tabs to reorder freely, click + on the right to open a fresh unlocked draft even from Read-Only mode, and switch tabs instantly with ⌘/Ctrl+←/→ or a two-finger swipe.</p>
 
-<h3 id="drag-and-drop-tab-reordering--context-menu-v104">Drag-and-Drop Tab Reordering &amp; Context Menu (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</h3>
-<ul>
-  <li><strong>iPad &amp; iPhone</strong>: Long-press any tab in the top tab bar and drag left or right to reorder open documents live.</li>
-  <li><strong>Windows (WinUI 3)</strong>: Drag and drop tabs across the tab strip (including the trailing drop zone), or <strong>right-click</strong> any tab for <strong>Move Left</strong>, <strong>Move Right</strong>, and <strong>Close Other Tabs</strong>. The tab strip auto-scrolls smoothly to keep the active tab visible.</li>
-  <li><strong>Android</strong>: Long-press and drag tabs or use the tab menu to rearrange open documents.</li>
-</ul>
+  </div>
 
-<h3 id="core-tab-shortcuts-keyboard-scrolling--mobile-gestures-v104">Core Tab Shortcuts, Keyboard Scrolling &amp; Mobile Gestures (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</h3>
-<ul>
-  <li><strong>Open New Blank Tab</strong>: Top tab bar <strong><code class="language-plaintext highlighter-rouge">+</code></strong> button · <code class="language-plaintext highlighter-rouge">⌘T</code> (macOS · iPad keyboard) · <code class="language-plaintext highlighter-rouge">Ctrl+T</code> (Windows)</li>
-  <li><strong>Close Active Tab</strong>: <code class="language-plaintext highlighter-rouge">⌘W</code> (macOS · iPad) / <code class="language-plaintext highlighter-rouge">Ctrl+W</code> (Windows)</li>
-  <li><strong>Instant Previous / Next Tab Switching (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</strong>:
-    <ul>
-      <li><strong>macOS / iPad External Keyboard</strong>: <strong><code class="language-plaintext highlighter-rouge">⌘ + ←</code></strong> (previous tab) / <strong><code class="language-plaintext highlighter-rouge">⌘ + →</code></strong> (next tab)</li>
-      <li><strong>Windows / Android Keyboard &amp; DeX</strong>: <strong><code class="language-plaintext highlighter-rouge">Ctrl + ←</code></strong> (previous tab) / <strong><code class="language-plaintext highlighter-rouge">Ctrl + →</code></strong> (next tab)</li>
-      <li><strong>iPhone · iPad · Android Touch</strong>: <strong>Two-finger horizontal swipe</strong> (swipe left → next tab, swipe right → previous tab) in both Preview and Code modes—tuned so it never conflicts with pinch-to-zoom, vertical scrolling, or extended-margin horizontal scrolling.</li>
-    </ul>
-  </li>
-  <li><strong>Hardware Keyboard Document Scrolling (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</strong>:
-    <ul>
-      <li><strong>Read-Only &amp; Annotation Modes</strong>: Use <code class="language-plaintext highlighter-rouge">↑</code> / <code class="language-plaintext highlighter-rouge">↓</code> / <code class="language-plaintext highlighter-rouge">←</code> / <code class="language-plaintext highlighter-rouge">→</code>, <code class="language-plaintext highlighter-rouge">PageUp</code> / <code class="language-plaintext highlighter-rouge">PageDown</code>, <code class="language-plaintext highlighter-rouge">Home</code> / <code class="language-plaintext highlighter-rouge">End</code>, and <code class="language-plaintext highlighter-rouge">Space</code> / <code class="language-plaintext highlighter-rouge">Shift+Space</code> across both Preview and Code views <em>(macOS Annotation preserves <code class="language-plaintext highlighter-rouge">Space+Drag</code> panning)</em>.</li>
-      <li><strong>While Editing (Preview · Code · Split)</strong>: Use <strong><code class="language-plaintext highlighter-rouge">Ctrl + ↑</code> / <code class="language-plaintext highlighter-rouge">↓</code></strong> (Windows · Android) or <strong><code class="language-plaintext highlighter-rouge">⌘ + ↑</code> / <code class="language-plaintext highlighter-rouge">↓</code></strong> / <strong><code class="language-plaintext highlighter-rouge">⌥⌘ + ↑</code> / <code class="language-plaintext highlighter-rouge">↓</code></strong> (macOS · iPad external keyboard) to scroll smoothly without moving your typing cursor.</li>
-    </ul>
-  </li>
-  <li><strong>Smart Explorer Tab Focus</strong>: Clicking an already-open <code class="language-plaintext highlighter-rouge">.md</code> file in the explorer jumps directly to its existing tab instead of opening a duplicate.</li>
-</ul>
+  <article class="ms-doc-article">
+    <h3 id="reference--edit-multiple-notes-in-parallel">Reference &amp; Edit Multiple Notes in Parallel</h3>
 
-<hr />
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/strength_01_local_tabs.jpg" alt="Each tab preserves its own Undo stack, scroll position, cursor, and .mkink ink layer independently." loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<h2 id="2-recent-file-history-4--top-pinning">2. Recent File History (<code class="language-plaintext highlighter-rouge">⌃⌘4</code>) &amp; Top Pinning</h2>
+        <p>Each tab preserves its own Undo stack, scroll position, cursor, and .mkink ink layer independently.</p>
 
-<p>Never waste time wondering which workspace folder held the note you edited last night.</p>
+        <ul>
+          <li>Keep reference specs in your left tabs while authoring a lecture deck or technical guide on the right, switching instantly by click, shortcut, or swipe.</li>
+          <li><strong>Independent Per-Tab State</strong>: Every tab preserves its own <strong>Undo history, scroll offset, cursor position, and <code class="language-plaintext highlighter-rouge">.mkink</code> annotation layer</strong>—returning to any tab puts you right back on the exact line you left.</li>
+        </ul>
 
-<h3 id="chronological-vs-workspace-grouped-views">Chronological vs. Workspace-Grouped Views</h3>
-<ul>
-  <li>Click the clock icon (<code class="language-plaintext highlighter-rouge">⌃⌘4</code>) on the left mini rail to view recently opened documents in reverse-chronological order.</li>
-  <li>Toggle the header switch to group recent files either <strong>chronologically</strong> or <strong>by workspace folder</strong>.</li>
-</ul>
+      </div>
+</div>
+  </article>
 
-<h3 id="pin-frequently-used-notes-to-the-top">Pin Frequently Used Notes to the Top</h3>
-<ul>
-  <li>Click the <strong>Pin</strong> icon beside daily dashboards (<code class="language-plaintext highlighter-rouge">TODO.md</code>), active course outlines, or project index files to lock them permanently to the top of Recent History.</li>
-  <li>History automatically tracks renamed or moved files so pinned links stay valid.</li>
-</ul>
+  <article class="ms-doc-article">
+    <h3 id="reading-mode--instant-writable-tab--always-visible-tab-bar-v104">Reading-Mode <code class="language-plaintext highlighter-rouge">+</code> Instant Writable Tab &amp; Always-Visible Tab Bar (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</h3>
 
-<hr />
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_tab_plus_unlock.jpg" alt="Even from Read-Only lock mode, one click on + opens a fresh unlocked draft tab ready for typing." loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<h2 id="3-ultra-fast-fuzzy-quick-open-p">3. Ultra-Fast Fuzzy Quick Open (<code class="language-plaintext highlighter-rouge">⌘P</code>)</h2>
+        <p>Even from Read-Only lock mode, one click on + opens a fresh unlocked draft tab ready for typing.</p>
 
-<p>Borrowed from pro IDEs, Quick Open lets you open any file across all registered workspaces in 0.1 seconds without leaving the keyboard.</p>
+        <ul>
+          <li><strong>Start a New Note Even While Read-Only Locked</strong>: Clicking or tapping the <strong><code class="language-plaintext highlighter-rouge">+</code></strong> button at the right end of the top tab bar opens a fresh <strong>unlocked blank draft tab</strong> with editor focus ready for immediate typing—even if the previous document was locked in Read-Only mode.</li>
+          <li><strong>Always-Visible iPhone &amp; iPad Tab Bar</strong>: The top tab bar and its <code class="language-plaintext highlighter-rouge">+</code> button remain visible on iPhone and iPad even with just one open document or an empty state, so you can start a note without opening the sidebar.</li>
+          <li><strong>Unsaved Draft Protection</strong>: Opening a new tab never discards unsaved edits in existing tabs, and closing a tab (<code class="language-plaintext highlighter-rouge">⌘W</code> / <code class="language-plaintext highlighter-rouge">Ctrl+W</code>) always prompts before discarding unsaved changes.</li>
+        </ul>
 
-<h3 id="fuzzy-substring-matching">Fuzzy Substring Matching</h3>
-<ul>
-  <li>Press <code class="language-plaintext highlighter-rouge">⌘P</code> and type any scattered fragments of a filename—for example, typing <code class="language-plaintext highlighter-rouge">04 slide</code> or <code class="language-plaintext highlighter-rouge">mp4 studio</code> matches <code class="language-plaintext highlighter-rouge">04-slides-mp4.md</code> immediately and ranks the best match at the top.</li>
-  <li>Use <code class="language-plaintext highlighter-rouge">↑</code> / <code class="language-plaintext highlighter-rouge">↓</code> and press <code class="language-plaintext highlighter-rouge">Enter</code> to open the document in a tab.</li>
-</ul>
+      </div>
+</div>
+  </article>
 
-<h3 id="-heading-jump---command-palette-switching"><code class="language-plaintext highlighter-rouge">#</code> Heading Jump &amp; <code class="language-plaintext highlighter-rouge">&gt;</code> Command Palette Switching</h3>
-<p>Prefix your <code class="language-plaintext highlighter-rouge">⌘P</code> query with a single character to switch modes on the fly:</p>
-<ul>
-  <li><strong><code class="language-plaintext highlighter-rouge">#</code> (Jump to Heading in Current Document)</strong>: Type <code class="language-plaintext highlighter-rouge">#</code> followed by any heading keyword to scroll directly to that <code class="language-plaintext highlighter-rouge">H1</code>–<code class="language-plaintext highlighter-rouge">H6</code> section.</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">&gt;</code> (Switch to Command Palette)</strong>: Type <code class="language-plaintext highlighter-rouge">&gt;</code> to enter <strong>Command Palette (<code class="language-plaintext highlighter-rouge">⇧⌘K</code>)</strong> mode and trigger themes, 16:9 slide presentation, Mermaid insertion, exports, or any other command.</li>
-</ul>
+  <article class="ms-doc-article">
+    <h3 id="drag-and-drop-tab-reordering--context-menu-v104">Drag-and-Drop Tab Reordering &amp; Context Menu (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</h3>
 
-<blockquote>
-  <p><strong>Pro Habit</strong>: Reach for <strong><code class="language-plaintext highlighter-rouge">⌘P</code></strong> before expanding folder trees. After three days, navigating large Markdown libraries feels twice as fast.</p>
-</blockquote>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_tab_context_menu.jpg" alt="Drag tabs to reorder freely or right-click to Move Left, Move Right, or Close Other Tabs." loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>Drag tabs to reorder freely or right-click to Move Left, Move Right, or Close Other Tabs.</p>
+
+        <ul>
+          <li><strong>iPad &amp; iPhone</strong>: Long-press any tab in the top tab bar and drag left or right to reorder open documents live.</li>
+          <li><strong>Windows (WinUI 3)</strong>: Drag and drop tabs across the tab strip (including the trailing drop zone), or <strong>right-click</strong> any tab for <strong>Move Left</strong>, <strong>Move Right</strong>, and <strong>Close Other Tabs</strong>. The tab strip auto-scrolls smoothly to keep the active tab visible.</li>
+          <li><strong>Android</strong>: Long-press and drag tabs or use the tab menu to rearrange open documents.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="open-close--switch-tabs-with-shortcuts-v104">Open, Close &amp; Switch Tabs with Shortcuts (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_tab_shortcuts.jpg" alt="Create, close, and hop across open tabs instantaneously without lifting your hands from the keyboard." loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>Create, close, and hop across open tabs instantaneously without lifting your hands from the keyboard.</p>
+
+        <ul>
+          <li><strong>Open New Blank Tab</strong>: Top <strong><code class="language-plaintext highlighter-rouge">+</code></strong> button · <code class="language-plaintext highlighter-rouge">⌘T</code> (macOS · iPad keyboard) · <code class="language-plaintext highlighter-rouge">Ctrl+T</code> (Windows)</li>
+          <li><strong>Close Active Tab</strong>: <code class="language-plaintext highlighter-rouge">⌘W</code> (macOS · iPad) / <code class="language-plaintext highlighter-rouge">Ctrl+W</code> (Windows)</li>
+          <li><strong>Previous / Next Tab</strong>: <strong><code class="language-plaintext highlighter-rouge">⌘ + ← / →</code></strong> on macOS &amp; iPad keyboards, <strong><code class="language-plaintext highlighter-rouge">Ctrl + ← / →</code></strong> on Windows, Android keyboards &amp; DeX</li>
+          <li><strong>Smart Explorer Focus</strong>: Clicking an already-open <code class="language-plaintext highlighter-rouge">.md</code> file jumps to its existing tab instead of opening a duplicate.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="two-finger-mobile-swipe-tab-switching-v104">Two-Finger Mobile Swipe Tab Switching (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_two_finger_swipe.jpg" alt="Glide effortlessly between open documents on iPhone, iPad, and Android with a two-finger horizontal swipe." loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>Glide effortlessly between open documents on iPhone, iPad, and Android with a two-finger horizontal swipe.</p>
+
+        <ul>
+          <li><strong>Natural Swipe Direction</strong>: Swipe left with two fingers for the <strong>next tab</strong>, or swipe right for the <strong>previous tab</strong>.</li>
+          <li><strong>Zero Gesture Conflicts</strong>: Works in both Preview and Code modes without interfering with pinch-to-zoom, vertical scrolling, or extended-margin panning.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="hardware-keyboard-document-scrolling-v104">Hardware Keyboard Document Scrolling (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_kbd_scroll.jpg" alt="Scroll long documents smoothly via keyboard in read-only, annotation, and active editing modes alike." loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>Scroll long documents smoothly via keyboard in read-only, annotation, and active editing modes alike.</p>
+
+        <ul>
+          <li><strong>Read-Only &amp; Annotation Modes</strong>: Use <code class="language-plaintext highlighter-rouge">↑</code>/<code class="language-plaintext highlighter-rouge">↓</code>/<code class="language-plaintext highlighter-rouge">←</code>/<code class="language-plaintext highlighter-rouge">→</code>, <code class="language-plaintext highlighter-rouge">PageUp</code>/<code class="language-plaintext highlighter-rouge">PageDown</code>, <code class="language-plaintext highlighter-rouge">Home</code>/<code class="language-plaintext highlighter-rouge">End</code>, and <code class="language-plaintext highlighter-rouge">Space</code>/<code class="language-plaintext highlighter-rouge">Shift+Space</code> across Preview and Code views <em>(macOS Annotation preserves <code class="language-plaintext highlighter-rouge">Space+Drag</code> panning)</em>.</li>
+          <li><strong>While Editing (Preview · Code · Split)</strong>: Press <strong><code class="language-plaintext highlighter-rouge">Ctrl + ↑ / ↓</code></strong> (Windows · Android) or <strong><code class="language-plaintext highlighter-rouge">⌘ + ↑ / ↓</code></strong> · <strong><code class="language-plaintext highlighter-rouge">⌥⌘ + ↑ / ↓</code></strong> (macOS · iPad keyboard) to scroll without moving your typing cursor.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="recent-file-history-4--top-pinning">2. Recent File History (<code class="language-plaintext highlighter-rouge">⌃⌘4</code>) &amp; Top Pinning</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/man_recent_pin.jpg" alt="Switch between chronological timeline and folder-grouped views in Recent Files (⌃⌘4), and pin everyday documents permanently to the top." loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>Switch between chronological timeline and folder-grouped views in Recent Files (⌃⌘4), and pin everyday documents permanently to the top.</p>
+
+    <p>Never waste time wondering which workspace folder held the note you edited last night.</p>
+
+  </div>
+
+  <article class="ms-doc-article">
+    <h3 id="chronological-vs-workspace-grouped-views">Chronological vs. Workspace-Grouped Views</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_recent_view_toggle.jpg" alt="Toggle effortlessly between a chronological clock timeline and folder-grouped document stacks." loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>Toggle effortlessly between a chronological clock timeline and folder-grouped document stacks.</p>
+
+        <ul>
+          <li>Click the clock icon (<code class="language-plaintext highlighter-rouge">⌃⌘4</code>) on the left mini rail to view recently opened documents in reverse-chronological order.</li>
+          <li>Toggle the header switch to group recent files either <strong>chronologically</strong> or <strong>by workspace folder</strong>.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="pin-frequently-used-notes-to-the-top">Pin Frequently Used Notes to the Top</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_recent_pin.jpg" alt="Click the pin icon beside everyday notes to keep them locked permanently at the top of Recents." loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>Click the pin icon beside everyday notes to keep them locked permanently at the top of Recents.</p>
+
+        <ul>
+          <li>Click the <strong>Pin</strong> icon beside daily dashboards (<code class="language-plaintext highlighter-rouge">TODO.md</code>), active course outlines, or project index files to lock them permanently to the top of Recent History.</li>
+          <li>History automatically tracks renamed or moved files so pinned links stay valid.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="ultra-fast-fuzzy-quick-open-p">3. Ultra-Fast Fuzzy Quick Open (<code class="language-plaintext highlighter-rouge">⌘P</code>)</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/man_quickopen_modes.jpg" alt="Use a single ⌘P Quick Open spotlight for 3 instant modes: fuzzy file search, # heading jump inside long documents, and &gt; Command Palette actions." loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>Use a single ⌘P Quick Open spotlight for 3 instant modes: fuzzy file search, # heading jump inside long documents, and &gt; Command Palette actions.</p>
+
+    <p>Borrowed from pro IDEs, Quick Open lets you open any file across all registered workspaces in 0.1 seconds without leaving the keyboard.</p>
+
+  </div>
+
+  <article class="ms-doc-article">
+    <h3 id="fuzzy-substring-matching">Fuzzy Substring Matching</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_quickopen_modes.jpg" alt="Press ⌘P and type a few scattered characters to fuzzy-match any file across all workspaces." loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>Press ⌘P and type a few scattered characters to fuzzy-match any file across all workspaces.</p>
+
+        <ul>
+          <li>Press <code class="language-plaintext highlighter-rouge">⌘P</code> and type any scattered fragments of a filename—for example, typing <code class="language-plaintext highlighter-rouge">04 slide</code> or <code class="language-plaintext highlighter-rouge">mp4 studio</code> matches <code class="language-plaintext highlighter-rouge">04-slides-mp4.md</code> immediately and ranks the best match at the top.</li>
+          <li>Use <code class="language-plaintext highlighter-rouge">↑</code> / <code class="language-plaintext highlighter-rouge">↓</code> and press <code class="language-plaintext highlighter-rouge">Enter</code> to open the document in a tab.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="heading-jump---command-palette-switching"><code class="language-plaintext highlighter-rouge">#</code> Heading Jump &amp; <code class="language-plaintext highlighter-rouge">&gt;</code> Command Palette Switching</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/manual_shortcuts_hero.jpg" alt="Prefix # inside ⌘P to jump to any H1–H6 heading, or &gt; to switch straight to Command Palette." loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>Prefix # inside ⌘P to jump to any H1–H6 heading, or &gt; to switch straight to Command Palette.</p>
+
+        <p>Prefix your <code class="language-plaintext highlighter-rouge">⌘P</code> query with a single character to switch modes on the fly:</p>
+        <ul>
+          <li><strong><code class="language-plaintext highlighter-rouge">#</code> (Jump to Heading in Current Document)</strong>: Type <code class="language-plaintext highlighter-rouge">#</code> followed by any heading keyword to scroll directly to that <code class="language-plaintext highlighter-rouge">H1</code>–<code class="language-plaintext highlighter-rouge">H6</code> section.</li>
+          <li><strong><code class="language-plaintext highlighter-rouge">&gt;</code> (Switch to Command Palette)</strong>: Type <code class="language-plaintext highlighter-rouge">&gt;</code> to enter <strong>Command Palette (<code class="language-plaintext highlighter-rouge">⇧⌘K</code>)</strong> mode and trigger themes, 16:9 slide presentation, Mermaid insertion, exports, or any other command.</li>
+        </ul>
+
+        <blockquote>
+          <p><strong>Pro Habit</strong>: Reach for <strong><code class="language-plaintext highlighter-rouge">⌘P</code></strong> before expanding folder trees. After three days, navigating large Markdown libraries feels twice as fast.</p>
+        </blockquote>
+
+      </div>
+</div>
+  </article>
+
+</section>
 
 <hr />
 
@@ -1694,23 +2108,54 @@
     background: #4ade80;
     display: inline-block;
   }
-  .mq-footer-mail {
+  .mq-footer-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .mq-footer-mail-inline {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 5px;
+    color: #475569;
     font-weight: 600;
-    color: #334155;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 999px;
-    padding: 4px 12px;
     text-decoration: none;
-    transition: border-color 0.14s ease, color 0.14s ease;
+    transition: color 0.14s ease;
   }
-  .mq-footer-mail:hover {
-    border-color: #2563eb;
+  .mq-footer-mail-inline:hover {
     color: #2563eb;
+  }
+  .mq-footer-langs {
+    border-top: 1px solid #eef2f6;
+    padding: 0.85rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.79rem;
+  }
+  .mq-footer-lang-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.79rem;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.14s ease, background 0.14s ease;
+  }
+  .mq-footer-lang-link:hover {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.06);
+  }
+  .mq-footer-lang-link.is-active {
+    color: #0f172a;
+    font-weight: 700;
+    background: #e2e8f0;
   }
   .mq-footer-bottom {
     border-top: 1px solid #e2e8f0;
@@ -1732,9 +2177,9 @@
 
 <footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 pb-4 align-items-start">
-      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
-      <div class="col-lg-4">
+    <div class="row g-4 pb-4 align-items-start justify-content-between">
+      <!-- 좌측: 브랜드 소개 + 공식 스토어 버튼 + 5대 플랫폼 목록 -->
+      <div class="col-lg-5">
         <div class="d-flex align-items-center gap-2 mb-2">
           <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
@@ -1775,113 +2220,106 @@
           </a>
         </div>
 
-        <a href="mailto:support@jiny.app" class="mq-footer-mail">
-          <i class="bi bi-envelope"></i>
-          <span>support@jiny.app</span>
-        </a>
+        <!-- 5대 플랫폼 목록 (스토어 버튼 하단) -->
+        <div class="mq-footer-platforms">
+          <span>macOS</span><span>·</span><span>Windows</span><span>·</span><span>iPad</span><span>·</span><span>iPhone</span><span>·</span><span>Android</span>
+        </div>
       </div>
 
-      <!-- 2열: 제품 -->
-      <div class="col-6 col-md-4 col-lg-2">
-        <div class="mq-footer-heading">Product</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/feature.html" class="mq-footer-link">Features</a>
-          </li>
-          
-          <li>
-            <a href="/pricing.html" class="mq-footer-link">Pricing & Plans</a>
-          </li>
-          
-          <li>
-            <a href="/download.html" class="mq-footer-link">Download Center</a>
-          </li>
-          
-          <li>
-            <a href="/start/getting-started/01-install.html" class="mq-footer-link">Install & Setup</a>
-          </li>
-          
-          <li>
-            <a href="/changelog.html" class="mq-footer-link">Changelog (v1.1.1)</a>
-          </li>
-          
-        </ul>
-      </div>
+      <!-- 우측: 제품 & 매뉴얼 2열 배치 -->
+      <div class="col-lg-6 ms-lg-auto">
+        <div class="row g-4 justify-content-lg-end">
+          <div class="col-6 col-sm-5 col-lg-5">
+            <div class="mq-footer-heading">Product</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/feature.html" class="mq-footer-link">Features</a>
+              </li>
+              
+              <li>
+                <a href="/pricing.html" class="mq-footer-link">Pricing & Plans</a>
+              </li>
+              
+              <li>
+                <a href="/download.html" class="mq-footer-link">Download Center</a>
+              </li>
+              
+              <li>
+                <a href="/start/getting-started/01-install.html" class="mq-footer-link">Install & Setup</a>
+              </li>
+              
+              <li>
+                <a href="/changelog.html" class="mq-footer-link">Changelog (v1.1.1)</a>
+              </li>
+              
+            </ul>
+          </div>
 
-      <!-- 3열: 매뉴얼 -->
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">Documentation</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/start/"
-               
-               class="mq-footer-link">User Manual</a>
-          </li>
-          
-          <li>
-            <a href="/syntax/"
-               
-               class="mq-footer-link">Standard & Extended Syntax</a>
-          </li>
-          
-          <li>
-            <a href="/syntax/extended/07-charts-collapse.html"
-               
-               class="mq-footer-link">8-Type Charts & Collapse</a>
-          </li>
-          
-          <li>
-            <a href="/start/export/01-export-formats.html"
-               
-               class="mq-footer-link">7 Export Formats (PPTX·DOCX)</a>
-          </li>
-          
-          <li>
-            <a href="/start/workspace/01-workspace-explorer.html"
-               
-               class="mq-footer-link">Workspaces & Explorer</a>
-          </li>
-          
-        </ul>
-      </div>
-
-      <!-- 4열: 특화 기능 · 지원 -->
-      <div class="col-12 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">Tools & Support</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/annotation/" class="mq-footer-link">Ink, Slides & MP4 Studio</a>
-          </li>
-          
-          <li>
-            <a href="/git/" class="mq-footer-link">Built-in Visual Git</a>
-          </li>
-          
-          <li>
-            <a href="/ai/" class="mq-footer-link">BYOK AI Studio</a>
-          </li>
-          
-          <li>
-            <a href="/support.html" class="mq-footer-link">Support & FAQ</a>
-          </li>
-          
-          <li>
-            <a href="/privacy.html" class="mq-footer-link">Terms & Privacy</a>
-          </li>
-          
-        </ul>
+          <div class="col-6 col-sm-6 col-lg-5">
+            <div class="mq-footer-heading">Documentation</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/start/"
+                   
+                   class="mq-footer-link">User Manual</a>
+              </li>
+              
+              <li>
+                <a href="/syntax/"
+                   
+                   class="mq-footer-link">Standard & Extended Syntax</a>
+              </li>
+              
+              <li>
+                <a href="/syntax/extended/07-charts-collapse.html"
+                   
+                   class="mq-footer-link">8-Type Charts & Collapse</a>
+              </li>
+              
+              <li>
+                <a href="/start/export/01-export-formats.html"
+                   
+                   class="mq-footer-link">7 Export Formats (PPTX·DOCX)</a>
+              </li>
+              
+              <li>
+                <a href="/start/workspace/01-workspace-explorer.html"
+                   
+                   class="mq-footer-link">Workspaces & Explorer</a>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <!-- 하단 언어 선택 바 (7개 국어 · 중앙 배치) -->
+    <div class="mq-footer-langs" aria-label="Language selection">
+      <a href="/" class="mq-footer-lang-link is-active" data-lang="en">English</a>
+      <a href="/ko/" class="mq-footer-lang-link " data-lang="ko">한국어</a>
+      <a href="/jp/" class="mq-footer-lang-link " data-lang="jp">日本語</a>
+      <a href="/zh/" class="mq-footer-lang-link " data-lang="zh">中文</a>
+      <a href="/de/" class="mq-footer-lang-link " data-lang="de">Deutsch</a>
+      <a href="/es/" class="mq-footer-lang-link " data-lang="es">Español</a>
+      <a href="/fr/" class="mq-footer-lang-link " data-lang="fr">Français</a>
+    </div>
+
+    <!-- 하단 바: 그레이스케일 로고 + 저작권 + 문의 메일 + 정책 링크 -->
     <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mq-footer-gray-brand text-secondary">
         <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
         <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. All Rights Reserved.</span>
-        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
+        <span class="text-muted">·</span>
+        <a href="mailto:support@jiny.app" class="mq-footer-mail-inline">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>support@jiny.app</span>
+        </a>
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
         <a href="/support.html" class="mq-footer-link" style="font-size: 0.79rem;">Support</a>

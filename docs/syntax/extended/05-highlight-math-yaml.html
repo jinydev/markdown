@@ -770,22 +770,190 @@
     margin-top: 0.25rem;
     margin-bottom: 1.15rem;
   }
-  .bd-content > h2 {
-    font-size: 1.32rem;
-    font-weight: 750;
+  .bd-content > h2,
+  .bd-content section.ms-doc-section > h2,
+  .bd-content section.ms-doc-major > h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
     color: #0f172a;
     margin-top: 2.35rem;
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.45rem;
-    border-bottom: 1px solid #eef2f6;
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
     letter-spacing: -0.015em;
   }
-  .bd-content > h3 {
+  .bd-content > h3,
+  .bd-content article.ms-doc-article > h3,
+  .bd-content section.ms-doc-topic > h3 {
     font-size: 1.08rem;
     font-weight: 700;
-    color: #1e293b;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 0.95rem;
+  }
+  .bd-content > h3 {
     margin-top: 1.65rem;
     margin-bottom: 0.6rem;
+  }
+  /* Semantic editorial hierarchy:
+     - <section class="ms-doc-section"> (##): Title -> Wide Visual Image -> Overview Explanation -> nested <article>s
+     - <article class="ms-doc-article"> (###): Title -> Left Thumbnail + generous 2rem gap + Right Lead & Bullets
+       (Mobile <768px: Title -> Thumbnail -> Lead -> Bullets vertically) */
+  .ms-doc-section {
+    padding: 0.6rem 0 1.4rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+  .ms-doc-section > h2 {
+    margin-top: 1.35rem !important;
+  }
+  .ms-doc-section-media {
+    margin: 0.95rem 0 1rem;
+  }
+  .ms-doc-section-media img {
+    width: 100%;
+    aspect-ratio: 16 / 8.5;
+    max-height: 300px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-section-intro {
+    margin-bottom: 1.35rem;
+  }
+  .ms-doc-section-intro p {
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-section-intro p:first-child {
+    font-weight: 500;
+    color: #1e293b;
+  }
+  .ms-doc-section-intro p:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article,
+  .ms-doc-topic {
+    padding: 1.45rem 0 1.55rem;
+    border-top: 1px solid #eef2f6;
+  }
+  .ms-doc-article:last-child {
+    padding-bottom: 0.45rem;
+  }
+  .ms-doc-article-grid,
+  .ms-doc-topic-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .ms-doc-article-media,
+  .ms-doc-topic-media {
+    width: 215px;
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .ms-doc-article-media img,
+  .ms-doc-topic-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-article-body,
+  .ms-doc-topic-body {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .ms-doc-article-lead,
+  .ms-doc-article-body > p:first-child,
+  .ms-doc-topic-lead {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1.65;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+  }
+  .ms-doc-article-body ul,
+  .ms-doc-article-body ol,
+  .ms-doc-topic-body ul,
+  .ms-doc-topic-body ol {
+    margin-bottom: 0;
+    padding-left: 1.2rem;
+  }
+  .ms-doc-article-body li,
+  .ms-doc-topic-body li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-body li:last-child,
+  .ms-doc-topic-body li:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article-body > p:not(.ms-doc-article-lead) {
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide {
+    margin-top: 0.95rem;
+  }
+  .ms-doc-article-wide ul,
+  .ms-doc-article-wide ol {
+    margin-bottom: 0.5rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-article-wide li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-wide p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide > :last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-section-intro ul,
+  .ms-doc-section-intro ol {
+    margin-bottom: 0.65rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-section-intro li {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-section-intro > :last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 767.98px) {
+    .ms-doc-section-media img {
+      aspect-ratio: 16 / 9.5;
+      max-height: 220px;
+    }
+    .ms-doc-article-grid,
+    .ms-doc-topic-grid {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .ms-doc-article-media,
+    .ms-doc-topic-media {
+      width: 100%;
+    }
   }
   .bd-content > p,
   .bd-content > ul li,
@@ -829,16 +997,96 @@
     margin: 2rem 0;
     opacity: 1;
   }
-  .bd-content pre {
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
+  .bd-content div.highlighter-rouge {
+    margin: 1.15rem 0;
   }
+  .bd-content div.highlight,
+  .bd-content .highlight {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0;
+    border-radius: 0;
+  }
+  .bd-content pre,
+  .bd-content .highlight pre {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    padding: 1.05rem 1.25rem !important;
+    margin: 0 !important;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.68;
+  }
+  .bd-content pre code,
+  .bd-content .highlight pre code {
+    background: transparent !important;
+    color: #f1f5f9 !important;
+    padding: 0 !important;
+    font-size: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  /* High-contrast Dark Studio Rouge Syntax Palette (WCAG AAA on #0f172a) */
+  .bd-content .highlight .p,
+  .bd-content .highlight .pi { color: #38bdf8 !important; font-weight: 600; }
+  .bd-content .highlight .gh,
+  .bd-content .highlight .gu { color: #93c5fd !important; font-weight: 700; }
+  .bd-content .highlight .gs { color: #ffffff !important; font-weight: 700; }
+  .bd-content .highlight .ge,
+  .bd-content .highlight .ges { color: #e2e8f0 !important; font-style: italic; }
+  .bd-content .highlight .gt { color: #a5b4fc !important; }
+  .bd-content .highlight .sb,
+  .bd-content .highlight .s,
+  .bd-content .highlight .s1,
+  .bd-content .highlight .s2,
+  .bd-content .highlight .sc,
+  .bd-content .highlight .sh,
+  .bd-content .highlight .si,
+  .bd-content .highlight .sr,
+  .bd-content .highlight .ss,
+  .bd-content .highlight .sx { color: #86efac !important; }
+  .bd-content .highlight .nv,
+  .bd-content .highlight .na,
+  .bd-content .highlight .nl { color: #fcd34d !important; }
+  .bd-content .highlight .se { color: #f9a8d4 !important; font-weight: 600; }
+  .bd-content .highlight .nt,
+  .bd-content .highlight .k,
+  .bd-content .highlight .kc,
+  .bd-content .highlight .kd,
+  .bd-content .highlight .kn,
+  .bd-content .highlight .kp,
+  .bd-content .highlight .kr,
+  .bd-content .highlight .kt,
+  .bd-content .highlight .o { color: #c4b5fd !important; }
+  .bd-content .highlight .m,
+  .bd-content .highlight .mi,
+  .bd-content .highlight .mf,
+  .bd-content .highlight .mh,
+  .bd-content .highlight .mo,
+  .bd-content .highlight .nb,
+  .bd-content .highlight .nc,
+  .bd-content .highlight .nf,
+  .bd-content .highlight .nn,
+  .bd-content .highlight .no { color: #7dd3fc !important; }
+  .bd-content .highlight .c,
+  .bd-content .highlight .c1,
+  .bd-content .highlight .cm,
+  .bd-content .highlight .cp,
+  .bd-content .highlight .cs,
+  .bd-content .highlight .go,
+  .bd-content .highlight .gp { color: #94a3b8 !important; }
+  .bd-content .highlight .gd,
+  .bd-content .highlight .err,
+  .bd-content .highlight .gr { color: #fca5a5 !important; }
+  .bd-content .highlight .gi { color: #86efac !important; }
   .bd-content code:not(pre code) {
     background: #f1f5f9;
-    color: #1e293b;
-    padding: 0.12rem 0.38rem;
+    color: #0f172a;
+    padding: 0.14rem 0.42rem;
     border-radius: 5px;
     font-size: 0.86em;
+    border: 1px solid #e2e8f0;
   }
 </style>
 
@@ -1156,140 +1404,220 @@
 
       <h1 id="25-highlights-zero-cdn-offline-latexmathml-frontmatter--github-conversion">2.5 Highlights, Zero-CDN Offline LaTeX→MathML, Frontmatter &amp; GitHub Conversion</h1>
 
-<h2 id="1-highlight-text-text--full-support">1. Highlight Text (<code class="language-plaintext highlighter-rouge">==text==</code>) — Full Support</h2>
+<section class="ms-doc-section">
+  <h2 id="highlight-text-text--full-support">1. Highlight Text (<code class="language-plaintext highlighter-rouge">==text==</code>) — Full Support</h2>
 
-<p>Wrap key terms or study highlights with <code class="language-plaintext highlighter-rouge">==</code> on both sides to render editorial yellow highlight markers (<code class="language-plaintext highlighter-rouge">&lt;mark&gt;</code>).</p>
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/thumb_syntax_headings_format.jpg" alt="1. Highlight Text (==text==) — Full Support" loading="lazy" />
+</figure>
 
-<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>MarkSketch combines ==Preview Direct Edit== with ==Markdown2 Extended Syntax==.
-</code></pre></div></div>
+  <div class="ms-doc-section-intro">
 
-<p><strong>Rendered Result:</strong><br />
+    <p>Wrap key terms or study highlights with <code class="language-plaintext highlighter-rouge">==</code> on both sides to render editorial yellow highlight markers (<code class="language-plaintext highlighter-rouge">&lt;mark&gt;</code>).</p>
+
+    <div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>MarkSketch combines ==Preview Direct Edit== with ==Markdown2 Extended Syntax==.
+</code></pre></div>    </div>
+
+    <p><strong>Rendered Result:</strong><br />
 MarkSketch combines <mark>Preview Direct Edit</mark> with <mark>Markdown2 Extended Syntax</mark>.</p>
 
-<hr />
+  </div>
+</section>
 
-<h2 id="2-zero-cdn-100-offline-latex--native-mathml-core-v104">2. Zero-CDN 100% Offline LaTeX → Native MathML Core (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</h2>
+<section class="ms-doc-section">
+  <h2 id="zero-cdn-100-offline-latex--native-mathml-core-v104">2. Zero-CDN 100% Offline LaTeX → Native MathML Core (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</h2>
 
-<p>Starting with <strong><code class="language-plaintext highlighter-rouge">v1.0.4</code></strong>, MarkSketch ships a unified <strong>100% offline LaTeX-to-W3C MathML Core engine</strong> across <strong>macOS, iPad, iPhone, Windows, and Android</strong>—eliminating external CDN dependencies (no KaTeX or MathJax network calls).</p>
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/thumb_syntax_math_code.jpg" alt="2. Zero-CDN 100% Offline LaTeX → Native MathML Core (v1.0.4)" loading="lazy" />
+</figure>
 
-<h3 id="why-zero-cdn-native-mathml-core">Why Zero-CDN Native MathML Core?</h3>
-<ul>
-  <li><strong>100% Offline &amp; Instant</strong>: Renders in under a millisecond on flights, air-gapped networks, and offline lecture halls via each OS’s built-in native MathML Core layout engine (WebKit / WebView2 / Chromium).</li>
-  <li><strong>Preserved Across Rich Copy &amp; Exports</strong>: Equations survive <code class="language-plaintext highlighter-rouge">⌥⌘C</code> Rich Copy, Standalone HTML, Document PDF, and 16:9 Slide Presentations as native MathML without external JavaScript.</li>
-  <li><strong>Protected Against Underscore (<code class="language-plaintext highlighter-rouge">_</code>) Italic Conflicts</strong>: Complex multi-subscript expressions like <code class="language-plaintext highlighter-rouge">y_{real,j}</code> and <code class="language-plaintext highlighter-rouge">z_{\text{ling}}^{(t)}</code> are shielded at the parser stage so underscores never trigger accidental Markdown italics.</li>
-</ul>
+  <div class="ms-doc-section-intro">
 
-<h3 id="basic-syntax--inline---display-block">Basic Syntax (<code class="language-plaintext highlighter-rouge">$...$</code> Inline · <code class="language-plaintext highlighter-rouge">$$...$$</code> Display Block)</h3>
+    <p>Starting with <strong><code class="language-plaintext highlighter-rouge">v1.0.4</code></strong>, MarkSketch ships a unified <strong>100% offline LaTeX-to-W3C MathML Core engine</strong> across <strong>macOS, iPad, iPhone, Windows, and Android</strong>—eliminating external CDN dependencies (no KaTeX or MathJax network calls).</p>
 
-<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Einstein's mass-energy equivalence is $E = mc^2$, and an instructor persona profile is defined as $<span class="se">\m</span>athcal{P}_{<span class="se">\t</span>ext{inst}}^{(t)} = (z_{<span class="se">\t</span>ext{ling}}^{(t)}, z_{<span class="se">\t</span>ext{pros}}^{(t)})$.
+  </div>
+
+  <article class="ms-doc-article">
+    <h3 id="why-zero-cdn-native-mathml-core">Why Zero-CDN Native MathML Core?</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_syntax_math_code.jpg" alt="Why Zero-CDN Native MathML Core?" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>100% Offline &amp; Instant</strong>: Renders in under a millisecond on flights, air-gapped networks, and offline lecture halls via each OS’s built-in native MathML Core layout engine (WebKit / WebView2 / Chromium).</li>
+          <li><strong>Preserved Across Rich Copy &amp; Exports</strong>: Equations survive <code class="language-plaintext highlighter-rouge">⌥⌘C</code> Rich Copy, Standalone HTML, Document PDF, and 16:9 Slide Presentations as native MathML without external JavaScript.</li>
+        </ul>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ul>
+        <li><strong>Protected Against Underscore (<code class="language-plaintext highlighter-rouge">_</code>) Italic Conflicts</strong>: Complex multi-subscript expressions like <code class="language-plaintext highlighter-rouge">y_{real,j}</code> and <code class="language-plaintext highlighter-rouge">z_{\text{ling}}^{(t)}</code> are shielded at the parser stage so underscores never trigger accidental Markdown italics.</li>
+      </ul>
+
+    </div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="basic-syntax--inline---display-block">Basic Syntax (<code class="language-plaintext highlighter-rouge">$...$</code> Inline · <code class="language-plaintext highlighter-rouge">$$...$$</code> Display Block)</h3>
+
+    <div class="ms-doc-article-wide">
+
+      <div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Einstein's mass-energy equivalence is $E = mc^2$, and an instructor persona profile is defined as $<span class="se">\m</span>athcal{P}_{<span class="se">\t</span>ext{inst}}^{(t)} = (z_{<span class="se">\t</span>ext{ling}}^{(t)}, z_{<span class="se">\t</span>ext{pros}}^{(t)})$.
 
 $$
 <span class="se">\i</span>nt_{0}^{<span class="se">\i</span>nfty} e^{-x^2}<span class="se">\,</span>dx = <span class="se">\f</span>rac{<span class="se">\s</span>qrt{<span class="se">\p</span>i}}{2}, <span class="se">\q</span>quad
 <span class="se">\h</span>at{<span class="se">\s</span>igma}_{F_0}^{(u)} = <span class="se">\s</span>qrt{<span class="se">\f</span>rac{1}{N} <span class="se">\s</span>um_{i=1}^{N} (x_i - <span class="se">\b</span>ar{x})^2}
 $$
-</code></pre></div></div>
+</code></pre></div>      </div>
 
-<h3 id="supported-offline-mathml-constructs-v104">Supported Offline MathML Constructs (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</h3>
+    </div>
+  </article>
 
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Category</th>
-      <th style="text-align: left">Supported LaTeX Commands</th>
-      <th style="text-align: left">Notes</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left"><strong>Fractions &amp; Roots</strong></td>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">\frac{a}{b}</code>, <code class="language-plaintext highlighter-rouge">\dfrac{a}{b}</code>, <code class="language-plaintext highlighter-rouge">\sqrt{x}</code>, <code class="language-plaintext highlighter-rouge">\sqrt[n]{x}</code></td>
-      <td style="text-align: left">Nested fractions and nth roots</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>Subscripts &amp; Superscripts</strong></td>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">x^2</code>, <code class="language-plaintext highlighter-rouge">x_i</code>, <code class="language-plaintext highlighter-rouge">z_{\text{ling}}^{(t)}</code>, <code class="language-plaintext highlighter-rouge">A_{i,j}^{k}</code></td>
-      <td style="text-align: left">Nested and simultaneous sub/superscripts (<code class="language-plaintext highlighter-rouge">msubsup</code>)</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>Large Operators</strong></td>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">\sum_{i=1}^{n}</code>, <code class="language-plaintext highlighter-rouge">\prod</code>, <code class="language-plaintext highlighter-rouge">\int_{a}^{b}</code>, <code class="language-plaintext highlighter-rouge">\lim_{x \to 0}</code></td>
-      <td style="text-align: left">Display-mode over/under limits (<code class="language-plaintext highlighter-rouge">munderover</code>)</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>Greek &amp; Relations</strong></td>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">\alpha</code>–<code class="language-plaintext highlighter-rouge">\omega</code>, <code class="language-plaintext highlighter-rouge">\Gamma</code>–<code class="language-plaintext highlighter-rouge">\Omega</code>, <code class="language-plaintext highlighter-rouge">\infty</code>, <code class="language-plaintext highlighter-rouge">\pm</code>, <code class="language-plaintext highlighter-rouge">\le</code>, <code class="language-plaintext highlighter-rouge">\ge</code>, <code class="language-plaintext highlighter-rouge">\neq</code>, <code class="language-plaintext highlighter-rouge">\approx</code>, <code class="language-plaintext highlighter-rouge">\in</code>, <code class="language-plaintext highlighter-rouge">\subset</code>, <code class="language-plaintext highlighter-rouge">\to</code>, <code class="language-plaintext highlighter-rouge">\Rightarrow</code>, <code class="language-plaintext highlighter-rouge">\forall</code>, <code class="language-plaintext highlighter-rouge">\exists</code></td>
-      <td style="text-align: left">Full academic &amp; engineering math symbol coverage</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>Fonts &amp; Text</strong></td>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">\mathbb{R}</code>, <code class="language-plaintext highlighter-rouge">\mathcal{D}</code>, <code class="language-plaintext highlighter-rouge">\mathrm{d}</code>, <code class="language-plaintext highlighter-rouge">\mathbf{x}</code>, <code class="language-plaintext highlighter-rouge">\text{multilingual}</code></td>
-      <td style="text-align: left">Blackboard, calligraphic, upright, bold &amp; multilingual text</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>Accents</strong></td>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">\hat{\sigma}</code>, <code class="language-plaintext highlighter-rouge">\bar{x}</code>, <code class="language-plaintext highlighter-rouge">\vec{v}</code>, <code class="language-plaintext highlighter-rouge">\tilde{y}</code>, <code class="language-plaintext highlighter-rouge">\dot{x}</code></td>
-      <td style="text-align: left">Precision native <code class="language-plaintext highlighter-rouge">mover</code> accents</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>Matrices &amp; Delimiters</strong></td>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">\begin{pmatrix}...\end{pmatrix}</code>, <code class="language-plaintext highlighter-rouge">bmatrix</code>, <code class="language-plaintext highlighter-rouge">vmatrix</code>, <code class="language-plaintext highlighter-rouge">cases</code>, <code class="language-plaintext highlighter-rouge">\left( ... \right)</code></td>
-      <td style="text-align: left">Matrices, piecewise definitions &amp; auto-sizing fences</td>
-    </tr>
-  </tbody>
-</table>
+  <article class="ms-doc-article">
+    <h3 id="supported-offline-mathml-constructs-v104">Supported Offline MathML Constructs (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</h3>
 
-<blockquote>
-  <p><strong>Writing Tip</strong>: When writing currency amounts like <code class="language-plaintext highlighter-rouge">$10</code> or <code class="language-plaintext highlighter-rouge">$20</code> in ordinary prose, keep a space after <code class="language-plaintext highlighter-rouge">$</code> or escape it as <code class="language-plaintext highlighter-rouge">\$</code> so it is never parsed as math. Dollar signs inside fenced code blocks (<code class="language-plaintext highlighter-rouge">```</code>) are automatically ignored.</p>
-</blockquote>
+    <div class="ms-doc-article-wide">
 
-<hr />
+      <table>
+        <thead>
+          <tr>
+            <th style="text-align: left">Category</th>
+            <th style="text-align: left">Supported LaTeX Commands</th>
+            <th style="text-align: left">Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="text-align: left"><strong>Fractions &amp; Roots</strong></td>
+            <td style="text-align: left"><code class="language-plaintext highlighter-rouge">\frac{a}{b}</code>, <code class="language-plaintext highlighter-rouge">\dfrac{a}{b}</code>, <code class="language-plaintext highlighter-rouge">\sqrt{x}</code>, <code class="language-plaintext highlighter-rouge">\sqrt[n]{x}</code></td>
+            <td style="text-align: left">Nested fractions and nth roots</td>
+          </tr>
+          <tr>
+            <td style="text-align: left"><strong>Subscripts &amp; Superscripts</strong></td>
+            <td style="text-align: left"><code class="language-plaintext highlighter-rouge">x^2</code>, <code class="language-plaintext highlighter-rouge">x_i</code>, <code class="language-plaintext highlighter-rouge">z_{\text{ling}}^{(t)}</code>, <code class="language-plaintext highlighter-rouge">A_{i,j}^{k}</code></td>
+            <td style="text-align: left">Nested and simultaneous sub/superscripts (<code class="language-plaintext highlighter-rouge">msubsup</code>)</td>
+          </tr>
+          <tr>
+            <td style="text-align: left"><strong>Large Operators</strong></td>
+            <td style="text-align: left"><code class="language-plaintext highlighter-rouge">\sum_{i=1}^{n}</code>, <code class="language-plaintext highlighter-rouge">\prod</code>, <code class="language-plaintext highlighter-rouge">\int_{a}^{b}</code>, <code class="language-plaintext highlighter-rouge">\lim_{x \to 0}</code></td>
+            <td style="text-align: left">Display-mode over/under limits (<code class="language-plaintext highlighter-rouge">munderover</code>)</td>
+          </tr>
+          <tr>
+            <td style="text-align: left"><strong>Greek &amp; Relations</strong></td>
+            <td style="text-align: left"><code class="language-plaintext highlighter-rouge">\alpha</code>–<code class="language-plaintext highlighter-rouge">\omega</code>, <code class="language-plaintext highlighter-rouge">\Gamma</code>–<code class="language-plaintext highlighter-rouge">\Omega</code>, <code class="language-plaintext highlighter-rouge">\infty</code>, <code class="language-plaintext highlighter-rouge">\pm</code>, <code class="language-plaintext highlighter-rouge">\le</code>, <code class="language-plaintext highlighter-rouge">\ge</code>, <code class="language-plaintext highlighter-rouge">\neq</code>, <code class="language-plaintext highlighter-rouge">\approx</code>, <code class="language-plaintext highlighter-rouge">\in</code>, <code class="language-plaintext highlighter-rouge">\subset</code>, <code class="language-plaintext highlighter-rouge">\to</code>, <code class="language-plaintext highlighter-rouge">\Rightarrow</code>, <code class="language-plaintext highlighter-rouge">\forall</code>, <code class="language-plaintext highlighter-rouge">\exists</code></td>
+            <td style="text-align: left">Full academic &amp; engineering math symbol coverage</td>
+          </tr>
+          <tr>
+            <td style="text-align: left"><strong>Fonts &amp; Text</strong></td>
+            <td style="text-align: left"><code class="language-plaintext highlighter-rouge">\mathbb{R}</code>, <code class="language-plaintext highlighter-rouge">\mathcal{D}</code>, <code class="language-plaintext highlighter-rouge">\mathrm{d}</code>, <code class="language-plaintext highlighter-rouge">\mathbf{x}</code>, <code class="language-plaintext highlighter-rouge">\text{multilingual}</code></td>
+            <td style="text-align: left">Blackboard, calligraphic, upright, bold &amp; multilingual text</td>
+          </tr>
+          <tr>
+            <td style="text-align: left"><strong>Accents</strong></td>
+            <td style="text-align: left"><code class="language-plaintext highlighter-rouge">\hat{\sigma}</code>, <code class="language-plaintext highlighter-rouge">\bar{x}</code>, <code class="language-plaintext highlighter-rouge">\vec{v}</code>, <code class="language-plaintext highlighter-rouge">\tilde{y}</code>, <code class="language-plaintext highlighter-rouge">\dot{x}</code></td>
+            <td style="text-align: left">Precision native <code class="language-plaintext highlighter-rouge">mover</code> accents</td>
+          </tr>
+          <tr>
+            <td style="text-align: left"><strong>Matrices &amp; Delimiters</strong></td>
+            <td style="text-align: left"><code class="language-plaintext highlighter-rouge">\begin{pmatrix}...\end{pmatrix}</code>, <code class="language-plaintext highlighter-rouge">bmatrix</code>, <code class="language-plaintext highlighter-rouge">vmatrix</code>, <code class="language-plaintext highlighter-rouge">cases</code>, <code class="language-plaintext highlighter-rouge">\left( ... \right)</code></td>
+            <td style="text-align: left">Matrices, piecewise definitions &amp; auto-sizing fences</td>
+          </tr>
+        </tbody>
+      </table>
 
-<h2 id="3-yaml-frontmatter-----------full-support">3. YAML Frontmatter (<code class="language-plaintext highlighter-rouge">--- ... ---</code>) — Full Support</h2>
+      <blockquote>
+        <p><strong>Writing Tip</strong>: When writing currency amounts like <code class="language-plaintext highlighter-rouge">$10</code> or <code class="language-plaintext highlighter-rouge">$20</code> in ordinary prose, keep a space after <code class="language-plaintext highlighter-rouge">$</code> or escape it as <code class="language-plaintext highlighter-rouge">\$</code> so it is never parsed as math. Dollar signs inside fenced code blocks (<code class="language-plaintext highlighter-rouge">```</code>) are automatically ignored.</p>
+      </blockquote>
 
-<p>Place YAML metadata between <code class="language-plaintext highlighter-rouge">---</code> lines at the very top of a document. MarkSketch displays it as a <strong>borderless soft-gray editorial YAML card</strong> in Preview and supports folding (<code class="language-plaintext highlighter-rouge">-</code>/<code class="language-plaintext highlighter-rouge">+</code>) in Line Number Mode (<code class="language-plaintext highlighter-rouge">⌥⌘L</code>) while staying 100% compatible with Jekyll, Hugo, and Obsidian.</p>
+    </div>
+  </article>
+</section>
 
-<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nn">---</span>
+<section class="ms-doc-section">
+  <h2 id="yaml-frontmatter-----------full-support">3. YAML Frontmatter (<code class="language-plaintext highlighter-rouge">--- ... ---</code>) — Full Support</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/course_03_developer.jpg" alt="3. YAML Frontmatter (--- ... ---) — Full Support" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>Place YAML metadata between <code class="language-plaintext highlighter-rouge">---</code> lines at the very top of a document. MarkSketch displays it as a <strong>borderless soft-gray editorial YAML card</strong> in Preview and supports folding (<code class="language-plaintext highlighter-rouge">-</code>/<code class="language-plaintext highlighter-rouge">+</code>) in Line Number Mode (<code class="language-plaintext highlighter-rouge">⌥⌘L</code>) while staying 100% compatible with Jekyll, Hugo, and Obsidian.</p>
+
+    <div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nn">---</span>
 <span class="na">title</span><span class="pi">:</span> <span class="s">MarkSketch Documentation</span>
 <span class="na">author</span><span class="pi">:</span> <span class="s">MarkSketch</span>
 <span class="na">tags</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">markdown2</span><span class="pi">,</span> <span class="nv">macos</span><span class="pi">]</span>
 <span class="nn">---</span>
-</code></pre></div></div>
+</code></pre></div>    </div>
 
-<ul>
-  <li>Duplicate Frontmatter inside included child documents (<code class="language-plaintext highlighter-rouge">![Title](./sub.md)</code>) is automatically hidden during inline rendering and Merged Single <code class="language-plaintext highlighter-rouge">.md</code> export (<code class="language-plaintext highlighter-rouge">⇧⌘M</code>).</li>
-</ul>
+    <ul>
+      <li>Duplicate Frontmatter inside included child documents (<code class="language-plaintext highlighter-rouge">![Title](./sub.md)</code>) is automatically hidden during inline rendering and Merged Single <code class="language-plaintext highlighter-rouge">.md</code> export (<code class="language-plaintext highlighter-rouge">⇧⌘M</code>).</li>
+    </ul>
 
-<hr />
+  </div>
+</section>
 
-<h2 id="4-automatic-github-compatible-markdown-conversion-free-forever-on-all-platforms">4. Automatic GitHub-Compatible Markdown Conversion (Free Forever on All Platforms)</h2>
+<section class="ms-doc-section">
+  <h2 id="automatic-github-compatible-markdown-conversion-free-forever-on-all-platforms">4. Automatic GitHub-Compatible Markdown Conversion (Free Forever on All Platforms)</h2>
 
-<p>When sharing Markdown2 documents on GitHub <code class="language-plaintext highlighter-rouge">README.md</code>, Wikis, or Notion, run <strong>Export → GitHub-Compatible Standard Markdown (<code class="language-plaintext highlighter-rouge">.md</code>)</strong>—<strong>permanently free across macOS, Windows, iPad, iPhone, and Android</strong>.</p>
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/git/promo_git_github_sync.jpg" alt="4. Automatic GitHub-Compatible Markdown Conversion (Free Forever on All Platforms)" loading="lazy" />
+</figure>
 
-<h3 id="automatic-conversion-rules">Automatic Conversion Rules</h3>
-<ul>
-  <li><strong>Extended Images</strong> <code class="language-plaintext highlighter-rouge">![Caption](./a.png){w=60% center caption="Figure 1"}</code> → <code class="language-plaintext highlighter-rouge">&lt;p align="center"&gt;&lt;img src="./a.png" alt="Caption" width="60%" /&gt;&lt;br /&gt;&lt;em&gt;Figure 1&lt;/em&gt;&lt;/p&gt;</code></li>
-  <li><strong>Multi-Column Layouts</strong> <code class="language-plaintext highlighter-rouge">:::columns{ratio=4:6 middle}</code> + <code class="language-plaintext highlighter-rouge">|||</code> → <code class="language-plaintext highlighter-rouge">&lt;table width="100%"&gt;&lt;tr&gt;&lt;td width="40%" valign="middle"&gt;...&lt;/td&gt;&lt;td width="60%" valign="middle"&gt;...&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</code></li>
-  <li><strong>Callout Boxes</strong> <code class="language-plaintext highlighter-rouge">:::callout{tip title="Tip"}</code> / <code class="language-plaintext highlighter-rouge">:::tip</code> → Official GitHub Alerts (<code class="language-plaintext highlighter-rouge">&gt; [!TIP]</code>)</li>
-  <li><strong>Collapsible Accordions</strong> <code class="language-plaintext highlighter-rouge">:::collapse</code> / <code class="language-plaintext highlighter-rouge">:::details</code> → Standard <code class="language-plaintext highlighter-rouge">&lt;details&gt;&lt;summary&gt;Title&lt;/summary&gt; ... &lt;/details&gt;</code></li>
-  <li><strong>YouTube Embeds</strong> <code class="language-plaintext highlighter-rouge">![](YouTube URL)</code> / <code class="language-plaintext highlighter-rouge">![Title](URL)</code> <em>(and legacy <code class="language-plaintext highlighter-rouge">@[youtube](URL)</code>)</em> → Clickable thumbnail link (<code class="language-plaintext highlighter-rouge">[![Title](thumbnail)](URL)</code>)</li>
-  <li>
-    <p><strong>Modular Includes</strong> <code class="language-plaintext highlighter-rouge">![Chapter 1](./ch1.md)</code> <em>(macOS · iPadOS · Windows)</em> → Recursively flattened inline</p>
-  </li>
-  <li>Syntax examples inside fenced code blocks (<code class="language-plaintext highlighter-rouge">```</code>) are left completely untouched.</li>
-  <li>For full details across all 7 offline exports, see <a href="/start/export/01-export-formats.html">5.1 7 Offline Export Formats</a>.</li>
-</ul>
+  <div class="ms-doc-section-intro">
 
-<hr />
+    <p>When sharing Markdown2 documents on GitHub <code class="language-plaintext highlighter-rouge">README.md</code>, Wikis, or Notion, run <strong>Export → GitHub-Compatible Standard Markdown (<code class="language-plaintext highlighter-rouge">.md</code>)</strong>—<strong>permanently free across macOS, Windows, iPad, iPhone, and Android</strong>.</p>
 
-<table>
-  <tbody>
-    <tr>
-      <td><a href="/syntax/extended/04-includes.html">← Previous: 2.4 Modular Document Split &amp; Merge</a></td>
-      <td><a href="/syntax/extended/">Extended Overview</a></td>
-      <td><a href="/syntax/extended/06-mermaid-youtube.html">Next: 2.6 Offline Mermaid &amp; Unified Media Embeds →</a></td>
-    </tr>
-  </tbody>
-</table>
+  </div>
+
+  <article class="ms-doc-article">
+    <h3 id="automatic-conversion-rules">Automatic Conversion Rules</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/git/promo_git_github_sync.jpg" alt="Automatic Conversion Rules" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>Extended Images</strong> <code class="language-plaintext highlighter-rouge">![Caption](./a.png){w=60% center caption="Figure 1"}</code> → <code class="language-plaintext highlighter-rouge">&lt;p align="center"&gt;&lt;img src="./a.png" alt="Caption" width="60%" /&gt;&lt;br /&gt;&lt;em&gt;Figure 1&lt;/em&gt;&lt;/p&gt;</code></li>
+          <li><strong>Multi-Column Layouts</strong> <code class="language-plaintext highlighter-rouge">:::columns{ratio=4:6 middle}</code> + <code class="language-plaintext highlighter-rouge">|||</code> → <code class="language-plaintext highlighter-rouge">&lt;table width="100%"&gt;&lt;tr&gt;&lt;td width="40%" valign="middle"&gt;...&lt;/td&gt;&lt;td width="60%" valign="middle"&gt;...&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</code></li>
+        </ul>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ul>
+        <li><strong>Callout Boxes</strong> <code class="language-plaintext highlighter-rouge">:::callout{tip title="Tip"}</code> / <code class="language-plaintext highlighter-rouge">:::tip</code> → Official GitHub Alerts (<code class="language-plaintext highlighter-rouge">&gt; [!TIP]</code>)</li>
+        <li><strong>Collapsible Accordions</strong> <code class="language-plaintext highlighter-rouge">:::collapse</code> / <code class="language-plaintext highlighter-rouge">:::details</code> → Standard <code class="language-plaintext highlighter-rouge">&lt;details&gt;&lt;summary&gt;Title&lt;/summary&gt; ... &lt;/details&gt;</code></li>
+        <li><strong>YouTube Embeds</strong> <code class="language-plaintext highlighter-rouge">![](YouTube URL)</code> / <code class="language-plaintext highlighter-rouge">![Title](URL)</code> <em>(and legacy <code class="language-plaintext highlighter-rouge">@[youtube](URL)</code>)</em> → Clickable thumbnail link (<code class="language-plaintext highlighter-rouge">[![Title](thumbnail)](URL)</code>)</li>
+        <li><strong>Modular Includes</strong> <code class="language-plaintext highlighter-rouge">![Chapter 1](./ch1.md)</code> <em>(macOS · iPadOS · Windows)</em> → Recursively flattened inline</li>
+        <li>Syntax examples inside fenced code blocks (<code class="language-plaintext highlighter-rouge">```</code>) are left completely untouched.</li>
+        <li>For full details across all 7 offline exports, see <a href="/start/export/01-export-formats.html">5.1 7 Offline Export Formats</a>.</li>
+      </ul>
+
+      <table>
+        <tbody>
+          <tr>
+            <td><a href="/syntax/extended/04-includes.html">← Previous: 2.4 Modular Document Split &amp; Merge</a></td>
+            <td><a href="/syntax/extended/">Extended Overview</a></td>
+            <td><a href="/syntax/extended/06-mermaid-youtube.html">Next: 2.6 Offline Mermaid &amp; Unified Media Embeds →</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+  </article>
+</section>
 
     </div>
 
@@ -1390,23 +1718,54 @@ $$
     background: #4ade80;
     display: inline-block;
   }
-  .mq-footer-mail {
+  .mq-footer-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .mq-footer-mail-inline {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 5px;
+    color: #475569;
     font-weight: 600;
-    color: #334155;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 999px;
-    padding: 4px 12px;
     text-decoration: none;
-    transition: border-color 0.14s ease, color 0.14s ease;
+    transition: color 0.14s ease;
   }
-  .mq-footer-mail:hover {
-    border-color: #2563eb;
+  .mq-footer-mail-inline:hover {
     color: #2563eb;
+  }
+  .mq-footer-langs {
+    border-top: 1px solid #eef2f6;
+    padding: 0.85rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.79rem;
+  }
+  .mq-footer-lang-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.79rem;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.14s ease, background 0.14s ease;
+  }
+  .mq-footer-lang-link:hover {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.06);
+  }
+  .mq-footer-lang-link.is-active {
+    color: #0f172a;
+    font-weight: 700;
+    background: #e2e8f0;
   }
   .mq-footer-bottom {
     border-top: 1px solid #e2e8f0;
@@ -1428,9 +1787,9 @@ $$
 
 <footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 pb-4 align-items-start">
-      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
-      <div class="col-lg-4">
+    <div class="row g-4 pb-4 align-items-start justify-content-between">
+      <!-- 좌측: 브랜드 소개 + 공식 스토어 버튼 + 5대 플랫폼 목록 -->
+      <div class="col-lg-5">
         <div class="d-flex align-items-center gap-2 mb-2">
           <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
@@ -1471,113 +1830,106 @@ $$
           </a>
         </div>
 
-        <a href="mailto:support@jiny.app" class="mq-footer-mail">
-          <i class="bi bi-envelope"></i>
-          <span>support@jiny.app</span>
-        </a>
+        <!-- 5대 플랫폼 목록 (스토어 버튼 하단) -->
+        <div class="mq-footer-platforms">
+          <span>macOS</span><span>·</span><span>Windows</span><span>·</span><span>iPad</span><span>·</span><span>iPhone</span><span>·</span><span>Android</span>
+        </div>
       </div>
 
-      <!-- 2열: 제품 -->
-      <div class="col-6 col-md-4 col-lg-2">
-        <div class="mq-footer-heading">Product</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/feature.html" class="mq-footer-link">Features</a>
-          </li>
-          
-          <li>
-            <a href="/pricing.html" class="mq-footer-link">Pricing & Plans</a>
-          </li>
-          
-          <li>
-            <a href="/download.html" class="mq-footer-link">Download Center</a>
-          </li>
-          
-          <li>
-            <a href="/start/getting-started/01-install.html" class="mq-footer-link">Install & Setup</a>
-          </li>
-          
-          <li>
-            <a href="/changelog.html" class="mq-footer-link">Changelog (v1.1.1)</a>
-          </li>
-          
-        </ul>
-      </div>
+      <!-- 우측: 제품 & 매뉴얼 2열 배치 -->
+      <div class="col-lg-6 ms-lg-auto">
+        <div class="row g-4 justify-content-lg-end">
+          <div class="col-6 col-sm-5 col-lg-5">
+            <div class="mq-footer-heading">Product</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/feature.html" class="mq-footer-link">Features</a>
+              </li>
+              
+              <li>
+                <a href="/pricing.html" class="mq-footer-link">Pricing & Plans</a>
+              </li>
+              
+              <li>
+                <a href="/download.html" class="mq-footer-link">Download Center</a>
+              </li>
+              
+              <li>
+                <a href="/start/getting-started/01-install.html" class="mq-footer-link">Install & Setup</a>
+              </li>
+              
+              <li>
+                <a href="/changelog.html" class="mq-footer-link">Changelog (v1.1.1)</a>
+              </li>
+              
+            </ul>
+          </div>
 
-      <!-- 3열: 매뉴얼 -->
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">Documentation</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/start/"
-               
-               class="mq-footer-link">User Manual</a>
-          </li>
-          
-          <li>
-            <a href="/syntax/"
-               
-               class="mq-footer-link">Standard & Extended Syntax</a>
-          </li>
-          
-          <li>
-            <a href="/syntax/extended/07-charts-collapse.html"
-               
-               class="mq-footer-link">8-Type Charts & Collapse</a>
-          </li>
-          
-          <li>
-            <a href="/start/export/01-export-formats.html"
-               
-               class="mq-footer-link">7 Export Formats (PPTX·DOCX)</a>
-          </li>
-          
-          <li>
-            <a href="/start/workspace/01-workspace-explorer.html"
-               
-               class="mq-footer-link">Workspaces & Explorer</a>
-          </li>
-          
-        </ul>
-      </div>
-
-      <!-- 4열: 특화 기능 · 지원 -->
-      <div class="col-12 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">Tools & Support</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/annotation/" class="mq-footer-link">Ink, Slides & MP4 Studio</a>
-          </li>
-          
-          <li>
-            <a href="/git/" class="mq-footer-link">Built-in Visual Git</a>
-          </li>
-          
-          <li>
-            <a href="/ai/" class="mq-footer-link">BYOK AI Studio</a>
-          </li>
-          
-          <li>
-            <a href="/support.html" class="mq-footer-link">Support & FAQ</a>
-          </li>
-          
-          <li>
-            <a href="/privacy.html" class="mq-footer-link">Terms & Privacy</a>
-          </li>
-          
-        </ul>
+          <div class="col-6 col-sm-6 col-lg-5">
+            <div class="mq-footer-heading">Documentation</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/start/"
+                   
+                   class="mq-footer-link">User Manual</a>
+              </li>
+              
+              <li>
+                <a href="/syntax/"
+                   
+                   class="mq-footer-link">Standard & Extended Syntax</a>
+              </li>
+              
+              <li>
+                <a href="/syntax/extended/07-charts-collapse.html"
+                   
+                   class="mq-footer-link">8-Type Charts & Collapse</a>
+              </li>
+              
+              <li>
+                <a href="/start/export/01-export-formats.html"
+                   
+                   class="mq-footer-link">7 Export Formats (PPTX·DOCX)</a>
+              </li>
+              
+              <li>
+                <a href="/start/workspace/01-workspace-explorer.html"
+                   
+                   class="mq-footer-link">Workspaces & Explorer</a>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <!-- 하단 언어 선택 바 (7개 국어 · 중앙 배치) -->
+    <div class="mq-footer-langs" aria-label="Language selection">
+      <a href="/" class="mq-footer-lang-link is-active" data-lang="en">English</a>
+      <a href="/ko/" class="mq-footer-lang-link " data-lang="ko">한국어</a>
+      <a href="/jp/" class="mq-footer-lang-link " data-lang="jp">日本語</a>
+      <a href="/zh/" class="mq-footer-lang-link " data-lang="zh">中文</a>
+      <a href="/de/" class="mq-footer-lang-link " data-lang="de">Deutsch</a>
+      <a href="/es/" class="mq-footer-lang-link " data-lang="es">Español</a>
+      <a href="/fr/" class="mq-footer-lang-link " data-lang="fr">Français</a>
+    </div>
+
+    <!-- 하단 바: 그레이스케일 로고 + 저작권 + 문의 메일 + 정책 링크 -->
     <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mq-footer-gray-brand text-secondary">
         <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
         <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. All Rights Reserved.</span>
-        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
+        <span class="text-muted">·</span>
+        <a href="mailto:support@jiny.app" class="mq-footer-mail-inline">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>support@jiny.app</span>
+        </a>
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
         <a href="/support.html" class="mq-footer-link" style="font-size: 0.79rem;">Support</a>

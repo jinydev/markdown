@@ -770,22 +770,190 @@
     margin-top: 0.25rem;
     margin-bottom: 1.15rem;
   }
-  .bd-content > h2 {
-    font-size: 1.32rem;
-    font-weight: 750;
+  .bd-content > h2,
+  .bd-content section.ms-doc-section > h2,
+  .bd-content section.ms-doc-major > h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
     color: #0f172a;
     margin-top: 2.35rem;
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.45rem;
-    border-bottom: 1px solid #eef2f6;
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
     letter-spacing: -0.015em;
   }
-  .bd-content > h3 {
+  .bd-content > h3,
+  .bd-content article.ms-doc-article > h3,
+  .bd-content section.ms-doc-topic > h3 {
     font-size: 1.08rem;
     font-weight: 700;
-    color: #1e293b;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 0.95rem;
+  }
+  .bd-content > h3 {
     margin-top: 1.65rem;
     margin-bottom: 0.6rem;
+  }
+  /* Semantic editorial hierarchy:
+     - <section class="ms-doc-section"> (##): Title -> Wide Visual Image -> Overview Explanation -> nested <article>s
+     - <article class="ms-doc-article"> (###): Title -> Left Thumbnail + generous 2rem gap + Right Lead & Bullets
+       (Mobile <768px: Title -> Thumbnail -> Lead -> Bullets vertically) */
+  .ms-doc-section {
+    padding: 0.6rem 0 1.4rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+  .ms-doc-section > h2 {
+    margin-top: 1.35rem !important;
+  }
+  .ms-doc-section-media {
+    margin: 0.95rem 0 1rem;
+  }
+  .ms-doc-section-media img {
+    width: 100%;
+    aspect-ratio: 16 / 8.5;
+    max-height: 300px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-section-intro {
+    margin-bottom: 1.35rem;
+  }
+  .ms-doc-section-intro p {
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-section-intro p:first-child {
+    font-weight: 500;
+    color: #1e293b;
+  }
+  .ms-doc-section-intro p:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article,
+  .ms-doc-topic {
+    padding: 1.45rem 0 1.55rem;
+    border-top: 1px solid #eef2f6;
+  }
+  .ms-doc-article:last-child {
+    padding-bottom: 0.45rem;
+  }
+  .ms-doc-article-grid,
+  .ms-doc-topic-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .ms-doc-article-media,
+  .ms-doc-topic-media {
+    width: 215px;
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .ms-doc-article-media img,
+  .ms-doc-topic-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-article-body,
+  .ms-doc-topic-body {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .ms-doc-article-lead,
+  .ms-doc-article-body > p:first-child,
+  .ms-doc-topic-lead {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1.65;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+  }
+  .ms-doc-article-body ul,
+  .ms-doc-article-body ol,
+  .ms-doc-topic-body ul,
+  .ms-doc-topic-body ol {
+    margin-bottom: 0;
+    padding-left: 1.2rem;
+  }
+  .ms-doc-article-body li,
+  .ms-doc-topic-body li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-body li:last-child,
+  .ms-doc-topic-body li:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article-body > p:not(.ms-doc-article-lead) {
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide {
+    margin-top: 0.95rem;
+  }
+  .ms-doc-article-wide ul,
+  .ms-doc-article-wide ol {
+    margin-bottom: 0.5rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-article-wide li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-wide p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide > :last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-section-intro ul,
+  .ms-doc-section-intro ol {
+    margin-bottom: 0.65rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-section-intro li {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-section-intro > :last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 767.98px) {
+    .ms-doc-section-media img {
+      aspect-ratio: 16 / 9.5;
+      max-height: 220px;
+    }
+    .ms-doc-article-grid,
+    .ms-doc-topic-grid {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .ms-doc-article-media,
+    .ms-doc-topic-media {
+      width: 100%;
+    }
   }
   .bd-content > p,
   .bd-content > ul li,
@@ -829,16 +997,96 @@
     margin: 2rem 0;
     opacity: 1;
   }
-  .bd-content pre {
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
+  .bd-content div.highlighter-rouge {
+    margin: 1.15rem 0;
   }
+  .bd-content div.highlight,
+  .bd-content .highlight {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0;
+    border-radius: 0;
+  }
+  .bd-content pre,
+  .bd-content .highlight pre {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    padding: 1.05rem 1.25rem !important;
+    margin: 0 !important;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.68;
+  }
+  .bd-content pre code,
+  .bd-content .highlight pre code {
+    background: transparent !important;
+    color: #f1f5f9 !important;
+    padding: 0 !important;
+    font-size: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  /* High-contrast Dark Studio Rouge Syntax Palette (WCAG AAA on #0f172a) */
+  .bd-content .highlight .p,
+  .bd-content .highlight .pi { color: #38bdf8 !important; font-weight: 600; }
+  .bd-content .highlight .gh,
+  .bd-content .highlight .gu { color: #93c5fd !important; font-weight: 700; }
+  .bd-content .highlight .gs { color: #ffffff !important; font-weight: 700; }
+  .bd-content .highlight .ge,
+  .bd-content .highlight .ges { color: #e2e8f0 !important; font-style: italic; }
+  .bd-content .highlight .gt { color: #a5b4fc !important; }
+  .bd-content .highlight .sb,
+  .bd-content .highlight .s,
+  .bd-content .highlight .s1,
+  .bd-content .highlight .s2,
+  .bd-content .highlight .sc,
+  .bd-content .highlight .sh,
+  .bd-content .highlight .si,
+  .bd-content .highlight .sr,
+  .bd-content .highlight .ss,
+  .bd-content .highlight .sx { color: #86efac !important; }
+  .bd-content .highlight .nv,
+  .bd-content .highlight .na,
+  .bd-content .highlight .nl { color: #fcd34d !important; }
+  .bd-content .highlight .se { color: #f9a8d4 !important; font-weight: 600; }
+  .bd-content .highlight .nt,
+  .bd-content .highlight .k,
+  .bd-content .highlight .kc,
+  .bd-content .highlight .kd,
+  .bd-content .highlight .kn,
+  .bd-content .highlight .kp,
+  .bd-content .highlight .kr,
+  .bd-content .highlight .kt,
+  .bd-content .highlight .o { color: #c4b5fd !important; }
+  .bd-content .highlight .m,
+  .bd-content .highlight .mi,
+  .bd-content .highlight .mf,
+  .bd-content .highlight .mh,
+  .bd-content .highlight .mo,
+  .bd-content .highlight .nb,
+  .bd-content .highlight .nc,
+  .bd-content .highlight .nf,
+  .bd-content .highlight .nn,
+  .bd-content .highlight .no { color: #7dd3fc !important; }
+  .bd-content .highlight .c,
+  .bd-content .highlight .c1,
+  .bd-content .highlight .cm,
+  .bd-content .highlight .cp,
+  .bd-content .highlight .cs,
+  .bd-content .highlight .go,
+  .bd-content .highlight .gp { color: #94a3b8 !important; }
+  .bd-content .highlight .gd,
+  .bd-content .highlight .err,
+  .bd-content .highlight .gr { color: #fca5a5 !important; }
+  .bd-content .highlight .gi { color: #86efac !important; }
   .bd-content code:not(pre code) {
     background: #f1f5f9;
-    color: #1e293b;
-    padding: 0.12rem 0.38rem;
+    color: #0f172a;
+    padding: 0.14rem 0.42rem;
     border-radius: 5px;
     font-size: 0.86em;
+    border: 1px solid #e2e8f0;
   }
 </style>
 
@@ -1448,130 +1696,317 @@
 
 <p>MarkSketch を初めて起動したときに、どのボタンやパネルがどこにあり、どのような役割を持つかを把握しておくと、初日からプロのように快適に作業できます。デスクトップ（<strong>macOS・Windows</strong>）は6つのワークベンチエリアで構成され、モバイル・タブレット（<strong>iPad・iPhone・Android</strong>）は画面サイズに応じて自動適応するネイティブエクスプローラーとアイコンツールバーを備えています。</p>
 
-<hr />
+<section class="ms-doc-section">
+  <h2 id="macoswindows">1. デスクトップ6つの画面エリア（macOS・Windows）</h2>
 
-<h2 id="1-デスクトップ6つの画面エリアmacoswindows">1. デスクトップ6つの画面エリア（macOS・Windows）</h2>
-
-<h3 id="1-上部タイトルバーtitlebar--quick-actions">1. 上部タイトルバー（Titlebar &amp; Quick Actions）</h3>
-<ul>
-  <li><strong>ファイル名バッジ（インライン改名）</strong>：現在開いている文書名をクリックすると、ダイアログを開かずにその場でファイル名を変更でき、紐づく <code class="language-plaintext highlighter-rouge">.mkink</code> 板書ファイルも自動的にリネームされます。</li>
-  <li><strong>保存（<code class="language-plaintext highlighter-rouge">⌘S</code>）＆再読み込み（<code class="language-plaintext highlighter-rouge">⇧⌘R</code>）</strong>：未保存の変更があるときに保存インジケーターが有効になり、VS Code やクラウド同期など外部でファイルが更新されると「再読み込み」ボタンにオレンジ色の通知ドットが点灯します。</li>
-  <li><strong>検索・AI パネル・設定ボタン</strong>：右側から文書内検索、AI 協業パネル（<code class="language-plaintext highlighter-rouge">⌥⌘A</code>）、環境設定（<code class="language-plaintext highlighter-rouge">⌘,</code>）をワンクリックで開けます。</li>
-</ul>
-
-<h3 id="2-上部マルチドキュメントタブバー書式ツールバー">2. 上部マルチドキュメントタブバー＆書式ツールバー</h3>
-<ul>
-  <li><strong>マルチタブバー</strong>：複数の <code class="language-plaintext highlighter-rouge">.md</code> 文書をブラウザタブのように並べて開き、切替・ドラッグ並び替え・個別クローズを行えます。</li>
-  <li><strong>書式ツールバー</strong>：元に戻す／やり直し、見出し（<code class="language-plaintext highlighter-rouge">H1〜H6</code>）、太字／斜体／コード、リンク、画像（<code class="language-plaintext highlighter-rouge">⇧⌘I</code>）、YouTube 埋め込み、Markdown2 段組み（<code class="language-plaintext highlighter-rouge">:::columns</code>）・5種コールアウト挿入ボタンが直感的に配置されています。</li>
-  <li><strong>右端クイックトグル</strong>：フォント拡大・縮小倍率、行番号・コード折りたたみ（<code class="language-plaintext highlighter-rouge">⌥⌘L</code>）、ライブ板書モード（<code class="language-plaintext highlighter-rouge">⌥⌘D</code>）、<strong>ワンクリック 16:9 スライド発表（<code class="language-plaintext highlighter-rouge">⌥⌘P</code>）</strong> ボタンが配置されています。</li>
-</ul>
-
-<h3 id="3-左ミニレールactivity-rail">3. 左ミニレール（Activity Rail）</h3>
-<p>スリムな縦型アイコンレールから主要なサイドバーパネルを瞬時に切り替えられます。</p>
-<ul>
-  <li><strong>ファイルエクスプローラー（<code class="language-plaintext highlighter-rouge">⌃⌘1</code>）</strong>：無制限のワークスペースフォルダと配下の <code class="language-plaintext highlighter-rouge">.md</code>・画像ファイルをツリー表示で探索します。</li>
-  <li><strong>階層目次ツリー（<code class="language-plaintext highlighter-rouge">⌃⌘2</code>）</strong>：文書内の <code class="language-plaintext highlighter-rouge">#</code>〜<code class="language-plaintext highlighter-rouge">######</code> 見出しをリアルタイムの階層ツリーで表示し、クリックで該当セクションへ滑らかにジャンプします。</li>
-  <li><strong>内蔵 Git ソース管理（<code class="language-plaintext highlighter-rouge">⌃⌘3</code>）</strong>：変更ファイル数のバッジとともに、Diff・コミット・ブランチ・リモート Push / Pull を管理します。</li>
-  <li><strong>最近のファイル履歴（<code class="language-plaintext highlighter-rouge">⌃⌘4</code>）</strong>：直前に作業した文書を時系列・フォルダグループ別で確認し、頻繁に開く文書を上部にピン留めできます。</li>
-  <li><strong>編集ロック・板書・設定アイコン</strong>：下部から読み取り専用保護ロック、板書モード、環境設定を即座に操作できます。</li>
-</ul>
-
-<h3 id="4-オーバーレイアニメーションドロワー左右スライドパネル">4. オーバーレイアニメーションドロワー（左右スライドパネル）</h3>
-<ul>
-  <li>左側のエクスプローラー・目次・Git・最近のファイルパネルおよび右側の <strong>BYOK AI 協業パネル</strong> は、本文を押し出してレイアウトがちらつかないよう滑らかなオーバーレイアニメーションで開閉します。</li>
-  <li>執筆に完全に集中したいときは、<code class="language-plaintext highlighter-rouge">⌥⌘S</code> で左サイドバー全体を 0.1 秒で非表示にできます。</li>
-</ul>
-
-<h3 id="5-メイン本文エリアpreviewcode11-分割">5. メイン本文エリア（Preview・Code・1:1 分割）</h3>
-<ul>
-  <li>標準の <strong>Preview 直接編集</strong> 画面でワープロのように仕上がりを見ながらそのまま編集したり、<strong>Code 原文</strong> や <strong>1:1 双方向分割モード</strong> に切り替えて精密に調整したりできます。</li>
-  <li>エクスプローラーで画像ファイル（<code class="language-plaintext highlighter-rouge">.png</code>、<code class="language-plaintext highlighter-rouge">.jpg</code>、<code class="language-plaintext highlighter-rouge">.svg</code>）をクリックすると、本文エリアに専用のネイティブ画像ビューアーが表示されます。</li>
-</ul>
-
-<h3 id="6-下部ステータスバーstatus-bar">6. 下部ステータスバー（Status Bar）</h3>
-<ul>
-  <li><strong>編集ロックピル（読み取り専用／編集中）</strong>：クリック1回で文書の保護ロックを切り替えられます。</li>
-  <li><strong>リアルタイム文書統計</strong>：単語数、文字数、行数、推定読了時間をリアルタイム表示します。</li>
-  <li><strong>自動保存・モード・集中ツール・テーマ</strong>：直近の自動保存時刻、<code class="language-plaintext highlighter-rouge">Preview / Code / 分割</code> 切替、フォーカス／タイプライターモード、4種エディトリアルテーマ選択、現在のプラン状態バッジを一目で確認できます。</li>
-</ul>
-
-<hr />
-
-<h2 id="2-デスクトップ上部メニューバーの全体構成">2. デスクトップ上部メニューバーの全体構成</h2>
-
-<h3 id="marksketchアプリメニュー"><code class="language-plaintext highlighter-rouge">MarkSketch</code>（アプリメニュー）</h3>
-<ul>
-  <li><strong>環境設定（<code class="language-plaintext highlighter-rouge">⌘,</code>）</strong>：一般、画像保存パス、8言語切替、AI／ローカル LLM 設定、Finder 既定アプリ連携、バージョン情報を管理します。</li>
-  <li><strong>MarkSketch サブスクリプション管理…</strong>：30日間体験の残り日数、Basic / Pro / Premium / 買い切りへのアップグレード、購入の復元、オファーコードを管理します。</li>
-</ul>
-
-<h3 id="ファイルfile"><code class="language-plaintext highlighter-rouge">ファイル</code>（File）</h3>
-<ul>
-  <li>新規文書（<code class="language-plaintext highlighter-rouge">⌘N</code>）、新規タブ（<code class="language-plaintext highlighter-rouge">⌘T</code>）、クイックファイルオープン（<code class="language-plaintext highlighter-rouge">⌘P</code>）、ファイルを開く（<code class="language-plaintext highlighter-rouge">⌘O</code>）、ワークスペースフォルダ追加（<code class="language-plaintext highlighter-rouge">⇧⌘O</code>）、保存（<code class="language-plaintext highlighter-rouge">⌘S</code>）、別名で保存（<code class="language-plaintext highlighter-rouge">⇧⌘S</code>）、ディスクから再読み込み（<code class="language-plaintext highlighter-rouge">⇧⌘R</code>）、<strong>7種ドキュメントエクスポート（PDF・16:9 スライド PDF・PowerPoint <code class="language-plaintext highlighter-rouge">.pptx</code>・Word <code class="language-plaintext highlighter-rouge">.docx</code>・HTML・GitHub <code class="language-plaintext highlighter-rouge">.md</code>・結合 <code class="language-plaintext highlighter-rouge">.md</code>）</strong>。</li>
-</ul>
-
-<h3 id="編集書式edit--format"><code class="language-plaintext highlighter-rouge">編集</code>・<code class="language-plaintext highlighter-rouge">書式</code>（Edit &amp; Format）</h3>
-<ul>
-  <li>統合元に戻す（<code class="language-plaintext highlighter-rouge">⌘Z</code>）・やり直し（<code class="language-plaintext highlighter-rouge">⇧⌘Z</code>）、<strong>書式付きコピー（<code class="language-plaintext highlighter-rouge">⌥⌘C</code>）</strong>、<strong>スマート貼り付け（<code class="language-plaintext highlighter-rouge">⇧⌥⌘V</code>）</strong>、テキスト強調、見出し <code class="language-plaintext highlighter-rouge">H1〜H6</code>、リンク／画像／YouTube／Mermaid コードブロック、Markdown2 段組み・コールアウト、<strong>文書分割およびインライン結合（<code class="language-plaintext highlighter-rouge">⌥⌘E</code>）</strong>。</li>
-</ul>
-
-<h3 id="表示view"><code class="language-plaintext highlighter-rouge">表示</code>（View）</h3>
-<ul>
-  <li>文書内検索（<code class="language-plaintext highlighter-rouge">⌘F</code>）、<strong>ワークスペース全体検索（<code class="language-plaintext highlighter-rouge">⇧⌘F</code>）</strong>、<strong>コマンドパレット（<code class="language-plaintext highlighter-rouge">⇧⌘K</code>）</strong>、表示モード切替（<code class="language-plaintext highlighter-rouge">⌥⌘1</code> / <code class="language-plaintext highlighter-rouge">2</code> / <code class="language-plaintext highlighter-rouge">3</code>、<code class="language-plaintext highlighter-rouge">⌘/</code>）、行番号・折りたたみ（<code class="language-plaintext highlighter-rouge">⌥⌘L</code>）、板書モード（<code class="language-plaintext highlighter-rouge">⌥⌘D</code>）、板書レイヤー表示／非表示（<code class="language-plaintext highlighter-rouge">⌥⌘H</code>）、<strong>16:9 スライド発表開始（<code class="language-plaintext highlighter-rouge">⌥⌘P</code>）</strong>、フォーカス（<code class="language-plaintext highlighter-rouge">⌥⌘F</code>）、タイプライター（<code class="language-plaintext highlighter-rouge">⇧⌘T</code>）、4種テーマ。</li>
-</ul>
-
-<hr />
-
-<h2 id="3-タブレット折りたたみスマートフォンの画面構成ipadiphoneandroid">3. タブレット・折りたたみ・スマートフォンの画面構成（iPad・iPhone・Android）</h2>
-
-<figure class="my-4">
-  <img src="/assets/img/features/man_mobile_swipe.jpg" alt="モバイル・タブレットでは左スワイプでのクイック新規作成や2本指タブ切替ジェスチャーにより、デスクトップに劣らないスピードで作業できます。" loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
-  
-  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
-    モバイル・タブレットでは左スワイプでのクイック新規作成や2本指タブ切替ジェスチャーにより、デスクトップに劣らないスピードで作業できます。
-  </figcaption>
-  
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/manual_01_start.jpg" alt="1. デスクトップ6つの画面エリア（macOS・Windows）" loading="lazy" />
 </figure>
 
-<h3 id="適応型1ペイン2ペイン-ネイティブレイアウト">適応型1ペイン／2ペイン ネイティブレイアウト</h3>
-<ul>
-  <li><strong>iPad・折りたたみ展開時（<code class="language-plaintext highlighter-rouge">580dp+</code>）・14インチ Android タブレット（<code class="language-plaintext highlighter-rouge">840dp+</code>）</strong>：左のファイルエクスプローラーと右の文書エディターが並ぶ2ペイン分割レイアウトに自動最適化されます。</li>
-  <li><strong>iPhone・バー型スマホ・折りたたみ収納時</strong>：エクスプローラー一覧と文書エディターが見やすい1ペイン画面に切り替わり、片手でも快適に閲覧・編集できます。</li>
-</ul>
+  <article class="ms-doc-article">
+    <h3 id="titlebar--quick-actions">1. 上部タイトルバー（Titlebar &amp; Quick Actions）</h3>
 
-<h3 id="統一された上部アイコンツールバー">統一された上部アイコンツールバー</h3>
-<ul>
-  <li><strong>エクスプローラー上部</strong>：設定、新規フォルダ、<code class="language-plaintext highlighter-rouge">+</code>（新規文書）の各アイコンがわかりやすく並んでいます。</li>
-  <li><strong>文書エディター上部</strong>：戻る／一覧、<code class="language-plaintext highlighter-rouge">Preview / Code / 分割</code> 切替、編集ロック、目次ドロワー、板書、スライド発表、その他メニュー（エクスポート・Git・AI・検索）が macOS と一貫した操作感で動作します。</li>
-</ul>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_autosave_lock.jpg" alt="1. 上部タイトルバー（Titlebar &amp; Quick Actions）" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<hr />
+        <ul>
+          <li><strong>ファイル名バッジ（インライン改名）</strong>：現在開いている文書名をクリックすると、ダイアログを開かずにその場でファイル名を変更でき、紐づく <code class="language-plaintext highlighter-rouge">.mkink</code> 板書ファイルも自動的にリネームされます。</li>
+          <li><strong>保存（<code class="language-plaintext highlighter-rouge">⌘S</code>）＆再読み込み（<code class="language-plaintext highlighter-rouge">⇧⌘R</code>）</strong>：未保存の変更があるときに保存インジケーターが有効になり、VS Code やクラウド同期など外部でファイルが更新されると「再読み込み」ボタンにオレンジ色の通知ドットが点灯します。</li>
+          <li><strong>検索・AI パネル・設定ボタン</strong>：右側から文書内検索、AI 協業パネル（<code class="language-plaintext highlighter-rouge">⌥⌘A</code>）、環境設定（<code class="language-plaintext highlighter-rouge">⌘,</code>）をワンクリックで開けます。</li>
+        </ul>
 
-<table>
-  <tbody>
-    <tr>
-      <td><a href="/jp/start/getting-started/01-install.html">← 前へ：1.1 インストール方法と画面構成</a></td>
-      <td><a href="/jp/start/index.html">マニュアルトップ</a></td>
-      <td><a href="/jp/start/getting-started/03-plans-restore.html">次へ：1.3 30日間無料体験・プランと購入の復元 →</a></td>
-    </tr>
-  </tbody>
-</table>
+      </div>
+</div>
+  </article>
 
-<hr />
+  <article class="ms-doc-article">
+    <h3 id="section">2. 上部マルチドキュメントタブバー＆書式ツールバー</h3>
 
-<h2 id="実際の画面で見る-4つの主要レイアウト日本語-ui">実際の画面で見る 4つの主要レイアウト（日本語 UI）</h2>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_tab_reorder.jpg" alt="2. 上部マルチドキュメントタブバー＆書式ツールバー" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<h3 id="a-メインワークスペースファイル一覧リアルタイム目次preview-直接編集">A. メインワークスペース（ファイル一覧・リアルタイム目次・Preview 直接編集）</h3>
-<p><img src="/assets/img/screenshots/jp/main-preview.png" alt="MarkSketch 日本語メイン画面" /></p>
+        <ul>
+          <li><strong>マルチタブバー</strong>：複数の <code class="language-plaintext highlighter-rouge">.md</code> 文書をブラウザタブのように並べて開き、切替・ドラッグ並び替え・個別クローズを行えます。</li>
+          <li><strong>書式ツールバー</strong>：元に戻す／やり直し、見出し（<code class="language-plaintext highlighter-rouge">H1〜H6</code>）、太字／斜体／コード、リンク、画像（<code class="language-plaintext highlighter-rouge">⇧⌘I</code>）、YouTube 埋め込み、Markdown2 段組み（<code class="language-plaintext highlighter-rouge">:::columns</code>）・5種コールアウト挿入ボタンが直感的に配置されています。</li>
+          <li><strong>右端クイックトグル</strong>：フォント拡大・縮小倍率、行番号・コード折りたたみ（<code class="language-plaintext highlighter-rouge">⌥⌘L</code>）、ライブ板書モード（<code class="language-plaintext highlighter-rouge">⌥⌘D</code>）、<strong>ワンクリック 16:9 スライド発表（<code class="language-plaintext highlighter-rouge">⌥⌘P</code>）</strong> ボタンが配置されています。</li>
+        </ul>
 
-<h3 id="b-11-双方向分割同期markdown-コード--リアルタイムプレビュー">B. 1:1 双方向分割同期（Markdown コード ＋ リアルタイムプレビュー）</h3>
-<p><img src="/assets/img/screenshots/jp/split-sync.png" alt="MarkSketch 日本語 1:1 分割画面" /></p>
+      </div>
+</div>
+  </article>
 
-<h3 id="c-文書上のライブベクター板書モード8種ツール--mkink">C. 文書上のライブベクター板書モード（8種ツール ＋ <code class="language-plaintext highlighter-rouge">.mkink</code>）</h3>
-<p><img src="/assets/img/screenshots/jp/annotation-ink.png" alt="MarkSketch 日本語板書モード画面" /></p>
+  <article class="ms-doc-article">
+    <h3 id="activity-rail">3. 左ミニレール（Activity Rail）</h3>
 
-<h3 id="d-左-内蔵-git-ソース管理--右-byok-ai-アシスタント">D. 左 内蔵 Git ソース管理 ＋ 右 BYOK AI アシスタント</h3>
-<p><img src="/assets/img/screenshots/jp/git-ai-studio.png" alt="MarkSketch 日本語 Git &amp; AI 画面" /></p>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_explorer_drag.jpg" alt="3. 左ミニレール（Activity Rail）" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>スリムな縦型アイコンレールから主要なサイドバーパネルを瞬時に切り替えられます。</p>
+
+        <ul>
+          <li><strong>ファイルエクスプローラー（<code class="language-plaintext highlighter-rouge">⌃⌘1</code>）</strong>：無制限のワークスペースフォルダと配下の <code class="language-plaintext highlighter-rouge">.md</code>・画像ファイルをツリー表示で探索します。</li>
+          <li><strong>階層目次ツリー（<code class="language-plaintext highlighter-rouge">⌃⌘2</code>）</strong>：文書内の <code class="language-plaintext highlighter-rouge">#</code>〜<code class="language-plaintext highlighter-rouge">######</code> 見出しをリアルタイムの階層ツリーで表示し、クリックで該当セクションへ滑らかにジャンプします。</li>
+          <li><strong>内蔵 Git ソース管理（<code class="language-plaintext highlighter-rouge">⌃⌘3</code>）</strong>：変更ファイル数のバッジとともに、Diff・コミット・ブランチ・リモート Push / Pull を管理します。</li>
+        </ul>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ul>
+        <li><strong>最近のファイル履歴（<code class="language-plaintext highlighter-rouge">⌃⌘4</code>）</strong>：直前に作業した文書を時系列・フォルダグループ別で確認し、頻繁に開く文書を上部にピン留めできます。</li>
+        <li><strong>編集ロック・板書・設定アイコン</strong>：下部から読み取り専用保護ロック、板書モード、環境設定を即座に操作できます。</li>
+      </ul>
+
+    </div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="section-1">4. オーバーレイアニメーションドロワー（左右スライドパネル）</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/feature_productivity_tools.jpg" alt="4. オーバーレイアニメーションドロワー（左右スライドパネル）" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>左側のエクスプローラー・目次・Git・最近のファイルパネルおよび右側の <strong>BYOK AI 協業パネル</strong> は、本文を押し出してレイアウトがちらつかないよう滑らかなオーバーレイアニメーションで開閉します。</li>
+          <li>執筆に完全に集中したいときは、<code class="language-plaintext highlighter-rouge">⌥⌘S</code> で左サイドバー全体を 0.1 秒で非表示にできます。</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="previewcode11-">5. メイン本文エリア（Preview・Code・1:1 分割）</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/feature_preview_split.jpg" alt="5. メイン本文エリア（Preview・Code・1:1 分割）" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>標準の <strong>Preview 直接編集</strong> 画面でワープロのように仕上がりを見ながらそのまま編集したり、<strong>Code 原文</strong> や <strong>1:1 双方向分割モード</strong> に切り替えて精密に調整したりできます。</li>
+          <li>エクスプローラーで画像ファイル（<code class="language-plaintext highlighter-rouge">.png</code>、<code class="language-plaintext highlighter-rouge">.jpg</code>、<code class="language-plaintext highlighter-rouge">.svg</code>）をクリックすると、本文エリアに専用のネイティブ画像ビューアーが表示されます。</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="status-bar">6. 下部ステータスバー（Status Bar）</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_themes_four.jpg" alt="6. 下部ステータスバー（Status Bar）" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>編集ロックピル（読み取り専用／編集中）</strong>：クリック1回で文書の保護ロックを切り替えられます。</li>
+          <li><strong>リアルタイム文書統計</strong>：単語数、文字数、行数、推定読了時間をリアルタイム表示します。</li>
+          <li><strong>自動保存・モード・集中ツール・テーマ</strong>：直近の自動保存時刻、<code class="language-plaintext highlighter-rouge">Preview / Code / 分割</code> 切替、フォーカス／タイプライターモード、4種エディトリアルテーマ選択、現在のプラン状態バッジを一目で確認できます。</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="section-2">2. デスクトップ上部メニューバーの全体構成</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/manual_shortcuts_hero.jpg" alt="2. デスクトップ上部メニューバーの全体構成" loading="lazy" />
+</figure>
+
+  <article class="ms-doc-article">
+    <h3 id="marksketch"><code class="language-plaintext highlighter-rouge">MarkSketch</code>（アプリメニュー）</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/course_01_beginner.jpg" alt="MarkSketch（アプリメニュー）" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>環境設定（<code class="language-plaintext highlighter-rouge">⌘,</code>）</strong>：一般、画像保存パス、8言語切替、AI／ローカル LLM 設定、Finder 既定アプリ連携、バージョン情報を管理します。</li>
+          <li><strong>MarkSketch サブスクリプション管理…</strong>：30日間体験の残り日数、Basic / Pro / Premium / 買い切りへのアップグレード、購入の復元、オファーコードを管理します。</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="file"><code class="language-plaintext highlighter-rouge">ファイル</code>（File）</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_pptx_docx_export.jpg" alt="ファイル（File）" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>新規文書（<code class="language-plaintext highlighter-rouge">⌘N</code>）、新規タブ（<code class="language-plaintext highlighter-rouge">⌘T</code>）、クイックファイルオープン（<code class="language-plaintext highlighter-rouge">⌘P</code>）、ファイルを開く（<code class="language-plaintext highlighter-rouge">⌘O</code>）、ワークスペースフォルダ追加（<code class="language-plaintext highlighter-rouge">⇧⌘O</code>）、保存（<code class="language-plaintext highlighter-rouge">⌘S</code>）、別名で保存（<code class="language-plaintext highlighter-rouge">⇧⌘S</code>）、ディスクから再読み込み（<code class="language-plaintext highlighter-rouge">⇧⌘R</code>）、<strong>7種ドキュメントエクスポート（PDF・16:9 スライド PDF・PowerPoint <code class="language-plaintext highlighter-rouge">.pptx</code>・Word <code class="language-plaintext highlighter-rouge">.docx</code>・HTML・GitHub <code class="language-plaintext highlighter-rouge">.md</code>・結合 <code class="language-plaintext highlighter-rouge">.md</code>）</strong>。</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="edit--format"><code class="language-plaintext highlighter-rouge">編集</code>・<code class="language-plaintext highlighter-rouge">書式</code>（Edit &amp; Format）</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_rich_copy_paste.jpg" alt="編集・書式（Edit &amp; Format）" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>統合元に戻す（<code class="language-plaintext highlighter-rouge">⌘Z</code>）・やり直し（<code class="language-plaintext highlighter-rouge">⇧⌘Z</code>）、<strong>書式付きコピー（<code class="language-plaintext highlighter-rouge">⌥⌘C</code>）</strong>、<strong>スマート貼り付け（<code class="language-plaintext highlighter-rouge">⇧⌥⌘V</code>）</strong>、テキスト強調、見出し <code class="language-plaintext highlighter-rouge">H1〜H6</code>、リンク／画像／YouTube／Mermaid コードブロック、Markdown2 段組み・コールアウト、<strong>文書分割およびインライン結合（<code class="language-plaintext highlighter-rouge">⌥⌘E</code>）</strong>。</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="view"><code class="language-plaintext highlighter-rouge">表示</code>（View）</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_editing_focus.jpg" alt="表示（View）" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>文書内検索（<code class="language-plaintext highlighter-rouge">⌘F</code>）、<strong>ワークスペース全体検索（<code class="language-plaintext highlighter-rouge">⇧⌘F</code>）</strong>、<strong>コマンドパレット（<code class="language-plaintext highlighter-rouge">⇧⌘K</code>）</strong>、表示モード切替（<code class="language-plaintext highlighter-rouge">⌥⌘1</code> / <code class="language-plaintext highlighter-rouge">2</code> / <code class="language-plaintext highlighter-rouge">3</code>、<code class="language-plaintext highlighter-rouge">⌘/</code>）、行番号・折りたたみ（<code class="language-plaintext highlighter-rouge">⌥⌘L</code>）、板書モード（<code class="language-plaintext highlighter-rouge">⌥⌘D</code>）、板書レイヤー表示／非表示（<code class="language-plaintext highlighter-rouge">⌥⌘H</code>）、<strong>16:9 スライド発表開始（<code class="language-plaintext highlighter-rouge">⌥⌘P</code>）</strong>、フォーカス（<code class="language-plaintext highlighter-rouge">⌥⌘F</code>）、タイプライター（<code class="language-plaintext highlighter-rouge">⇧⌘T</code>）、4種テーマ。</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="ipadiphoneandroid">3. タブレット・折りたたみ・スマートフォンの画面構成（iPad・iPhone・Android）</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/man_mobile_swipe.jpg" alt="3. タブレット・折りたたみ・スマートフォンの画面構成（iPad・iPhone・Android）" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>モバイル・タブレットでは左スワイプでのクイック新規作成や2本指タブ切替ジェスチャーにより、デスクトップに劣らないスピードで作業できます。</p>
+
+  </div>
+
+  <article class="ms-doc-article">
+    <h3 id="section-3">適応型1ペイン／2ペイン ネイティブレイアウト</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_03_ios.jpg" alt="適応型1ペイン／2ペイン ネイティブレイアウト" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>iPad・折りたたみ展開時（<code class="language-plaintext highlighter-rouge">580dp+</code>）・14インチ Android タブレット（<code class="language-plaintext highlighter-rouge">840dp+</code>）</strong>：左のファイルエクスプローラーと右の文書エディターが並ぶ2ペイン分割レイアウトに自動最適化されます。</li>
+          <li><strong>iPhone・バー型スマホ・折りたたみ収納時</strong>：エクスプローラー一覧と文書エディターが見やすい1ペイン画面に切り替わり、片手でも快適に閲覧・編集できます。</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="section-4">統一された上部アイコンツールバー</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_04_android.jpg" alt="統一された上部アイコンツールバー" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>エクスプローラー上部</strong>：設定、新規フォルダ、<code class="language-plaintext highlighter-rouge">+</code>（新規文書）の各アイコンがわかりやすく並んでいます。</li>
+          <li><strong>文書エディター上部</strong>：戻る／一覧、<code class="language-plaintext highlighter-rouge">Preview / Code / 分割</code> 切替、編集ロック、目次ドロワー、板書、スライド発表、その他メニュー（エクスポート・Git・AI・検索）が macOS と一貫した操作感で動作します。</li>
+        </ul>
+
+        <table>
+          <tbody>
+            <tr>
+              <td><a href="/jp/start/getting-started/01-install.html">← 前へ：1.1 インストール方法と画面構成</a></td>
+              <td><a href="/jp/start/index.html">マニュアルトップ</a></td>
+              <td><a href="/jp/start/getting-started/03-plans-restore.html">次へ：1.3 30日間無料体験・プランと購入の復元 →</a></td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+</div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="ui">実際の画面で見る 4つの主要レイアウト（日本語 UI）</h2>
+
+  <article class="ms-doc-article">
+    <h3 id="a-preview-">A. メインワークスペース（ファイル一覧・リアルタイム目次・Preview 直接編集）</h3>
+
+    <div class="ms-doc-article-wide">
+
+      <p><img src="/assets/img/screenshots/jp/main-preview.png" alt="MarkSketch 日本語メイン画面" /></p>
+
+    </div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="b-11-markdown---">B. 1:1 双方向分割同期（Markdown コード ＋ リアルタイムプレビュー）</h3>
+
+    <div class="ms-doc-article-wide">
+
+      <p><img src="/assets/img/screenshots/jp/split-sync.png" alt="MarkSketch 日本語 1:1 分割画面" /></p>
+
+    </div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="c-8--mkink">C. 文書上のライブベクター板書モード（8種ツール ＋ <code class="language-plaintext highlighter-rouge">.mkink</code>）</h3>
+
+    <div class="ms-doc-article-wide">
+
+      <p><img src="/assets/img/screenshots/jp/annotation-ink.png" alt="MarkSketch 日本語板書モード画面" /></p>
+
+    </div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="d---git----byok-ai-">D. 左 内蔵 Git ソース管理 ＋ 右 BYOK AI アシスタント</h3>
+
+    <div class="ms-doc-article-wide">
+
+      <p><img src="/assets/img/screenshots/jp/git-ai-studio.png" alt="MarkSketch 日本語 Git &amp; AI 画面" /></p>
+
+    </div>
+  </article>
+</section>
 
     </div>
 
@@ -1672,23 +2107,54 @@
     background: #4ade80;
     display: inline-block;
   }
-  .mq-footer-mail {
+  .mq-footer-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .mq-footer-mail-inline {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 5px;
+    color: #475569;
     font-weight: 600;
-    color: #334155;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 999px;
-    padding: 4px 12px;
     text-decoration: none;
-    transition: border-color 0.14s ease, color 0.14s ease;
+    transition: color 0.14s ease;
   }
-  .mq-footer-mail:hover {
-    border-color: #2563eb;
+  .mq-footer-mail-inline:hover {
     color: #2563eb;
+  }
+  .mq-footer-langs {
+    border-top: 1px solid #eef2f6;
+    padding: 0.85rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.79rem;
+  }
+  .mq-footer-lang-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.79rem;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.14s ease, background 0.14s ease;
+  }
+  .mq-footer-lang-link:hover {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.06);
+  }
+  .mq-footer-lang-link.is-active {
+    color: #0f172a;
+    font-weight: 700;
+    background: #e2e8f0;
   }
   .mq-footer-bottom {
     border-top: 1px solid #e2e8f0;
@@ -1710,9 +2176,9 @@
 
 <footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 pb-4 align-items-start">
-      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
-      <div class="col-lg-4">
+    <div class="row g-4 pb-4 align-items-start justify-content-between">
+      <!-- 좌측: 브랜드 소개 + 공식 스토어 버튼 + 5대 플랫폼 목록 -->
+      <div class="col-lg-5">
         <div class="d-flex align-items-center gap-2 mb-2">
           <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
@@ -1753,113 +2219,106 @@
           </a>
         </div>
 
-        <a href="mailto:support@jiny.app" class="mq-footer-mail">
-          <i class="bi bi-envelope"></i>
-          <span>support@jiny.app</span>
-        </a>
+        <!-- 5대 플랫폼 목록 (스토어 버튼 하단) -->
+        <div class="mq-footer-platforms">
+          <span>macOS</span><span>·</span><span>Windows</span><span>·</span><span>iPad</span><span>·</span><span>iPhone</span><span>·</span><span>Android</span>
+        </div>
       </div>
 
-      <!-- 2열: 제품 -->
-      <div class="col-6 col-md-4 col-lg-2">
-        <div class="mq-footer-heading">製品</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/jp/feature.html" class="mq-footer-link">主な機能</a>
-          </li>
-          
-          <li>
-            <a href="/jp/pricing.html" class="mq-footer-link">料金プラン</a>
-          </li>
-          
-          <li>
-            <a href="/jp/download.html" class="mq-footer-link">ダウンロード</a>
-          </li>
-          
-          <li>
-            <a href="/jp/start/getting-started/01-install.html" class="mq-footer-link">インストールガイド</a>
-          </li>
-          
-          <li>
-            <a href="/jp/changelog.html" class="mq-footer-link">更新履歴 (v1.1.1)</a>
-          </li>
-          
-        </ul>
-      </div>
+      <!-- 우측: 제품 & 매뉴얼 2열 배치 -->
+      <div class="col-lg-6 ms-lg-auto">
+        <div class="row g-4 justify-content-lg-end">
+          <div class="col-6 col-sm-5 col-lg-5">
+            <div class="mq-footer-heading">製品</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/jp/feature.html" class="mq-footer-link">主な機能</a>
+              </li>
+              
+              <li>
+                <a href="/jp/pricing.html" class="mq-footer-link">料金プラン</a>
+              </li>
+              
+              <li>
+                <a href="/jp/download.html" class="mq-footer-link">ダウンロード</a>
+              </li>
+              
+              <li>
+                <a href="/jp/start/getting-started/01-install.html" class="mq-footer-link">インストールガイド</a>
+              </li>
+              
+              <li>
+                <a href="/jp/changelog.html" class="mq-footer-link">更新履歴 (v1.1.1)</a>
+              </li>
+              
+            </ul>
+          </div>
 
-      <!-- 3열: 매뉴얼 -->
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">ドキュメント</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/jp/start/"
-               
-               class="mq-footer-link">ユーザーマニュアル</a>
-          </li>
-          
-          <li>
-            <a href="/jp/syntax/"
-               
-               class="mq-footer-link">標準・拡張記法</a>
-          </li>
-          
-          <li>
-            <a href="/jp/syntax/extended/07-charts-collapse.html"
-               
-               class="mq-footer-link">8種チャート・折りたたみ</a>
-          </li>
-          
-          <li>
-            <a href="/jp/start/export/01-export-formats.html"
-               
-               class="mq-footer-link">7種文書書き出し (PPTX·DOCX)</a>
-          </li>
-          
-          <li>
-            <a href="/jp/start/workspace/01-workspace-explorer.html"
-               
-               class="mq-footer-link">ワークスペース管理</a>
-          </li>
-          
-        </ul>
-      </div>
-
-      <!-- 4열: 특화 기능 · 지원 -->
-      <div class="col-12 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">特化機能・サポート</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/jp/annotation/" class="mq-footer-link">板書・スライド・MP4</a>
-          </li>
-          
-          <li>
-            <a href="/jp/git/" class="mq-footer-link">内蔵 Git 管理</a>
-          </li>
-          
-          <li>
-            <a href="/jp/ai/" class="mq-footer-link">BYOK AI スタジオ</a>
-          </li>
-          
-          <li>
-            <a href="/jp/support.html" class="mq-footer-link">サポート・FAQ</a>
-          </li>
-          
-          <li>
-            <a href="/jp/privacy.html" class="mq-footer-link">利用規約・プライバシー</a>
-          </li>
-          
-        </ul>
+          <div class="col-6 col-sm-6 col-lg-5">
+            <div class="mq-footer-heading">ドキュメント</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/jp/start/"
+                   
+                   class="mq-footer-link">ユーザーマニュアル</a>
+              </li>
+              
+              <li>
+                <a href="/jp/syntax/"
+                   
+                   class="mq-footer-link">標準・拡張記法</a>
+              </li>
+              
+              <li>
+                <a href="/jp/syntax/extended/07-charts-collapse.html"
+                   
+                   class="mq-footer-link">8種チャート・折りたたみ</a>
+              </li>
+              
+              <li>
+                <a href="/jp/start/export/01-export-formats.html"
+                   
+                   class="mq-footer-link">7種文書書き出し (PPTX·DOCX)</a>
+              </li>
+              
+              <li>
+                <a href="/jp/start/workspace/01-workspace-explorer.html"
+                   
+                   class="mq-footer-link">ワークスペース管理</a>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <!-- 하단 언어 선택 바 (7개 국어 · 중앙 배치) -->
+    <div class="mq-footer-langs" aria-label="Language selection">
+      <a href="/" class="mq-footer-lang-link " data-lang="en">English</a>
+      <a href="/ko/" class="mq-footer-lang-link " data-lang="ko">한국어</a>
+      <a href="/jp/" class="mq-footer-lang-link is-active" data-lang="jp">日本語</a>
+      <a href="/zh/" class="mq-footer-lang-link " data-lang="zh">中文</a>
+      <a href="/de/" class="mq-footer-lang-link " data-lang="de">Deutsch</a>
+      <a href="/es/" class="mq-footer-lang-link " data-lang="es">Español</a>
+      <a href="/fr/" class="mq-footer-lang-link " data-lang="fr">Français</a>
+    </div>
+
+    <!-- 하단 바: 그레이스케일 로고 + 저작권 + 문의 메일 + 정책 링크 -->
     <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mq-footer-gray-brand text-secondary">
         <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
         <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. All Rights Reserved.</span>
-        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
+        <span class="text-muted">·</span>
+        <a href="mailto:support@jiny.app" class="mq-footer-mail-inline">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>support@jiny.app</span>
+        </a>
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
         <a href="/jp/support.html" class="mq-footer-link" style="font-size: 0.79rem;">サポート</a>

@@ -770,22 +770,190 @@
     margin-top: 0.25rem;
     margin-bottom: 1.15rem;
   }
-  .bd-content > h2 {
-    font-size: 1.32rem;
-    font-weight: 750;
+  .bd-content > h2,
+  .bd-content section.ms-doc-section > h2,
+  .bd-content section.ms-doc-major > h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
     color: #0f172a;
     margin-top: 2.35rem;
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.45rem;
-    border-bottom: 1px solid #eef2f6;
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
     letter-spacing: -0.015em;
   }
-  .bd-content > h3 {
+  .bd-content > h3,
+  .bd-content article.ms-doc-article > h3,
+  .bd-content section.ms-doc-topic > h3 {
     font-size: 1.08rem;
     font-weight: 700;
-    color: #1e293b;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 0.95rem;
+  }
+  .bd-content > h3 {
     margin-top: 1.65rem;
     margin-bottom: 0.6rem;
+  }
+  /* Semantic editorial hierarchy:
+     - <section class="ms-doc-section"> (##): Title -> Wide Visual Image -> Overview Explanation -> nested <article>s
+     - <article class="ms-doc-article"> (###): Title -> Left Thumbnail + generous 2rem gap + Right Lead & Bullets
+       (Mobile <768px: Title -> Thumbnail -> Lead -> Bullets vertically) */
+  .ms-doc-section {
+    padding: 0.6rem 0 1.4rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+  .ms-doc-section > h2 {
+    margin-top: 1.35rem !important;
+  }
+  .ms-doc-section-media {
+    margin: 0.95rem 0 1rem;
+  }
+  .ms-doc-section-media img {
+    width: 100%;
+    aspect-ratio: 16 / 8.5;
+    max-height: 300px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-section-intro {
+    margin-bottom: 1.35rem;
+  }
+  .ms-doc-section-intro p {
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-section-intro p:first-child {
+    font-weight: 500;
+    color: #1e293b;
+  }
+  .ms-doc-section-intro p:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article,
+  .ms-doc-topic {
+    padding: 1.45rem 0 1.55rem;
+    border-top: 1px solid #eef2f6;
+  }
+  .ms-doc-article:last-child {
+    padding-bottom: 0.45rem;
+  }
+  .ms-doc-article-grid,
+  .ms-doc-topic-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .ms-doc-article-media,
+  .ms-doc-topic-media {
+    width: 215px;
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .ms-doc-article-media img,
+  .ms-doc-topic-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-article-body,
+  .ms-doc-topic-body {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .ms-doc-article-lead,
+  .ms-doc-article-body > p:first-child,
+  .ms-doc-topic-lead {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1.65;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+  }
+  .ms-doc-article-body ul,
+  .ms-doc-article-body ol,
+  .ms-doc-topic-body ul,
+  .ms-doc-topic-body ol {
+    margin-bottom: 0;
+    padding-left: 1.2rem;
+  }
+  .ms-doc-article-body li,
+  .ms-doc-topic-body li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-body li:last-child,
+  .ms-doc-topic-body li:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article-body > p:not(.ms-doc-article-lead) {
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide {
+    margin-top: 0.95rem;
+  }
+  .ms-doc-article-wide ul,
+  .ms-doc-article-wide ol {
+    margin-bottom: 0.5rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-article-wide li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-wide p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide > :last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-section-intro ul,
+  .ms-doc-section-intro ol {
+    margin-bottom: 0.65rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-section-intro li {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-section-intro > :last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 767.98px) {
+    .ms-doc-section-media img {
+      aspect-ratio: 16 / 9.5;
+      max-height: 220px;
+    }
+    .ms-doc-article-grid,
+    .ms-doc-topic-grid {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .ms-doc-article-media,
+    .ms-doc-topic-media {
+      width: 100%;
+    }
   }
   .bd-content > p,
   .bd-content > ul li,
@@ -829,16 +997,96 @@
     margin: 2rem 0;
     opacity: 1;
   }
-  .bd-content pre {
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
+  .bd-content div.highlighter-rouge {
+    margin: 1.15rem 0;
   }
+  .bd-content div.highlight,
+  .bd-content .highlight {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0;
+    border-radius: 0;
+  }
+  .bd-content pre,
+  .bd-content .highlight pre {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    padding: 1.05rem 1.25rem !important;
+    margin: 0 !important;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.68;
+  }
+  .bd-content pre code,
+  .bd-content .highlight pre code {
+    background: transparent !important;
+    color: #f1f5f9 !important;
+    padding: 0 !important;
+    font-size: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  /* High-contrast Dark Studio Rouge Syntax Palette (WCAG AAA on #0f172a) */
+  .bd-content .highlight .p,
+  .bd-content .highlight .pi { color: #38bdf8 !important; font-weight: 600; }
+  .bd-content .highlight .gh,
+  .bd-content .highlight .gu { color: #93c5fd !important; font-weight: 700; }
+  .bd-content .highlight .gs { color: #ffffff !important; font-weight: 700; }
+  .bd-content .highlight .ge,
+  .bd-content .highlight .ges { color: #e2e8f0 !important; font-style: italic; }
+  .bd-content .highlight .gt { color: #a5b4fc !important; }
+  .bd-content .highlight .sb,
+  .bd-content .highlight .s,
+  .bd-content .highlight .s1,
+  .bd-content .highlight .s2,
+  .bd-content .highlight .sc,
+  .bd-content .highlight .sh,
+  .bd-content .highlight .si,
+  .bd-content .highlight .sr,
+  .bd-content .highlight .ss,
+  .bd-content .highlight .sx { color: #86efac !important; }
+  .bd-content .highlight .nv,
+  .bd-content .highlight .na,
+  .bd-content .highlight .nl { color: #fcd34d !important; }
+  .bd-content .highlight .se { color: #f9a8d4 !important; font-weight: 600; }
+  .bd-content .highlight .nt,
+  .bd-content .highlight .k,
+  .bd-content .highlight .kc,
+  .bd-content .highlight .kd,
+  .bd-content .highlight .kn,
+  .bd-content .highlight .kp,
+  .bd-content .highlight .kr,
+  .bd-content .highlight .kt,
+  .bd-content .highlight .o { color: #c4b5fd !important; }
+  .bd-content .highlight .m,
+  .bd-content .highlight .mi,
+  .bd-content .highlight .mf,
+  .bd-content .highlight .mh,
+  .bd-content .highlight .mo,
+  .bd-content .highlight .nb,
+  .bd-content .highlight .nc,
+  .bd-content .highlight .nf,
+  .bd-content .highlight .nn,
+  .bd-content .highlight .no { color: #7dd3fc !important; }
+  .bd-content .highlight .c,
+  .bd-content .highlight .c1,
+  .bd-content .highlight .cm,
+  .bd-content .highlight .cp,
+  .bd-content .highlight .cs,
+  .bd-content .highlight .go,
+  .bd-content .highlight .gp { color: #94a3b8 !important; }
+  .bd-content .highlight .gd,
+  .bd-content .highlight .err,
+  .bd-content .highlight .gr { color: #fca5a5 !important; }
+  .bd-content .highlight .gi { color: #86efac !important; }
   .bd-content code:not(pre code) {
     background: #f1f5f9;
-    color: #1e293b;
-    padding: 0.12rem 0.38rem;
+    color: #0f172a;
+    padding: 0.14rem 0.42rem;
     border-radius: 5px;
     font-size: 0.86em;
+    border: 1px solid #e2e8f0;
   }
 </style>
 
@@ -1452,99 +1700,172 @@
   <p><strong>設計ポリシー（読み取り専用・原本保護）</strong>：MarkSketch の中核は Markdown 執筆スタジオです。そのため PDF 編集機能（テキスト削除やページ結合等）は持たず、<strong>原本 <code class="language-plaintext highlighter-rouge">.pdf</code> ファイルは一切書き換えない読み取り専用として安全に保護</strong>します。すべての下線・蛍光ペン・メモは別サイドカーファイル（<code class="language-plaintext highlighter-rouge">.pdf.mkink</code>）へベクター形式で保存されます。</p>
 </blockquote>
 
-<hr />
+<section class="ms-doc-section">
+  <h2 id="pdf-">1. PDF ファイルの開き方と読み取り専用ビューアー</h2>
 
-<h2 id="1-pdf-ファイルの開き方と読み取り専用ビューアー">1. PDF ファイルの開き方と読み取り専用ビューアー</h2>
-
-<h3 id="pdf-を開く4つの方法">PDF を開く4つの方法</h3>
-<ol>
-  <li><strong>ワークスペースエクスプローラー</strong>：左ファイルツリー内の <code class="language-plaintext highlighter-rouge">.pdf</code> ファイル（赤い PDF バッジアイコン）をクリックして直接開く</li>
-  <li><strong>Markdown 文書内のリンク</strong>：講義ノート <code class="language-plaintext highlighter-rouge">.md</code> 内に <code class="language-plaintext highlighter-rouge">[参考文献](./papers/paper01.pdf)</code> のように記述した相対パスリンクをクリック</li>
-  <li><strong>開くショートカット（<code class="language-plaintext highlighter-rouge">⌘O</code> / <code class="language-plaintext highlighter-rouge">Ctrl+O</code>）</strong>：ファイル選択ダイアログから <code class="language-plaintext highlighter-rouge">.pdf</code> ファイルを選択</li>
-  <li><strong>OS ファイルマネージャーから開く</strong>：macOS Finder・Windows エクスプローラー・iOS / iPadOS ファイルアプリ・Android ファイルマネージャーから「MarkSketch で開く」を選択 <em>(デスクトップで単独 <code class="language-plaintext highlighter-rouge">.pdf</code> を開いた場合、その親フォルダをワークスペースへ自動登録するか1回提案)</em></li>
-</ol>
-
-<h3 id="pdf-専用上部コントロールバー8言語リアルタイム対応">PDF 専用上部コントロールバー（8言語リアルタイム対応）</h3>
-<ul>
-  <li><strong>読み取り専用バッジ（読み取り専用）</strong>：PDF タブでは Markdown 書式ツールバーや <code class="language-plaintext highlighter-rouge">Code</code> / <code class="language-plaintext highlighter-rouge">分割</code> モードが自動非表示になり、編集ロックが強制されます。</li>
-  <li><strong>ページ移動（<code class="language-plaintext highlighter-rouge">◀ 現在 / 全体 ▶</code>）</strong>：連続スクロールまたはボタンで目的のページへ即座に移動できます。</li>
-  <li><strong>目次（目次・macOS・iPad / iPhone・Android）</strong>：PDF 内蔵アウトライン（しおりツリー）をポップオーバーで開き、論文の章・節へワンクリックジャンプできます。</li>
-  <li><strong>文書内検索（<code class="language-plaintext highlighter-rouge">⌘F</code>・macOS・iPad / iPhone）</strong>：PDF 本文テキストを検索し、一致箇所へ即座に移動します。</li>
-  <li><strong>倍率調整（<code class="language-plaintext highlighter-rouge">-</code>・<code class="language-plaintext highlighter-rouge">%</code>・<code class="language-plaintext highlighter-rouge">+</code>・<code class="language-plaintext highlighter-rouge">幅に合わせる</code>）</strong>：拡大・縮小およびウィンドウ幅への自動フィットに対応します。</li>
-  <li><strong>板書入り PDF コピーのエクスポート（<code class="language-plaintext highlighter-rouge">⇪</code>）</strong>：原本 PDF には一切触れず、現在の <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> 板書を合成した配布用コピー（<code class="language-plaintext highlighter-rouge">&lt;ファイル名&gt;_annotated.pdf</code>）を別名で書き出します。</li>
-  <li><strong>外部アプリで開く（<code class="language-plaintext highlighter-rouge">↗</code>）</strong>：OS 標準の PDF ビューアー（プレビュー・Edge・Acrobat 等）へ即座に引き渡せます。</li>
-</ul>
-
-<hr />
-
-<h2 id="2-原本非破壊の-pdfmkink-v2-マルチページ板書">2. 原本非破壊の <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> v2 マルチページ板書</h2>
-
-<figure class="my-4">
-  <img src="/assets/img/features/man_mkink_sidecar.jpg" alt="原本 PDF ファイルを一切傷つけず、ページごとのベクター板書を .pdf.mkink サイドカーへ分離保存して全4プラットフォーム間で 100% 同一に引き継げます。" loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
-  
-  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
-    原本 PDF ファイルを一切傷つけず、ページごとのベクター板書を .pdf.mkink サイドカーへ分離保存して全4プラットフォーム間で 100% 同一に引き継げます。
-  </figcaption>
-  
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/feat_showcase_pdf_ink.jpg" alt="1. PDF ファイルの開き方と読み取り専用ビューアー" loading="lazy" />
 </figure>
 
-<p>Markdown 文書は単一の縦スクロールページのため <code class="language-plaintext highlighter-rouge">&lt;文書名&gt;.mkink</code>（v1）を用いますが、PDF は複数ページで構成され、同一フォルダ内に同名の <code class="language-plaintext highlighter-rouge">.md</code> と <code class="language-plaintext highlighter-rouge">.pdf</code> が共存することもあります。これを明確に分離するため <strong><code class="language-plaintext highlighter-rouge">.pdf.mkink</code> v2 フォーマット</strong> を採用しました。</p>
+  <article class="ms-doc-article">
+    <h3 id="pdf-4">PDF を開く4つの方法</h3>
 
-<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>research_seminar/
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_explorer_drag.jpg" alt="PDF を開く4つの方法" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ol>
+          <li><strong>ワークスペースエクスプローラー</strong>：左ファイルツリー内の <code class="language-plaintext highlighter-rouge">.pdf</code> ファイル（赤い PDF バッジアイコン）をクリックして直接開く</li>
+          <li><strong>Markdown 文書内のリンク</strong>：講義ノート <code class="language-plaintext highlighter-rouge">.md</code> 内に <code class="language-plaintext highlighter-rouge">[参考文献](./papers/paper01.pdf)</code> のように記述した相対パスリンクをクリック</li>
+          <li><strong>開くショートカット（<code class="language-plaintext highlighter-rouge">⌘O</code> / <code class="language-plaintext highlighter-rouge">Ctrl+O</code>）</strong>：ファイル選択ダイアログから <code class="language-plaintext highlighter-rouge">.pdf</code> ファイルを選択</li>
+          <li><strong>OS ファイルマネージャーから開く</strong>：macOS Finder・Windows エクスプローラー・iOS / iPadOS ファイルアプリ・Android ファイルマネージャーから「MarkSketch で開く」を選択 <em>(デスクトップで単独 <code class="language-plaintext highlighter-rouge">.pdf</code> を開いた場合、その親フォルダをワークスペースへ自動登録するか1回提案)</em></li>
+        </ol>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="pdf-8">PDF 専用上部コントロールバー（8言語リアルタイム対応）</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/strength_06_ai_global.jpg" alt="PDF 専用上部コントロールバー（8言語リアルタイム対応）" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>読み取り専用バッジ（読み取り専用）</strong>：PDF タブでは Markdown 書式ツールバーや <code class="language-plaintext highlighter-rouge">Code</code> / <code class="language-plaintext highlighter-rouge">分割</code> モードが自動非表示になり、編集ロックが強制されます。</li>
+          <li><strong>ページ移動（<code class="language-plaintext highlighter-rouge">◀ 現在 / 全体 ▶</code>）</strong>：連続スクロールまたはボタンで目的のページへ即座に移動できます。</li>
+          <li><strong>目次（目次・macOS・iPad / iPhone・Android）</strong>：PDF 内蔵アウトライン（しおりツリー）をポップオーバーで開き、論文の章・節へワンクリックジャンプできます。</li>
+        </ul>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ul>
+        <li><strong>文書内検索（<code class="language-plaintext highlighter-rouge">⌘F</code>・macOS・iPad / iPhone）</strong>：PDF 本文テキストを検索し、一致箇所へ即座に移動します。</li>
+        <li><strong>倍率調整（<code class="language-plaintext highlighter-rouge">-</code>・<code class="language-plaintext highlighter-rouge">%</code>・<code class="language-plaintext highlighter-rouge">+</code>・<code class="language-plaintext highlighter-rouge">幅に合わせる</code>）</strong>：拡大・縮小およびウィンドウ幅への自動フィットに対応します。</li>
+        <li><strong>板書入り PDF コピーのエクスポート（<code class="language-plaintext highlighter-rouge">⇪</code>）</strong>：原本 PDF には一切触れず、現在の <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> 板書を合成した配布用コピー（<code class="language-plaintext highlighter-rouge">&lt;ファイル名&gt;_annotated.pdf</code>）を別名で書き出します。</li>
+        <li><strong>外部アプリで開く（<code class="language-plaintext highlighter-rouge">↗</code>）</strong>：OS 標準の PDF ビューアー（プレビュー・Edge・Acrobat 等）へ即座に引き渡せます。</li>
+      </ul>
+
+    </div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="pdfmkink-v2-">2. 原本非破壊の <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> v2 マルチページ板書</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/man_mkink_sidecar.jpg" alt="2. 原本非破壊の .pdf.mkink v2 マルチページ板書" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>原本 PDF ファイルを一切傷つけず、ページごとのベクター板書を .pdf.mkink サイドカーへ分離保存して全4プラットフォーム間で 100% 同一に引き継げます。</p>
+
+    <p>Markdown 文書は単一の縦スクロールページのため <code class="language-plaintext highlighter-rouge">&lt;文書名&gt;.mkink</code>（v1）を用いますが、PDF は複数ページで構成され、同一フォルダ内に同名の <code class="language-plaintext highlighter-rouge">.md</code> と <code class="language-plaintext highlighter-rouge">.pdf</code> が共存することもあります。これを明確に分離するため <strong><code class="language-plaintext highlighter-rouge">.pdf.mkink</code> v2 フォーマット</strong> を採用しました。</p>
+
+    <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>research_seminar/
 ├── 01_paper_summary.md            ← Markdown 文書
 ├── 01_paper_summary.mkink         ← Markdown 用板書（v1）
 ├── 01_paper_summary.pdf           ← 原本 PDF（絶対に書き換わらない）
 └── 01_paper_summary.pdf.mkink     ← PDF 用マルチページ板書（v2・競合なし）
-</code></pre></div></div>
+</code></pre></div>    </div>
 
-<h3 id="pdfmkink-v2-の主な特長"><code class="language-plaintext highlighter-rouge">.pdf.mkink</code> v2 の主な特長</h3>
-<ul>
-  <li><strong>ページ別正規化座標（<code class="language-plaintext highlighter-rouge">0.0 〜 1.0</code>）</strong>：各ページ（<code class="language-plaintext highlighter-rouge">"0"</code>, <code class="language-plaintext highlighter-rouge">"1"</code>, <code class="language-plaintext highlighter-rouge">"2"</code> …）の左上原点基準の比率座標でベクターストロークを保存します。解像度やズーム倍率が変わっても、<strong>macOS・Windows・iPad・iPhone・Android の5大デバイス間でファイルを共有しても、下線や蛍光ペンの位置が 1px のズレもなく揃います</strong>。</li>
-  <li><strong>スタイラス専用板書＆8種ベクターツール</strong>：iPad <strong>Apple Pencil</strong>、Galaxy Tab <strong>S-Pen</strong>、Windows <strong>Surface Pen</strong> の専用モードにそのまま対応し、上部の <strong>板書</strong> ボタンを押せば従来の板書ツールバー（ペン・乗算ブレンド蛍光ペン・直線・矢印・四角形・楕円・テキストメモ・消しゴム、<code class="language-plaintext highlighter-rouge">Shift</code> 角度／正比スナップ、元に戻す／やり直し／全消去）をそのまま使えます。</li>
-  <li><strong>自動保存＆ファイル操作の同伴同期</strong>：書き込んだ瞬間に <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> へ自動保存され、ワークスペース上で PDF ファイルの名前変更・移動・削除を行うと紐づく <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> も同時に処理されます。すべての板書を消去すると空の <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> は自動削除されます。</li>
-</ul>
+  </div>
 
-<hr />
+  <article class="ms-doc-article">
+    <h3 id="pdfmkink-v2--1"><code class="language-plaintext highlighter-rouge">.pdf.mkink</code> v2 の主な特長</h3>
 
-<h2 id="3-169-pdf-プレゼンテーションモードp--発表">3. 16:9 PDF プレゼンテーションモード（<code class="language-plaintext highlighter-rouge">⌥⌘P</code> / 発表）</h2>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/feat_showcase_pdf_ink.jpg" alt=".pdf.mkink v2 の主な特長" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<figure class="my-4">
-  <img src="/assets/img/annotation/promo_annotation_pdf_pptx.jpg" alt="PDF プレゼンテーションモードではページの横幅に合わせてくっきり拡大され、上下スクロールとライブ板書が同時に機能します。" loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
-  
-  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
-    PDF プレゼンテーションモードではページの横幅に合わせてくっきり拡大され、上下スクロールとライブ板書が同時に機能します。
-  </figcaption>
-  
+        <ul>
+          <li><strong>ページ別正規化座標（<code class="language-plaintext highlighter-rouge">0.0 〜 1.0</code>）</strong>：各ページ（<code class="language-plaintext highlighter-rouge">"0"</code>, <code class="language-plaintext highlighter-rouge">"1"</code>, <code class="language-plaintext highlighter-rouge">"2"</code> …）の左上原点基準の比率座標でベクターストロークを保存します。解像度やズーム倍率が変わっても、<strong>macOS・Windows・iPad・iPhone・Android の5大デバイス間でファイルを共有しても、下線や蛍光ペンの位置が 1px のズレもなく揃います</strong>。</li>
+          <li><strong>スタイラス専用板書＆8種ベクターツール</strong>：iPad <strong>Apple Pencil</strong>、Galaxy Tab <strong>S-Pen</strong>、Windows <strong>Surface Pen</strong> の専用モードにそのまま対応し、上部の <strong>板書</strong> ボタンを押せば従来の板書ツールバー（ペン・乗算ブレンド蛍光ペン・直線・矢印・四角形・楕円・テキストメモ・消しゴム、<code class="language-plaintext highlighter-rouge">Shift</code> 角度／正比スナップ、元に戻す／やり直し／全消去）をそのまま使えます。</li>
+        </ul>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ul>
+        <li><strong>自動保存＆ファイル操作の同伴同期</strong>：書き込んだ瞬間に <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> へ自動保存され、ワークスペース上で PDF ファイルの名前変更・移動・削除を行うと紐づく <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> も同時に処理されます。すべての板書を消去すると空の <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> は自動削除されます。</li>
+      </ul>
+
+    </div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="pdf-p--">3. 16:9 PDF プレゼンテーションモード（<code class="language-plaintext highlighter-rouge">⌥⌘P</code> / 発表）</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/feat_showcase_slides_studio.jpg" alt="3. 16:9 PDF プレゼンテーションモード（⌥⌘P / 発表）" loading="lazy" />
 </figure>
 
-<p>論文ゼミ、PDF 教材を使った講義、スライド PDF 発表に向けて、PDF でも Markdown と同じ <strong>16:9 プレゼンテーションスタジオ</strong> を即座に起動できます。</p>
+  <div class="ms-doc-section-intro">
 
-<h3 id="1ページ--1スライドスマート横幅フィットスクロール">1ページ ＝ 1スライド＆スマート横幅フィットスクロール</h3>
-<ul>
-  <li><strong>縦長文書（A4 論文・2段組み論文・教材 PDF）</strong>：16:9 画面で文字が小さくならないよう <strong>ページ横幅に 100% フィットして大きく拡大表示</strong> し、トラックパッド・マウスホイール・<code class="language-plaintext highlighter-rouge">↑</code> / <code class="language-plaintext highlighter-rouge">↓</code> キーで <strong>滑らかに上下スクロール</strong> しながら解説できます。</li>
-  <li><strong>横長スライド PDF（16:9 発表資料）</strong>：画面に隙間なく中央フィットして表示されます。</li>
-  <li><strong>既存の <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> 板書自動表示 ＋ ライブ板書レイヤー</strong>：事前に仕込んだ <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> の下線や蛍光ペンは背景レイヤーとして一緒にスクロールし、発表中に即興で描くレーザーポインター・ペン・蛍光ペン・矢印もスクロール位置へ 1:1 で連動します。</li>
-  <li><strong>発表スタジオツールの共通利用</strong>：
-    <ul>
-      <li><strong><code class="language-plaintext highlighter-rouge">←</code> / <code class="language-plaintext highlighter-rouge">→</code>・<code class="language-plaintext highlighter-rouge">Space</code></strong>：前／次のページ移動（現在閲覧中の PDF ページから即開始）</li>
-      <li><strong><code class="language-plaintext highlighter-rouge">G</code></strong>：全ページサムネイルグリッドから目的のページへ一発ジャンプ</li>
-      <li><strong><code class="language-plaintext highlighter-rouge">K</code></strong>：独立した <strong>黒板・ホワイトボード・方眼</strong> ボードモードへ切替</li>
-      <li><strong><code class="language-plaintext highlighter-rouge">R</code> / <code class="language-plaintext highlighter-rouge">M</code>（macOS）</strong>：PDF 論文発表のスクロール・ライブ板書・黒板解説まで <strong>1080p / 4K MP4 講義動画</strong> として録画・自動結合</li>
-    </ul>
-  </li>
-</ul>
+    <p>PDF プレゼンテーションモードではページの横幅に合わせてくっきり拡大され、上下スクロールとライブ板書が同時に機能します。</p>
 
-<hr />
+    <p>論文ゼミ、PDF 教材を使った講義、スライド PDF 発表に向けて、PDF でも Markdown と同じ <strong>16:9 プレゼンテーションスタジオ</strong> を即座に起動できます。</p>
 
-<table>
-  <tbody>
-    <tr>
-      <td><a href="/jp/start/annotation/04-slides-mp4.html">← 前へ：6.4 16:9 スライド発表と MP4 講義録画スタジオ</a></td>
-      <td><a href="/jp/start/index.html">マニュアルトップ</a></td>
-      <td><a href="/jp/start/git/01-init-diff-staging.html">次へ：7.1 内蔵 Git リポジトリ初期化と変更管理 →</a></td>
-    </tr>
-  </tbody>
-</table>
+  </div>
+
+  <article class="ms-doc-article">
+    <h3 id="section">1ページ ＝ 1スライド＆スマート横幅フィットスクロール</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_kbd_scroll.jpg" alt="1ページ ＝ 1スライド＆スマート横幅フィットスクロール" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>縦長文書（A4 論文・2段組み論文・教材 PDF）</strong>：16:9 画面で文字が小さくならないよう <strong>ページ横幅に 100% フィットして大きく拡大表示</strong> し、トラックパッド・マウスホイール・<code class="language-plaintext highlighter-rouge">↑</code> / <code class="language-plaintext highlighter-rouge">↓</code> キーで <strong>滑らかに上下スクロール</strong> しながら解説できます。</li>
+          <li><strong>横長スライド PDF（16:9 発表資料）</strong>：画面に隙間なく中央フィットして表示されます。</li>
+          <li><strong>既存の <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> 板書自動表示 ＋ ライブ板書レイヤー</strong>：事前に仕込んだ <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> の下線や蛍光ペンは背景レイヤーとして一緒にスクロールし、発表中に即興で描くレーザーポインター・ペン・蛍光ペン・矢印もスクロール位置へ 1:1 で連動します。</li>
+        </ul>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ul>
+        <li><strong>発表スタジオツールの共通利用</strong>：
+          <ul>
+            <li><strong><code class="language-plaintext highlighter-rouge">←</code> / <code class="language-plaintext highlighter-rouge">→</code>・<code class="language-plaintext highlighter-rouge">Space</code></strong>：前／次のページ移動（現在閲覧中の PDF ページから即開始）</li>
+            <li><strong><code class="language-plaintext highlighter-rouge">G</code></strong>：全ページサムネイルグリッドから目的のページへ一発ジャンプ</li>
+            <li><strong><code class="language-plaintext highlighter-rouge">K</code></strong>：独立した <strong>黒板・ホワイトボード・方眼</strong> ボードモードへ切替</li>
+            <li><strong><code class="language-plaintext highlighter-rouge">R</code> / <code class="language-plaintext highlighter-rouge">M</code>（macOS）</strong>：PDF 論文発表のスクロール・ライブ板書・黒板解説まで <strong>1080p / 4K MP4 講義動画</strong> として録画・自動結合</li>
+          </ul>
+        </li>
+      </ul>
+
+      <table>
+        <tbody>
+          <tr>
+            <td><a href="/jp/start/annotation/04-slides-mp4.html">← 前へ：6.4 16:9 スライド発表と MP4 講義録画スタジオ</a></td>
+            <td><a href="/jp/start/index.html">マニュアルトップ</a></td>
+            <td><a href="/jp/start/git/01-init-diff-staging.html">次へ：7.1 内蔵 Git リポジトリ初期化と変更管理 →</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+  </article>
+</section>
 
     </div>
 
@@ -1645,23 +1966,54 @@
     background: #4ade80;
     display: inline-block;
   }
-  .mq-footer-mail {
+  .mq-footer-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .mq-footer-mail-inline {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 5px;
+    color: #475569;
     font-weight: 600;
-    color: #334155;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 999px;
-    padding: 4px 12px;
     text-decoration: none;
-    transition: border-color 0.14s ease, color 0.14s ease;
+    transition: color 0.14s ease;
   }
-  .mq-footer-mail:hover {
-    border-color: #2563eb;
+  .mq-footer-mail-inline:hover {
     color: #2563eb;
+  }
+  .mq-footer-langs {
+    border-top: 1px solid #eef2f6;
+    padding: 0.85rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.79rem;
+  }
+  .mq-footer-lang-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.79rem;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.14s ease, background 0.14s ease;
+  }
+  .mq-footer-lang-link:hover {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.06);
+  }
+  .mq-footer-lang-link.is-active {
+    color: #0f172a;
+    font-weight: 700;
+    background: #e2e8f0;
   }
   .mq-footer-bottom {
     border-top: 1px solid #e2e8f0;
@@ -1683,9 +2035,9 @@
 
 <footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 pb-4 align-items-start">
-      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
-      <div class="col-lg-4">
+    <div class="row g-4 pb-4 align-items-start justify-content-between">
+      <!-- 좌측: 브랜드 소개 + 공식 스토어 버튼 + 5대 플랫폼 목록 -->
+      <div class="col-lg-5">
         <div class="d-flex align-items-center gap-2 mb-2">
           <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
@@ -1726,113 +2078,106 @@
           </a>
         </div>
 
-        <a href="mailto:support@jiny.app" class="mq-footer-mail">
-          <i class="bi bi-envelope"></i>
-          <span>support@jiny.app</span>
-        </a>
+        <!-- 5대 플랫폼 목록 (스토어 버튼 하단) -->
+        <div class="mq-footer-platforms">
+          <span>macOS</span><span>·</span><span>Windows</span><span>·</span><span>iPad</span><span>·</span><span>iPhone</span><span>·</span><span>Android</span>
+        </div>
       </div>
 
-      <!-- 2열: 제품 -->
-      <div class="col-6 col-md-4 col-lg-2">
-        <div class="mq-footer-heading">製品</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/jp/feature.html" class="mq-footer-link">主な機能</a>
-          </li>
-          
-          <li>
-            <a href="/jp/pricing.html" class="mq-footer-link">料金プラン</a>
-          </li>
-          
-          <li>
-            <a href="/jp/download.html" class="mq-footer-link">ダウンロード</a>
-          </li>
-          
-          <li>
-            <a href="/jp/start/getting-started/01-install.html" class="mq-footer-link">インストールガイド</a>
-          </li>
-          
-          <li>
-            <a href="/jp/changelog.html" class="mq-footer-link">更新履歴 (v1.1.1)</a>
-          </li>
-          
-        </ul>
-      </div>
+      <!-- 우측: 제품 & 매뉴얼 2열 배치 -->
+      <div class="col-lg-6 ms-lg-auto">
+        <div class="row g-4 justify-content-lg-end">
+          <div class="col-6 col-sm-5 col-lg-5">
+            <div class="mq-footer-heading">製品</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/jp/feature.html" class="mq-footer-link">主な機能</a>
+              </li>
+              
+              <li>
+                <a href="/jp/pricing.html" class="mq-footer-link">料金プラン</a>
+              </li>
+              
+              <li>
+                <a href="/jp/download.html" class="mq-footer-link">ダウンロード</a>
+              </li>
+              
+              <li>
+                <a href="/jp/start/getting-started/01-install.html" class="mq-footer-link">インストールガイド</a>
+              </li>
+              
+              <li>
+                <a href="/jp/changelog.html" class="mq-footer-link">更新履歴 (v1.1.1)</a>
+              </li>
+              
+            </ul>
+          </div>
 
-      <!-- 3열: 매뉴얼 -->
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">ドキュメント</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/jp/start/"
-               
-               class="mq-footer-link">ユーザーマニュアル</a>
-          </li>
-          
-          <li>
-            <a href="/jp/syntax/"
-               
-               class="mq-footer-link">標準・拡張記法</a>
-          </li>
-          
-          <li>
-            <a href="/jp/syntax/extended/07-charts-collapse.html"
-               
-               class="mq-footer-link">8種チャート・折りたたみ</a>
-          </li>
-          
-          <li>
-            <a href="/jp/start/export/01-export-formats.html"
-               
-               class="mq-footer-link">7種文書書き出し (PPTX·DOCX)</a>
-          </li>
-          
-          <li>
-            <a href="/jp/start/workspace/01-workspace-explorer.html"
-               
-               class="mq-footer-link">ワークスペース管理</a>
-          </li>
-          
-        </ul>
-      </div>
-
-      <!-- 4열: 특화 기능 · 지원 -->
-      <div class="col-12 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">特化機能・サポート</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/jp/annotation/" class="mq-footer-link">板書・スライド・MP4</a>
-          </li>
-          
-          <li>
-            <a href="/jp/git/" class="mq-footer-link">内蔵 Git 管理</a>
-          </li>
-          
-          <li>
-            <a href="/jp/ai/" class="mq-footer-link">BYOK AI スタジオ</a>
-          </li>
-          
-          <li>
-            <a href="/jp/support.html" class="mq-footer-link">サポート・FAQ</a>
-          </li>
-          
-          <li>
-            <a href="/jp/privacy.html" class="mq-footer-link">利用規約・プライバシー</a>
-          </li>
-          
-        </ul>
+          <div class="col-6 col-sm-6 col-lg-5">
+            <div class="mq-footer-heading">ドキュメント</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/jp/start/"
+                   
+                   class="mq-footer-link">ユーザーマニュアル</a>
+              </li>
+              
+              <li>
+                <a href="/jp/syntax/"
+                   
+                   class="mq-footer-link">標準・拡張記法</a>
+              </li>
+              
+              <li>
+                <a href="/jp/syntax/extended/07-charts-collapse.html"
+                   
+                   class="mq-footer-link">8種チャート・折りたたみ</a>
+              </li>
+              
+              <li>
+                <a href="/jp/start/export/01-export-formats.html"
+                   
+                   class="mq-footer-link">7種文書書き出し (PPTX·DOCX)</a>
+              </li>
+              
+              <li>
+                <a href="/jp/start/workspace/01-workspace-explorer.html"
+                   
+                   class="mq-footer-link">ワークスペース管理</a>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <!-- 하단 언어 선택 바 (7개 국어 · 중앙 배치) -->
+    <div class="mq-footer-langs" aria-label="Language selection">
+      <a href="/" class="mq-footer-lang-link " data-lang="en">English</a>
+      <a href="/ko/" class="mq-footer-lang-link " data-lang="ko">한국어</a>
+      <a href="/jp/" class="mq-footer-lang-link is-active" data-lang="jp">日本語</a>
+      <a href="/zh/" class="mq-footer-lang-link " data-lang="zh">中文</a>
+      <a href="/de/" class="mq-footer-lang-link " data-lang="de">Deutsch</a>
+      <a href="/es/" class="mq-footer-lang-link " data-lang="es">Español</a>
+      <a href="/fr/" class="mq-footer-lang-link " data-lang="fr">Français</a>
+    </div>
+
+    <!-- 하단 바: 그레이스케일 로고 + 저작권 + 문의 메일 + 정책 링크 -->
     <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mq-footer-gray-brand text-secondary">
         <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
         <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. All Rights Reserved.</span>
-        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
+        <span class="text-muted">·</span>
+        <a href="mailto:support@jiny.app" class="mq-footer-mail-inline">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>support@jiny.app</span>
+        </a>
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
         <a href="/jp/support.html" class="mq-footer-link" style="font-size: 0.79rem;">サポート</a>

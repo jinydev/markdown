@@ -770,22 +770,190 @@
     margin-top: 0.25rem;
     margin-bottom: 1.15rem;
   }
-  .bd-content > h2 {
-    font-size: 1.32rem;
-    font-weight: 750;
+  .bd-content > h2,
+  .bd-content section.ms-doc-section > h2,
+  .bd-content section.ms-doc-major > h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
     color: #0f172a;
     margin-top: 2.35rem;
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.45rem;
-    border-bottom: 1px solid #eef2f6;
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
     letter-spacing: -0.015em;
   }
-  .bd-content > h3 {
+  .bd-content > h3,
+  .bd-content article.ms-doc-article > h3,
+  .bd-content section.ms-doc-topic > h3 {
     font-size: 1.08rem;
     font-weight: 700;
-    color: #1e293b;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 0.95rem;
+  }
+  .bd-content > h3 {
     margin-top: 1.65rem;
     margin-bottom: 0.6rem;
+  }
+  /* Semantic editorial hierarchy:
+     - <section class="ms-doc-section"> (##): Title -> Wide Visual Image -> Overview Explanation -> nested <article>s
+     - <article class="ms-doc-article"> (###): Title -> Left Thumbnail + generous 2rem gap + Right Lead & Bullets
+       (Mobile <768px: Title -> Thumbnail -> Lead -> Bullets vertically) */
+  .ms-doc-section {
+    padding: 0.6rem 0 1.4rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+  .ms-doc-section > h2 {
+    margin-top: 1.35rem !important;
+  }
+  .ms-doc-section-media {
+    margin: 0.95rem 0 1rem;
+  }
+  .ms-doc-section-media img {
+    width: 100%;
+    aspect-ratio: 16 / 8.5;
+    max-height: 300px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-section-intro {
+    margin-bottom: 1.35rem;
+  }
+  .ms-doc-section-intro p {
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-section-intro p:first-child {
+    font-weight: 500;
+    color: #1e293b;
+  }
+  .ms-doc-section-intro p:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article,
+  .ms-doc-topic {
+    padding: 1.45rem 0 1.55rem;
+    border-top: 1px solid #eef2f6;
+  }
+  .ms-doc-article:last-child {
+    padding-bottom: 0.45rem;
+  }
+  .ms-doc-article-grid,
+  .ms-doc-topic-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .ms-doc-article-media,
+  .ms-doc-topic-media {
+    width: 215px;
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .ms-doc-article-media img,
+  .ms-doc-topic-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-article-body,
+  .ms-doc-topic-body {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .ms-doc-article-lead,
+  .ms-doc-article-body > p:first-child,
+  .ms-doc-topic-lead {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1.65;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+  }
+  .ms-doc-article-body ul,
+  .ms-doc-article-body ol,
+  .ms-doc-topic-body ul,
+  .ms-doc-topic-body ol {
+    margin-bottom: 0;
+    padding-left: 1.2rem;
+  }
+  .ms-doc-article-body li,
+  .ms-doc-topic-body li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-body li:last-child,
+  .ms-doc-topic-body li:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article-body > p:not(.ms-doc-article-lead) {
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide {
+    margin-top: 0.95rem;
+  }
+  .ms-doc-article-wide ul,
+  .ms-doc-article-wide ol {
+    margin-bottom: 0.5rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-article-wide li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-wide p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide > :last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-section-intro ul,
+  .ms-doc-section-intro ol {
+    margin-bottom: 0.65rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-section-intro li {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-section-intro > :last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 767.98px) {
+    .ms-doc-section-media img {
+      aspect-ratio: 16 / 9.5;
+      max-height: 220px;
+    }
+    .ms-doc-article-grid,
+    .ms-doc-topic-grid {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .ms-doc-article-media,
+    .ms-doc-topic-media {
+      width: 100%;
+    }
   }
   .bd-content > p,
   .bd-content > ul li,
@@ -829,16 +997,96 @@
     margin: 2rem 0;
     opacity: 1;
   }
-  .bd-content pre {
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
+  .bd-content div.highlighter-rouge {
+    margin: 1.15rem 0;
   }
+  .bd-content div.highlight,
+  .bd-content .highlight {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0;
+    border-radius: 0;
+  }
+  .bd-content pre,
+  .bd-content .highlight pre {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    padding: 1.05rem 1.25rem !important;
+    margin: 0 !important;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.68;
+  }
+  .bd-content pre code,
+  .bd-content .highlight pre code {
+    background: transparent !important;
+    color: #f1f5f9 !important;
+    padding: 0 !important;
+    font-size: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  /* High-contrast Dark Studio Rouge Syntax Palette (WCAG AAA on #0f172a) */
+  .bd-content .highlight .p,
+  .bd-content .highlight .pi { color: #38bdf8 !important; font-weight: 600; }
+  .bd-content .highlight .gh,
+  .bd-content .highlight .gu { color: #93c5fd !important; font-weight: 700; }
+  .bd-content .highlight .gs { color: #ffffff !important; font-weight: 700; }
+  .bd-content .highlight .ge,
+  .bd-content .highlight .ges { color: #e2e8f0 !important; font-style: italic; }
+  .bd-content .highlight .gt { color: #a5b4fc !important; }
+  .bd-content .highlight .sb,
+  .bd-content .highlight .s,
+  .bd-content .highlight .s1,
+  .bd-content .highlight .s2,
+  .bd-content .highlight .sc,
+  .bd-content .highlight .sh,
+  .bd-content .highlight .si,
+  .bd-content .highlight .sr,
+  .bd-content .highlight .ss,
+  .bd-content .highlight .sx { color: #86efac !important; }
+  .bd-content .highlight .nv,
+  .bd-content .highlight .na,
+  .bd-content .highlight .nl { color: #fcd34d !important; }
+  .bd-content .highlight .se { color: #f9a8d4 !important; font-weight: 600; }
+  .bd-content .highlight .nt,
+  .bd-content .highlight .k,
+  .bd-content .highlight .kc,
+  .bd-content .highlight .kd,
+  .bd-content .highlight .kn,
+  .bd-content .highlight .kp,
+  .bd-content .highlight .kr,
+  .bd-content .highlight .kt,
+  .bd-content .highlight .o { color: #c4b5fd !important; }
+  .bd-content .highlight .m,
+  .bd-content .highlight .mi,
+  .bd-content .highlight .mf,
+  .bd-content .highlight .mh,
+  .bd-content .highlight .mo,
+  .bd-content .highlight .nb,
+  .bd-content .highlight .nc,
+  .bd-content .highlight .nf,
+  .bd-content .highlight .nn,
+  .bd-content .highlight .no { color: #7dd3fc !important; }
+  .bd-content .highlight .c,
+  .bd-content .highlight .c1,
+  .bd-content .highlight .cm,
+  .bd-content .highlight .cp,
+  .bd-content .highlight .cs,
+  .bd-content .highlight .go,
+  .bd-content .highlight .gp { color: #94a3b8 !important; }
+  .bd-content .highlight .gd,
+  .bd-content .highlight .err,
+  .bd-content .highlight .gr { color: #fca5a5 !important; }
+  .bd-content .highlight .gi { color: #86efac !important; }
   .bd-content code:not(pre code) {
     background: #f1f5f9;
-    color: #1e293b;
-    padding: 0.12rem 0.38rem;
+    color: #0f172a;
+    padding: 0.14rem 0.42rem;
     border-radius: 5px;
     font-size: 0.86em;
+    border: 1px solid #e2e8f0;
   }
 </style>
 
@@ -1505,128 +1753,291 @@
   
 </figure>
 
-<h2 id="1-7-种导出格式按场景速览">1. 7 种导出格式按场景速览</h2>
+<section class="ms-doc-section">
+  <h2 id="section">1. 7 种导出格式按场景速览</h2>
 
-<figure class="my-4">
-  <img src="/assets/img/features/course_04_publishing.jpg" alt="只需维护一份原始 .md 文档，即可 100% 离线输出 PowerPoint（.pptx）、Word（.docx）、文档 PDF、16:9 幻灯片 PDF、独立 HTML、GitHub .md 与合并 .md 7 种格式。" loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
-  
-  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
-    只需维护一份原始 .md 文档，即可 100% 离线输出 PowerPoint（.pptx）、Word（.docx）、文档 PDF、16:9 幻灯片 PDF、独立 HTML、GitHub .md 与合并 .md 7 种格式。
-  </figcaption>
-  
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/course_04_publishing.jpg" alt="1. 7 种导出格式按场景速览" loading="lazy" />
 </figure>
 
-<h3 id="1-合并单一-markdownmd--m">1. 合并单一 Markdown（<code class="language-plaintext highlighter-rouge">.md</code> · <code class="language-plaintext highlighter-rouge">⇧⌘M</code>）</h3>
-<ul>
-  <li><strong>默认文件名</strong>：<code class="language-plaintext highlighter-rouge">&lt;文档名&gt;_merged.md</code></li>
-  <li><strong>适用场景</strong>：将拆分为多个子文件的模块化 Markdown 保留全部 MarkSketch 扩展语法合并为一个独立文件，便于归档或分享。</li>
-</ul>
+  <div class="ms-doc-section-intro">
 
-<h3 id="2-github-兼容标准-markdownmd--全平台">2. GitHub 兼容标准 Markdown（<code class="language-plaintext highlighter-rouge">.md</code> · 全平台）</h3>
-<ul>
-  <li><strong>默认文件名</strong>：<code class="language-plaintext highlighter-rouge">&lt;文档名&gt;_github.md</code></li>
-  <li><strong>适用场景</strong>：将文档无损发布到 GitHub <code class="language-plaintext highlighter-rouge">README.md</code>、Wiki、Notion 或其他标准 Markdown 阅读器。</li>
-</ul>
+    <p>只需维护一份原始 .md 文档，即可 100% 离线输出 PowerPoint（.pptx）、Word（.docx）、文档 PDF、16:9 幻灯片 PDF、独立 HTML、GitHub .md 与合并 .md 7 种格式。</p>
 
-<h3 id="3-独立-html-文档html--全平台--e">3. 独立 HTML 文档（<code class="language-plaintext highlighter-rouge">.html</code> · 全平台 / <code class="language-plaintext highlighter-rouge">⇧⌘E</code>）</h3>
-<ul>
-  <li><strong>默认文件名</strong>：<code class="language-plaintext highlighter-rouge">&lt;文档名&gt;.html</code></li>
-  <li><strong>适用场景</strong>：保持当前编辑主题样式，导出为浏览器直接打开的静态网页、团队公告或个人作品集。</li>
-</ul>
+  </div>
 
-<h3 id="4-文档-pdfpdf--全平台--p">4. 文档 PDF（<code class="language-plaintext highlighter-rouge">.pdf</code> · 全平台 / <code class="language-plaintext highlighter-rouge">⇧⌘P</code>）</h3>
-<ul>
-  <li><strong>默认文件名</strong>：<code class="language-plaintext highlighter-rouge">&lt;文档名&gt;.pdf</code></li>
-  <li><strong>适用场景</strong>：保留固定排版（含课堂批注、离线 Mermaid 与 8 种矢量图表），面向学员或同事打印及分发。</li>
-</ul>
+  <article class="ms-doc-article">
+    <h3 id="markdownmd--m">1. 合并单一 Markdown（<code class="language-plaintext highlighter-rouge">.md</code> · <code class="language-plaintext highlighter-rouge">⇧⌘M</code>）</h3>
 
-<h3 id="5-169-幻灯片-pdfpdf--pro-及以上">5. 16:9 幻灯片 PDF（<code class="language-plaintext highlighter-rouge">.pdf</code> · Pro 及以上）</h3>
-<ul>
-  <li><strong>默认文件名</strong>：<code class="language-plaintext highlighter-rouge">&lt;文档名&gt;_slides.pdf</code></li>
-  <li><strong>适用场景</strong>：将幻灯片演示模式（<code class="language-plaintext highlighter-rouge">⌥⌘P</code>）中的 16:9 横屏分页布局原样导出为多页演示讲义 PDF。</li>
-</ul>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/strength_01_local_tabs.jpg" alt="1. 合并单一 Markdown（.md · ⇧⌘M）" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<h3 id="6-powerpoint-169-幻灯片pptx--v111-全平台纯离线">6. PowerPoint 16:9 幻灯片（<code class="language-plaintext highlighter-rouge">.pptx</code> · <code class="language-plaintext highlighter-rouge">v1.1.1</code> 全平台纯离线）</h3>
-<ul>
-  <li><strong>默认文件名</strong>：<code class="language-plaintext highlighter-rouge">&lt;文档名&gt;.pptx</code></li>
-  <li><strong>适用场景</strong>：需要将 Markdown 演示文稿交付至 Microsoft PowerPoint、Apple Keynote、Google Slides 或 LibreOffice Impress 进行二次编辑、团队协作或正式提交。</li>
-</ul>
+        <ul>
+          <li><strong>默认文件名</strong>：<code class="language-plaintext highlighter-rouge">&lt;文档名&gt;_merged.md</code></li>
+          <li><strong>适用场景</strong>：将拆分为多个子文件的模块化 Markdown 保留全部 MarkSketch 扩展语法合并为一个独立文件，便于归档或分享。</li>
+        </ul>
 
-<h3 id="7-microsoft-word-文档docx--v111-全平台纯离线">7. Microsoft Word 文档（<code class="language-plaintext highlighter-rouge">.docx</code> · <code class="language-plaintext highlighter-rouge">v1.1.1</code> 全平台纯离线）</h3>
-<ul>
-  <li><strong>默认文件名</strong>：<code class="language-plaintext highlighter-rouge">&lt;文档名&gt;.docx</code></li>
-  <li><strong>适用场景</strong>：需要将报告、论文、合同或讲义输出为 Microsoft Word、Apple Pages、Google Docs 或 LibreOffice 可直接编辑的标准文稿。</li>
-</ul>
+      </div>
+</div>
+  </article>
 
-<hr />
+  <article class="ms-doc-article">
+    <h3 id="github--markdownmd--">2. GitHub 兼容标准 Markdown（<code class="language-plaintext highlighter-rouge">.md</code> · 全平台）</h3>
 
-<h2 id="2-powerpoint-169-幻灯片导出pptx--v111">2. PowerPoint 16:9 幻灯片导出（<code class="language-plaintext highlighter-rouge">.pptx</code> · <code class="language-plaintext highlighter-rouge">v1.1.1</code>）</h2>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/git/promo_git_github_sync.jpg" alt="2. GitHub 兼容标准 Markdown（.md · 全平台）" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<figure class="my-4">
-  <img src="/assets/img/annotation/promo_annotation_pdf_pptx.jpg" alt="无需 pandoc 或 LibreOffice，纯 OpenXML 离线引擎直接生成完整保留表格、图表、图片与演讲者备注的 PowerPoint 16:9 幻灯片。" loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
-  
-  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
-    无需 pandoc 或 LibreOffice，纯 OpenXML 离线引擎直接生成完整保留表格、图表、图片与演讲者备注的 PowerPoint 16:9 幻灯片。
-  </figcaption>
-  
+        <ul>
+          <li><strong>默认文件名</strong>：<code class="language-plaintext highlighter-rouge">&lt;文档名&gt;_github.md</code></li>
+          <li><strong>适用场景</strong>：将文档无损发布到 GitHub <code class="language-plaintext highlighter-rouge">README.md</code>、Wiki、Notion 或其他标准 Markdown 阅读器。</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="html-html----e">3. 独立 HTML 文档（<code class="language-plaintext highlighter-rouge">.html</code> · 全平台 / <code class="language-plaintext highlighter-rouge">⇧⌘E</code>）</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/strength_02_live_preview.jpg" alt="3. 独立 HTML 文档（.html · 全平台 / ⇧⌘E）" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>默认文件名</strong>：<code class="language-plaintext highlighter-rouge">&lt;文档名&gt;.html</code></li>
+          <li><strong>适用场景</strong>：保持当前编辑主题样式，导出为浏览器直接打开的静态网页、团队公告或个人作品集。</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="pdfpdf----p">4. 文档 PDF（<code class="language-plaintext highlighter-rouge">.pdf</code> · 全平台 / <code class="language-plaintext highlighter-rouge">⇧⌘P</code>）</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/feat_showcase_pdf_ink.jpg" alt="4. 文档 PDF（.pdf · 全平台 / ⇧⌘P）" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>默认文件名</strong>：<code class="language-plaintext highlighter-rouge">&lt;文档名&gt;.pdf</code></li>
+          <li><strong>适用场景</strong>：保留固定排版（含课堂批注、离线 Mermaid 与 8 种矢量图表），面向学员或同事打印及分发。</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="pdfpdf--pro-">5. 16:9 幻灯片 PDF（<code class="language-plaintext highlighter-rouge">.pdf</code> · Pro 及以上）</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/feat_showcase_slides_studio.jpg" alt="5. 16:9 幻灯片 PDF（.pdf · Pro 及以上）" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>默认文件名</strong>：<code class="language-plaintext highlighter-rouge">&lt;文档名&gt;_slides.pdf</code></li>
+          <li><strong>适用场景</strong>：将幻灯片演示模式（<code class="language-plaintext highlighter-rouge">⌥⌘P</code>）中的 16:9 横屏分页布局原样导出为多页演示讲义 PDF。</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="powerpoint-169-pptx--v111-">6. PowerPoint 16:9 幻灯片（<code class="language-plaintext highlighter-rouge">.pptx</code> · <code class="language-plaintext highlighter-rouge">v1.1.1</code> 全平台纯离线）</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/annotation/promo_annotation_pdf_pptx.jpg" alt="6. PowerPoint 16:9 幻灯片（.pptx · v1.1.1 全平台纯离线）" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>默认文件名</strong>：<code class="language-plaintext highlighter-rouge">&lt;文档名&gt;.pptx</code></li>
+          <li><strong>适用场景</strong>：需要将 Markdown 演示文稿交付至 Microsoft PowerPoint、Apple Keynote、Google Slides 或 LibreOffice Impress 进行二次编辑、团队协作或正式提交。</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="microsoft-word-docx--v111-">7. Microsoft Word 文档（<code class="language-plaintext highlighter-rouge">.docx</code> · <code class="language-plaintext highlighter-rouge">v1.1.1</code> 全平台纯离线）</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/feat_showcase_office_export.jpg" alt="7. Microsoft Word 文档（.docx · v1.1.1 全平台纯离线）" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>默认文件名</strong>：<code class="language-plaintext highlighter-rouge">&lt;文档名&gt;.docx</code></li>
+          <li><strong>适用场景</strong>：需要将报告、论文、合同或讲义输出为 Microsoft Word、Apple Pages、Google Docs 或 LibreOffice 可直接编辑的标准文稿。</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="powerpoint-169-pptx--v111">2. PowerPoint 16:9 幻灯片导出（<code class="language-plaintext highlighter-rouge">.pptx</code> · <code class="language-plaintext highlighter-rouge">v1.1.1</code>）</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/annotation/promo_annotation_pdf_pptx.jpg" alt="2. PowerPoint 16:9 幻灯片导出（.pptx · v1.1.1）" loading="lazy" />
 </figure>
 
-<p>不依赖任何外部转换器（pandoc / LibreOffice / Python）或网络连接，内置 <strong>100% 离线纯 OpenXML 引擎</strong> 打包标准 16:9 宽屏 <code class="language-plaintext highlighter-rouge">.pptx</code>。在 PowerPoint、Keynote、Google Slides 中打开无任何修复警告，所有文本框与图形均可自由编辑。</p>
+  <div class="ms-doc-section-intro">
 
-<h3 id="3-种快捷入口">3 种快捷入口</h3>
-<ol>
-  <li><strong>文件 → 导出 → PowerPoint 16:9 幻灯片（<code class="language-plaintext highlighter-rouge">.pptx</code>）</strong></li>
-  <li>在 <strong>命令面板（<code class="language-plaintext highlighter-rouge">⇧⌘K</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+P</code>）</strong> 中搜索 <code class="language-plaintext highlighter-rouge">PowerPoint</code> 或 <code class="language-plaintext highlighter-rouge">PPTX</code> 执行</li>
-  <li>点击 <strong>16:9 幻灯片演示模式（<code class="language-plaintext highlighter-rouge">⌥⌘P</code>）顶部 HUD 中的 <code class="language-plaintext highlighter-rouge">PPTX</code> 按钮</strong></li>
-</ol>
+    <p>无需 pandoc 或 LibreOffice，纯 OpenXML 离线引擎直接生成完整保留表格、图表、图片与演讲者备注的 PowerPoint 16:9 幻灯片。</p>
 
-<h3 id="原样保留的-markdown-元素">原样保留的 Markdown 元素</h3>
-<ul>
-  <li><strong>分页规则与主题配色</strong>：完整继承 <code class="language-plaintext highlighter-rouge">---</code> / <code class="language-plaintext highlighter-rouge">#</code> / <code class="language-plaintext highlighter-rouge">##</code> / 自动分页规则与当前所选 4 套主题的配色方案</li>
-  <li><strong>GFM 表格与代码块</strong>：精准转换为原生 PowerPoint 表格对象与高亮代码卡片</li>
-  <li><strong>8 色 <code class="language-plaintext highlighter-rouge">&gt;</code> 引用块与 <code class="language-plaintext highlighter-rouge">:::collapse</code> 折叠块</strong>：保留对应的彩色强调卡片与结构化内容区</li>
-  <li><strong>离线图表（<code class="language-plaintext highlighter-rouge">```chart</code>）与本地图片</strong>：自动包含图表数据摘要并将本地图片嵌入 <code class="language-plaintext highlighter-rouge">ppt/media/</code></li>
-  <li><strong>演讲者备注（<code class="language-plaintext highlighter-rouge">&lt;!-- notes: ... --&gt;</code>）</strong>：原样写入 PowerPoint 原生备注区（<code class="language-plaintext highlighter-rouge">notesSlides</code>）</li>
-</ul>
+    <p>不依赖任何外部转换器（pandoc / LibreOffice / Python）或网络连接，内置 <strong>100% 离线纯 OpenXML 引擎</strong> 打包标准 16:9 宽屏 <code class="language-plaintext highlighter-rouge">.pptx</code>。在 PowerPoint、Keynote、Google Slides 中打开无任何修复警告，所有文本框与图形均可自由编辑。</p>
 
-<hr />
+  </div>
 
-<h2 id="3-microsoft-word-文档导出docx--v111">3. Microsoft Word 文档导出（<code class="language-plaintext highlighter-rouge">.docx</code> · <code class="language-plaintext highlighter-rouge">v1.1.1</code>）</h2>
+  <article class="ms-doc-article">
+    <h3 id="section-1">3 种快捷入口</h3>
 
-<p>同样通过 <strong>100% 离线纯 OpenXML 引擎</strong> 封装标准 <code class="language-plaintext highlighter-rouge">.docx</code> 文件，可在 Microsoft Word、Apple Pages、Google Docs 与 LibreOffice Writer 中带着完整原生样式直接编辑。</p>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_pptx_docx_export.jpg" alt="3 种快捷入口" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<h3 id="2-种快捷入口">2 种快捷入口</h3>
-<ol>
-  <li><strong>文件 → 导出 → Microsoft Word 文档（<code class="language-plaintext highlighter-rouge">.docx</code>）</strong></li>
-  <li>在 <strong>命令面板（<code class="language-plaintext highlighter-rouge">⇧⌘K</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+P</code>）</strong> 中搜索 <code class="language-plaintext highlighter-rouge">Word</code> 或 <code class="language-plaintext highlighter-rouge">DOCX</code> 执行</li>
-</ol>
+        <ol>
+          <li><strong>文件 → 导出 → PowerPoint 16:9 幻灯片（<code class="language-plaintext highlighter-rouge">.pptx</code>）</strong></li>
+          <li>在 <strong>命令面板（<code class="language-plaintext highlighter-rouge">⇧⌘K</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+P</code>）</strong> 中搜索 <code class="language-plaintext highlighter-rouge">PowerPoint</code> 或 <code class="language-plaintext highlighter-rouge">PPTX</code> 执行</li>
+          <li>点击 <strong>16:9 幻灯片演示模式（<code class="language-plaintext highlighter-rouge">⌥⌘P</code>）顶部 HUD 中的 <code class="language-plaintext highlighter-rouge">PPTX</code> 按钮</strong></li>
+        </ol>
 
-<h3 id="原样保留的-markdown-元素-1">原样保留的 Markdown 元素</h3>
-<ul>
-  <li><strong>原生 Word 标题大纲样式（<code class="language-plaintext highlighter-rouge">Heading1</code>–<code class="language-plaintext highlighter-rouge">Heading6</code>）</strong>：将 H1–H6 标题映射为 Word 原生标题样式，打开 Word 导航窗格即可浏览大纲并自动生成目录（TOC）</li>
-  <li><strong>行内格式与可点击超链接</strong>：完整支持加粗、斜体、删除线、荧光高亮、行内代码、数学公式以及真实可点击的外部超链接（<code class="language-plaintext highlighter-rouge">https://</code>、<code class="language-plaintext highlighter-rouge">mailto:</code>）</li>
-  <li><strong>GFM 表格与项目符号/编号/任务清单</strong>：输出带表头底纹和列对齐的原生 <code class="language-plaintext highlighter-rouge">&lt;w:tbl&gt;</code> 表格、Word 原生编号体系与 <code class="language-plaintext highlighter-rouge">☑</code>/<code class="language-plaintext highlighter-rouge">☐</code> 复选清单</li>
-  <li><strong>8 色 <code class="language-plaintext highlighter-rouge">&gt;</code> 引用块、多栏布局（<code class="language-plaintext highlighter-rouge">:::columns</code>）与折叠块（<code class="language-plaintext highlighter-rouge">:::collapse</code>）</strong>：转为带色条边框的底纹框、多栏布局表格及结构化折叠区块</li>
-  <li><strong>离线图表（<code class="language-plaintext highlighter-rouge">```chart</code>）自动转为数据表</strong>：将文档中的 8 种图表数据自动整理为清晰易读的 Word 原生数据表格</li>
-  <li><strong>本地图片按原比例嵌入与子文档自动合并</strong>：保持真实像素宽高比将本地图片嵌入 <code class="language-plaintext highlighter-rouge">word/media/</code>，同时递归内联展开 <code class="language-plaintext highlighter-rouge">![标题](./sub.md)</code> 子文档引用。</li>
-</ul>
+      </div>
+</div>
+  </article>
 
-<hr />
+  <article class="ms-doc-article">
+    <h3 id="markdown-">原样保留的 Markdown 元素</h3>
 
-<h2 id="4-合并单一-markdown-导出m">4. 合并单一 Markdown 导出（<code class="language-plaintext highlighter-rouge">⇧⌘M</code>）</h2>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/strength_04_charts_media.jpg" alt="原样保留的 Markdown 元素" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<p>将使用子文档引用（<code class="language-plaintext highlighter-rouge">![标题](./sections/01_intro.md)</code>）模块化管理的 Markdown 工程，完整展开并合并保存为一个 <code class="language-plaintext highlighter-rouge">.md</code> 文件：</p>
+        <ul>
+          <li><strong>分页规则与主题配色</strong>：完整继承 <code class="language-plaintext highlighter-rouge">---</code> / <code class="language-plaintext highlighter-rouge">#</code> / <code class="language-plaintext highlighter-rouge">##</code> / 自动分页规则与当前所选 4 套主题的配色方案</li>
+          <li><strong>GFM 表格与代码块</strong>：精准转换为原生 PowerPoint 表格对象与高亮代码卡片</li>
+          <li><strong>8 色 <code class="language-plaintext highlighter-rouge">&gt;</code> 引用块与 <code class="language-plaintext highlighter-rouge">:::collapse</code> 折叠块</strong>：保留对应的彩色强调卡片与结构化内容区</li>
+        </ul>
 
-<ul>
-  <li>递归解析文档中的所有 <code class="language-plaintext highlighter-rouge">![标题](./path.md)</code> 引用并内联合并到正文中。</li>
-  <li>自动剥离子文档中重复的 YAML Frontmatter（<code class="language-plaintext highlighter-rouge">--- ... ---</code>），并安全拦截循环引用（<code class="language-plaintext highlighter-rouge">A → B → A</code>）。</li>
-  <li>严格忽略代码块内的示例语法，保留所有 Markdown2 扩展语法原样不变。</li>
-  <li>仅在目标位置生成新文件，绝不改动原文档及任何子 <code class="language-plaintext highlighter-rouge">.md</code> 文件。</li>
-</ul>
+      </div>
+</div>
 
-<hr />
+    <div class="ms-doc-article-wide">
 
-<figure class="ms-doc-figure my-4 pb-3" style="border-bottom: 1px solid #eef2f6;">
+      <ul>
+        <li><strong>离线图表（<code class="language-plaintext highlighter-rouge">```chart</code>）与本地图片</strong>：自动包含图表数据摘要并将本地图片嵌入 <code class="language-plaintext highlighter-rouge">ppt/media/</code></li>
+        <li><strong>演讲者备注（<code class="language-plaintext highlighter-rouge">&lt;!-- notes: ... --&gt;</code>）</strong>：原样写入 PowerPoint 原生备注区（<code class="language-plaintext highlighter-rouge">notesSlides</code>）</li>
+      </ul>
+
+    </div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="microsoft-word-docx--v111">3. Microsoft Word 文档导出（<code class="language-plaintext highlighter-rouge">.docx</code> · <code class="language-plaintext highlighter-rouge">v1.1.1</code>）</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/feat_showcase_office_export.jpg" alt="3. Microsoft Word 文档导出（.docx · v1.1.1）" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>同样通过 <strong>100% 离线纯 OpenXML 引擎</strong> 封装标准 <code class="language-plaintext highlighter-rouge">.docx</code> 文件，可在 Microsoft Word、Apple Pages、Google Docs 与 LibreOffice Writer 中带着完整原生样式直接编辑。</p>
+
+  </div>
+
+  <article class="ms-doc-article">
+    <h3 id="section-2">2 种快捷入口</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/feat_showcase_office_export.jpg" alt="2 种快捷入口" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ol>
+          <li><strong>文件 → 导出 → Microsoft Word 文档（<code class="language-plaintext highlighter-rouge">.docx</code>）</strong></li>
+          <li>在 <strong>命令面板（<code class="language-plaintext highlighter-rouge">⇧⌘K</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+P</code>）</strong> 中搜索 <code class="language-plaintext highlighter-rouge">Word</code> 或 <code class="language-plaintext highlighter-rouge">DOCX</code> 执行</li>
+        </ol>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="markdown--1">原样保留的 Markdown 元素</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/manual_03_syntax.jpg" alt="原样保留的 Markdown 元素" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>原生 Word 标题大纲样式（<code class="language-plaintext highlighter-rouge">Heading1</code>–<code class="language-plaintext highlighter-rouge">Heading6</code>）</strong>：将 H1–H6 标题映射为 Word 原生标题样式，打开 Word 导航窗格即可浏览大纲并自动生成目录（TOC）</li>
+          <li><strong>行内格式与可点击超链接</strong>：完整支持加粗、斜体、删除线、荧光高亮、行内代码、数学公式以及真实可点击的外部超链接（<code class="language-plaintext highlighter-rouge">https://</code>、<code class="language-plaintext highlighter-rouge">mailto:</code>）</li>
+          <li><strong>GFM 表格与项目符号/编号/任务清单</strong>：输出带表头底纹和列对齐的原生 <code class="language-plaintext highlighter-rouge">&lt;w:tbl&gt;</code> 表格、Word 原生编号体系与 <code class="language-plaintext highlighter-rouge">☑</code>/<code class="language-plaintext highlighter-rouge">☐</code> 复选清单</li>
+        </ul>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ul>
+        <li><strong>8 色 <code class="language-plaintext highlighter-rouge">&gt;</code> 引用块、多栏布局（<code class="language-plaintext highlighter-rouge">:::columns</code>）与折叠块（<code class="language-plaintext highlighter-rouge">:::collapse</code>）</strong>：转为带色条边框的底纹框、多栏布局表格及结构化折叠区块</li>
+        <li><strong>离线图表（<code class="language-plaintext highlighter-rouge">```chart</code>）自动转为数据表</strong>：将文档中的 8 种图表数据自动整理为清晰易读的 Word 原生数据表格</li>
+        <li><strong>本地图片按原比例嵌入与子文档自动合并</strong>：保持真实像素宽高比将本地图片嵌入 <code class="language-plaintext highlighter-rouge">word/media/</code>，同时递归内联展开 <code class="language-plaintext highlighter-rouge">![标题](./sub.md)</code> 子文档引用。</li>
+      </ul>
+
+    </div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="markdown-m">4. 合并单一 Markdown 导出（<code class="language-plaintext highlighter-rouge">⇧⌘M</code>）</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/strength_05_git_export.jpg" alt="4. 合并单一 Markdown 导出（⇧⌘M）" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>将使用子文档引用（<code class="language-plaintext highlighter-rouge">![标题](./sections/01_intro.md)</code>）模块化管理的 Markdown 工程，完整展开并合并保存为一个 <code class="language-plaintext highlighter-rouge">.md</code> 文件：</p>
+
+    <ul>
+      <li>递归解析文档中的所有 <code class="language-plaintext highlighter-rouge">![标题](./path.md)</code> 引用并内联合并到正文中。</li>
+      <li>自动剥离子文档中重复的 YAML Frontmatter（<code class="language-plaintext highlighter-rouge">--- ... ---</code>），并安全拦截循环引用（<code class="language-plaintext highlighter-rouge">A → B → A</code>）。</li>
+      <li>严格忽略代码块内的示例语法，保留所有 Markdown2 扩展语法原样不变。</li>
+      <li>仅在目标位置生成新文件，绝不改动原文档及任何子 <code class="language-plaintext highlighter-rouge">.md</code> 文件。</li>
+    </ul>
+
+    <hr />
+
+    <figure class="ms-doc-figure my-4 pb-3" style="border-bottom: 1px solid #eef2f6;">
   <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-2">
     <div>
       <div class="text-uppercase fw-bold" style="color: #4f46e5; font-size: 0.7rem; letter-spacing: 0.06em;">真实软件界面 · 实时矢量批注</div>
@@ -1667,66 +2078,176 @@
   
 </figure>
 
-<h2 id="5-github-兼容标准-markdown-导出">5. GitHub 兼容标准 Markdown 导出</h2>
+  </div>
+</section>
 
-<p>将使用 MarkSketch <strong>Markdown2 扩展语法</strong> 与 <strong>子文档包含</strong> 编写的文档，自动转换为在 GitHub、Notion 与通用 Markdown 查看器中都能完美渲染的标准 Markdown + 兼容 HTML。</p>
+<section class="ms-doc-section">
+  <h2 id="github--markdown-">5. GitHub 兼容标准 Markdown 导出</h2>
 
-<h3 id="自动转换规则">自动转换规则</h3>
-<ul>
-  <li><strong>子文档包含（<code class="language-plaintext highlighter-rouge">![标题](./sub.md)</code>）</strong> → 递归展开子文档正文并合并为单文件</li>
-  <li><strong>折叠手风琴（<code class="language-plaintext highlighter-rouge">:::collapse</code> / <code class="language-plaintext highlighter-rouge">:::details</code>）</strong> → 自动转换为 GitHub 原生 <code class="language-plaintext highlighter-rouge">&lt;details&gt;&lt;summary&gt;标题&lt;/summary&gt; ... &lt;/details&gt;</code> 折叠块</li>
-  <li><strong>多栏布局（<code class="language-plaintext highlighter-rouge">:::columns</code> + <code class="language-plaintext highlighter-rouge">|||</code>）</strong> → 自动转换为标准 HTML 双栏/三栏表格布局</li>
-  <li><strong>提示框（<code class="language-plaintext highlighter-rouge">:::callout{tip}</code> / 简写 <code class="language-plaintext highlighter-rouge">:::tip</code>）</strong> → 转换为 GitHub 官方 Alerts 语法（<code class="language-plaintext highlighter-rouge">&gt; [!TIP]</code>、<code class="language-plaintext highlighter-rouge">&gt; [!NOTE]</code>、<code class="language-plaintext highlighter-rouge">&gt; [!WARNING]</code> 等）</li>
-  <li><strong>YouTube 与 <code class="language-plaintext highlighter-rouge">![]()</code> 媒体嵌入</strong> → 自动转换为在 GitHub 中可直接点击播放的缩略图/媒体链接</li>
-  <li><strong>扩展图片语法（<code class="language-plaintext highlighter-rouge">{w=60% center caption="图 1"}</code>）</strong> → 转换为标准对齐的 <code class="language-plaintext highlighter-rouge">&lt;p align="center"&gt;&lt;img ...&gt;&lt;/p&gt;</code> 标签</li>
-  <li><strong>代码块内的示例文本</strong> → 原样保护不做转换</li>
-</ul>
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/git/promo_git_github_sync.jpg" alt="5. GitHub 兼容标准 Markdown 导出" loading="lazy" />
+</figure>
 
-<hr />
+  <div class="ms-doc-section-intro">
 
-<h2 id="6-独立-htmle文档-pdfp与-169-幻灯片-pdf">6. 独立 HTML（<code class="language-plaintext highlighter-rouge">⇧⌘E</code>）、文档 PDF（<code class="language-plaintext highlighter-rouge">⇧⌘P</code>）与 16:9 幻灯片 PDF</h2>
+    <p>将使用 MarkSketch <strong>Markdown2 扩展语法</strong> 与 <strong>子文档包含</strong> 编写的文档，自动转换为在 GitHub、Notion 与通用 Markdown 查看器中都能完美渲染的标准 Markdown + 兼容 HTML。</p>
 
-<h3 id="独立-html-文档e">独立 HTML 文档（<code class="language-plaintext highlighter-rouge">⇧⌘E</code>）</h3>
-<ul>
-  <li>将当前编辑主题（<code class="language-plaintext highlighter-rouge">Paper Light</code>、<code class="language-plaintext highlighter-rouge">Midnight Dark</code>、<code class="language-plaintext highlighter-rouge">Warm Sepia</code>、<code class="language-plaintext highlighter-rouge">GitHub Clean</code>）的完整 CSS 以及离线 Mermaid 与 8 种矢量图表 SVG 一并内嵌至单个自包含 HTML5 文件。</li>
-  <li>自动剥离光标、图片拖拽手柄、行号等编辑辅助元素，输出干净精致的最终网页。</li>
-</ul>
+  </div>
 
-<h3 id="文档-pdfp">文档 PDF（<code class="language-plaintext highlighter-rouge">⇧⌘P</code>）</h3>
-<ul>
-  <li>将当前主题、Markdown2 多栏与折叠排版、8 色 <code class="language-plaintext highlighter-rouge">&gt;</code> 引用块、离线 Mermaid 与 8 种矢量图表、MathML 公式及表格输出为高分辨率矢量 PDF。</li>
-  <li><strong>自由控制是否包含课堂批注（<code class="language-plaintext highlighter-rouge">.mkink</code>）</strong>：保持批注图层显示（<code class="language-plaintext highlighter-rouge">⌥⌘H</code> 开启）时导出 <code class="language-plaintext highlighter-rouge">⇧⌘P</code>，文档上的荧光笔、箭头与标注会一并印入 PDF；先关闭批注图层再导出，则输出纯净无笔迹的原稿 PDF。</li>
-</ul>
+  <article class="ms-doc-article">
+    <h3 id="section-3">自动转换规则</h3>
 
-<h3 id="169-幻灯片-pdfpro-及以上--含-30-天试用">16:9 幻灯片 PDF（Pro 及以上 · 含 30 天试用）</h3>
-<ul>
-  <li>按文档中的 <code class="language-plaintext highlighter-rouge">---</code> 分隔线或标题结构切分 16:9 宽屏幻灯片并一次输出为多页横向演示 PDF；在演示模式（<code class="language-plaintext highlighter-rouge">⌥⌘P</code>）中导出时还可连同现场批注一起保存。</li>
-</ul>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/syntax_extended_banner.jpg" alt="自动转换规则" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<hr />
+        <ul>
+          <li><strong>子文档包含（<code class="language-plaintext highlighter-rouge">![标题](./sub.md)</code>）</strong> → 递归展开子文档正文并合并为单文件</li>
+          <li><strong>折叠手风琴（<code class="language-plaintext highlighter-rouge">:::collapse</code> / <code class="language-plaintext highlighter-rouge">:::details</code>）</strong> → 自动转换为 GitHub 原生 <code class="language-plaintext highlighter-rouge">&lt;details&gt;&lt;summary&gt;标题&lt;/summary&gt; ... &lt;/details&gt;</code> 折叠块</li>
+          <li><strong>多栏布局（<code class="language-plaintext highlighter-rouge">:::columns</code> + <code class="language-plaintext highlighter-rouge">|||</code>）</strong> → 自动转换为标准 HTML 双栏/三栏表格布局</li>
+        </ul>
 
-<h2 id="7-常见问题解答faq">7. 常见问题解答（FAQ）</h2>
+      </div>
+</div>
 
-<h3 id="q1-执行导出会修改我的原始-md-文件吗">Q1. 执行导出会修改我的原始 <code class="language-plaintext highlighter-rouge">.md</code> 文件吗？</h3>
-<p>不会。7 种导出均会在您指定的位置创建全新文件，原始 <code class="language-plaintext highlighter-rouge">.md</code> 与 <code class="language-plaintext highlighter-rouge">.mkink</code> 文件不会被做任何改动。</p>
+    <div class="ms-doc-article-wide">
 
-<h3 id="q2-导出-pptx-或-docx-需要提前安装-microsoft-office-或-pandoc-吗">Q2. 导出 <code class="language-plaintext highlighter-rouge">.pptx</code> 或 <code class="language-plaintext highlighter-rouge">.docx</code> 需要提前安装 Microsoft Office 或 pandoc 吗？</h3>
-<p>不需要。MarkSketch 内置纯原生 OpenXML 打包引擎，无需安装 Office、pandoc 或 LibreOffice，也无需联网即可 100% 离线即时生成。</p>
+      <ul>
+        <li><strong>提示框（<code class="language-plaintext highlighter-rouge">:::callout{tip}</code> / 简写 <code class="language-plaintext highlighter-rouge">:::tip</code>）</strong> → 转换为 GitHub 官方 Alerts 语法（<code class="language-plaintext highlighter-rouge">&gt; [!TIP]</code>、<code class="language-plaintext highlighter-rouge">&gt; [!NOTE]</code>、<code class="language-plaintext highlighter-rouge">&gt; [!WARNING]</code> 等）</li>
+        <li><strong>YouTube 与 <code class="language-plaintext highlighter-rouge">![]()</code> 媒体嵌入</strong> → 自动转换为在 GitHub 中可直接点击播放的缩略图/媒体链接</li>
+        <li><strong>扩展图片语法（<code class="language-plaintext highlighter-rouge">{w=60% center caption="图 1"}</code>）</strong> → 转换为标准对齐的 <code class="language-plaintext highlighter-rouge">&lt;p align="center"&gt;&lt;img ...&gt;&lt;/p&gt;</code> 标签</li>
+        <li><strong>代码块内的示例文本</strong> → 原样保护不做转换</li>
+      </ul>
 
-<h3 id="q3-试用期或订阅到期后还能导出我的文档吗">Q3. 试用期或订阅到期后，还能导出我的文档吗？</h3>
-<p>完全可以。MarkSketch 绝不锁定本地文档，4 种基础导出（文档 PDF、独立 HTML、GitHub 兼容 <code class="language-plaintext highlighter-rouge">.md</code>、合并单一 <code class="language-plaintext highlighter-rouge">.md</code>）在试用或订阅结束后依然永久免费开放。</p>
+    </div>
+  </article>
+</section>
 
-<hr />
+<section class="ms-doc-section">
+  <h2 id="htmle-pdfp-169--pdf">6. 独立 HTML（<code class="language-plaintext highlighter-rouge">⇧⌘E</code>）、文档 PDF（<code class="language-plaintext highlighter-rouge">⇧⌘P</code>）与 16:9 幻灯片 PDF</h2>
 
-<table>
-  <tbody>
-    <tr>
-      <td><a href="/zh/start/productivity/03-settings-shortcuts.html">← 上一篇：4.3 偏好设置、8 种语言与全平台快捷键</a></td>
-      <td><a href="/zh/start/">手册首页</a></td>
-      <td><a href="/zh/start/annotation/01-tools-8types.html">下一篇：6.1 批注启动与 8 种矢量工具 →</a></td>
-    </tr>
-  </tbody>
-</table>
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/thumb_pptx_docx_export.jpg" alt="6. 独立 HTML（⇧⌘E）、文档 PDF（⇧⌘P）与 16:9 幻灯片 PDF" loading="lazy" />
+</figure>
+
+  <article class="ms-doc-article">
+    <h3 id="html-e">独立 HTML 文档（<code class="language-plaintext highlighter-rouge">⇧⌘E</code>）</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/course_04_publishing.jpg" alt="独立 HTML 文档（⇧⌘E）" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>将当前编辑主题（<code class="language-plaintext highlighter-rouge">Paper Light</code>、<code class="language-plaintext highlighter-rouge">Midnight Dark</code>、<code class="language-plaintext highlighter-rouge">Warm Sepia</code>、<code class="language-plaintext highlighter-rouge">GitHub Clean</code>）的完整 CSS 以及离线 Mermaid 与 8 种矢量图表 SVG 一并内嵌至单个自包含 HTML5 文件。</li>
+          <li>自动剥离光标、图片拖拽手柄、行号等编辑辅助元素，输出干净精致的最终网页。</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="pdfp">文档 PDF（<code class="language-plaintext highlighter-rouge">⇧⌘P</code>）</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_mkink_sidecar.jpg" alt="文档 PDF（⇧⌘P）" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>将当前主题、Markdown2 多栏与折叠排版、8 色 <code class="language-plaintext highlighter-rouge">&gt;</code> 引用块、离线 Mermaid 与 8 种矢量图表、MathML 公式及表格输出为高分辨率矢量 PDF。</li>
+          <li><strong>自由控制是否包含课堂批注（<code class="language-plaintext highlighter-rouge">.mkink</code>）</strong>：保持批注图层显示（<code class="language-plaintext highlighter-rouge">⌥⌘H</code> 开启）时导出 <code class="language-plaintext highlighter-rouge">⇧⌘P</code>，文档上的荧光笔、箭头与标注会一并印入 PDF；先关闭批注图层再导出，则输出纯净无笔迹的原稿 PDF。</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="pdfpro----30-">16:9 幻灯片 PDF（Pro 及以上 · 含 30 天试用）</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/strength_03_ink_slides.jpg" alt="16:9 幻灯片 PDF（Pro 及以上 · 含 30 天试用）" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>按文档中的 <code class="language-plaintext highlighter-rouge">---</code> 分隔线或标题结构切分 16:9 宽屏幻灯片并一次输出为多页横向演示 PDF；在演示模式（<code class="language-plaintext highlighter-rouge">⌥⌘P</code>）中导出时还可连同现场批注一起保存。</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="faq">7. 常见问题解答（FAQ）</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/pricing_trial_ownership.jpg" alt="7. 常见问题解答（FAQ）" loading="lazy" />
+</figure>
+
+  <article class="ms-doc-article">
+    <h3 id="q1--md-">Q1. 执行导出会修改我的原始 <code class="language-plaintext highlighter-rouge">.md</code> 文件吗？</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_autosave_lock.jpg" alt="Q1. 执行导出会修改我的原始 .md 文件吗？" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>不会。7 种导出均会在您指定的位置创建全新文件，原始 <code class="language-plaintext highlighter-rouge">.md</code> 与 <code class="language-plaintext highlighter-rouge">.mkink</code> 文件不会被做任何改动。</p>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="q2--pptx--docx--microsoft-office--pandoc-">Q2. 导出 <code class="language-plaintext highlighter-rouge">.pptx</code> 或 <code class="language-plaintext highlighter-rouge">.docx</code> 需要提前安装 Microsoft Office 或 pandoc 吗？</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_pptx_docx_export.jpg" alt="Q2. 导出 .pptx 或 .docx 需要提前安装 Microsoft Office 或 pandoc 吗？" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>不需要。MarkSketch 内置纯原生 OpenXML 打包引擎，无需安装 Office、pandoc 或 LibreOffice，也无需联网即可 100% 离线即时生成。</p>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="q3-">Q3. 试用期或订阅到期后，还能导出我的文档吗？</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/pricing_trial_ownership.jpg" alt="Q3. 试用期或订阅到期后，还能导出我的文档吗？" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>完全可以。MarkSketch 绝不锁定本地文档，4 种基础导出（文档 PDF、独立 HTML、GitHub 兼容 <code class="language-plaintext highlighter-rouge">.md</code>、合并单一 <code class="language-plaintext highlighter-rouge">.md</code>）在试用或订阅结束后依然永久免费开放。</p>
+
+        <table>
+          <tbody>
+            <tr>
+              <td><a href="/zh/start/productivity/03-settings-shortcuts.html">← 上一篇：4.3 偏好设置、8 种语言与全平台快捷键</a></td>
+              <td><a href="/zh/start/">手册首页</a></td>
+              <td><a href="/zh/start/annotation/01-tools-8types.html">下一篇：6.1 批注启动与 8 种矢量工具 →</a></td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+</div>
+  </article>
+</section>
 
     </div>
 
@@ -1827,23 +2348,54 @@
     background: #4ade80;
     display: inline-block;
   }
-  .mq-footer-mail {
+  .mq-footer-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .mq-footer-mail-inline {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 5px;
+    color: #475569;
     font-weight: 600;
-    color: #334155;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 999px;
-    padding: 4px 12px;
     text-decoration: none;
-    transition: border-color 0.14s ease, color 0.14s ease;
+    transition: color 0.14s ease;
   }
-  .mq-footer-mail:hover {
-    border-color: #2563eb;
+  .mq-footer-mail-inline:hover {
     color: #2563eb;
+  }
+  .mq-footer-langs {
+    border-top: 1px solid #eef2f6;
+    padding: 0.85rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.79rem;
+  }
+  .mq-footer-lang-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.79rem;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.14s ease, background 0.14s ease;
+  }
+  .mq-footer-lang-link:hover {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.06);
+  }
+  .mq-footer-lang-link.is-active {
+    color: #0f172a;
+    font-weight: 700;
+    background: #e2e8f0;
   }
   .mq-footer-bottom {
     border-top: 1px solid #e2e8f0;
@@ -1865,9 +2417,9 @@
 
 <footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 pb-4 align-items-start">
-      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
-      <div class="col-lg-4">
+    <div class="row g-4 pb-4 align-items-start justify-content-between">
+      <!-- 좌측: 브랜드 소개 + 공식 스토어 버튼 + 5대 플랫폼 목록 -->
+      <div class="col-lg-5">
         <div class="d-flex align-items-center gap-2 mb-2">
           <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
@@ -1908,113 +2460,106 @@
           </a>
         </div>
 
-        <a href="mailto:support@jiny.app" class="mq-footer-mail">
-          <i class="bi bi-envelope"></i>
-          <span>support@jiny.app</span>
-        </a>
+        <!-- 5대 플랫폼 목록 (스토어 버튼 하단) -->
+        <div class="mq-footer-platforms">
+          <span>macOS</span><span>·</span><span>Windows</span><span>·</span><span>iPad</span><span>·</span><span>iPhone</span><span>·</span><span>Android</span>
+        </div>
       </div>
 
-      <!-- 2열: 제품 -->
-      <div class="col-6 col-md-4 col-lg-2">
-        <div class="mq-footer-heading">产品</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/zh/feature.html" class="mq-footer-link">核心功能</a>
-          </li>
-          
-          <li>
-            <a href="/zh/pricing.html" class="mq-footer-link">价格与方案</a>
-          </li>
-          
-          <li>
-            <a href="/zh/download.html" class="mq-footer-link">下载中心</a>
-          </li>
-          
-          <li>
-            <a href="/zh/start/getting-started/01-install.html" class="mq-footer-link">安装与上手</a>
-          </li>
-          
-          <li>
-            <a href="/zh/changelog.html" class="mq-footer-link">更新日志 (v1.1.1)</a>
-          </li>
-          
-        </ul>
-      </div>
+      <!-- 우측: 제품 & 매뉴얼 2열 배치 -->
+      <div class="col-lg-6 ms-lg-auto">
+        <div class="row g-4 justify-content-lg-end">
+          <div class="col-6 col-sm-5 col-lg-5">
+            <div class="mq-footer-heading">产品</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/zh/feature.html" class="mq-footer-link">核心功能</a>
+              </li>
+              
+              <li>
+                <a href="/zh/pricing.html" class="mq-footer-link">价格与方案</a>
+              </li>
+              
+              <li>
+                <a href="/zh/download.html" class="mq-footer-link">下载中心</a>
+              </li>
+              
+              <li>
+                <a href="/zh/start/getting-started/01-install.html" class="mq-footer-link">安装与上手</a>
+              </li>
+              
+              <li>
+                <a href="/zh/changelog.html" class="mq-footer-link">更新日志 (v1.1.1)</a>
+              </li>
+              
+            </ul>
+          </div>
 
-      <!-- 3열: 매뉴얼 -->
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">使用文档</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/zh/start/"
-               
-               class="mq-footer-link">用户手册</a>
-          </li>
-          
-          <li>
-            <a href="/zh/syntax/"
-               
-               class="mq-footer-link">标准与扩展语法</a>
-          </li>
-          
-          <li>
-            <a href="/zh/syntax/extended/07-charts-collapse.html"
-               
-               class="mq-footer-link">8 类离线图表与折叠块</a>
-          </li>
-          
-          <li>
-            <a href="/zh/start/export/01-export-formats.html"
-               
-               class="mq-footer-link">7 种文档导出 (PPTX·DOCX)</a>
-          </li>
-          
-          <li>
-            <a href="/zh/start/workspace/01-workspace-explorer.html"
-               
-               class="mq-footer-link">工作区与文件管理</a>
-          </li>
-          
-        </ul>
-      </div>
-
-      <!-- 4열: 특화 기능 · 지원 -->
-      <div class="col-12 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">特色工具 · 支持</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/zh/annotation/" class="mq-footer-link">批注 · 演示 · MP4 录课</a>
-          </li>
-          
-          <li>
-            <a href="/zh/git/" class="mq-footer-link">内置可视化 Git</a>
-          </li>
-          
-          <li>
-            <a href="/zh/ai/" class="mq-footer-link">BYOK AI 工作室</a>
-          </li>
-          
-          <li>
-            <a href="/zh/support.html" class="mq-footer-link">技术支持 · FAQ</a>
-          </li>
-          
-          <li>
-            <a href="/zh/privacy.html" class="mq-footer-link">条款与隐私政策</a>
-          </li>
-          
-        </ul>
+          <div class="col-6 col-sm-6 col-lg-5">
+            <div class="mq-footer-heading">使用文档</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/zh/start/"
+                   
+                   class="mq-footer-link">用户手册</a>
+              </li>
+              
+              <li>
+                <a href="/zh/syntax/"
+                   
+                   class="mq-footer-link">标准与扩展语法</a>
+              </li>
+              
+              <li>
+                <a href="/zh/syntax/extended/07-charts-collapse.html"
+                   
+                   class="mq-footer-link">8 类离线图表与折叠块</a>
+              </li>
+              
+              <li>
+                <a href="/zh/start/export/01-export-formats.html"
+                   
+                   class="mq-footer-link">7 种文档导出 (PPTX·DOCX)</a>
+              </li>
+              
+              <li>
+                <a href="/zh/start/workspace/01-workspace-explorer.html"
+                   
+                   class="mq-footer-link">工作区与文件管理</a>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <!-- 하단 언어 선택 바 (7개 국어 · 중앙 배치) -->
+    <div class="mq-footer-langs" aria-label="Language selection">
+      <a href="/" class="mq-footer-lang-link " data-lang="en">English</a>
+      <a href="/ko/" class="mq-footer-lang-link " data-lang="ko">한국어</a>
+      <a href="/jp/" class="mq-footer-lang-link " data-lang="jp">日本語</a>
+      <a href="/zh/" class="mq-footer-lang-link is-active" data-lang="zh">中文</a>
+      <a href="/de/" class="mq-footer-lang-link " data-lang="de">Deutsch</a>
+      <a href="/es/" class="mq-footer-lang-link " data-lang="es">Español</a>
+      <a href="/fr/" class="mq-footer-lang-link " data-lang="fr">Français</a>
+    </div>
+
+    <!-- 하단 바: 그레이스케일 로고 + 저작권 + 문의 메일 + 정책 링크 -->
     <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mq-footer-gray-brand text-secondary">
         <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
         <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. 保留所有权利。</span>
-        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
+        <span class="text-muted">·</span>
+        <a href="mailto:support@jiny.app" class="mq-footer-mail-inline">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>support@jiny.app</span>
+        </a>
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
         <a href="/zh/support.html" class="mq-footer-link" style="font-size: 0.79rem;">技术支持</a>

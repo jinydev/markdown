@@ -770,22 +770,190 @@
     margin-top: 0.25rem;
     margin-bottom: 1.15rem;
   }
-  .bd-content > h2 {
-    font-size: 1.32rem;
-    font-weight: 750;
+  .bd-content > h2,
+  .bd-content section.ms-doc-section > h2,
+  .bd-content section.ms-doc-major > h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
     color: #0f172a;
     margin-top: 2.35rem;
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.45rem;
-    border-bottom: 1px solid #eef2f6;
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
     letter-spacing: -0.015em;
   }
-  .bd-content > h3 {
+  .bd-content > h3,
+  .bd-content article.ms-doc-article > h3,
+  .bd-content section.ms-doc-topic > h3 {
     font-size: 1.08rem;
     font-weight: 700;
-    color: #1e293b;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 0.95rem;
+  }
+  .bd-content > h3 {
     margin-top: 1.65rem;
     margin-bottom: 0.6rem;
+  }
+  /* Semantic editorial hierarchy:
+     - <section class="ms-doc-section"> (##): Title -> Wide Visual Image -> Overview Explanation -> nested <article>s
+     - <article class="ms-doc-article"> (###): Title -> Left Thumbnail + generous 2rem gap + Right Lead & Bullets
+       (Mobile <768px: Title -> Thumbnail -> Lead -> Bullets vertically) */
+  .ms-doc-section {
+    padding: 0.6rem 0 1.4rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+  .ms-doc-section > h2 {
+    margin-top: 1.35rem !important;
+  }
+  .ms-doc-section-media {
+    margin: 0.95rem 0 1rem;
+  }
+  .ms-doc-section-media img {
+    width: 100%;
+    aspect-ratio: 16 / 8.5;
+    max-height: 300px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-section-intro {
+    margin-bottom: 1.35rem;
+  }
+  .ms-doc-section-intro p {
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-section-intro p:first-child {
+    font-weight: 500;
+    color: #1e293b;
+  }
+  .ms-doc-section-intro p:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article,
+  .ms-doc-topic {
+    padding: 1.45rem 0 1.55rem;
+    border-top: 1px solid #eef2f6;
+  }
+  .ms-doc-article:last-child {
+    padding-bottom: 0.45rem;
+  }
+  .ms-doc-article-grid,
+  .ms-doc-topic-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .ms-doc-article-media,
+  .ms-doc-topic-media {
+    width: 215px;
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .ms-doc-article-media img,
+  .ms-doc-topic-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-article-body,
+  .ms-doc-topic-body {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .ms-doc-article-lead,
+  .ms-doc-article-body > p:first-child,
+  .ms-doc-topic-lead {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1.65;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+  }
+  .ms-doc-article-body ul,
+  .ms-doc-article-body ol,
+  .ms-doc-topic-body ul,
+  .ms-doc-topic-body ol {
+    margin-bottom: 0;
+    padding-left: 1.2rem;
+  }
+  .ms-doc-article-body li,
+  .ms-doc-topic-body li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-body li:last-child,
+  .ms-doc-topic-body li:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article-body > p:not(.ms-doc-article-lead) {
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide {
+    margin-top: 0.95rem;
+  }
+  .ms-doc-article-wide ul,
+  .ms-doc-article-wide ol {
+    margin-bottom: 0.5rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-article-wide li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-wide p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide > :last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-section-intro ul,
+  .ms-doc-section-intro ol {
+    margin-bottom: 0.65rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-section-intro li {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-section-intro > :last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 767.98px) {
+    .ms-doc-section-media img {
+      aspect-ratio: 16 / 9.5;
+      max-height: 220px;
+    }
+    .ms-doc-article-grid,
+    .ms-doc-topic-grid {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .ms-doc-article-media,
+    .ms-doc-topic-media {
+      width: 100%;
+    }
   }
   .bd-content > p,
   .bd-content > ul li,
@@ -829,16 +997,96 @@
     margin: 2rem 0;
     opacity: 1;
   }
-  .bd-content pre {
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
+  .bd-content div.highlighter-rouge {
+    margin: 1.15rem 0;
   }
+  .bd-content div.highlight,
+  .bd-content .highlight {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0;
+    border-radius: 0;
+  }
+  .bd-content pre,
+  .bd-content .highlight pre {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    padding: 1.05rem 1.25rem !important;
+    margin: 0 !important;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.68;
+  }
+  .bd-content pre code,
+  .bd-content .highlight pre code {
+    background: transparent !important;
+    color: #f1f5f9 !important;
+    padding: 0 !important;
+    font-size: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  /* High-contrast Dark Studio Rouge Syntax Palette (WCAG AAA on #0f172a) */
+  .bd-content .highlight .p,
+  .bd-content .highlight .pi { color: #38bdf8 !important; font-weight: 600; }
+  .bd-content .highlight .gh,
+  .bd-content .highlight .gu { color: #93c5fd !important; font-weight: 700; }
+  .bd-content .highlight .gs { color: #ffffff !important; font-weight: 700; }
+  .bd-content .highlight .ge,
+  .bd-content .highlight .ges { color: #e2e8f0 !important; font-style: italic; }
+  .bd-content .highlight .gt { color: #a5b4fc !important; }
+  .bd-content .highlight .sb,
+  .bd-content .highlight .s,
+  .bd-content .highlight .s1,
+  .bd-content .highlight .s2,
+  .bd-content .highlight .sc,
+  .bd-content .highlight .sh,
+  .bd-content .highlight .si,
+  .bd-content .highlight .sr,
+  .bd-content .highlight .ss,
+  .bd-content .highlight .sx { color: #86efac !important; }
+  .bd-content .highlight .nv,
+  .bd-content .highlight .na,
+  .bd-content .highlight .nl { color: #fcd34d !important; }
+  .bd-content .highlight .se { color: #f9a8d4 !important; font-weight: 600; }
+  .bd-content .highlight .nt,
+  .bd-content .highlight .k,
+  .bd-content .highlight .kc,
+  .bd-content .highlight .kd,
+  .bd-content .highlight .kn,
+  .bd-content .highlight .kp,
+  .bd-content .highlight .kr,
+  .bd-content .highlight .kt,
+  .bd-content .highlight .o { color: #c4b5fd !important; }
+  .bd-content .highlight .m,
+  .bd-content .highlight .mi,
+  .bd-content .highlight .mf,
+  .bd-content .highlight .mh,
+  .bd-content .highlight .mo,
+  .bd-content .highlight .nb,
+  .bd-content .highlight .nc,
+  .bd-content .highlight .nf,
+  .bd-content .highlight .nn,
+  .bd-content .highlight .no { color: #7dd3fc !important; }
+  .bd-content .highlight .c,
+  .bd-content .highlight .c1,
+  .bd-content .highlight .cm,
+  .bd-content .highlight .cp,
+  .bd-content .highlight .cs,
+  .bd-content .highlight .go,
+  .bd-content .highlight .gp { color: #94a3b8 !important; }
+  .bd-content .highlight .gd,
+  .bd-content .highlight .err,
+  .bd-content .highlight .gr { color: #fca5a5 !important; }
+  .bd-content .highlight .gi { color: #86efac !important; }
   .bd-content code:not(pre code) {
     background: #f1f5f9;
-    color: #1e293b;
-    padding: 0.12rem 0.38rem;
+    color: #0f172a;
+    padding: 0.14rem 0.42rem;
     border-radius: 5px;
     font-size: 0.86em;
+    border: 1px solid #e2e8f0;
   }
 </style>
 
@@ -1440,48 +1688,60 @@
 
 <p>MarkSketch는 사용자의 환경과 선호하는 결제 방식에 맞춰 <strong>① 공식 앱 스토어 방식</strong>과 <strong>② 독립 설치판 직접 구매 방식(Standalone · Polar 1회 구매)</strong> 두 가지 설치 방법을 제공합니다. <strong>두 방식 모두 앱의 기능은 100% 동일</strong>하며, 라이선스 인증 및 업데이트 방식만 다릅니다.</p>
 
-<h2 id="두-가지-설치--구매-방식-비교">두 가지 설치 · 구매 방식 비교</h2>
+<section class="ms-doc-section">
+  <h2 id="section">두 가지 설치 · 구매 방식 비교</h2>
 
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">구분</th>
-      <th style="text-align: left">방법 1 · 공식 앱 스토어 방식</th>
-      <th style="text-align: left">방법 2 · 직접 구매 방식 (Windows Standalone)</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left"><strong>배포 채널</strong></td>
-      <td style="text-align: left"><strong>Apple App Store · Microsoft Store · Google Play</strong></td>
-      <td style="text-align: left">공식 웹사이트(<code class="language-plaintext highlighter-rouge">mark.jiny.app</code>)에서 <strong>macOS <code class="language-plaintext highlighter-rouge">.dmg</code> · Windows <code class="language-plaintext highlighter-rouge">.exe</code> 직접 다운로드</strong></td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>기능 차이</strong></td>
-      <td style="text-align: left"><strong>100% 동일</strong> (편집·확장 여백 판서·칠판·16:9 발표·MP4 녹화·받아쓰기·Git·AI)</td>
-      <td style="text-align: left"><strong>100% 동일</strong></td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>결제 · 라이선스</strong></td>
-      <td style="text-align: left">스토어 인앱 결제 (<strong>구독제 Basic/Pro/Premium</strong> + 평생회원 선택 가능)</td>
-      <td style="text-align: left"><strong>구독제 미적용 · 1회성 구매 영구 버전 전용 (<code class="language-plaintext highlighter-rouge">$79.99</code>, Polar.sh MoR)</strong> → 시리얼 키 활성화 <em>(오프라인 키 <code class="language-plaintext highlighter-rouge">MSK1-...</code> 포함)</em></td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>자동 업데이트</strong></td>
-      <td style="text-align: left">각 공식 앱 스토어가 백그라운드 자동 업데이트</td>
-      <td style="text-align: left">새 버전 설치 마법사 실행 시 기존 설치 자동 감지(업데이트/제거 선택)</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>추천 대상</strong></td>
-      <td style="text-align: left">자동 업데이트·스토어 통합 계정을 선호하는 사용자</td>
-      <td style="text-align: left">구독 없이 1회 영구 구매를 원하거나 스토어 접근이 제한된 Windows PC·기관</td>
-    </tr>
-  </tbody>
-</table>
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/download/download_hero_desktop.jpg" alt="두 가지 설치 · 구매 방식 비교" loading="lazy" />
+</figure>
 
-<h3 id="방법-1--공식-앱-스토어-판매-승인-시-각-스토어-페이지로-바로-이동">방법 1 · 공식 앱 스토어 (판매 승인 시 각 스토어 페이지로 바로 이동)</h3>
+  <div class="ms-doc-section-intro">
 
-<style>
+    <table>
+      <thead>
+        <tr>
+          <th style="text-align: left">구분</th>
+          <th style="text-align: left">방법 1 · 공식 앱 스토어 방식</th>
+          <th style="text-align: left">방법 2 · 직접 구매 방식 (Windows Standalone)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="text-align: left"><strong>배포 채널</strong></td>
+          <td style="text-align: left"><strong>Apple App Store · Microsoft Store · Google Play</strong></td>
+          <td style="text-align: left">공식 웹사이트(<code class="language-plaintext highlighter-rouge">mark.jiny.app</code>)에서 <strong>macOS <code class="language-plaintext highlighter-rouge">.dmg</code> · Windows <code class="language-plaintext highlighter-rouge">.exe</code> 직접 다운로드</strong></td>
+        </tr>
+        <tr>
+          <td style="text-align: left"><strong>기능 차이</strong></td>
+          <td style="text-align: left"><strong>100% 동일</strong> (편집·확장 여백 판서·칠판·16:9 발표·MP4 녹화·받아쓰기·Git·AI)</td>
+          <td style="text-align: left"><strong>100% 동일</strong></td>
+        </tr>
+        <tr>
+          <td style="text-align: left"><strong>결제 · 라이선스</strong></td>
+          <td style="text-align: left">스토어 인앱 결제 (<strong>구독제 Basic/Pro/Premium</strong> + 평생회원 선택 가능)</td>
+          <td style="text-align: left"><strong>구독제 미적용 · 1회성 구매 영구 버전 전용 (<code class="language-plaintext highlighter-rouge">$79.99</code>, Polar.sh MoR)</strong> → 시리얼 키 활성화 <em>(오프라인 키 <code class="language-plaintext highlighter-rouge">MSK1-...</code> 포함)</em></td>
+        </tr>
+        <tr>
+          <td style="text-align: left"><strong>자동 업데이트</strong></td>
+          <td style="text-align: left">각 공식 앱 스토어가 백그라운드 자동 업데이트</td>
+          <td style="text-align: left">새 버전 설치 마법사 실행 시 기존 설치 자동 감지(업데이트/제거 선택)</td>
+        </tr>
+        <tr>
+          <td style="text-align: left"><strong>추천 대상</strong></td>
+          <td style="text-align: left">자동 업데이트·스토어 통합 계정을 선호하는 사용자</td>
+          <td style="text-align: left">구독 없이 1회 영구 구매를 원하거나 스토어 접근이 제한된 Windows PC·기관</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+  <article class="ms-doc-article">
+    <h3 id="section-1">방법 1 · 공식 앱 스토어 (판매 승인 시 각 스토어 페이지로 바로 이동)</h3>
+
+    <div class="ms-doc-article-wide">
+
+      <style>
 .mq-store-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1606,7 +1866,7 @@
 }
 </style>
 
-<div class="mq-store-grid my-3">
+      <div class="mq-store-grid my-3">
   <!-- Windows Microsoft Store (LIVE) -->
   <a href="https://apps.microsoft.com/detail/9NLJ1FL3M3QT" target="_blank" rel="noopener" class="mq-store-badge mq-store-badge-live" aria-label="Microsoft Store">
     <span class="mq-store-icon" aria-hidden="true">
@@ -1674,9 +1934,15 @@
   </a>
 </div>
 
-<h3 id="방법-2--직접-다운로드--polar-1회-영구-라이선스-구매-windows-standalone"><a id="install-direct"></a>방법 2 · 직접 다운로드 &amp; Polar 1회 영구 라이선스 구매 (Windows Standalone)</h3>
+    </div>
+  </article>
 
-<style>
+  <article class="ms-doc-article">
+    <h3 id="polar-1----windows-standalone"><a id="install-direct"></a>방법 2 · 직접 다운로드 &amp; Polar 1회 영구 라이선스 구매 (Windows Standalone)</h3>
+
+    <div class="ms-doc-article-wide">
+
+      <style>
 .mq-direct-box {
   background: #ffffff;
   border: 1px solid #dbe4f0;
@@ -1788,7 +2054,7 @@
 }
 </style>
 
-<div id="direct-purchase" class="mq-direct-box" style="scroll-margin-top: 84px;">
+      <div id="direct-purchase" class="mq-direct-box" style="scroll-margin-top: 84px;">
   <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
     <div style="max-width: 680px;">
       <span class="mq-pill-tag mb-2" style="background: #eef2ff; color: #3730a3;">
@@ -1954,46 +2220,60 @@
   </div>
 </div>
 
-<hr />
+    </div>
+  </article>
 
-<h3 id="windows-독립-설치판-직접-구매--polar-시리얼-키-연동-가이드">Windows 독립 설치판 직접 구매 · Polar 시리얼 키 연동 가이드</h3>
+  <article class="ms-doc-article">
+    <h3 id="windows------polar----">Windows 독립 설치판 직접 구매 · Polar 시리얼 키 연동 가이드</h3>
 
-<ol>
-  <li><strong>설치 파일 다운로드 &amp; 설치 마법사 실행</strong>
-    <ul>
-      <li>위 카드에서 PC 아키텍처에 맞는 설치 마법사를 내려받아 실행합니다:
-        <ul>
-          <li>일반 Intel / AMD 64비트 Windows PC: <a href="/downloads/windows/MarkSketch_Setup_1.1.1_x64.exe"><code class="language-plaintext highlighter-rouge">MarkSketch_Setup_1.1.1_x64.exe</code></a> (<code class="language-plaintext highlighter-rouge">51.6 MB</code>)</li>
-          <li>ARM64 Windows PC (Surface Pro 11 · Snapdragon X · 패러렐즈): <a href="/downloads/windows/MarkSketch_Setup_1.1.1_ARM64.exe"><code class="language-plaintext highlighter-rouge">MarkSketch_Setup_1.1.1_ARM64.exe</code></a> (<code class="language-plaintext highlighter-rouge">47.4 MB</code>)</li>
-        </ul>
-      </li>
-      <li>설치 마법사는 <strong>8개 국어</strong>를 지원하며 <code class="language-plaintext highlighter-rouge">JinyDev\MarkSketch</code> 경로에 설치되고 <code class="language-plaintext highlighter-rouge">.md</code>/<code class="language-plaintext highlighter-rouge">.markdown</code> 파일 연결과 제어판 제거가 자동 등록됩니다. 이미 설치된 PC에서 다시 실행하면 <strong>업데이트/재설치</strong> 또는 <strong>제거</strong> 모드를 선택할 수 있습니다.</li>
-      <li><em>(Windows SmartScreen 안내)</em> 직접 배포 <code class="language-plaintext highlighter-rouge">.exe</code> 최초 실행 시 Windows 보호 창이 뜨면 <strong><code class="language-plaintext highlighter-rouge">추가 정보 → 실행</code></strong> 을 클릭해 진행하세요.</li>
-    </ul>
-  </li>
-  <li><strong>30일 전 기능 무료 체험 시작</strong>
-    <ul>
-      <li>설치 직후 결제 카드 등록 없이 30일간 Premium 모든 기능을 자유롭게 체험할 수 있습니다.</li>
-    </ul>
-  </li>
-  <li><strong>Polar.sh (MoR)에서 1회 영구 라이선스 구매</strong>
-    <ul>
-      <li>상단의 <strong><code class="language-plaintext highlighter-rouge">Polar에서 평생 라이선스 구매</code></strong> 버튼(또는 앱 내 <strong><code class="language-plaintext highlighter-rouge">Polar에서 구매</code></strong> 버튼)을 통해 <strong>Polar.sh</strong> 결제 페이지로 이동합니다.</li>
-      <li>Polar는 공식 <strong>Merchant of Record (MoR)</strong> 로서 한국/해외 카드 결제 및 세금(VAT/GST) 인보이스를 안전하게 처리하며, 결제가 끝나면 <strong>이메일로 전용 시리얼 키가 즉시 자동 발송</strong>됩니다.</li>
-    </ul>
-  </li>
-  <li><strong>앱에서 시리얼 키 활성화 &amp; PC 이전(해제)</strong>
-    <ul>
-      <li>MarkSketch 우측 상단 체험 배지(또는 <code class="language-plaintext highlighter-rouge">⚙️ 설정 → 시리얼 키 입력 / 구매</code>)를 클릭해 <strong>Polar에서 받은 시리얼 키</strong>를 붙여넣고 <strong><code class="language-plaintext highlighter-rouge">[시리얼 키 활성화]</code></strong> 를 누르면 모든 Premium 기능이 영구 해제됩니다.</li>
-      <li><em>(베타 테스터 / 지인 / 기관 발급)</em> 개발자가 발급한 오프라인 서명 키(<code class="language-plaintext highlighter-rouge">MSK1-...</code>)도 동일한 입력창에서 인터넷 없이 즉시 인증됩니다.</li>
-      <li>새 PC로 옮길 때는 <strong><code class="language-plaintext highlighter-rouge">⚙️ 설정 → 라이선스 정보 / 해제 → 이 PC에서 라이선스 해제</code></strong> (또는 <strong>Polar 고객 포털</strong>)에서 기존 기기 활성화를 해제한 뒤 새 PC에서 다시 입력하면 됩니다.</li>
-    </ul>
-  </li>
-</ol>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/pricing_polar_license.jpg" alt="Windows 독립 설치판 직접 구매 · Polar 시리얼 키 연동 가이드" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<hr />
+        <ol>
+          <li><strong>설치 파일 다운로드 &amp; 설치 마법사 실행</strong>
+            <ul>
+              <li>위 카드에서 PC 아키텍처에 맞는 설치 마법사를 내려받아 실행합니다:
+                <ul>
+                  <li>일반 Intel / AMD 64비트 Windows PC: <a href="/downloads/windows/MarkSketch_Setup_1.1.1_x64.exe"><code class="language-plaintext highlighter-rouge">MarkSketch_Setup_1.1.1_x64.exe</code></a> (<code class="language-plaintext highlighter-rouge">51.6 MB</code>)</li>
+                  <li>ARM64 Windows PC (Surface Pro 11 · Snapdragon X · 패러렐즈): <a href="/downloads/windows/MarkSketch_Setup_1.1.1_ARM64.exe"><code class="language-plaintext highlighter-rouge">MarkSketch_Setup_1.1.1_ARM64.exe</code></a> (<code class="language-plaintext highlighter-rouge">47.4 MB</code>)</li>
+                </ul>
+              </li>
+              <li>설치 마법사는 <strong>8개 국어</strong>를 지원하며 <code class="language-plaintext highlighter-rouge">JinyDev\MarkSketch</code> 경로에 설치되고 <code class="language-plaintext highlighter-rouge">.md</code>/<code class="language-plaintext highlighter-rouge">.markdown</code> 파일 연결과 제어판 제거가 자동 등록됩니다. 이미 설치된 PC에서 다시 실행하면 <strong>업데이트/재설치</strong> 또는 <strong>제거</strong> 모드를 선택할 수 있습니다.</li>
+              <li><em>(Windows SmartScreen 안내)</em> 직접 배포 <code class="language-plaintext highlighter-rouge">.exe</code> 최초 실행 시 Windows 보호 창이 뜨면 <strong><code class="language-plaintext highlighter-rouge">추가 정보 → 실행</code></strong> 을 클릭해 진행하세요.</li>
+            </ul>
+          </li>
+        </ol>
 
-<figure class="ms-doc-figure my-4 pb-3" style="border-bottom: 1px solid #eef2f6;">
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ol start="2">
+        <li><strong>30일 전 기능 무료 체험 시작</strong>
+          <ul>
+            <li>설치 직후 결제 카드 등록 없이 30일간 Premium 모든 기능을 자유롭게 체험할 수 있습니다.</li>
+          </ul>
+        </li>
+        <li><strong>Polar.sh (MoR)에서 1회 영구 라이선스 구매</strong>
+          <ul>
+            <li>상단의 <strong><code class="language-plaintext highlighter-rouge">Polar에서 평생 라이선스 구매</code></strong> 버튼(또는 앱 내 <strong><code class="language-plaintext highlighter-rouge">Polar에서 구매</code></strong> 버튼)을 통해 <strong>Polar.sh</strong> 결제 페이지로 이동합니다.</li>
+            <li>Polar는 공식 <strong>Merchant of Record (MoR)</strong> 로서 한국/해외 카드 결제 및 세금(VAT/GST) 인보이스를 안전하게 처리하며, 결제가 끝나면 <strong>이메일로 전용 시리얼 키가 즉시 자동 발송</strong>됩니다.</li>
+          </ul>
+        </li>
+        <li><strong>앱에서 시리얼 키 활성화 &amp; PC 이전(해제)</strong>
+          <ul>
+            <li>MarkSketch 우측 상단 체험 배지(또는 <code class="language-plaintext highlighter-rouge">⚙️ 설정 → 시리얼 키 입력 / 구매</code>)를 클릭해 <strong>Polar에서 받은 시리얼 키</strong>를 붙여넣고 <strong><code class="language-plaintext highlighter-rouge">[시리얼 키 활성화]</code></strong> 를 누르면 모든 Premium 기능이 영구 해제됩니다.</li>
+            <li><em>(베타 테스터 / 지인 / 기관 발급)</em> 개발자가 발급한 오프라인 서명 키(<code class="language-plaintext highlighter-rouge">MSK1-...</code>)도 동일한 입력창에서 인터넷 없이 즉시 인증됩니다.</li>
+            <li>새 PC로 옮길 때는 <strong><code class="language-plaintext highlighter-rouge">⚙️ 설정 → 라이선스 정보 / 해제 → 이 PC에서 라이선스 해제</code></strong> (또는 <strong>Polar 고객 포털</strong>)에서 기존 기기 활성화를 해제한 뒤 새 PC에서 다시 입력하면 됩니다.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <figure class="ms-doc-figure my-4 pb-3" style="border-bottom: 1px solid #eef2f6;">
   <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-2">
     <div>
       <div class="text-uppercase fw-bold" style="color: #4f46e5; font-size: 0.7rem; letter-spacing: 0.06em;">실제 앱 화면 · 6대 워크벤치 &amp; 파일 탐색기</div>
@@ -2034,188 +2314,411 @@
   
 </figure>
 
-<h2 id="1-플랫폼별-시스템-요구사항">1. 플랫폼별 시스템 요구사항</h2>
+    </div>
+  </article>
+</section>
 
-<h3 id="macos">macOS</h3>
-<ul>
-  <li><strong>지원 OS</strong>: macOS 14.0 (Sonoma) 이상 (Apple Silicon · Intel)</li>
-  <li><strong>특징</strong>: macOS 순수 네이티브 앱 · 내장 Git 소스 제어 · Finder Quick Look · 8개 언어 지원</li>
-  <li><strong>배포 채널</strong>: <strong>Apple App Store</strong> (iPad·iPhone 통합 구독) 및 DMG 직접 배포판</li>
-</ul>
+<section class="ms-doc-section">
+  <h2 id="section-2">1. 플랫폼별 시스템 요구사항</h2>
 
-<h3 id="windows">Windows</h3>
-<ul>
-  <li><strong>지원 OS</strong>: Windows 10 (19041+) / Windows 11 (<code class="language-plaintext highlighter-rouge">x64</code> · <code class="language-plaintext highlighter-rouge">ARM64</code> 네이티브)</li>
-  <li><strong>네이티브 스택</strong>: WinUI 3 + Windows App SDK 1.6 + OS 내장 Edge WebView2 (Mica UI)</li>
-  <li><strong>배포 채널</strong>: <strong>Microsoft Store</strong> 공식 MSIX 패키지 + <strong>독립 설치판(Standalone <code class="language-plaintext highlighter-rouge">.exe</code>) 직접 다운로드 &amp; Polar 1회 구매</strong></li>
-</ul>
-
-<h3 id="ipad--iphone">iPad · iPhone</h3>
-<ul>
-  <li><strong>지원 OS</strong>: iPadOS 17.0 이상 · iOS 17.0 이상 (Universal 앱)</li>
-  <li><strong>특징</strong>: iPadOS · iOS 순수 네이티브 앱 · Apple Pencil 팜 리젝션 · 내장 Git · 8개 언어 지원</li>
-  <li><strong>배포 채널</strong>: <strong>Apple App Store</strong> (Mac과 1회 구독 통합)</li>
-</ul>
-
-<h3 id="android">Android</h3>
-<ul>
-  <li><strong>지원 OS</strong>: Android 8.0 (API 26) 이상 — Bar 스마트폰 · 폴더블 · 14” 태블릿</li>
-  <li><strong>네이티브 스택</strong>: 100% 순수 Java 17 + AndroidX + Material 3 + WebView</li>
-  <li><strong>배포 채널</strong>: <strong>Google Play</strong> (전 폼팩터 통합)</li>
-</ul>
-
-<blockquote>
-  <p><strong>설치 직후 30일 Premium 전 기능 무료 체험</strong>: 모든 스토어에서 설치 즉시 결제 정보 등록 없이 30일간 전 기능을 100% 자유롭게 체험할 수 있습니다. 체험 기간이 끝나도 기존 로컬 <code class="language-plaintext highlighter-rouge">.md</code> 열람(읽기 전용) 및 4종 기본 내보내기(PDF · HTML · GitHub <code class="language-plaintext highlighter-rouge">.md</code> · 결합 <code class="language-plaintext highlighter-rouge">.md</code>)는 영구 무료입니다.</p>
-</blockquote>
-
-<hr />
-
-<h2 id="2-플랫폼별-상세-다운로드-및-설치-방법">2. 플랫폼별 상세 다운로드 및 설치 방법</h2>
-
-<figure class="my-4">
-  <img src="/assets/img/features/platform_02_windows.jpg" alt="Windows(Microsoft Store · .exe)와 macOS(App Store · Apple 공증 .dmg)에서 클릭 한 번으로 설치하고 30일간 전 기능을 체험합니다." loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
-  
-  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
-    Windows(Microsoft Store · .exe)와 macOS(App Store · Apple 공증 .dmg)에서 클릭 한 번으로 설치하고 30일간 전 기능을 체험합니다.
-  </figcaption>
-  
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/start-ecosystem.jpg" alt="1. 플랫폼별 시스템 요구사항" loading="lazy" />
 </figure>
 
-<h3 id="-apple-app-store--macos--ipad--iphone"><a id="install-apple"></a>① Apple App Store — macOS · iPad · iPhone</h3>
+  <article class="ms-doc-article">
+    <h3 id="macos">macOS</h3>
 
-<p><strong>Mac App Store</strong>와 <strong>iOS/iPadOS App Store</strong>에서 하나의 통합 앱으로 제공됩니다.</p>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_01_mac.jpg" alt="macOS" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<h4 id="macos-설치-방법">macOS 설치 방법</h4>
-<ol>
-  <li>Mac에서 <strong>App Store</strong> 앱을 열고 <strong><code class="language-plaintext highlighter-rouge">MarkSketch</code></strong>을 검색합니다.</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">받기(설치)</code></strong> 버튼을 클릭하면 Apple 서명 검증과 함께 자동으로 <code class="language-plaintext highlighter-rouge">응용 프로그램(Applications)</code> 폴더에 설치됩니다.</li>
-  <li>첫 실행 후 좌측 탐색기에서 <strong><code class="language-plaintext highlighter-rouge">작업 영역에 폴더 추가</code>(<code class="language-plaintext highlighter-rouge">⇧⌘O</code>)</strong>를 눌러 기존 로컬 마크다운 폴더나 <strong>iCloud Drive</strong> 폴더를 바로 연결해 사용합니다.</li>
-  <li><em>(직접 배포판 이용 시)</em> Apple Silicon Mac은 <code class="language-plaintext highlighter-rouge">MarkSketch-1.1.1-Standalone-arm64.dmg</code>, Intel Mac은 <code class="language-plaintext highlighter-rouge">MarkSketch-1.1.1-Standalone-x86_64.dmg</code> (Apple 공식 공증 완료) 파일을 열어 <code class="language-plaintext highlighter-rouge">MarkSketch.app</code>을 <code class="language-plaintext highlighter-rouge">Applications</code> 폴더로 드래그해 설치할 수 있습니다.</li>
-</ol>
+        <ul>
+          <li><strong>지원 OS</strong>: macOS 14.0 (Sonoma) 이상 (Apple Silicon · Intel)</li>
+          <li><strong>특징</strong>: macOS 순수 네이티브 앱 · 내장 Git 소스 제어 · Finder Quick Look · 8개 언어 지원</li>
+          <li><strong>배포 채널</strong>: <strong>Apple App Store</strong> (iPad·iPhone 통합 구독) 및 DMG 직접 배포판</li>
+        </ul>
 
-<h4 id="ipad--iphone-설치-방법">iPad · iPhone 설치 방법</h4>
-<ol>
-  <li>iPad 또는 iPhone의 <strong>App Store</strong>에서 <strong><code class="language-plaintext highlighter-rouge">MarkSketch</code></strong>을 검색해 <strong><code class="language-plaintext highlighter-rouge">받기</code></strong>를 탭합니다.</li>
-  <li>설치 후 앱을 열면 기본 문서함과 환영 가이드가 즉시 준비되며, <strong>① 앱 내부 문서함 ② 기기 로컬 외부 폴더 ③ iCloud Drive</strong> 3가지 저장 공간을 자유롭게 선택할 수 있습니다.</li>
-  <li>이미 Mac에서 연간 통합 구독을 이용 중이라면 <strong><code class="language-plaintext highlighter-rouge">⚙️ 설정</code> → 「이전 구매 복원」</strong> 한 번으로 iPad·iPhone에서도 추가 비용 없이 즉시 동기화됩니다.</li>
-</ol>
+      </div>
+</div>
+  </article>
 
-<hr />
+  <article class="ms-doc-article">
+    <h3 id="windows">Windows</h3>
 
-<h3 id="-microsoft-store--windows-10--11-x64--arm64"><a id="install-windows"></a>② Microsoft Store — Windows 10 / 11 (<code class="language-plaintext highlighter-rouge">x64</code> · <code class="language-plaintext highlighter-rouge">ARM64</code>)</h3>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_02_windows.jpg" alt="Windows" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<p>Windows 버전은 Microsoft 공식 <strong>MSIX 패키지</strong>로 배포되어 별도의 런타임 수동 설치 없이 깔끔하게 설치·업데이트·제거됩니다.</p>
+        <ul>
+          <li><strong>지원 OS</strong>: Windows 10 (19041+) / Windows 11 (<code class="language-plaintext highlighter-rouge">x64</code> · <code class="language-plaintext highlighter-rouge">ARM64</code> 네이티브)</li>
+          <li><strong>네이티브 스택</strong>: WinUI 3 + Windows App SDK 1.6 + OS 내장 Edge WebView2 (Mica UI)</li>
+          <li><strong>배포 채널</strong>: <strong>Microsoft Store</strong> 공식 MSIX 패키지 + <strong>독립 설치판(Standalone <code class="language-plaintext highlighter-rouge">.exe</code>) 직접 다운로드 &amp; Polar 1회 구매</strong></li>
+        </ul>
 
-<ol>
-  <li>Windows 시작 메뉴에서 <strong>Microsoft Store</strong>를 열고 <strong><code class="language-plaintext highlighter-rouge">MarkSketch</code></strong>을 검색합니다.</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">다운로드 / 설치</code></strong> 버튼을 클릭하면 PC 아키텍처(<code class="language-plaintext highlighter-rouge">x64</code> Intel/AMD 또는 <code class="language-plaintext highlighter-rouge">ARM64</code> Snapdragon X)에 맞는 네이티브 패키지가 자동 설치됩니다.</li>
-  <li>설치가 완료되면 다음 설정이 자동으로 연결됩니다.
-    <ul>
-      <li><strong>Windows 탐색기 파일 연결</strong>: <code class="language-plaintext highlighter-rouge">.md</code>, <code class="language-plaintext highlighter-rouge">.markdown</code>, <code class="language-plaintext highlighter-rouge">.mkd</code> 파일을 더블클릭하면 MarkSketch로 바로 열립니다.</li>
-      <li><strong>기본 문서함 &amp; OneDrive 자동 감지</strong>: <code class="language-plaintext highlighter-rouge">문서(Documents)\MarkSketch</code> 기본 문서함이 자동 준비되며, <code class="language-plaintext highlighter-rouge">%OneDrive%\MarkSketch</code> 폴더가 있으면 자동으로 작업 영역에 등록됩니다.</li>
-      <li><strong>OS 내장 Edge WebView2 활용</strong>: Windows 11에 기본 탑재된 Edge WebView2와 Mica UI를 활용해 가볍고 선명하게 실행됩니다.</li>
-    </ul>
-  </li>
-</ol>
+      </div>
+</div>
+  </article>
 
-<hr />
+  <article class="ms-doc-article">
+    <h3 id="ipad--iphone">iPad · iPhone</h3>
 
-<h3 id="-google-play--android-스마트폰--폴더블--14-태블릿"><a id="install-android"></a>③ Google Play — Android 스마트폰 · 폴더블 · 14” 태블릿</h3>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_03_ios.jpg" alt="iPad · iPhone" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<p>Android 버전은 Kotlin·Flutter 없이 <strong>100% 순수 Java 17 네이티브</strong>로 제작되어 구형 스마트폰(Android 8.0 / 갤럭시 노트 8급)부터 최신 폴더블(갤럭시 Z 폴드)·14인치 대화면 태블릿까지 가볍게 설치·실행됩니다.</p>
+        <ul>
+          <li><strong>지원 OS</strong>: iPadOS 17.0 이상 · iOS 17.0 이상 (Universal 앱)</li>
+          <li><strong>특징</strong>: iPadOS · iOS 순수 네이티브 앱 · Apple Pencil 팜 리젝션 · 내장 Git · 8개 언어 지원</li>
+          <li><strong>배포 채널</strong>: <strong>Apple App Store</strong> (Mac과 1회 구독 통합)</li>
+        </ul>
 
-<ol>
-  <li>스마트폰 또는 태블릿에서 <strong>Google Play 스토어</strong>를 열고 <strong><code class="language-plaintext highlighter-rouge">MarkSketch</code></strong>을 검색합니다.</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">설치</code></strong>를 탭해 다운로드한 뒤 앱을 실행하면 기기 화면 크기에 맞춰 레이아웃이 자동 최적화됩니다.
-    <ul>
-      <li><strong>Bar 스마트폰</strong>: 한 손 조작 1단 탐색기 + 상단 아이콘 툴바 + 왼쪽 스와이프 새 문서</li>
-      <li><strong>폴더블 스마트폰</strong>: 접힘(1단) ↔ 펼침(2단 탐색기 + 분할 편집) 무손실 자동 전환</li>
-      <li><strong>14인치 태블릿 / Samsung DeX</strong>: 데스크톱급 2단 탐색기 + 분할 편집 + 외장 키보드 단축키</li>
-    </ul>
-  </li>
-  <li>탐색기 하단 액션에서 <strong>내 기기 로컬 폴더</strong>나 <strong>Google Drive · OneDrive</strong> 폴더/파일을 Android 공식 파일 선택기(SAF)로 연결하면 클라우드의 <code class="language-plaintext highlighter-rouge">.md</code>와 <code class="language-plaintext highlighter-rouge">.mkink</code> 판서를 그대로 관리할 수 있습니다.</li>
-</ol>
+      </div>
+</div>
+  </article>
 
-<hr />
+  <article class="ms-doc-article">
+    <h3 id="android">Android</h3>
 
-<h2 id="3-데스크톱-화면-구성-macos--windows-공통-6대-영역">3. 데스크톱 화면 구성 (macOS · Windows 공통 6대 영역)</h2>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_04_android.jpg" alt="Android" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<p><img src="../assets/img/screenshots/ko/main-preview.png" alt="MarkSketch 데스크톱 6대 화면 구성" /></p>
+        <ul>
+          <li><strong>지원 OS</strong>: Android 8.0 (API 26) 이상 — Bar 스마트폰 · 폴더블 · 14” 태블릿</li>
+          <li><strong>네이티브 스택</strong>: 100% 순수 Java 17 + AndroidX + Material 3 + WebView</li>
+          <li><strong>배포 채널</strong>: <strong>Google Play</strong> (전 폼팩터 통합)</li>
+        </ul>
 
-<p>macOS와 Windows 버전은 방해 요소를 줄이고 로컬 마크다운 관리와 글쓰기에 집중할 수 있도록 <strong>동일한 6개 영역</strong>으로 설계되어 있습니다.</p>
+        <blockquote>
+          <p><strong>설치 직후 30일 Premium 전 기능 무료 체험</strong>: 모든 스토어에서 설치 즉시 결제 정보 등록 없이 30일간 전 기능을 100% 자유롭게 체험할 수 있습니다. 체험 기간이 끝나도 기존 로컬 <code class="language-plaintext highlighter-rouge">.md</code> 열람(읽기 전용) 및 4종 기본 내보내기(PDF · HTML · GitHub <code class="language-plaintext highlighter-rouge">.md</code> · 결합 <code class="language-plaintext highlighter-rouge">.md</code>)는 영구 무료입니다.</p>
+        </blockquote>
 
-<h3 id="-상단-제목바-창-최상단">① 상단 제목바 (창 최상단)</h3>
-<ul>
-  <li>클릭 파일명 인라인 변경, <strong><code class="language-plaintext highlighter-rouge">저장</code></strong>(<code class="language-plaintext highlighter-rouge">⌘S</code> / <code class="language-plaintext highlighter-rouge">Ctrl+S</code>), 외부 변경 감지 <strong><code class="language-plaintext highlighter-rouge">다시읽기</code></strong>(<code class="language-plaintext highlighter-rouge">⇧⌘R</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+R</code>), 문서 내 검색(<code class="language-plaintext highlighter-rouge">⌘F</code> / <code class="language-plaintext highlighter-rouge">Ctrl+F</code>), AI 패널(<code class="language-plaintext highlighter-rouge">⌥⌘A</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+A</code>), 설정(<code class="language-plaintext highlighter-rouge">⌘,</code> / <code class="language-plaintext highlighter-rouge">⚙️</code>)을 한 줄에 배치합니다.</li>
-</ul>
+      </div>
+</div>
+  </article>
+</section>
 
-<h3 id="-서식-툴바-제목바-아래">② 서식 툴바 (제목바 아래)</h3>
-<ul>
-  <li>실행 취소(<code class="language-plaintext highlighter-rouge">⌘Z</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Z</code>) · 다시 실행, H1~H3, 강조 서식, 목록, 링크, 이미지, <strong>Markdown2 다단/콜아웃</strong>, 표, 코드, 수식을 제공합니다.</li>
-  <li>우측 끝에서 확대·축소, 줄번호 거터, 강의 판서 모드(<code class="language-plaintext highlighter-rouge">⌥⌘D</code> / <code class="language-plaintext highlighter-rouge">Ctrl+D</code>)를 즉시 토글합니다.</li>
-</ul>
+<section class="ms-doc-section">
+  <h2 id="section-3">2. 플랫폼별 상세 다운로드 및 설치 방법</h2>
 
-<h3 id="-왼쪽-미니-레일-창-좌측-끝">③ 왼쪽 미니 레일 (창 좌측 끝)</h3>
-<ul>
-  <li>작업 영역(<code class="language-plaintext highlighter-rouge">⌃⌘1</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+1</code>), 목차 트리(<code class="language-plaintext highlighter-rouge">⌃⌘2</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+2</code>), Git 소스 제어(<code class="language-plaintext highlighter-rouge">⌃⌘3</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+3</code>), 수정 잠금, 판서, 설정 아이콘을 고정 배치합니다.</li>
-</ul>
-
-<h3 id="-오버레이-애니메이션-드로어-미니-레일-옆">④ 오버레이 애니메이션 드로어 (미니 레일 옆)</h3>
-<ul>
-  <li>작업 영역 탐색기 · 계층형 목차(H1~H6) · Git 패널이 부드러운 애니메이션으로 개폐되어 Preview 본문 리플로우 깜빡임을 최소화합니다.</li>
-</ul>
-
-<h3 id="-메인-본문-영역-중앙">⑤ 메인 본문 영역 (중앙)</h3>
-<ul>
-  <li><strong>Preview 직접 편집(기본 수정 잠금 보호)</strong> / <strong>Code 원문</strong> / <strong>1:1 분할 모드</strong>를 전환하며 집중해서 문서를 작성합니다.</li>
-</ul>
-
-<h3 id="-하단-상태바-창-최하단">⑥ 하단 상태바 (창 최하단)</h3>
-<ul>
-  <li><strong>수정 잠금 알약(<code class="language-plaintext highlighter-rouge">🔒 읽기 전용</code> ↔ <code class="language-plaintext highlighter-rouge">🔓 편집 중</code>)</strong>, 단어·글자·줄 수·예상 읽기 시간, 자동저장 표시, 보기 모드 전환(<code class="language-plaintext highlighter-rouge">Preview / Code / 분할</code>), 포커스/타자기 모드, 4종 테마 선택을 제공합니다.</li>
-</ul>
-
-<hr />
-
-<h2 id="4-태블릿--폴더블--스마트폰-적응형-화면-구성-ipad--iphone--android">4. 태블릿 · 폴더블 · 스마트폰 적응형 화면 구성 (iPad · iPhone · Android)</h2>
-
-<figure class="my-4">
-  <img src="/assets/img/features/man_mobile_swipe.jpg" alt="iPad · iPhone · Android 스마트폰·폴더블·14인치 태블릿 화면 크기에 맞춰 자동으로 적응하는 순수 네이티브 UI를 제공합니다." loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
-  
-  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
-    iPad · iPhone · Android 스마트폰·폴더블·14인치 태블릿 화면 크기에 맞춰 자동으로 적응하는 순수 네이티브 UI를 제공합니다.
-  </figcaption>
-  
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/platform_02_windows.jpg" alt="2. 플랫폼별 상세 다운로드 및 설치 방법" loading="lazy" />
 </figure>
 
-<p><img src="../assets/img/screenshots/android-tablet-split.png" alt="MarkSketch 태블릿 분할 편집 및 강의 판서" /></p>
+  <div class="ms-doc-section-intro">
 
-<h3 id="ipad--14-android-태블릿-dex-포함">iPad · 14” Android 태블릿 (DeX 포함)</h3>
-<ul>
-  <li><strong>탐색기</strong>: 좌측 사이드바와 우측 실시간 미리보기가 나란히 배치되는 <strong>2단 탐색기</strong>를 제공합니다.</li>
-  <li><strong>편집기</strong>: 상단에 파일명이 함께 표시되며 <strong>Preview / Code / 1:1 분할</strong>, Apple Pencil · S-Pen 팜 리젝션, Magic Keyboard · 외장 키보드 단축키를 지원합니다.</li>
-</ul>
+    <p>Windows(Microsoft Store · .exe)와 macOS(App Store · Apple 공증 .dmg)에서 클릭 한 번으로 설치하고 30일간 전 기능을 체험합니다.</p>
 
-<h3 id="폴더블-스마트폰-갤럭시-z-폴드-등">폴더블 스마트폰 (갤럭시 Z 폴드 등)</h3>
-<ul>
-  <li><strong>연속성 레이아웃</strong>: 접힘 커버 화면에서는 1단 탐색기로, 펼침 화면에서는 <strong>2단 탐색기 + 분할 편집</strong>으로 작업 상태 손실 없이 즉시 전환됩니다.</li>
-</ul>
+  </div>
 
-<h3 id="iphone--bar-스마트폰-갤럭시-노트-등">iPhone · Bar 스마트폰 (갤럭시 노트 등)</h3>
-<ul>
-  <li><strong>한 손 모바일 최적화</strong>: 깔끔한 1단 목록과 상단 아이콘 버튼(<code class="language-plaintext highlighter-rouge">⚙️</code>, 새 폴더, <code class="language-plaintext highlighter-rouge">+</code>), <strong>왼쪽 스와이프 빠른 새 문서</strong>, 좌측 슬라이드 목차 드로어, 기본 수정 잠금 및 하단 알약 원탭 해제, 1손가락 필기 / 2손가락 스크롤을 지원합니다.</li>
-</ul>
+  <article class="ms-doc-article">
+    <h3 id="apple-app-store--macos--ipad--iphone"><a id="install-apple"></a>① Apple App Store — macOS · iPad · iPhone</h3>
 
-<hr />
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_01_mac.jpg" alt="① Apple App Store — macOS · iPad · iPhone" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<table>
-  <tbody>
-    <tr>
-      <td><a href="./">← 매뉴얼 홈</a></td>
-      <td><a href="./getting-started/02-메뉴-및-화면구성.html">다음: 1.2 메뉴 구조 및 6대 화면 영역 →</a></td>
-    </tr>
-  </tbody>
-</table>
+        <p><strong>Mac App Store</strong>와 <strong>iOS/iPadOS App Store</strong>에서 하나의 통합 앱으로 제공됩니다.</p>
+
+        <h4 id="macos--">macOS 설치 방법</h4>
+
+        <ol>
+          <li>Mac에서 <strong>App Store</strong> 앱을 열고 <strong><code class="language-plaintext highlighter-rouge">MarkSketch</code></strong>을 검색합니다.</li>
+          <li><strong><code class="language-plaintext highlighter-rouge">받기(설치)</code></strong> 버튼을 클릭하면 Apple 서명 검증과 함께 자동으로 <code class="language-plaintext highlighter-rouge">응용 프로그램(Applications)</code> 폴더에 설치됩니다.</li>
+          <li>첫 실행 후 좌측 탐색기에서 <strong><code class="language-plaintext highlighter-rouge">작업 영역에 폴더 추가</code>(<code class="language-plaintext highlighter-rouge">⇧⌘O</code>)</strong>를 눌러 기존 로컬 마크다운 폴더나 <strong>iCloud Drive</strong> 폴더를 바로 연결해 사용합니다.</li>
+          <li><em>(직접 배포판 이용 시)</em> Apple Silicon Mac은 <code class="language-plaintext highlighter-rouge">MarkSketch-1.1.1-Standalone-arm64.dmg</code>, Intel Mac은 <code class="language-plaintext highlighter-rouge">MarkSketch-1.1.1-Standalone-x86_64.dmg</code> (Apple 공식 공증 완료) 파일을 열어 <code class="language-plaintext highlighter-rouge">MarkSketch.app</code>을 <code class="language-plaintext highlighter-rouge">Applications</code> 폴더로 드래그해 설치할 수 있습니다.</li>
+        </ol>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <h4 id="ipad--iphone--">iPad · iPhone 설치 방법</h4>
+
+      <ol>
+        <li>iPad 또는 iPhone의 <strong>App Store</strong>에서 <strong><code class="language-plaintext highlighter-rouge">MarkSketch</code></strong>을 검색해 <strong><code class="language-plaintext highlighter-rouge">받기</code></strong>를 탭합니다.</li>
+        <li>설치 후 앱을 열면 기본 문서함과 환영 가이드가 즉시 준비되며, <strong>① 앱 내부 문서함 ② 기기 로컬 외부 폴더 ③ iCloud Drive</strong> 3가지 저장 공간을 자유롭게 선택할 수 있습니다.</li>
+        <li>이미 Mac에서 연간 통합 구독을 이용 중이라면 <strong><code class="language-plaintext highlighter-rouge">⚙️ 설정</code> → 「이전 구매 복원」</strong> 한 번으로 iPad·iPhone에서도 추가 비용 없이 즉시 동기화됩니다.</li>
+      </ol>
+
+    </div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="microsoft-store--windows-10--11-x64--arm64"><a id="install-windows"></a>② Microsoft Store — Windows 10 / 11 (<code class="language-plaintext highlighter-rouge">x64</code> · <code class="language-plaintext highlighter-rouge">ARM64</code>)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_02_windows.jpg" alt="② Microsoft Store — Windows 10 / 11 (x64 · ARM64)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>Windows 버전은 Microsoft 공식 <strong>MSIX 패키지</strong>로 배포되어 별도의 런타임 수동 설치 없이 깔끔하게 설치·업데이트·제거됩니다.</p>
+
+        <ol>
+          <li>Windows 시작 메뉴에서 <strong>Microsoft Store</strong>를 열고 <strong><code class="language-plaintext highlighter-rouge">MarkSketch</code></strong>을 검색합니다.</li>
+          <li><strong><code class="language-plaintext highlighter-rouge">다운로드 / 설치</code></strong> 버튼을 클릭하면 PC 아키텍처(<code class="language-plaintext highlighter-rouge">x64</code> Intel/AMD 또는 <code class="language-plaintext highlighter-rouge">ARM64</code> Snapdragon X)에 맞는 네이티브 패키지가 자동 설치됩니다.</li>
+        </ol>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ol start="3">
+        <li>설치가 완료되면 다음 설정이 자동으로 연결됩니다.
+          <ul>
+            <li><strong>Windows 탐색기 파일 연결</strong>: <code class="language-plaintext highlighter-rouge">.md</code>, <code class="language-plaintext highlighter-rouge">.markdown</code>, <code class="language-plaintext highlighter-rouge">.mkd</code> 파일을 더블클릭하면 MarkSketch로 바로 열립니다.</li>
+            <li><strong>기본 문서함 &amp; OneDrive 자동 감지</strong>: <code class="language-plaintext highlighter-rouge">문서(Documents)\MarkSketch</code> 기본 문서함이 자동 준비되며, <code class="language-plaintext highlighter-rouge">%OneDrive%\MarkSketch</code> 폴더가 있으면 자동으로 작업 영역에 등록됩니다.</li>
+            <li><strong>OS 내장 Edge WebView2 활용</strong>: Windows 11에 기본 탑재된 Edge WebView2와 Mica UI를 활용해 가볍고 선명하게 실행됩니다.</li>
+          </ul>
+        </li>
+      </ol>
+
+    </div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="google-play--android-----14-"><a id="install-android"></a>③ Google Play — Android 스마트폰 · 폴더블 · 14” 태블릿</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_04_android.jpg" alt="③ Google Play — Android 스마트폰 · 폴더블 · 14&quot; 태블릿" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>Android 버전은 Kotlin·Flutter 없이 <strong>100% 순수 Java 17 네이티브</strong>로 제작되어 구형 스마트폰(Android 8.0 / 갤럭시 노트 8급)부터 최신 폴더블(갤럭시 Z 폴드)·14인치 대화면 태블릿까지 가볍게 설치·실행됩니다.</p>
+
+        <ol>
+          <li>스마트폰 또는 태블릿에서 <strong>Google Play 스토어</strong>를 열고 <strong><code class="language-plaintext highlighter-rouge">MarkSketch</code></strong>을 검색합니다.</li>
+        </ol>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ol start="2">
+        <li><strong><code class="language-plaintext highlighter-rouge">설치</code></strong>를 탭해 다운로드한 뒤 앱을 실행하면 기기 화면 크기에 맞춰 레이아웃이 자동 최적화됩니다.
+          <ul>
+            <li><strong>Bar 스마트폰</strong>: 한 손 조작 1단 탐색기 + 상단 아이콘 툴바 + 왼쪽 스와이프 새 문서</li>
+            <li><strong>폴더블 스마트폰</strong>: 접힘(1단) ↔ 펼침(2단 탐색기 + 분할 편집) 무손실 자동 전환</li>
+            <li><strong>14인치 태블릿 / Samsung DeX</strong>: 데스크톱급 2단 탐색기 + 분할 편집 + 외장 키보드 단축키</li>
+          </ul>
+        </li>
+        <li>탐색기 하단 액션에서 <strong>내 기기 로컬 폴더</strong>나 <strong>Google Drive · OneDrive</strong> 폴더/파일을 Android 공식 파일 선택기(SAF)로 연결하면 클라우드의 <code class="language-plaintext highlighter-rouge">.md</code>와 <code class="language-plaintext highlighter-rouge">.mkink</code> 판서를 그대로 관리할 수 있습니다.</li>
+      </ol>
+
+    </div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="macos--windows--6-">3. 데스크톱 화면 구성 (macOS · Windows 공통 6대 영역)</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/manual_01_start.jpg" alt="3. 데스크톱 화면 구성 (macOS · Windows 공통 6대 영역)" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p><img src="../assets/img/screenshots/ko/main-preview.png" alt="MarkSketch 데스크톱 6대 화면 구성" /></p>
+
+    <p>macOS와 Windows 버전은 방해 요소를 줄이고 로컬 마크다운 관리와 글쓰기에 집중할 수 있도록 <strong>동일한 6개 영역</strong>으로 설계되어 있습니다.</p>
+
+  </div>
+
+  <article class="ms-doc-article">
+    <h3 id="section-4">① 상단 제목바 (창 최상단)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_autosave_lock.jpg" alt="① 상단 제목바 (창 최상단)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>클릭 파일명 인라인 변경, <strong><code class="language-plaintext highlighter-rouge">저장</code></strong>(<code class="language-plaintext highlighter-rouge">⌘S</code> / <code class="language-plaintext highlighter-rouge">Ctrl+S</code>), 외부 변경 감지 <strong><code class="language-plaintext highlighter-rouge">다시읽기</code></strong>(<code class="language-plaintext highlighter-rouge">⇧⌘R</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+R</code>), 문서 내 검색(<code class="language-plaintext highlighter-rouge">⌘F</code> / <code class="language-plaintext highlighter-rouge">Ctrl+F</code>), AI 패널(<code class="language-plaintext highlighter-rouge">⌥⌘A</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+A</code>), 설정(<code class="language-plaintext highlighter-rouge">⌘,</code> / <code class="language-plaintext highlighter-rouge">⚙️</code>)을 한 줄에 배치합니다.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="section-5">② 서식 툴바 (제목바 아래)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/manual_02_editing.jpg" alt="② 서식 툴바 (제목바 아래)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>실행 취소(<code class="language-plaintext highlighter-rouge">⌘Z</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Z</code>) · 다시 실행, H1~H3, 강조 서식, 목록, 링크, 이미지, <strong>Markdown2 다단/콜아웃</strong>, 표, 코드, 수식을 제공합니다.</li>
+          <li>우측 끝에서 확대·축소, 줄번호 거터, 강의 판서 모드(<code class="language-plaintext highlighter-rouge">⌥⌘D</code> / <code class="language-plaintext highlighter-rouge">Ctrl+D</code>)를 즉시 토글합니다.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="section-6">③ 왼쪽 미니 레일 (창 좌측 끝)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_explorer_drag.jpg" alt="③ 왼쪽 미니 레일 (창 좌측 끝)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>작업 영역(<code class="language-plaintext highlighter-rouge">⌃⌘1</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+1</code>), 목차 트리(<code class="language-plaintext highlighter-rouge">⌃⌘2</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+2</code>), Git 소스 제어(<code class="language-plaintext highlighter-rouge">⌃⌘3</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+3</code>), 수정 잠금, 판서, 설정 아이콘을 고정 배치합니다.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="section-7">④ 오버레이 애니메이션 드로어 (미니 레일 옆)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/feature_productivity_tools.jpg" alt="④ 오버레이 애니메이션 드로어 (미니 레일 옆)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>작업 영역 탐색기 · 계층형 목차(H1~H6) · Git 패널이 부드러운 애니메이션으로 개폐되어 Preview 본문 리플로우 깜빡임을 최소화합니다.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="section-8">⑤ 메인 본문 영역 (중앙)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/feature_preview_split.jpg" alt="⑤ 메인 본문 영역 (중앙)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>Preview 직접 편집(기본 수정 잠금 보호)</strong> / <strong>Code 원문</strong> / <strong>1:1 분할 모드</strong>를 전환하며 집중해서 문서를 작성합니다.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="section-9">⑥ 하단 상태바 (창 최하단)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_themes_four.jpg" alt="⑥ 하단 상태바 (창 최하단)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>수정 잠금 알약(<code class="language-plaintext highlighter-rouge">🔒 읽기 전용</code> ↔ <code class="language-plaintext highlighter-rouge">🔓 편집 중</code>)</strong>, 단어·글자·줄 수·예상 읽기 시간, 자동저장 표시, 보기 모드 전환(<code class="language-plaintext highlighter-rouge">Preview / Code / 분할</code>), 포커스/타자기 모드, 4종 테마 선택을 제공합니다.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="ipad--iphone--android">4. 태블릿 · 폴더블 · 스마트폰 적응형 화면 구성 (iPad · iPhone · Android)</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/man_mobile_swipe.jpg" alt="4. 태블릿 · 폴더블 · 스마트폰 적응형 화면 구성 (iPad · iPhone · Android)" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>iPad · iPhone · Android 스마트폰·폴더블·14인치 태블릿 화면 크기에 맞춰 자동으로 적응하는 순수 네이티브 UI를 제공합니다.</p>
+
+    <p><img src="../assets/img/screenshots/android-tablet-split.png" alt="MarkSketch 태블릿 분할 편집 및 강의 판서" /></p>
+
+  </div>
+
+  <article class="ms-doc-article">
+    <h3 id="ipad--14-android--dex-">iPad · 14” Android 태블릿 (DeX 포함)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_03_ios.jpg" alt="iPad · 14&quot; Android 태블릿 (DeX 포함)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>탐색기</strong>: 좌측 사이드바와 우측 실시간 미리보기가 나란히 배치되는 <strong>2단 탐색기</strong>를 제공합니다.</li>
+          <li><strong>편집기</strong>: 상단에 파일명이 함께 표시되며 <strong>Preview / Code / 1:1 분할</strong>, Apple Pencil · S-Pen 팜 리젝션, Magic Keyboard · 외장 키보드 단축키를 지원합니다.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="z--">폴더블 스마트폰 (갤럭시 Z 폴드 등)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_04_android.jpg" alt="폴더블 스마트폰 (갤럭시 Z 폴드 등)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>연속성 레이아웃</strong>: 접힘 커버 화면에서는 1단 탐색기로, 펼침 화면에서는 <strong>2단 탐색기 + 분할 편집</strong>으로 작업 상태 손실 없이 즉시 전환됩니다.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="iphone--bar----">iPhone · Bar 스마트폰 (갤럭시 노트 등)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_mobile_swipe.jpg" alt="iPhone · Bar 스마트폰 (갤럭시 노트 등)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>한 손 모바일 최적화</strong>: 깔끔한 1단 목록과 상단 아이콘 버튼(<code class="language-plaintext highlighter-rouge">⚙️</code>, 새 폴더, <code class="language-plaintext highlighter-rouge">+</code>), <strong>왼쪽 스와이프 빠른 새 문서</strong>, 좌측 슬라이드 목차 드로어, 기본 수정 잠금 및 하단 알약 원탭 해제, 1손가락 필기 / 2손가락 스크롤을 지원합니다.</li>
+        </ul>
+
+        <table>
+          <tbody>
+            <tr>
+              <td><a href="./">← 매뉴얼 홈</a></td>
+              <td><a href="./getting-started/02-메뉴-및-화면구성.html">다음: 1.2 메뉴 구조 및 6대 화면 영역 →</a></td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+</div>
+  </article>
+</section>
 
     </div>
 
@@ -2316,23 +2819,54 @@
     background: #4ade80;
     display: inline-block;
   }
-  .mq-footer-mail {
+  .mq-footer-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .mq-footer-mail-inline {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 5px;
+    color: #475569;
     font-weight: 600;
-    color: #334155;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 999px;
-    padding: 4px 12px;
     text-decoration: none;
-    transition: border-color 0.14s ease, color 0.14s ease;
+    transition: color 0.14s ease;
   }
-  .mq-footer-mail:hover {
-    border-color: #2563eb;
+  .mq-footer-mail-inline:hover {
     color: #2563eb;
+  }
+  .mq-footer-langs {
+    border-top: 1px solid #eef2f6;
+    padding: 0.85rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.79rem;
+  }
+  .mq-footer-lang-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.79rem;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.14s ease, background 0.14s ease;
+  }
+  .mq-footer-lang-link:hover {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.06);
+  }
+  .mq-footer-lang-link.is-active {
+    color: #0f172a;
+    font-weight: 700;
+    background: #e2e8f0;
   }
   .mq-footer-bottom {
     border-top: 1px solid #e2e8f0;
@@ -2354,9 +2888,9 @@
 
 <footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 pb-4 align-items-start">
-      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
-      <div class="col-lg-4">
+    <div class="row g-4 pb-4 align-items-start justify-content-between">
+      <!-- 좌측: 브랜드 소개 + 공식 스토어 버튼 + 5대 플랫폼 목록 -->
+      <div class="col-lg-5">
         <div class="d-flex align-items-center gap-2 mb-2">
           <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
@@ -2397,113 +2931,106 @@
           </a>
         </div>
 
-        <a href="mailto:support@jiny.app" class="mq-footer-mail">
-          <i class="bi bi-envelope"></i>
-          <span>support@jiny.app</span>
-        </a>
+        <!-- 5대 플랫폼 목록 (스토어 버튼 하단) -->
+        <div class="mq-footer-platforms">
+          <span>macOS</span><span>·</span><span>Windows</span><span>·</span><span>iPad</span><span>·</span><span>iPhone</span><span>·</span><span>Android</span>
+        </div>
       </div>
 
-      <!-- 2열: 제품 -->
-      <div class="col-6 col-md-4 col-lg-2">
-        <div class="mq-footer-heading">제품</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/ko/feature.html" class="mq-footer-link">주요 기능 소개</a>
-          </li>
-          
-          <li>
-            <a href="/ko/pricing.html" class="mq-footer-link">가격 및 플랜</a>
-          </li>
-          
-          <li>
-            <a href="/ko/download.html" class="mq-footer-link">다운로드 센터</a>
-          </li>
-          
-          <li>
-            <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html" class="mq-footer-link">설치 및 화면 구성</a>
-          </li>
-          
-          <li>
-            <a href="/ko/changelog.html" class="mq-footer-link">업데이트 (v1.1.1)</a>
-          </li>
-          
-        </ul>
-      </div>
+      <!-- 우측: 제품 & 매뉴얼 2열 배치 -->
+      <div class="col-lg-6 ms-lg-auto">
+        <div class="row g-4 justify-content-lg-end">
+          <div class="col-6 col-sm-5 col-lg-5">
+            <div class="mq-footer-heading">제품</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/ko/feature.html" class="mq-footer-link">주요 기능 소개</a>
+              </li>
+              
+              <li>
+                <a href="/ko/pricing.html" class="mq-footer-link">가격 및 플랜</a>
+              </li>
+              
+              <li>
+                <a href="/ko/download.html" class="mq-footer-link">다운로드 센터</a>
+              </li>
+              
+              <li>
+                <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html" class="mq-footer-link">설치 및 화면 구성</a>
+              </li>
+              
+              <li>
+                <a href="/ko/changelog.html" class="mq-footer-link">업데이트 (v1.1.1)</a>
+              </li>
+              
+            </ul>
+          </div>
 
-      <!-- 3열: 매뉴얼 -->
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">매뉴얼</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/ko/start/"
-               
-               class="mq-footer-link">사용자 매뉴얼 홈</a>
-          </li>
-          
-          <li>
-            <a href="/ko/syntax/"
-               
-               class="mq-footer-link">표준 · 확장 문법</a>
-          </li>
-          
-          <li>
-            <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html"
-               
-               class="mq-footer-link">8종 차트 · 접기 문법</a>
-          </li>
-          
-          <li>
-            <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html"
-               
-               class="mq-footer-link">7종 문서 내보내기 (PPTX·DOCX)</a>
-          </li>
-          
-          <li>
-            <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html"
-               
-               class="mq-footer-link">환경 설정 · 단축키</a>
-          </li>
-          
-        </ul>
-      </div>
-
-      <!-- 4열: 특화 기능 · 지원 -->
-      <div class="col-12 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">특화 기능 · 지원</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/ko/annotation/" class="mq-footer-link">판서 · 발표 · MP4 녹화</a>
-          </li>
-          
-          <li>
-            <a href="/ko/git/" class="mq-footer-link">내장 Git 소스 제어</a>
-          </li>
-          
-          <li>
-            <a href="/ko/ai/" class="mq-footer-link">BYOK AI · 이미지 생성</a>
-          </li>
-          
-          <li>
-            <a href="/ko/support.html" class="mq-footer-link">고객 지원 · FAQ</a>
-          </li>
-          
-          <li>
-            <a href="/ko/privacy.html" class="mq-footer-link">이용약관 · 개인정보방침</a>
-          </li>
-          
-        </ul>
+          <div class="col-6 col-sm-6 col-lg-5">
+            <div class="mq-footer-heading">매뉴얼</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/ko/start/"
+                   
+                   class="mq-footer-link">사용자 매뉴얼 홈</a>
+              </li>
+              
+              <li>
+                <a href="/ko/syntax/"
+                   
+                   class="mq-footer-link">표준 · 확장 문법</a>
+              </li>
+              
+              <li>
+                <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html"
+                   
+                   class="mq-footer-link">8종 차트 · 접기 문법</a>
+              </li>
+              
+              <li>
+                <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html"
+                   
+                   class="mq-footer-link">7종 문서 내보내기 (PPTX·DOCX)</a>
+              </li>
+              
+              <li>
+                <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html"
+                   
+                   class="mq-footer-link">환경 설정 · 단축키</a>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <!-- 하단 언어 선택 바 (7개 국어 · 중앙 배치) -->
+    <div class="mq-footer-langs" aria-label="Language selection">
+      <a href="/" class="mq-footer-lang-link " data-lang="en">English</a>
+      <a href="/ko/" class="mq-footer-lang-link is-active" data-lang="ko">한국어</a>
+      <a href="/jp/" class="mq-footer-lang-link " data-lang="jp">日本語</a>
+      <a href="/zh/" class="mq-footer-lang-link " data-lang="zh">中文</a>
+      <a href="/de/" class="mq-footer-lang-link " data-lang="de">Deutsch</a>
+      <a href="/es/" class="mq-footer-lang-link " data-lang="es">Español</a>
+      <a href="/fr/" class="mq-footer-lang-link " data-lang="fr">Français</a>
+    </div>
+
+    <!-- 하단 바: 그레이스케일 로고 + 저작권 + 문의 메일 + 정책 링크 -->
     <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mq-footer-gray-brand text-secondary">
         <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
         <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. All Rights Reserved.</span>
-        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
+        <span class="text-muted">·</span>
+        <a href="mailto:support@jiny.app" class="mq-footer-mail-inline">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>support@jiny.app</span>
+        </a>
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
         <a href="/ko/support.html" class="mq-footer-link" style="font-size: 0.79rem;">고객 지원</a>

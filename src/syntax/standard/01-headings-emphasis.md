@@ -7,7 +7,14 @@ version: MarkSketch v1.1.1
 
 # 1.1 Headings, Paragraphs & Text Emphasis
 
+<section class="ms-doc-section" markdown="1">
 ## 1. Headings (`#` – `######`) — Full Support
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/thumb_syntax_headings_format.jpg' | relative_url }}" alt="1. Headings (# – ######) — Full Support" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 Define document structure using 1 to 6 `#` characters followed by a single space.
 
@@ -24,9 +31,17 @@ Define document structure using 1 to 6 `#` characters followed by a single space
 - **Live Outline & Folding**: MarkSketch parses every heading in real time to populate the left **Outline Tree (`⌃⌘2`)** and adds section **fold/unfold (`▾`/`▸`)** controls in Line Number Mode (`⌥⌘L`).
 - **Note**: Underlined Setext headings (`===`, `---`) are not used—`---` is reserved for horizontal rules and slide breaks. Always use ATX (`#`) headings.
 
----
+</div>
+</section>
 
+<section class="ms-doc-section" markdown="1">
 ## 2. Paragraphs & Line Breaks — Full Support
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/manual_02_editing.jpg' | relative_url }}" alt="2. Paragraphs & Line Breaks — Full Support" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 - **New Paragraph**: Insert **one blank line** between sentences to start a new paragraph (`<p>`).
 - **Soft Line Break**: Continue on the next line with no blank line to insert a `<br />` break inside the same paragraph.
@@ -39,9 +54,17 @@ This line breaks inside the same paragraph.
 Adding a blank line starts the second paragraph.
 ```
 
----
+</div>
+</section>
 
+<section class="ms-doc-section" markdown="1">
 ## 3. Inline Text Emphasis — Full Support
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/strength_02_live_preview.jpg' | relative_url }}" alt="3. Inline Text Emphasis — Full Support" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 Combine bold, italic, strikethrough, and inline code freely inside any sentence:
 
@@ -64,9 +87,17 @@ Wrap inline code in backticks like `let value = 42`.
 
 > **Tip**: Yellow highlighter markup (`==highlight==`) is a MarkSketch Markdown2 extension. See [2.5 Highlights, Offline LaTeX MathML & YAML Frontmatter]({{ '/syntax/extended/05-highlight-math-yaml.html' | relative_url }}).
 
----
+</div>
+</section>
 
+<section class="ms-doc-section" markdown="1">
 ## 4. Backslash Escapes (`\`) — Full Support
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/thumb_syntax_math_code.jpg' | relative_url }}" alt="4. Backslash Escapes (\) — Full Support" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 Prefix any Markdown formatting character with a backslash (`\`) to display it literally instead of triggering formatting.
 
@@ -84,3 +115,6 @@ Prefix any Markdown formatting character with a backslash (`\`) to display it li
 ---
 
 [← Standard Markdown Overview]({{ '/syntax/standard/' | relative_url }}) | [Syntax Home]({{ '/syntax/' | relative_url }}) | [Next: 1.2 Lists, Checklists & Blockquotes →]({{ '/syntax/standard/02-lists-quotes.html' | relative_url }})
+
+</div>
+</section>

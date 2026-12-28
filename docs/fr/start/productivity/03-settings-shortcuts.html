@@ -770,22 +770,190 @@
     margin-top: 0.25rem;
     margin-bottom: 1.15rem;
   }
-  .bd-content > h2 {
-    font-size: 1.32rem;
-    font-weight: 750;
+  .bd-content > h2,
+  .bd-content section.ms-doc-section > h2,
+  .bd-content section.ms-doc-major > h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
     color: #0f172a;
     margin-top: 2.35rem;
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.45rem;
-    border-bottom: 1px solid #eef2f6;
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
     letter-spacing: -0.015em;
   }
-  .bd-content > h3 {
+  .bd-content > h3,
+  .bd-content article.ms-doc-article > h3,
+  .bd-content section.ms-doc-topic > h3 {
     font-size: 1.08rem;
     font-weight: 700;
-    color: #1e293b;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 0.95rem;
+  }
+  .bd-content > h3 {
     margin-top: 1.65rem;
     margin-bottom: 0.6rem;
+  }
+  /* Semantic editorial hierarchy:
+     - <section class="ms-doc-section"> (##): Title -> Wide Visual Image -> Overview Explanation -> nested <article>s
+     - <article class="ms-doc-article"> (###): Title -> Left Thumbnail + generous 2rem gap + Right Lead & Bullets
+       (Mobile <768px: Title -> Thumbnail -> Lead -> Bullets vertically) */
+  .ms-doc-section {
+    padding: 0.6rem 0 1.4rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+  .ms-doc-section > h2 {
+    margin-top: 1.35rem !important;
+  }
+  .ms-doc-section-media {
+    margin: 0.95rem 0 1rem;
+  }
+  .ms-doc-section-media img {
+    width: 100%;
+    aspect-ratio: 16 / 8.5;
+    max-height: 300px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-section-intro {
+    margin-bottom: 1.35rem;
+  }
+  .ms-doc-section-intro p {
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-section-intro p:first-child {
+    font-weight: 500;
+    color: #1e293b;
+  }
+  .ms-doc-section-intro p:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article,
+  .ms-doc-topic {
+    padding: 1.45rem 0 1.55rem;
+    border-top: 1px solid #eef2f6;
+  }
+  .ms-doc-article:last-child {
+    padding-bottom: 0.45rem;
+  }
+  .ms-doc-article-grid,
+  .ms-doc-topic-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .ms-doc-article-media,
+  .ms-doc-topic-media {
+    width: 215px;
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .ms-doc-article-media img,
+  .ms-doc-topic-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-article-body,
+  .ms-doc-topic-body {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .ms-doc-article-lead,
+  .ms-doc-article-body > p:first-child,
+  .ms-doc-topic-lead {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1.65;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+  }
+  .ms-doc-article-body ul,
+  .ms-doc-article-body ol,
+  .ms-doc-topic-body ul,
+  .ms-doc-topic-body ol {
+    margin-bottom: 0;
+    padding-left: 1.2rem;
+  }
+  .ms-doc-article-body li,
+  .ms-doc-topic-body li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-body li:last-child,
+  .ms-doc-topic-body li:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article-body > p:not(.ms-doc-article-lead) {
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide {
+    margin-top: 0.95rem;
+  }
+  .ms-doc-article-wide ul,
+  .ms-doc-article-wide ol {
+    margin-bottom: 0.5rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-article-wide li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-wide p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide > :last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-section-intro ul,
+  .ms-doc-section-intro ol {
+    margin-bottom: 0.65rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-section-intro li {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-section-intro > :last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 767.98px) {
+    .ms-doc-section-media img {
+      aspect-ratio: 16 / 9.5;
+      max-height: 220px;
+    }
+    .ms-doc-article-grid,
+    .ms-doc-topic-grid {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .ms-doc-article-media,
+    .ms-doc-topic-media {
+      width: 100%;
+    }
   }
   .bd-content > p,
   .bd-content > ul li,
@@ -829,16 +997,96 @@
     margin: 2rem 0;
     opacity: 1;
   }
-  .bd-content pre {
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
+  .bd-content div.highlighter-rouge {
+    margin: 1.15rem 0;
   }
+  .bd-content div.highlight,
+  .bd-content .highlight {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0;
+    border-radius: 0;
+  }
+  .bd-content pre,
+  .bd-content .highlight pre {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    padding: 1.05rem 1.25rem !important;
+    margin: 0 !important;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.68;
+  }
+  .bd-content pre code,
+  .bd-content .highlight pre code {
+    background: transparent !important;
+    color: #f1f5f9 !important;
+    padding: 0 !important;
+    font-size: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  /* High-contrast Dark Studio Rouge Syntax Palette (WCAG AAA on #0f172a) */
+  .bd-content .highlight .p,
+  .bd-content .highlight .pi { color: #38bdf8 !important; font-weight: 600; }
+  .bd-content .highlight .gh,
+  .bd-content .highlight .gu { color: #93c5fd !important; font-weight: 700; }
+  .bd-content .highlight .gs { color: #ffffff !important; font-weight: 700; }
+  .bd-content .highlight .ge,
+  .bd-content .highlight .ges { color: #e2e8f0 !important; font-style: italic; }
+  .bd-content .highlight .gt { color: #a5b4fc !important; }
+  .bd-content .highlight .sb,
+  .bd-content .highlight .s,
+  .bd-content .highlight .s1,
+  .bd-content .highlight .s2,
+  .bd-content .highlight .sc,
+  .bd-content .highlight .sh,
+  .bd-content .highlight .si,
+  .bd-content .highlight .sr,
+  .bd-content .highlight .ss,
+  .bd-content .highlight .sx { color: #86efac !important; }
+  .bd-content .highlight .nv,
+  .bd-content .highlight .na,
+  .bd-content .highlight .nl { color: #fcd34d !important; }
+  .bd-content .highlight .se { color: #f9a8d4 !important; font-weight: 600; }
+  .bd-content .highlight .nt,
+  .bd-content .highlight .k,
+  .bd-content .highlight .kc,
+  .bd-content .highlight .kd,
+  .bd-content .highlight .kn,
+  .bd-content .highlight .kp,
+  .bd-content .highlight .kr,
+  .bd-content .highlight .kt,
+  .bd-content .highlight .o { color: #c4b5fd !important; }
+  .bd-content .highlight .m,
+  .bd-content .highlight .mi,
+  .bd-content .highlight .mf,
+  .bd-content .highlight .mh,
+  .bd-content .highlight .mo,
+  .bd-content .highlight .nb,
+  .bd-content .highlight .nc,
+  .bd-content .highlight .nf,
+  .bd-content .highlight .nn,
+  .bd-content .highlight .no { color: #7dd3fc !important; }
+  .bd-content .highlight .c,
+  .bd-content .highlight .c1,
+  .bd-content .highlight .cm,
+  .bd-content .highlight .cp,
+  .bd-content .highlight .cs,
+  .bd-content .highlight .go,
+  .bd-content .highlight .gp { color: #94a3b8 !important; }
+  .bd-content .highlight .gd,
+  .bd-content .highlight .err,
+  .bd-content .highlight .gr { color: #fca5a5 !important; }
+  .bd-content .highlight .gi { color: #86efac !important; }
   .bd-content code:not(pre code) {
     background: #f1f5f9;
-    color: #1e293b;
-    padding: 0.12rem 0.38rem;
+    color: #0f172a;
+    padding: 0.14rem 0.42rem;
     border-radius: 5px;
     font-size: 0.86em;
+    border: 1px solid #e2e8f0;
   }
 </style>
 
@@ -1487,51 +1735,152 @@
   
 </figure>
 
-<h2 id="1-paramètres---paramètres--6-onglets--bascule-en-direct-entre-8-langues-v111">1. Paramètres (<code class="language-plaintext highlighter-rouge">⌘,</code> / <code class="language-plaintext highlighter-rouge">Paramètres</code>) — 6 onglets &amp; bascule en direct entre 8 langues (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</h2>
+<section class="ms-doc-section">
+  <h2 id="paramtres---paramtres--6-onglets--bascule-en-direct-entre-8-langues-v111">1. Paramètres (<code class="language-plaintext highlighter-rouge">⌘,</code> / <code class="language-plaintext highlighter-rouge">Paramètres</code>) — 6 onglets &amp; bascule en direct entre 8 langues (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</h2>
 
-<p>Les Paramètres macOS (<code class="language-plaintext highlighter-rouge">⌘,</code>) sont organisés en <strong>6 onglets dédiés</strong> (incluant l’onglet partagé <strong><code class="language-plaintext highlighter-rouge">GitHub · Git</code></strong>). Vous pouvez changer instantanément de langue parmi <strong>8 langues (français, anglais, coréen, japonais, chinois simplifié, chinois traditionnel, allemand, espagnol)</strong> sans redémarrer l’application (interface, guide de bienvenue et extension Finder mis à jour simultanément).</p>
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/strength_06_ai_global.jpg" alt="1. Paramètres (⌘, / Paramètres) — 6 onglets &amp; bascule en direct entre 8 langues (v1.1.1)" loading="lazy" />
+</figure>
 
-<h3 id="1-général--images">1. Général &amp; Images</h3>
-<ul>
-  <li><strong>Langue de l’interface (8 langues en temps réel)</strong> · <strong>4 thèmes éditoriaux</strong> (<code class="language-plaintext highlighter-rouge">Paper Light</code>, <code class="language-plaintext highlighter-rouge">Midnight Dark</code>, <code class="language-plaintext highlighter-rouge">Warm Sepia</code>, <code class="language-plaintext highlighter-rouge">GitHub Clean</code>) · <strong>Taille de police</strong> (<code class="language-plaintext highlighter-rouge">13pt – 26pt</code>).</li>
-  <li><strong>Sauvegarde automatique (Auto-Save)</strong> : cadence optimisée par plateforme (<strong>macOS</strong> 3–60 s, 5 s par défaut · <strong>Windows</strong> 0,9 s · <strong>iPad/iPhone</strong> 1,2 s · <strong>Android</strong> 1,5 s).</li>
-  <li><strong>Chemin d’enregistrement des images (macOS)</strong> : chemin relatif/absolu et nom du sous-dossier pour les images collées, glissées ou générées par l’IA (<code class="language-plaintext highlighter-rouge">./img/</code> par défaut).</li>
-  <li><strong>Verrouillage d’édition &amp; rejet de la paume</strong> : verrouillage lecture seule par défaut et mode stylet exclusif pour <strong>Apple Pencil (iPad)</strong>, <strong>Surface Pen (Windows)</strong> et <strong>S-Pen (Android)</strong>.</li>
-</ul>
+  <div class="ms-doc-section-intro">
 
-<h3 id="2-finder--app-par-défaut-macos">2. Finder &amp; App par défaut (macOS)</h3>
-<ul>
-  <li><strong>Association par défaut <code class="language-plaintext highlighter-rouge">.md</code></strong> : configurez le double-clic dans le Finder pour ouvrir directement les fichiers Markdown dans MarkSketch.</li>
-  <li><strong>Finder Quick Look &amp; clic droit Nouveau document</strong> : vérifiez l’état d’activation de l’aperçu Coup d’œil (<code class="language-plaintext highlighter-rouge">MarkSketchQuickLook</code>) et de l’extension de création par clic droit.</li>
-</ul>
+    <p>Les Paramètres macOS (<code class="language-plaintext highlighter-rouge">⌘,</code>) sont organisés en <strong>6 onglets dédiés</strong> (incluant l’onglet partagé <strong><code class="language-plaintext highlighter-rouge">GitHub · Git</code></strong>). Vous pouvez changer instantanément de langue parmi <strong>8 langues (français, anglais, coréen, japonais, chinois simplifié, chinois traditionnel, allemand, espagnol)</strong> sans redémarrer l’application (interface, guide de bienvenue et extension Finder mis à jour simultanément).</p>
 
-<h3 id="3-ia--llm-local">3. IA &amp; LLM local</h3>
-<ul>
-  <li><strong>Stockage chiffré des clés API BYOK</strong> : enregistrez vos clés Gemini (<code class="language-plaintext highlighter-rouge">gemini-3.5-flash-lite</code> / <code class="language-plaintext highlighter-rouge">gemini-nano-banana-3</code>), OpenAI (<code class="language-plaintext highlighter-rouge">gpt-4o-mini</code> / <code class="language-plaintext highlighter-rouge">gpt-4.1</code> / <code class="language-plaintext highlighter-rouge">gpt-image-1</code>) ou LLM local compatible OpenAI (Ollama / LM Studio) avec chiffrement natif OS (<strong>Apple CryptoKit AES-256-GCM</strong> · <strong>Windows DPAPI</strong> · <strong>Android AES-256-GCM</strong>) et récupérez la liste des modèles en direct.</li>
-</ul>
+  </div>
 
-<h3 id="4-guide-de-style-dimage-macos">4. Guide de style d’image (macOS)</h3>
-<ul>
-  <li>Configurez des modèles de style cohérents (ton, arrière-plan, palette, typographie) pour les illustrations IA ainsi que le moteur double Cloud / SVG.</li>
-</ul>
+  <article class="ms-doc-article">
+    <h3 id="gnral--images">1. Général &amp; Images</h3>
 
-<h3 id="5-onglet-partagé-github--git-v111">5. Onglet partagé <code class="language-plaintext highlighter-rouge">GitHub · Git</code> (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</h3>
-<ul>
-  <li>Centralisez votre <strong>Personal Access Token (PAT) GitHub</strong> (chiffré AES-256-GCM / Windows DPAPI), la vérification du compte GitHub et l’auteur de commit par défaut (<code class="language-plaintext highlighter-rouge">user.name</code> / <code class="language-plaintext highlighter-rouge">user.email</code>) pour tous vos espaces de travail.</li>
-</ul>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_themes_four.jpg" alt="1. Général &amp; Images" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<h3 id="6-à-propos-vérification-automatique-des-mises-à-jour--assistance-v111">6. À propos, vérification automatique des mises à jour &amp; Assistance (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</h3>
-<ul>
-  <li><strong>Vérification automatique des mises à jour</strong> : interroge périodiquement <code class="language-plaintext highlighter-rouge">mark.jiny.app/version.json</code> ; lorsqu’une nouvelle version est disponible, une bannière s’affiche et le badge de version en barre d’état <strong>passe du gris au rouge clignotant avec texte blanc</strong>. Vous pouvez aussi lancer <strong><code class="language-plaintext highlighter-rouge">Vérifier les mises à jour</code></strong> manuellement à tout moment.</li>
-  <li><strong>Licence &amp; contact officiel</strong> : statut de l’essai 30 jours, des formules Basic / Pro / Premium ou de la Licence À vie, restauration des achats et raccourci vers l’e-mail d’assistance <strong><code class="language-plaintext highlighter-rouge">support@jiny.app</code></strong>.</li>
-  <li><strong>Info-bulles au survol de la barre de mise en forme (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</strong> : passez la souris sur n’importe quel bouton (ou appui long sur mobile) pour afficher immédiatement sa fonction et son raccourci clavier.</li>
-</ul>
+        <ul>
+          <li><strong>Langue de l’interface (8 langues en temps réel)</strong> · <strong>4 thèmes éditoriaux</strong> (<code class="language-plaintext highlighter-rouge">Paper Light</code>, <code class="language-plaintext highlighter-rouge">Midnight Dark</code>, <code class="language-plaintext highlighter-rouge">Warm Sepia</code>, <code class="language-plaintext highlighter-rouge">GitHub Clean</code>) · <strong>Taille de police</strong> (<code class="language-plaintext highlighter-rouge">13pt – 26pt</code>).</li>
+          <li><strong>Sauvegarde automatique (Auto-Save)</strong> : cadence optimisée par plateforme (<strong>macOS</strong> 3–60 s, 5 s par défaut · <strong>Windows</strong> 0,9 s · <strong>iPad/iPhone</strong> 1,2 s · <strong>Android</strong> 1,5 s).</li>
+        </ul>
 
-<hr />
+      </div>
+</div>
 
-<h2 id="2-tableau-complet-des-raccourcis-par-plateforme">2. Tableau complet des raccourcis par plateforme</h2>
+    <div class="ms-doc-article-wide">
 
-<figure class="ms-doc-figure my-4 pb-3" style="border-bottom: 1px solid #eef2f6;">
+      <ul>
+        <li><strong>Chemin d’enregistrement des images (macOS)</strong> : chemin relatif/absolu et nom du sous-dossier pour les images collées, glissées ou générées par l’IA (<code class="language-plaintext highlighter-rouge">./img/</code> par défaut).</li>
+        <li><strong>Verrouillage d’édition &amp; rejet de la paume</strong> : verrouillage lecture seule par défaut et mode stylet exclusif pour <strong>Apple Pencil (iPad)</strong>, <strong>Surface Pen (Windows)</strong> et <strong>S-Pen (Android)</strong>.</li>
+      </ul>
+
+    </div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="finder--app-par-dfaut-macos">2. Finder &amp; App par défaut (macOS)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_quicklook_os.jpg" alt="2. Finder &amp; App par défaut (macOS)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>Association par défaut <code class="language-plaintext highlighter-rouge">.md</code></strong> : configurez le double-clic dans le Finder pour ouvrir directement les fichiers Markdown dans MarkSketch.</li>
+          <li><strong>Finder Quick Look &amp; clic droit Nouveau document</strong> : vérifiez l’état d’activation de l’aperçu Coup d’œil (<code class="language-plaintext highlighter-rouge">MarkSketchQuickLook</code>) et de l’extension de création par clic droit.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="ia--llm-local">3. IA &amp; LLM local</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/ai/promo_ai_byok_ollama.jpg" alt="3. IA &amp; LLM local" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>Stockage chiffré des clés API BYOK</strong> : enregistrez vos clés Gemini (<code class="language-plaintext highlighter-rouge">gemini-3.5-flash-lite</code> / <code class="language-plaintext highlighter-rouge">gemini-nano-banana-3</code>), OpenAI (<code class="language-plaintext highlighter-rouge">gpt-4o-mini</code> / <code class="language-plaintext highlighter-rouge">gpt-4.1</code> / <code class="language-plaintext highlighter-rouge">gpt-image-1</code>) ou LLM local compatible OpenAI (Ollama / LM Studio) avec chiffrement natif OS (<strong>Apple CryptoKit AES-256-GCM</strong> · <strong>Windows DPAPI</strong> · <strong>Android AES-256-GCM</strong>) et récupérez la liste des modèles en direct.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="guide-de-style-dimage-macos">4. Guide de style d’image (macOS)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_ai_image_svg.jpg" alt="4. Guide de style d'image (macOS)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>Configurez des modèles de style cohérents (ton, arrière-plan, palette, typographie) pour les illustrations IA ainsi que le moteur double Cloud / SVG.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="onglet-partag-github--git-v111">5. Onglet partagé <code class="language-plaintext highlighter-rouge">GitHub · Git</code> (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/git/promo_git_github_sync.jpg" alt="5. Onglet partagé GitHub · Git (v1.1.1)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>Centralisez votre <strong>Personal Access Token (PAT) GitHub</strong> (chiffré AES-256-GCM / Windows DPAPI), la vérification du compte GitHub et l’auteur de commit par défaut (<code class="language-plaintext highlighter-rouge">user.name</code> / <code class="language-plaintext highlighter-rouge">user.email</code>) pour tous vos espaces de travail.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="propos-vrification-automatique-des-mises--jour--assistance-v111">6. À propos, vérification automatique des mises à jour &amp; Assistance (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/changelog/changelog_v111_hero.jpg" alt="6. À propos, vérification automatique des mises à jour &amp; Assistance (v1.1.1)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>Vérification automatique des mises à jour</strong> : interroge périodiquement <code class="language-plaintext highlighter-rouge">mark.jiny.app/version.json</code> ; lorsqu’une nouvelle version est disponible, une bannière s’affiche et le badge de version en barre d’état <strong>passe du gris au rouge clignotant avec texte blanc</strong>. Vous pouvez aussi lancer <strong><code class="language-plaintext highlighter-rouge">Vérifier les mises à jour</code></strong> manuellement à tout moment.</li>
+        </ul>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ul>
+        <li><strong>Licence &amp; contact officiel</strong> : statut de l’essai 30 jours, des formules Basic / Pro / Premium ou de la Licence À vie, restauration des achats et raccourci vers l’e-mail d’assistance <strong><code class="language-plaintext highlighter-rouge">support@jiny.app</code></strong>.</li>
+        <li><strong>Info-bulles au survol de la barre de mise en forme (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</strong> : passez la souris sur n’importe quel bouton (ou appui long sur mobile) pour afficher immédiatement sa fonction et son raccourci clavier.</li>
+      </ul>
+
+    </div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="tableau-complet-des-raccourcis-par-plateforme">2. Tableau complet des raccourcis par plateforme</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/manual_shortcuts_hero.jpg" alt="2. Tableau complet des raccourcis par plateforme" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <figure class="ms-doc-figure my-4 pb-3" style="border-bottom: 1px solid #eef2f6;">
   <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-2">
     <div>
       <div class="text-uppercase fw-bold" style="color: #4f46e5; font-size: 0.7rem; letter-spacing: 0.06em;">CAPTURE RÉELLE · PALETTE DE COMMANDES</div>
@@ -1572,7 +1921,7 @@
   
 </figure>
 
-<figure class="ms-doc-figure my-4 pb-3" style="border-bottom: 1px solid #eef2f6;">
+    <figure class="ms-doc-figure my-4 pb-3" style="border-bottom: 1px solid #eef2f6;">
   <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-2">
     <div>
       <div class="text-uppercase fw-bold" style="color: #4f46e5; font-size: 0.7rem; letter-spacing: 0.06em;">CAPTURE RÉELLE · OUVERTURE RAPIDE &amp; ONGLETS</div>
@@ -1613,62 +1962,120 @@
   
 </figure>
 
-<h3 id="21-fichiers-onglets-navigation-rapide-enregistrement-et-recherche">2.1 Fichiers, onglets, navigation rapide, enregistrement et recherche</h3>
-<ul>
-  <li><strong>Nouveau document / Nouvel onglet immédiat via <code class="language-plaintext highlighter-rouge">+</code> en lecture seule / Fermer l’onglet (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</strong> : bouton <strong><code class="language-plaintext highlighter-rouge">+</code></strong> de la barre d’onglets (toutes plateformes — ouvre aussitôt un onglet éditable, toujours visible sur iPhone/iPad) · <code class="language-plaintext highlighter-rouge">⌘N</code> · <code class="language-plaintext highlighter-rouge">⌘T</code> · <code class="language-plaintext highlighter-rouge">⌘W</code> (Mac · iPad) · <code class="language-plaintext highlighter-rouge">Ctrl+N</code> · <code class="language-plaintext highlighter-rouge">Ctrl+T</code> · <code class="language-plaintext highlighter-rouge">Ctrl+W</code> (Windows) · <code class="language-plaintext highlighter-rouge">Ctrl+N</code> (Android)</li>
-  <li><strong>Réorganiser les onglets (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</strong> : <strong>glisser-déposer</strong> (appui long sur iPad/iPhone · souris &amp; menu contextuel Déplacer gauche/droite/Fermer les autres sur Windows · glisser sur Android)</li>
-  <li><strong>Changer rapidement d’onglet (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</strong> : <strong><code class="language-plaintext highlighter-rouge">⌘+←</code> / <code class="language-plaintext highlighter-rouge">⌘+→</code></strong> (Mac · clavier iPad) · <strong><code class="language-plaintext highlighter-rouge">Ctrl+←</code> / <code class="language-plaintext highlighter-rouge">Ctrl+→</code></strong> (Windows · clavier Android / DeX) · <strong>balayage gauche/droite à deux doigts</strong> (tactile iPhone · iPad · Android)</li>
-  <li><strong>Défilement du document au clavier (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</strong> : en lecture seule et annotation (Aperçu &amp; Code) : <strong><code class="language-plaintext highlighter-rouge">↑</code>/<code class="language-plaintext highlighter-rouge">↓</code>/<code class="language-plaintext highlighter-rouge">←</code>/<code class="language-plaintext highlighter-rouge">→</code></strong> (y compris marges horizontales étendues) · <strong><code class="language-plaintext highlighter-rouge">PageUp</code>/<code class="language-plaintext highlighter-rouge">PageDown</code></strong> · <strong><code class="language-plaintext highlighter-rouge">Home</code>/<code class="language-plaintext highlighter-rouge">End</code></strong> · <strong><code class="language-plaintext highlighter-rouge">Espace</code>/<code class="language-plaintext highlighter-rouge">Shift+Espace</code></strong> <em>(le panoramique <code class="language-plaintext highlighter-rouge">Espace+glisser</code> en mode annotation macOS reste actif)</em> ; en édition sans perdre le curseur (Aperçu · Code · Scindé) : <strong><code class="language-plaintext highlighter-rouge">Ctrl+↑</code>/<code class="language-plaintext highlighter-rouge">↓</code></strong> (Windows · Android) · <strong><code class="language-plaintext highlighter-rouge">⌘+↑</code>/<code class="language-plaintext highlighter-rouge">↓</code></strong> · <strong><code class="language-plaintext highlighter-rouge">⌥⌘↑</code>/<code class="language-plaintext highlighter-rouge">↓</code></strong> et <code class="language-plaintext highlighter-rouge">PageUp</code>/<code class="language-plaintext highlighter-rouge">PageDown</code> (Mac · clavier iPad)</li>
-  <li><strong>Ouverture rapide floue / Palette de commandes (<code class="language-plaintext highlighter-rouge">&gt;</code> · <code class="language-plaintext highlighter-rouge">#</code>)</strong> : <code class="language-plaintext highlighter-rouge">⌘P</code> / <code class="language-plaintext highlighter-rouge">⇧⌘K</code> (Mac)</li>
-  <li><strong>Ouvrir un fichier</strong> : <code class="language-plaintext highlighter-rouge">⌘O</code> (Mac) · <code class="language-plaintext highlighter-rouge">Ctrl+O</code> (Windows)</li>
-  <li><strong>Ajouter un dossier à l’espace de travail</strong> : <code class="language-plaintext highlighter-rouge">⇧⌘O</code> (Mac) · <code class="language-plaintext highlighter-rouge">Ctrl+Shift+O</code> (Windows) · <code class="language-plaintext highlighter-rouge">+ Dossier</code> dans l’explorateur (Android)</li>
-  <li><strong>Enregistrer / Enregistrer sous</strong> : <code class="language-plaintext highlighter-rouge">⌘S</code> / <code class="language-plaintext highlighter-rouge">⇧⌘S</code> (Mac) · <code class="language-plaintext highlighter-rouge">Ctrl+S</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+S</code> (Windows) · <code class="language-plaintext highlighter-rouge">Ctrl+S</code> (Android)</li>
-  <li><strong>Recharger depuis le disque (modifications externes)</strong> : <code class="language-plaintext highlighter-rouge">⇧⌘R</code> (Mac) · <code class="language-plaintext highlighter-rouge">Ctrl+Shift+R</code> (Windows) · glisser vers le bas pour actualiser (mobile)</li>
-  <li><strong>Annuler / Rétablir</strong> : <code class="language-plaintext highlighter-rouge">⌘Z</code> / <code class="language-plaintext highlighter-rouge">⇧⌘Z</code> (Mac) · <code class="language-plaintext highlighter-rouge">Ctrl+Z</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Y</code> (Windows) · <code class="language-plaintext highlighter-rouge">Ctrl+Z</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+Z</code> (Android)</li>
-  <li><strong>Rechercher et remplacer dans le document</strong> : <code class="language-plaintext highlighter-rouge">⌘F</code> (Mac) · <code class="language-plaintext highlighter-rouge">Ctrl+F</code> (Windows)</li>
-  <li><strong>Recherche globale dans les espaces de travail</strong> : <code class="language-plaintext highlighter-rouge">⇧⌘F</code> (Mac)</li>
-  <li><strong>Ouvrir les Paramètres</strong> : <code class="language-plaintext highlighter-rouge">⌘,</code> (Mac) · bouton <code class="language-plaintext highlighter-rouge">Paramètres</code> en haut (Windows · iPad · iPhone · Android)</li>
-</ul>
+  </div>
 
-<h3 id="22-mise-en-forme-édition-copiercoller-et-liens">2.2 Mise en forme, édition, copier/coller et liens</h3>
-<ul>
-  <li><strong>Copie enrichie (HTML+RTF+texte) / Collage intelligent (HTML→GFM)</strong> : <code class="language-plaintext highlighter-rouge">⌥⌘C</code> / <code class="language-plaintext highlighter-rouge">⇧⌥⌘V</code> (Mac)</li>
-  <li><strong>Suivre un lien (URL externe · <code class="language-plaintext highlighter-rouge">#ancre</code> · fichier <code class="language-plaintext highlighter-rouge">.md</code> local)</strong> : <code class="language-plaintext highlighter-rouge">⌘+clic</code> (Mac Aperçu &amp; Code) · <code class="language-plaintext highlighter-rouge">Ctrl+clic</code> (Windows/Android en édition) · clic simple en lecture seule</li>
-  <li><strong>Gras / Italique</strong> : <code class="language-plaintext highlighter-rouge">⌘B</code> / <code class="language-plaintext highlighter-rouge">⌘I</code> (Mac) · <code class="language-plaintext highlighter-rouge">Ctrl+B</code> / <code class="language-plaintext highlighter-rouge">Ctrl+I</code> (Windows · Android)</li>
-  <li><strong>Barré / Code en ligne</strong> : <code class="language-plaintext highlighter-rouge">⇧⌘X</code> / <code class="language-plaintext highlighter-rouge">⌘E</code> (Mac) · barre d’outils / <code class="language-plaintext highlighter-rouge">Ctrl+E</code> (Windows Aperçu)</li>
-  <li><strong>Titres 1 à 6 (<code class="language-plaintext highlighter-rouge">#</code> à <code class="language-plaintext highlighter-rouge">######</code>)</strong> : <code class="language-plaintext highlighter-rouge">⌘1</code> à <code class="language-plaintext highlighter-rouge">⌘6</code> (Mac) · <code class="language-plaintext highlighter-rouge">Ctrl+1</code> à <code class="language-plaintext highlighter-rouge">Ctrl+6</code> (Windows Aperçu) · <code class="language-plaintext highlighter-rouge">Ctrl+1</code> à <code class="language-plaintext highlighter-rouge">Ctrl+3</code> (Android)</li>
-  <li><strong>Insérer un lien</strong> : <code class="language-plaintext highlighter-rouge">⌘K</code> (Mac) · <code class="language-plaintext highlighter-rouge">Ctrl+K</code> (Windows Aperçu · Android)</li>
-  <li><strong>Médias <code class="language-plaintext highlighter-rouge">![]()</code> (image, MP4, MP3, YouTube) / Bloc de code / 8 types de graphiques hors ligne / Accordéon (<code class="language-plaintext highlighter-rouge">:::collapse</code>) / Tableau Excel·CSV / Citations <code class="language-plaintext highlighter-rouge">&gt;</code> en 8 couleurs (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</strong> : <code class="language-plaintext highlighter-rouge">⇧⌘I</code> / <code class="language-plaintext highlighter-rouge">⌥⌘K</code> / bouton Graphiques · menu Couleurs de citation · menu Tableau (importer Excel/CSV) sur toutes les plateformes</li>
-  <li><strong>Extraire la sélection vers un fichier <code class="language-plaintext highlighter-rouge">.md</code> séparé</strong> : <code class="language-plaintext highlighter-rouge">⌥⌘E</code> (Mac)</li>
-</ul>
+  <article class="ms-doc-article">
+    <h3 id="fichiers-onglets-navigation-rapide-enregistrement-et-recherche">2.1 Fichiers, onglets, navigation rapide, enregistrement et recherche</h3>
 
-<h3 id="23-affichage-verrouillage-panneaux-annotation-présentation--export">2.3 Affichage, verrouillage, panneaux, annotation, présentation &amp; export</h3>
-<ul>
-  <li><strong>Basculer le verrouillage lecture seule</strong> : bouton Cadenas (Mac) · <code class="language-plaintext highlighter-rouge">Ctrl+L</code> (Windows · Android)</li>
-  <li><strong>Mode Aperçu / Code / Vue scindée</strong> : <code class="language-plaintext highlighter-rouge">⌥⌘1</code> / <code class="language-plaintext highlighter-rouge">⌥⌘2</code> / <code class="language-plaintext highlighter-rouge">⌥⌘3</code> (Mac) · <code class="language-plaintext highlighter-rouge">Ctrl+Alt+1</code> / <code class="language-plaintext highlighter-rouge">2</code> / <code class="language-plaintext highlighter-rouge">3</code> (Windows) · sélecteur supérieur (mobile/tablette)</li>
-  <li><strong>Bascule rapide Aperçu ↔ Code</strong> : <code class="language-plaintext highlighter-rouge">⌘/</code> (Mac) · <code class="language-plaintext highlighter-rouge">Ctrl+/</code> (Windows Aperçu)</li>
-  <li><strong>Panneaux Explorateur / Plan / Git / Récents</strong> : <code class="language-plaintext highlighter-rouge">⌃⌘1</code> / <code class="language-plaintext highlighter-rouge">⌃⌘2</code> / <code class="language-plaintext highlighter-rouge">⌃⌘3</code> / <code class="language-plaintext highlighter-rouge">⌃⌘4</code> (Mac) · <code class="language-plaintext highlighter-rouge">Ctrl+Shift+1</code> / <code class="language-plaintext highlighter-rouge">2</code> / <code class="language-plaintext highlighter-rouge">3</code> (Windows) · tiroir Plan latéral (mobile/tablette)</li>
-  <li><strong>Afficher / masquer toute la barre latérale gauche</strong> : <code class="language-plaintext highlighter-rouge">⌥⌘S</code> (Mac) · bouton Explorateur en haut (Windows)</li>
-  <li><strong>Afficher / masquer le panneau IA</strong> : <code class="language-plaintext highlighter-rouge">⌥⌘A</code> (Mac) · <code class="language-plaintext highlighter-rouge">Ctrl+Shift+A</code> (Windows) · menu Plus → IA (Android)</li>
-  <li><strong>Afficher / masquer les numéros de ligne</strong> : <code class="language-plaintext highlighter-rouge">⌥⌘L</code> (Mac) · bouton Numéros de ligne (Windows)</li>
-  <li><strong>Mode annotation / Afficher ou masquer la couche d’encre</strong> : <code class="language-plaintext highlighter-rouge">⌥⌘D</code> / <code class="language-plaintext highlighter-rouge">⌥⌘H</code> (Mac) · <code class="language-plaintext highlighter-rouge">Ctrl+D</code> / icône Œil (Windows) · <code class="language-plaintext highlighter-rouge">Ctrl+D</code> / icône Stylo (Android)</li>
-  <li><strong>Présentation 16:9, studio d’enregistrement &amp; export PPTX (Mac · Windows)</strong> : démarrer <code class="language-plaintext highlighter-rouge">⌥⌘P</code> (Mac) / <code class="language-plaintext highlighter-rouge">Ctrl+Alt+P</code> (Windows), enregistrer <code class="language-plaintext highlighter-rouge">R</code>, Studio <code class="language-plaintext highlighter-rouge">M</code>, bouton <strong><code class="language-plaintext highlighter-rouge">PPTX</code></strong> du HUD, outils <code class="language-plaintext highlighter-rouge">V</code>·<code class="language-plaintext highlighter-rouge">L</code>·<code class="language-plaintext highlighter-rouge">P</code>·<code class="language-plaintext highlighter-rouge">H</code>·<code class="language-plaintext highlighter-rouge">A</code>·<code class="language-plaintext highlighter-rouge">E</code>, couleurs <code class="language-plaintext highlighter-rouge">1</code>–<code class="language-plaintext highlighter-rouge">6</code>/<code class="language-plaintext highlighter-rouge">X</code>, épaisseur <code class="language-plaintext highlighter-rouge">[</code>/<code class="language-plaintext highlighter-rouge">]</code>, verrouiller défilement <code class="language-plaintext highlighter-rouge">S</code>, vue d’ensemble <code class="language-plaintext highlighter-rouge">G</code>, notes <code class="language-plaintext highlighter-rouge">N</code>, minuteur <code class="language-plaintext highlighter-rouge">T</code>, écran noir <code class="language-plaintext highlighter-rouge">B</code>, tableau noir <code class="language-plaintext highlighter-rouge">K</code>, capture PNG 2x <code class="language-plaintext highlighter-rouge">⌘S</code>, aide <code class="language-plaintext highlighter-rouge">?</code></li>
-  <li><strong>Zoom avant / arrière / 100 %</strong> : <code class="language-plaintext highlighter-rouge">⌘+</code> / <code class="language-plaintext highlighter-rouge">⌘-</code> / <code class="language-plaintext highlighter-rouge">⌘0</code> (Mac) · boutons <code class="language-plaintext highlighter-rouge">-</code>/<code class="language-plaintext highlighter-rouge">+</code> / <code class="language-plaintext highlighter-rouge">Ctrl+0</code> (Windows) · pincement tactile (mobile/tablette)</li>
-  <li><strong>Mode Focus / Machine à écrire</strong> : <code class="language-plaintext highlighter-rouge">⌥⌘F</code> / <code class="language-plaintext highlighter-rouge">⇧⌘T</code> (Mac) · <code class="language-plaintext highlighter-rouge">Ctrl+Alt+F</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+T</code> (Windows)</li>
-  <li><strong>7 formats d’export (<code class="language-plaintext highlighter-rouge">.md</code> fusionné · <code class="language-plaintext highlighter-rouge">.md</code> GitHub · HTML · PDF document · PowerPoint <code class="language-plaintext highlighter-rouge">.pptx</code> · Word <code class="language-plaintext highlighter-rouge">.docx</code> · PDF Diaporama 16:9)</strong> : <code class="language-plaintext highlighter-rouge">⇧⌘M</code> / <code class="language-plaintext highlighter-rouge">⇧⌘E</code> / <code class="language-plaintext highlighter-rouge">⇧⌘P</code> (Mac) · menu Fichier / Plus → Exporter (100 % hors ligne sur toutes les plateformes)</li>
-</ul>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_tab_shortcuts.jpg" alt="2.1 Fichiers, onglets, navigation rapide, enregistrement et recherche" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<hr />
+        <ul>
+          <li><strong>Nouveau document / Nouvel onglet immédiat via <code class="language-plaintext highlighter-rouge">+</code> en lecture seule / Fermer l’onglet (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</strong> : bouton <strong><code class="language-plaintext highlighter-rouge">+</code></strong> de la barre d’onglets (toutes plateformes — ouvre aussitôt un onglet éditable, toujours visible sur iPhone/iPad) · <code class="language-plaintext highlighter-rouge">⌘N</code> · <code class="language-plaintext highlighter-rouge">⌘T</code> · <code class="language-plaintext highlighter-rouge">⌘W</code> (Mac · iPad) · <code class="language-plaintext highlighter-rouge">Ctrl+N</code> · <code class="language-plaintext highlighter-rouge">Ctrl+T</code> · <code class="language-plaintext highlighter-rouge">Ctrl+W</code> (Windows) · <code class="language-plaintext highlighter-rouge">Ctrl+N</code> (Android)</li>
+        </ul>
 
-<table>
-  <tbody>
-    <tr>
-      <td><a href="/fr/start/productivity/02-os-quicklook.html">← Précédent : 4.2 Finder Quick Look &amp; Intégration OS</a></td>
-      <td><a href="/fr/start/index.html">Accueil du manuel</a></td>
-      <td><a href="/fr/start/export/01-export-formats.html">Suivant : 5.1 7 formats d’export →</a></td>
-    </tr>
-  </tbody>
-</table>
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ul>
+        <li><strong>Réorganiser les onglets (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</strong> : <strong>glisser-déposer</strong> (appui long sur iPad/iPhone · souris &amp; menu contextuel Déplacer gauche/droite/Fermer les autres sur Windows · glisser sur Android)</li>
+        <li><strong>Changer rapidement d’onglet (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</strong> : <strong><code class="language-plaintext highlighter-rouge">⌘+←</code> / <code class="language-plaintext highlighter-rouge">⌘+→</code></strong> (Mac · clavier iPad) · <strong><code class="language-plaintext highlighter-rouge">Ctrl+←</code> / <code class="language-plaintext highlighter-rouge">Ctrl+→</code></strong> (Windows · clavier Android / DeX) · <strong>balayage gauche/droite à deux doigts</strong> (tactile iPhone · iPad · Android)</li>
+        <li><strong>Défilement du document au clavier (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</strong> : en lecture seule et annotation (Aperçu &amp; Code) : <strong><code class="language-plaintext highlighter-rouge">↑</code>/<code class="language-plaintext highlighter-rouge">↓</code>/<code class="language-plaintext highlighter-rouge">←</code>/<code class="language-plaintext highlighter-rouge">→</code></strong> (y compris marges horizontales étendues) · <strong><code class="language-plaintext highlighter-rouge">PageUp</code>/<code class="language-plaintext highlighter-rouge">PageDown</code></strong> · <strong><code class="language-plaintext highlighter-rouge">Home</code>/<code class="language-plaintext highlighter-rouge">End</code></strong> · <strong><code class="language-plaintext highlighter-rouge">Espace</code>/<code class="language-plaintext highlighter-rouge">Shift+Espace</code></strong> <em>(le panoramique <code class="language-plaintext highlighter-rouge">Espace+glisser</code> en mode annotation macOS reste actif)</em> ; en édition sans perdre le curseur (Aperçu · Code · Scindé) : <strong><code class="language-plaintext highlighter-rouge">Ctrl+↑</code>/<code class="language-plaintext highlighter-rouge">↓</code></strong> (Windows · Android) · <strong><code class="language-plaintext highlighter-rouge">⌘+↑</code>/<code class="language-plaintext highlighter-rouge">↓</code></strong> · <strong><code class="language-plaintext highlighter-rouge">⌥⌘↑</code>/<code class="language-plaintext highlighter-rouge">↓</code></strong> et <code class="language-plaintext highlighter-rouge">PageUp</code>/<code class="language-plaintext highlighter-rouge">PageDown</code> (Mac · clavier iPad)</li>
+        <li><strong>Ouverture rapide floue / Palette de commandes (<code class="language-plaintext highlighter-rouge">&gt;</code> · <code class="language-plaintext highlighter-rouge">#</code>)</strong> : <code class="language-plaintext highlighter-rouge">⌘P</code> / <code class="language-plaintext highlighter-rouge">⇧⌘K</code> (Mac)</li>
+        <li><strong>Ouvrir un fichier</strong> : <code class="language-plaintext highlighter-rouge">⌘O</code> (Mac) · <code class="language-plaintext highlighter-rouge">Ctrl+O</code> (Windows)</li>
+        <li><strong>Ajouter un dossier à l’espace de travail</strong> : <code class="language-plaintext highlighter-rouge">⇧⌘O</code> (Mac) · <code class="language-plaintext highlighter-rouge">Ctrl+Shift+O</code> (Windows) · <code class="language-plaintext highlighter-rouge">+ Dossier</code> dans l’explorateur (Android)</li>
+        <li><strong>Enregistrer / Enregistrer sous</strong> : <code class="language-plaintext highlighter-rouge">⌘S</code> / <code class="language-plaintext highlighter-rouge">⇧⌘S</code> (Mac) · <code class="language-plaintext highlighter-rouge">Ctrl+S</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+S</code> (Windows) · <code class="language-plaintext highlighter-rouge">Ctrl+S</code> (Android)</li>
+        <li><strong>Recharger depuis le disque (modifications externes)</strong> : <code class="language-plaintext highlighter-rouge">⇧⌘R</code> (Mac) · <code class="language-plaintext highlighter-rouge">Ctrl+Shift+R</code> (Windows) · glisser vers le bas pour actualiser (mobile)</li>
+        <li><strong>Annuler / Rétablir</strong> : <code class="language-plaintext highlighter-rouge">⌘Z</code> / <code class="language-plaintext highlighter-rouge">⇧⌘Z</code> (Mac) · <code class="language-plaintext highlighter-rouge">Ctrl+Z</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Y</code> (Windows) · <code class="language-plaintext highlighter-rouge">Ctrl+Z</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+Z</code> (Android)</li>
+        <li><strong>Rechercher et remplacer dans le document</strong> : <code class="language-plaintext highlighter-rouge">⌘F</code> (Mac) · <code class="language-plaintext highlighter-rouge">Ctrl+F</code> (Windows)</li>
+        <li><strong>Recherche globale dans les espaces de travail</strong> : <code class="language-plaintext highlighter-rouge">⇧⌘F</code> (Mac)</li>
+        <li><strong>Ouvrir les Paramètres</strong> : <code class="language-plaintext highlighter-rouge">⌘,</code> (Mac) · bouton <code class="language-plaintext highlighter-rouge">Paramètres</code> en haut (Windows · iPad · iPhone · Android)</li>
+      </ul>
+
+    </div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="mise-en-forme-dition-copiercoller-et-liens">2.2 Mise en forme, édition, copier/coller et liens</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_rich_copy_paste.jpg" alt="2.2 Mise en forme, édition, copier/coller et liens" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>Copie enrichie (HTML+RTF+texte) / Collage intelligent (HTML→GFM)</strong> : <code class="language-plaintext highlighter-rouge">⌥⌘C</code> / <code class="language-plaintext highlighter-rouge">⇧⌥⌘V</code> (Mac)</li>
+          <li><strong>Suivre un lien (URL externe · <code class="language-plaintext highlighter-rouge">#ancre</code> · fichier <code class="language-plaintext highlighter-rouge">.md</code> local)</strong> : <code class="language-plaintext highlighter-rouge">⌘+clic</code> (Mac Aperçu &amp; Code) · <code class="language-plaintext highlighter-rouge">Ctrl+clic</code> (Windows/Android en édition) · clic simple en lecture seule</li>
+          <li><strong>Gras / Italique</strong> : <code class="language-plaintext highlighter-rouge">⌘B</code> / <code class="language-plaintext highlighter-rouge">⌘I</code> (Mac) · <code class="language-plaintext highlighter-rouge">Ctrl+B</code> / <code class="language-plaintext highlighter-rouge">Ctrl+I</code> (Windows · Android)</li>
+        </ul>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ul>
+        <li><strong>Barré / Code en ligne</strong> : <code class="language-plaintext highlighter-rouge">⇧⌘X</code> / <code class="language-plaintext highlighter-rouge">⌘E</code> (Mac) · barre d’outils / <code class="language-plaintext highlighter-rouge">Ctrl+E</code> (Windows Aperçu)</li>
+        <li><strong>Titres 1 à 6 (<code class="language-plaintext highlighter-rouge">#</code> à <code class="language-plaintext highlighter-rouge">######</code>)</strong> : <code class="language-plaintext highlighter-rouge">⌘1</code> à <code class="language-plaintext highlighter-rouge">⌘6</code> (Mac) · <code class="language-plaintext highlighter-rouge">Ctrl+1</code> à <code class="language-plaintext highlighter-rouge">Ctrl+6</code> (Windows Aperçu) · <code class="language-plaintext highlighter-rouge">Ctrl+1</code> à <code class="language-plaintext highlighter-rouge">Ctrl+3</code> (Android)</li>
+        <li><strong>Insérer un lien</strong> : <code class="language-plaintext highlighter-rouge">⌘K</code> (Mac) · <code class="language-plaintext highlighter-rouge">Ctrl+K</code> (Windows Aperçu · Android)</li>
+        <li><strong>Médias <code class="language-plaintext highlighter-rouge">![]()</code> (image, MP4, MP3, YouTube) / Bloc de code / 8 types de graphiques hors ligne / Accordéon (<code class="language-plaintext highlighter-rouge">:::collapse</code>) / Tableau Excel·CSV / Citations <code class="language-plaintext highlighter-rouge">&gt;</code> en 8 couleurs (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</strong> : <code class="language-plaintext highlighter-rouge">⇧⌘I</code> / <code class="language-plaintext highlighter-rouge">⌥⌘K</code> / bouton Graphiques · menu Couleurs de citation · menu Tableau (importer Excel/CSV) sur toutes les plateformes</li>
+        <li><strong>Extraire la sélection vers un fichier <code class="language-plaintext highlighter-rouge">.md</code> séparé</strong> : <code class="language-plaintext highlighter-rouge">⌥⌘E</code> (Mac)</li>
+      </ul>
+
+    </div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="affichage-verrouillage-panneaux-annotation-prsentation--export">2.3 Affichage, verrouillage, panneaux, annotation, présentation &amp; export</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_kbd_scroll.jpg" alt="2.3 Affichage, verrouillage, panneaux, annotation, présentation &amp; export" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>Basculer le verrouillage lecture seule</strong> : bouton Cadenas (Mac) · <code class="language-plaintext highlighter-rouge">Ctrl+L</code> (Windows · Android)</li>
+          <li><strong>Mode Aperçu / Code / Vue scindée</strong> : <code class="language-plaintext highlighter-rouge">⌥⌘1</code> / <code class="language-plaintext highlighter-rouge">⌥⌘2</code> / <code class="language-plaintext highlighter-rouge">⌥⌘3</code> (Mac) · <code class="language-plaintext highlighter-rouge">Ctrl+Alt+1</code> / <code class="language-plaintext highlighter-rouge">2</code> / <code class="language-plaintext highlighter-rouge">3</code> (Windows) · sélecteur supérieur (mobile/tablette)</li>
+          <li><strong>Bascule rapide Aperçu ↔ Code</strong> : <code class="language-plaintext highlighter-rouge">⌘/</code> (Mac) · <code class="language-plaintext highlighter-rouge">Ctrl+/</code> (Windows Aperçu)</li>
+        </ul>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ul>
+        <li><strong>Panneaux Explorateur / Plan / Git / Récents</strong> : <code class="language-plaintext highlighter-rouge">⌃⌘1</code> / <code class="language-plaintext highlighter-rouge">⌃⌘2</code> / <code class="language-plaintext highlighter-rouge">⌃⌘3</code> / <code class="language-plaintext highlighter-rouge">⌃⌘4</code> (Mac) · <code class="language-plaintext highlighter-rouge">Ctrl+Shift+1</code> / <code class="language-plaintext highlighter-rouge">2</code> / <code class="language-plaintext highlighter-rouge">3</code> (Windows) · tiroir Plan latéral (mobile/tablette)</li>
+        <li><strong>Afficher / masquer toute la barre latérale gauche</strong> : <code class="language-plaintext highlighter-rouge">⌥⌘S</code> (Mac) · bouton Explorateur en haut (Windows)</li>
+        <li><strong>Afficher / masquer le panneau IA</strong> : <code class="language-plaintext highlighter-rouge">⌥⌘A</code> (Mac) · <code class="language-plaintext highlighter-rouge">Ctrl+Shift+A</code> (Windows) · menu Plus → IA (Android)</li>
+        <li><strong>Afficher / masquer les numéros de ligne</strong> : <code class="language-plaintext highlighter-rouge">⌥⌘L</code> (Mac) · bouton Numéros de ligne (Windows)</li>
+        <li><strong>Mode annotation / Afficher ou masquer la couche d’encre</strong> : <code class="language-plaintext highlighter-rouge">⌥⌘D</code> / <code class="language-plaintext highlighter-rouge">⌥⌘H</code> (Mac) · <code class="language-plaintext highlighter-rouge">Ctrl+D</code> / icône Œil (Windows) · <code class="language-plaintext highlighter-rouge">Ctrl+D</code> / icône Stylo (Android)</li>
+        <li><strong>Présentation 16:9, studio d’enregistrement &amp; export PPTX (Mac · Windows)</strong> : démarrer <code class="language-plaintext highlighter-rouge">⌥⌘P</code> (Mac) / <code class="language-plaintext highlighter-rouge">Ctrl+Alt+P</code> (Windows), enregistrer <code class="language-plaintext highlighter-rouge">R</code>, Studio <code class="language-plaintext highlighter-rouge">M</code>, bouton <strong><code class="language-plaintext highlighter-rouge">PPTX</code></strong> du HUD, outils <code class="language-plaintext highlighter-rouge">V</code>·<code class="language-plaintext highlighter-rouge">L</code>·<code class="language-plaintext highlighter-rouge">P</code>·<code class="language-plaintext highlighter-rouge">H</code>·<code class="language-plaintext highlighter-rouge">A</code>·<code class="language-plaintext highlighter-rouge">E</code>, couleurs <code class="language-plaintext highlighter-rouge">1</code>–<code class="language-plaintext highlighter-rouge">6</code>/<code class="language-plaintext highlighter-rouge">X</code>, épaisseur <code class="language-plaintext highlighter-rouge">[</code>/<code class="language-plaintext highlighter-rouge">]</code>, verrouiller défilement <code class="language-plaintext highlighter-rouge">S</code>, vue d’ensemble <code class="language-plaintext highlighter-rouge">G</code>, notes <code class="language-plaintext highlighter-rouge">N</code>, minuteur <code class="language-plaintext highlighter-rouge">T</code>, écran noir <code class="language-plaintext highlighter-rouge">B</code>, tableau noir <code class="language-plaintext highlighter-rouge">K</code>, capture PNG 2x <code class="language-plaintext highlighter-rouge">⌘S</code>, aide <code class="language-plaintext highlighter-rouge">?</code></li>
+        <li><strong>Zoom avant / arrière / 100 %</strong> : <code class="language-plaintext highlighter-rouge">⌘+</code> / <code class="language-plaintext highlighter-rouge">⌘-</code> / <code class="language-plaintext highlighter-rouge">⌘0</code> (Mac) · boutons <code class="language-plaintext highlighter-rouge">-</code>/<code class="language-plaintext highlighter-rouge">+</code> / <code class="language-plaintext highlighter-rouge">Ctrl+0</code> (Windows) · pincement tactile (mobile/tablette)</li>
+        <li><strong>Mode Focus / Machine à écrire</strong> : <code class="language-plaintext highlighter-rouge">⌥⌘F</code> / <code class="language-plaintext highlighter-rouge">⇧⌘T</code> (Mac) · <code class="language-plaintext highlighter-rouge">Ctrl+Alt+F</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+T</code> (Windows)</li>
+        <li><strong>7 formats d’export (<code class="language-plaintext highlighter-rouge">.md</code> fusionné · <code class="language-plaintext highlighter-rouge">.md</code> GitHub · HTML · PDF document · PowerPoint <code class="language-plaintext highlighter-rouge">.pptx</code> · Word <code class="language-plaintext highlighter-rouge">.docx</code> · PDF Diaporama 16:9)</strong> : <code class="language-plaintext highlighter-rouge">⇧⌘M</code> / <code class="language-plaintext highlighter-rouge">⇧⌘E</code> / <code class="language-plaintext highlighter-rouge">⇧⌘P</code> (Mac) · menu Fichier / Plus → Exporter (100 % hors ligne sur toutes les plateformes)</li>
+      </ul>
+
+      <table>
+        <tbody>
+          <tr>
+            <td><a href="/fr/start/productivity/02-os-quicklook.html">← Précédent : 4.2 Finder Quick Look &amp; Intégration OS</a></td>
+            <td><a href="/fr/start/index.html">Accueil du manuel</a></td>
+            <td><a href="/fr/start/export/01-export-formats.html">Suivant : 5.1 7 formats d’export →</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+  </article>
+</section>
 
     </div>
 
@@ -1769,23 +2176,54 @@
     background: #4ade80;
     display: inline-block;
   }
-  .mq-footer-mail {
+  .mq-footer-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .mq-footer-mail-inline {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 5px;
+    color: #475569;
     font-weight: 600;
-    color: #334155;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 999px;
-    padding: 4px 12px;
     text-decoration: none;
-    transition: border-color 0.14s ease, color 0.14s ease;
+    transition: color 0.14s ease;
   }
-  .mq-footer-mail:hover {
-    border-color: #2563eb;
+  .mq-footer-mail-inline:hover {
     color: #2563eb;
+  }
+  .mq-footer-langs {
+    border-top: 1px solid #eef2f6;
+    padding: 0.85rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.79rem;
+  }
+  .mq-footer-lang-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.79rem;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.14s ease, background 0.14s ease;
+  }
+  .mq-footer-lang-link:hover {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.06);
+  }
+  .mq-footer-lang-link.is-active {
+    color: #0f172a;
+    font-weight: 700;
+    background: #e2e8f0;
   }
   .mq-footer-bottom {
     border-top: 1px solid #e2e8f0;
@@ -1807,9 +2245,9 @@
 
 <footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 pb-4 align-items-start">
-      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
-      <div class="col-lg-4">
+    <div class="row g-4 pb-4 align-items-start justify-content-between">
+      <!-- 좌측: 브랜드 소개 + 공식 스토어 버튼 + 5대 플랫폼 목록 -->
+      <div class="col-lg-5">
         <div class="d-flex align-items-center gap-2 mb-2">
           <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
@@ -1850,113 +2288,106 @@
           </a>
         </div>
 
-        <a href="mailto:support@jiny.app" class="mq-footer-mail">
-          <i class="bi bi-envelope"></i>
-          <span>support@jiny.app</span>
-        </a>
+        <!-- 5대 플랫폼 목록 (스토어 버튼 하단) -->
+        <div class="mq-footer-platforms">
+          <span>macOS</span><span>·</span><span>Windows</span><span>·</span><span>iPad</span><span>·</span><span>iPhone</span><span>·</span><span>Android</span>
+        </div>
       </div>
 
-      <!-- 2열: 제품 -->
-      <div class="col-6 col-md-4 col-lg-2">
-        <div class="mq-footer-heading">Produit</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/fr/feature.html" class="mq-footer-link">Fonctionnalités</a>
-          </li>
-          
-          <li>
-            <a href="/fr/pricing.html" class="mq-footer-link">Tarifs & offres</a>
-          </li>
-          
-          <li>
-            <a href="/fr/download.html" class="mq-footer-link">Téléchargements</a>
-          </li>
-          
-          <li>
-            <a href="/fr/start/getting-started/01-install.html" class="mq-footer-link">Installation</a>
-          </li>
-          
-          <li>
-            <a href="/fr/changelog.html" class="mq-footer-link">Nouveautés (v1.1.1)</a>
-          </li>
-          
-        </ul>
-      </div>
+      <!-- 우측: 제품 & 매뉴얼 2열 배치 -->
+      <div class="col-lg-6 ms-lg-auto">
+        <div class="row g-4 justify-content-lg-end">
+          <div class="col-6 col-sm-5 col-lg-5">
+            <div class="mq-footer-heading">Produit</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/fr/feature.html" class="mq-footer-link">Fonctionnalités</a>
+              </li>
+              
+              <li>
+                <a href="/fr/pricing.html" class="mq-footer-link">Tarifs & offres</a>
+              </li>
+              
+              <li>
+                <a href="/fr/download.html" class="mq-footer-link">Téléchargements</a>
+              </li>
+              
+              <li>
+                <a href="/fr/start/getting-started/01-install.html" class="mq-footer-link">Installation</a>
+              </li>
+              
+              <li>
+                <a href="/fr/changelog.html" class="mq-footer-link">Nouveautés (v1.1.1)</a>
+              </li>
+              
+            </ul>
+          </div>
 
-      <!-- 3열: 매뉴얼 -->
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">Documentation</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/fr/start/"
-               
-               class="mq-footer-link">Manuel utilisateur</a>
-          </li>
-          
-          <li>
-            <a href="/fr/syntax/"
-               
-               class="mq-footer-link">Syntaxe standard & étendue</a>
-          </li>
-          
-          <li>
-            <a href="/fr/syntax/extended/07-charts-collapse.html"
-               
-               class="mq-footer-link">8 graphiques & accordéon</a>
-          </li>
-          
-          <li>
-            <a href="/fr/start/export/01-export-formats.html"
-               
-               class="mq-footer-link">7 exports (PPTX·DOCX)</a>
-          </li>
-          
-          <li>
-            <a href="/fr/start/workspace/01-workspace-explorer.html"
-               
-               class="mq-footer-link">Espaces de travail</a>
-          </li>
-          
-        </ul>
-      </div>
-
-      <!-- 4열: 특화 기능 · 지원 -->
-      <div class="col-12 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">Outils & Support</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/fr/annotation/" class="mq-footer-link">Encre, diapos & MP4</a>
-          </li>
-          
-          <li>
-            <a href="/fr/git/" class="mq-footer-link">Git visuel intégré</a>
-          </li>
-          
-          <li>
-            <a href="/fr/ai/" class="mq-footer-link">Studio IA BYOK</a>
-          </li>
-          
-          <li>
-            <a href="/fr/support.html" class="mq-footer-link">Support & FAQ</a>
-          </li>
-          
-          <li>
-            <a href="/fr/privacy.html" class="mq-footer-link">Conditions & confidentialité</a>
-          </li>
-          
-        </ul>
+          <div class="col-6 col-sm-6 col-lg-5">
+            <div class="mq-footer-heading">Documentation</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/fr/start/"
+                   
+                   class="mq-footer-link">Manuel utilisateur</a>
+              </li>
+              
+              <li>
+                <a href="/fr/syntax/"
+                   
+                   class="mq-footer-link">Syntaxe standard & étendue</a>
+              </li>
+              
+              <li>
+                <a href="/fr/syntax/extended/07-charts-collapse.html"
+                   
+                   class="mq-footer-link">8 graphiques & accordéon</a>
+              </li>
+              
+              <li>
+                <a href="/fr/start/export/01-export-formats.html"
+                   
+                   class="mq-footer-link">7 exports (PPTX·DOCX)</a>
+              </li>
+              
+              <li>
+                <a href="/fr/start/workspace/01-workspace-explorer.html"
+                   
+                   class="mq-footer-link">Espaces de travail</a>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <!-- 하단 언어 선택 바 (7개 국어 · 중앙 배치) -->
+    <div class="mq-footer-langs" aria-label="Language selection">
+      <a href="/" class="mq-footer-lang-link " data-lang="en">English</a>
+      <a href="/ko/" class="mq-footer-lang-link " data-lang="ko">한국어</a>
+      <a href="/jp/" class="mq-footer-lang-link " data-lang="jp">日本語</a>
+      <a href="/zh/" class="mq-footer-lang-link " data-lang="zh">中文</a>
+      <a href="/de/" class="mq-footer-lang-link " data-lang="de">Deutsch</a>
+      <a href="/es/" class="mq-footer-lang-link " data-lang="es">Español</a>
+      <a href="/fr/" class="mq-footer-lang-link is-active" data-lang="fr">Français</a>
+    </div>
+
+    <!-- 하단 바: 그레이스케일 로고 + 저작권 + 문의 메일 + 정책 링크 -->
     <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mq-footer-gray-brand text-secondary">
         <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
         <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. Tous droits réservés.</span>
-        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
+        <span class="text-muted">·</span>
+        <a href="mailto:support@jiny.app" class="mq-footer-mail-inline">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>support@jiny.app</span>
+        </a>
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
         <a href="/fr/support.html" class="mq-footer-link" style="font-size: 0.79rem;">Support</a>

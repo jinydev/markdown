@@ -770,22 +770,190 @@
     margin-top: 0.25rem;
     margin-bottom: 1.15rem;
   }
-  .bd-content > h2 {
-    font-size: 1.32rem;
-    font-weight: 750;
+  .bd-content > h2,
+  .bd-content section.ms-doc-section > h2,
+  .bd-content section.ms-doc-major > h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
     color: #0f172a;
     margin-top: 2.35rem;
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.45rem;
-    border-bottom: 1px solid #eef2f6;
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
     letter-spacing: -0.015em;
   }
-  .bd-content > h3 {
+  .bd-content > h3,
+  .bd-content article.ms-doc-article > h3,
+  .bd-content section.ms-doc-topic > h3 {
     font-size: 1.08rem;
     font-weight: 700;
-    color: #1e293b;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 0.95rem;
+  }
+  .bd-content > h3 {
     margin-top: 1.65rem;
     margin-bottom: 0.6rem;
+  }
+  /* Semantic editorial hierarchy:
+     - <section class="ms-doc-section"> (##): Title -> Wide Visual Image -> Overview Explanation -> nested <article>s
+     - <article class="ms-doc-article"> (###): Title -> Left Thumbnail + generous 2rem gap + Right Lead & Bullets
+       (Mobile <768px: Title -> Thumbnail -> Lead -> Bullets vertically) */
+  .ms-doc-section {
+    padding: 0.6rem 0 1.4rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+  .ms-doc-section > h2 {
+    margin-top: 1.35rem !important;
+  }
+  .ms-doc-section-media {
+    margin: 0.95rem 0 1rem;
+  }
+  .ms-doc-section-media img {
+    width: 100%;
+    aspect-ratio: 16 / 8.5;
+    max-height: 300px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-section-intro {
+    margin-bottom: 1.35rem;
+  }
+  .ms-doc-section-intro p {
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-section-intro p:first-child {
+    font-weight: 500;
+    color: #1e293b;
+  }
+  .ms-doc-section-intro p:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article,
+  .ms-doc-topic {
+    padding: 1.45rem 0 1.55rem;
+    border-top: 1px solid #eef2f6;
+  }
+  .ms-doc-article:last-child {
+    padding-bottom: 0.45rem;
+  }
+  .ms-doc-article-grid,
+  .ms-doc-topic-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .ms-doc-article-media,
+  .ms-doc-topic-media {
+    width: 215px;
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .ms-doc-article-media img,
+  .ms-doc-topic-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-article-body,
+  .ms-doc-topic-body {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .ms-doc-article-lead,
+  .ms-doc-article-body > p:first-child,
+  .ms-doc-topic-lead {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1.65;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+  }
+  .ms-doc-article-body ul,
+  .ms-doc-article-body ol,
+  .ms-doc-topic-body ul,
+  .ms-doc-topic-body ol {
+    margin-bottom: 0;
+    padding-left: 1.2rem;
+  }
+  .ms-doc-article-body li,
+  .ms-doc-topic-body li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-body li:last-child,
+  .ms-doc-topic-body li:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article-body > p:not(.ms-doc-article-lead) {
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide {
+    margin-top: 0.95rem;
+  }
+  .ms-doc-article-wide ul,
+  .ms-doc-article-wide ol {
+    margin-bottom: 0.5rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-article-wide li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-wide p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide > :last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-section-intro ul,
+  .ms-doc-section-intro ol {
+    margin-bottom: 0.65rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-section-intro li {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-section-intro > :last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 767.98px) {
+    .ms-doc-section-media img {
+      aspect-ratio: 16 / 9.5;
+      max-height: 220px;
+    }
+    .ms-doc-article-grid,
+    .ms-doc-topic-grid {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .ms-doc-article-media,
+    .ms-doc-topic-media {
+      width: 100%;
+    }
   }
   .bd-content > p,
   .bd-content > ul li,
@@ -829,16 +997,96 @@
     margin: 2rem 0;
     opacity: 1;
   }
-  .bd-content pre {
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
+  .bd-content div.highlighter-rouge {
+    margin: 1.15rem 0;
   }
+  .bd-content div.highlight,
+  .bd-content .highlight {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0;
+    border-radius: 0;
+  }
+  .bd-content pre,
+  .bd-content .highlight pre {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    padding: 1.05rem 1.25rem !important;
+    margin: 0 !important;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.68;
+  }
+  .bd-content pre code,
+  .bd-content .highlight pre code {
+    background: transparent !important;
+    color: #f1f5f9 !important;
+    padding: 0 !important;
+    font-size: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  /* High-contrast Dark Studio Rouge Syntax Palette (WCAG AAA on #0f172a) */
+  .bd-content .highlight .p,
+  .bd-content .highlight .pi { color: #38bdf8 !important; font-weight: 600; }
+  .bd-content .highlight .gh,
+  .bd-content .highlight .gu { color: #93c5fd !important; font-weight: 700; }
+  .bd-content .highlight .gs { color: #ffffff !important; font-weight: 700; }
+  .bd-content .highlight .ge,
+  .bd-content .highlight .ges { color: #e2e8f0 !important; font-style: italic; }
+  .bd-content .highlight .gt { color: #a5b4fc !important; }
+  .bd-content .highlight .sb,
+  .bd-content .highlight .s,
+  .bd-content .highlight .s1,
+  .bd-content .highlight .s2,
+  .bd-content .highlight .sc,
+  .bd-content .highlight .sh,
+  .bd-content .highlight .si,
+  .bd-content .highlight .sr,
+  .bd-content .highlight .ss,
+  .bd-content .highlight .sx { color: #86efac !important; }
+  .bd-content .highlight .nv,
+  .bd-content .highlight .na,
+  .bd-content .highlight .nl { color: #fcd34d !important; }
+  .bd-content .highlight .se { color: #f9a8d4 !important; font-weight: 600; }
+  .bd-content .highlight .nt,
+  .bd-content .highlight .k,
+  .bd-content .highlight .kc,
+  .bd-content .highlight .kd,
+  .bd-content .highlight .kn,
+  .bd-content .highlight .kp,
+  .bd-content .highlight .kr,
+  .bd-content .highlight .kt,
+  .bd-content .highlight .o { color: #c4b5fd !important; }
+  .bd-content .highlight .m,
+  .bd-content .highlight .mi,
+  .bd-content .highlight .mf,
+  .bd-content .highlight .mh,
+  .bd-content .highlight .mo,
+  .bd-content .highlight .nb,
+  .bd-content .highlight .nc,
+  .bd-content .highlight .nf,
+  .bd-content .highlight .nn,
+  .bd-content .highlight .no { color: #7dd3fc !important; }
+  .bd-content .highlight .c,
+  .bd-content .highlight .c1,
+  .bd-content .highlight .cm,
+  .bd-content .highlight .cp,
+  .bd-content .highlight .cs,
+  .bd-content .highlight .go,
+  .bd-content .highlight .gp { color: #94a3b8 !important; }
+  .bd-content .highlight .gd,
+  .bd-content .highlight .err,
+  .bd-content .highlight .gr { color: #fca5a5 !important; }
+  .bd-content .highlight .gi { color: #86efac !important; }
   .bd-content code:not(pre code) {
     background: #f1f5f9;
-    color: #1e293b;
-    padding: 0.12rem 0.38rem;
+    color: #0f172a;
+    padding: 0.14rem 0.42rem;
     border-radius: 5px;
     font-size: 0.86em;
+    border: 1px solid #e2e8f0;
   }
 </style>
 
@@ -1491,91 +1739,195 @@
   
 </figure>
 
-<h2 id="1-copiado-con-formato-c--rich-copy">1. Copiado con formato (<code class="language-plaintext highlighter-rouge">⌥⌘C</code> · Rich Copy)</h2>
+<section class="ms-doc-section">
+  <h2 id="copiado-con-formato-c--rich-copy">1. Copiado con formato (<code class="language-plaintext highlighter-rouge">⌥⌘C</code> · Rich Copy)</h2>
 
-<p>En lugar de copiar símbolos crudos de Markdown (<code class="language-plaintext highlighter-rouge">#</code>, <code class="language-plaintext highlighter-rouge">**</code>, <code class="language-plaintext highlighter-rouge">|---|---|</code>), copia en el portapapeles <strong>el formato renderizado completo (HTML + RTF + texto plano)</strong>.</p>
-
-<h3 id="dónde-pegarlo-directamente">Dónde pegarlo directamente</h3>
-<ul>
-  <li><strong>Apple Notas · Apple Mail · Gmail</strong>: Conserva la jerarquía de títulos, negritas, listas, tablas, citas, bloques de código e incluso <strong>fórmulas matemáticas MathML sin conexión (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</strong>.</li>
-  <li><strong>Notion · Google Docs · Microsoft Word · Pages</strong>: Las tablas y bloques con formato se convierten de forma natural en tablas y estilos nativos.</li>
-  <li><strong>Selección o documento completo</strong>: Si seleccionas un fragmento y pulsas <code class="language-plaintext highlighter-rouge">⌥⌘C</code>, solo se copia ese fragmento con formato; sin selección, se copia el documento completo.</li>
-</ul>
-
-<hr />
-
-<h2 id="2-pegado-inteligente-v--smart-paste-as-markdown">2. Pegado inteligente (<code class="language-plaintext highlighter-rouge">⇧⌥⌘V</code> · Smart Paste as Markdown)</h2>
-
-<figure class="my-4">
-  <img src="/assets/img/features/manual_02_editing.jpg" alt="Al usar Pegado inteligente (⇧⌥⌘V) con contenido copiado de páginas web, Notion o Word, MarkSketch lo depura automáticamente a Markdown GFM limpio." loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
-  
-  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
-    Al usar Pegado inteligente (⇧⌥⌘V) con contenido copiado de páginas web, Notion o Word, MarkSketch lo depura automáticamente a Markdown GFM limpio.
-  </figcaption>
-  
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/thumb_rich_copy_paste.jpg" alt="1. Copiado con formato (⌥⌘C · Rich Copy)" loading="lazy" />
 </figure>
 
-<p>MarkSketch detecta automáticamente qué tipo de contenido hay en tu portapapeles y lo transforma en el Markdown más limpio posible.</p>
+  <div class="ms-doc-section-intro">
 
-<h3 id="1-html-de-páginas-web-notion-o-word--markdown-gfm-estándar">1. HTML de páginas web, Notion o Word → Markdown GFM estándar</h3>
-<ul>
-  <li>Copia un artículo del navegador o una página de Notion y pega con <code class="language-plaintext highlighter-rouge">⇧⌥⌘V</code>: encabezados (<code class="language-plaintext highlighter-rouge">#</code>), énfasis (<code class="language-plaintext highlighter-rouge">**</code>), enlaces, listas, tablas y bloques de código quedan convertidos en Markdown limpio sin ruido HTML.</li>
-</ul>
+    <p>En lugar de copiar símbolos crudos de Markdown (<code class="language-plaintext highlighter-rouge">#</code>, <code class="language-plaintext highlighter-rouge">**</code>, <code class="language-plaintext highlighter-rouge">|---|---|</code>), copia en el portapapeles <strong>el formato renderizado completo (HTML + RTF + texto plano)</strong>.</p>
 
-<h3 id="2-texto-seleccionado--pegar-url--enlace-textourl-al-instante">2. Texto seleccionado + pegar URL → enlace <code class="language-plaintext highlighter-rouge">[texto](URL)</code> al instante</h3>
-<ul>
-  <li>Con una URL como <code class="language-plaintext highlighter-rouge">https://mark.jiny.app</code> copiada en el portapapeles, selecciona las palabras <code class="language-plaintext highlighter-rouge">Sitio oficial</code> en tu documento y pulsa <code class="language-plaintext highlighter-rouge">⇧⌥⌘V</code>.</li>
-  <li>En lugar de sobrescribir el texto, lo envuelve automáticamente como <strong><code class="language-plaintext highlighter-rouge">[Sitio oficial](https://mark.jiny.app)</code></strong>.</li>
-</ul>
+  </div>
 
-<h3 id="3-url-de-imagen-o-imagen-en-el-portapapeles--inserción-automática-de-figura">3. URL de imagen o imagen en el portapapeles → inserción automática de figura</h3>
-<ul>
-  <li>Si el portapapeles contiene una captura o imagen, la guarda automáticamente en <code class="language-plaintext highlighter-rouge">./img/</code> e inserta la sintaxis de imagen lista para ajustar tamaño y alineación.</li>
-</ul>
+  <article class="ms-doc-article">
+    <h3 id="dnde-pegarlo-directamente">Dónde pegarlo directamente</h3>
 
-<hr />
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_rich_copy_paste.jpg" alt="Dónde pegarlo directamente" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<h2 id="3-navegación-por-enlaces-md-relativossubcarpetas-y-recuperación-automática-de-permisos-en-la-nube-v104">3. Navegación por enlaces <code class="language-plaintext highlighter-rouge">.md</code> relativos/subcarpetas y recuperación automática de permisos en la nube (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</h2>
+        <ul>
+          <li><strong>Apple Notas · Apple Mail · Gmail</strong>: Conserva la jerarquía de títulos, negritas, listas, tablas, citas, bloques de código e incluso <strong>fórmulas matemáticas MathML sin conexión (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</strong>.</li>
+          <li><strong>Notion · Google Docs · Microsoft Word · Pages</strong>: Las tablas y bloques con formato se convierten de forma natural en tablas y estilos nativos.</li>
+          <li><strong>Selección o documento completo</strong>: Si seleccionas un fragmento y pulsas <code class="language-plaintext highlighter-rouge">⌥⌘C</code>, solo se copia ese fragmento con formato; sin selección, se copia el documento completo.</li>
+        </ul>
 
-<p>Conecta tus documentos entre sí como una wiki personal y salta de uno a otro con un solo clic o toque.</p>
+      </div>
+</div>
+  </article>
+</section>
 
-<h3 id="tres-tipos-de-enlaces-admitidos">Tres tipos de enlaces admitidos</h3>
-<ul>
-  <li><strong>URL web externa (<code class="language-plaintext highlighter-rouge">https://...</code>)</strong>: Abre la página en el navegador predeterminado del sistema.</li>
-  <li><strong>Ancla interna del documento (<code class="language-plaintext highlighter-rouge">#titulo-de-seccion</code>)</strong>: Desplaza suavemente hasta el encabezado <code class="language-plaintext highlighter-rouge">H1–H6</code> correspondiente en el documento actual.</li>
-  <li><strong>Enlace Markdown relativo o en subcarpeta (<code class="language-plaintext highlighter-rouge">./capitulo2.md</code>, <code class="language-plaintext highlighter-rouge">./sub/01_diseno.md#algoritmo</code>)</strong>:
-    <ul>
-      <li><strong>Modo solo lectura</strong>: Un clic normal (escritorio) o toque (móvil) abre inmediatamente el archivo <code class="language-plaintext highlighter-rouge">.md</code> destino en una <strong>nueva pestaña de MarkSketch</strong>.</li>
-      <li><strong>Modo edición</strong>: En escritorio, usa <strong><code class="language-plaintext highlighter-rouge">⌘ + clic</code></strong> (macOS) o <strong><code class="language-plaintext highlighter-rouge">Ctrl + clic</code></strong> (Windows) para abrir el enlace en una nueva pestaña sin interrumpir la edición de texto.</li>
-    </ul>
-  </li>
-</ul>
+<section class="ms-doc-section">
+  <h2 id="pegado-inteligente-v--smart-paste-as-markdown">2. Pegado inteligente (<code class="language-plaintext highlighter-rouge">⇧⌥⌘V</code> · Smart Paste as Markdown)</h2>
 
-<h3 id="recuperación-automática-de-permisos-en-la-nube-y-detección-multilingüe-de-codificación-v104">Recuperación automática de permisos en la nube y detección multilingüe de codificación (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</h3>
-<p>MarkSketch resuelve automáticamente las limitaciones propias de cada sistema operativo al seguir enlaces <code class="language-plaintext highlighter-rouge">.md</code> relativos dentro de carpetas externas o unidades en la nube:</p>
-<ul>
-  <li><strong>iCloud Drive (iOS · iPadOS · macOS)</strong>: Si el destino es un marcador <code class="language-plaintext highlighter-rouge">.icloud</code> aún no descargado localmente, inicia su descarga automática y lo abre en una pestaña. Si necesita acceso a la carpeta padre, basta aprobarla una vez para que todos los enlaces subordinados funcionen sin fricción.</li>
-  <li><strong>Android SAF (Storage Access Framework)</strong>: Cuando abres un archivo suelto sin permiso sobre su carpeta hermana/subcarpeta, muestra automáticamente la hoja de autorización de carpeta y reintenta al instante abrir el enlace en una nueva pestaña en cuanto concedes permiso.</li>
-  <li><strong>Windows OneDrive (Archivos a petición)</strong>: Reintenta de forma automática si un archivo solo en la nube tarda en descargarse, asegurando una carga fiable.</li>
-  <li><strong>Coincidencia automática Unicode NFC/NFD</strong>: Encuentra sin fallos nombres de archivo con tildes o caracteres descompuestos sincronizados entre macOS (NFD) y Windows/Android (NFC).</li>
-  <li><strong>Detección automática de codificación multilingüe</strong>: Además de UTF-8, decodifica correctamente documentos heredados guardados en <strong>UTF-16, CP949, EUC-KR y Shift-JIS</strong> sin caracteres corruptos.</li>
-</ul>
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/manual_02_editing.jpg" alt="2. Pegado inteligente (⇧⌥⌘V · Smart Paste as Markdown)" loading="lazy" />
+</figure>
 
-<blockquote>
-  <p><strong>Consejo profesional</strong>: Crea un archivo <code class="language-plaintext highlighter-rouge">00_indice_maestro.md</code> en la raíz de tu proyecto enlazando cada capítulo y subcarpeta (<code class="language-plaintext highlighter-rouge">[Capítulo 1](./01_plan/01-resumen.html)</code>). Tendrás una base de conocimiento personal ultrarrápida y sin conexión que funciona igual en iCloud, OneDrive y carpetas locales.</p>
-</blockquote>
+  <div class="ms-doc-section-intro">
 
-<hr />
+    <p>Al usar Pegado inteligente (⇧⌥⌘V) con contenido copiado de páginas web, Notion o Word, MarkSketch lo depura automáticamente a Markdown GFM limpio.</p>
 
-<table>
-  <tbody>
-    <tr>
-      <td><a href="/es/start/editing/03-focus-folding-themes.html">← Anterior: 3.3 Herramientas de enfoque, plegado y 4 temas</a></td>
-      <td><a href="/es/start/">Inicio del manual</a></td>
-      <td><a href="/es/start/productivity/01-command-palette-search.html">Siguiente: 4.1 Paleta de comandos y búsqueda global →</a></td>
-    </tr>
-  </tbody>
-</table>
+    <p>MarkSketch detecta automáticamente qué tipo de contenido hay en tu portapapeles y lo transforma en el Markdown más limpio posible.</p>
+
+  </div>
+
+  <article class="ms-doc-article">
+    <h3 id="html-de-pginas-web-notion-o-word--markdown-gfm-estndar">1. HTML de páginas web, Notion o Word → Markdown GFM estándar</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/manual_03_syntax.jpg" alt="1. HTML de páginas web, Notion o Word → Markdown GFM estándar" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>Copia un artículo del navegador o una página de Notion y pega con <code class="language-plaintext highlighter-rouge">⇧⌥⌘V</code>: encabezados (<code class="language-plaintext highlighter-rouge">#</code>), énfasis (<code class="language-plaintext highlighter-rouge">**</code>), enlaces, listas, tablas y bloques de código quedan convertidos en Markdown limpio sin ruido HTML.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="texto-seleccionado--pegar-url--enlace-textourl-al-instante">2. Texto seleccionado + pegar URL → enlace <code class="language-plaintext highlighter-rouge">[texto](URL)</code> al instante</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/strength_02_live_preview.jpg" alt="2. Texto seleccionado + pegar URL → enlace [texto](URL) al instante" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>Con una URL como <code class="language-plaintext highlighter-rouge">https://mark.jiny.app</code> copiada en el portapapeles, selecciona las palabras <code class="language-plaintext highlighter-rouge">Sitio oficial</code> en tu documento y pulsa <code class="language-plaintext highlighter-rouge">⇧⌥⌘V</code>.</li>
+          <li>En lugar de sobrescribir el texto, lo envuelve automáticamente como <strong><code class="language-plaintext highlighter-rouge">[Sitio oficial](https://mark.jiny.app)</code></strong>.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="url-de-imagen-o-imagen-en-el-portapapeles--insercin-automtica-de-figura">3. URL de imagen o imagen en el portapapeles → inserción automática de figura</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_ai_image_svg.jpg" alt="3. URL de imagen o imagen en el portapapeles → inserción automática de figura" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>Si el portapapeles contiene una captura o imagen, la guarda automáticamente en <code class="language-plaintext highlighter-rouge">./img/</code> e inserta la sintaxis de imagen lista para ajustar tamaño y alineación.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="navegacin-por-enlaces-md-relativossubcarpetas-y-recuperacin-automtica-de-permisos-en-la-nube-v104">3. Navegación por enlaces <code class="language-plaintext highlighter-rouge">.md</code> relativos/subcarpetas y recuperación automática de permisos en la nube (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/man_cloud_sync.jpg" alt="3. Navegación por enlaces .md relativos/subcarpetas y recuperación automática de permisos en la nube (v1.0.4)" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>Conecta tus documentos entre sí como una wiki personal y salta de uno a otro con un solo clic o toque.</p>
+
+  </div>
+
+  <article class="ms-doc-article">
+    <h3 id="tres-tipos-de-enlaces-admitidos">Tres tipos de enlaces admitidos</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_tab_reorder.jpg" alt="Tres tipos de enlaces admitidos" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>URL web externa (<code class="language-plaintext highlighter-rouge">https://...</code>)</strong>: Abre la página en el navegador predeterminado del sistema.</li>
+          <li><strong>Ancla interna del documento (<code class="language-plaintext highlighter-rouge">#titulo-de-seccion</code>)</strong>: Desplaza suavemente hasta el encabezado <code class="language-plaintext highlighter-rouge">H1–H6</code> correspondiente en el documento actual.</li>
+        </ul>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ul>
+        <li><strong>Enlace Markdown relativo o en subcarpeta (<code class="language-plaintext highlighter-rouge">./capitulo2.md</code>, <code class="language-plaintext highlighter-rouge">./sub/01_diseno.md#algoritmo</code>)</strong>:
+          <ul>
+            <li><strong>Modo solo lectura</strong>: Un clic normal (escritorio) o toque (móvil) abre inmediatamente el archivo <code class="language-plaintext highlighter-rouge">.md</code> destino en una <strong>nueva pestaña de MarkSketch</strong>.</li>
+            <li><strong>Modo edición</strong>: En escritorio, usa <strong><code class="language-plaintext highlighter-rouge">⌘ + clic</code></strong> (macOS) o <strong><code class="language-plaintext highlighter-rouge">Ctrl + clic</code></strong> (Windows) para abrir el enlace en una nueva pestaña sin interrumpir la edición de texto.</li>
+          </ul>
+        </li>
+      </ul>
+
+    </div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="recuperacin-automtica-de-permisos-en-la-nube-y-deteccin-multilinge-de-codificacin-v104">Recuperación automática de permisos en la nube y detección multilingüe de codificación (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_cloud_sync.jpg" alt="Recuperación automática de permisos en la nube y detección multilingüe de codificación (v1.0.4)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>MarkSketch resuelve automáticamente las limitaciones propias de cada sistema operativo al seguir enlaces <code class="language-plaintext highlighter-rouge">.md</code> relativos dentro de carpetas externas o unidades en la nube:</p>
+
+        <ul>
+          <li><strong>iCloud Drive (iOS · iPadOS · macOS)</strong>: Si el destino es un marcador <code class="language-plaintext highlighter-rouge">.icloud</code> aún no descargado localmente, inicia su descarga automática y lo abre en una pestaña. Si necesita acceso a la carpeta padre, basta aprobarla una vez para que todos los enlaces subordinados funcionen sin fricción.</li>
+        </ul>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ul>
+        <li><strong>Android SAF (Storage Access Framework)</strong>: Cuando abres un archivo suelto sin permiso sobre su carpeta hermana/subcarpeta, muestra automáticamente la hoja de autorización de carpeta y reintenta al instante abrir el enlace en una nueva pestaña en cuanto concedes permiso.</li>
+        <li><strong>Windows OneDrive (Archivos a petición)</strong>: Reintenta de forma automática si un archivo solo en la nube tarda en descargarse, asegurando una carga fiable.</li>
+        <li><strong>Coincidencia automática Unicode NFC/NFD</strong>: Encuentra sin fallos nombres de archivo con tildes o caracteres descompuestos sincronizados entre macOS (NFD) y Windows/Android (NFC).</li>
+        <li><strong>Detección automática de codificación multilingüe</strong>: Además de UTF-8, decodifica correctamente documentos heredados guardados en <strong>UTF-16, CP949, EUC-KR y Shift-JIS</strong> sin caracteres corruptos.</li>
+      </ul>
+
+      <blockquote>
+        <p><strong>Consejo profesional</strong>: Crea un archivo <code class="language-plaintext highlighter-rouge">00_indice_maestro.md</code> en la raíz de tu proyecto enlazando cada capítulo y subcarpeta (<code class="language-plaintext highlighter-rouge">[Capítulo 1](./01_plan/01-resumen.html)</code>). Tendrás una base de conocimiento personal ultrarrápida y sin conexión que funciona igual en iCloud, OneDrive y carpetas locales.</p>
+      </blockquote>
+
+      <table>
+        <tbody>
+          <tr>
+            <td><a href="/es/start/editing/03-focus-folding-themes.html">← Anterior: 3.3 Herramientas de enfoque, plegado y 4 temas</a></td>
+            <td><a href="/es/start/">Inicio del manual</a></td>
+            <td><a href="/es/start/productivity/01-command-palette-search.html">Siguiente: 4.1 Paleta de comandos y búsqueda global →</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+  </article>
+</section>
 
     </div>
 
@@ -1676,23 +2028,54 @@
     background: #4ade80;
     display: inline-block;
   }
-  .mq-footer-mail {
+  .mq-footer-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .mq-footer-mail-inline {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 5px;
+    color: #475569;
     font-weight: 600;
-    color: #334155;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 999px;
-    padding: 4px 12px;
     text-decoration: none;
-    transition: border-color 0.14s ease, color 0.14s ease;
+    transition: color 0.14s ease;
   }
-  .mq-footer-mail:hover {
-    border-color: #2563eb;
+  .mq-footer-mail-inline:hover {
     color: #2563eb;
+  }
+  .mq-footer-langs {
+    border-top: 1px solid #eef2f6;
+    padding: 0.85rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.79rem;
+  }
+  .mq-footer-lang-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.79rem;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.14s ease, background 0.14s ease;
+  }
+  .mq-footer-lang-link:hover {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.06);
+  }
+  .mq-footer-lang-link.is-active {
+    color: #0f172a;
+    font-weight: 700;
+    background: #e2e8f0;
   }
   .mq-footer-bottom {
     border-top: 1px solid #e2e8f0;
@@ -1714,9 +2097,9 @@
 
 <footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 pb-4 align-items-start">
-      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
-      <div class="col-lg-4">
+    <div class="row g-4 pb-4 align-items-start justify-content-between">
+      <!-- 좌측: 브랜드 소개 + 공식 스토어 버튼 + 5대 플랫폼 목록 -->
+      <div class="col-lg-5">
         <div class="d-flex align-items-center gap-2 mb-2">
           <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
@@ -1757,113 +2140,106 @@
           </a>
         </div>
 
-        <a href="mailto:support@jiny.app" class="mq-footer-mail">
-          <i class="bi bi-envelope"></i>
-          <span>support@jiny.app</span>
-        </a>
+        <!-- 5대 플랫폼 목록 (스토어 버튼 하단) -->
+        <div class="mq-footer-platforms">
+          <span>macOS</span><span>·</span><span>Windows</span><span>·</span><span>iPad</span><span>·</span><span>iPhone</span><span>·</span><span>Android</span>
+        </div>
       </div>
 
-      <!-- 2열: 제품 -->
-      <div class="col-6 col-md-4 col-lg-2">
-        <div class="mq-footer-heading">Producto</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/es/feature.html" class="mq-footer-link">Funciones</a>
-          </li>
-          
-          <li>
-            <a href="/es/pricing.html" class="mq-footer-link">Precios y planes</a>
-          </li>
-          
-          <li>
-            <a href="/es/download.html" class="mq-footer-link">Centro de descargas</a>
-          </li>
-          
-          <li>
-            <a href="/es/start/getting-started/01-install.html" class="mq-footer-link">Instalación</a>
-          </li>
-          
-          <li>
-            <a href="/es/changelog.html" class="mq-footer-link">Historial (v1.1.1)</a>
-          </li>
-          
-        </ul>
-      </div>
+      <!-- 우측: 제품 & 매뉴얼 2열 배치 -->
+      <div class="col-lg-6 ms-lg-auto">
+        <div class="row g-4 justify-content-lg-end">
+          <div class="col-6 col-sm-5 col-lg-5">
+            <div class="mq-footer-heading">Producto</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/es/feature.html" class="mq-footer-link">Funciones</a>
+              </li>
+              
+              <li>
+                <a href="/es/pricing.html" class="mq-footer-link">Precios y planes</a>
+              </li>
+              
+              <li>
+                <a href="/es/download.html" class="mq-footer-link">Centro de descargas</a>
+              </li>
+              
+              <li>
+                <a href="/es/start/getting-started/01-install.html" class="mq-footer-link">Instalación</a>
+              </li>
+              
+              <li>
+                <a href="/es/changelog.html" class="mq-footer-link">Historial (v1.1.1)</a>
+              </li>
+              
+            </ul>
+          </div>
 
-      <!-- 3열: 매뉴얼 -->
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">Documentación</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/es/start/"
-               
-               class="mq-footer-link">Manual de usuario</a>
-          </li>
-          
-          <li>
-            <a href="/es/syntax/"
-               
-               class="mq-footer-link">Sintaxis estándar y extendida</a>
-          </li>
-          
-          <li>
-            <a href="/es/syntax/extended/07-charts-collapse.html"
-               
-               class="mq-footer-link">8 gráficos offline y acordeón</a>
-          </li>
-          
-          <li>
-            <a href="/es/start/export/01-export-formats.html"
-               
-               class="mq-footer-link">7 exportaciones (PPTX·DOCX)</a>
-          </li>
-          
-          <li>
-            <a href="/es/start/workspace/01-workspace-explorer.html"
-               
-               class="mq-footer-link">Espacios de trabajo</a>
-          </li>
-          
-        </ul>
-      </div>
-
-      <!-- 4열: 특화 기능 · 지원 -->
-      <div class="col-12 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">Herramientas y soporte</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/es/annotation/" class="mq-footer-link">Tinta, diapos y MP4</a>
-          </li>
-          
-          <li>
-            <a href="/es/git/" class="mq-footer-link">Git visual integrado</a>
-          </li>
-          
-          <li>
-            <a href="/es/ai/" class="mq-footer-link">Estudio IA BYOK</a>
-          </li>
-          
-          <li>
-            <a href="/es/support.html" class="mq-footer-link">Soporte y FAQ</a>
-          </li>
-          
-          <li>
-            <a href="/es/privacy.html" class="mq-footer-link">Términos y privacidad</a>
-          </li>
-          
-        </ul>
+          <div class="col-6 col-sm-6 col-lg-5">
+            <div class="mq-footer-heading">Documentación</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/es/start/"
+                   
+                   class="mq-footer-link">Manual de usuario</a>
+              </li>
+              
+              <li>
+                <a href="/es/syntax/"
+                   
+                   class="mq-footer-link">Sintaxis estándar y extendida</a>
+              </li>
+              
+              <li>
+                <a href="/es/syntax/extended/07-charts-collapse.html"
+                   
+                   class="mq-footer-link">8 gráficos offline y acordeón</a>
+              </li>
+              
+              <li>
+                <a href="/es/start/export/01-export-formats.html"
+                   
+                   class="mq-footer-link">7 exportaciones (PPTX·DOCX)</a>
+              </li>
+              
+              <li>
+                <a href="/es/start/workspace/01-workspace-explorer.html"
+                   
+                   class="mq-footer-link">Espacios de trabajo</a>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <!-- 하단 언어 선택 바 (7개 국어 · 중앙 배치) -->
+    <div class="mq-footer-langs" aria-label="Language selection">
+      <a href="/" class="mq-footer-lang-link " data-lang="en">English</a>
+      <a href="/ko/" class="mq-footer-lang-link " data-lang="ko">한국어</a>
+      <a href="/jp/" class="mq-footer-lang-link " data-lang="jp">日本語</a>
+      <a href="/zh/" class="mq-footer-lang-link " data-lang="zh">中文</a>
+      <a href="/de/" class="mq-footer-lang-link " data-lang="de">Deutsch</a>
+      <a href="/es/" class="mq-footer-lang-link is-active" data-lang="es">Español</a>
+      <a href="/fr/" class="mq-footer-lang-link " data-lang="fr">Français</a>
+    </div>
+
+    <!-- 하단 바: 그레이스케일 로고 + 저작권 + 문의 메일 + 정책 링크 -->
     <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mq-footer-gray-brand text-secondary">
         <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
         <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. Todos los derechos reservados.</span>
-        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
+        <span class="text-muted">·</span>
+        <a href="mailto:support@jiny.app" class="mq-footer-mail-inline">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>support@jiny.app</span>
+        </a>
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
         <a href="/es/support.html" class="mq-footer-link" style="font-size: 0.79rem;">Soporte</a>

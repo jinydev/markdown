@@ -770,22 +770,190 @@
     margin-top: 0.25rem;
     margin-bottom: 1.15rem;
   }
-  .bd-content > h2 {
-    font-size: 1.32rem;
-    font-weight: 750;
+  .bd-content > h2,
+  .bd-content section.ms-doc-section > h2,
+  .bd-content section.ms-doc-major > h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
     color: #0f172a;
     margin-top: 2.35rem;
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.45rem;
-    border-bottom: 1px solid #eef2f6;
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
     letter-spacing: -0.015em;
   }
-  .bd-content > h3 {
+  .bd-content > h3,
+  .bd-content article.ms-doc-article > h3,
+  .bd-content section.ms-doc-topic > h3 {
     font-size: 1.08rem;
     font-weight: 700;
-    color: #1e293b;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 0.95rem;
+  }
+  .bd-content > h3 {
     margin-top: 1.65rem;
     margin-bottom: 0.6rem;
+  }
+  /* Semantic editorial hierarchy:
+     - <section class="ms-doc-section"> (##): Title -> Wide Visual Image -> Overview Explanation -> nested <article>s
+     - <article class="ms-doc-article"> (###): Title -> Left Thumbnail + generous 2rem gap + Right Lead & Bullets
+       (Mobile <768px: Title -> Thumbnail -> Lead -> Bullets vertically) */
+  .ms-doc-section {
+    padding: 0.6rem 0 1.4rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+  .ms-doc-section > h2 {
+    margin-top: 1.35rem !important;
+  }
+  .ms-doc-section-media {
+    margin: 0.95rem 0 1rem;
+  }
+  .ms-doc-section-media img {
+    width: 100%;
+    aspect-ratio: 16 / 8.5;
+    max-height: 300px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-section-intro {
+    margin-bottom: 1.35rem;
+  }
+  .ms-doc-section-intro p {
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-section-intro p:first-child {
+    font-weight: 500;
+    color: #1e293b;
+  }
+  .ms-doc-section-intro p:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article,
+  .ms-doc-topic {
+    padding: 1.45rem 0 1.55rem;
+    border-top: 1px solid #eef2f6;
+  }
+  .ms-doc-article:last-child {
+    padding-bottom: 0.45rem;
+  }
+  .ms-doc-article-grid,
+  .ms-doc-topic-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .ms-doc-article-media,
+  .ms-doc-topic-media {
+    width: 215px;
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .ms-doc-article-media img,
+  .ms-doc-topic-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-article-body,
+  .ms-doc-topic-body {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .ms-doc-article-lead,
+  .ms-doc-article-body > p:first-child,
+  .ms-doc-topic-lead {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1.65;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+  }
+  .ms-doc-article-body ul,
+  .ms-doc-article-body ol,
+  .ms-doc-topic-body ul,
+  .ms-doc-topic-body ol {
+    margin-bottom: 0;
+    padding-left: 1.2rem;
+  }
+  .ms-doc-article-body li,
+  .ms-doc-topic-body li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-body li:last-child,
+  .ms-doc-topic-body li:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article-body > p:not(.ms-doc-article-lead) {
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide {
+    margin-top: 0.95rem;
+  }
+  .ms-doc-article-wide ul,
+  .ms-doc-article-wide ol {
+    margin-bottom: 0.5rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-article-wide li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-wide p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide > :last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-section-intro ul,
+  .ms-doc-section-intro ol {
+    margin-bottom: 0.65rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-section-intro li {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-section-intro > :last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 767.98px) {
+    .ms-doc-section-media img {
+      aspect-ratio: 16 / 9.5;
+      max-height: 220px;
+    }
+    .ms-doc-article-grid,
+    .ms-doc-topic-grid {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .ms-doc-article-media,
+    .ms-doc-topic-media {
+      width: 100%;
+    }
   }
   .bd-content > p,
   .bd-content > ul li,
@@ -829,16 +997,96 @@
     margin: 2rem 0;
     opacity: 1;
   }
-  .bd-content pre {
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
+  .bd-content div.highlighter-rouge {
+    margin: 1.15rem 0;
   }
+  .bd-content div.highlight,
+  .bd-content .highlight {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0;
+    border-radius: 0;
+  }
+  .bd-content pre,
+  .bd-content .highlight pre {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    padding: 1.05rem 1.25rem !important;
+    margin: 0 !important;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.68;
+  }
+  .bd-content pre code,
+  .bd-content .highlight pre code {
+    background: transparent !important;
+    color: #f1f5f9 !important;
+    padding: 0 !important;
+    font-size: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  /* High-contrast Dark Studio Rouge Syntax Palette (WCAG AAA on #0f172a) */
+  .bd-content .highlight .p,
+  .bd-content .highlight .pi { color: #38bdf8 !important; font-weight: 600; }
+  .bd-content .highlight .gh,
+  .bd-content .highlight .gu { color: #93c5fd !important; font-weight: 700; }
+  .bd-content .highlight .gs { color: #ffffff !important; font-weight: 700; }
+  .bd-content .highlight .ge,
+  .bd-content .highlight .ges { color: #e2e8f0 !important; font-style: italic; }
+  .bd-content .highlight .gt { color: #a5b4fc !important; }
+  .bd-content .highlight .sb,
+  .bd-content .highlight .s,
+  .bd-content .highlight .s1,
+  .bd-content .highlight .s2,
+  .bd-content .highlight .sc,
+  .bd-content .highlight .sh,
+  .bd-content .highlight .si,
+  .bd-content .highlight .sr,
+  .bd-content .highlight .ss,
+  .bd-content .highlight .sx { color: #86efac !important; }
+  .bd-content .highlight .nv,
+  .bd-content .highlight .na,
+  .bd-content .highlight .nl { color: #fcd34d !important; }
+  .bd-content .highlight .se { color: #f9a8d4 !important; font-weight: 600; }
+  .bd-content .highlight .nt,
+  .bd-content .highlight .k,
+  .bd-content .highlight .kc,
+  .bd-content .highlight .kd,
+  .bd-content .highlight .kn,
+  .bd-content .highlight .kp,
+  .bd-content .highlight .kr,
+  .bd-content .highlight .kt,
+  .bd-content .highlight .o { color: #c4b5fd !important; }
+  .bd-content .highlight .m,
+  .bd-content .highlight .mi,
+  .bd-content .highlight .mf,
+  .bd-content .highlight .mh,
+  .bd-content .highlight .mo,
+  .bd-content .highlight .nb,
+  .bd-content .highlight .nc,
+  .bd-content .highlight .nf,
+  .bd-content .highlight .nn,
+  .bd-content .highlight .no { color: #7dd3fc !important; }
+  .bd-content .highlight .c,
+  .bd-content .highlight .c1,
+  .bd-content .highlight .cm,
+  .bd-content .highlight .cp,
+  .bd-content .highlight .cs,
+  .bd-content .highlight .go,
+  .bd-content .highlight .gp { color: #94a3b8 !important; }
+  .bd-content .highlight .gd,
+  .bd-content .highlight .err,
+  .bd-content .highlight .gr { color: #fca5a5 !important; }
+  .bd-content .highlight .gi { color: #86efac !important; }
   .bd-content code:not(pre code) {
     background: #f1f5f9;
-    color: #1e293b;
-    padding: 0.12rem 0.38rem;
+    color: #0f172a;
+    padding: 0.14rem 0.42rem;
     border-radius: 5px;
     font-size: 0.86em;
+    border: 1px solid #e2e8f0;
   }
 </style>
 
@@ -1487,76 +1735,137 @@
   
 </figure>
 
-<h2 id="1-데스크톱--태블릿-라이브-강의-추천-워크플로우">1. 데스크톱 · 태블릿 라이브 강의 추천 워크플로우</h2>
+<section class="ms-doc-section">
+  <h2 id="section">1. 데스크톱 · 태블릿 라이브 강의 추천 워크플로우</h2>
 
-<h3 id="데스크톱-macos--windows">데스크톱 (macOS · Windows)</h3>
-<ol>
-  <li><strong>사이드바 접기 (<code class="language-plaintext highlighter-rouge">⌥⌘S</code> / 탐색기 토글)</strong>: 강의 화면에 본문만 넓게 보이도록 왼쪽 사이드바를 깔끔하게 접습니다.</li>
-  <li><strong>가독성 배율 맞추기 (<code class="language-plaintext highlighter-rouge">⌘+</code> / 줌 <code class="language-plaintext highlighter-rouge">+</code>)</strong>: 화면 공유·녹화 해상도에 맞게 글자 크기를 110~130%로 키웁니다.</li>
-  <li><strong>핵심 코드·수식 위 실시간 판서 (<code class="language-plaintext highlighter-rouge">⌥⌘D</code> / <code class="language-plaintext highlighter-rouge">Ctrl+D</code>)</strong>:
-    <ul>
-      <li>중요한 문장은 <strong>형광펜</strong>으로 강조하고, 코드 흐름이나 아키텍처 위에는 <strong>화살표·도형</strong>으로 깔끔하게 설명합니다.</li>
-      <li>문서를 스크롤해도 필기가 해당 문단에 그대로 남아 복습 시에도 유지됩니다.</li>
-    </ul>
-  </li>
-  <li><strong>수강생 복습 자료 PDF 즉시 배포</strong>: 강의가 끝난 직후 판서가 켜진 상태에서 PDF로 내보내면 필기가 담긴 복습 교안이 완성됩니다.</li>
-</ol>
-
-<h3 id="태블릿-펜-강의-ipad-apple-pencil--갤럭시-탭-s-pen--surface-pen">태블릿 펜 강의 (iPad Apple Pencil · 갤럭시 탭 S-Pen · Surface Pen)</h3>
-<ul>
-  <li>태블릿을 빔프로젝터·Zoom·화면 미러링에 연결한 뒤 <strong>수정 잠금(읽기 전용)</strong> 상태에서 펜 판서를 켜면, 손바닥 오입력 없이(팜 리젝션) 자유롭게 필기하며 강의할 수 있습니다.</li>
-  <li>강의 후 시스템 공유 시트 PDF 또는 클라우드 동기화 후 데스크톱 PDF 내보내기로 즉시 배포합니다.</li>
-</ul>
-
-<hr />
-
-<h2 id="2-판서-포함-pdf-vs-판서-제외-원본-pdf">2. 판서 포함 PDF vs 판서 제외 원본 PDF</h2>
-
-<figure class="my-4">
-  <img src="/assets/img/features/man_mkink_sidecar.jpg" alt="수업이 끝나면 판서가 함께 인쇄된 복습용 PDF와, 깨끗한 원본 배포용 PDF를 버튼 한 번으로 각각 내보낼 수 있습니다." loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
-  
-  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
-    수업이 끝나면 판서가 함께 인쇄된 복습용 PDF와, 깨끗한 원본 배포용 PDF를 버튼 한 번으로 각각 내보낼 수 있습니다.
-  </figcaption>
-  
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/course_02_educator.jpg" alt="1. 데스크톱 · 태블릿 라이브 강의 추천 워크플로우" loading="lazy" />
 </figure>
 
-<p>MarkSketch의 <strong>문서 PDF 내보내기 (<code class="language-plaintext highlighter-rouge">⇧⌘P</code>)</strong>는 현재 화면의 <strong>판서 레이어 표시(<code class="language-plaintext highlighter-rouge">⌥⌘H</code>)</strong> 상태를 그대로 반영합니다.</p>
+  <article class="ms-doc-article">
+    <h3 id="macos--windows">데스크톱 (macOS · Windows)</h3>
 
-<h3 id="판서가-포함된-강의-복습용-pdf">판서가 포함된 강의 복습용 PDF</h3>
-<ul>
-  <li>판서 레이어 표시를 <strong>켜 둔 상태(<code class="language-plaintext highlighter-rouge">⌥⌘H</code> 눈 아이콘 ON)</strong>에서 PDF 내보내기(<code class="language-plaintext highlighter-rouge">⇧⌘P</code>)를 실행하면 필기·형광펜·화살표까지 그대로 출력됩니다.</li>
-</ul>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_01_mac.jpg" alt="데스크톱 (macOS · Windows)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<h3 id="필기-없는-깨끗한-배포용-원본-pdf">필기 없는 깨끗한 배포용 원본 PDF</h3>
-<ul>
-  <li>
-    <p>판서 레이어 표시를 <strong>잠시 끈 상태(<code class="language-plaintext highlighter-rouge">⌥⌘H</code> 눈 아이콘 OFF)</strong>에서 PDF 내보내기를 실행하면 필기 데이터를 지우지 않고도 깨끗한 원본 문서 PDF만 저장할 수 있습니다.</p>
-  </li>
-  <li><strong>인쇄용 밝은 배경 팁</strong>: 다크 테마(<code class="language-plaintext highlighter-rouge">Midnight Dark</code>)로 강의했다면 PDF 출력 직전에 하단 상태바에서 <strong><code class="language-plaintext highlighter-rouge">Paper Light</code></strong> 또는 <strong><code class="language-plaintext highlighter-rouge">GitHub Clean</code></strong>으로 전환하면 인쇄에 적합한 흰 배경 PDF를 얻을 수 있습니다.</li>
-  <li>내보내기 상세 옵션은 <a href="../export/01-문서-내보내기-5종.html">5.1 5종 문서 내보내기</a>를 참고하세요.</li>
-</ul>
+        <ol>
+          <li><strong>사이드바 접기 (<code class="language-plaintext highlighter-rouge">⌥⌘S</code> / 탐색기 토글)</strong>: 강의 화면에 본문만 넓게 보이도록 왼쪽 사이드바를 깔끔하게 접습니다.</li>
+          <li><strong>가독성 배율 맞추기 (<code class="language-plaintext highlighter-rouge">⌘+</code> / 줌 <code class="language-plaintext highlighter-rouge">+</code>)</strong>: 화면 공유·녹화 해상도에 맞게 글자 크기를 110~130%로 키웁니다.</li>
+          <li><strong>핵심 코드·수식 위 실시간 판서 (<code class="language-plaintext highlighter-rouge">⌥⌘D</code> / <code class="language-plaintext highlighter-rouge">Ctrl+D</code>)</strong>:
+            <ul>
+              <li>중요한 문장은 <strong>형광펜</strong>으로 강조하고, 코드 흐름이나 아키텍처 위에는 <strong>화살표·도형</strong>으로 깔끔하게 설명합니다.</li>
+              <li>문서를 스크롤해도 필기가 해당 문단에 그대로 남아 복습 시에도 유지됩니다.</li>
+            </ul>
+          </li>
+          <li><strong>수강생 복습 자료 PDF 즉시 배포</strong>: 강의가 끝난 직후 판서가 켜진 상태에서 PDF로 내보내면 필기가 담긴 복습 교안이 완성됩니다.</li>
+        </ol>
 
-<hr />
+      </div>
+</div>
+  </article>
 
-<h2 id="3-팀-코드-리뷰--기술-미팅-활용-팁">3. 팀 코드 리뷰 · 기술 미팅 활용 팁</h2>
+  <article class="ms-doc-article">
+    <h3 id="ipad-apple-pencil----s-pen--surface-pen">태블릿 펜 강의 (iPad Apple Pencil · 갤럭시 탭 S-Pen · Surface Pen)</h3>
 
-<ul>
-  <li><strong>Markdown2 다단 레이아웃 + 판서 조합</strong>: 왼쪽에 스크린샷이나 기존 코드, 오른쪽에 개선 코드를 <code class="language-plaintext highlighter-rouge">:::columns{divider}</code>로 나란히 두고, 화살표와 사각형으로 변경 포인트를 짚어 주며 리뷰할 수 있습니다.</li>
-  <li><strong>원본 훼손 없는 리뷰 메모</strong>: 리뷰 중 남긴 판서는 <code class="language-plaintext highlighter-rouge">.mkink</code>로만 저장되므로, 리뷰가 끝난 뒤에도 원본 <code class="language-plaintext highlighter-rouge">.md</code> 문서를 다시 정리할 필요가 없습니다.</li>
-</ul>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/annotation/promo_8tools_palm_rejection.jpg" alt="태블릿 펜 강의 (iPad Apple Pencil · 갤럭시 탭 S-Pen · Surface Pen)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<hr />
+        <ul>
+          <li>태블릿을 빔프로젝터·Zoom·화면 미러링에 연결한 뒤 <strong>수정 잠금(읽기 전용)</strong> 상태에서 펜 판서를 켜면, 손바닥 오입력 없이(팜 리젝션) 자유롭게 필기하며 강의할 수 있습니다.</li>
+          <li>강의 후 시스템 공유 시트 PDF 또는 클라우드 동기화 후 데스크톱 PDF 내보내기로 즉시 배포합니다.</li>
+        </ul>
 
-<table>
-  <tbody>
-    <tr>
-      <td><a href="./02-스크롤연동-및-mkink저장.html">← 이전: 6.2 스크롤 연동 및 .mkink 저장</a></td>
-      <td><a href="../">매뉴얼 홈</a></td>
-      <td><a href="./04-슬라이드-발표-및-강의-동영상-녹화.html">다음: 6.4 16:9 슬라이드 발표 &amp; MP4 강의 녹화 →</a></td>
-    </tr>
-  </tbody>
-</table>
+      </div>
+</div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="pdf-vs----pdf">2. 판서 포함 PDF vs 판서 제외 원본 PDF</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/man_mkink_sidecar.jpg" alt="2. 판서 포함 PDF vs 판서 제외 원본 PDF" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>수업이 끝나면 판서가 함께 인쇄된 복습용 PDF와, 깨끗한 원본 배포용 PDF를 버튼 한 번으로 각각 내보낼 수 있습니다.</p>
+
+    <p>MarkSketch의 <strong>문서 PDF 내보내기 (<code class="language-plaintext highlighter-rouge">⇧⌘P</code>)</strong>는 현재 화면의 <strong>판서 레이어 표시(<code class="language-plaintext highlighter-rouge">⌥⌘H</code>)</strong> 상태를 그대로 반영합니다.</p>
+
+  </div>
+
+  <article class="ms-doc-article">
+    <h3 id="pdf">판서가 포함된 강의 복습용 PDF</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/feat_showcase_pdf_ink.jpg" alt="판서가 포함된 강의 복습용 PDF" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>판서 레이어 표시를 <strong>켜 둔 상태(<code class="language-plaintext highlighter-rouge">⌥⌘H</code> 눈 아이콘 ON)</strong>에서 PDF 내보내기(<code class="language-plaintext highlighter-rouge">⇧⌘P</code>)를 실행하면 필기·형광펜·화살표까지 그대로 출력됩니다.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="pdf-1">필기 없는 깨끗한 배포용 원본 PDF</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/course_04_publishing.jpg" alt="필기 없는 깨끗한 배포용 원본 PDF" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>판서 레이어 표시를 <strong>잠시 끈 상태(<code class="language-plaintext highlighter-rouge">⌥⌘H</code> 눈 아이콘 OFF)</strong>에서 PDF 내보내기를 실행하면 필기 데이터를 지우지 않고도 깨끗한 원본 문서 PDF만 저장할 수 있습니다.</li>
+          <li><strong>인쇄용 밝은 배경 팁</strong>: 다크 테마(<code class="language-plaintext highlighter-rouge">Midnight Dark</code>)로 강의했다면 PDF 출력 직전에 하단 상태바에서 <strong><code class="language-plaintext highlighter-rouge">Paper Light</code></strong> 또는 <strong><code class="language-plaintext highlighter-rouge">GitHub Clean</code></strong>으로 전환하면 인쇄에 적합한 흰 배경 PDF를 얻을 수 있습니다.</li>
+          <li>내보내기 상세 옵션은 <a href="../export/01-문서-내보내기-5종.html">5.1 5종 문서 내보내기</a>를 참고하세요.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="section-1">3. 팀 코드 리뷰 · 기술 미팅 활용 팁</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/strength_03_ink_slides.jpg" alt="3. 팀 코드 리뷰 · 기술 미팅 활용 팁" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <ul>
+      <li><strong>Markdown2 다단 레이아웃 + 판서 조합</strong>: 왼쪽에 스크린샷이나 기존 코드, 오른쪽에 개선 코드를 <code class="language-plaintext highlighter-rouge">:::columns{divider}</code>로 나란히 두고, 화살표와 사각형으로 변경 포인트를 짚어 주며 리뷰할 수 있습니다.</li>
+      <li><strong>원본 훼손 없는 리뷰 메모</strong>: 리뷰 중 남긴 판서는 <code class="language-plaintext highlighter-rouge">.mkink</code>로만 저장되므로, 리뷰가 끝난 뒤에도 원본 <code class="language-plaintext highlighter-rouge">.md</code> 문서를 다시 정리할 필요가 없습니다.</li>
+    </ul>
+
+    <hr />
+
+    <table>
+      <tbody>
+        <tr>
+          <td><a href="./02-스크롤연동-및-mkink저장.html">← 이전: 6.2 스크롤 연동 및 .mkink 저장</a></td>
+          <td><a href="../">매뉴얼 홈</a></td>
+          <td><a href="./04-슬라이드-발표-및-강의-동영상-녹화.html">다음: 6.4 16:9 슬라이드 발표 &amp; MP4 강의 녹화 →</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+</section>
 
     </div>
 
@@ -1657,23 +1966,54 @@
     background: #4ade80;
     display: inline-block;
   }
-  .mq-footer-mail {
+  .mq-footer-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .mq-footer-mail-inline {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 5px;
+    color: #475569;
     font-weight: 600;
-    color: #334155;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 999px;
-    padding: 4px 12px;
     text-decoration: none;
-    transition: border-color 0.14s ease, color 0.14s ease;
+    transition: color 0.14s ease;
   }
-  .mq-footer-mail:hover {
-    border-color: #2563eb;
+  .mq-footer-mail-inline:hover {
     color: #2563eb;
+  }
+  .mq-footer-langs {
+    border-top: 1px solid #eef2f6;
+    padding: 0.85rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.79rem;
+  }
+  .mq-footer-lang-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.79rem;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.14s ease, background 0.14s ease;
+  }
+  .mq-footer-lang-link:hover {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.06);
+  }
+  .mq-footer-lang-link.is-active {
+    color: #0f172a;
+    font-weight: 700;
+    background: #e2e8f0;
   }
   .mq-footer-bottom {
     border-top: 1px solid #e2e8f0;
@@ -1695,9 +2035,9 @@
 
 <footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 pb-4 align-items-start">
-      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
-      <div class="col-lg-4">
+    <div class="row g-4 pb-4 align-items-start justify-content-between">
+      <!-- 좌측: 브랜드 소개 + 공식 스토어 버튼 + 5대 플랫폼 목록 -->
+      <div class="col-lg-5">
         <div class="d-flex align-items-center gap-2 mb-2">
           <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
@@ -1738,113 +2078,106 @@
           </a>
         </div>
 
-        <a href="mailto:support@jiny.app" class="mq-footer-mail">
-          <i class="bi bi-envelope"></i>
-          <span>support@jiny.app</span>
-        </a>
+        <!-- 5대 플랫폼 목록 (스토어 버튼 하단) -->
+        <div class="mq-footer-platforms">
+          <span>macOS</span><span>·</span><span>Windows</span><span>·</span><span>iPad</span><span>·</span><span>iPhone</span><span>·</span><span>Android</span>
+        </div>
       </div>
 
-      <!-- 2열: 제품 -->
-      <div class="col-6 col-md-4 col-lg-2">
-        <div class="mq-footer-heading">제품</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/ko/feature.html" class="mq-footer-link">주요 기능 소개</a>
-          </li>
-          
-          <li>
-            <a href="/ko/pricing.html" class="mq-footer-link">가격 및 플랜</a>
-          </li>
-          
-          <li>
-            <a href="/ko/download.html" class="mq-footer-link">다운로드 센터</a>
-          </li>
-          
-          <li>
-            <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html" class="mq-footer-link">설치 및 화면 구성</a>
-          </li>
-          
-          <li>
-            <a href="/ko/changelog.html" class="mq-footer-link">업데이트 (v1.1.1)</a>
-          </li>
-          
-        </ul>
-      </div>
+      <!-- 우측: 제품 & 매뉴얼 2열 배치 -->
+      <div class="col-lg-6 ms-lg-auto">
+        <div class="row g-4 justify-content-lg-end">
+          <div class="col-6 col-sm-5 col-lg-5">
+            <div class="mq-footer-heading">제품</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/ko/feature.html" class="mq-footer-link">주요 기능 소개</a>
+              </li>
+              
+              <li>
+                <a href="/ko/pricing.html" class="mq-footer-link">가격 및 플랜</a>
+              </li>
+              
+              <li>
+                <a href="/ko/download.html" class="mq-footer-link">다운로드 센터</a>
+              </li>
+              
+              <li>
+                <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html" class="mq-footer-link">설치 및 화면 구성</a>
+              </li>
+              
+              <li>
+                <a href="/ko/changelog.html" class="mq-footer-link">업데이트 (v1.1.1)</a>
+              </li>
+              
+            </ul>
+          </div>
 
-      <!-- 3열: 매뉴얼 -->
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">매뉴얼</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/ko/start/"
-               
-               class="mq-footer-link">사용자 매뉴얼 홈</a>
-          </li>
-          
-          <li>
-            <a href="/ko/syntax/"
-               
-               class="mq-footer-link">표준 · 확장 문법</a>
-          </li>
-          
-          <li>
-            <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html"
-               
-               class="mq-footer-link">8종 차트 · 접기 문법</a>
-          </li>
-          
-          <li>
-            <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html"
-               
-               class="mq-footer-link">7종 문서 내보내기 (PPTX·DOCX)</a>
-          </li>
-          
-          <li>
-            <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html"
-               
-               class="mq-footer-link">환경 설정 · 단축키</a>
-          </li>
-          
-        </ul>
-      </div>
-
-      <!-- 4열: 특화 기능 · 지원 -->
-      <div class="col-12 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">특화 기능 · 지원</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/ko/annotation/" class="mq-footer-link">판서 · 발표 · MP4 녹화</a>
-          </li>
-          
-          <li>
-            <a href="/ko/git/" class="mq-footer-link">내장 Git 소스 제어</a>
-          </li>
-          
-          <li>
-            <a href="/ko/ai/" class="mq-footer-link">BYOK AI · 이미지 생성</a>
-          </li>
-          
-          <li>
-            <a href="/ko/support.html" class="mq-footer-link">고객 지원 · FAQ</a>
-          </li>
-          
-          <li>
-            <a href="/ko/privacy.html" class="mq-footer-link">이용약관 · 개인정보방침</a>
-          </li>
-          
-        </ul>
+          <div class="col-6 col-sm-6 col-lg-5">
+            <div class="mq-footer-heading">매뉴얼</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/ko/start/"
+                   
+                   class="mq-footer-link">사용자 매뉴얼 홈</a>
+              </li>
+              
+              <li>
+                <a href="/ko/syntax/"
+                   
+                   class="mq-footer-link">표준 · 확장 문법</a>
+              </li>
+              
+              <li>
+                <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html"
+                   
+                   class="mq-footer-link">8종 차트 · 접기 문법</a>
+              </li>
+              
+              <li>
+                <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html"
+                   
+                   class="mq-footer-link">7종 문서 내보내기 (PPTX·DOCX)</a>
+              </li>
+              
+              <li>
+                <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html"
+                   
+                   class="mq-footer-link">환경 설정 · 단축키</a>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <!-- 하단 언어 선택 바 (7개 국어 · 중앙 배치) -->
+    <div class="mq-footer-langs" aria-label="Language selection">
+      <a href="/" class="mq-footer-lang-link " data-lang="en">English</a>
+      <a href="/ko/" class="mq-footer-lang-link is-active" data-lang="ko">한국어</a>
+      <a href="/jp/" class="mq-footer-lang-link " data-lang="jp">日本語</a>
+      <a href="/zh/" class="mq-footer-lang-link " data-lang="zh">中文</a>
+      <a href="/de/" class="mq-footer-lang-link " data-lang="de">Deutsch</a>
+      <a href="/es/" class="mq-footer-lang-link " data-lang="es">Español</a>
+      <a href="/fr/" class="mq-footer-lang-link " data-lang="fr">Français</a>
+    </div>
+
+    <!-- 하단 바: 그레이스케일 로고 + 저작권 + 문의 메일 + 정책 링크 -->
     <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mq-footer-gray-brand text-secondary">
         <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
         <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. All Rights Reserved.</span>
-        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
+        <span class="text-muted">·</span>
+        <a href="mailto:support@jiny.app" class="mq-footer-mail-inline">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>support@jiny.app</span>
+        </a>
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
         <a href="/ko/support.html" class="mq-footer-link" style="font-size: 0.79rem;">고객 지원</a>

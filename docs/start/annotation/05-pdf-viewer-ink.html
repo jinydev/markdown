@@ -770,22 +770,190 @@
     margin-top: 0.25rem;
     margin-bottom: 1.15rem;
   }
-  .bd-content > h2 {
-    font-size: 1.32rem;
-    font-weight: 750;
+  .bd-content > h2,
+  .bd-content section.ms-doc-section > h2,
+  .bd-content section.ms-doc-major > h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
     color: #0f172a;
     margin-top: 2.35rem;
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.45rem;
-    border-bottom: 1px solid #eef2f6;
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
     letter-spacing: -0.015em;
   }
-  .bd-content > h3 {
+  .bd-content > h3,
+  .bd-content article.ms-doc-article > h3,
+  .bd-content section.ms-doc-topic > h3 {
     font-size: 1.08rem;
     font-weight: 700;
-    color: #1e293b;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 0.95rem;
+  }
+  .bd-content > h3 {
     margin-top: 1.65rem;
     margin-bottom: 0.6rem;
+  }
+  /* Semantic editorial hierarchy:
+     - <section class="ms-doc-section"> (##): Title -> Wide Visual Image -> Overview Explanation -> nested <article>s
+     - <article class="ms-doc-article"> (###): Title -> Left Thumbnail + generous 2rem gap + Right Lead & Bullets
+       (Mobile <768px: Title -> Thumbnail -> Lead -> Bullets vertically) */
+  .ms-doc-section {
+    padding: 0.6rem 0 1.4rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+  .ms-doc-section > h2 {
+    margin-top: 1.35rem !important;
+  }
+  .ms-doc-section-media {
+    margin: 0.95rem 0 1rem;
+  }
+  .ms-doc-section-media img {
+    width: 100%;
+    aspect-ratio: 16 / 8.5;
+    max-height: 300px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-section-intro {
+    margin-bottom: 1.35rem;
+  }
+  .ms-doc-section-intro p {
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-section-intro p:first-child {
+    font-weight: 500;
+    color: #1e293b;
+  }
+  .ms-doc-section-intro p:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article,
+  .ms-doc-topic {
+    padding: 1.45rem 0 1.55rem;
+    border-top: 1px solid #eef2f6;
+  }
+  .ms-doc-article:last-child {
+    padding-bottom: 0.45rem;
+  }
+  .ms-doc-article-grid,
+  .ms-doc-topic-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .ms-doc-article-media,
+  .ms-doc-topic-media {
+    width: 215px;
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .ms-doc-article-media img,
+  .ms-doc-topic-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-article-body,
+  .ms-doc-topic-body {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .ms-doc-article-lead,
+  .ms-doc-article-body > p:first-child,
+  .ms-doc-topic-lead {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1.65;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+  }
+  .ms-doc-article-body ul,
+  .ms-doc-article-body ol,
+  .ms-doc-topic-body ul,
+  .ms-doc-topic-body ol {
+    margin-bottom: 0;
+    padding-left: 1.2rem;
+  }
+  .ms-doc-article-body li,
+  .ms-doc-topic-body li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-body li:last-child,
+  .ms-doc-topic-body li:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article-body > p:not(.ms-doc-article-lead) {
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide {
+    margin-top: 0.95rem;
+  }
+  .ms-doc-article-wide ul,
+  .ms-doc-article-wide ol {
+    margin-bottom: 0.5rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-article-wide li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-wide p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide > :last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-section-intro ul,
+  .ms-doc-section-intro ol {
+    margin-bottom: 0.65rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-section-intro li {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-section-intro > :last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 767.98px) {
+    .ms-doc-section-media img {
+      aspect-ratio: 16 / 9.5;
+      max-height: 220px;
+    }
+    .ms-doc-article-grid,
+    .ms-doc-topic-grid {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .ms-doc-article-media,
+    .ms-doc-topic-media {
+      width: 100%;
+    }
   }
   .bd-content > p,
   .bd-content > ul li,
@@ -829,16 +997,96 @@
     margin: 2rem 0;
     opacity: 1;
   }
-  .bd-content pre {
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
+  .bd-content div.highlighter-rouge {
+    margin: 1.15rem 0;
   }
+  .bd-content div.highlight,
+  .bd-content .highlight {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0;
+    border-radius: 0;
+  }
+  .bd-content pre,
+  .bd-content .highlight pre {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    padding: 1.05rem 1.25rem !important;
+    margin: 0 !important;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.68;
+  }
+  .bd-content pre code,
+  .bd-content .highlight pre code {
+    background: transparent !important;
+    color: #f1f5f9 !important;
+    padding: 0 !important;
+    font-size: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  /* High-contrast Dark Studio Rouge Syntax Palette (WCAG AAA on #0f172a) */
+  .bd-content .highlight .p,
+  .bd-content .highlight .pi { color: #38bdf8 !important; font-weight: 600; }
+  .bd-content .highlight .gh,
+  .bd-content .highlight .gu { color: #93c5fd !important; font-weight: 700; }
+  .bd-content .highlight .gs { color: #ffffff !important; font-weight: 700; }
+  .bd-content .highlight .ge,
+  .bd-content .highlight .ges { color: #e2e8f0 !important; font-style: italic; }
+  .bd-content .highlight .gt { color: #a5b4fc !important; }
+  .bd-content .highlight .sb,
+  .bd-content .highlight .s,
+  .bd-content .highlight .s1,
+  .bd-content .highlight .s2,
+  .bd-content .highlight .sc,
+  .bd-content .highlight .sh,
+  .bd-content .highlight .si,
+  .bd-content .highlight .sr,
+  .bd-content .highlight .ss,
+  .bd-content .highlight .sx { color: #86efac !important; }
+  .bd-content .highlight .nv,
+  .bd-content .highlight .na,
+  .bd-content .highlight .nl { color: #fcd34d !important; }
+  .bd-content .highlight .se { color: #f9a8d4 !important; font-weight: 600; }
+  .bd-content .highlight .nt,
+  .bd-content .highlight .k,
+  .bd-content .highlight .kc,
+  .bd-content .highlight .kd,
+  .bd-content .highlight .kn,
+  .bd-content .highlight .kp,
+  .bd-content .highlight .kr,
+  .bd-content .highlight .kt,
+  .bd-content .highlight .o { color: #c4b5fd !important; }
+  .bd-content .highlight .m,
+  .bd-content .highlight .mi,
+  .bd-content .highlight .mf,
+  .bd-content .highlight .mh,
+  .bd-content .highlight .mo,
+  .bd-content .highlight .nb,
+  .bd-content .highlight .nc,
+  .bd-content .highlight .nf,
+  .bd-content .highlight .nn,
+  .bd-content .highlight .no { color: #7dd3fc !important; }
+  .bd-content .highlight .c,
+  .bd-content .highlight .c1,
+  .bd-content .highlight .cm,
+  .bd-content .highlight .cp,
+  .bd-content .highlight .cs,
+  .bd-content .highlight .go,
+  .bd-content .highlight .gp { color: #94a3b8 !important; }
+  .bd-content .highlight .gd,
+  .bd-content .highlight .err,
+  .bd-content .highlight .gr { color: #fca5a5 !important; }
+  .bd-content .highlight .gi { color: #86efac !important; }
   .bd-content code:not(pre code) {
     background: #f1f5f9;
-    color: #1e293b;
-    padding: 0.12rem 0.38rem;
+    color: #0f172a;
+    padding: 0.14rem 0.42rem;
     border-radius: 5px;
     font-size: 0.86em;
+    border: 1px solid #e2e8f0;
   }
 </style>
 
@@ -1452,99 +1700,179 @@
   <p><strong>Design Principle (Read-Only Original Protection)</strong>: MarkSketch is built first and foremost as a Markdown studio. Accordingly, it does not offer destructive PDF text editing or page deletion—<strong>original <code class="language-plaintext highlighter-rouge">.pdf</code> files always remain strictly read-only and untouched</strong>, while every underline, highlight, and note saves cleanly to a separate <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> vector sidecar.</p>
 </blockquote>
 
-<hr />
+<section class="ms-doc-section">
+  <h2 id="opening-pdfs--dedicated-read-only-viewer-controls">1. Opening PDFs &amp; Dedicated Read-Only Viewer Controls</h2>
 
-<h2 id="1-opening-pdfs--dedicated-read-only-viewer-controls">1. Opening PDFs &amp; Dedicated Read-Only Viewer Controls</h2>
-
-<h3 id="four-ways-to-open-a-pdf">Four Ways to Open a PDF</h3>
-<ol>
-  <li><strong>Workspace Explorer</strong>: Click any <code class="language-plaintext highlighter-rouge">.pdf</code> file (marked with a red PDF badge) directly in your folder tree.</li>
-  <li><strong>Relative Link Inside Markdown</strong>: Click links such as <code class="language-plaintext highlighter-rouge">[Reference Paper](./papers/paper01.pdf)</code> right inside your <code class="language-plaintext highlighter-rouge">.md</code> lecture notes.</li>
-  <li><strong>Open Shortcut (<code class="language-plaintext highlighter-rouge">⌘O</code> / <code class="language-plaintext highlighter-rouge">Ctrl+O</code>)</strong>: Select any <code class="language-plaintext highlighter-rouge">.pdf</code> file via the native Open dialog.</li>
-  <li><strong>OS File Managers</strong>: Open via macOS Finder, Windows Explorer, Apple Files, or Android File Manager <em>(opening a standalone desktop <code class="language-plaintext highlighter-rouge">.pdf</code> outside registered workspaces offers a one-time prompt to register its parent folder)</em>.</li>
-</ol>
-
-<h3 id="pdf-specific-top-control-bar-live-8-language-ui">PDF-Specific Top Control Bar (Live 8-Language UI)</h3>
-<ul>
-  <li><strong>Read-Only Badge</strong>: PDF tabs automatically hide Markdown formatting toolbars and <code class="language-plaintext highlighter-rouge">Code</code>/<code class="language-plaintext highlighter-rouge">Split</code> views while enforcing read-only protection.</li>
-  <li><strong>Page Navigation (<code class="language-plaintext highlighter-rouge">◀ Current / Total ▶</code>)</strong>: Scroll continuously or step directly to any page.</li>
-  <li><strong>Table of Contents (<code class="language-plaintext highlighter-rouge">Outline</code> · macOS · iPad/iPhone · Android)</strong>: Open the PDF’s embedded bookmark tree in a popover to jump straight to paper sections or chapters.</li>
-  <li><strong>In-PDF Search (<code class="language-plaintext highlighter-rouge">⌘F</code> · macOS · iPad/iPhone)</strong>: Search full text inside the PDF and step through matches immediately.</li>
-  <li><strong>Zoom Controls (<code class="language-plaintext highlighter-rouge">-</code> · <code class="language-plaintext highlighter-rouge">%</code> · <code class="language-plaintext highlighter-rouge">+</code> · <code class="language-plaintext highlighter-rouge">Fit</code>)</strong>: Zoom smoothly or fit cleanly to window width.</li>
-  <li><strong>Export Annotated PDF Copy (<code class="language-plaintext highlighter-rouge">⇪</code>)</strong>: Save a shareable copy (<code class="language-plaintext highlighter-rouge">&lt;filename&gt;_annotated.pdf</code>) with <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> strokes baked in while keeping the original PDF untouched.</li>
-  <li><strong>Open in External App (<code class="language-plaintext highlighter-rouge">↗</code>)</strong>: Hand off immediately to Preview, Edge, Acrobat, or your default OS PDF viewer whenever needed.</li>
-</ul>
-
-<hr />
-
-<h2 id="2-non-destructive-pdfmkink-v2-multi-page-vector-ink">2. Non-Destructive <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> v2 Multi-Page Vector Ink</h2>
-
-<figure class="my-4">
-  <img src="/assets/img/features/man_mkink_sidecar.jpg" alt="Per-page vector annotations save separately to .pdf.mkink without modifying the original PDF, syncing cleanly across all platforms." loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
-  
-  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
-    Per-page vector annotations save separately to .pdf.mkink without modifying the original PDF, syncing cleanly across all platforms.
-  </figcaption>
-  
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/feat_showcase_pdf_ink.jpg" alt="1. Opening PDFs &amp; Dedicated Read-Only Viewer Controls" loading="lazy" />
 </figure>
 
-<p>Because a single Markdown note scrolls as one continuous canvas (<code class="language-plaintext highlighter-rouge">&lt;name&gt;.mkink</code>, v1) while a PDF has discrete pages—and a folder often holds both <code class="language-plaintext highlighter-rouge">paper.md</code> and <code class="language-plaintext highlighter-rouge">paper.pdf</code>—MarkSketch introduces the dedicated <strong><code class="language-plaintext highlighter-rouge">.pdf.mkink</code> v2</strong> sidecar format:</p>
+  <article class="ms-doc-article">
+    <h3 id="four-ways-to-open-a-pdf">Four Ways to Open a PDF</h3>
 
-<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Research_Seminar/
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_explorer_drag.jpg" alt="Four Ways to Open a PDF" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ol>
+          <li><strong>Workspace Explorer</strong>: Click any <code class="language-plaintext highlighter-rouge">.pdf</code> file (marked with a red PDF badge) directly in your folder tree.</li>
+          <li><strong>Relative Link Inside Markdown</strong>: Click links such as <code class="language-plaintext highlighter-rouge">[Reference Paper](./papers/paper01.pdf)</code> right inside your <code class="language-plaintext highlighter-rouge">.md</code> lecture notes.</li>
+        </ol>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ol start="3">
+        <li><strong>Open Shortcut (<code class="language-plaintext highlighter-rouge">⌘O</code> / <code class="language-plaintext highlighter-rouge">Ctrl+O</code>)</strong>: Select any <code class="language-plaintext highlighter-rouge">.pdf</code> file via the native Open dialog.</li>
+        <li><strong>OS File Managers</strong>: Open via macOS Finder, Windows Explorer, Apple Files, or Android File Manager <em>(opening a standalone desktop <code class="language-plaintext highlighter-rouge">.pdf</code> outside registered workspaces offers a one-time prompt to register its parent folder)</em>.</li>
+      </ol>
+
+    </div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="pdf-specific-top-control-bar-live-8-language-ui">PDF-Specific Top Control Bar (Live 8-Language UI)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/strength_06_ai_global.jpg" alt="PDF-Specific Top Control Bar (Live 8-Language UI)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>Read-Only Badge</strong>: PDF tabs automatically hide Markdown formatting toolbars and <code class="language-plaintext highlighter-rouge">Code</code>/<code class="language-plaintext highlighter-rouge">Split</code> views while enforcing read-only protection.</li>
+          <li><strong>Page Navigation (<code class="language-plaintext highlighter-rouge">◀ Current / Total ▶</code>)</strong>: Scroll continuously or step directly to any page.</li>
+          <li><strong>Table of Contents (<code class="language-plaintext highlighter-rouge">Outline</code> · macOS · iPad/iPhone · Android)</strong>: Open the PDF’s embedded bookmark tree in a popover to jump straight to paper sections or chapters.</li>
+        </ul>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ul>
+        <li><strong>In-PDF Search (<code class="language-plaintext highlighter-rouge">⌘F</code> · macOS · iPad/iPhone)</strong>: Search full text inside the PDF and step through matches immediately.</li>
+        <li><strong>Zoom Controls (<code class="language-plaintext highlighter-rouge">-</code> · <code class="language-plaintext highlighter-rouge">%</code> · <code class="language-plaintext highlighter-rouge">+</code> · <code class="language-plaintext highlighter-rouge">Fit</code>)</strong>: Zoom smoothly or fit cleanly to window width.</li>
+        <li><strong>Export Annotated PDF Copy (<code class="language-plaintext highlighter-rouge">⇪</code>)</strong>: Save a shareable copy (<code class="language-plaintext highlighter-rouge">&lt;filename&gt;_annotated.pdf</code>) with <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> strokes baked in while keeping the original PDF untouched.</li>
+        <li><strong>Open in External App (<code class="language-plaintext highlighter-rouge">↗</code>)</strong>: Hand off immediately to Preview, Edge, Acrobat, or your default OS PDF viewer whenever needed.</li>
+      </ul>
+
+    </div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="non-destructive-pdfmkink-v2-multi-page-vector-ink">2. Non-Destructive <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> v2 Multi-Page Vector Ink</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/man_mkink_sidecar.jpg" alt="2. Non-Destructive .pdf.mkink v2 Multi-Page Vector Ink" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>Per-page vector annotations save separately to .pdf.mkink without modifying the original PDF, syncing cleanly across all platforms.</p>
+
+    <p>Because a single Markdown note scrolls as one continuous canvas (<code class="language-plaintext highlighter-rouge">&lt;name&gt;.mkink</code>, v1) while a PDF has discrete pages—and a folder often holds both <code class="language-plaintext highlighter-rouge">paper.md</code> and <code class="language-plaintext highlighter-rouge">paper.pdf</code>—MarkSketch introduces the dedicated <strong><code class="language-plaintext highlighter-rouge">.pdf.mkink</code> v2</strong> sidecar format:</p>
+
+    <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Research_Seminar/
 ├── 01_paper_summary.md            ← Markdown reading notes
 ├── 01_paper_summary.mkink         ← Markdown ink sidecar (v1)
 ├── 01_paper_summary.pdf           ← Original PDF (never modified)
 └── 01_paper_summary.pdf.mkink     ← Multi-page PDF ink sidecar (v2 · zero collision)
-</code></pre></div></div>
+</code></pre></div>    </div>
 
-<h3 id="key-advantages-of-pdfmkink-v2">Key Advantages of <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> v2</h3>
-<ul>
-  <li><strong>Per-Page Normalized Coordinates (<code class="language-plaintext highlighter-rouge">0.0 – 1.0</code>)</strong>: Stores every vector stroke relative to each page’s top-left corner (<code class="language-plaintext highlighter-rouge">"0"</code>, <code class="language-plaintext highlighter-rouge">"1"</code>, <code class="language-plaintext highlighter-rouge">"2"</code>, …). Even across different monitor resolutions, zoom levels, and <strong>cross-platform sharing among macOS, Windows, iPad, iPhone, and Android</strong>, highlights and underlines stay aligned with zero drift.</li>
-  <li><strong>Stylus-Only Mode &amp; Full 8 Vector Tools</strong>: Works seamlessly with <strong>Apple Pencil (iPad)</strong>, <strong>S-Pen (Galaxy Tab)</strong>, and <strong>Surface Pen (Windows)</strong>—tap <strong>Annotate</strong> to use all 8 tools (Pen, Multiply-blended Highlighter, Line, Arrow, Rectangle, Ellipse, Text Memo, Eraser, <code class="language-plaintext highlighter-rouge">Shift</code> angle snap, Undo/Redo, and Clear).</li>
-  <li><strong>Auto-Save &amp; Explorer Lifecycle Sync</strong>: Saves automatically on every stroke; renaming, moving, or deleting a PDF in your workspace updates or removes its companion <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> sidecar automatically, and clearing all ink cleans up empty sidecars.</li>
-</ul>
+  </div>
 
-<hr />
+  <article class="ms-doc-article">
+    <h3 id="key-advantages-of-pdfmkink-v2">Key Advantages of <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> v2</h3>
 
-<h2 id="3-169-pdf-presentation-mode-p--present">3. 16:9 PDF Presentation Mode (<code class="language-plaintext highlighter-rouge">⌥⌘P</code> / <code class="language-plaintext highlighter-rouge">Present</code>)</h2>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/feat_showcase_pdf_ink.jpg" alt="Key Advantages of .pdf.mkink v2" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<figure class="my-4">
-  <img src="/assets/img/annotation/promo_annotation_pdf_pptx.jpg" alt="PDF Presentation Mode fits portrait papers cleanly to full screen width so you can scroll smoothly and annotate live on stage." loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
-  
-  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
-    PDF Presentation Mode fits portrait papers cleanly to full screen width so you can scroll smoothly and annotate live on stage.
-  </figcaption>
-  
+        <ul>
+          <li><strong>Per-Page Normalized Coordinates (<code class="language-plaintext highlighter-rouge">0.0 – 1.0</code>)</strong>: Stores every vector stroke relative to each page’s top-left corner (<code class="language-plaintext highlighter-rouge">"0"</code>, <code class="language-plaintext highlighter-rouge">"1"</code>, <code class="language-plaintext highlighter-rouge">"2"</code>, …). Even across different monitor resolutions, zoom levels, and <strong>cross-platform sharing among macOS, Windows, iPad, iPhone, and Android</strong>, highlights and underlines stay aligned with zero drift.</li>
+        </ul>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ul>
+        <li><strong>Stylus-Only Mode &amp; Full 8 Vector Tools</strong>: Works seamlessly with <strong>Apple Pencil (iPad)</strong>, <strong>S-Pen (Galaxy Tab)</strong>, and <strong>Surface Pen (Windows)</strong>—tap <strong>Annotate</strong> to use all 8 tools (Pen, Multiply-blended Highlighter, Line, Arrow, Rectangle, Ellipse, Text Memo, Eraser, <code class="language-plaintext highlighter-rouge">Shift</code> angle snap, Undo/Redo, and Clear).</li>
+        <li><strong>Auto-Save &amp; Explorer Lifecycle Sync</strong>: Saves automatically on every stroke; renaming, moving, or deleting a PDF in your workspace updates or removes its companion <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> sidecar automatically, and clearing all ink cleans up empty sidecars.</li>
+      </ul>
+
+    </div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="pdf-presentation-mode-p--present">3. 16:9 PDF Presentation Mode (<code class="language-plaintext highlighter-rouge">⌥⌘P</code> / <code class="language-plaintext highlighter-rouge">Present</code>)</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/feat_showcase_slides_studio.jpg" alt="3. 16:9 PDF Presentation Mode (⌥⌘P / Present)" loading="lazy" />
 </figure>
 
-<p>Launch the exact same <strong>16:9 Presentation Studio</strong> directly from any PDF for paper seminars, textbook lectures, or PDF slide decks.</p>
+  <div class="ms-doc-section-intro">
 
-<h3 id="1-page--1-slide--smart-width-fit-vertical-scrolling">1 Page = 1 Slide &amp; Smart Width-Fit Vertical Scrolling</h3>
-<ul>
-  <li><strong>Portrait Documents (A4 Papers, 2-Column Articles &amp; Textbooks)</strong>: Automatically <strong>scales to 100% of the stage width</strong> so text stays large and legible on projectors, letting you <strong>scroll smoothly up and down</strong> via trackpad, mouse wheel, or <code class="language-plaintext highlighter-rouge">↑</code>/<code class="language-plaintext highlighter-rouge">↓</code> keys.</li>
-  <li><strong>Landscape Slide PDFs (16:9 Decks)</strong>: Fit edge-to-edge cleanly in the center of the stage.</li>
-  <li><strong>Saved <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> + Live Stage Ink Together</strong>: Pre-drawn <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> highlights scroll cleanly beneath the page while live stage laser trails, pen strokes, highlights, and arrows stay locked 1:1 as you scroll.</li>
-  <li><strong>Shared Presentation Studio Toolkit</strong>:
-    <ul>
-      <li><strong><code class="language-plaintext highlighter-rouge">←</code> / <code class="language-plaintext highlighter-rouge">→</code> · <code class="language-plaintext highlighter-rouge">Space</code></strong>: Previous / next page (launches on the exact PDF page you were reading).</li>
-      <li><strong><code class="language-plaintext highlighter-rouge">G</code></strong>: Full-page thumbnail Overview Grid for one-click jumps.</li>
-      <li><strong><code class="language-plaintext highlighter-rouge">K</code></strong>: Switch instantly into standalone <strong>Chalkboard / Whiteboard / Grid</strong> mode.</li>
-      <li><strong><code class="language-plaintext highlighter-rouge">R</code> / <code class="language-plaintext highlighter-rouge">M</code> (macOS)</strong>: Record your entire PDF seminar—including vertical scrolling, live ink, and chalkboard sessions—into <strong>1080p/4K MP4</strong> videos and auto-merge.</li>
-    </ul>
-  </li>
-</ul>
+    <p>PDF Presentation Mode fits portrait papers cleanly to full screen width so you can scroll smoothly and annotate live on stage.</p>
 
-<hr />
+    <p>Launch the exact same <strong>16:9 Presentation Studio</strong> directly from any PDF for paper seminars, textbook lectures, or PDF slide decks.</p>
 
-<table>
-  <tbody>
-    <tr>
-      <td><a href="/start/annotation/04-slides-mp4.html">← Previous: 6.4 16:9 Slide Presentation &amp; MP4 Studio</a></td>
-      <td><a href="/start/">Manual Home</a></td>
-      <td><a href="/start/git/01-init-diff-staging.html">Next: 7.1 Built-in Git Init, Diff &amp; Staging →</a></td>
-    </tr>
-  </tbody>
-</table>
+  </div>
+
+  <article class="ms-doc-article">
+    <h3 id="page--1-slide--smart-width-fit-vertical-scrolling">1 Page = 1 Slide &amp; Smart Width-Fit Vertical Scrolling</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_kbd_scroll.jpg" alt="1 Page = 1 Slide &amp; Smart Width-Fit Vertical Scrolling" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>Portrait Documents (A4 Papers, 2-Column Articles &amp; Textbooks)</strong>: Automatically <strong>scales to 100% of the stage width</strong> so text stays large and legible on projectors, letting you <strong>scroll smoothly up and down</strong> via trackpad, mouse wheel, or <code class="language-plaintext highlighter-rouge">↑</code>/<code class="language-plaintext highlighter-rouge">↓</code> keys.</li>
+          <li><strong>Landscape Slide PDFs (16:9 Decks)</strong>: Fit edge-to-edge cleanly in the center of the stage.</li>
+        </ul>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ul>
+        <li><strong>Saved <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> + Live Stage Ink Together</strong>: Pre-drawn <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> highlights scroll cleanly beneath the page while live stage laser trails, pen strokes, highlights, and arrows stay locked 1:1 as you scroll.</li>
+        <li><strong>Shared Presentation Studio Toolkit</strong>:
+          <ul>
+            <li><strong><code class="language-plaintext highlighter-rouge">←</code> / <code class="language-plaintext highlighter-rouge">→</code> · <code class="language-plaintext highlighter-rouge">Space</code></strong>: Previous / next page (launches on the exact PDF page you were reading).</li>
+            <li><strong><code class="language-plaintext highlighter-rouge">G</code></strong>: Full-page thumbnail Overview Grid for one-click jumps.</li>
+            <li><strong><code class="language-plaintext highlighter-rouge">K</code></strong>: Switch instantly into standalone <strong>Chalkboard / Whiteboard / Grid</strong> mode.</li>
+            <li><strong><code class="language-plaintext highlighter-rouge">R</code> / <code class="language-plaintext highlighter-rouge">M</code> (macOS)</strong>: Record your entire PDF seminar—including vertical scrolling, live ink, and chalkboard sessions—into <strong>1080p/4K MP4</strong> videos and auto-merge.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <table>
+        <tbody>
+          <tr>
+            <td><a href="/start/annotation/04-slides-mp4.html">← Previous: 6.4 16:9 Slide Presentation &amp; MP4 Studio</a></td>
+            <td><a href="/start/">Manual Home</a></td>
+            <td><a href="/start/git/01-init-diff-staging.html">Next: 7.1 Built-in Git Init, Diff &amp; Staging →</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+  </article>
+</section>
 
     </div>
 
@@ -1645,23 +1973,54 @@
     background: #4ade80;
     display: inline-block;
   }
-  .mq-footer-mail {
+  .mq-footer-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .mq-footer-mail-inline {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 5px;
+    color: #475569;
     font-weight: 600;
-    color: #334155;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 999px;
-    padding: 4px 12px;
     text-decoration: none;
-    transition: border-color 0.14s ease, color 0.14s ease;
+    transition: color 0.14s ease;
   }
-  .mq-footer-mail:hover {
-    border-color: #2563eb;
+  .mq-footer-mail-inline:hover {
     color: #2563eb;
+  }
+  .mq-footer-langs {
+    border-top: 1px solid #eef2f6;
+    padding: 0.85rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.79rem;
+  }
+  .mq-footer-lang-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.79rem;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.14s ease, background 0.14s ease;
+  }
+  .mq-footer-lang-link:hover {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.06);
+  }
+  .mq-footer-lang-link.is-active {
+    color: #0f172a;
+    font-weight: 700;
+    background: #e2e8f0;
   }
   .mq-footer-bottom {
     border-top: 1px solid #e2e8f0;
@@ -1683,9 +2042,9 @@
 
 <footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 pb-4 align-items-start">
-      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
-      <div class="col-lg-4">
+    <div class="row g-4 pb-4 align-items-start justify-content-between">
+      <!-- 좌측: 브랜드 소개 + 공식 스토어 버튼 + 5대 플랫폼 목록 -->
+      <div class="col-lg-5">
         <div class="d-flex align-items-center gap-2 mb-2">
           <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
@@ -1726,113 +2085,106 @@
           </a>
         </div>
 
-        <a href="mailto:support@jiny.app" class="mq-footer-mail">
-          <i class="bi bi-envelope"></i>
-          <span>support@jiny.app</span>
-        </a>
+        <!-- 5대 플랫폼 목록 (스토어 버튼 하단) -->
+        <div class="mq-footer-platforms">
+          <span>macOS</span><span>·</span><span>Windows</span><span>·</span><span>iPad</span><span>·</span><span>iPhone</span><span>·</span><span>Android</span>
+        </div>
       </div>
 
-      <!-- 2열: 제품 -->
-      <div class="col-6 col-md-4 col-lg-2">
-        <div class="mq-footer-heading">Product</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/feature.html" class="mq-footer-link">Features</a>
-          </li>
-          
-          <li>
-            <a href="/pricing.html" class="mq-footer-link">Pricing & Plans</a>
-          </li>
-          
-          <li>
-            <a href="/download.html" class="mq-footer-link">Download Center</a>
-          </li>
-          
-          <li>
-            <a href="/start/getting-started/01-install.html" class="mq-footer-link">Install & Setup</a>
-          </li>
-          
-          <li>
-            <a href="/changelog.html" class="mq-footer-link">Changelog (v1.1.1)</a>
-          </li>
-          
-        </ul>
-      </div>
+      <!-- 우측: 제품 & 매뉴얼 2열 배치 -->
+      <div class="col-lg-6 ms-lg-auto">
+        <div class="row g-4 justify-content-lg-end">
+          <div class="col-6 col-sm-5 col-lg-5">
+            <div class="mq-footer-heading">Product</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/feature.html" class="mq-footer-link">Features</a>
+              </li>
+              
+              <li>
+                <a href="/pricing.html" class="mq-footer-link">Pricing & Plans</a>
+              </li>
+              
+              <li>
+                <a href="/download.html" class="mq-footer-link">Download Center</a>
+              </li>
+              
+              <li>
+                <a href="/start/getting-started/01-install.html" class="mq-footer-link">Install & Setup</a>
+              </li>
+              
+              <li>
+                <a href="/changelog.html" class="mq-footer-link">Changelog (v1.1.1)</a>
+              </li>
+              
+            </ul>
+          </div>
 
-      <!-- 3열: 매뉴얼 -->
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">Documentation</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/start/"
-               
-               class="mq-footer-link">User Manual</a>
-          </li>
-          
-          <li>
-            <a href="/syntax/"
-               
-               class="mq-footer-link">Standard & Extended Syntax</a>
-          </li>
-          
-          <li>
-            <a href="/syntax/extended/07-charts-collapse.html"
-               
-               class="mq-footer-link">8-Type Charts & Collapse</a>
-          </li>
-          
-          <li>
-            <a href="/start/export/01-export-formats.html"
-               
-               class="mq-footer-link">7 Export Formats (PPTX·DOCX)</a>
-          </li>
-          
-          <li>
-            <a href="/start/workspace/01-workspace-explorer.html"
-               
-               class="mq-footer-link">Workspaces & Explorer</a>
-          </li>
-          
-        </ul>
-      </div>
-
-      <!-- 4열: 특화 기능 · 지원 -->
-      <div class="col-12 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">Tools & Support</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/annotation/" class="mq-footer-link">Ink, Slides & MP4 Studio</a>
-          </li>
-          
-          <li>
-            <a href="/git/" class="mq-footer-link">Built-in Visual Git</a>
-          </li>
-          
-          <li>
-            <a href="/ai/" class="mq-footer-link">BYOK AI Studio</a>
-          </li>
-          
-          <li>
-            <a href="/support.html" class="mq-footer-link">Support & FAQ</a>
-          </li>
-          
-          <li>
-            <a href="/privacy.html" class="mq-footer-link">Terms & Privacy</a>
-          </li>
-          
-        </ul>
+          <div class="col-6 col-sm-6 col-lg-5">
+            <div class="mq-footer-heading">Documentation</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/start/"
+                   
+                   class="mq-footer-link">User Manual</a>
+              </li>
+              
+              <li>
+                <a href="/syntax/"
+                   
+                   class="mq-footer-link">Standard & Extended Syntax</a>
+              </li>
+              
+              <li>
+                <a href="/syntax/extended/07-charts-collapse.html"
+                   
+                   class="mq-footer-link">8-Type Charts & Collapse</a>
+              </li>
+              
+              <li>
+                <a href="/start/export/01-export-formats.html"
+                   
+                   class="mq-footer-link">7 Export Formats (PPTX·DOCX)</a>
+              </li>
+              
+              <li>
+                <a href="/start/workspace/01-workspace-explorer.html"
+                   
+                   class="mq-footer-link">Workspaces & Explorer</a>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <!-- 하단 언어 선택 바 (7개 국어 · 중앙 배치) -->
+    <div class="mq-footer-langs" aria-label="Language selection">
+      <a href="/" class="mq-footer-lang-link is-active" data-lang="en">English</a>
+      <a href="/ko/" class="mq-footer-lang-link " data-lang="ko">한국어</a>
+      <a href="/jp/" class="mq-footer-lang-link " data-lang="jp">日本語</a>
+      <a href="/zh/" class="mq-footer-lang-link " data-lang="zh">中文</a>
+      <a href="/de/" class="mq-footer-lang-link " data-lang="de">Deutsch</a>
+      <a href="/es/" class="mq-footer-lang-link " data-lang="es">Español</a>
+      <a href="/fr/" class="mq-footer-lang-link " data-lang="fr">Français</a>
+    </div>
+
+    <!-- 하단 바: 그레이스케일 로고 + 저작권 + 문의 메일 + 정책 링크 -->
     <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mq-footer-gray-brand text-secondary">
         <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
         <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. All Rights Reserved.</span>
-        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
+        <span class="text-muted">·</span>
+        <a href="mailto:support@jiny.app" class="mq-footer-mail-inline">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>support@jiny.app</span>
+        </a>
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
         <a href="/support.html" class="mq-footer-link" style="font-size: 0.79rem;">Support</a>

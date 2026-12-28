@@ -9,7 +9,14 @@ version: MarkSketch v1.1.1
 
 {% include manual_figure.html lang="en" key="annotation" %}
 
+<section class="ms-doc-section" markdown="1">
 ## 1. Document-Anchored 1:1 Scroll & Zoom Sync
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/feature_ink_annotation.jpg' | relative_url }}" alt="1. Document-Anchored 1:1 Scroll & Zoom Sync" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 Conventional screen-drawing tools float a transparent overlay above your monitor, so the moment you scroll or zoom, every annotation detaches from the text underneath.
 
@@ -21,11 +28,19 @@ MarkSketch binds its vector ink layer **directly to the rendered Markdown docume
   - Coordinates anchor strictly to the document's top-left origin `(0, 0)` (negative `x` in the left margin, `x > bodyWidth` in the right margin), preserving exact 1:1 alignment across window resizes and all 5 platforms.
   - Opening a margin-annotated document on a compact screen (**narrow desktop window, iPhone, Galaxy phone, or folded Z Fold**) automatically enables **horizontal scrolling** so nothing is clipped—while ordinary notes without margin ink remain cleanly free of horizontal scrollbars.
 
----
+</div>
+</section>
 
+<section class="ms-doc-section" markdown="1">
 ## 2. Non-Destructive `.mkink` Sidecar Files
 
-{% include manual_visual.html img="/assets/img/features/man_mkink_sidecar.jpg" caption="Your original .md prose stays 100% untouched while vector ink saves in a separate lightweight .mkink sidecar locked 1:1 to scroll coordinates." %}
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/man_mkink_sidecar.jpg' | relative_url }}" alt="2. Non-Destructive .mkink Sidecar Files" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
+
+Your original .md prose stays 100% untouched while vector ink saves in a separate lightweight .mkink sidecar locked 1:1 to scroll coordinates.
 
 MarkSketch never injects proprietary markup or binary blobs inside your `.md` files:
 
@@ -47,17 +62,33 @@ My_Lecture_Project/
 - **5-Platform Cloud Continuity**: Store `.md` and `.mkink` together in iCloud Drive, OneDrive, Google Drive, or Git—**handwrite on iPad (Apple Pencil) or Galaxy Tab (S-Pen), then open on Mac or Windows desktop to present or export to PDF**.
 - **Safe Fallback Storage**: Even when opening a standalone file from a read-only or restricted folder, ink saves safely inside MarkSketch's private app storage.
 
----
+</div>
+</section>
 
+<section class="ms-doc-section" markdown="1">
 ## 3. Show / Hide Ink Layer Toggle (`⌥⌘H`)
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/annotation/promo_annotation_hero.jpg' | relative_url }}" alt="3. Show / Hide Ink Layer Toggle (⌥⌘H)" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 - Temporarily **hide or reveal your annotations on screen without erasing any strokes**.
 - **Shortcut**: **`⌥⌘H`** *(or click the Ink Eye icon on the formatting toolbar, or choose **View → Show Annotation Layer**)*.
 - Ideal when re-teaching a lecture from a clean slate or toggling your pre-drawn highlights back on during review.
 
----
+</div>
+</section>
 
+<section class="ms-doc-section" markdown="1">
 ## 4. Using `.mkink` Alongside Built-In Git
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/git/promo_git_hero.jpg' | relative_url }}" alt="4. Using .mkink Alongside Built-In Git" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 When initializing a Git repository in the Built-in Git panel (`⌃⌘3`), you choose whether to **exclude `.mkink` files in `.gitignore`**:
 - **Personal Study Notes (Exclude Recommended)**: Add `*.mkink` to `.gitignore` so shared team repositories receive only pure `.md` prose.
@@ -66,3 +97,6 @@ When initializing a Git repository in the Built-in Git panel (`⌃⌘3`), you ch
 ---
 
 [← Previous: 6.1 Live Annotation & 8 Vector Tools]({{ '/start/annotation/01-tools-8types.html' | relative_url }}) | [Manual Home]({{ '/start/' | relative_url }}) | [Next: 6.3 Lectures & Annotated PDF Export →]({{ '/start/annotation/03-lecture-pdf.html' | relative_url }})
+
+</div>
+</section>

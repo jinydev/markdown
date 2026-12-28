@@ -7,7 +7,14 @@ version: MarkSketch v1.1.1
 
 # 1.1 Überschriften, Absätze & Textauszeichnung
 
+<section class="ms-doc-section" markdown="1">
 ## 1. Überschriften (Headings) — Vollständig unterstützt
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/thumb_syntax_headings_format.jpg' | relative_url }}" alt="1. Überschriften (Headings) — Vollständig unterstützt" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 Mit 1 bis 6 `#`-Zeichen am Zeilenanfang legen Sie die Hierarchie Ihres Dokuments fest. Nach den `#`-Zeichen folgt stets ein Leerzeichen.
 
@@ -24,9 +31,17 @@ Mit 1 bis 6 `#`-Zeichen am Zeilenanfang legen Sie die Hierarchie Ihres Dokuments
 - **Automatische Gliederung**: MarkSketch analysiert alle Überschriften in Echtzeit für den linken **Gliederungsbaum (`⌃⌘2`)** und bietet im Zeilennummern-Modus (`⌥⌘L`) neben jeder Überschrift Schaltflächen zum **Ein- und Ausklappen**.
 - **Hinweis**: Unterstrichene Setext-Überschriften (`===`, `---`) werden nicht unterstützt, da `---` als horizontale Trennlinie interpretiert wird. Verwenden Sie daher immer die ATX-Syntax (`#`).
 
----
+</div>
+</section>
 
+<section class="ms-doc-section" markdown="1">
 ## 2. Absätze & Zeilenumbrüche — Vollständig unterstützt
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/manual_02_editing.jpg' | relative_url }}" alt="2. Absätze & Zeilenumbrüche — Vollständig unterstützt" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 - **Neuer Absatz**: Eine **Leerzeile** zwischen zwei Textblöcken erzeugt einen neuen Absatz (`<p>`).
 - **Zeilenumbruch im Absatz**: Eine unmittelbar folgende Zeile ohne Leerzeile wird als Zeilenumbruch (`<br />`) dargestellt.
@@ -39,9 +54,17 @@ Diese Zeile steht im selben Absatz nach einem Zeilenumbruch.
 Nach einer Leerzeile beginnt der zweite Absatz.
 ```
 
----
+</div>
+</section>
 
+<section class="ms-doc-section" markdown="1">
 ## 3. Inline-Textauszeichnung — Vollständig unterstützt
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/strength_02_live_preview.jpg' | relative_url }}" alt="3. Inline-Textauszeichnung — Vollständig unterstützt" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 Fett, Kursiv, Durchgestrichen und Inline-Code lassen sich frei innerhalb von Sätzen kombinieren:
 
@@ -64,9 +87,17 @@ Inline-Code wie `let value = 42` wird in Backticks gesetzt.
 
 > **Tipp**: Gelbe Textmarker-Hervorhebung (`==Text==`) gehört zur erweiterten Markdown2-Syntax. Mehr dazu erfahren Sie in [2.5 Textmarker, MathML-Formeln & Frontmatter]({{ '/de/syntax/extended/05-highlight-math-yaml.html' | relative_url }}).
 
----
+</div>
+</section>
 
+<section class="ms-doc-section" markdown="1">
 ## 4. Backslash-Escaping (`\`) — Vollständig unterstützt
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/thumb_syntax_math_code.jpg' | relative_url }}" alt="4. Backslash-Escaping (\) — Vollständig unterstützt" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 Um ein Markdown-Steuerzeichen **buchstäblich** statt als Formatierung anzuzeigen, stellen Sie einen Backslash (`\`) voran:
 
@@ -84,3 +115,6 @@ Um ein Markdown-Steuerzeichen **buchstäblich** statt als Formatierung anzuzeige
 ---
 
 [← Übersicht Standard-Markdown]({{ '/de/syntax/standard/' | relative_url }}) | [Syntax-Startseite]({{ '/de/syntax/' | relative_url }}) | [Weiter: 1.2 Listen, Checklisten & Zitate →]({{ '/de/syntax/standard/02-lists-quotes.html' | relative_url }})
+
+</div>
+</section>

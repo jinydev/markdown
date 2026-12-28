@@ -770,22 +770,190 @@
     margin-top: 0.25rem;
     margin-bottom: 1.15rem;
   }
-  .bd-content > h2 {
-    font-size: 1.32rem;
-    font-weight: 750;
+  .bd-content > h2,
+  .bd-content section.ms-doc-section > h2,
+  .bd-content section.ms-doc-major > h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
     color: #0f172a;
     margin-top: 2.35rem;
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.45rem;
-    border-bottom: 1px solid #eef2f6;
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
     letter-spacing: -0.015em;
   }
-  .bd-content > h3 {
+  .bd-content > h3,
+  .bd-content article.ms-doc-article > h3,
+  .bd-content section.ms-doc-topic > h3 {
     font-size: 1.08rem;
     font-weight: 700;
-    color: #1e293b;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 0.95rem;
+  }
+  .bd-content > h3 {
     margin-top: 1.65rem;
     margin-bottom: 0.6rem;
+  }
+  /* Semantic editorial hierarchy:
+     - <section class="ms-doc-section"> (##): Title -> Wide Visual Image -> Overview Explanation -> nested <article>s
+     - <article class="ms-doc-article"> (###): Title -> Left Thumbnail + generous 2rem gap + Right Lead & Bullets
+       (Mobile <768px: Title -> Thumbnail -> Lead -> Bullets vertically) */
+  .ms-doc-section {
+    padding: 0.6rem 0 1.4rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+  .ms-doc-section > h2 {
+    margin-top: 1.35rem !important;
+  }
+  .ms-doc-section-media {
+    margin: 0.95rem 0 1rem;
+  }
+  .ms-doc-section-media img {
+    width: 100%;
+    aspect-ratio: 16 / 8.5;
+    max-height: 300px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-section-intro {
+    margin-bottom: 1.35rem;
+  }
+  .ms-doc-section-intro p {
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-section-intro p:first-child {
+    font-weight: 500;
+    color: #1e293b;
+  }
+  .ms-doc-section-intro p:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article,
+  .ms-doc-topic {
+    padding: 1.45rem 0 1.55rem;
+    border-top: 1px solid #eef2f6;
+  }
+  .ms-doc-article:last-child {
+    padding-bottom: 0.45rem;
+  }
+  .ms-doc-article-grid,
+  .ms-doc-topic-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .ms-doc-article-media,
+  .ms-doc-topic-media {
+    width: 215px;
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .ms-doc-article-media img,
+  .ms-doc-topic-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-article-body,
+  .ms-doc-topic-body {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .ms-doc-article-lead,
+  .ms-doc-article-body > p:first-child,
+  .ms-doc-topic-lead {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1.65;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+  }
+  .ms-doc-article-body ul,
+  .ms-doc-article-body ol,
+  .ms-doc-topic-body ul,
+  .ms-doc-topic-body ol {
+    margin-bottom: 0;
+    padding-left: 1.2rem;
+  }
+  .ms-doc-article-body li,
+  .ms-doc-topic-body li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-body li:last-child,
+  .ms-doc-topic-body li:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article-body > p:not(.ms-doc-article-lead) {
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide {
+    margin-top: 0.95rem;
+  }
+  .ms-doc-article-wide ul,
+  .ms-doc-article-wide ol {
+    margin-bottom: 0.5rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-article-wide li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-wide p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide > :last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-section-intro ul,
+  .ms-doc-section-intro ol {
+    margin-bottom: 0.65rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-section-intro li {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-section-intro > :last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 767.98px) {
+    .ms-doc-section-media img {
+      aspect-ratio: 16 / 9.5;
+      max-height: 220px;
+    }
+    .ms-doc-article-grid,
+    .ms-doc-topic-grid {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .ms-doc-article-media,
+    .ms-doc-topic-media {
+      width: 100%;
+    }
   }
   .bd-content > p,
   .bd-content > ul li,
@@ -829,16 +997,96 @@
     margin: 2rem 0;
     opacity: 1;
   }
-  .bd-content pre {
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
+  .bd-content div.highlighter-rouge {
+    margin: 1.15rem 0;
   }
+  .bd-content div.highlight,
+  .bd-content .highlight {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0;
+    border-radius: 0;
+  }
+  .bd-content pre,
+  .bd-content .highlight pre {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    padding: 1.05rem 1.25rem !important;
+    margin: 0 !important;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.68;
+  }
+  .bd-content pre code,
+  .bd-content .highlight pre code {
+    background: transparent !important;
+    color: #f1f5f9 !important;
+    padding: 0 !important;
+    font-size: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  /* High-contrast Dark Studio Rouge Syntax Palette (WCAG AAA on #0f172a) */
+  .bd-content .highlight .p,
+  .bd-content .highlight .pi { color: #38bdf8 !important; font-weight: 600; }
+  .bd-content .highlight .gh,
+  .bd-content .highlight .gu { color: #93c5fd !important; font-weight: 700; }
+  .bd-content .highlight .gs { color: #ffffff !important; font-weight: 700; }
+  .bd-content .highlight .ge,
+  .bd-content .highlight .ges { color: #e2e8f0 !important; font-style: italic; }
+  .bd-content .highlight .gt { color: #a5b4fc !important; }
+  .bd-content .highlight .sb,
+  .bd-content .highlight .s,
+  .bd-content .highlight .s1,
+  .bd-content .highlight .s2,
+  .bd-content .highlight .sc,
+  .bd-content .highlight .sh,
+  .bd-content .highlight .si,
+  .bd-content .highlight .sr,
+  .bd-content .highlight .ss,
+  .bd-content .highlight .sx { color: #86efac !important; }
+  .bd-content .highlight .nv,
+  .bd-content .highlight .na,
+  .bd-content .highlight .nl { color: #fcd34d !important; }
+  .bd-content .highlight .se { color: #f9a8d4 !important; font-weight: 600; }
+  .bd-content .highlight .nt,
+  .bd-content .highlight .k,
+  .bd-content .highlight .kc,
+  .bd-content .highlight .kd,
+  .bd-content .highlight .kn,
+  .bd-content .highlight .kp,
+  .bd-content .highlight .kr,
+  .bd-content .highlight .kt,
+  .bd-content .highlight .o { color: #c4b5fd !important; }
+  .bd-content .highlight .m,
+  .bd-content .highlight .mi,
+  .bd-content .highlight .mf,
+  .bd-content .highlight .mh,
+  .bd-content .highlight .mo,
+  .bd-content .highlight .nb,
+  .bd-content .highlight .nc,
+  .bd-content .highlight .nf,
+  .bd-content .highlight .nn,
+  .bd-content .highlight .no { color: #7dd3fc !important; }
+  .bd-content .highlight .c,
+  .bd-content .highlight .c1,
+  .bd-content .highlight .cm,
+  .bd-content .highlight .cp,
+  .bd-content .highlight .cs,
+  .bd-content .highlight .go,
+  .bd-content .highlight .gp { color: #94a3b8 !important; }
+  .bd-content .highlight .gd,
+  .bd-content .highlight .err,
+  .bd-content .highlight .gr { color: #fca5a5 !important; }
+  .bd-content .highlight .gi { color: #86efac !important; }
   .bd-content code:not(pre code) {
     background: #f1f5f9;
-    color: #1e293b;
-    padding: 0.12rem 0.38rem;
+    color: #0f172a;
+    padding: 0.14rem 0.42rem;
     border-radius: 5px;
     font-size: 0.86em;
+    border: 1px solid #e2e8f0;
   }
 </style>
 
@@ -1535,131 +1783,319 @@
   
 </figure>
 
-<h2 id="1-one-click-169-slide-launch-p">1. One-Click 16:9 Slide Launch (<code class="language-plaintext highlighter-rouge">⌥⌘P</code>)</h2>
+<section class="ms-doc-section">
+  <h2 id="one-click-169-slide-launch-p">1. One-Click 16:9 Slide Launch (<code class="language-plaintext highlighter-rouge">⌥⌘P</code>)</h2>
 
-<h3 id="starts-at-your-active-paragraph--3-slide-splitting-modes">Starts at Your Active Paragraph &amp; 3 Slide-Splitting Modes</h3>
-<ul>
-  <li>Launch from the top toolbar <strong>Present</strong> button, <strong>View → Slide Presentation Mode (<code class="language-plaintext highlighter-rouge">⌥⌘P</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Alt+P</code>)</strong>, or Command Palette (<code class="language-plaintext highlighter-rouge">⇧⌘K</code>)—MarkSketch immediately opens on <strong>the slide containing the paragraph currently centered in your editor</strong>.</li>
-  <li>Choose how slides divide from the top split selector:
-    <ul>
-      <li><strong>Auto (Default)</strong>: Splits on <code class="language-plaintext highlighter-rouge">---</code> dividers if present; otherwise splits automatically on <code class="language-plaintext highlighter-rouge">#</code> / <code class="language-plaintext highlighter-rouge">##</code> headings.</li>
-      <li><strong><code class="language-plaintext highlighter-rouge">---</code> Horizontal Rules</strong>: Starts a new slide at every explicit <code class="language-plaintext highlighter-rouge">---</code> divider.</li>
-      <li><strong><code class="language-plaintext highlighter-rouge"># · ##</code> Headings</strong>: Splits lecture decks cleanly by major chapter and section headings.</li>
-    </ul>
-  </li>
-</ul>
-
-<h3 id="dedicated-arrow-controls--natural-trackpad--stylus-gestures">Dedicated Arrow Controls &amp; Natural Trackpad / Stylus Gestures</h3>
-<ul>
-  <li><strong>Slide Navigation</strong>: <code class="language-plaintext highlighter-rouge">←</code> / <code class="language-plaintext highlighter-rouge">→</code>, <code class="language-plaintext highlighter-rouge">Space</code> / <code class="language-plaintext highlighter-rouge">⇧Space</code>, <code class="language-plaintext highlighter-rouge">PageDown</code> / <code class="language-plaintext highlighter-rouge">PageUp</code>, <code class="language-plaintext highlighter-rouge">Home</code> / <code class="language-plaintext highlighter-rouge">End</code> <em>(left/right swipe on iPad &amp; iPhone)</em>.</li>
-  <li><strong>Scrolling Tall Slides</strong>: <code class="language-plaintext highlighter-rouge">↑</code> / <code class="language-plaintext highlighter-rouge">↓</code> scrolls inside a long slide (<code class="language-plaintext highlighter-rouge">⇧↑</code> / <code class="language-plaintext highlighter-rouge">⇧↓</code> 3x speed, <code class="language-plaintext highlighter-rouge">⌥↑</code> / <code class="language-plaintext highlighter-rouge">⌥↓</code> jump to top/bottom); two-finger trackpad scroll, pinch zoom, and smart zoom stay active across every tool.</li>
-  <li><strong>iPad Apple Pencil &amp; Galaxy Tab S-Pen Dedicated Ink (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</strong>: Toggle <strong>Pencil Only / Finger + Pencil</strong> in the iPad presentation HUD (<code class="language-plaintext highlighter-rouge">⋯</code> menu) or <strong>S-Pen Only / Finger + Pen</strong> on Galaxy Tab to split stylus and finger roles cleanly. In stylus-only mode, Apple Pencil / S-Pen sketches directly even while the pointer tool is active (with smart palm rejection, S-Pen side-button instant eraser, and hover cursor), while fingers scroll slides, swipe pages, zoom, and play embedded YouTube videos.</li>
-  <li><strong>Scroll Lock (<code class="language-plaintext highlighter-rouge">S</code>)</strong>: Press <code class="language-plaintext highlighter-rouge">S</code> to freeze slide scrolling while drawing detailed notes with the pen or highlighter.</li>
-</ul>
-
-<hr />
-
-<h2 id="2-ime-safe-physical-hotkeys--live-stage-annotation-tools">2. IME-Safe Physical Hotkeys &amp; Live Stage Annotation Tools</h2>
-
-<p>Every stage shortcut responds by physical key position—even when your keyboard is switched to Korean, Japanese, or Chinese IME—and hovering over any bottom HUD tool shows instant zero-delay shortcut tooltips.</p>
-
-<h3 id="stage-tool-switching">Stage Tool Switching</h3>
-<ul>
-  <li><strong><code class="language-plaintext highlighter-rouge">V</code></strong>: Standard Pointer (text selection, YouTube playback, scrolling)</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">L</code></strong>: Laser Pointer (vivid red fading trail)</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">P</code></strong>: Freehand Pen (per-slide vector ink)</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">H</code></strong>: Translucent Highlighter</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">A</code></strong>: Arrow (callout pointer)</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">E</code></strong>: Stroke-level Eraser</li>
-</ul>
-
-<h3 id="colors-stroke-width-undo--clearing">Colors, Stroke Width, Undo &amp; Clearing</h3>
-<ul>
-  <li><strong>Instant Color Pick (<code class="language-plaintext highlighter-rouge">1</code> – <code class="language-plaintext highlighter-rouge">6</code>) / Cycle (<code class="language-plaintext highlighter-rouge">X</code> · <code class="language-plaintext highlighter-rouge">⇧X</code>)</strong>: Pressing a number key or <code class="language-plaintext highlighter-rouge">X</code> switches ink color and—if you were on Pointer or Eraser—automatically activates the Pen so you can draw immediately.</li>
-  <li><strong>Stroke Width (<code class="language-plaintext highlighter-rouge">[</code> / <code class="language-plaintext highlighter-rouge">]</code>)</strong>: Adjust live from <code class="language-plaintext highlighter-rouge">2pt</code> to <code class="language-plaintext highlighter-rouge">12pt</code>.</li>
-  <li><strong>Undo &amp; Clear</strong>: <code class="language-plaintext highlighter-rouge">⌫</code> / <code class="language-plaintext highlighter-rouge">Z</code> / <code class="language-plaintext highlighter-rouge">⌘Z</code> undo, <code class="language-plaintext highlighter-rouge">⇧Z</code> / <code class="language-plaintext highlighter-rouge">⇧⌘Z</code> redo, <code class="language-plaintext highlighter-rouge">C</code> / <code class="language-plaintext highlighter-rouge">⇧⌫</code> clear current slide ink, <code class="language-plaintext highlighter-rouge">⇧C</code> / <code class="language-plaintext highlighter-rouge">⌘⌫</code> clear ink across all slides.</li>
-</ul>
-
-<h3 id="presenter-utilities--smart-cascading-esc">Presenter Utilities &amp; Smart Cascading <code class="language-plaintext highlighter-rouge">ESC</code></h3>
-<ul>
-  <li><strong><code class="language-plaintext highlighter-rouge">G</code></strong>: Full Slide Overview Grid (jump to any slide in one click).</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">N</code> &amp; <code class="language-plaintext highlighter-rouge">T</code></strong>: Speaker Notes panel (<code class="language-plaintext highlighter-rouge">&lt;!-- notes: ... --&gt;</code> comments) and live elapsed Timer.</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">B</code></strong>: Screen Blackout to refocus audience attention.</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">K</code> (Stage Chalkboard Mode · <code class="language-plaintext highlighter-rouge">v1.0.4</code>)</strong>: Open a multi-page <strong>Chalkboard / Whiteboard / Grid</strong> board (<code class="language-plaintext highlighter-rouge">◀ 1/N ▶</code>, <code class="language-plaintext highlighter-rouge">+ Page</code>, <code class="language-plaintext highlighter-rouge">←</code>/<code class="language-plaintext highlighter-rouge">→</code>, or swipe) right inside the 16:9 stage whenever you need extra room for derivations. Because the chalkboard renders inside the 16:9 stage, <strong>MP4 video recording (<code class="language-plaintext highlighter-rouge">R</code>) and 2x PNG capture (<code class="language-plaintext highlighter-rouge">⌘S</code>) record your entire chalkboard walkthrough seamlessly</strong>; press <code class="language-plaintext highlighter-rouge">K</code> or <code class="language-plaintext highlighter-rouge">ESC</code> to return cleanly to your slide and its existing ink.</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">F</code></strong>: Toggle Full Screen.</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">?</code></strong>: Open the Presenter Shortcut Cheat Sheet overlay.</li>
-  <li><strong>Smart Cascading <code class="language-plaintext highlighter-rouge">ESC</code></strong>: Closes open overlays (notes, grid, cheat sheet) first, returns active drawing tools to Pointer next, and exits Presentation Mode only once all overlays are cleared.</li>
-</ul>
-
-<hr />
-
-<h2 id="3-2x-png-capture-169-slide-pdf--offline-powerpoint-pptx">3. 2x PNG Capture, 16:9 Slide PDF &amp; Offline PowerPoint (<code class="language-plaintext highlighter-rouge">.pptx</code>)</h2>
-
-<figure class="my-4">
-  <img src="/assets/img/annotation/promo_annotation_pdf_pptx.jpg" alt="Click PPTX right inside the 16:9 presentation HUD to generate an editable offline PowerPoint (.pptx) deck with tables, charts, and speaker notes preserved." loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
-  
-  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
-    Click PPTX right inside the 16:9 presentation HUD to generate an editable offline PowerPoint (.pptx) deck with tables, charts, and speaker notes preserved.
-  </figcaption>
-  
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/feat_showcase_slides_studio.jpg" alt="1. One-Click 16:9 Slide Launch (⌥⌘P)" loading="lazy" />
 </figure>
 
-<h3 id="high-resolution-slide-capture-s">High-Resolution Slide Capture (<code class="language-plaintext highlighter-rouge">⌘S</code>)</h3>
-<ul>
-  <li>Press <code class="language-plaintext highlighter-rouge">⌘S</code> during a presentation to save the current slide—including your live vector ink—as a crisp <strong>2x PNG image</strong>.</li>
-</ul>
+  <article class="ms-doc-article">
+    <h3 id="starts-at-your-active-paragraph--3-slide-splitting-modes">Starts at Your Active Paragraph &amp; 3 Slide-Splitting Modes</h3>
 
-<h3 id="one-click-powerpoint-169-slides-export-pptx-button--v111">One-Click PowerPoint 16:9 Slides Export (<code class="language-plaintext highlighter-rouge">PPTX</code> Button · <code class="language-plaintext highlighter-rouge">v1.1.1</code>)</h3>
-<ul>
-  <li>Click the <strong><code class="language-plaintext highlighter-rouge">PPTX</code></strong> button in the presentation HUD (or choose <strong>File → Export → PowerPoint 16:9 Slides (<code class="language-plaintext highlighter-rouge">.pptx</code>)</strong> / Command Palette) to generate a 100% offline OpenXML <code class="language-plaintext highlighter-rouge">.pptx</code> file with zero external tools.</li>
-  <li>Preserves tables, 8-color <code class="language-plaintext highlighter-rouge">&gt;</code> blockquotes, offline charts, <code class="language-plaintext highlighter-rouge">:::collapse</code> sections, embedded local images, and speaker notes (<code class="language-plaintext highlighter-rouge">&lt;!-- notes: ... --&gt;</code>) as native editable slides in PowerPoint, Keynote, and Google Slides.</li>
-</ul>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/feat_showcase_slides_studio.jpg" alt="Starts at Your Active Paragraph &amp; 3 Slide-Splitting Modes" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<h3 id="169-multi-page-slide-pdf-export-pro-and-above--30-day-trial">16:9 Multi-Page Slide PDF Export (Pro and Above · 30-Day Trial)</h3>
-<ul>
-  <li>Export directly from the presentation HUD or <strong>File → Export → 16:9 Slide PDF</strong> to produce a widescreen multi-page presentation handout PDF.</li>
-</ul>
+        <ul>
+          <li>Launch from the top toolbar <strong>Present</strong> button, <strong>View → Slide Presentation Mode (<code class="language-plaintext highlighter-rouge">⌥⌘P</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Alt+P</code>)</strong>, or Command Palette (<code class="language-plaintext highlighter-rouge">⇧⌘K</code>)—MarkSketch immediately opens on <strong>the slide containing the paragraph currently centered in your editor</strong>.</li>
+        </ul>
 
-<hr />
+      </div>
+</div>
 
-<h2 id="4-per-slide-mp4-lecture-recording-partial-re-record--auto-merge-studio-r--m--premium">4. Per-Slide MP4 Lecture Recording, Partial Re-Record &amp; Auto-Merge Studio (<code class="language-plaintext highlighter-rouge">R</code> / <code class="language-plaintext highlighter-rouge">M</code> · Premium)</h2>
+    <div class="ms-doc-article-wide">
 
-<figure class="my-4">
-  <img src="/assets/img/annotation/promo_rerecord_merge_workflow.jpg" alt="Record individual MP4 clips per slide (R), re-record only the single slide where you misspoke, and auto-merge everything into one 1080p Full-HD lecture video (M)." loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
-  
-  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
-    Record individual MP4 clips per slide (R), re-record only the single slide where you misspoke, and auto-merge everything into one 1080p Full-HD lecture video (M).
-  </figcaption>
-  
+      <ul>
+        <li>Choose how slides divide from the top split selector:
+          <ul>
+            <li><strong>Auto (Default)</strong>: Splits on <code class="language-plaintext highlighter-rouge">---</code> dividers if present; otherwise splits automatically on <code class="language-plaintext highlighter-rouge">#</code> / <code class="language-plaintext highlighter-rouge">##</code> headings.</li>
+            <li><strong><code class="language-plaintext highlighter-rouge">---</code> Horizontal Rules</strong>: Starts a new slide at every explicit <code class="language-plaintext highlighter-rouge">---</code> divider.</li>
+            <li><strong><code class="language-plaintext highlighter-rouge"># · ##</code> Headings</strong>: Splits lecture decks cleanly by major chapter and section headings.</li>
+          </ul>
+        </li>
+      </ul>
+
+    </div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="dedicated-arrow-controls--natural-trackpad--stylus-gestures">Dedicated Arrow Controls &amp; Natural Trackpad / Stylus Gestures</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_kbd_scroll.jpg" alt="Dedicated Arrow Controls &amp; Natural Trackpad / Stylus Gestures" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>Slide Navigation</strong>: <code class="language-plaintext highlighter-rouge">←</code> / <code class="language-plaintext highlighter-rouge">→</code>, <code class="language-plaintext highlighter-rouge">Space</code> / <code class="language-plaintext highlighter-rouge">⇧Space</code>, <code class="language-plaintext highlighter-rouge">PageDown</code> / <code class="language-plaintext highlighter-rouge">PageUp</code>, <code class="language-plaintext highlighter-rouge">Home</code> / <code class="language-plaintext highlighter-rouge">End</code> <em>(left/right swipe on iPad &amp; iPhone)</em>.</li>
+          <li><strong>Scrolling Tall Slides</strong>: <code class="language-plaintext highlighter-rouge">↑</code> / <code class="language-plaintext highlighter-rouge">↓</code> scrolls inside a long slide (<code class="language-plaintext highlighter-rouge">⇧↑</code> / <code class="language-plaintext highlighter-rouge">⇧↓</code> 3x speed, <code class="language-plaintext highlighter-rouge">⌥↑</code> / <code class="language-plaintext highlighter-rouge">⌥↓</code> jump to top/bottom); two-finger trackpad scroll, pinch zoom, and smart zoom stay active across every tool.</li>
+        </ul>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ul>
+        <li><strong>iPad Apple Pencil &amp; Galaxy Tab S-Pen Dedicated Ink (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</strong>: Toggle <strong>Pencil Only / Finger + Pencil</strong> in the iPad presentation HUD (<code class="language-plaintext highlighter-rouge">⋯</code> menu) or <strong>S-Pen Only / Finger + Pen</strong> on Galaxy Tab to split stylus and finger roles cleanly. In stylus-only mode, Apple Pencil / S-Pen sketches directly even while the pointer tool is active (with smart palm rejection, S-Pen side-button instant eraser, and hover cursor), while fingers scroll slides, swipe pages, zoom, and play embedded YouTube videos.</li>
+        <li><strong>Scroll Lock (<code class="language-plaintext highlighter-rouge">S</code>)</strong>: Press <code class="language-plaintext highlighter-rouge">S</code> to freeze slide scrolling while drawing detailed notes with the pen or highlighter.</li>
+      </ul>
+
+    </div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="ime-safe-physical-hotkeys--live-stage-annotation-tools">2. IME-Safe Physical Hotkeys &amp; Live Stage Annotation Tools</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/thumb_ink_8tools.jpg" alt="2. IME-Safe Physical Hotkeys &amp; Live Stage Annotation Tools" loading="lazy" />
 </figure>
 
-<p>Never restart a 30-minute recording because of one stumble on slide 14. MarkSketch records <strong>independently per slide</strong>, lets you re-record any single slide in seconds, and <strong>auto-merges every clip into one polished MP4 video</strong>.</p>
+  <div class="ms-doc-section-intro">
 
-<h3 id="clean-169-native-capture">Clean 16:9 Native Capture</h3>
-<ul>
-  <li>Press <strong><code class="language-plaintext highlighter-rouge">R</code></strong> (or click the HUD Record button) to start recording immediately.</li>
-  <li><strong>Captures strictly the pure 16:9 stage with HUD controls and toast banners excluded</strong>, recording live ink, laser trails, slide scrolling, pinch zoom, and voice narration directly to H.264 / AAC <code class="language-plaintext highlighter-rouge">.mp4</code>.</li>
-  <li><strong>Auto-Save on Slide Advance</strong>: Advancing to the next slide automatically finalizes and saves the current slide’s clip.</li>
-</ul>
+    <p>Every stage shortcut responds by physical key position—even when your keyboard is switched to Korean, Japanese, or Chinese IME—and hovering over any bottom HUD tool shows instant zero-delay shortcut tooltips.</p>
 
-<h3 id="audio-resolution--microphone-controls">Audio, Resolution &amp; Microphone Controls</h3>
-<ul>
-  <li><strong>3 Audio Modes</strong>: Microphone only / Microphone + Slide Audio (e.g., embedded YouTube audio) / Silent capture.</li>
-  <li><strong>Microphone Picker</strong>: Switch among built-in mic, USB condenser mics, or AirPods straight inside the Studio.</li>
-  <li><strong>Resolution</strong>: <code class="language-plaintext highlighter-rouge">1080p Full HD</code> or <code class="language-plaintext highlighter-rouge">720p HD</code>.</li>
-</ul>
+  </div>
 
-<h3 id="recording-studio-m--review-re-record--single-mp4-auto-merge">Recording Studio (<code class="language-plaintext highlighter-rouge">M</code>) — Review, Re-Record &amp; Single-MP4 Auto-Merge</h3>
-<ul>
-  <li>Press <strong><code class="language-plaintext highlighter-rouge">M</code></strong> to open the Recording Studio and view every slide’s recording status and duration at a glance.</li>
-  <li><strong>Inline Playback &amp; Selective Re-Record</strong>: Preview any slide clip right inside the studio, re-record just the slides you want to polish, or export/delete individual clips.</li>
-  <li><strong>Auto-Merge to Single MP4</strong>: Stitches all recorded slide clips with frame-accurate audio/video sync into one finished lecture video.</li>
-</ul>
+  <article class="ms-doc-article">
+    <h3 id="stage-tool-switching">Stage Tool Switching</h3>
 
-<h3 id="automatic-videos-folder--cross-session-persistence">Automatic <code class="language-plaintext highlighter-rouge">videos/</code> Folder &amp; Cross-Session Persistence</h3>
-<p>All per-slide clips and merged videos organize automatically inside a <code class="language-plaintext highlighter-rouge">videos/</code> subfolder next to your <code class="language-plaintext highlighter-rouge">.md</code> file—and reopen cleanly across sessions so you can record half a course today and finish tomorrow:</p>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_ink_8tools.jpg" alt="Stage Tool Switching" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>My_Lecture_Folder/
+        <ul>
+          <li><strong><code class="language-plaintext highlighter-rouge">V</code></strong>: Standard Pointer (text selection, YouTube playback, scrolling)</li>
+          <li><strong><code class="language-plaintext highlighter-rouge">L</code></strong>: Laser Pointer (vivid red fading trail)</li>
+          <li><strong><code class="language-plaintext highlighter-rouge">P</code></strong>: Freehand Pen (per-slide vector ink)</li>
+        </ul>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ul>
+        <li><strong><code class="language-plaintext highlighter-rouge">H</code></strong>: Translucent Highlighter</li>
+        <li><strong><code class="language-plaintext highlighter-rouge">A</code></strong>: Arrow (callout pointer)</li>
+        <li><strong><code class="language-plaintext highlighter-rouge">E</code></strong>: Stroke-level Eraser</li>
+      </ul>
+
+    </div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="colors-stroke-width-undo--clearing">Colors, Stroke Width, Undo &amp; Clearing</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/annotation/promo_8tools_palm_rejection.jpg" alt="Colors, Stroke Width, Undo &amp; Clearing" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>Instant Color Pick (<code class="language-plaintext highlighter-rouge">1</code> – <code class="language-plaintext highlighter-rouge">6</code>) / Cycle (<code class="language-plaintext highlighter-rouge">X</code> · <code class="language-plaintext highlighter-rouge">⇧X</code>)</strong>: Pressing a number key or <code class="language-plaintext highlighter-rouge">X</code> switches ink color and—if you were on Pointer or Eraser—automatically activates the Pen so you can draw immediately.</li>
+          <li><strong>Stroke Width (<code class="language-plaintext highlighter-rouge">[</code> / <code class="language-plaintext highlighter-rouge">]</code>)</strong>: Adjust live from <code class="language-plaintext highlighter-rouge">2pt</code> to <code class="language-plaintext highlighter-rouge">12pt</code>.</li>
+          <li><strong>Undo &amp; Clear</strong>: <code class="language-plaintext highlighter-rouge">⌫</code> / <code class="language-plaintext highlighter-rouge">Z</code> / <code class="language-plaintext highlighter-rouge">⌘Z</code> undo, <code class="language-plaintext highlighter-rouge">⇧Z</code> / <code class="language-plaintext highlighter-rouge">⇧⌘Z</code> redo, <code class="language-plaintext highlighter-rouge">C</code> / <code class="language-plaintext highlighter-rouge">⇧⌫</code> clear current slide ink, <code class="language-plaintext highlighter-rouge">⇧C</code> / <code class="language-plaintext highlighter-rouge">⌘⌫</code> clear ink across all slides.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="presenter-utilities--smart-cascading-esc">Presenter Utilities &amp; Smart Cascading <code class="language-plaintext highlighter-rouge">ESC</code></h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/manual_shortcuts_hero.jpg" alt="Presenter Utilities &amp; Smart Cascading ESC" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong><code class="language-plaintext highlighter-rouge">G</code></strong>: Full Slide Overview Grid (jump to any slide in one click).</li>
+          <li><strong><code class="language-plaintext highlighter-rouge">N</code> &amp; <code class="language-plaintext highlighter-rouge">T</code></strong>: Speaker Notes panel (<code class="language-plaintext highlighter-rouge">&lt;!-- notes: ... --&gt;</code> comments) and live elapsed Timer.</li>
+          <li><strong><code class="language-plaintext highlighter-rouge">B</code></strong>: Screen Blackout to refocus audience attention.</li>
+        </ul>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ul>
+        <li><strong><code class="language-plaintext highlighter-rouge">K</code> (Stage Chalkboard Mode · <code class="language-plaintext highlighter-rouge">v1.0.4</code>)</strong>: Open a multi-page <strong>Chalkboard / Whiteboard / Grid</strong> board (<code class="language-plaintext highlighter-rouge">◀ 1/N ▶</code>, <code class="language-plaintext highlighter-rouge">+ Page</code>, <code class="language-plaintext highlighter-rouge">←</code>/<code class="language-plaintext highlighter-rouge">→</code>, or swipe) right inside the 16:9 stage whenever you need extra room for derivations. Because the chalkboard renders inside the 16:9 stage, <strong>MP4 video recording (<code class="language-plaintext highlighter-rouge">R</code>) and 2x PNG capture (<code class="language-plaintext highlighter-rouge">⌘S</code>) record your entire chalkboard walkthrough seamlessly</strong>; press <code class="language-plaintext highlighter-rouge">K</code> or <code class="language-plaintext highlighter-rouge">ESC</code> to return cleanly to your slide and its existing ink.</li>
+        <li><strong><code class="language-plaintext highlighter-rouge">F</code></strong>: Toggle Full Screen.</li>
+        <li><strong><code class="language-plaintext highlighter-rouge">?</code></strong>: Open the Presenter Shortcut Cheat Sheet overlay.</li>
+        <li><strong>Smart Cascading <code class="language-plaintext highlighter-rouge">ESC</code></strong>: Closes open overlays (notes, grid, cheat sheet) first, returns active drawing tools to Pointer next, and exits Presentation Mode only once all overlays are cleared.</li>
+      </ul>
+
+    </div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="x-png-capture-169-slide-pdf--offline-powerpoint-pptx">3. 2x PNG Capture, 16:9 Slide PDF &amp; Offline PowerPoint (<code class="language-plaintext highlighter-rouge">.pptx</code>)</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/annotation/promo_annotation_pdf_pptx.jpg" alt="3. 2x PNG Capture, 16:9 Slide PDF &amp; Offline PowerPoint (.pptx)" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>Click PPTX right inside the 16:9 presentation HUD to generate an editable offline PowerPoint (.pptx) deck with tables, charts, and speaker notes preserved.</p>
+
+  </div>
+
+  <article class="ms-doc-article">
+    <h3 id="high-resolution-slide-capture-s">High-Resolution Slide Capture (<code class="language-plaintext highlighter-rouge">⌘S</code>)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/strength_03_ink_slides.jpg" alt="High-Resolution Slide Capture (⌘S)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>Press <code class="language-plaintext highlighter-rouge">⌘S</code> during a presentation to save the current slide—including your live vector ink—as a crisp <strong>2x PNG image</strong>.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="one-click-powerpoint-169-slides-export-pptx-button--v111">One-Click PowerPoint 16:9 Slides Export (<code class="language-plaintext highlighter-rouge">PPTX</code> Button · <code class="language-plaintext highlighter-rouge">v1.1.1</code>)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/annotation/promo_annotation_pdf_pptx.jpg" alt="One-Click PowerPoint 16:9 Slides Export (PPTX Button · v1.1.1)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>Click the <strong><code class="language-plaintext highlighter-rouge">PPTX</code></strong> button in the presentation HUD (or choose <strong>File → Export → PowerPoint 16:9 Slides (<code class="language-plaintext highlighter-rouge">.pptx</code>)</strong> / Command Palette) to generate a 100% offline OpenXML <code class="language-plaintext highlighter-rouge">.pptx</code> file with zero external tools.</li>
+          <li>Preserves tables, 8-color <code class="language-plaintext highlighter-rouge">&gt;</code> blockquotes, offline charts, <code class="language-plaintext highlighter-rouge">:::collapse</code> sections, embedded local images, and speaker notes (<code class="language-plaintext highlighter-rouge">&lt;!-- notes: ... --&gt;</code>) as native editable slides in PowerPoint, Keynote, and Google Slides.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="multi-page-slide-pdf-export-pro-and-above--30-day-trial">16:9 Multi-Page Slide PDF Export (Pro and Above · 30-Day Trial)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_pptx_docx_export.jpg" alt="16:9 Multi-Page Slide PDF Export (Pro and Above · 30-Day Trial)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>Export directly from the presentation HUD or <strong>File → Export → 16:9 Slide PDF</strong> to produce a widescreen multi-page presentation handout PDF.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="per-slide-mp4-lecture-recording-partial-re-record--auto-merge-studio-r--m--premium">4. Per-Slide MP4 Lecture Recording, Partial Re-Record &amp; Auto-Merge Studio (<code class="language-plaintext highlighter-rouge">R</code> / <code class="language-plaintext highlighter-rouge">M</code> · Premium)</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/annotation/promo_rerecord_merge_workflow.jpg" alt="4. Per-Slide MP4 Lecture Recording, Partial Re-Record &amp; Auto-Merge Studio (R / M · Premium)" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>Record individual MP4 clips per slide (R), re-record only the single slide where you misspoke, and auto-merge everything into one 1080p Full-HD lecture video (M).</p>
+
+    <p>Never restart a 30-minute recording because of one stumble on slide 14. MarkSketch records <strong>independently per slide</strong>, lets you re-record any single slide in seconds, and <strong>auto-merges every clip into one polished MP4 video</strong>.</p>
+
+  </div>
+
+  <article class="ms-doc-article">
+    <h3 id="clean-169-native-capture">Clean 16:9 Native Capture</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/feature_slide_recording.jpg" alt="Clean 16:9 Native Capture" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>Press <strong><code class="language-plaintext highlighter-rouge">R</code></strong> (or click the HUD Record button) to start recording immediately.</li>
+          <li><strong>Captures strictly the pure 16:9 stage with HUD controls and toast banners excluded</strong>, recording live ink, laser trails, slide scrolling, pinch zoom, and voice narration directly to H.264 / AAC <code class="language-plaintext highlighter-rouge">.mp4</code>.</li>
+          <li><strong>Auto-Save on Slide Advance</strong>: Advancing to the next slide automatically finalizes and saves the current slide’s clip.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="audio-resolution--microphone-controls">Audio, Resolution &amp; Microphone Controls</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_voice_dictation.jpg" alt="Audio, Resolution &amp; Microphone Controls" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>3 Audio Modes</strong>: Microphone only / Microphone + Slide Audio (e.g., embedded YouTube audio) / Silent capture.</li>
+          <li><strong>Microphone Picker</strong>: Switch among built-in mic, USB condenser mics, or AirPods straight inside the Studio.</li>
+          <li><strong>Resolution</strong>: <code class="language-plaintext highlighter-rouge">1080p Full HD</code> or <code class="language-plaintext highlighter-rouge">720p HD</code>.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="recording-studio-m--review-re-record--single-mp4-auto-merge">Recording Studio (<code class="language-plaintext highlighter-rouge">M</code>) — Review, Re-Record &amp; Single-MP4 Auto-Merge</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/annotation/promo_rerecord_merge_workflow.jpg" alt="Recording Studio (M) — Review, Re-Record &amp; Single-MP4 Auto-Merge" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>Press <strong><code class="language-plaintext highlighter-rouge">M</code></strong> to open the Recording Studio and view every slide’s recording status and duration at a glance.</li>
+          <li><strong>Inline Playback &amp; Selective Re-Record</strong>: Preview any slide clip right inside the studio, re-record just the slides you want to polish, or export/delete individual clips.</li>
+          <li><strong>Auto-Merge to Single MP4</strong>: Stitches all recorded slide clips with frame-accurate audio/video sync into one finished lecture video.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="automatic-videos-folder--cross-session-persistence">Automatic <code class="language-plaintext highlighter-rouge">videos/</code> Folder &amp; Cross-Session Persistence</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_explorer_drag.jpg" alt="Automatic videos/ Folder &amp; Cross-Session Persistence" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>All per-slide clips and merged videos organize automatically inside a <code class="language-plaintext highlighter-rouge">videos/</code> subfolder next to your <code class="language-plaintext highlighter-rouge">.md</code> file—and reopen cleanly across sessions so you can record half a course today and finish tomorrow:</p>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>My_Lecture_Folder/
 ├── week01-architecture.md
 ├── week01-architecture.mkink
 └── videos/
@@ -1668,23 +2104,25 @@
     │   ├── slide_002.mp4
     │   └── slide_003.mp4
     └── week01-architecture.mp4   ← Single auto-merged final lecture video
-</code></pre></div></div>
+</code></pre></div>      </div>
 
-<blockquote>
-  <p>On first recording, your OS prompts once for <strong>Screen Recording (macOS)</strong> and <strong>Microphone</strong> permissions. After granting access, every future recording starts instantly.</p>
-</blockquote>
+      <blockquote>
+        <p>On first recording, your OS prompts once for <strong>Screen Recording (macOS)</strong> and <strong>Microphone</strong> permissions. After granting access, every future recording starts instantly.</p>
+      </blockquote>
 
-<hr />
+      <table>
+        <tbody>
+          <tr>
+            <td><a href="/start/annotation/03-lecture-pdf.html">← Previous: 6.3 Lectures &amp; Annotated PDF Export</a></td>
+            <td><a href="/start/">Manual Home</a></td>
+            <td><a href="/start/annotation/05-pdf-viewer-ink.html">Next: 6.5 Read-Only PDF Viewer, .pdf.mkink Ink &amp; PDF Presentation →</a></td>
+          </tr>
+        </tbody>
+      </table>
 
-<table>
-  <tbody>
-    <tr>
-      <td><a href="/start/annotation/03-lecture-pdf.html">← Previous: 6.3 Lectures &amp; Annotated PDF Export</a></td>
-      <td><a href="/start/">Manual Home</a></td>
-      <td><a href="/start/annotation/05-pdf-viewer-ink.html">Next: 6.5 Read-Only PDF Viewer, .pdf.mkink Ink &amp; PDF Presentation →</a></td>
-    </tr>
-  </tbody>
-</table>
+    </div>
+  </article>
+</section>
 
     </div>
 
@@ -1785,23 +2223,54 @@
     background: #4ade80;
     display: inline-block;
   }
-  .mq-footer-mail {
+  .mq-footer-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .mq-footer-mail-inline {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 5px;
+    color: #475569;
     font-weight: 600;
-    color: #334155;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 999px;
-    padding: 4px 12px;
     text-decoration: none;
-    transition: border-color 0.14s ease, color 0.14s ease;
+    transition: color 0.14s ease;
   }
-  .mq-footer-mail:hover {
-    border-color: #2563eb;
+  .mq-footer-mail-inline:hover {
     color: #2563eb;
+  }
+  .mq-footer-langs {
+    border-top: 1px solid #eef2f6;
+    padding: 0.85rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.79rem;
+  }
+  .mq-footer-lang-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.79rem;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.14s ease, background 0.14s ease;
+  }
+  .mq-footer-lang-link:hover {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.06);
+  }
+  .mq-footer-lang-link.is-active {
+    color: #0f172a;
+    font-weight: 700;
+    background: #e2e8f0;
   }
   .mq-footer-bottom {
     border-top: 1px solid #e2e8f0;
@@ -1823,9 +2292,9 @@
 
 <footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 pb-4 align-items-start">
-      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
-      <div class="col-lg-4">
+    <div class="row g-4 pb-4 align-items-start justify-content-between">
+      <!-- 좌측: 브랜드 소개 + 공식 스토어 버튼 + 5대 플랫폼 목록 -->
+      <div class="col-lg-5">
         <div class="d-flex align-items-center gap-2 mb-2">
           <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
@@ -1866,113 +2335,106 @@
           </a>
         </div>
 
-        <a href="mailto:support@jiny.app" class="mq-footer-mail">
-          <i class="bi bi-envelope"></i>
-          <span>support@jiny.app</span>
-        </a>
+        <!-- 5대 플랫폼 목록 (스토어 버튼 하단) -->
+        <div class="mq-footer-platforms">
+          <span>macOS</span><span>·</span><span>Windows</span><span>·</span><span>iPad</span><span>·</span><span>iPhone</span><span>·</span><span>Android</span>
+        </div>
       </div>
 
-      <!-- 2열: 제품 -->
-      <div class="col-6 col-md-4 col-lg-2">
-        <div class="mq-footer-heading">Product</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/feature.html" class="mq-footer-link">Features</a>
-          </li>
-          
-          <li>
-            <a href="/pricing.html" class="mq-footer-link">Pricing & Plans</a>
-          </li>
-          
-          <li>
-            <a href="/download.html" class="mq-footer-link">Download Center</a>
-          </li>
-          
-          <li>
-            <a href="/start/getting-started/01-install.html" class="mq-footer-link">Install & Setup</a>
-          </li>
-          
-          <li>
-            <a href="/changelog.html" class="mq-footer-link">Changelog (v1.1.1)</a>
-          </li>
-          
-        </ul>
-      </div>
+      <!-- 우측: 제품 & 매뉴얼 2열 배치 -->
+      <div class="col-lg-6 ms-lg-auto">
+        <div class="row g-4 justify-content-lg-end">
+          <div class="col-6 col-sm-5 col-lg-5">
+            <div class="mq-footer-heading">Product</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/feature.html" class="mq-footer-link">Features</a>
+              </li>
+              
+              <li>
+                <a href="/pricing.html" class="mq-footer-link">Pricing & Plans</a>
+              </li>
+              
+              <li>
+                <a href="/download.html" class="mq-footer-link">Download Center</a>
+              </li>
+              
+              <li>
+                <a href="/start/getting-started/01-install.html" class="mq-footer-link">Install & Setup</a>
+              </li>
+              
+              <li>
+                <a href="/changelog.html" class="mq-footer-link">Changelog (v1.1.1)</a>
+              </li>
+              
+            </ul>
+          </div>
 
-      <!-- 3열: 매뉴얼 -->
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">Documentation</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/start/"
-               
-               class="mq-footer-link">User Manual</a>
-          </li>
-          
-          <li>
-            <a href="/syntax/"
-               
-               class="mq-footer-link">Standard & Extended Syntax</a>
-          </li>
-          
-          <li>
-            <a href="/syntax/extended/07-charts-collapse.html"
-               
-               class="mq-footer-link">8-Type Charts & Collapse</a>
-          </li>
-          
-          <li>
-            <a href="/start/export/01-export-formats.html"
-               
-               class="mq-footer-link">7 Export Formats (PPTX·DOCX)</a>
-          </li>
-          
-          <li>
-            <a href="/start/workspace/01-workspace-explorer.html"
-               
-               class="mq-footer-link">Workspaces & Explorer</a>
-          </li>
-          
-        </ul>
-      </div>
-
-      <!-- 4열: 특화 기능 · 지원 -->
-      <div class="col-12 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">Tools & Support</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/annotation/" class="mq-footer-link">Ink, Slides & MP4 Studio</a>
-          </li>
-          
-          <li>
-            <a href="/git/" class="mq-footer-link">Built-in Visual Git</a>
-          </li>
-          
-          <li>
-            <a href="/ai/" class="mq-footer-link">BYOK AI Studio</a>
-          </li>
-          
-          <li>
-            <a href="/support.html" class="mq-footer-link">Support & FAQ</a>
-          </li>
-          
-          <li>
-            <a href="/privacy.html" class="mq-footer-link">Terms & Privacy</a>
-          </li>
-          
-        </ul>
+          <div class="col-6 col-sm-6 col-lg-5">
+            <div class="mq-footer-heading">Documentation</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/start/"
+                   
+                   class="mq-footer-link">User Manual</a>
+              </li>
+              
+              <li>
+                <a href="/syntax/"
+                   
+                   class="mq-footer-link">Standard & Extended Syntax</a>
+              </li>
+              
+              <li>
+                <a href="/syntax/extended/07-charts-collapse.html"
+                   
+                   class="mq-footer-link">8-Type Charts & Collapse</a>
+              </li>
+              
+              <li>
+                <a href="/start/export/01-export-formats.html"
+                   
+                   class="mq-footer-link">7 Export Formats (PPTX·DOCX)</a>
+              </li>
+              
+              <li>
+                <a href="/start/workspace/01-workspace-explorer.html"
+                   
+                   class="mq-footer-link">Workspaces & Explorer</a>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <!-- 하단 언어 선택 바 (7개 국어 · 중앙 배치) -->
+    <div class="mq-footer-langs" aria-label="Language selection">
+      <a href="/" class="mq-footer-lang-link is-active" data-lang="en">English</a>
+      <a href="/ko/" class="mq-footer-lang-link " data-lang="ko">한국어</a>
+      <a href="/jp/" class="mq-footer-lang-link " data-lang="jp">日本語</a>
+      <a href="/zh/" class="mq-footer-lang-link " data-lang="zh">中文</a>
+      <a href="/de/" class="mq-footer-lang-link " data-lang="de">Deutsch</a>
+      <a href="/es/" class="mq-footer-lang-link " data-lang="es">Español</a>
+      <a href="/fr/" class="mq-footer-lang-link " data-lang="fr">Français</a>
+    </div>
+
+    <!-- 하단 바: 그레이스케일 로고 + 저작권 + 문의 메일 + 정책 링크 -->
     <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mq-footer-gray-brand text-secondary">
         <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
         <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. All Rights Reserved.</span>
-        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
+        <span class="text-muted">·</span>
+        <a href="mailto:support@jiny.app" class="mq-footer-mail-inline">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>support@jiny.app</span>
+        </a>
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
         <a href="/support.html" class="mq-footer-link" style="font-size: 0.79rem;">Support</a>

@@ -770,22 +770,190 @@
     margin-top: 0.25rem;
     margin-bottom: 1.15rem;
   }
-  .bd-content > h2 {
-    font-size: 1.32rem;
-    font-weight: 750;
+  .bd-content > h2,
+  .bd-content section.ms-doc-section > h2,
+  .bd-content section.ms-doc-major > h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
     color: #0f172a;
     margin-top: 2.35rem;
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.45rem;
-    border-bottom: 1px solid #eef2f6;
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
     letter-spacing: -0.015em;
   }
-  .bd-content > h3 {
+  .bd-content > h3,
+  .bd-content article.ms-doc-article > h3,
+  .bd-content section.ms-doc-topic > h3 {
     font-size: 1.08rem;
     font-weight: 700;
-    color: #1e293b;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 0.95rem;
+  }
+  .bd-content > h3 {
     margin-top: 1.65rem;
     margin-bottom: 0.6rem;
+  }
+  /* Semantic editorial hierarchy:
+     - <section class="ms-doc-section"> (##): Title -> Wide Visual Image -> Overview Explanation -> nested <article>s
+     - <article class="ms-doc-article"> (###): Title -> Left Thumbnail + generous 2rem gap + Right Lead & Bullets
+       (Mobile <768px: Title -> Thumbnail -> Lead -> Bullets vertically) */
+  .ms-doc-section {
+    padding: 0.6rem 0 1.4rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+  .ms-doc-section > h2 {
+    margin-top: 1.35rem !important;
+  }
+  .ms-doc-section-media {
+    margin: 0.95rem 0 1rem;
+  }
+  .ms-doc-section-media img {
+    width: 100%;
+    aspect-ratio: 16 / 8.5;
+    max-height: 300px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-section-intro {
+    margin-bottom: 1.35rem;
+  }
+  .ms-doc-section-intro p {
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-section-intro p:first-child {
+    font-weight: 500;
+    color: #1e293b;
+  }
+  .ms-doc-section-intro p:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article,
+  .ms-doc-topic {
+    padding: 1.45rem 0 1.55rem;
+    border-top: 1px solid #eef2f6;
+  }
+  .ms-doc-article:last-child {
+    padding-bottom: 0.45rem;
+  }
+  .ms-doc-article-grid,
+  .ms-doc-topic-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .ms-doc-article-media,
+  .ms-doc-topic-media {
+    width: 215px;
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .ms-doc-article-media img,
+  .ms-doc-topic-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-article-body,
+  .ms-doc-topic-body {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .ms-doc-article-lead,
+  .ms-doc-article-body > p:first-child,
+  .ms-doc-topic-lead {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1.65;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+  }
+  .ms-doc-article-body ul,
+  .ms-doc-article-body ol,
+  .ms-doc-topic-body ul,
+  .ms-doc-topic-body ol {
+    margin-bottom: 0;
+    padding-left: 1.2rem;
+  }
+  .ms-doc-article-body li,
+  .ms-doc-topic-body li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-body li:last-child,
+  .ms-doc-topic-body li:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article-body > p:not(.ms-doc-article-lead) {
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide {
+    margin-top: 0.95rem;
+  }
+  .ms-doc-article-wide ul,
+  .ms-doc-article-wide ol {
+    margin-bottom: 0.5rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-article-wide li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-wide p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide > :last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-section-intro ul,
+  .ms-doc-section-intro ol {
+    margin-bottom: 0.65rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-section-intro li {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-section-intro > :last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 767.98px) {
+    .ms-doc-section-media img {
+      aspect-ratio: 16 / 9.5;
+      max-height: 220px;
+    }
+    .ms-doc-article-grid,
+    .ms-doc-topic-grid {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .ms-doc-article-media,
+    .ms-doc-topic-media {
+      width: 100%;
+    }
   }
   .bd-content > p,
   .bd-content > ul li,
@@ -829,16 +997,96 @@
     margin: 2rem 0;
     opacity: 1;
   }
-  .bd-content pre {
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
+  .bd-content div.highlighter-rouge {
+    margin: 1.15rem 0;
   }
+  .bd-content div.highlight,
+  .bd-content .highlight {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0;
+    border-radius: 0;
+  }
+  .bd-content pre,
+  .bd-content .highlight pre {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    padding: 1.05rem 1.25rem !important;
+    margin: 0 !important;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.68;
+  }
+  .bd-content pre code,
+  .bd-content .highlight pre code {
+    background: transparent !important;
+    color: #f1f5f9 !important;
+    padding: 0 !important;
+    font-size: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  /* High-contrast Dark Studio Rouge Syntax Palette (WCAG AAA on #0f172a) */
+  .bd-content .highlight .p,
+  .bd-content .highlight .pi { color: #38bdf8 !important; font-weight: 600; }
+  .bd-content .highlight .gh,
+  .bd-content .highlight .gu { color: #93c5fd !important; font-weight: 700; }
+  .bd-content .highlight .gs { color: #ffffff !important; font-weight: 700; }
+  .bd-content .highlight .ge,
+  .bd-content .highlight .ges { color: #e2e8f0 !important; font-style: italic; }
+  .bd-content .highlight .gt { color: #a5b4fc !important; }
+  .bd-content .highlight .sb,
+  .bd-content .highlight .s,
+  .bd-content .highlight .s1,
+  .bd-content .highlight .s2,
+  .bd-content .highlight .sc,
+  .bd-content .highlight .sh,
+  .bd-content .highlight .si,
+  .bd-content .highlight .sr,
+  .bd-content .highlight .ss,
+  .bd-content .highlight .sx { color: #86efac !important; }
+  .bd-content .highlight .nv,
+  .bd-content .highlight .na,
+  .bd-content .highlight .nl { color: #fcd34d !important; }
+  .bd-content .highlight .se { color: #f9a8d4 !important; font-weight: 600; }
+  .bd-content .highlight .nt,
+  .bd-content .highlight .k,
+  .bd-content .highlight .kc,
+  .bd-content .highlight .kd,
+  .bd-content .highlight .kn,
+  .bd-content .highlight .kp,
+  .bd-content .highlight .kr,
+  .bd-content .highlight .kt,
+  .bd-content .highlight .o { color: #c4b5fd !important; }
+  .bd-content .highlight .m,
+  .bd-content .highlight .mi,
+  .bd-content .highlight .mf,
+  .bd-content .highlight .mh,
+  .bd-content .highlight .mo,
+  .bd-content .highlight .nb,
+  .bd-content .highlight .nc,
+  .bd-content .highlight .nf,
+  .bd-content .highlight .nn,
+  .bd-content .highlight .no { color: #7dd3fc !important; }
+  .bd-content .highlight .c,
+  .bd-content .highlight .c1,
+  .bd-content .highlight .cm,
+  .bd-content .highlight .cp,
+  .bd-content .highlight .cs,
+  .bd-content .highlight .go,
+  .bd-content .highlight .gp { color: #94a3b8 !important; }
+  .bd-content .highlight .gd,
+  .bd-content .highlight .err,
+  .bd-content .highlight .gr { color: #fca5a5 !important; }
+  .bd-content .highlight .gi { color: #86efac !important; }
   .bd-content code:not(pre code) {
     background: #f1f5f9;
-    color: #1e293b;
-    padding: 0.12rem 0.38rem;
+    color: #0f172a;
+    padding: 0.14rem 0.42rem;
     border-radius: 5px;
     font-size: 0.86em;
+    border: 1px solid #e2e8f0;
   }
 </style>
 
@@ -1491,86 +1739,200 @@
   
 </figure>
 
-<h2 id="1-architecture-des-espaces-de-travail-locaux-et-cloud-par-plateforme">1. Architecture des espaces de travail locaux et cloud par plateforme</h2>
+<section class="ms-doc-section">
+  <h2 id="architecture-des-espaces-de-travail-locaux-et-cloud-par-plateforme">1. Architecture des espaces de travail locaux et cloud par plateforme</h2>
 
-<figure class="my-4">
-  <img src="/assets/img/features/man_cloud_sync.jpg" alt="Connectez directement vos dossiers locaux ainsi qu&#39;iCloud, OneDrive et Google Drive sur macOS, Windows, iPad, iPhone et Android pour synchroniser vos .md et .mkink." loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
-  
-  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
-    Connectez directement vos dossiers locaux ainsi qu'iCloud, OneDrive et Google Drive sur macOS, Windows, iPad, iPhone et Android pour synchroniser vos .md et .mkink.
-  </figcaption>
-  
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/man_cloud_sync.jpg" alt="1. Architecture des espaces de travail locaux et cloud par plateforme" loading="lazy" />
 </figure>
 
-<h3 id="macos">macOS</h3>
-<ul>
-  <li><strong>Dossiers multi-racines illimités</strong> : utilisez <code class="language-plaintext highlighter-rouge">⇧⌘O</code> ou le menu contextuel de l’explorateur pour ajouter autant de dossiers locaux que souhaité (mémorisés de façon permanente via Security-Scoped Bookmarks).</li>
-  <li><strong>Proposition d’ajout automatique à l’espace de travail lors de l’ouverture d’un fichier isolé (<code class="language-plaintext highlighter-rouge">v1.1.0</code>)</strong> : lorsque vous ouvrez directement un fichier <code class="language-plaintext highlighter-rouge">.md</code> ou <code class="language-plaintext highlighter-rouge">.pdf</code> depuis le Finder dans un dossier non encore enregistré, MarkSketch vous propose une seule fois d’ajouter ce dossier à l’espace de travail afin de parcourir facilement les autres fichiers et sous-dossiers <em>(la question n’est jamais répétée pour les dossiers déjà enregistrés)</em>.</li>
-  <li><strong>Synchronisation cloud</strong> : ajoutez simplement vos dossiers locaux synchronisés <strong>iCloud Drive</strong>, OneDrive, Dropbox ou Google Drive comme espaces de travail.</li>
-</ul>
+  <div class="ms-doc-section-intro">
 
-<h3 id="windows">Windows</h3>
-<ul>
-  <li><strong>Dossier de documents par défaut</strong> : <code class="language-plaintext highlighter-rouge">%USERPROFILE%\Documents\MarkSketch</code> est créé automatiquement comme espace de travail initial, et l’Explorateur Windows ouvre directement les fichiers <code class="language-plaintext highlighter-rouge">.md</code>, <code class="language-plaintext highlighter-rouge">.markdown</code>, <code class="language-plaintext highlighter-rouge">.mkd</code> et <code class="language-plaintext highlighter-rouge">.pdf</code>.</li>
-  <li><strong>Proposition d’ajout automatique lors de l’ouverture d’un fichier isolé (<code class="language-plaintext highlighter-rouge">v1.1.0</code>)</strong> : ouvrir un fichier situé hors espace de travail propose une fois d’ajouter son dossier parent pour naviguer librement dans l’arborescence.</li>
-  <li><strong>Détection automatique OneDrive</strong> : si <code class="language-plaintext highlighter-rouge">%OneDrive%\MarkSketch</code> existe, il est détecté et enregistré automatiquement ; vous pouvez également ajouter un nombre illimité de dossiers locaux ou cloud avec <code class="language-plaintext highlighter-rouge">Ctrl+Shift+O</code>.</li>
-</ul>
+    <p>Connectez directement vos dossiers locaux ainsi qu’iCloud, OneDrive et Google Drive sur macOS, Windows, iPad, iPhone et Android pour synchroniser vos .md et .mkink.</p>
 
-<h3 id="ipad--iphone-3-espaces-de-stockage">iPad · iPhone (3 espaces de stockage)</h3>
-<ul>
-  <li><strong>1. Dossier interne de l’application</strong> : prêt immédiatement sans aucune configuration.</li>
-  <li><strong>2. Dossier local externe de l’appareil</strong> : connectez un dossier sur « Sur mon iPad / iPhone » afin que vos fichiers restent conservés même si vous désinstallez l’application.</li>
-  <li><strong>3. iCloud Drive</strong> : synchronisez automatiquement vos documents <code class="language-plaintext highlighter-rouge">.md</code> et vos annotations <code class="language-plaintext highlighter-rouge">.mkink</code> entre Mac, iPad et iPhone.</li>
-</ul>
+  </div>
 
-<h3 id="android-3-espaces-de-stockage--saf">Android (3 espaces de stockage · SAF)</h3>
-<ul>
-  <li><strong>1. Dossier interne (<code class="language-plaintext highlighter-rouge">MarkSketchDocs</code>)</strong> : espace prêt à l’emploi pour rédiger aussitôt.</li>
-  <li><strong>2. Dossier local de l’appareil</strong> : connectez un dossier du stockage interne ou d’une carte SD via le sélecteur officiel Android (SAF) pour conserver vos fichiers indépendamment de l’application.</li>
-  <li><strong>3. Stockage cloud (Google Drive · OneDrive · Dropbox)</strong> : connectez un dossier cloud entier ou ouvrez directement un fichier individuel.</li>
-</ul>
+  <article class="ms-doc-article">
+    <h3 id="macos">macOS</h3>
 
-<blockquote>
-  <p><strong>Garantie de sécurité lors du retrait d’un espace de travail</strong> : supprimer un dossier racine de la liste des espaces de travail dans MarkSketch ne supprime jamais les fichiers réels sur votre disque ou dans le cloud ; cela retire uniquement le lien dans la barre latérale.</p>
-</blockquote>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_01_mac.jpg" alt="macOS" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<hr />
+        <ul>
+          <li><strong>Dossiers multi-racines illimités</strong> : utilisez <code class="language-plaintext highlighter-rouge">⇧⌘O</code> ou le menu contextuel de l’explorateur pour ajouter autant de dossiers locaux que souhaité (mémorisés de façon permanente via Security-Scoped Bookmarks).</li>
+        </ul>
 
-<h2 id="2-gestion-rapide-des-fichiers-balayage-mobile-et-déplacement-sécurisé">2. Gestion rapide des fichiers, balayage mobile et déplacement sécurisé</h2>
+      </div>
+</div>
 
-<figure class="my-4">
-  <img src="/assets/img/features/man_explorer_drag.jpg" alt="Explorateur Pro v1.1.1 : création de sous-dossiers, déplacement par glisser-déposer entre dossiers et espaces de travail (avec .mkink), renommage protégeant .md et insertion de tableaux Excel/CSV." loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
-  
-  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
-    Explorateur Pro v1.1.1 : création de sous-dossiers, déplacement par glisser-déposer entre dossiers et espaces de travail (avec .mkink), renommage protégeant .md et insertion de tableaux Excel/CSV.
-  </figcaption>
-  
+    <div class="ms-doc-article-wide">
+
+      <ul>
+        <li><strong>Proposition d’ajout automatique à l’espace de travail lors de l’ouverture d’un fichier isolé (<code class="language-plaintext highlighter-rouge">v1.1.0</code>)</strong> : lorsque vous ouvrez directement un fichier <code class="language-plaintext highlighter-rouge">.md</code> ou <code class="language-plaintext highlighter-rouge">.pdf</code> depuis le Finder dans un dossier non encore enregistré, MarkSketch vous propose une seule fois d’ajouter ce dossier à l’espace de travail afin de parcourir facilement les autres fichiers et sous-dossiers <em>(la question n’est jamais répétée pour les dossiers déjà enregistrés)</em>.</li>
+        <li><strong>Synchronisation cloud</strong> : ajoutez simplement vos dossiers locaux synchronisés <strong>iCloud Drive</strong>, OneDrive, Dropbox ou Google Drive comme espaces de travail.</li>
+      </ul>
+
+    </div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="windows">Windows</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_02_windows.jpg" alt="Windows" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>Dossier de documents par défaut</strong> : <code class="language-plaintext highlighter-rouge">%USERPROFILE%\Documents\MarkSketch</code> est créé automatiquement comme espace de travail initial, et l’Explorateur Windows ouvre directement les fichiers <code class="language-plaintext highlighter-rouge">.md</code>, <code class="language-plaintext highlighter-rouge">.markdown</code>, <code class="language-plaintext highlighter-rouge">.mkd</code> et <code class="language-plaintext highlighter-rouge">.pdf</code>.</li>
+        </ul>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ul>
+        <li><strong>Proposition d’ajout automatique lors de l’ouverture d’un fichier isolé (<code class="language-plaintext highlighter-rouge">v1.1.0</code>)</strong> : ouvrir un fichier situé hors espace de travail propose une fois d’ajouter son dossier parent pour naviguer librement dans l’arborescence.</li>
+        <li><strong>Détection automatique OneDrive</strong> : si <code class="language-plaintext highlighter-rouge">%OneDrive%\MarkSketch</code> existe, il est détecté et enregistré automatiquement ; vous pouvez également ajouter un nombre illimité de dossiers locaux ou cloud avec <code class="language-plaintext highlighter-rouge">Ctrl+Shift+O</code>.</li>
+      </ul>
+
+    </div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="ipad--iphone-3-espaces-de-stockage">iPad · iPhone (3 espaces de stockage)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_03_ios.jpg" alt="iPad · iPhone (3 espaces de stockage)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>1. Dossier interne de l’application</strong> : prêt immédiatement sans aucune configuration.</li>
+          <li><strong>2. Dossier local externe de l’appareil</strong> : connectez un dossier sur « Sur mon iPad / iPhone » afin que vos fichiers restent conservés même si vous désinstallez l’application.</li>
+          <li><strong>3. iCloud Drive</strong> : synchronisez automatiquement vos documents <code class="language-plaintext highlighter-rouge">.md</code> et vos annotations <code class="language-plaintext highlighter-rouge">.mkink</code> entre Mac, iPad et iPhone.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="android-3-espaces-de-stockage--saf">Android (3 espaces de stockage · SAF)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_04_android.jpg" alt="Android (3 espaces de stockage · SAF)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>1. Dossier interne (<code class="language-plaintext highlighter-rouge">MarkSketchDocs</code>)</strong> : espace prêt à l’emploi pour rédiger aussitôt.</li>
+          <li><strong>2. Dossier local de l’appareil</strong> : connectez un dossier du stockage interne ou d’une carte SD via le sélecteur officiel Android (SAF) pour conserver vos fichiers indépendamment de l’application.</li>
+          <li><strong>3. Stockage cloud (Google Drive · OneDrive · Dropbox)</strong> : connectez un dossier cloud entier ou ouvrez directement un fichier individuel.</li>
+        </ul>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <blockquote>
+        <p><strong>Garantie de sécurité lors du retrait d’un espace de travail</strong> : supprimer un dossier racine de la liste des espaces de travail dans MarkSketch ne supprime jamais les fichiers réels sur votre disque ou dans le cloud ; cela retire uniquement le lien dans la barre latérale.</p>
+      </blockquote>
+
+    </div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="gestion-rapide-des-fichiers-balayage-mobile-et-dplacement-scuris">2. Gestion rapide des fichiers, balayage mobile et déplacement sécurisé</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/man_explorer_drag.jpg" alt="2. Gestion rapide des fichiers, balayage mobile et déplacement sécurisé" loading="lazy" />
 </figure>
 
-<h3 id="1-création-déplacement-renommage-et-suppression-explorateur-pro-v111">1. Création, déplacement, renommage et suppression (<code class="language-plaintext highlighter-rouge">Explorateur Pro v1.1.1</code>)</h3>
-<ul>
-  <li><strong>Nouveau fichier / sous-dossier dans le dossier sélectionné</strong> : faites un clic droit sur une racine ou un sous-dossier, ou utilisez les icônes <strong><code class="language-plaintext highlighter-rouge">Nouveau fichier</code> / <code class="language-plaintext highlighter-rouge">Nouveau dossier</code></strong> en haut de l’explorateur pour créer aussitôt des fichiers ou des sous-dossiers (y compris des chemins imbriqués comme <code class="language-plaintext highlighter-rouge">chapitres/semaine01</code>).</li>
-  <li><strong>Glisser-déposer intra et inter-espaces de travail &amp; menu Déplacer (suivi automatique de <code class="language-plaintext highlighter-rouge">.mkink</code>)</strong> : déplacez fichiers et dossiers par glisser-déposer ou clic droit <strong><code class="language-plaintext highlighter-rouge">Déplacer...</code></strong> dans le même espace de travail ou vers un autre. Les déplacements circulaires (déplacer un dossier parent dans l’un de ses sous-dossiers) sont automatiquement bloqués, et les fichiers d’annotation compagnons <code class="language-plaintext highlighter-rouge">.mkink</code> / <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> ainsi que les onglets ouverts sont mis à jour simultanément.</li>
-  <li><strong>Renommage avec protection automatique de <code class="language-plaintext highlighter-rouge">.md</code> &amp; duplication</strong> : lors du renommage d’un fichier Markdown, l’extension <code class="language-plaintext highlighter-rouge">.md</code> est masquée puis rétablie automatiquement à la validation pour éviter toute suppression accidentelle. La commande <strong><code class="language-plaintext highlighter-rouge">Dupliquer</code></strong> copie également le fichier <code class="language-plaintext highlighter-rouge">.mkink</code> associé.</li>
-  <li><strong>Filtre rapide · 4 modes de tri · fichiers cachés · copie du chemin</strong> : filtrage instantané par nom, 4 tris (Nom A→Z / Z→A · Dernière modification · Type de fichier), affichage des fichiers cachés, tout développer/réduire et copie du chemin absolu ou relatif.</li>
-  <li><strong>Clic droit sur une racine d’espace de travail → Ouvrir le dépôt GitHub (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</strong> : si l’espace de travail est relié à un dépôt distant GitHub (<code class="language-plaintext highlighter-rouge">origin</code>), faites un clic droit sur la racine puis choisissez <strong><code class="language-plaintext highlighter-rouge">GitHub — Ouvrir dans le navigateur par défaut</code></strong> pour ouvrir immédiatement le dépôt dans votre navigateur système (compatible avec vos sessions de connexion aux dépôts privés).</li>
-  <li><strong>Insertion en tableau par clic droit sur Excel (<code class="language-plaintext highlighter-rouge">.xlsx</code>) / CSV (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</strong> : faites un clic droit sur un fichier <code class="language-plaintext highlighter-rouge">.xlsx</code>, <code class="language-plaintext highlighter-rouge">.csv</code> ou <code class="language-plaintext highlighter-rouge">.tsv</code> dans l’explorateur pour l’insérer directement sous forme de tableau Markdown dans le document actif.</li>
-  <li><strong>Afficher dans le gestionnaire de fichiers du système</strong> : sur bureau, faites un clic droit → <strong><code class="language-plaintext highlighter-rouge">Afficher dans le Finder</code> (macOS)</strong> ou <strong><code class="language-plaintext highlighter-rouge">Ouvrir dans l'Explorateur Windows</code> (Windows)</strong>.</li>
-</ul>
+  <div class="ms-doc-section-intro">
 
-<h3 id="2-nouveau-document-instantané-par-balayage-vers-la-gauche-ipad--iphone--android">2. Nouveau document instantané par balayage vers la gauche (iPad · iPhone · Android)</h3>
-<p>Sur mobile et tablette, notez vos idées avant même de réfléchir au nom du fichier :</p>
-<ol>
-  <li>Depuis la liste des fichiers, <strong>balayez vers la gauche</strong> pour ouvrir instantanément un éditeur vierge (passage automatique en <strong>mode scindé</strong> sur tablette Android 14 pouces).</li>
-  <li>Saisissez vos notes ou annotez, puis touchez Retour : la <strong>fenêtre d’enregistrement</strong> s’affiche.</li>
-  <li>Le <strong>premier titre <code class="language-plaintext highlighter-rouge">#</code></strong> du texte est automatiquement proposé comme nom de fichier ; choisissez le dossier de destination (interne, local ou iCloud / Google Drive / OneDrive) et validez en un toucher.</li>
-</ol>
+    <p>Explorateur Pro v1.1.1 : création de sous-dossiers, déplacement par glisser-déposer entre dossiers et espaces de travail (avec .mkink), renommage protégeant .md et insertion de tableaux Excel/CSV.</p>
 
-<hr />
+  </div>
 
-<h2 id="3-recherche-globale-visionneuse-dimages-native--lecteur-pdf-v110">3. Recherche globale, visionneuse d’images native &amp; lecteur PDF (<code class="language-plaintext highlighter-rouge">v1.1.0</code>)</h2>
+  <article class="ms-doc-article">
+    <h3 id="cration-dplacement-renommage-et-suppression-explorateur-pro-v111">1. Création, déplacement, renommage et suppression (<code class="language-plaintext highlighter-rouge">Explorateur Pro v1.1.1</code>)</h3>
 
-<figure class="ms-doc-figure my-4 pb-3" style="border-bottom: 1px solid #eef2f6;">
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_explorer_drag.jpg" alt="1. Création, déplacement, renommage et suppression (Explorateur Pro v1.1.1)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>Nouveau fichier / sous-dossier dans le dossier sélectionné</strong> : faites un clic droit sur une racine ou un sous-dossier, ou utilisez les icônes <strong><code class="language-plaintext highlighter-rouge">Nouveau fichier</code> / <code class="language-plaintext highlighter-rouge">Nouveau dossier</code></strong> en haut de l’explorateur pour créer aussitôt des fichiers ou des sous-dossiers (y compris des chemins imbriqués comme <code class="language-plaintext highlighter-rouge">chapitres/semaine01</code>).</li>
+        </ul>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ul>
+        <li><strong>Glisser-déposer intra et inter-espaces de travail &amp; menu Déplacer (suivi automatique de <code class="language-plaintext highlighter-rouge">.mkink</code>)</strong> : déplacez fichiers et dossiers par glisser-déposer ou clic droit <strong><code class="language-plaintext highlighter-rouge">Déplacer...</code></strong> dans le même espace de travail ou vers un autre. Les déplacements circulaires (déplacer un dossier parent dans l’un de ses sous-dossiers) sont automatiquement bloqués, et les fichiers d’annotation compagnons <code class="language-plaintext highlighter-rouge">.mkink</code> / <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> ainsi que les onglets ouverts sont mis à jour simultanément.</li>
+        <li><strong>Renommage avec protection automatique de <code class="language-plaintext highlighter-rouge">.md</code> &amp; duplication</strong> : lors du renommage d’un fichier Markdown, l’extension <code class="language-plaintext highlighter-rouge">.md</code> est masquée puis rétablie automatiquement à la validation pour éviter toute suppression accidentelle. La commande <strong><code class="language-plaintext highlighter-rouge">Dupliquer</code></strong> copie également le fichier <code class="language-plaintext highlighter-rouge">.mkink</code> associé.</li>
+        <li><strong>Filtre rapide · 4 modes de tri · fichiers cachés · copie du chemin</strong> : filtrage instantané par nom, 4 tris (Nom A→Z / Z→A · Dernière modification · Type de fichier), affichage des fichiers cachés, tout développer/réduire et copie du chemin absolu ou relatif.</li>
+        <li><strong>Clic droit sur une racine d’espace de travail → Ouvrir le dépôt GitHub (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</strong> : si l’espace de travail est relié à un dépôt distant GitHub (<code class="language-plaintext highlighter-rouge">origin</code>), faites un clic droit sur la racine puis choisissez <strong><code class="language-plaintext highlighter-rouge">GitHub — Ouvrir dans le navigateur par défaut</code></strong> pour ouvrir immédiatement le dépôt dans votre navigateur système (compatible avec vos sessions de connexion aux dépôts privés).</li>
+        <li><strong>Insertion en tableau par clic droit sur Excel (<code class="language-plaintext highlighter-rouge">.xlsx</code>) / CSV (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</strong> : faites un clic droit sur un fichier <code class="language-plaintext highlighter-rouge">.xlsx</code>, <code class="language-plaintext highlighter-rouge">.csv</code> ou <code class="language-plaintext highlighter-rouge">.tsv</code> dans l’explorateur pour l’insérer directement sous forme de tableau Markdown dans le document actif.</li>
+        <li><strong>Afficher dans le gestionnaire de fichiers du système</strong> : sur bureau, faites un clic droit → <strong><code class="language-plaintext highlighter-rouge">Afficher dans le Finder</code> (macOS)</strong> ou <strong><code class="language-plaintext highlighter-rouge">Ouvrir dans l'Explorateur Windows</code> (Windows)</strong>.</li>
+      </ul>
+
+    </div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="nouveau-document-instantan-par-balayage-vers-la-gauche-ipad--iphone--android">2. Nouveau document instantané par balayage vers la gauche (iPad · iPhone · Android)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_mobile_swipe.jpg" alt="2. Nouveau document instantané par balayage vers la gauche (iPad · iPhone · Android)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>Sur mobile et tablette, notez vos idées avant même de réfléchir au nom du fichier :</p>
+
+        <ol>
+          <li>Depuis la liste des fichiers, <strong>balayez vers la gauche</strong> pour ouvrir instantanément un éditeur vierge (passage automatique en <strong>mode scindé</strong> sur tablette Android 14 pouces).</li>
+          <li>Saisissez vos notes ou annotez, puis touchez Retour : la <strong>fenêtre d’enregistrement</strong> s’affiche.</li>
+        </ol>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ol start="3">
+        <li>Le <strong>premier titre <code class="language-plaintext highlighter-rouge">#</code></strong> du texte est automatiquement proposé comme nom de fichier ; choisissez le dossier de destination (interne, local ou iCloud / Google Drive / OneDrive) et validez en un toucher.</li>
+      </ol>
+
+    </div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="recherche-globale-visionneuse-dimages-native--lecteur-pdf-v110">3. Recherche globale, visionneuse d’images native &amp; lecteur PDF (<code class="language-plaintext highlighter-rouge">v1.1.0</code>)</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/feat_showcase_pdf_ink.jpg" alt="3. Recherche globale, visionneuse d'images native &amp; lecteur PDF (v1.1.0)" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <figure class="ms-doc-figure my-4 pb-3" style="border-bottom: 1px solid #eef2f6;">
   <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-2">
     <div>
       <div class="text-uppercase fw-bold" style="color: #4f46e5; font-size: 0.7rem; letter-spacing: 0.06em;">CAPTURE RÉELLE · RECHERCHE GLOBALE</div>
@@ -1611,32 +1973,73 @@
   
 </figure>
 
-<h3 id="recherche-globale-dans-lespace-de-travail-f">Recherche globale dans l’espace de travail (<code class="language-plaintext highlighter-rouge">⇧⌘F</code>)</h3>
-<ul>
-  <li>Sur macOS, recherchez instantanément dans le contenu de tous les fichiers Markdown de l’ensemble de vos espaces de travail et accédez directement à la ligne correspondante.</li>
-</ul>
+  </div>
 
-<h3 id="visionneuse-dimages-native-10---500-">Visionneuse d’images native (<code class="language-plaintext highlighter-rouge">10 % – 500 %</code>)</h3>
-<ul>
-  <li>Cliquez sur une image (<code class="language-plaintext highlighter-rouge">png</code>, <code class="language-plaintext highlighter-rouge">jpg</code>, <code class="language-plaintext highlighter-rouge">webp</code>, <code class="language-plaintext highlighter-rouge">heic</code>, <code class="language-plaintext highlighter-rouge">svg</code>, etc.) dans l’explorateur macOS pour l’afficher sans fermer votre document en cours, avec curseur de zoom, pincement, fond en damier et bouton <strong><code class="language-plaintext highlighter-rouge">Insérer dans le document</code></strong>.</li>
-</ul>
+  <article class="ms-doc-article">
+    <h3 id="recherche-globale-dans-lespace-de-travail-f">Recherche globale dans l’espace de travail (<code class="language-plaintext highlighter-rouge">⇧⌘F</code>)</h3>
 
-<h3 id="lecteur-pdf-en-lecture-seule--annotation-pdfmkink-toutes-plateformes--v110">Lecteur PDF en lecture seule &amp; annotation <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> (toutes plateformes · <code class="language-plaintext highlighter-rouge">v1.1.0</code>)</h3>
-<ul>
-  <li>Cliquez sur n’importe quel fichier <code class="language-plaintext highlighter-rouge">.pdf</code> de l’arborescence pour l’ouvrir dans la visionneuse lecture seule qui protège le PDF d’origine, annoter sur plusieurs pages via <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> et présenter en 16:9. Consultez <a href="/fr/start/annotation/05-pdf-viewer-ink.html">6.5 Lecteur PDF · <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> · Présentation PDF</a>.</li>
-</ul>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_quickopen_modes.jpg" alt="Recherche globale dans l'espace de travail (⇧⌘F)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<hr />
+        <ul>
+          <li>Sur macOS, recherchez instantanément dans le contenu de tous les fichiers Markdown de l’ensemble de vos espaces de travail et accédez directement à la ligne correspondante.</li>
+        </ul>
 
-<table>
-  <tbody>
-    <tr>
-      <td><a href="/fr/start/getting-started/03-plans-restore.html">← Précédent : 1.3 Essai 30 jours, Plans &amp; Restauration</a></td>
-      <td><a href="/fr/start/index.html">Accueil du manuel</a></td>
-      <td><a href="/fr/start/workspace/02-multitab-quickopen.html">Suivant : 2.2 Multi-onglets · Récents · Ouverture rapide →</a></td>
-    </tr>
-  </tbody>
-</table>
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="visionneuse-dimages-native-10---500-">Visionneuse d’images native (<code class="language-plaintext highlighter-rouge">10 % – 500 %</code>)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_ai_image_svg.jpg" alt="Visionneuse d'images native (10 % – 500 %)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>Cliquez sur une image (<code class="language-plaintext highlighter-rouge">png</code>, <code class="language-plaintext highlighter-rouge">jpg</code>, <code class="language-plaintext highlighter-rouge">webp</code>, <code class="language-plaintext highlighter-rouge">heic</code>, <code class="language-plaintext highlighter-rouge">svg</code>, etc.) dans l’explorateur macOS pour l’afficher sans fermer votre document en cours, avec curseur de zoom, pincement, fond en damier et bouton <strong><code class="language-plaintext highlighter-rouge">Insérer dans le document</code></strong>.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="lecteur-pdf-en-lecture-seule--annotation-pdfmkink-toutes-plateformes--v110">Lecteur PDF en lecture seule &amp; annotation <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> (toutes plateformes · <code class="language-plaintext highlighter-rouge">v1.1.0</code>)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/feat_showcase_pdf_ink.jpg" alt="Lecteur PDF en lecture seule &amp; annotation .pdf.mkink (toutes plateformes · v1.1.0)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>Cliquez sur n’importe quel fichier <code class="language-plaintext highlighter-rouge">.pdf</code> de l’arborescence pour l’ouvrir dans la visionneuse lecture seule qui protège le PDF d’origine, annoter sur plusieurs pages via <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> et présenter en 16:9. Consultez <a href="/fr/start/annotation/05-pdf-viewer-ink.html">6.5 Lecteur PDF · <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> · Présentation PDF</a>.</li>
+        </ul>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <table>
+        <tbody>
+          <tr>
+            <td><a href="/fr/start/getting-started/03-plans-restore.html">← Précédent : 1.3 Essai 30 jours, Plans &amp; Restauration</a></td>
+            <td><a href="/fr/start/index.html">Accueil du manuel</a></td>
+            <td><a href="/fr/start/workspace/02-multitab-quickopen.html">Suivant : 2.2 Multi-onglets · Récents · Ouverture rapide →</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+  </article>
+</section>
 
     </div>
 
@@ -1737,23 +2140,54 @@
     background: #4ade80;
     display: inline-block;
   }
-  .mq-footer-mail {
+  .mq-footer-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .mq-footer-mail-inline {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 5px;
+    color: #475569;
     font-weight: 600;
-    color: #334155;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 999px;
-    padding: 4px 12px;
     text-decoration: none;
-    transition: border-color 0.14s ease, color 0.14s ease;
+    transition: color 0.14s ease;
   }
-  .mq-footer-mail:hover {
-    border-color: #2563eb;
+  .mq-footer-mail-inline:hover {
     color: #2563eb;
+  }
+  .mq-footer-langs {
+    border-top: 1px solid #eef2f6;
+    padding: 0.85rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.79rem;
+  }
+  .mq-footer-lang-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.79rem;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.14s ease, background 0.14s ease;
+  }
+  .mq-footer-lang-link:hover {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.06);
+  }
+  .mq-footer-lang-link.is-active {
+    color: #0f172a;
+    font-weight: 700;
+    background: #e2e8f0;
   }
   .mq-footer-bottom {
     border-top: 1px solid #e2e8f0;
@@ -1775,9 +2209,9 @@
 
 <footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 pb-4 align-items-start">
-      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
-      <div class="col-lg-4">
+    <div class="row g-4 pb-4 align-items-start justify-content-between">
+      <!-- 좌측: 브랜드 소개 + 공식 스토어 버튼 + 5대 플랫폼 목록 -->
+      <div class="col-lg-5">
         <div class="d-flex align-items-center gap-2 mb-2">
           <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
@@ -1818,113 +2252,106 @@
           </a>
         </div>
 
-        <a href="mailto:support@jiny.app" class="mq-footer-mail">
-          <i class="bi bi-envelope"></i>
-          <span>support@jiny.app</span>
-        </a>
+        <!-- 5대 플랫폼 목록 (스토어 버튼 하단) -->
+        <div class="mq-footer-platforms">
+          <span>macOS</span><span>·</span><span>Windows</span><span>·</span><span>iPad</span><span>·</span><span>iPhone</span><span>·</span><span>Android</span>
+        </div>
       </div>
 
-      <!-- 2열: 제품 -->
-      <div class="col-6 col-md-4 col-lg-2">
-        <div class="mq-footer-heading">Produit</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/fr/feature.html" class="mq-footer-link">Fonctionnalités</a>
-          </li>
-          
-          <li>
-            <a href="/fr/pricing.html" class="mq-footer-link">Tarifs & offres</a>
-          </li>
-          
-          <li>
-            <a href="/fr/download.html" class="mq-footer-link">Téléchargements</a>
-          </li>
-          
-          <li>
-            <a href="/fr/start/getting-started/01-install.html" class="mq-footer-link">Installation</a>
-          </li>
-          
-          <li>
-            <a href="/fr/changelog.html" class="mq-footer-link">Nouveautés (v1.1.1)</a>
-          </li>
-          
-        </ul>
-      </div>
+      <!-- 우측: 제품 & 매뉴얼 2열 배치 -->
+      <div class="col-lg-6 ms-lg-auto">
+        <div class="row g-4 justify-content-lg-end">
+          <div class="col-6 col-sm-5 col-lg-5">
+            <div class="mq-footer-heading">Produit</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/fr/feature.html" class="mq-footer-link">Fonctionnalités</a>
+              </li>
+              
+              <li>
+                <a href="/fr/pricing.html" class="mq-footer-link">Tarifs & offres</a>
+              </li>
+              
+              <li>
+                <a href="/fr/download.html" class="mq-footer-link">Téléchargements</a>
+              </li>
+              
+              <li>
+                <a href="/fr/start/getting-started/01-install.html" class="mq-footer-link">Installation</a>
+              </li>
+              
+              <li>
+                <a href="/fr/changelog.html" class="mq-footer-link">Nouveautés (v1.1.1)</a>
+              </li>
+              
+            </ul>
+          </div>
 
-      <!-- 3열: 매뉴얼 -->
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">Documentation</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/fr/start/"
-               
-               class="mq-footer-link">Manuel utilisateur</a>
-          </li>
-          
-          <li>
-            <a href="/fr/syntax/"
-               
-               class="mq-footer-link">Syntaxe standard & étendue</a>
-          </li>
-          
-          <li>
-            <a href="/fr/syntax/extended/07-charts-collapse.html"
-               
-               class="mq-footer-link">8 graphiques & accordéon</a>
-          </li>
-          
-          <li>
-            <a href="/fr/start/export/01-export-formats.html"
-               
-               class="mq-footer-link">7 exports (PPTX·DOCX)</a>
-          </li>
-          
-          <li>
-            <a href="/fr/start/workspace/01-workspace-explorer.html"
-               
-               class="mq-footer-link">Espaces de travail</a>
-          </li>
-          
-        </ul>
-      </div>
-
-      <!-- 4열: 특화 기능 · 지원 -->
-      <div class="col-12 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">Outils & Support</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/fr/annotation/" class="mq-footer-link">Encre, diapos & MP4</a>
-          </li>
-          
-          <li>
-            <a href="/fr/git/" class="mq-footer-link">Git visuel intégré</a>
-          </li>
-          
-          <li>
-            <a href="/fr/ai/" class="mq-footer-link">Studio IA BYOK</a>
-          </li>
-          
-          <li>
-            <a href="/fr/support.html" class="mq-footer-link">Support & FAQ</a>
-          </li>
-          
-          <li>
-            <a href="/fr/privacy.html" class="mq-footer-link">Conditions & confidentialité</a>
-          </li>
-          
-        </ul>
+          <div class="col-6 col-sm-6 col-lg-5">
+            <div class="mq-footer-heading">Documentation</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/fr/start/"
+                   
+                   class="mq-footer-link">Manuel utilisateur</a>
+              </li>
+              
+              <li>
+                <a href="/fr/syntax/"
+                   
+                   class="mq-footer-link">Syntaxe standard & étendue</a>
+              </li>
+              
+              <li>
+                <a href="/fr/syntax/extended/07-charts-collapse.html"
+                   
+                   class="mq-footer-link">8 graphiques & accordéon</a>
+              </li>
+              
+              <li>
+                <a href="/fr/start/export/01-export-formats.html"
+                   
+                   class="mq-footer-link">7 exports (PPTX·DOCX)</a>
+              </li>
+              
+              <li>
+                <a href="/fr/start/workspace/01-workspace-explorer.html"
+                   
+                   class="mq-footer-link">Espaces de travail</a>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <!-- 하단 언어 선택 바 (7개 국어 · 중앙 배치) -->
+    <div class="mq-footer-langs" aria-label="Language selection">
+      <a href="/" class="mq-footer-lang-link " data-lang="en">English</a>
+      <a href="/ko/" class="mq-footer-lang-link " data-lang="ko">한국어</a>
+      <a href="/jp/" class="mq-footer-lang-link " data-lang="jp">日本語</a>
+      <a href="/zh/" class="mq-footer-lang-link " data-lang="zh">中文</a>
+      <a href="/de/" class="mq-footer-lang-link " data-lang="de">Deutsch</a>
+      <a href="/es/" class="mq-footer-lang-link " data-lang="es">Español</a>
+      <a href="/fr/" class="mq-footer-lang-link is-active" data-lang="fr">Français</a>
+    </div>
+
+    <!-- 하단 바: 그레이스케일 로고 + 저작권 + 문의 메일 + 정책 링크 -->
     <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mq-footer-gray-brand text-secondary">
         <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
         <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. Tous droits réservés.</span>
-        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
+        <span class="text-muted">·</span>
+        <a href="mailto:support@jiny.app" class="mq-footer-mail-inline">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>support@jiny.app</span>
+        </a>
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
         <a href="/fr/support.html" class="mq-footer-link" style="font-size: 0.79rem;">Support</a>

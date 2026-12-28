@@ -770,22 +770,190 @@
     margin-top: 0.25rem;
     margin-bottom: 1.15rem;
   }
-  .bd-content > h2 {
-    font-size: 1.32rem;
-    font-weight: 750;
+  .bd-content > h2,
+  .bd-content section.ms-doc-section > h2,
+  .bd-content section.ms-doc-major > h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
     color: #0f172a;
     margin-top: 2.35rem;
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.45rem;
-    border-bottom: 1px solid #eef2f6;
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
     letter-spacing: -0.015em;
   }
-  .bd-content > h3 {
+  .bd-content > h3,
+  .bd-content article.ms-doc-article > h3,
+  .bd-content section.ms-doc-topic > h3 {
     font-size: 1.08rem;
     font-weight: 700;
-    color: #1e293b;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 0.95rem;
+  }
+  .bd-content > h3 {
     margin-top: 1.65rem;
     margin-bottom: 0.6rem;
+  }
+  /* Semantic editorial hierarchy:
+     - <section class="ms-doc-section"> (##): Title -> Wide Visual Image -> Overview Explanation -> nested <article>s
+     - <article class="ms-doc-article"> (###): Title -> Left Thumbnail + generous 2rem gap + Right Lead & Bullets
+       (Mobile <768px: Title -> Thumbnail -> Lead -> Bullets vertically) */
+  .ms-doc-section {
+    padding: 0.6rem 0 1.4rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+  .ms-doc-section > h2 {
+    margin-top: 1.35rem !important;
+  }
+  .ms-doc-section-media {
+    margin: 0.95rem 0 1rem;
+  }
+  .ms-doc-section-media img {
+    width: 100%;
+    aspect-ratio: 16 / 8.5;
+    max-height: 300px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-section-intro {
+    margin-bottom: 1.35rem;
+  }
+  .ms-doc-section-intro p {
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-section-intro p:first-child {
+    font-weight: 500;
+    color: #1e293b;
+  }
+  .ms-doc-section-intro p:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article,
+  .ms-doc-topic {
+    padding: 1.45rem 0 1.55rem;
+    border-top: 1px solid #eef2f6;
+  }
+  .ms-doc-article:last-child {
+    padding-bottom: 0.45rem;
+  }
+  .ms-doc-article-grid,
+  .ms-doc-topic-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .ms-doc-article-media,
+  .ms-doc-topic-media {
+    width: 215px;
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .ms-doc-article-media img,
+  .ms-doc-topic-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-article-body,
+  .ms-doc-topic-body {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .ms-doc-article-lead,
+  .ms-doc-article-body > p:first-child,
+  .ms-doc-topic-lead {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1.65;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+  }
+  .ms-doc-article-body ul,
+  .ms-doc-article-body ol,
+  .ms-doc-topic-body ul,
+  .ms-doc-topic-body ol {
+    margin-bottom: 0;
+    padding-left: 1.2rem;
+  }
+  .ms-doc-article-body li,
+  .ms-doc-topic-body li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-body li:last-child,
+  .ms-doc-topic-body li:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article-body > p:not(.ms-doc-article-lead) {
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide {
+    margin-top: 0.95rem;
+  }
+  .ms-doc-article-wide ul,
+  .ms-doc-article-wide ol {
+    margin-bottom: 0.5rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-article-wide li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-wide p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide > :last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-section-intro ul,
+  .ms-doc-section-intro ol {
+    margin-bottom: 0.65rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-section-intro li {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-section-intro > :last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 767.98px) {
+    .ms-doc-section-media img {
+      aspect-ratio: 16 / 9.5;
+      max-height: 220px;
+    }
+    .ms-doc-article-grid,
+    .ms-doc-topic-grid {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .ms-doc-article-media,
+    .ms-doc-topic-media {
+      width: 100%;
+    }
   }
   .bd-content > p,
   .bd-content > ul li,
@@ -829,16 +997,96 @@
     margin: 2rem 0;
     opacity: 1;
   }
-  .bd-content pre {
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
+  .bd-content div.highlighter-rouge {
+    margin: 1.15rem 0;
   }
+  .bd-content div.highlight,
+  .bd-content .highlight {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0;
+    border-radius: 0;
+  }
+  .bd-content pre,
+  .bd-content .highlight pre {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    padding: 1.05rem 1.25rem !important;
+    margin: 0 !important;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.68;
+  }
+  .bd-content pre code,
+  .bd-content .highlight pre code {
+    background: transparent !important;
+    color: #f1f5f9 !important;
+    padding: 0 !important;
+    font-size: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  /* High-contrast Dark Studio Rouge Syntax Palette (WCAG AAA on #0f172a) */
+  .bd-content .highlight .p,
+  .bd-content .highlight .pi { color: #38bdf8 !important; font-weight: 600; }
+  .bd-content .highlight .gh,
+  .bd-content .highlight .gu { color: #93c5fd !important; font-weight: 700; }
+  .bd-content .highlight .gs { color: #ffffff !important; font-weight: 700; }
+  .bd-content .highlight .ge,
+  .bd-content .highlight .ges { color: #e2e8f0 !important; font-style: italic; }
+  .bd-content .highlight .gt { color: #a5b4fc !important; }
+  .bd-content .highlight .sb,
+  .bd-content .highlight .s,
+  .bd-content .highlight .s1,
+  .bd-content .highlight .s2,
+  .bd-content .highlight .sc,
+  .bd-content .highlight .sh,
+  .bd-content .highlight .si,
+  .bd-content .highlight .sr,
+  .bd-content .highlight .ss,
+  .bd-content .highlight .sx { color: #86efac !important; }
+  .bd-content .highlight .nv,
+  .bd-content .highlight .na,
+  .bd-content .highlight .nl { color: #fcd34d !important; }
+  .bd-content .highlight .se { color: #f9a8d4 !important; font-weight: 600; }
+  .bd-content .highlight .nt,
+  .bd-content .highlight .k,
+  .bd-content .highlight .kc,
+  .bd-content .highlight .kd,
+  .bd-content .highlight .kn,
+  .bd-content .highlight .kp,
+  .bd-content .highlight .kr,
+  .bd-content .highlight .kt,
+  .bd-content .highlight .o { color: #c4b5fd !important; }
+  .bd-content .highlight .m,
+  .bd-content .highlight .mi,
+  .bd-content .highlight .mf,
+  .bd-content .highlight .mh,
+  .bd-content .highlight .mo,
+  .bd-content .highlight .nb,
+  .bd-content .highlight .nc,
+  .bd-content .highlight .nf,
+  .bd-content .highlight .nn,
+  .bd-content .highlight .no { color: #7dd3fc !important; }
+  .bd-content .highlight .c,
+  .bd-content .highlight .c1,
+  .bd-content .highlight .cm,
+  .bd-content .highlight .cp,
+  .bd-content .highlight .cs,
+  .bd-content .highlight .go,
+  .bd-content .highlight .gp { color: #94a3b8 !important; }
+  .bd-content .highlight .gd,
+  .bd-content .highlight .err,
+  .bd-content .highlight .gr { color: #fca5a5 !important; }
+  .bd-content .highlight .gi { color: #86efac !important; }
   .bd-content code:not(pre code) {
     background: #f1f5f9;
-    color: #1e293b;
-    padding: 0.12rem 0.38rem;
+    color: #0f172a;
+    padding: 0.14rem 0.42rem;
     border-radius: 5px;
     font-size: 0.86em;
+    border: 1px solid #e2e8f0;
   }
 </style>
 
@@ -1487,114 +1735,186 @@
   
 </figure>
 
-<h2 id="1-판서-모드-켜기--끄기-d--ctrld--펜-아이콘">1. 판서 모드 켜기 / 끄기 (<code class="language-plaintext highlighter-rouge">⌥⌘D</code> / <code class="language-plaintext highlighter-rouge">Ctrl+D</code> / 펜 아이콘)</h2>
-<ul>
-  <li><strong>macOS</strong>: 서식 툴바 우측 펜 아이콘 또는 단축키 <strong><code class="language-plaintext highlighter-rouge">⌥⌘D</code></strong></li>
-  <li><strong>Windows</strong>: 서식 툴바 우측 펜 아이콘 또는 단축키 <strong><code class="language-plaintext highlighter-rouge">Ctrl+D</code></strong></li>
-  <li><strong>iPad · iPhone · Android</strong>: 편집 화면 상단 <strong>펜 아이콘</strong> (외장 키보드 사용 시 <code class="language-plaintext highlighter-rouge">Ctrl+D</code> / <code class="language-plaintext highlighter-rouge">⌥⌘D</code>)</li>
-  <li>Code 전용 모드에서 판서 모드를 켜면 <strong>자동으로 Preview 모드로 전환</strong>되어 기다림 없이 바로 필기할 수 있습니다.</li>
-</ul>
+<section class="ms-doc-section">
+  <h2 id="d--ctrld---">1. 판서 모드 켜기 / 끄기 (<code class="language-plaintext highlighter-rouge">⌥⌘D</code> / <code class="language-plaintext highlighter-rouge">Ctrl+D</code> / 펜 아이콘)</h2>
 
-<hr />
-
-<h2 id="2-플랫폼별-펜--터치-입력-및-팜-리젝션">2. 플랫폼별 펜 · 터치 입력 및 팜 리젝션</h2>
-
-<figure class="my-4">
-  <img src="/assets/img/annotation/promo_8tools_palm_rejection.jpg" alt="Apple Pencil · Surface Pen · S-Pen 하드웨어 팜 리젝션과 8종 정밀 벡터 도구로 손바닥을 자연스럽게 올려두고 필기할 수 있습니다." loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
-  
-  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
-    Apple Pencil · Surface Pen · S-Pen 하드웨어 팜 리젝션과 8종 정밀 벡터 도구로 손바닥을 자연스럽게 올려두고 필기할 수 있습니다.
-  </figcaption>
-  
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/annotation/promo_annotation_hero.jpg" alt="1. 판서 모드 켜기 / 끄기 (⌥⌘D / Ctrl+D / 펜 아이콘)" loading="lazy" />
 </figure>
 
-<ul>
-  <li><strong>iPad (Apple Pencil)</strong>: 판서 바의 <strong>Apple Pencil 전용 토글</strong>을 켜면 손바닥이 화면에 닿아도 필기되지 않으며(팜 리젝션), 손가락으로 자연스럽게 문서를 스크롤하면서 펜으로만 필기할 수 있습니다.</li>
-  <li><strong>iPhone (터치 최적화)</strong>: <strong>1손가락으로 즉시 필기, 2손가락으로 문서 스크롤</strong>이 동작하며, 판서 중 뒤로가기 스와이프 오동작을 자동 차단합니다. 한 손으로 문서를 넘길 때는 <strong><code class="language-plaintext highlighter-rouge">✋</code> 이동 모드</strong> 토글을 사용하세요.</li>
-  <li><strong>Android (S-Pen &amp; 터치)</strong>: 설정에서 <strong>S-Pen / 스타일러스 전용 팜 리젝션</strong>을 켤 수 있으며(갤럭시 노트·태블릿 최적화), 일반 터치에서는 1손가락 필기 · 2손가락 스크롤 · <strong><code class="language-plaintext highlighter-rouge">✋ 스크롤</code></strong> 토글을 지원합니다.</li>
-  <li><strong>Windows (Surface Pen &amp; 마우스)</strong>: 설정에서 <strong>스타일러스 전용 판서</strong>를 켜면 터치 팜 리젝션이 활성화되며, 판서 바의 <strong><code class="language-plaintext highlighter-rouge">✋ 스크롤</code></strong> 토글로 마우스/터치 스크롤을 즉시 전환합니다.</li>
-</ul>
+  <div class="ms-doc-section-intro">
 
-<hr />
-
-<h2 id="3-8종-정밀-벡터-판서-도구">3. 8종 정밀 벡터 판서 도구</h2>
-
-<p>모든 필기는 <strong>문서 좌표 기반 고해상도 벡터(<code class="language-plaintext highlighter-rouge">.mkink</code>)</strong>로 기록되어 4K 모니터·확대·PDF 인쇄에서도 선이 전혀 깨지지 않습니다. (macOS · Windows · iPad · iPhone 8종 전체, Android 6종 지원)</p>
-
-<h3 id="자유-필기--강조-도구">자유 필기 · 강조 도구</h3>
-<ul>
-  <li><strong>펜 (Pen)</strong>: 자유 필기, 수식 풀이, 핵심 단어 밑줄·동그라미</li>
-  <li><strong>형광펜 (Highlighter)</strong>: 반투명 강조 띠로 아래 글자를 가리지 않고 핵심 문장·코드 줄 하이라이트</li>
-</ul>
-
-<h3 id="도형--지시-도구">도형 · 지시 도구</h3>
-<ul>
-  <li><strong>직선 (Line)</strong>: 깔끔한 밑줄, 구분선, 표·그래프 기준선</li>
-  <li><strong>화살표 (Arrow)</strong>: 코드 흐름, 데이터 파이프라인, 개념 간 인과관계 지시</li>
-  <li><strong>사각형 (Rectangle)</strong>: 코드 블록, 핵심 공식, UI 영역 강조 박스</li>
-  <li><strong>원 / 타원 (Ellipse)</strong>: 중요 키워드, 변수명, 다이어그램 포인트 강조</li>
-</ul>
-
-<h3 id="메모--수정-도구">메모 · 수정 도구</h3>
-<ul>
-  <li><strong>텍스트 메모 (Text)</strong>: 클릭한 위치에 키보드로 깔끔한 설명 주석·보충 메모 입력</li>
-  <li><strong>벡터 지우개 (Eraser)</strong>: 지우고 싶은 획이나 도형을 터치해 획 단위로 깔끔하게 제거</li>
-</ul>
-
-<hr />
-
-<h2 id="4-정교한-그리기-팁">4. 정교한 그리기 팁</h2>
-
-<ul>
-  <li><strong><code class="language-plaintext highlighter-rouge">Shift</code> 각도·정비율 스냅</strong>:
     <ul>
-      <li><strong>직선 / 화살표</strong>를 그릴 때 <code class="language-plaintext highlighter-rouge">Shift</code>를 누르면 수평(0°), 수직(90°), 45° 각도로 반듯하게 고정됩니다.</li>
-      <li><strong>사각형 / 원</strong>을 그릴 때 <code class="language-plaintext highlighter-rouge">Shift</code>를 누르면 완벽한 정사각형과 정원으로 그려집니다.</li>
+      <li><strong>macOS</strong>: 서식 툴바 우측 펜 아이콘 또는 단축키 <strong><code class="language-plaintext highlighter-rouge">⌥⌘D</code></strong></li>
+      <li><strong>Windows</strong>: 서식 툴바 우측 펜 아이콘 또는 단축키 <strong><code class="language-plaintext highlighter-rouge">Ctrl+D</code></strong></li>
+      <li><strong>iPad · iPhone · Android</strong>: 편집 화면 상단 <strong>펜 아이콘</strong> (외장 키보드 사용 시 <code class="language-plaintext highlighter-rouge">Ctrl+D</code> / <code class="language-plaintext highlighter-rouge">⌥⌘D</code>)</li>
+      <li>Code 전용 모드에서 판서 모드를 켜면 <strong>자동으로 Preview 모드로 전환</strong>되어 기다림 없이 바로 필기할 수 있습니다.</li>
     </ul>
-  </li>
-  <li><strong>6색 팔레트 &amp; 4단계 굵기</strong>: 빨강·파랑·초록·주황·보라·검정 6가지 핵심 색상과 4단계 선 굵기를 클릭 한 번으로 전환합니다.</li>
-  <li><strong>판서 전용 실행 취소 (<code class="language-plaintext highlighter-rouge">⌘Z</code> / <code class="language-plaintext highlighter-rouge">⇧⌘Z</code>)</strong>: 판서 모드가 켜져 있는 동안 <code class="language-plaintext highlighter-rouge">⌘Z</code>와 <code class="language-plaintext highlighter-rouge">⇧⌘Z</code>는 자동으로 <strong>판서 획 단위 실행 취소/다시 실행</strong>으로 동작하며, 판서 모드를 끄면 다시 문서 편집 실행 취소로 돌아옵니다.</li>
-  <li><strong>전체 지우기</strong>: 판서 도구 바의 전체 삭제 버튼으로 현재 문서의 판서를 한 번에 초기화할 수 있습니다.</li>
-</ul>
 
-<hr />
+  </div>
+</section>
 
-<h2 id="5-독립-칠판--화이트보드--모눈-판서-모드-v104">5. 독립 칠판 · 화이트보드 · 모눈 판서 모드 (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</h2>
+<section class="ms-doc-section">
+  <h2 id="section">2. 플랫폼별 펜 · 터치 입력 및 팜 리젝션</h2>
 
-<p>문서 본문 위에 직접 필기하는 일반 판서(<code class="language-plaintext highlighter-rouge">.mkink</code>) 외에, 수식 풀이·아키텍처 도식·상세 설명을 위한 <strong>독립 칠판 판서 화면</strong>을 문서 모드에서 바로 열어 사용할 수 있습니다.</p>
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/annotation/promo_8tools_palm_rejection.jpg" alt="2. 플랫폼별 펜 · 터치 입력 및 팜 리젝션" loading="lazy" />
+</figure>
 
-<ul>
-  <li><strong>열기 방법</strong>:
+  <div class="ms-doc-section-intro">
+
+    <p>Apple Pencil · Surface Pen · S-Pen 하드웨어 팜 리젝션과 8종 정밀 벡터 도구로 손바닥을 자연스럽게 올려두고 필기할 수 있습니다.</p>
+
     <ul>
-      <li><strong>Windows / macOS</strong>: 상단 서식 툴바의 <strong>칠판</strong> 버튼, 커맨드 팔레트, 또는 단축키(<strong>macOS <code class="language-plaintext highlighter-rouge">⌥⌘B</code></strong> · <strong>Android 외장 키보드 <code class="language-plaintext highlighter-rouge">Ctrl+Alt+B</code></strong>)</li>
-      <li><strong>iPad · iPhone · Android</strong>: 상단 툴바/더보기 메뉴 또는 판서 바의 <strong><code class="language-plaintext highlighter-rouge">칠판</code></strong> 버튼</li>
+      <li><strong>iPad (Apple Pencil)</strong>: 판서 바의 <strong>Apple Pencil 전용 토글</strong>을 켜면 손바닥이 화면에 닿아도 필기되지 않으며(팜 리젝션), 손가락으로 자연스럽게 문서를 스크롤하면서 펜으로만 필기할 수 있습니다.</li>
+      <li><strong>iPhone (터치 최적화)</strong>: <strong>1손가락으로 즉시 필기, 2손가락으로 문서 스크롤</strong>이 동작하며, 판서 중 뒤로가기 스와이프 오동작을 자동 차단합니다. 한 손으로 문서를 넘길 때는 <strong><code class="language-plaintext highlighter-rouge">✋</code> 이동 모드</strong> 토글을 사용하세요.</li>
+      <li><strong>Android (S-Pen &amp; 터치)</strong>: 설정에서 <strong>S-Pen / 스타일러스 전용 팜 리젝션</strong>을 켤 수 있으며(갤럭시 노트·태블릿 최적화), 일반 터치에서는 1손가락 필기 · 2손가락 스크롤 · <strong><code class="language-plaintext highlighter-rouge">✋ 스크롤</code></strong> 토글을 지원합니다.</li>
+      <li><strong>Windows (Surface Pen &amp; 마우스)</strong>: 설정에서 <strong>스타일러스 전용 판서</strong>를 켜면 터치 팜 리젝션이 활성화되며, 판서 바의 <strong><code class="language-plaintext highlighter-rouge">✋ 스크롤</code></strong> 토글로 마우스/터치 스크롤을 즉시 전환합니다.</li>
     </ul>
-  </li>
-  <li><strong>3종 배경 &amp; 멀티 페이지</strong>:
-    <ul>
-      <li><strong>칠판 (딥 그린)</strong> · <strong>화이트보드</strong> · <strong>모눈 (격자)</strong> 배경을 버튼 하나로 즉시 전환합니다(배경에 맞춰 기본 분필/마커 색상 자동 보정).</li>
-      <li><strong><code class="language-plaintext highlighter-rouge">◀ 1 / N ▶</code> · <code class="language-plaintext highlighter-rouge">+ 페이지</code></strong>로 여러 장의 칠판 페이지를 추가·탐색할 수 있으며, 창을 닫았다가 다시 열어도 세션 중 필기한 페이지가 그대로 유지됩니다.</li>
-    </ul>
-  </li>
-  <li><strong>7종 도구 &amp; 문서에 PNG 삽입</strong>:
-    <ul>
-      <li>펜 · 형광펜 · 직선 · 화살표 · 사각형 · 원 · 지우개, 6색 분필/마커, 굵기 조절, 실행 취소/다시 실행을 지원하며 iPad <strong>Apple Pencil 전용</strong> · 갤럭시탭 <strong>S-Pen 전용(사이드 버튼 즉시 지우개)</strong>이 그대로 동작합니다.</li>
-      <li><strong><code class="language-plaintext highlighter-rouge">📷 문서에 삽입</code></strong> 버튼을 누르면 현재 칠판 화면을 고해상도 PNG(<code class="language-plaintext highlighter-rouge">./img/chalkboard_YYYYMMDD_HHmmss.png</code>)로 자동 저장하고 마크다운 문서에 <code class="language-plaintext highlighter-rouge">![칠판 판서](./img/...)</code>로 즉시 삽입합니다.</li>
-    </ul>
-  </li>
-</ul>
 
-<hr />
+  </div>
+</section>
 
-<table>
-  <tbody>
-    <tr>
-      <td><a href="../export/01-문서-내보내기-5종.html">← 이전: 5.1 5종 문서 내보내기</a></td>
-      <td><a href="../">매뉴얼 홈</a></td>
-      <td><a href="./02-스크롤연동-및-mkink저장.html">다음: 6.2 스크롤 연동 및 .mkink 저장 →</a></td>
-    </tr>
-  </tbody>
-</table>
+<section class="ms-doc-section">
+  <h2 id="section-1">3. 8종 정밀 벡터 판서 도구</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/thumb_ink_8tools.jpg" alt="3. 8종 정밀 벡터 판서 도구" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>모든 필기는 <strong>문서 좌표 기반 고해상도 벡터(<code class="language-plaintext highlighter-rouge">.mkink</code>)</strong>로 기록되어 4K 모니터·확대·PDF 인쇄에서도 선이 전혀 깨지지 않습니다. (macOS · Windows · iPad · iPhone 8종 전체, Android 6종 지원)</p>
+
+  </div>
+
+  <article class="ms-doc-article">
+    <h3 id="section-2">자유 필기 · 강조 도구</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_ink_8tools.jpg" alt="자유 필기 · 강조 도구" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>펜 (Pen)</strong>: 자유 필기, 수식 풀이, 핵심 단어 밑줄·동그라미</li>
+          <li><strong>형광펜 (Highlighter)</strong>: 반투명 강조 띠로 아래 글자를 가리지 않고 핵심 문장·코드 줄 하이라이트</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="section-3">도형 · 지시 도구</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/feature_ink_annotation.jpg" alt="도형 · 지시 도구" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>직선 (Line)</strong>: 깔끔한 밑줄, 구분선, 표·그래프 기준선</li>
+          <li><strong>화살표 (Arrow)</strong>: 코드 흐름, 데이터 파이프라인, 개념 간 인과관계 지시</li>
+          <li><strong>사각형 (Rectangle)</strong>: 코드 블록, 핵심 공식, UI 영역 강조 박스</li>
+          <li><strong>원 / 타원 (Ellipse)</strong>: 중요 키워드, 변수명, 다이어그램 포인트 강조</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="section-4">메모 · 수정 도구</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/annotation/promo_8tools_palm_rejection.jpg" alt="메모 · 수정 도구" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>텍스트 메모 (Text)</strong>: 클릭한 위치에 키보드로 깔끔한 설명 주석·보충 메모 입력</li>
+          <li><strong>벡터 지우개 (Eraser)</strong>: 지우고 싶은 획이나 도형을 터치해 획 단위로 깔끔하게 제거</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="section-5">4. 정교한 그리기 팁</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/feature_ink_annotation.jpg" alt="4. 정교한 그리기 팁" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <ul>
+      <li><strong><code class="language-plaintext highlighter-rouge">Shift</code> 각도·정비율 스냅</strong>:
+        <ul>
+          <li><strong>직선 / 화살표</strong>를 그릴 때 <code class="language-plaintext highlighter-rouge">Shift</code>를 누르면 수평(0°), 수직(90°), 45° 각도로 반듯하게 고정됩니다.</li>
+          <li><strong>사각형 / 원</strong>을 그릴 때 <code class="language-plaintext highlighter-rouge">Shift</code>를 누르면 완벽한 정사각형과 정원으로 그려집니다.</li>
+        </ul>
+      </li>
+      <li><strong>6색 팔레트 &amp; 4단계 굵기</strong>: 빨강·파랑·초록·주황·보라·검정 6가지 핵심 색상과 4단계 선 굵기를 클릭 한 번으로 전환합니다.</li>
+      <li><strong>판서 전용 실행 취소 (<code class="language-plaintext highlighter-rouge">⌘Z</code> / <code class="language-plaintext highlighter-rouge">⇧⌘Z</code>)</strong>: 판서 모드가 켜져 있는 동안 <code class="language-plaintext highlighter-rouge">⌘Z</code>와 <code class="language-plaintext highlighter-rouge">⇧⌘Z</code>는 자동으로 <strong>판서 획 단위 실행 취소/다시 실행</strong>으로 동작하며, 판서 모드를 끄면 다시 문서 편집 실행 취소로 돌아옵니다.</li>
+      <li><strong>전체 지우기</strong>: 판서 도구 바의 전체 삭제 버튼으로 현재 문서의 판서를 한 번에 초기화할 수 있습니다.</li>
+    </ul>
+
+  </div>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="v104">5. 독립 칠판 · 화이트보드 · 모눈 판서 모드 (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/course_02_educator.jpg" alt="5. 독립 칠판 · 화이트보드 · 모눈 판서 모드 (v1.0.4)" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>문서 본문 위에 직접 필기하는 일반 판서(<code class="language-plaintext highlighter-rouge">.mkink</code>) 외에, 수식 풀이·아키텍처 도식·상세 설명을 위한 <strong>독립 칠판 판서 화면</strong>을 문서 모드에서 바로 열어 사용할 수 있습니다.</p>
+
+    <ul>
+      <li><strong>열기 방법</strong>:
+        <ul>
+          <li><strong>Windows / macOS</strong>: 상단 서식 툴바의 <strong>칠판</strong> 버튼, 커맨드 팔레트, 또는 단축키(<strong>macOS <code class="language-plaintext highlighter-rouge">⌥⌘B</code></strong> · <strong>Android 외장 키보드 <code class="language-plaintext highlighter-rouge">Ctrl+Alt+B</code></strong>)</li>
+          <li><strong>iPad · iPhone · Android</strong>: 상단 툴바/더보기 메뉴 또는 판서 바의 <strong><code class="language-plaintext highlighter-rouge">칠판</code></strong> 버튼</li>
+        </ul>
+      </li>
+      <li><strong>3종 배경 &amp; 멀티 페이지</strong>:
+        <ul>
+          <li><strong>칠판 (딥 그린)</strong> · <strong>화이트보드</strong> · <strong>모눈 (격자)</strong> 배경을 버튼 하나로 즉시 전환합니다(배경에 맞춰 기본 분필/마커 색상 자동 보정).</li>
+          <li><strong><code class="language-plaintext highlighter-rouge">◀ 1 / N ▶</code> · <code class="language-plaintext highlighter-rouge">+ 페이지</code></strong>로 여러 장의 칠판 페이지를 추가·탐색할 수 있으며, 창을 닫았다가 다시 열어도 세션 중 필기한 페이지가 그대로 유지됩니다.</li>
+        </ul>
+      </li>
+      <li><strong>7종 도구 &amp; 문서에 PNG 삽입</strong>:
+        <ul>
+          <li>펜 · 형광펜 · 직선 · 화살표 · 사각형 · 원 · 지우개, 6색 분필/마커, 굵기 조절, 실행 취소/다시 실행을 지원하며 iPad <strong>Apple Pencil 전용</strong> · 갤럭시탭 <strong>S-Pen 전용(사이드 버튼 즉시 지우개)</strong>이 그대로 동작합니다.</li>
+          <li><strong><code class="language-plaintext highlighter-rouge">📷 문서에 삽입</code></strong> 버튼을 누르면 현재 칠판 화면을 고해상도 PNG(<code class="language-plaintext highlighter-rouge">./img/chalkboard_YYYYMMDD_HHmmss.png</code>)로 자동 저장하고 마크다운 문서에 <code class="language-plaintext highlighter-rouge">![칠판 판서](./img/...)</code>로 즉시 삽입합니다.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <hr />
+
+    <table>
+      <tbody>
+        <tr>
+          <td><a href="../export/01-문서-내보내기-5종.html">← 이전: 5.1 5종 문서 내보내기</a></td>
+          <td><a href="../">매뉴얼 홈</a></td>
+          <td><a href="./02-스크롤연동-및-mkink저장.html">다음: 6.2 스크롤 연동 및 .mkink 저장 →</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+</section>
 
     </div>
 
@@ -1695,23 +2015,54 @@
     background: #4ade80;
     display: inline-block;
   }
-  .mq-footer-mail {
+  .mq-footer-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .mq-footer-mail-inline {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 5px;
+    color: #475569;
     font-weight: 600;
-    color: #334155;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 999px;
-    padding: 4px 12px;
     text-decoration: none;
-    transition: border-color 0.14s ease, color 0.14s ease;
+    transition: color 0.14s ease;
   }
-  .mq-footer-mail:hover {
-    border-color: #2563eb;
+  .mq-footer-mail-inline:hover {
     color: #2563eb;
+  }
+  .mq-footer-langs {
+    border-top: 1px solid #eef2f6;
+    padding: 0.85rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.79rem;
+  }
+  .mq-footer-lang-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.79rem;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.14s ease, background 0.14s ease;
+  }
+  .mq-footer-lang-link:hover {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.06);
+  }
+  .mq-footer-lang-link.is-active {
+    color: #0f172a;
+    font-weight: 700;
+    background: #e2e8f0;
   }
   .mq-footer-bottom {
     border-top: 1px solid #e2e8f0;
@@ -1733,9 +2084,9 @@
 
 <footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 pb-4 align-items-start">
-      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
-      <div class="col-lg-4">
+    <div class="row g-4 pb-4 align-items-start justify-content-between">
+      <!-- 좌측: 브랜드 소개 + 공식 스토어 버튼 + 5대 플랫폼 목록 -->
+      <div class="col-lg-5">
         <div class="d-flex align-items-center gap-2 mb-2">
           <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
@@ -1776,113 +2127,106 @@
           </a>
         </div>
 
-        <a href="mailto:support@jiny.app" class="mq-footer-mail">
-          <i class="bi bi-envelope"></i>
-          <span>support@jiny.app</span>
-        </a>
+        <!-- 5대 플랫폼 목록 (스토어 버튼 하단) -->
+        <div class="mq-footer-platforms">
+          <span>macOS</span><span>·</span><span>Windows</span><span>·</span><span>iPad</span><span>·</span><span>iPhone</span><span>·</span><span>Android</span>
+        </div>
       </div>
 
-      <!-- 2열: 제품 -->
-      <div class="col-6 col-md-4 col-lg-2">
-        <div class="mq-footer-heading">제품</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/ko/feature.html" class="mq-footer-link">주요 기능 소개</a>
-          </li>
-          
-          <li>
-            <a href="/ko/pricing.html" class="mq-footer-link">가격 및 플랜</a>
-          </li>
-          
-          <li>
-            <a href="/ko/download.html" class="mq-footer-link">다운로드 센터</a>
-          </li>
-          
-          <li>
-            <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html" class="mq-footer-link">설치 및 화면 구성</a>
-          </li>
-          
-          <li>
-            <a href="/ko/changelog.html" class="mq-footer-link">업데이트 (v1.1.1)</a>
-          </li>
-          
-        </ul>
-      </div>
+      <!-- 우측: 제품 & 매뉴얼 2열 배치 -->
+      <div class="col-lg-6 ms-lg-auto">
+        <div class="row g-4 justify-content-lg-end">
+          <div class="col-6 col-sm-5 col-lg-5">
+            <div class="mq-footer-heading">제품</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/ko/feature.html" class="mq-footer-link">주요 기능 소개</a>
+              </li>
+              
+              <li>
+                <a href="/ko/pricing.html" class="mq-footer-link">가격 및 플랜</a>
+              </li>
+              
+              <li>
+                <a href="/ko/download.html" class="mq-footer-link">다운로드 센터</a>
+              </li>
+              
+              <li>
+                <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html" class="mq-footer-link">설치 및 화면 구성</a>
+              </li>
+              
+              <li>
+                <a href="/ko/changelog.html" class="mq-footer-link">업데이트 (v1.1.1)</a>
+              </li>
+              
+            </ul>
+          </div>
 
-      <!-- 3열: 매뉴얼 -->
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">매뉴얼</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/ko/start/"
-               
-               class="mq-footer-link">사용자 매뉴얼 홈</a>
-          </li>
-          
-          <li>
-            <a href="/ko/syntax/"
-               
-               class="mq-footer-link">표준 · 확장 문법</a>
-          </li>
-          
-          <li>
-            <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html"
-               
-               class="mq-footer-link">8종 차트 · 접기 문법</a>
-          </li>
-          
-          <li>
-            <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html"
-               
-               class="mq-footer-link">7종 문서 내보내기 (PPTX·DOCX)</a>
-          </li>
-          
-          <li>
-            <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html"
-               
-               class="mq-footer-link">환경 설정 · 단축키</a>
-          </li>
-          
-        </ul>
-      </div>
-
-      <!-- 4열: 특화 기능 · 지원 -->
-      <div class="col-12 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">특화 기능 · 지원</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/ko/annotation/" class="mq-footer-link">판서 · 발표 · MP4 녹화</a>
-          </li>
-          
-          <li>
-            <a href="/ko/git/" class="mq-footer-link">내장 Git 소스 제어</a>
-          </li>
-          
-          <li>
-            <a href="/ko/ai/" class="mq-footer-link">BYOK AI · 이미지 생성</a>
-          </li>
-          
-          <li>
-            <a href="/ko/support.html" class="mq-footer-link">고객 지원 · FAQ</a>
-          </li>
-          
-          <li>
-            <a href="/ko/privacy.html" class="mq-footer-link">이용약관 · 개인정보방침</a>
-          </li>
-          
-        </ul>
+          <div class="col-6 col-sm-6 col-lg-5">
+            <div class="mq-footer-heading">매뉴얼</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/ko/start/"
+                   
+                   class="mq-footer-link">사용자 매뉴얼 홈</a>
+              </li>
+              
+              <li>
+                <a href="/ko/syntax/"
+                   
+                   class="mq-footer-link">표준 · 확장 문법</a>
+              </li>
+              
+              <li>
+                <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html"
+                   
+                   class="mq-footer-link">8종 차트 · 접기 문법</a>
+              </li>
+              
+              <li>
+                <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html"
+                   
+                   class="mq-footer-link">7종 문서 내보내기 (PPTX·DOCX)</a>
+              </li>
+              
+              <li>
+                <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html"
+                   
+                   class="mq-footer-link">환경 설정 · 단축키</a>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <!-- 하단 언어 선택 바 (7개 국어 · 중앙 배치) -->
+    <div class="mq-footer-langs" aria-label="Language selection">
+      <a href="/" class="mq-footer-lang-link " data-lang="en">English</a>
+      <a href="/ko/" class="mq-footer-lang-link is-active" data-lang="ko">한국어</a>
+      <a href="/jp/" class="mq-footer-lang-link " data-lang="jp">日本語</a>
+      <a href="/zh/" class="mq-footer-lang-link " data-lang="zh">中文</a>
+      <a href="/de/" class="mq-footer-lang-link " data-lang="de">Deutsch</a>
+      <a href="/es/" class="mq-footer-lang-link " data-lang="es">Español</a>
+      <a href="/fr/" class="mq-footer-lang-link " data-lang="fr">Français</a>
+    </div>
+
+    <!-- 하단 바: 그레이스케일 로고 + 저작권 + 문의 메일 + 정책 링크 -->
     <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mq-footer-gray-brand text-secondary">
         <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
         <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. All Rights Reserved.</span>
-        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
+        <span class="text-muted">·</span>
+        <a href="mailto:support@jiny.app" class="mq-footer-mail-inline">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>support@jiny.app</span>
+        </a>
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
         <a href="/ko/support.html" class="mq-footer-link" style="font-size: 0.79rem;">고객 지원</a>

@@ -7,7 +7,14 @@ version: MarkSketch v1.1.1
 
 # 1.1 Encabezados, párrafos y énfasis de texto
 
+<section class="ms-doc-section" markdown="1">
 ## 1. Encabezados (Headings) — Compatibilidad completa
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/thumb_syntax_headings_format.jpg' | relative_url }}" alt="1. Encabezados (Headings) — Compatibilidad completa" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 Utiliza de 1 a 6 símbolos `#` para definir la jerarquía del documento. Deja siempre un espacio después de los símbolos `#`.
 
@@ -24,9 +31,17 @@ Utiliza de 1 a 6 símbolos `#` para definir la jerarquía del documento. Deja si
 - **Sincronización automática con el esquema**: MarkSketch analiza todos los encabezados en tiempo real para construir el **Esquema jerárquico (`⌃⌘2`)** izquierdo y ofrece botones de **plegar/desplegar (`-`/`+`)** junto a cada título al activar números de línea (`⌥⌘L`).
 - **Nota**: No se admiten encabezados subrayados estilo Setext (`===`, `---`), ya que `---` se interpreta como línea horizontal. Usa siempre la forma ATX (`#`).
 
----
+</div>
+</section>
 
+<section class="ms-doc-section" markdown="1">
 ## 2. Párrafos y saltos de línea — Compatibilidad completa
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/manual_02_editing.jpg' | relative_url }}" alt="2. Párrafos y saltos de línea — Compatibilidad completa" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 - **Nuevo párrafo**: Inserta **una línea en blanco** entre frases para crear un nuevo párrafo (`<p>`).
 - **Salto de línea dentro del párrafo**: Escribir en la línea siguiente sin línea en blanco genera un salto `<br />`.
@@ -39,9 +54,17 @@ Aquí solo hay un salto de línea dentro del mismo párrafo.
 Al dejar una línea en blanco comienza el segundo párrafo.
 ```
 
----
+</div>
+</section>
 
+<section class="ms-doc-section" markdown="1">
 ## 3. Énfasis de texto (Formato en línea) — Compatibilidad completa
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/strength_02_live_preview.jpg' | relative_url }}" alt="3. Énfasis de texto (Formato en línea) — Compatibilidad completa" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 Puedes combinar negrita, cursiva, tachado y código en línea dentro de cualquier oración:
 
@@ -64,9 +87,17 @@ El código en línea se rodea con acentos graves como `let value = 42`.
 
 > **Consejo**: El resaltador de texto (`==resaltado==`) es una extensión propia de MarkSketch (Markdown2). Consúltalo en [2.5 Resaltado, fórmulas matemáticas y Frontmatter]({{ '/es/syntax/extended/05-highlight-math-yaml.html' | relative_url }}).
 
----
+</div>
+</section>
 
+<section class="ms-doc-section" markdown="1">
 ## 4. Escape con barra invertida (`\`) — Compatibilidad completa
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/thumb_syntax_math_code.jpg' | relative_url }}" alt="4. Escape con barra invertida (\) — Compatibilidad completa" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 Para mostrar un carácter de formato Markdown **de forma literal** sin aplicar formato, escribe una barra invertida (`\`) justo delante:
 
@@ -84,3 +115,6 @@ Para mostrar un carácter de formato Markdown **de forma literal** sin aplicar f
 ---
 
 [← Resumen de sintaxis básica]({{ '/es/syntax/standard/' | relative_url }}) | [Inicio de sintaxis]({{ '/es/syntax/' | relative_url }}) | [Siguiente: 1.2 Listas, tareas y citas →]({{ '/es/syntax/standard/02-lists-quotes.html' | relative_url }})
+
+</div>
+</section>

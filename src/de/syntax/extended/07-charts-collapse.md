@@ -9,9 +9,14 @@ version: MarkSketch v1.1.1
 
 Seit `v1.1.1` stehen auf **allen 4 Plattformen (macOS · Windows · iOS · Android)** **8 vollständig offline gerenderte Vektor-SVG-Diagrammtypen** (ohne Internet und ohne JavaScript-CDN) sowie **Markdown2-Klappblöcke (`:::collapse`)** für ausführliche Herleitungen, Musterlösungen, Code-Beispiele und FAQs nativ zur Verfügung.
 
----
-
+<section class="ms-doc-section" markdown="1">
 ## 1. 8 Offline-Vektordiagramme (` ```chart ` / ` ```graph `)
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/strength_04_charts_media.jpg' | relative_url }}" alt="1. 8 Offline-Vektordiagramme ( chart / graph )" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 Notieren Sie Ihre Daten einfach in kompakter Schlüssel-Wert-Form in einem ` ```chart `- oder ` ```graph `-Codeblock — die native Diagramm-Engine von MarkSketch zeichnet daraus **100 % offline ein gestochen scharfes Vektor-SVG**.
 
@@ -19,9 +24,15 @@ Notieren Sie Ihre Daten einfach in kompakter Schlüssel-Wert-Form in einem ` ```
 - **Inline-Bearbeitung in der Vorschau (Edit / Apply)**: Ein Klick auf **Bearbeiten** oben rechts am Diagramm erlaubt direkte Datenänderungen samt sofortiger Übernahme (**Anwenden**), ohne in den Code-Modus wechseln zu müssen.
 - **Theme- & Export-Integration**: Passt Farben automatisch an alle 4 Hell-/Dunkel-Themes an und bleibt in **HTML, Dokument-PDF, 16:9-Folienpräsentation, PowerPoint (`.pptx`) und Microsoft Word (`.docx`, als Datentabelle)** sauber erhalten.
 
+</div>
+
+<article class="ms-doc-article" markdown="1">
 ### Die 8 unterstützten Diagrammtypen
 
+<div class="ms-doc-article-wide" markdown="1">
+
 #### 1. Vertikales Balkendiagramm (`type: bar`) — Einzel- & Mehrfachserien
+
 ````markdown
 ```chart
 type: bar
@@ -36,6 +47,7 @@ series:
 ````
 
 #### 2. Horizontales Balkendiagramm (`type: hbar`) — Benchmarks & Ranglisten
+
 ````markdown
 ```chart
 type: hbar
@@ -50,6 +62,7 @@ data:
 ````
 
 #### 3. Liniendiagramm (`type: line`) — Zeitreihen & Trends
+
 ````markdown
 ```chart
 type: line
@@ -64,6 +77,7 @@ series:
 ````
 
 #### 4. Flächendiagramm (`type: area`) — Kumulative Entwicklungen & Volumen
+
 ````markdown
 ```chart
 type: area
@@ -78,6 +92,7 @@ series:
 ````
 
 #### 5. Kreisdiagramm (`type: pie`) — Prozentanteile mit Legende
+
 ````markdown
 ```chart
 type: pie
@@ -91,6 +106,7 @@ data:
 ````
 
 #### 6. Ringdiagramm (`type: donut`) — Gesamtsumme im Zentrum + Legende
+
 ````markdown
 ```chart
 type: donut
@@ -104,6 +120,7 @@ data:
 ````
 
 #### 7. Netzdiagramm (`type: radar`) — Mehrdimensionale Profilvergleiche
+
 ````markdown
 ```chart
 type: radar
@@ -116,6 +133,7 @@ series:
 ````
 
 #### 8. Streudiagramm (`type: scatter`) — `(x, y)`-Verteilungen & Korrelationen
+
 ````markdown
 ```chart
 type: scatter
@@ -128,13 +146,27 @@ series:
 ```
 ````
 
----
+</div>
+</article>
+</section>
 
+<section class="ms-doc-section" markdown="1">
 ## 2. Markdown2-Klappblöcke / Akkordeon (`:::collapse` / `:::details`)
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/syntax_extended_banner.jpg' | relative_url }}" alt="2. Markdown2-Klappblöcke / Akkordeon (:::collapse / :::details)" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 Halten Sie Dokumente übersichtlich, indem Sie ausführliche Erklärungen, Musterlösungen, lange Logs oder FAQs einklappen und erst per Klick öffnen.
 
+</div>
+
+<article class="ms-doc-article" markdown="1">
 ### Die 3 unterstützten Schreibweisen
+
+<div class="ms-doc-article-wide" markdown="1">
 
 ```markdown
 <!-- 1. Kompakte Kurzsyntax (standardmäßig eingeklappt) -->
@@ -154,12 +186,31 @@ Für Nutzer, die an HTML `<details>` gewöhnt sind, funktioniert `:::details` vo
 :::
 ```
 
+</div>
+</article>
+
+<article class="ms-doc-article" markdown="1">
 ### WYSIWYG-Bearbeitung, verlustfreier Round-Trip & Export
+
+<div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="{{ '/assets/img/git/promo_git_github_sync.jpg' | relative_url }}" alt="WYSIWYG-Bearbeitung, verlustfreier Round-Trip & Export" loading="lazy">
+</figure>
+<div class="ms-doc-article-body" markdown="1">
+
 - **Klick-Umschaltung & direkte Bearbeitung**: Klicken Sie in der Vorschau auf die Kopfzeile zum Auf-/Zuklappen; bei entsperrtem Dokument bearbeiten Sie Titel und Inhalt direkt im WYSIWYG-Modus.
 - **Verlustfreier Round-Trip**: Änderungen in der Vorschau erhalten die ursprüngliche Schreibweise (`:::collapse`, `:::collapse{title="..." open}` oder `:::details`) samt `open`-Zustand vollständig.
+
+</div>
+</div>
+
+<div class="ms-doc-article-wide" markdown="1">
+
 - **GitHub-kompatibler Export**: Beim Export als GitHub-Standard-Markdown (`.md`) wird automatisch Standard-HTML `<details><summary>Titel</summary> ... </details>` erzeugt.
 - **PowerPoint (`.pptx`), Word (`.docx`), PDF & HTML**: Titel und Inhalt bleiben auch in allen Office- und Dokumentexporten klar gegliedert erhalten.
 
----
-
 [← Zurück: 2.6 Mermaid & einheitliche `![]()`-Medien]({{ '/de/syntax/extended/06-mermaid-youtube.html' | relative_url }}) | [Übersicht Erweitertes Markdown2]({{ '/de/syntax/extended/' | relative_url }}) | [Weiter: Live-Annotationen (`.mkink`) →]({{ '/de/annotation/' | relative_url }})
+
+</div>
+</article>
+</section>

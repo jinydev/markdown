@@ -25,6 +25,7 @@
     ['/start/annotation/02-scroll-mkink.html', '/start/annotation/02-스크롤연동-및-mkink저장.html'],
     ['/start/annotation/03-lecture-pdf.html', '/start/annotation/03-강의활용-및-PDF내보내기.html'],
     ['/start/annotation/04-slides-mp4.html', '/start/annotation/04-슬라이드-발표-및-강의-동영상-녹화.html'],
+    ['/start/annotation/05-pdf-viewer-ink.html', '/start/annotation/05-PDF-읽기-판서-및-프레젠테이션.html'],
     ['/start/git/01-init-diff-staging.html', '/start/git/01-저장소초기화-및-변경관리.html'],
     ['/start/git/02-commits-snapshots-branches.html', '/start/git/02-커밋-스냅샷복원-브랜치.html'],
     ['/start/git/03-remote-pat-security.html', '/start/git/03-원격연동-및-PAT보안인증.html'],
@@ -40,7 +41,8 @@
     ['/syntax/extended/03-callouts.html', '/syntax/extended/03-콜아웃-강조박스.html'],
     ['/syntax/extended/04-includes.html', '/syntax/extended/04-문서분할-및-인라인결합.html'],
     ['/syntax/extended/05-highlight-math-yaml.html', '/syntax/extended/05-형광펜-수식-Frontmatter-호환.html'],
-    ['/syntax/extended/06-mermaid-youtube.html', '/syntax/extended/06-Mermaid-다이어그램-및-YouTube-임베드.html']
+    ['/syntax/extended/06-mermaid-youtube.html', '/syntax/extended/06-Mermaid-다이어그램-및-YouTube-임베드.html'],
+    ['/syntax/extended/07-charts-collapse.html', '/syntax/extended/07-오프라인-차트-및-접기-아코디언.html']
   ];
 
   function normalizePath(pathname) {
@@ -129,11 +131,12 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    var buttons = document.querySelectorAll('.mq-lang-btn[data-lang]');
+    var buttons = document.querySelectorAll('.mq-lang-btn[data-lang], .mq-footer-lang-link[data-lang]');
     buttons.forEach(function (btn) {
-      btn.addEventListener('click', function () {
+      btn.addEventListener('click', function (e) {
         var lang = btn.getAttribute('data-lang');
         if (!lang) return;
+        e.preventDefault();
         switchLanguage(lang);
       });
     });

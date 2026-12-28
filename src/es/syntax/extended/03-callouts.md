@@ -11,9 +11,14 @@ version: MarkSketch v1.1.1
 
 Es una extensión de MarkSketch para resaltar consejos de clase, notas clave, advertencias y alertas críticas en **cajas visuales con color e icono**.
 
----
-
+<section class="ms-doc-section" markdown="1">
 ## 1. Estructura básica, sintaxis abreviada y los 5 tipos admitidos
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/thumb_syntax_lists_quotes.jpg' | relative_url }}" alt="1. Estructura básica, sintaxis abreviada y los 5 tipos admitidos" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 Además de la forma completa `:::callout{tipo title="Título"}`, también se admite la **sintaxis abreviada sin llaves (`:::tip Título`, `:::warning Atención`, `:::caution`, `:::info`, `:::note`)**.
 
@@ -28,19 +33,43 @@ Puedes escribir directamente `:::tip`, `:::warning`, `:::caution`, `:::info` o `
 :::
 ```
 
+</div>
+
+<article class="ms-doc-article" markdown="1">
 ### Los 5 tipos de callout admitidos
+
+<div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="{{ '/assets/img/features/thumb_syntax_lists_quotes.jpg' | relative_url }}" alt="Los 5 tipos de callout admitidos" loading="lazy">
+</figure>
+<div class="ms-doc-article-body" markdown="1">
+
 - **`note`** — Notas complementarias y contexto → Exportación GitHub `> [!NOTE]`
 - **`info`** — Información clave y guía → Exportación GitHub `> [!NOTE]` *(macOS · iPad/iPhone · Windows)*
 - **`tip`** — Consejos prácticos y atajos → Exportación GitHub `> [!TIP]`
+
+</div>
+</div>
+
+<div class="ms-doc-article-wide" markdown="1">
+
 - **`warning`** — Precauciones y errores frecuentes → Exportación GitHub `> [!WARNING]`
 - **`danger`** — Alertas críticas de seguridad o pérdida de datos → Exportación GitHub `> [!CAUTION]` *(Android admite también los alias `important` y `caution`)*
-
 - Si omites `title="..."`, se muestra automáticamente el título localizado predeterminado del tipo elegido.
 - **Compatibilidad común en las 4 plataformas**: Los 4 tipos principales (`note`, `tip`, `warning`, `danger`) se renderizan igual en **macOS, Windows, iPad/iPhone y Android**, y la exportación compatible con GitHub convierte automáticamente todos ellos en alertas oficiales de GitHub en las 4 plataformas.
 
----
+</div>
+</article>
+</section>
 
+<section class="ms-doc-section" markdown="1">
 ## 2. Ejemplos prácticos
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/manual_03_syntax.jpg' | relative_url }}" alt="2. Ejemplos prácticos" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 ```markdown
 :::callout{tip title="Consejo práctico"}
@@ -72,9 +101,17 @@ Nunca escribas claves API ni Personal Access Tokens (PAT) dentro de tus document
   <div class="small text-dark">Nunca escribas claves API ni Personal Access Tokens (PAT) dentro de tus documentos Markdown; guárdalos siempre en el almacenamiento cifrado de <strong>Ajustes (<code>⌘,</code>)</strong>.</div>
 </div>
 
----
+</div>
+</section>
 
+<section class="ms-doc-section" markdown="1">
 ## 3. Edición en Vista previa y exportación externa
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/git/promo_git_github_sync.jpg' | relative_url }}" alt="3. Edición en Vista previa y exportación externa" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 - **Edición directa**: Haz clic dentro del bloque callout en Vista previa para modificar el texto directamente.
 - **Conversión automática compatible con GitHub**: Al ejecutar **Archivo → Exportar → Markdown estándar compatible con GitHub (`.md`)**, se convierte automáticamente a la sintaxis oficial de alertas de GitHub (`> [!TIP]`, `> [!WARNING]`, `> [!CAUTION]`).
@@ -83,3 +120,6 @@ Nunca escribas claves API ni Personal Access Tokens (PAT) dentro de tus document
 ---
 
 [← Anterior: 2.2 Diseño multicolumna]({{ '/es/syntax/extended/02-columns.html' | relative_url }}) | [Resumen de sintaxis extendida]({{ '/es/syntax/extended/' | relative_url }}) | [Siguiente: 2.4 División modular e inclusión en línea →]({{ '/es/syntax/extended/04-includes.html' | relative_url }})
+
+</div>
+</section>

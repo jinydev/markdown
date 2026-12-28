@@ -770,22 +770,190 @@
     margin-top: 0.25rem;
     margin-bottom: 1.15rem;
   }
-  .bd-content > h2 {
-    font-size: 1.32rem;
-    font-weight: 750;
+  .bd-content > h2,
+  .bd-content section.ms-doc-section > h2,
+  .bd-content section.ms-doc-major > h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
     color: #0f172a;
     margin-top: 2.35rem;
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.45rem;
-    border-bottom: 1px solid #eef2f6;
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
     letter-spacing: -0.015em;
   }
-  .bd-content > h3 {
+  .bd-content > h3,
+  .bd-content article.ms-doc-article > h3,
+  .bd-content section.ms-doc-topic > h3 {
     font-size: 1.08rem;
     font-weight: 700;
-    color: #1e293b;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 0.95rem;
+  }
+  .bd-content > h3 {
     margin-top: 1.65rem;
     margin-bottom: 0.6rem;
+  }
+  /* Semantic editorial hierarchy:
+     - <section class="ms-doc-section"> (##): Title -> Wide Visual Image -> Overview Explanation -> nested <article>s
+     - <article class="ms-doc-article"> (###): Title -> Left Thumbnail + generous 2rem gap + Right Lead & Bullets
+       (Mobile <768px: Title -> Thumbnail -> Lead -> Bullets vertically) */
+  .ms-doc-section {
+    padding: 0.6rem 0 1.4rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+  .ms-doc-section > h2 {
+    margin-top: 1.35rem !important;
+  }
+  .ms-doc-section-media {
+    margin: 0.95rem 0 1rem;
+  }
+  .ms-doc-section-media img {
+    width: 100%;
+    aspect-ratio: 16 / 8.5;
+    max-height: 300px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-section-intro {
+    margin-bottom: 1.35rem;
+  }
+  .ms-doc-section-intro p {
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-section-intro p:first-child {
+    font-weight: 500;
+    color: #1e293b;
+  }
+  .ms-doc-section-intro p:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article,
+  .ms-doc-topic {
+    padding: 1.45rem 0 1.55rem;
+    border-top: 1px solid #eef2f6;
+  }
+  .ms-doc-article:last-child {
+    padding-bottom: 0.45rem;
+  }
+  .ms-doc-article-grid,
+  .ms-doc-topic-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .ms-doc-article-media,
+  .ms-doc-topic-media {
+    width: 215px;
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .ms-doc-article-media img,
+  .ms-doc-topic-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-article-body,
+  .ms-doc-topic-body {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .ms-doc-article-lead,
+  .ms-doc-article-body > p:first-child,
+  .ms-doc-topic-lead {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1.65;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+  }
+  .ms-doc-article-body ul,
+  .ms-doc-article-body ol,
+  .ms-doc-topic-body ul,
+  .ms-doc-topic-body ol {
+    margin-bottom: 0;
+    padding-left: 1.2rem;
+  }
+  .ms-doc-article-body li,
+  .ms-doc-topic-body li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-body li:last-child,
+  .ms-doc-topic-body li:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article-body > p:not(.ms-doc-article-lead) {
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide {
+    margin-top: 0.95rem;
+  }
+  .ms-doc-article-wide ul,
+  .ms-doc-article-wide ol {
+    margin-bottom: 0.5rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-article-wide li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-wide p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide > :last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-section-intro ul,
+  .ms-doc-section-intro ol {
+    margin-bottom: 0.65rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-section-intro li {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-section-intro > :last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 767.98px) {
+    .ms-doc-section-media img {
+      aspect-ratio: 16 / 9.5;
+      max-height: 220px;
+    }
+    .ms-doc-article-grid,
+    .ms-doc-topic-grid {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .ms-doc-article-media,
+    .ms-doc-topic-media {
+      width: 100%;
+    }
   }
   .bd-content > p,
   .bd-content > ul li,
@@ -829,16 +997,96 @@
     margin: 2rem 0;
     opacity: 1;
   }
-  .bd-content pre {
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
+  .bd-content div.highlighter-rouge {
+    margin: 1.15rem 0;
   }
+  .bd-content div.highlight,
+  .bd-content .highlight {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0;
+    border-radius: 0;
+  }
+  .bd-content pre,
+  .bd-content .highlight pre {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    padding: 1.05rem 1.25rem !important;
+    margin: 0 !important;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.68;
+  }
+  .bd-content pre code,
+  .bd-content .highlight pre code {
+    background: transparent !important;
+    color: #f1f5f9 !important;
+    padding: 0 !important;
+    font-size: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  /* High-contrast Dark Studio Rouge Syntax Palette (WCAG AAA on #0f172a) */
+  .bd-content .highlight .p,
+  .bd-content .highlight .pi { color: #38bdf8 !important; font-weight: 600; }
+  .bd-content .highlight .gh,
+  .bd-content .highlight .gu { color: #93c5fd !important; font-weight: 700; }
+  .bd-content .highlight .gs { color: #ffffff !important; font-weight: 700; }
+  .bd-content .highlight .ge,
+  .bd-content .highlight .ges { color: #e2e8f0 !important; font-style: italic; }
+  .bd-content .highlight .gt { color: #a5b4fc !important; }
+  .bd-content .highlight .sb,
+  .bd-content .highlight .s,
+  .bd-content .highlight .s1,
+  .bd-content .highlight .s2,
+  .bd-content .highlight .sc,
+  .bd-content .highlight .sh,
+  .bd-content .highlight .si,
+  .bd-content .highlight .sr,
+  .bd-content .highlight .ss,
+  .bd-content .highlight .sx { color: #86efac !important; }
+  .bd-content .highlight .nv,
+  .bd-content .highlight .na,
+  .bd-content .highlight .nl { color: #fcd34d !important; }
+  .bd-content .highlight .se { color: #f9a8d4 !important; font-weight: 600; }
+  .bd-content .highlight .nt,
+  .bd-content .highlight .k,
+  .bd-content .highlight .kc,
+  .bd-content .highlight .kd,
+  .bd-content .highlight .kn,
+  .bd-content .highlight .kp,
+  .bd-content .highlight .kr,
+  .bd-content .highlight .kt,
+  .bd-content .highlight .o { color: #c4b5fd !important; }
+  .bd-content .highlight .m,
+  .bd-content .highlight .mi,
+  .bd-content .highlight .mf,
+  .bd-content .highlight .mh,
+  .bd-content .highlight .mo,
+  .bd-content .highlight .nb,
+  .bd-content .highlight .nc,
+  .bd-content .highlight .nf,
+  .bd-content .highlight .nn,
+  .bd-content .highlight .no { color: #7dd3fc !important; }
+  .bd-content .highlight .c,
+  .bd-content .highlight .c1,
+  .bd-content .highlight .cm,
+  .bd-content .highlight .cp,
+  .bd-content .highlight .cs,
+  .bd-content .highlight .go,
+  .bd-content .highlight .gp { color: #94a3b8 !important; }
+  .bd-content .highlight .gd,
+  .bd-content .highlight .err,
+  .bd-content .highlight .gr { color: #fca5a5 !important; }
+  .bd-content .highlight .gi { color: #86efac !important; }
   .bd-content code:not(pre code) {
     background: #f1f5f9;
-    color: #1e293b;
-    padding: 0.12rem 0.38rem;
+    color: #0f172a;
+    padding: 0.14rem 0.42rem;
     border-radius: 5px;
     font-size: 0.86em;
+    border: 1px solid #e2e8f0;
   }
 </style>
 
@@ -1493,207 +1741,338 @@
   
 </figure>
 
-<h2 id="warum-wird-statt-des-github-passworts-ein-token-pat-verwendet">Warum wird statt des GitHub-Passworts ein Token (PAT) verwendet?</h2>
+<section class="ms-doc-section">
+  <h2 id="warum-wird-statt-des-github-passworts-ein-token-pat-verwendet">Warum wird statt des GitHub-Passworts ein Token (PAT) verwendet?</h2>
 
-<p>Aus Sicherheitsgründen verbietet GitHub die direkte Verwendung Ihres normalen Anmeldepassworts für Git-Programme (HTTPS Push/Pull). Stattdessen erstellen Sie bei GitHub einen app-spezifischen Schlüssel — ein <strong>Personal Access Token (PAT)</strong> — und hinterlegen diesen verschlüsselt in MarkSketch.</p>
-
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Token-Typ</th>
-      <th style="text-align: left">Präfix</th>
-      <th style="text-align: left">Berechtigungsumfang</th>
-      <th style="text-align: left">Empfohlen für</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left"><strong>Classic Token</strong> <em>(Empfohlen für Einsteiger)</em></td>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">ghp_...</code></td>
-      <td style="text-align: left">Alle Ihre GitHub-Repositories (öffentlich &amp; privat)</td>
-      <td style="text-align: left">Schnelle, unkomplizierte Verbindung mehrerer Dokument-Repositories</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>Fine-grained Token</strong> <em>(Erweiterte Sicherheit)</em></td>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">github_pat_...</code></td>
-      <td style="text-align: left">Nur gezielt ausgewählte Repositories</td>
-      <td style="text-align: left">Strenge Rechtebegrenzung auf 1–2 bestimmte Projekt-Repositories</td>
-    </tr>
-  </tbody>
-</table>
-
-<blockquote>
-  <p><strong>Neu bei GitHub-Tokens?</strong> Wir empfehlen die einfachste und fehlerunanfälligste <strong>Methode A (Classic Token)</strong>.</p>
-</blockquote>
-
-<hr />
-
-<h2 id="schritt-1-personal-access-token-pat-auf-github-erstellen">SCHRITT 1. Personal Access Token (PAT) auf GitHub erstellen</h2>
-
-<p>Öffnen Sie zunächst <strong>Einstellungen (<code class="language-plaintext highlighter-rouge">⌘,</code>) → globales Tab <code class="language-plaintext highlighter-rouge">GitHub · Git</code> (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</strong> oder klicken Sie im linken <strong>Git-Panel</strong> oben auf das <strong>Remote-Verbindungssymbol</strong>.</p>
-
-<blockquote>
-  <p><strong>Globales <code class="language-plaintext highlighter-rouge">GitHub · Git</code>-Einstellungs-Tab (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</strong>: Wenn Sie Ihren PAT und Ihre Standard-Commit-Autorendaten einmalig im Tab <code class="language-plaintext highlighter-rouge">GitHub · Git</code> hinterlegen, stehen Push und Pull automatisch in sämtlichen registrierten Arbeitsbereichen zur Verfügung.</p>
-</blockquote>
-
-<h3 id="methode-a-empfohlen-für-einsteiger--classic-token-in-1-minute-ghp_">Methode A. Empfohlen für Einsteiger — Classic Token in 1 Minute (<code class="language-plaintext highlighter-rouge">ghp_...</code>)</h3>
-
-<ol>
-  <li>Klicken Sie im MarkSketch-Einstellungsfenster auf <strong><code class="language-plaintext highlighter-rouge">Im Browser bei GitHub anmelden &amp; Token erstellen (repo-Recht)</code></strong> <em>(unter Windows: <strong><code class="language-plaintext highlighter-rouge">Classic-PAT-Seite öffnen</code></strong>)</em>.
-    <ul>
-      <li>Direktlink: <a href="https://github.com/settings/tokens/new?description=MarkSketch&amp;scopes=repo">GitHub Classic-Token-Seite öffnen</a></li>
-    </ul>
-  </li>
-  <li>Melden Sie sich im Browser bei Ihrem GitHub-Konto an <em>(inklusive Zwei-Faktor-Code, falls aktiviert)</em>.</li>
-  <li>Folgende Felder sind bereits <strong>automatisch vorausgefüllt</strong>:
-    <ul>
-      <li><strong>Note (Beschreibung)</strong>: <code class="language-plaintext highlighter-rouge">MarkSketch Mac</code> oder <code class="language-plaintext highlighter-rouge">MarkSketch</code></li>
-      <li><strong>Select scopes (Berechtigungen)</strong>: <strong><code class="language-plaintext highlighter-rouge">repo</code></strong> ist bereits angehakt <em>(Lese-/Schreibzugriff inkl. privater Repositories)</em></li>
-    </ul>
-  </li>
-  <li>Wählen Sie unter <strong>Expiration (Ablaufzeit)</strong> den gewünschten Zeitraum <em>(z. B. <code class="language-plaintext highlighter-rouge">90 days</code>, <code class="language-plaintext highlighter-rouge">1 year</code> oder <code class="language-plaintext highlighter-rouge">No expiration</code>)</em>.</li>
-  <li>Scrollen Sie ganz nach unten und klicken Sie auf den grünen Button <strong><code class="language-plaintext highlighter-rouge">Generate token</code></strong>.</li>
-  <li>Kopieren Sie die erzeugte Zeichenkette beginnend mit <strong><code class="language-plaintext highlighter-rouge">ghp_</code></strong> sofort über das Kopiersymbol in die Zwischenablage.</li>
-</ol>
-
-<blockquote>
-  <p><strong>Wichtiger Hinweis</strong>: Aus Sicherheitsgründen zeigt GitHub das Token <strong>nur dieses eine Mal</strong> an. Sobald Sie die Seite schließen oder neu laden, ist es nicht mehr einsehbar — kopieren Sie es daher sofort und fahren Sie direkt mit Schritt 2 fort <em>(falls Sie das Fenster versehentlich geschlossen haben, löschen Sie das alte Token und erstellen ein neues)</em>.</p>
-</blockquote>
-
-<hr />
-
-<h3 id="methode-b-nur-bestimmte-repositories--fine-grained-token-github_pat_">Methode B. Nur bestimmte Repositories — Fine-grained Token (<code class="language-plaintext highlighter-rouge">github_pat_...</code>)</h3>
-
-<p>Ideal, wenn Sie Zugriff ausschließlich auf 1–2 ausgewählte Repositories gewähren möchten:</p>
-
-<ol>
-  <li>Klicken Sie im Einstellungsfenster auf <strong><code class="language-plaintext highlighter-rouge">Fine-grained Token erstellen</code></strong>.
-    <ul>
-      <li>Direktlink: <a href="https://github.com/settings/personal-access-tokens/new">GitHub Fine-grained-Token-Seite öffnen</a></li>
-    </ul>
-  </li>
-  <li>Vergeben Sie unter <strong>Token name</strong> einen klaren Namen (z. B. <code class="language-plaintext highlighter-rouge">MarkSketch</code>) und wählen Sie eine <strong>Expiration</strong> <em>(Standard ist <code class="language-plaintext highlighter-rouge">7 days</code>; wir empfehlen <code class="language-plaintext highlighter-rouge">90 days</code> oder <code class="language-plaintext highlighter-rouge">Custom</code>)</em>.</li>
-  <li>Wählen Sie unter <strong>Repository access</strong> entweder <strong><code class="language-plaintext highlighter-rouge">All repositories</code></strong> oder <strong><code class="language-plaintext highlighter-rouge">Only select repositories</code></strong> und markieren Sie die gewünschten Repositories.</li>
-  <li>Klicken Sie unten im Bereich <strong>Permissions</strong> rechts oben auf <strong><code class="language-plaintext highlighter-rouge">+ Add permissions</code></strong> <em>(standardmäßig steht hier <code class="language-plaintext highlighter-rouge">Repositories 0</code> — die Berechtigung muss zwingend hinzugefügt werden!)</em>.</li>
-  <li>Markieren Sie <strong><code class="language-plaintext highlighter-rouge">Contents</code></strong> und stellen Sie rechts im Dropdown auf <strong><code class="language-plaintext highlighter-rouge">Read and write</code></strong> <em>(dadurch wird <code class="language-plaintext highlighter-rouge">Metadata</code> automatisch als <code class="language-plaintext highlighter-rouge">Read-only</code> ergänzt)</em>.</li>
-  <li>Klicken Sie ganz unten auf <strong><code class="language-plaintext highlighter-rouge">Generate token</code></strong> und kopieren Sie das erzeugte <strong><code class="language-plaintext highlighter-rouge">github_pat_...</code></strong>-Token.</li>
-</ol>
-
-<hr />
-
-<h2 id="schritt-2-token-in-marksketch-einfügen--konto-automatisch-prüfen">SCHRITT 2. Token in MarkSketch einfügen &amp; Konto automatisch prüfen</h2>
-
-<figure class="my-4">
-  <img src="/assets/img/git/promo_git_github_sync.jpg" alt="Mit dem im globalen GitHub·Git-Tab verschlüsselt hinterlegten PAT führen Sie Push und Pull für alle Repositories aus und öffnen GitHub per Klick direkt im Standardbrowser." loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
-  
-  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
-    Mit dem im globalen GitHub·Git-Tab verschlüsselt hinterlegten PAT führen Sie Push und Pull für alle Repositories aus und öffnen GitHub per Klick direkt im Standardbrowser.
-  </figcaption>
-  
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/thumb_git_diff_pat.jpg" alt="Warum wird statt des GitHub-Passworts ein Token (PAT) verwendet?" loading="lazy" />
 </figure>
 
-<ol>
-  <li>Kehren Sie zum Fenster <strong>GitHub-Anmeldung &amp; Remote-Einstellungen</strong> in MarkSketch zurück.</li>
-  <li>Fügen Sie das kopierte Token (<code class="language-plaintext highlighter-rouge">ghp_...</code> oder <code class="language-plaintext highlighter-rouge">github_pat_...</code>) in das Feld <strong><code class="language-plaintext highlighter-rouge">Personal Access Token (PAT)</code></strong> ein.
+  <div class="ms-doc-section-intro">
+
+    <p>Aus Sicherheitsgründen verbietet GitHub die direkte Verwendung Ihres normalen Anmeldepassworts für Git-Programme (HTTPS Push/Pull). Stattdessen erstellen Sie bei GitHub einen app-spezifischen Schlüssel — ein <strong>Personal Access Token (PAT)</strong> — und hinterlegen diesen verschlüsselt in MarkSketch.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="text-align: left">Token-Typ</th>
+          <th style="text-align: left">Präfix</th>
+          <th style="text-align: left">Berechtigungsumfang</th>
+          <th style="text-align: left">Empfohlen für</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="text-align: left"><strong>Classic Token</strong> <em>(Empfohlen für Einsteiger)</em></td>
+          <td style="text-align: left"><code class="language-plaintext highlighter-rouge">ghp_...</code></td>
+          <td style="text-align: left">Alle Ihre GitHub-Repositories (öffentlich &amp; privat)</td>
+          <td style="text-align: left">Schnelle, unkomplizierte Verbindung mehrerer Dokument-Repositories</td>
+        </tr>
+        <tr>
+          <td style="text-align: left"><strong>Fine-grained Token</strong> <em>(Erweiterte Sicherheit)</em></td>
+          <td style="text-align: left"><code class="language-plaintext highlighter-rouge">github_pat_...</code></td>
+          <td style="text-align: left">Nur gezielt ausgewählte Repositories</td>
+          <td style="text-align: left">Strenge Rechtebegrenzung auf 1–2 bestimmte Projekt-Repositories</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <blockquote>
+      <p><strong>Neu bei GitHub-Tokens?</strong> Wir empfehlen die einfachste und fehlerunanfälligste <strong>Methode A (Classic Token)</strong>.</p>
+    </blockquote>
+
+  </div>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="schritt-1-personal-access-token-pat-auf-github-erstellen">SCHRITT 1. Personal Access Token (PAT) auf GitHub erstellen</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/git/promo_git_github_sync.jpg" alt="SCHRITT 1. Personal Access Token (PAT) auf GitHub erstellen" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>Öffnen Sie zunächst <strong>Einstellungen (<code class="language-plaintext highlighter-rouge">⌘,</code>) → globales Tab <code class="language-plaintext highlighter-rouge">GitHub · Git</code> (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</strong> oder klicken Sie im linken <strong>Git-Panel</strong> oben auf das <strong>Remote-Verbindungssymbol</strong>.</p>
+
+    <blockquote>
+      <p><strong>Globales <code class="language-plaintext highlighter-rouge">GitHub · Git</code>-Einstellungs-Tab (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</strong>: Wenn Sie Ihren PAT und Ihre Standard-Commit-Autorendaten einmalig im Tab <code class="language-plaintext highlighter-rouge">GitHub · Git</code> hinterlegen, stehen Push und Pull automatisch in sämtlichen registrierten Arbeitsbereichen zur Verfügung.</p>
+    </blockquote>
+
+  </div>
+
+  <article class="ms-doc-article">
+    <h3 id="methode-a-empfohlen-fr-einsteiger--classic-token-in-1-minute-ghp">Methode A. Empfohlen für Einsteiger — Classic Token in 1 Minute (<code class="language-plaintext highlighter-rouge">ghp_...</code>)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/git/promo_git_github_sync.jpg" alt="Methode A. Empfohlen für Einsteiger — Classic Token in 1 Minute (ghp_...)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ol>
+          <li>Klicken Sie im MarkSketch-Einstellungsfenster auf <strong><code class="language-plaintext highlighter-rouge">Im Browser bei GitHub anmelden &amp; Token erstellen (repo-Recht)</code></strong> <em>(unter Windows: <strong><code class="language-plaintext highlighter-rouge">Classic-PAT-Seite öffnen</code></strong>)</em>.
+            <ul>
+              <li>Direktlink: <a href="https://github.com/settings/tokens/new?description=MarkSketch&amp;scopes=repo">GitHub Classic-Token-Seite öffnen</a></li>
+            </ul>
+          </li>
+          <li>Melden Sie sich im Browser bei Ihrem GitHub-Konto an <em>(inklusive Zwei-Faktor-Code, falls aktiviert)</em>.</li>
+        </ol>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ol start="3">
+        <li>Folgende Felder sind bereits <strong>automatisch vorausgefüllt</strong>:
+          <ul>
+            <li><strong>Note (Beschreibung)</strong>: <code class="language-plaintext highlighter-rouge">MarkSketch Mac</code> oder <code class="language-plaintext highlighter-rouge">MarkSketch</code></li>
+            <li><strong>Select scopes (Berechtigungen)</strong>: <strong><code class="language-plaintext highlighter-rouge">repo</code></strong> ist bereits angehakt <em>(Lese-/Schreibzugriff inkl. privater Repositories)</em></li>
+          </ul>
+        </li>
+        <li>Wählen Sie unter <strong>Expiration (Ablaufzeit)</strong> den gewünschten Zeitraum <em>(z. B. <code class="language-plaintext highlighter-rouge">90 days</code>, <code class="language-plaintext highlighter-rouge">1 year</code> oder <code class="language-plaintext highlighter-rouge">No expiration</code>)</em>.</li>
+        <li>Scrollen Sie ganz nach unten und klicken Sie auf den grünen Button <strong><code class="language-plaintext highlighter-rouge">Generate token</code></strong>.</li>
+        <li>Kopieren Sie die erzeugte Zeichenkette beginnend mit <strong><code class="language-plaintext highlighter-rouge">ghp_</code></strong> sofort über das Kopiersymbol in die Zwischenablage.</li>
+      </ol>
+
+      <blockquote>
+        <p><strong>Wichtiger Hinweis</strong>: Aus Sicherheitsgründen zeigt GitHub das Token <strong>nur dieses eine Mal</strong> an. Sobald Sie die Seite schließen oder neu laden, ist es nicht mehr einsehbar — kopieren Sie es daher sofort und fahren Sie direkt mit Schritt 2 fort <em>(falls Sie das Fenster versehentlich geschlossen haben, löschen Sie das alte Token und erstellen ein neues)</em>.</p>
+      </blockquote>
+
+    </div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="methode-b-nur-bestimmte-repositories--fine-grained-token-githubpat">Methode B. Nur bestimmte Repositories — Fine-grained Token (<code class="language-plaintext highlighter-rouge">github_pat_...</code>)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_git_diff_pat.jpg" alt="Methode B. Nur bestimmte Repositories — Fine-grained Token (github_pat_...)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>Ideal, wenn Sie Zugriff ausschließlich auf 1–2 ausgewählte Repositories gewähren möchten:</p>
+
+        <ol>
+          <li>Klicken Sie im Einstellungsfenster auf <strong><code class="language-plaintext highlighter-rouge">Fine-grained Token erstellen</code></strong>.
+            <ul>
+              <li>Direktlink: <a href="https://github.com/settings/personal-access-tokens/new">GitHub Fine-grained-Token-Seite öffnen</a></li>
+            </ul>
+          </li>
+        </ol>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ol start="2">
+        <li>Vergeben Sie unter <strong>Token name</strong> einen klaren Namen (z. B. <code class="language-plaintext highlighter-rouge">MarkSketch</code>) und wählen Sie eine <strong>Expiration</strong> <em>(Standard ist <code class="language-plaintext highlighter-rouge">7 days</code>; wir empfehlen <code class="language-plaintext highlighter-rouge">90 days</code> oder <code class="language-plaintext highlighter-rouge">Custom</code>)</em>.</li>
+        <li>Wählen Sie unter <strong>Repository access</strong> entweder <strong><code class="language-plaintext highlighter-rouge">All repositories</code></strong> oder <strong><code class="language-plaintext highlighter-rouge">Only select repositories</code></strong> und markieren Sie die gewünschten Repositories.</li>
+        <li>Klicken Sie unten im Bereich <strong>Permissions</strong> rechts oben auf <strong><code class="language-plaintext highlighter-rouge">+ Add permissions</code></strong> <em>(standardmäßig steht hier <code class="language-plaintext highlighter-rouge">Repositories 0</code> — die Berechtigung muss zwingend hinzugefügt werden!)</em>.</li>
+        <li>Markieren Sie <strong><code class="language-plaintext highlighter-rouge">Contents</code></strong> und stellen Sie rechts im Dropdown auf <strong><code class="language-plaintext highlighter-rouge">Read and write</code></strong> <em>(dadurch wird <code class="language-plaintext highlighter-rouge">Metadata</code> automatisch als <code class="language-plaintext highlighter-rouge">Read-only</code> ergänzt)</em>.</li>
+        <li>Klicken Sie ganz unten auf <strong><code class="language-plaintext highlighter-rouge">Generate token</code></strong> und kopieren Sie das erzeugte <strong><code class="language-plaintext highlighter-rouge">github_pat_...</code></strong>-Token.</li>
+      </ol>
+
+    </div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="schritt-2-token-in-marksketch-einfgen--konto-automatisch-prfen">SCHRITT 2. Token in MarkSketch einfügen &amp; Konto automatisch prüfen</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/download/download_license_key.jpg" alt="SCHRITT 2. Token in MarkSketch einfügen &amp; Konto automatisch prüfen" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>Mit dem im globalen GitHub·Git-Tab verschlüsselt hinterlegten PAT führen Sie Push und Pull für alle Repositories aus und öffnen GitHub per Klick direkt im Standardbrowser.</p>
+
+    <ol>
+      <li>Kehren Sie zum Fenster <strong>GitHub-Anmeldung &amp; Remote-Einstellungen</strong> in MarkSketch zurück.</li>
+      <li>Fügen Sie das kopierte Token (<code class="language-plaintext highlighter-rouge">ghp_...</code> oder <code class="language-plaintext highlighter-rouge">github_pat_...</code>) in das Feld <strong><code class="language-plaintext highlighter-rouge">Personal Access Token (PAT)</code></strong> ein.
+        <ul>
+          <li>Über das <strong>Augen-Symbol</strong> rechts können Sie die Eingabe kurz sichtbar prüfen.</li>
+          <li>Das Feld <strong><code class="language-plaintext highlighter-rouge">GitHub-Benutzername</code></strong> darf leer bleiben — es wird bei der Prüfung automatisch ausgefüllt.</li>
+        </ul>
+      </li>
+      <li>Klicken Sie auf <strong><code class="language-plaintext highlighter-rouge">GitHub-Anmeldung &amp; Berechtigungen prüfen</code></strong>.</li>
+      <li>Nach erfolgreicher grüner Bestätigung füllt MarkSketch automatisch folgende Daten aus:
+        <ul>
+          <li><strong>GitHub-Benutzername</strong></li>
+          <li><strong>Standard-Commit-Autor / E-Mail</strong> <em>(falls noch leer)</em></li>
+          <li><strong>Berechtigungsstatus</strong> (<code class="language-plaintext highlighter-rouge">repo</code>- bzw. <code class="language-plaintext highlighter-rouge">Fine-grained</code>-Schreibrecht)</li>
+          <li><strong>Liste Ihrer GitHub-Repositories</strong></li>
+        </ul>
+      </li>
+    </ol>
+
+  </div>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="schritt-3-remote-repository-origin-verbinden--testen">SCHRITT 3. Remote-Repository (<code class="language-plaintext highlighter-rouge">origin</code>) verbinden &amp; testen</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/feat_showcase_git_studio.jpg" alt="SCHRITT 3. Remote-Repository (origin) verbinden &amp; testen" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>Falls Sie noch kein Repository auf GitHub angelegt haben, erstellen Sie zuvor unter <a href="https://github.com/new">github.com/new</a> ein öffentliches oder privates Repository.</p>
+
+    <ol>
+      <li><strong>Remote-URL (<code class="language-plaintext highlighter-rouge">origin</code>) festlegen</strong>:
+        <ul>
+          <li><strong>Am einfachsten (Repository-Auswahl)</strong>: Wählen Sie Ihr Repository direkt aus dem Menü <strong><code class="language-plaintext highlighter-rouge">Meine GitHub-Repositories</code></strong> — die HTTPS-Adresse wird automatisch eingetragen.</li>
+          <li><strong>Manuelle Eingabe</strong>: Kopieren Sie auf GitHub unter <strong><code class="language-plaintext highlighter-rouge">&lt;&gt; Code</code> → <code class="language-plaintext highlighter-rouge">HTTPS</code></strong> die Adresse (z. B. <code class="language-plaintext highlighter-rouge">https://github.com/benutzername/meine-notizen.git</code>) und fügen Sie sie ein.</li>
+          <li><em>(Tipp: Fügen Sie eine SSH-Adresse wie <code class="language-plaintext highlighter-rouge">git@github.com:...</code> ein, bietet MarkSketch sofort die Schaltfläche <strong><code class="language-plaintext highlighter-rouge">SSH-URL in HTTPS umwandeln</code></strong> an.)</em></li>
+        </ul>
+      </li>
+      <li>Klicken Sie auf <strong><code class="language-plaintext highlighter-rouge">Verbindung testen (HTTPS + Schreibrechte)</code></strong>, um Erreichbarkeit und Schreibberechtigung zu prüfen.</li>
+      <li>Prüfen Sie unten <strong>Commit-Autor (<code class="language-plaintext highlighter-rouge">user.name</code> / <code class="language-plaintext highlighter-rouge">user.email</code>)</strong> und klicken Sie rechts unten auf <strong><code class="language-plaintext highlighter-rouge">Verschlüsselt speichern</code></strong>.</li>
+    </ol>
+
+  </div>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="schritt-4-tglicher-sync-pull-push--github-im-browser-ffnen">SCHRITT 4. Täglicher Sync: Pull, Push &amp; GitHub im Browser öffnen</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/man_cloud_sync.jpg" alt="SCHRITT 4. Täglicher Sync: Pull, Push &amp; GitHub im Browser öffnen" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>Nach der Einrichtung synchronisieren Sie ganz ohne Terminal per Mausklick:</p>
+
     <ul>
-      <li>Über das <strong>Augen-Symbol</strong> rechts können Sie die Eingabe kurz sichtbar prüfen.</li>
-      <li>Das Feld <strong><code class="language-plaintext highlighter-rouge">GitHub-Benutzername</code></strong> darf leer bleiben — es wird bei der Prüfung automatisch ausgefüllt.</li>
+      <li><strong>Pull (Änderungen abrufen)</strong>: Holt neue Stände von anderen Geräten. Bei abweichenden Verläufen informiert MarkSketch klar über nötige Schritte.</li>
+      <li><strong>Commit &amp; Push (auf GitHub sichern)</strong>: Geänderte Dateien stagen (<code class="language-plaintext highlighter-rouge">+</code>), Commit-Nachricht eingeben, <strong>Committen</strong> und anschließend <strong>Push</strong> klicken <em>(beim ersten Push wird der Upstream-Branch automatisch verknüpft)</em>.</li>
+      <li><strong>Sync-Status-Badges</strong>: In der Branch-Leiste zeigen <strong><code class="language-plaintext highlighter-rouge">↑N</code></strong> (ausstehende lokale Commits) und <strong><code class="language-plaintext highlighter-rouge">↓N</code></strong> (verfügbare Remote-Commits) den Stand auf einen Blick.</li>
+      <li><strong>GitHub-Repository direkt im Standardbrowser öffnen (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</strong>: Klicken Sie in der Git-Seitenleiste auf die angezeigte <strong><code class="language-plaintext highlighter-rouge">github.com/...</code>-Remote-Adresse</strong> oder klicken Sie im Datei-Explorer mit der rechten Maustaste auf den verknüpften Arbeitsbereich und wählen <strong><code class="language-plaintext highlighter-rouge">GitHub — Im Standardbrowser öffnen</code></strong>, um Commits, Issues und Pull Requests direkt mit Ihrer bestehenden Browser-Anmeldung (auch für private Repositories) anzuzeigen.</li>
     </ul>
-  </li>
-  <li>Klicken Sie auf <strong><code class="language-plaintext highlighter-rouge">GitHub-Anmeldung &amp; Berechtigungen prüfen</code></strong>.</li>
-  <li>Nach erfolgreicher grüner Bestätigung füllt MarkSketch automatisch folgende Daten aus:
+
+  </div>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="wie-ist-ihr-token-geschtzt-aes-256-gcm--dpapi">Wie ist Ihr Token geschützt? (AES-256-GCM · DPAPI)</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/thumb_autosave_lock.jpg" alt="Wie ist Ihr Token geschützt? (AES-256-GCM · DPAPI)" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
     <ul>
-      <li><strong>GitHub-Benutzername</strong></li>
-      <li><strong>Standard-Commit-Autor / E-Mail</strong> <em>(falls noch leer)</em></li>
-      <li><strong>Berechtigungsstatus</strong> (<code class="language-plaintext highlighter-rouge">repo</code>- bzw. <code class="language-plaintext highlighter-rouge">Fine-grained</code>-Schreibrecht)</li>
-      <li><strong>Liste Ihrer GitHub-Repositories</strong></li>
+      <li><strong>Niemals im Klartext im Arbeitsordner oder in <code class="language-plaintext highlighter-rouge">.git/config</code></strong>: Ihr PAT wird niemals im Projektordner oder in <code class="language-plaintext highlighter-rouge">.git/config</code> abgelegt — selbst wenn Sie ein Repository öffentlich teilen, kann Ihr Token nicht abfließen.</li>
+      <li><strong>macOS</strong>: Verschlüsselt via <strong>AES-256-GCM</strong> in einer app-privaten Sicherheitsdatei (Dateirechte <code class="language-plaintext highlighter-rouge">0600</code> nur für den Eigentümer) und ausschließlich kurzzeitig im Arbeitsspeicher für HTTPS-Push/Pull entschlüsselt.</li>
+      <li><strong>Windows</strong>: Gesichert im benutzergebundenen <strong>Windows DPAPI</strong>-Speicher (nur unter Ihrem Windows-Konto entschlüsselbar) mit sicherer Übergabe an <code class="language-plaintext highlighter-rouge">git.exe</code>.</li>
     </ul>
-  </li>
-</ol>
 
-<hr />
+  </div>
+</section>
 
-<h2 id="schritt-3-remote-repository-origin-verbinden--testen">SCHRITT 3. Remote-Repository (<code class="language-plaintext highlighter-rouge">origin</code>) verbinden &amp; testen</h2>
+<section class="ms-doc-section">
+  <h2 id="hufige-fragen--fehlerbehebung-faq">Häufige Fragen &amp; Fehlerbehebung (FAQ)</h2>
 
-<p>Falls Sie noch kein Repository auf GitHub angelegt haben, erstellen Sie zuvor unter <a href="https://github.com/new">github.com/new</a> ein öffentliches oder privates Repository.</p>
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/course_03_developer.jpg" alt="Häufige Fragen &amp; Fehlerbehebung (FAQ)" loading="lazy" />
+</figure>
 
-<ol>
-  <li><strong>Remote-URL (<code class="language-plaintext highlighter-rouge">origin</code>) festlegen</strong>:
-    <ul>
-      <li><strong>Am einfachsten (Repository-Auswahl)</strong>: Wählen Sie Ihr Repository direkt aus dem Menü <strong><code class="language-plaintext highlighter-rouge">Meine GitHub-Repositories</code></strong> — die HTTPS-Adresse wird automatisch eingetragen.</li>
-      <li><strong>Manuelle Eingabe</strong>: Kopieren Sie auf GitHub unter <strong><code class="language-plaintext highlighter-rouge">&lt;&gt; Code</code> → <code class="language-plaintext highlighter-rouge">HTTPS</code></strong> die Adresse (z. B. <code class="language-plaintext highlighter-rouge">https://github.com/benutzername/meine-notizen.git</code>) und fügen Sie sie ein.</li>
-      <li><em>(Tipp: Fügen Sie eine SSH-Adresse wie <code class="language-plaintext highlighter-rouge">git@github.com:...</code> ein, bietet MarkSketch sofort die Schaltfläche <strong><code class="language-plaintext highlighter-rouge">SSH-URL in HTTPS umwandeln</code></strong> an.)</em></li>
-    </ul>
-  </li>
-  <li>Klicken Sie auf <strong><code class="language-plaintext highlighter-rouge">Verbindung testen (HTTPS + Schreibrechte)</code></strong>, um Erreichbarkeit und Schreibberechtigung zu prüfen.</li>
-  <li>Prüfen Sie unten <strong>Commit-Autor (<code class="language-plaintext highlighter-rouge">user.name</code> / <code class="language-plaintext highlighter-rouge">user.email</code>)</strong> und klicken Sie rechts unten auf <strong><code class="language-plaintext highlighter-rouge">Verschlüsselt speichern</code></strong>.</li>
-</ol>
+  <article class="ms-doc-article">
+    <h3 id="f1-fehler-401-bad-credentials-oder-authentifizierung-fehlgeschlagen">F1. Fehler <code class="language-plaintext highlighter-rouge">401 Bad credentials</code> oder Authentifizierung fehlgeschlagen</h3>
 
-<hr />
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/download/download_license_key.jpg" alt="F1. Fehler 401 Bad credentials oder Authentifizierung fehlgeschlagen" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<h2 id="schritt-4-täglicher-sync-pull-push--github-im-browser-öffnen">SCHRITT 4. Täglicher Sync: Pull, Push &amp; GitHub im Browser öffnen</h2>
+        <ul>
+          <li>Häufige Ursachen sind ein normales GitHub-Passwort statt eines PATs, versehentliche Leerzeichen am Anfang/Ende oder ein abgelaufenes Token.</li>
+          <li>Erstellen Sie unter Schritt 1 ein neues Token, fügen Sie es sauber ein und klicken Sie auf <strong><code class="language-plaintext highlighter-rouge">GitHub-Anmeldung &amp; Berechtigungen prüfen</code></strong>.</li>
+        </ul>
 
-<p>Nach der Einrichtung synchronisieren Sie ganz ohne Terminal per Mausklick:</p>
+      </div>
+</div>
+  </article>
 
-<ul>
-  <li><strong>Pull (Änderungen abrufen)</strong>: Holt neue Stände von anderen Geräten. Bei abweichenden Verläufen informiert MarkSketch klar über nötige Schritte.</li>
-  <li><strong>Commit &amp; Push (auf GitHub sichern)</strong>: Geänderte Dateien stagen (<code class="language-plaintext highlighter-rouge">+</code>), Commit-Nachricht eingeben, <strong>Committen</strong> und anschließend <strong>Push</strong> klicken <em>(beim ersten Push wird der Upstream-Branch automatisch verknüpft)</em>.</li>
-  <li><strong>Sync-Status-Badges</strong>: In der Branch-Leiste zeigen <strong><code class="language-plaintext highlighter-rouge">↑N</code></strong> (ausstehende lokale Commits) und <strong><code class="language-plaintext highlighter-rouge">↓N</code></strong> (verfügbare Remote-Commits) den Stand auf einen Blick.</li>
-  <li><strong>GitHub-Repository direkt im Standardbrowser öffnen (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</strong>: Klicken Sie in der Git-Seitenleiste auf die angezeigte <strong><code class="language-plaintext highlighter-rouge">github.com/...</code>-Remote-Adresse</strong> oder klicken Sie im Datei-Explorer mit der rechten Maustaste auf den verknüpften Arbeitsbereich und wählen <strong><code class="language-plaintext highlighter-rouge">GitHub — Im Standardbrowser öffnen</code></strong>, um Commits, Issues und Pull Requests direkt mit Ihrer bestehenden Browser-Anmeldung (auch für private Repositories) anzuzeigen.</li>
-</ul>
+  <article class="ms-doc-article">
+    <h3 id="f2-anmeldung-klappt-aber-push-meldet-403-permission-denied">F2. Anmeldung klappt, aber <code class="language-plaintext highlighter-rouge">Push</code> meldet <code class="language-plaintext highlighter-rouge">403 Permission denied</code></h3>
 
-<hr />
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_git_diff_pat.jpg" alt="F2. Anmeldung klappt, aber Push meldet 403 Permission denied" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<h2 id="wie-ist-ihr-token-geschützt-aes-256-gcm--dpapi">Wie ist Ihr Token geschützt? (AES-256-GCM · DPAPI)</h2>
+        <ul>
+          <li>Dem Token fehlt das <strong>Schreibrecht</strong> für das Repository:
+            <ul>
+              <li><strong>Classic Token</strong>: Prüfen Sie, ob beim Erstellen <strong><code class="language-plaintext highlighter-rouge">repo</code></strong> angehakt war.</li>
+              <li><strong>Fine-grained Token</strong>: Prüfen Sie, ob unter <strong>Repository access</strong> das gewünschte Repository eingeschlossen ist und unter <strong>Permissions → <code class="language-plaintext highlighter-rouge">+ Add permissions</code></strong> das Recht <strong><code class="language-plaintext highlighter-rouge">Contents</code></strong> auf <strong><code class="language-plaintext highlighter-rouge">Read and write</code></strong> steht <em>(bei <code class="language-plaintext highlighter-rouge">Repositories 0</code> funktioniert der Login, aber Push liefert <code class="language-plaintext highlighter-rouge">403</code>)</em>.</li>
+            </ul>
+          </li>
+        </ul>
 
-<ul>
-  <li><strong>Niemals im Klartext im Arbeitsordner oder in <code class="language-plaintext highlighter-rouge">.git/config</code></strong>: Ihr PAT wird niemals im Projektordner oder in <code class="language-plaintext highlighter-rouge">.git/config</code> abgelegt — selbst wenn Sie ein Repository öffentlich teilen, kann Ihr Token nicht abfließen.</li>
-  <li><strong>macOS</strong>: Verschlüsselt via <strong>AES-256-GCM</strong> in einer app-privaten Sicherheitsdatei (Dateirechte <code class="language-plaintext highlighter-rouge">0600</code> nur für den Eigentümer) und ausschließlich kurzzeitig im Arbeitsspeicher für HTTPS-Push/Pull entschlüsselt.</li>
-  <li><strong>Windows</strong>: Gesichert im benutzergebundenen <strong>Windows DPAPI</strong>-Speicher (nur unter Ihrem Windows-Konto entschlüsselbar) mit sicherer Übergabe an <code class="language-plaintext highlighter-rouge">git.exe</code>.</li>
-</ul>
+      </div>
+</div>
+  </article>
 
-<hr />
+  <article class="ms-doc-article">
+    <h3 id="f3-eine-gitgithubcomuserrepogit-adresse-verbindet-sich-nicht">F3. Eine <code class="language-plaintext highlighter-rouge">git@github.com:user/repo.git</code>-Adresse verbindet sich nicht</h3>
 
-<h2 id="häufige-fragen--fehlerbehebung-faq">Häufige Fragen &amp; Fehlerbehebung (FAQ)</h2>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_cloud_sync.jpg" alt="F3. Eine git@github.com:user/repo.git-Adresse verbindet sich nicht" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<h3 id="f1-fehler-401-bad-credentials-oder-authentifizierung-fehlgeschlagen">F1. Fehler <code class="language-plaintext highlighter-rouge">401 Bad credentials</code> oder Authentifizierung fehlgeschlagen</h3>
-<ul>
-  <li>Häufige Ursachen sind ein normales GitHub-Passwort statt eines PATs, versehentliche Leerzeichen am Anfang/Ende oder ein abgelaufenes Token.</li>
-  <li>Erstellen Sie unter Schritt 1 ein neues Token, fügen Sie es sauber ein und klicken Sie auf <strong><code class="language-plaintext highlighter-rouge">GitHub-Anmeldung &amp; Berechtigungen prüfen</code></strong>.</li>
-</ul>
+        <ul>
+          <li>MarkSketch nutzt für eine einfache Einrichtung ohne SSH-Schlüsselverwaltung konsequent <strong>HTTPS + PAT</strong>.</li>
+          <li>Tragen Sie <code class="language-plaintext highlighter-rouge">https://github.com/user/repo.git</code> ein oder klicken Sie unter dem Eingabefeld auf <strong><code class="language-plaintext highlighter-rouge">SSH-URL in HTTPS umwandeln</code></strong>.</li>
+        </ul>
 
-<h3 id="f2-anmeldung-klappt-aber-push-meldet-403-permission-denied">F2. Anmeldung klappt, aber <code class="language-plaintext highlighter-rouge">Push</code> meldet <code class="language-plaintext highlighter-rouge">403 Permission denied</code></h3>
-<ul>
-  <li>Dem Token fehlt das <strong>Schreibrecht</strong> für das Repository:
-    <ul>
-      <li><strong>Classic Token</strong>: Prüfen Sie, ob beim Erstellen <strong><code class="language-plaintext highlighter-rouge">repo</code></strong> angehakt war.</li>
-      <li><strong>Fine-grained Token</strong>: Prüfen Sie, ob unter <strong>Repository access</strong> das gewünschte Repository eingeschlossen ist und unter <strong>Permissions → <code class="language-plaintext highlighter-rouge">+ Add permissions</code></strong> das Recht <strong><code class="language-plaintext highlighter-rouge">Contents</code></strong> auf <strong><code class="language-plaintext highlighter-rouge">Read and write</code></strong> steht <em>(bei <code class="language-plaintext highlighter-rouge">Repositories 0</code> funktioniert der Login, aber Push liefert <code class="language-plaintext highlighter-rouge">403</code>)</em>.</li>
-    </ul>
-  </li>
-</ul>
+      </div>
+</div>
+  </article>
 
-<h3 id="f3-eine-gitgithubcomuserrepogit-adresse-verbindet-sich-nicht">F3. Eine <code class="language-plaintext highlighter-rouge">git@github.com:user/repo.git</code>-Adresse verbindet sich nicht</h3>
-<ul>
-  <li>MarkSketch nutzt für eine einfache Einrichtung ohne SSH-Schlüsselverwaltung konsequent <strong>HTTPS + PAT</strong>.</li>
-  <li>Tragen Sie <code class="language-plaintext highlighter-rouge">https://github.com/user/repo.git</code> ein oder klicken Sie unter dem Eingabefeld auf <strong><code class="language-plaintext highlighter-rouge">SSH-URL in HTTPS umwandeln</code></strong>.</li>
-</ul>
+  <article class="ms-doc-article">
+    <h3 id="f4-token-verloren-oder-einrichtung-auf-einem-zweiten-pc">F4. Token verloren oder Einrichtung auf einem zweiten PC</h3>
 
-<h3 id="f4-token-verloren-oder-einrichtung-auf-einem-zweiten-pc">F4. Token verloren oder Einrichtung auf einem zweiten PC</h3>
-<ul>
-  <li>Bestehende Tokens lassen sich auf GitHub nicht erneut anzeigen. Erstellen Sie unter <strong>Settings → Developer settings → Personal access tokens</strong> einfach ein neues Token und widerrufen (<code class="language-plaintext highlighter-rouge">Revoke</code> / <code class="language-plaintext highlighter-rouge">Delete</code>) Sie nicht mehr benötigte alte Schlüssel.</li>
-</ul>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_autosave_lock.jpg" alt="F4. Token verloren oder Einrichtung auf einem zweiten PC" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<hr />
+        <ul>
+          <li>Bestehende Tokens lassen sich auf GitHub nicht erneut anzeigen. Erstellen Sie unter <strong>Settings → Developer settings → Personal access tokens</strong> einfach ein neues Token und widerrufen (<code class="language-plaintext highlighter-rouge">Revoke</code> / <code class="language-plaintext highlighter-rouge">Delete</code>) Sie nicht mehr benötigte alte Schlüssel.</li>
+        </ul>
 
-<table>
-  <tbody>
-    <tr>
-      <td><a href="/de/start/git/02-commits-snapshots-branches.html">← Zurück: 7.2 Commits, Snapshots &amp; Branches</a></td>
-      <td><a href="/de/start/">Handbuch-Startseite</a></td>
-      <td><a href="/de/start/ai/01-api-keys-security.html">Weiter: 8.1 KI-API-Schlüssel &amp; Verschlüsselung →</a></td>
-    </tr>
-  </tbody>
-</table>
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <table>
+        <tbody>
+          <tr>
+            <td><a href="/de/start/git/02-commits-snapshots-branches.html">← Zurück: 7.2 Commits, Snapshots &amp; Branches</a></td>
+            <td><a href="/de/start/">Handbuch-Startseite</a></td>
+            <td><a href="/de/start/ai/01-api-keys-security.html">Weiter: 8.1 KI-API-Schlüssel &amp; Verschlüsselung →</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+  </article>
+</section>
 
     </div>
 
@@ -1794,23 +2173,54 @@
     background: #4ade80;
     display: inline-block;
   }
-  .mq-footer-mail {
+  .mq-footer-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .mq-footer-mail-inline {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 5px;
+    color: #475569;
     font-weight: 600;
-    color: #334155;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 999px;
-    padding: 4px 12px;
     text-decoration: none;
-    transition: border-color 0.14s ease, color 0.14s ease;
+    transition: color 0.14s ease;
   }
-  .mq-footer-mail:hover {
-    border-color: #2563eb;
+  .mq-footer-mail-inline:hover {
     color: #2563eb;
+  }
+  .mq-footer-langs {
+    border-top: 1px solid #eef2f6;
+    padding: 0.85rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.79rem;
+  }
+  .mq-footer-lang-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.79rem;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.14s ease, background 0.14s ease;
+  }
+  .mq-footer-lang-link:hover {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.06);
+  }
+  .mq-footer-lang-link.is-active {
+    color: #0f172a;
+    font-weight: 700;
+    background: #e2e8f0;
   }
   .mq-footer-bottom {
     border-top: 1px solid #e2e8f0;
@@ -1832,9 +2242,9 @@
 
 <footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 pb-4 align-items-start">
-      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
-      <div class="col-lg-4">
+    <div class="row g-4 pb-4 align-items-start justify-content-between">
+      <!-- 좌측: 브랜드 소개 + 공식 스토어 버튼 + 5대 플랫폼 목록 -->
+      <div class="col-lg-5">
         <div class="d-flex align-items-center gap-2 mb-2">
           <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
@@ -1875,113 +2285,106 @@
           </a>
         </div>
 
-        <a href="mailto:support@jiny.app" class="mq-footer-mail">
-          <i class="bi bi-envelope"></i>
-          <span>support@jiny.app</span>
-        </a>
+        <!-- 5대 플랫폼 목록 (스토어 버튼 하단) -->
+        <div class="mq-footer-platforms">
+          <span>macOS</span><span>·</span><span>Windows</span><span>·</span><span>iPad</span><span>·</span><span>iPhone</span><span>·</span><span>Android</span>
+        </div>
       </div>
 
-      <!-- 2열: 제품 -->
-      <div class="col-6 col-md-4 col-lg-2">
-        <div class="mq-footer-heading">Produkt</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/de/feature.html" class="mq-footer-link">Funktionen</a>
-          </li>
-          
-          <li>
-            <a href="/de/pricing.html" class="mq-footer-link">Preise & Pläne</a>
-          </li>
-          
-          <li>
-            <a href="/de/download.html" class="mq-footer-link">Download-Center</a>
-          </li>
-          
-          <li>
-            <a href="/de/start/getting-started/01-install.html" class="mq-footer-link">Installation</a>
-          </li>
-          
-          <li>
-            <a href="/de/changelog.html" class="mq-footer-link">Änderungsprotokoll (v1.1.1)</a>
-          </li>
-          
-        </ul>
-      </div>
+      <!-- 우측: 제품 & 매뉴얼 2열 배치 -->
+      <div class="col-lg-6 ms-lg-auto">
+        <div class="row g-4 justify-content-lg-end">
+          <div class="col-6 col-sm-5 col-lg-5">
+            <div class="mq-footer-heading">Produkt</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/de/feature.html" class="mq-footer-link">Funktionen</a>
+              </li>
+              
+              <li>
+                <a href="/de/pricing.html" class="mq-footer-link">Preise & Pläne</a>
+              </li>
+              
+              <li>
+                <a href="/de/download.html" class="mq-footer-link">Download-Center</a>
+              </li>
+              
+              <li>
+                <a href="/de/start/getting-started/01-install.html" class="mq-footer-link">Installation</a>
+              </li>
+              
+              <li>
+                <a href="/de/changelog.html" class="mq-footer-link">Änderungsprotokoll (v1.1.1)</a>
+              </li>
+              
+            </ul>
+          </div>
 
-      <!-- 3열: 매뉴얼 -->
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">Dokumentation</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/de/start/"
-               
-               class="mq-footer-link">Benutzerhandbuch</a>
-          </li>
-          
-          <li>
-            <a href="/de/syntax/"
-               
-               class="mq-footer-link">Standard- & Markdown2-Syntax</a>
-          </li>
-          
-          <li>
-            <a href="/de/syntax/extended/07-charts-collapse.html"
-               
-               class="mq-footer-link">8 Offline-Charts & Collapse</a>
-          </li>
-          
-          <li>
-            <a href="/de/start/export/01-export-formats.html"
-               
-               class="mq-footer-link">7 Exportformate (PPTX·DOCX)</a>
-          </li>
-          
-          <li>
-            <a href="/de/start/workspace/01-workspace-explorer.html"
-               
-               class="mq-footer-link">Arbeitsbereiche</a>
-          </li>
-          
-        </ul>
-      </div>
-
-      <!-- 4열: 특화 기능 · 지원 -->
-      <div class="col-12 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">Tools & Support</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/de/annotation/" class="mq-footer-link">Tinte, Folien & MP4</a>
-          </li>
-          
-          <li>
-            <a href="/de/git/" class="mq-footer-link">Integriertes Git</a>
-          </li>
-          
-          <li>
-            <a href="/de/ai/" class="mq-footer-link">BYOK-KI-Studio</a>
-          </li>
-          
-          <li>
-            <a href="/de/support.html" class="mq-footer-link">Support & FAQ</a>
-          </li>
-          
-          <li>
-            <a href="/de/privacy.html" class="mq-footer-link">AGB & Datenschutz</a>
-          </li>
-          
-        </ul>
+          <div class="col-6 col-sm-6 col-lg-5">
+            <div class="mq-footer-heading">Dokumentation</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/de/start/"
+                   
+                   class="mq-footer-link">Benutzerhandbuch</a>
+              </li>
+              
+              <li>
+                <a href="/de/syntax/"
+                   
+                   class="mq-footer-link">Standard- & Markdown2-Syntax</a>
+              </li>
+              
+              <li>
+                <a href="/de/syntax/extended/07-charts-collapse.html"
+                   
+                   class="mq-footer-link">8 Offline-Charts & Collapse</a>
+              </li>
+              
+              <li>
+                <a href="/de/start/export/01-export-formats.html"
+                   
+                   class="mq-footer-link">7 Exportformate (PPTX·DOCX)</a>
+              </li>
+              
+              <li>
+                <a href="/de/start/workspace/01-workspace-explorer.html"
+                   
+                   class="mq-footer-link">Arbeitsbereiche</a>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <!-- 하단 언어 선택 바 (7개 국어 · 중앙 배치) -->
+    <div class="mq-footer-langs" aria-label="Language selection">
+      <a href="/" class="mq-footer-lang-link " data-lang="en">English</a>
+      <a href="/ko/" class="mq-footer-lang-link " data-lang="ko">한국어</a>
+      <a href="/jp/" class="mq-footer-lang-link " data-lang="jp">日本語</a>
+      <a href="/zh/" class="mq-footer-lang-link " data-lang="zh">中文</a>
+      <a href="/de/" class="mq-footer-lang-link is-active" data-lang="de">Deutsch</a>
+      <a href="/es/" class="mq-footer-lang-link " data-lang="es">Español</a>
+      <a href="/fr/" class="mq-footer-lang-link " data-lang="fr">Français</a>
+    </div>
+
+    <!-- 하단 바: 그레이스케일 로고 + 저작권 + 문의 메일 + 정책 링크 -->
     <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mq-footer-gray-brand text-secondary">
         <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
         <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. Alle Rechte vorbehalten.</span>
-        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
+        <span class="text-muted">·</span>
+        <a href="mailto:support@jiny.app" class="mq-footer-mail-inline">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>support@jiny.app</span>
+        </a>
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
         <a href="/de/support.html" class="mq-footer-link" style="font-size: 0.79rem;">Support</a>

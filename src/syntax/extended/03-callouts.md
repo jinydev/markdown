@@ -11,9 +11,14 @@ version: MarkSketch v1.1.1
 
 Use semantic color-coded callout containers to spotlight lecture tips, important reminders, warnings, and critical notices.
 
----
-
+<section class="ms-doc-section" markdown="1">
 ## 1. Basic Syntax, Shorthand Forms & 5 Callout Types
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/thumb_syntax_lists_quotes.jpg' | relative_url }}" alt="1. Basic Syntax, Shorthand Forms & 5 Callout Types" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 Both standard `:::callout{type title="Title"}` and brace-free shorthand (`:::tip Title`, `:::warning Caution`, `:::caution`, `:::info`, `:::note`) are supported:
 
@@ -28,19 +33,43 @@ Write `:::tip`, `:::warning`, `:::caution`, `:::info`, or `:::note` directly wit
 :::
 ```
 
+</div>
+
+<article class="ms-doc-article" markdown="1">
 ### Five Supported Callout Types
+
+<div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="{{ '/assets/img/features/thumb_syntax_lists_quotes.jpg' | relative_url }}" alt="Five Supported Callout Types" loading="lazy">
+</figure>
+<div class="ms-doc-article-body" markdown="1">
+
 - **`note` (Default title: Note)** — Supplemental notes and background context → GitHub Export: `> [!NOTE]`
 - **`info` (Default title: Info)** — Core guidance and reference notices → GitHub Export: `> [!NOTE]` *(macOS · iPad/iPhone · Windows)*
 - **`tip` (Default title: Tip)** — Practical advice and shortcut recommendations → GitHub Export: `> [!TIP]`
+
+</div>
+</div>
+
+<div class="ms-doc-article-wide" markdown="1">
+
 - **`warning` (Default title: Warning)** — Pitfalls and precautions → GitHub Export: `> [!WARNING]`
 - **`danger` (Default title: Danger)** — Security or data-loss alerts → GitHub Export: `> [!CAUTION]` *(Android also accepts `important` and `caution` aliases)*
-
 - Omitting `title="..."` automatically displays the localized default title for that callout type.
 - **Cross-Platform Support**: `note`, `tip`, `warning`, and `danger` render consistently across **macOS, Windows, iPad/iPhone, and Android** (`info` is also supported on macOS/iPadOS/Windows, and `important`/`caution` aliases on Android). GitHub-Compatible Export converts all types cleanly to official GitHub Alerts on every platform.
 
----
+</div>
+</article>
+</section>
 
+<section class="ms-doc-section" markdown="1">
 ## 2. Practical Examples
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/manual_03_syntax.jpg' | relative_url }}" alt="2. Practical Examples" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 ```markdown
 :::callout{tip title="Workflow Tip"}
@@ -72,9 +101,17 @@ Never write API keys or Personal Access Tokens (PATs) inside Markdown documents 
   <div class="small text-dark">Never write API keys or Personal Access Tokens (PATs) inside Markdown documents — always store them in <strong>Settings (<code>⌘,</code>)</strong> encrypted storage.</div>
 </div>
 
----
+</div>
+</section>
 
+<section class="ms-doc-section" markdown="1">
 ## 3. Direct Preview Editing & External Sharing
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/git/promo_git_github_sync.jpg' | relative_url }}" alt="3. Direct Preview Editing & External Sharing" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 - **Direct Editing**: Click inside any callout box in Preview mode to edit text directly.
 - **Automatic GitHub Alerts Conversion**: **File → Export → GitHub-Compatible Standard Markdown (`.md`)** converts callout containers into standard GitHub Alerts (`> [!TIP]`, `> [!WARNING]`, `> [!CAUTION]`).
@@ -83,3 +120,6 @@ Never write API keys or Personal Access Tokens (PATs) inside Markdown documents 
 ---
 
 [← Previous: 2.2 Multi-Column Layouts]({{ '/syntax/extended/02-columns.html' | relative_url }}) | [Extended Overview]({{ '/syntax/extended/' | relative_url }}) | [Next: 2.4 Modular Document Split & Inline Merge →]({{ '/syntax/extended/04-includes.html' | relative_url }})
+
+</div>
+</section>

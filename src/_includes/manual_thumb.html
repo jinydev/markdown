@@ -1,0 +1,11 @@
+<div class="d-flex flex-column flex-sm-row align-items-sm-center gap-3 my-3 py-2" style="border-bottom: 1px solid #f1f5f9;">
+  <img src="{{ include.img | relative_url }}"
+       alt="{{ include.caption | default: page.title | strip_html | escape }}"
+       loading="lazy"
+       style="width: 168px; max-width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; border: 1px solid #e2e8f0; flex-shrink: 0; display: block;">
+  {% if include.caption %}
+  <div class="small text-secondary" style="line-height: 1.55;">
+    {{ include.caption }}
+  </div>
+  {% endif %}
+</div>

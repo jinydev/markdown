@@ -770,22 +770,190 @@
     margin-top: 0.25rem;
     margin-bottom: 1.15rem;
   }
-  .bd-content > h2 {
-    font-size: 1.32rem;
-    font-weight: 750;
+  .bd-content > h2,
+  .bd-content section.ms-doc-section > h2,
+  .bd-content section.ms-doc-major > h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
     color: #0f172a;
     margin-top: 2.35rem;
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.45rem;
-    border-bottom: 1px solid #eef2f6;
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
     letter-spacing: -0.015em;
   }
-  .bd-content > h3 {
+  .bd-content > h3,
+  .bd-content article.ms-doc-article > h3,
+  .bd-content section.ms-doc-topic > h3 {
     font-size: 1.08rem;
     font-weight: 700;
-    color: #1e293b;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 0.95rem;
+  }
+  .bd-content > h3 {
     margin-top: 1.65rem;
     margin-bottom: 0.6rem;
+  }
+  /* Semantic editorial hierarchy:
+     - <section class="ms-doc-section"> (##): Title -> Wide Visual Image -> Overview Explanation -> nested <article>s
+     - <article class="ms-doc-article"> (###): Title -> Left Thumbnail + generous 2rem gap + Right Lead & Bullets
+       (Mobile <768px: Title -> Thumbnail -> Lead -> Bullets vertically) */
+  .ms-doc-section {
+    padding: 0.6rem 0 1.4rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+  .ms-doc-section > h2 {
+    margin-top: 1.35rem !important;
+  }
+  .ms-doc-section-media {
+    margin: 0.95rem 0 1rem;
+  }
+  .ms-doc-section-media img {
+    width: 100%;
+    aspect-ratio: 16 / 8.5;
+    max-height: 300px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-section-intro {
+    margin-bottom: 1.35rem;
+  }
+  .ms-doc-section-intro p {
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-section-intro p:first-child {
+    font-weight: 500;
+    color: #1e293b;
+  }
+  .ms-doc-section-intro p:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article,
+  .ms-doc-topic {
+    padding: 1.45rem 0 1.55rem;
+    border-top: 1px solid #eef2f6;
+  }
+  .ms-doc-article:last-child {
+    padding-bottom: 0.45rem;
+  }
+  .ms-doc-article-grid,
+  .ms-doc-topic-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .ms-doc-article-media,
+  .ms-doc-topic-media {
+    width: 215px;
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .ms-doc-article-media img,
+  .ms-doc-topic-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-article-body,
+  .ms-doc-topic-body {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .ms-doc-article-lead,
+  .ms-doc-article-body > p:first-child,
+  .ms-doc-topic-lead {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1.65;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+  }
+  .ms-doc-article-body ul,
+  .ms-doc-article-body ol,
+  .ms-doc-topic-body ul,
+  .ms-doc-topic-body ol {
+    margin-bottom: 0;
+    padding-left: 1.2rem;
+  }
+  .ms-doc-article-body li,
+  .ms-doc-topic-body li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-body li:last-child,
+  .ms-doc-topic-body li:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article-body > p:not(.ms-doc-article-lead) {
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide {
+    margin-top: 0.95rem;
+  }
+  .ms-doc-article-wide ul,
+  .ms-doc-article-wide ol {
+    margin-bottom: 0.5rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-article-wide li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-wide p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide > :last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-section-intro ul,
+  .ms-doc-section-intro ol {
+    margin-bottom: 0.65rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-section-intro li {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-section-intro > :last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 767.98px) {
+    .ms-doc-section-media img {
+      aspect-ratio: 16 / 9.5;
+      max-height: 220px;
+    }
+    .ms-doc-article-grid,
+    .ms-doc-topic-grid {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .ms-doc-article-media,
+    .ms-doc-topic-media {
+      width: 100%;
+    }
   }
   .bd-content > p,
   .bd-content > ul li,
@@ -829,16 +997,96 @@
     margin: 2rem 0;
     opacity: 1;
   }
-  .bd-content pre {
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
+  .bd-content div.highlighter-rouge {
+    margin: 1.15rem 0;
   }
+  .bd-content div.highlight,
+  .bd-content .highlight {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0;
+    border-radius: 0;
+  }
+  .bd-content pre,
+  .bd-content .highlight pre {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    padding: 1.05rem 1.25rem !important;
+    margin: 0 !important;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.68;
+  }
+  .bd-content pre code,
+  .bd-content .highlight pre code {
+    background: transparent !important;
+    color: #f1f5f9 !important;
+    padding: 0 !important;
+    font-size: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  /* High-contrast Dark Studio Rouge Syntax Palette (WCAG AAA on #0f172a) */
+  .bd-content .highlight .p,
+  .bd-content .highlight .pi { color: #38bdf8 !important; font-weight: 600; }
+  .bd-content .highlight .gh,
+  .bd-content .highlight .gu { color: #93c5fd !important; font-weight: 700; }
+  .bd-content .highlight .gs { color: #ffffff !important; font-weight: 700; }
+  .bd-content .highlight .ge,
+  .bd-content .highlight .ges { color: #e2e8f0 !important; font-style: italic; }
+  .bd-content .highlight .gt { color: #a5b4fc !important; }
+  .bd-content .highlight .sb,
+  .bd-content .highlight .s,
+  .bd-content .highlight .s1,
+  .bd-content .highlight .s2,
+  .bd-content .highlight .sc,
+  .bd-content .highlight .sh,
+  .bd-content .highlight .si,
+  .bd-content .highlight .sr,
+  .bd-content .highlight .ss,
+  .bd-content .highlight .sx { color: #86efac !important; }
+  .bd-content .highlight .nv,
+  .bd-content .highlight .na,
+  .bd-content .highlight .nl { color: #fcd34d !important; }
+  .bd-content .highlight .se { color: #f9a8d4 !important; font-weight: 600; }
+  .bd-content .highlight .nt,
+  .bd-content .highlight .k,
+  .bd-content .highlight .kc,
+  .bd-content .highlight .kd,
+  .bd-content .highlight .kn,
+  .bd-content .highlight .kp,
+  .bd-content .highlight .kr,
+  .bd-content .highlight .kt,
+  .bd-content .highlight .o { color: #c4b5fd !important; }
+  .bd-content .highlight .m,
+  .bd-content .highlight .mi,
+  .bd-content .highlight .mf,
+  .bd-content .highlight .mh,
+  .bd-content .highlight .mo,
+  .bd-content .highlight .nb,
+  .bd-content .highlight .nc,
+  .bd-content .highlight .nf,
+  .bd-content .highlight .nn,
+  .bd-content .highlight .no { color: #7dd3fc !important; }
+  .bd-content .highlight .c,
+  .bd-content .highlight .c1,
+  .bd-content .highlight .cm,
+  .bd-content .highlight .cp,
+  .bd-content .highlight .cs,
+  .bd-content .highlight .go,
+  .bd-content .highlight .gp { color: #94a3b8 !important; }
+  .bd-content .highlight .gd,
+  .bd-content .highlight .err,
+  .bd-content .highlight .gr { color: #fca5a5 !important; }
+  .bd-content .highlight .gi { color: #86efac !important; }
   .bd-content code:not(pre code) {
     background: #f1f5f9;
-    color: #1e293b;
-    padding: 0.12rem 0.38rem;
+    color: #0f172a;
+    padding: 0.14rem 0.42rem;
     border-radius: 5px;
     font-size: 0.86em;
+    border: 1px solid #e2e8f0;
   }
 </style>
 
@@ -1487,91 +1735,118 @@
   
 </figure>
 
-<h2 id="1-基于文档坐标系的-11-滚动与缩放同步">1. 基于文档坐标系的 1:1 滚动与缩放同步</h2>
+<section class="ms-doc-section">
+  <h2 id="section">1. 基于文档坐标系的 1:1 滚动与缩放同步</h2>
 
-<p>传统的屏幕画笔工具只是在显示器顶层覆盖一层透明玻璃，只要文档稍微滚动或缩放，画好的线条就会立刻和文字错位。</p>
-
-<p>MarkSketch 的批注图层 <strong>直接绑定在 Markdown 渲染文档的内部坐标系中</strong>：</p>
-<ul>
-  <li><strong>滚动精准跟随</strong>：上下自由滚动长文档时，所有下划线、箭头与文字旁注都会牢牢吸附在对应段落和代码行上同步移动。</li>
-  <li><strong>缩放比例跟随</strong>：授课时无论放大还是缩小字号（macOS <code class="language-plaintext highlighter-rouge">⌘+</code>/<code class="language-plaintext highlighter-rouge">⌘-</code>/<code class="language-plaintext highlighter-rouge">⌘0</code>、Windows 缩放按钮/<code class="language-plaintext highlighter-rouge">Ctrl+0</code>、移动端双指捏合缩放），矢量笔迹都会以完全一致的比例与位置保持锐利对齐。</li>
-  <li><strong>左右扩展边距自由批注与宽幅预览（<code class="language-plaintext highlighter-rouge">v1.0.4</code> → <code class="language-plaintext highlighter-rouge">v1.1.0</code>）</strong>：
-    <ul>
-      <li>在宽屏显示器与全屏状态下，正文阅读宽度已舒展至 <strong><code class="language-plaintext highlighter-rouge">1020px</code></strong>；不仅正文上方可写，<strong>文档左右两侧的宽敞留白区域也会自动开放为扩展批注区</strong>。在桌面端（Windows · macOS）、<strong>iPad</strong>、<strong>Galaxy Tab</strong>、<strong>展开的 Galaxy Z Fold</strong> 等宽屏设备上，您可以像在纸质书页边一样，在正文旁白自由添加批注、指向箭头与补充推导。</li>
-      <li>所有笔迹坐标均以正文左上角 <code class="language-plaintext highlighter-rouge">(0, 0)</code> 为基准原点存储（左侧留白为负 <code class="language-plaintext highlighter-rouge">x</code>、右侧留白为超出正文宽度的 <code class="language-plaintext highlighter-rouge">x</code>），因此无论调整窗口大小还是跨设备打开，正文与笔迹始终保持 1:1 精准对齐。</li>
-      <li>当包含页边批注的文档在 <strong>小窗口、iPhone、直板手机或折叠态 Z Fold</strong> 等窄屏设备上打开时，系统会自动开启 <strong>横向滚动</strong> 以完整呈现全部旁白笔记；而无页边批注的普通文档则不会出现多余的横向滚动条。</li>
-    </ul>
-  </li>
-</ul>
-
-<hr />
-
-<h2 id="2-不污染原文的-mkink-伴随文件无损存储">2. 不污染原文的 <code class="language-plaintext highlighter-rouge">.mkink</code> 伴随文件无损存储</h2>
-
-<figure class="my-4">
-  <img src="/assets/img/features/man_mkink_sidecar.jpg" alt="绝不改动原始 .md 文档一字一行，仅将透明矢量批注图层独立保存在 .mkink 伴随文件中，与滚动 1:1 锁定。" loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
-  
-  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
-    绝不改动原始 .md 文档一字一行，仅将透明矢量批注图层独立保存在 .mkink 伴随文件中，与滚动 1:1 锁定。
-  </figcaption>
-  
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/feature_ink_annotation.jpg" alt="1. 基于文档坐标系的 1:1 滚动与缩放同步" loading="lazy" />
 </figure>
 
-<p>MarkSketch 绝不会把批注数据混写进您的 Markdown（<code class="language-plaintext highlighter-rouge">.md</code>）源文件中。</p>
+  <div class="ms-doc-section-intro">
 
-<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>我的课程项目/
+    <p>传统的屏幕画笔工具只是在显示器顶层覆盖一层透明玻璃，只要文档稍微滚动或缩放，画好的线条就会立刻和文字错位。</p>
+
+    <p>MarkSketch 的批注图层 <strong>直接绑定在 Markdown 渲染文档的内部坐标系中</strong>：</p>
+    <ul>
+      <li><strong>滚动精准跟随</strong>：上下自由滚动长文档时，所有下划线、箭头与文字旁注都会牢牢吸附在对应段落和代码行上同步移动。</li>
+      <li><strong>缩放比例跟随</strong>：授课时无论放大还是缩小字号（macOS <code class="language-plaintext highlighter-rouge">⌘+</code>/<code class="language-plaintext highlighter-rouge">⌘-</code>/<code class="language-plaintext highlighter-rouge">⌘0</code>、Windows 缩放按钮/<code class="language-plaintext highlighter-rouge">Ctrl+0</code>、移动端双指捏合缩放），矢量笔迹都会以完全一致的比例与位置保持锐利对齐。</li>
+      <li><strong>左右扩展边距自由批注与宽幅预览（<code class="language-plaintext highlighter-rouge">v1.0.4</code> → <code class="language-plaintext highlighter-rouge">v1.1.0</code>）</strong>：
+        <ul>
+          <li>在宽屏显示器与全屏状态下，正文阅读宽度已舒展至 <strong><code class="language-plaintext highlighter-rouge">1020px</code></strong>；不仅正文上方可写，<strong>文档左右两侧的宽敞留白区域也会自动开放为扩展批注区</strong>。在桌面端（Windows · macOS）、<strong>iPad</strong>、<strong>Galaxy Tab</strong>、<strong>展开的 Galaxy Z Fold</strong> 等宽屏设备上，您可以像在纸质书页边一样，在正文旁白自由添加批注、指向箭头与补充推导。</li>
+          <li>所有笔迹坐标均以正文左上角 <code class="language-plaintext highlighter-rouge">(0, 0)</code> 为基准原点存储（左侧留白为负 <code class="language-plaintext highlighter-rouge">x</code>、右侧留白为超出正文宽度的 <code class="language-plaintext highlighter-rouge">x</code>），因此无论调整窗口大小还是跨设备打开，正文与笔迹始终保持 1:1 精准对齐。</li>
+          <li>当包含页边批注的文档在 <strong>小窗口、iPhone、直板手机或折叠态 Z Fold</strong> 等窄屏设备上打开时，系统会自动开启 <strong>横向滚动</strong> 以完整呈现全部旁白笔记；而无页边批注的普通文档则不会出现多余的横向滚动条。</li>
+        </ul>
+      </li>
+    </ul>
+
+  </div>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="mkink-">2. 不污染原文的 <code class="language-plaintext highlighter-rouge">.mkink</code> 伴随文件无损存储</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/man_mkink_sidecar.jpg" alt="2. 不污染原文的 .mkink 伴随文件无损存储" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>绝不改动原始 .md 文档一字一行，仅将透明矢量批注图层独立保存在 .mkink 伴随文件中，与滚动 1:1 锁定。</p>
+
+    <p>MarkSketch 绝不会把批注数据混写进您的 Markdown（<code class="language-plaintext highlighter-rouge">.md</code>）源文件中。</p>
+
+    <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>我的课程项目/
 ├── 01_架构介绍.md            ← 纯净标准 Markdown（绝不被批注数据污染）
 ├── 01_架构介绍.mkink         ← Markdown 矢量批注数据（v1）
 ├── 01_架构介绍.pdf           ← 原始 PDF（只读保护 · v1.1.0）
 ├── 01_架构介绍.pdf.mkink     ← PDF 多页矢量批注数据（v2 · 互不冲突）
 └── img/
     └── diagram.png
-</code></pre></div></div>
+</code></pre></div>    </div>
 
-<ul>
-  <li><strong>自动保存与还原</strong>：每画一笔或擦除一笔，系统都会自动写入同目录下的 <code class="language-plaintext highlighter-rouge">&lt;文档名&gt;.mkink</code> 文件，下次重新打开文档时自动无缝还原。</li>
-  <li><strong>空文件自动清理</strong>：当清空某篇文档的全部批注后，磁盘上不再需要的 <code class="language-plaintext highlighter-rouge">.mkink</code> 文件会自动清理。</li>
-  <li><strong>移动、重命名、删除全链路联动</strong>：
     <ul>
-      <li>在任意平台移动或重命名文档时，配套的 <code class="language-plaintext highlighter-rouge">.mkink</code> 文件会自动跟随迁移和改名。</li>
-      <li>删除文档时，关联的 <code class="language-plaintext highlighter-rouge">.mkink</code> 文件也会同步安全清理。</li>
+      <li><strong>自动保存与还原</strong>：每画一笔或擦除一笔，系统都会自动写入同目录下的 <code class="language-plaintext highlighter-rouge">&lt;文档名&gt;.mkink</code> 文件，下次重新打开文档时自动无缝还原。</li>
+      <li><strong>空文件自动清理</strong>：当清空某篇文档的全部批注后，磁盘上不再需要的 <code class="language-plaintext highlighter-rouge">.mkink</code> 文件会自动清理。</li>
+      <li><strong>移动、重命名、删除全链路联动</strong>：
+        <ul>
+          <li>在任意平台移动或重命名文档时，配套的 <code class="language-plaintext highlighter-rouge">.mkink</code> 文件会自动跟随迁移和改名。</li>
+          <li>删除文档时，关联的 <code class="language-plaintext highlighter-rouge">.mkink</code> 文件也会同步安全清理。</li>
+        </ul>
+      </li>
+      <li><strong>五大平台云端无缝接力</strong>：只需将 <code class="language-plaintext highlighter-rouge">.md</code> 与 <code class="language-plaintext highlighter-rouge">.mkink</code> 一起放在 iCloud Drive、OneDrive、Google Drive 或 Git 目录中，即可在 <strong>iPad（Apple Pencil）或 Galaxy Tab（S-Pen）上完成手写批注，再回到 Mac / Windows 桌面端直接用于演示和导出 PDF</strong>。</li>
+      <li><strong>受限环境安全回退存储</strong>：在仅具备只读目录权限的独立文件打开场景下，批注仍会自动保存在应用内部安全沙盒中，确保笔迹不丢失。</li>
     </ul>
-  </li>
-  <li><strong>五大平台云端无缝接力</strong>：只需将 <code class="language-plaintext highlighter-rouge">.md</code> 与 <code class="language-plaintext highlighter-rouge">.mkink</code> 一起放在 iCloud Drive、OneDrive、Google Drive 或 Git 目录中，即可在 <strong>iPad（Apple Pencil）或 Galaxy Tab（S-Pen）上完成手写批注，再回到 Mac / Windows 桌面端直接用于演示和导出 PDF</strong>。</li>
-  <li><strong>受限环境安全回退存储</strong>：在仅具备只读目录权限的独立文件打开场景下，批注仍会自动保存在应用内部安全沙盒中，确保笔迹不丢失。</li>
-</ul>
 
-<hr />
+  </div>
+</section>
 
-<h2 id="3-一键显示--隐藏批注图层h">3. 一键显示 / 隐藏批注图层（<code class="language-plaintext highlighter-rouge">⌥⌘H</code>）</h2>
+<section class="ms-doc-section">
+  <h2 id="h">3. 一键显示 / 隐藏批注图层（<code class="language-plaintext highlighter-rouge">⌥⌘H</code>）</h2>
 
-<ul>
-  <li>无需删除已有笔迹，随时可在画面上 <strong>暂时隐藏或重新显示批注图层</strong>。</li>
-  <li><strong>快捷键</strong>：<strong><code class="language-plaintext highlighter-rouge">⌥⌘H</code></strong>（或点击格式工具栏的批注眼睛图标，或菜单 <strong>视图 → 显示批注图层</strong>）</li>
-  <li>重新开讲新一期课程时，可以先隐藏历史批注从干净页面讲起；复习答疑时再一键打开全部批注进行回顾。</li>
-</ul>
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/annotation/promo_annotation_hero.jpg" alt="3. 一键显示 / 隐藏批注图层（⌥⌘H）" loading="lazy" />
+</figure>
 
-<hr />
+  <div class="ms-doc-section-intro">
 
-<h2 id="4-内置-git-与-mkink-协同策略">4. 内置 Git 与 <code class="language-plaintext highlighter-rouge">.mkink</code> 协同策略</h2>
+    <ul>
+      <li>无需删除已有笔迹，随时可在画面上 <strong>暂时隐藏或重新显示批注图层</strong>。</li>
+      <li><strong>快捷键</strong>：<strong><code class="language-plaintext highlighter-rouge">⌥⌘H</code></strong>（或点击格式工具栏的批注眼睛图标，或菜单 <strong>视图 → 显示批注图层</strong>）</li>
+      <li>重新开讲新一期课程时，可以先隐藏历史批注从干净页面讲起；复习答疑时再一键打开全部批注进行回顾。</li>
+    </ul>
 
-<p>在内置 Git 面板（<code class="language-plaintext highlighter-rouge">⌃⌘3</code>）初始化新仓库时，可自由选择是否 <strong>将 <code class="language-plaintext highlighter-rouge">.mkink</code> 批注加入 <code class="language-plaintext highlighter-rouge">.gitignore</code> 忽略列表</strong>：</p>
-<ul>
-  <li><strong>个人学习笔记（推荐忽略）</strong>：将 <code class="language-plaintext highlighter-rouge">*.mkink</code> 写入 <code class="language-plaintext highlighter-rouge">.gitignore</code>，团队 Git 仓库中只提交纯净的 <code class="language-plaintext highlighter-rouge">.md</code> 文稿。</li>
-  <li><strong>教学讲义 / 团队共创（推荐纳入跟踪）</strong>：将 <code class="language-plaintext highlighter-rouge">.mkink</code> 一并纳入 Git 版本控制，实现课堂板书历史追溯、回滚与多设备同步。</li>
-</ul>
+  </div>
+</section>
 
-<hr />
+<section class="ms-doc-section">
+  <h2 id="git--mkink-">4. 内置 Git 与 <code class="language-plaintext highlighter-rouge">.mkink</code> 协同策略</h2>
 
-<table>
-  <tbody>
-    <tr>
-      <td><a href="/zh/start/annotation/01-tools-8types.html">← 上一篇：6.1 批注启动与 8 种矢量工具</a></td>
-      <td><a href="/zh/start/">手册首页</a></td>
-      <td><a href="/zh/start/annotation/03-lecture-pdf.html">下一篇：6.3 授课实战与批注 PDF 导出 →</a></td>
-    </tr>
-  </tbody>
-</table>
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/git/promo_git_hero.jpg" alt="4. 内置 Git 与 .mkink 协同策略" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>在内置 Git 面板（<code class="language-plaintext highlighter-rouge">⌃⌘3</code>）初始化新仓库时，可自由选择是否 <strong>将 <code class="language-plaintext highlighter-rouge">.mkink</code> 批注加入 <code class="language-plaintext highlighter-rouge">.gitignore</code> 忽略列表</strong>：</p>
+    <ul>
+      <li><strong>个人学习笔记（推荐忽略）</strong>：将 <code class="language-plaintext highlighter-rouge">*.mkink</code> 写入 <code class="language-plaintext highlighter-rouge">.gitignore</code>，团队 Git 仓库中只提交纯净的 <code class="language-plaintext highlighter-rouge">.md</code> 文稿。</li>
+      <li><strong>教学讲义 / 团队共创（推荐纳入跟踪）</strong>：将 <code class="language-plaintext highlighter-rouge">.mkink</code> 一并纳入 Git 版本控制，实现课堂板书历史追溯、回滚与多设备同步。</li>
+    </ul>
+
+    <hr />
+
+    <table>
+      <tbody>
+        <tr>
+          <td><a href="/zh/start/annotation/01-tools-8types.html">← 上一篇：6.1 批注启动与 8 种矢量工具</a></td>
+          <td><a href="/zh/start/">手册首页</a></td>
+          <td><a href="/zh/start/annotation/03-lecture-pdf.html">下一篇：6.3 授课实战与批注 PDF 导出 →</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+</section>
 
     </div>
 
@@ -1672,23 +1947,54 @@
     background: #4ade80;
     display: inline-block;
   }
-  .mq-footer-mail {
+  .mq-footer-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .mq-footer-mail-inline {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 5px;
+    color: #475569;
     font-weight: 600;
-    color: #334155;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 999px;
-    padding: 4px 12px;
     text-decoration: none;
-    transition: border-color 0.14s ease, color 0.14s ease;
+    transition: color 0.14s ease;
   }
-  .mq-footer-mail:hover {
-    border-color: #2563eb;
+  .mq-footer-mail-inline:hover {
     color: #2563eb;
+  }
+  .mq-footer-langs {
+    border-top: 1px solid #eef2f6;
+    padding: 0.85rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.79rem;
+  }
+  .mq-footer-lang-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.79rem;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.14s ease, background 0.14s ease;
+  }
+  .mq-footer-lang-link:hover {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.06);
+  }
+  .mq-footer-lang-link.is-active {
+    color: #0f172a;
+    font-weight: 700;
+    background: #e2e8f0;
   }
   .mq-footer-bottom {
     border-top: 1px solid #e2e8f0;
@@ -1710,9 +2016,9 @@
 
 <footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 pb-4 align-items-start">
-      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
-      <div class="col-lg-4">
+    <div class="row g-4 pb-4 align-items-start justify-content-between">
+      <!-- 좌측: 브랜드 소개 + 공식 스토어 버튼 + 5대 플랫폼 목록 -->
+      <div class="col-lg-5">
         <div class="d-flex align-items-center gap-2 mb-2">
           <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
@@ -1753,113 +2059,106 @@
           </a>
         </div>
 
-        <a href="mailto:support@jiny.app" class="mq-footer-mail">
-          <i class="bi bi-envelope"></i>
-          <span>support@jiny.app</span>
-        </a>
+        <!-- 5대 플랫폼 목록 (스토어 버튼 하단) -->
+        <div class="mq-footer-platforms">
+          <span>macOS</span><span>·</span><span>Windows</span><span>·</span><span>iPad</span><span>·</span><span>iPhone</span><span>·</span><span>Android</span>
+        </div>
       </div>
 
-      <!-- 2열: 제품 -->
-      <div class="col-6 col-md-4 col-lg-2">
-        <div class="mq-footer-heading">产品</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/zh/feature.html" class="mq-footer-link">核心功能</a>
-          </li>
-          
-          <li>
-            <a href="/zh/pricing.html" class="mq-footer-link">价格与方案</a>
-          </li>
-          
-          <li>
-            <a href="/zh/download.html" class="mq-footer-link">下载中心</a>
-          </li>
-          
-          <li>
-            <a href="/zh/start/getting-started/01-install.html" class="mq-footer-link">安装与上手</a>
-          </li>
-          
-          <li>
-            <a href="/zh/changelog.html" class="mq-footer-link">更新日志 (v1.1.1)</a>
-          </li>
-          
-        </ul>
-      </div>
+      <!-- 우측: 제품 & 매뉴얼 2열 배치 -->
+      <div class="col-lg-6 ms-lg-auto">
+        <div class="row g-4 justify-content-lg-end">
+          <div class="col-6 col-sm-5 col-lg-5">
+            <div class="mq-footer-heading">产品</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/zh/feature.html" class="mq-footer-link">核心功能</a>
+              </li>
+              
+              <li>
+                <a href="/zh/pricing.html" class="mq-footer-link">价格与方案</a>
+              </li>
+              
+              <li>
+                <a href="/zh/download.html" class="mq-footer-link">下载中心</a>
+              </li>
+              
+              <li>
+                <a href="/zh/start/getting-started/01-install.html" class="mq-footer-link">安装与上手</a>
+              </li>
+              
+              <li>
+                <a href="/zh/changelog.html" class="mq-footer-link">更新日志 (v1.1.1)</a>
+              </li>
+              
+            </ul>
+          </div>
 
-      <!-- 3열: 매뉴얼 -->
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">使用文档</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/zh/start/"
-               
-               class="mq-footer-link">用户手册</a>
-          </li>
-          
-          <li>
-            <a href="/zh/syntax/"
-               
-               class="mq-footer-link">标准与扩展语法</a>
-          </li>
-          
-          <li>
-            <a href="/zh/syntax/extended/07-charts-collapse.html"
-               
-               class="mq-footer-link">8 类离线图表与折叠块</a>
-          </li>
-          
-          <li>
-            <a href="/zh/start/export/01-export-formats.html"
-               
-               class="mq-footer-link">7 种文档导出 (PPTX·DOCX)</a>
-          </li>
-          
-          <li>
-            <a href="/zh/start/workspace/01-workspace-explorer.html"
-               
-               class="mq-footer-link">工作区与文件管理</a>
-          </li>
-          
-        </ul>
-      </div>
-
-      <!-- 4열: 특화 기능 · 지원 -->
-      <div class="col-12 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">特色工具 · 支持</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/zh/annotation/" class="mq-footer-link">批注 · 演示 · MP4 录课</a>
-          </li>
-          
-          <li>
-            <a href="/zh/git/" class="mq-footer-link">内置可视化 Git</a>
-          </li>
-          
-          <li>
-            <a href="/zh/ai/" class="mq-footer-link">BYOK AI 工作室</a>
-          </li>
-          
-          <li>
-            <a href="/zh/support.html" class="mq-footer-link">技术支持 · FAQ</a>
-          </li>
-          
-          <li>
-            <a href="/zh/privacy.html" class="mq-footer-link">条款与隐私政策</a>
-          </li>
-          
-        </ul>
+          <div class="col-6 col-sm-6 col-lg-5">
+            <div class="mq-footer-heading">使用文档</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/zh/start/"
+                   
+                   class="mq-footer-link">用户手册</a>
+              </li>
+              
+              <li>
+                <a href="/zh/syntax/"
+                   
+                   class="mq-footer-link">标准与扩展语法</a>
+              </li>
+              
+              <li>
+                <a href="/zh/syntax/extended/07-charts-collapse.html"
+                   
+                   class="mq-footer-link">8 类离线图表与折叠块</a>
+              </li>
+              
+              <li>
+                <a href="/zh/start/export/01-export-formats.html"
+                   
+                   class="mq-footer-link">7 种文档导出 (PPTX·DOCX)</a>
+              </li>
+              
+              <li>
+                <a href="/zh/start/workspace/01-workspace-explorer.html"
+                   
+                   class="mq-footer-link">工作区与文件管理</a>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <!-- 하단 언어 선택 바 (7개 국어 · 중앙 배치) -->
+    <div class="mq-footer-langs" aria-label="Language selection">
+      <a href="/" class="mq-footer-lang-link " data-lang="en">English</a>
+      <a href="/ko/" class="mq-footer-lang-link " data-lang="ko">한국어</a>
+      <a href="/jp/" class="mq-footer-lang-link " data-lang="jp">日本語</a>
+      <a href="/zh/" class="mq-footer-lang-link is-active" data-lang="zh">中文</a>
+      <a href="/de/" class="mq-footer-lang-link " data-lang="de">Deutsch</a>
+      <a href="/es/" class="mq-footer-lang-link " data-lang="es">Español</a>
+      <a href="/fr/" class="mq-footer-lang-link " data-lang="fr">Français</a>
+    </div>
+
+    <!-- 하단 바: 그레이스케일 로고 + 저작권 + 문의 메일 + 정책 링크 -->
     <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mq-footer-gray-brand text-secondary">
         <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
         <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. 保留所有权利。</span>
-        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
+        <span class="text-muted">·</span>
+        <a href="mailto:support@jiny.app" class="mq-footer-mail-inline">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>support@jiny.app</span>
+        </a>
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
         <a href="/zh/support.html" class="mq-footer-link" style="font-size: 0.79rem;">技术支持</a>

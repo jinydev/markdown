@@ -858,21 +858,24 @@
   height: 100%;
 }
 .ms-cl-body {
-  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 18%, #f8fafc 100%);
-  padding: 3.25rem 0 4.5rem;
+  padding: 0;
 }
-.ms-release-card {
+.ms-cl-version-section {
+  padding: 3.5rem 0 3.75rem;
+  border-bottom: 1px solid #e2e8f0;
+  scroll-margin-top: 112px;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.ms-cl-version-section.is-tinted {
+  background: #f8fafc;
+}
+.ms-cl-version-section.is-plain {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 1.25rem;
-  padding: 2rem;
-  margin-bottom: 2.25rem;
-  box-shadow: 0 16px 36px -24px rgba(15, 23, 42, 0.22);
-  scroll-margin-top: 120px;
 }
-.ms-release-card.is-latest {
-  border: 1.5px solid #6366f1;
-  box-shadow: 0 22px 44px -22px rgba(67, 56, 202, 0.28);
+.ms-cl-version-section.is-latest {
+  background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 26%, #ffffff 100%);
+  border-top: 2px solid #6366f1;
 }
 .ms-ver-badge {
   display: inline-flex;
@@ -880,12 +883,12 @@
   gap: 0.45rem;
   font-size: 0.92rem;
   font-weight: 800;
-  padding: 0.35rem 0.9rem;
+  padding: 0.35rem 0.95rem;
   border-radius: 999px;
   background: #1e293b;
   color: #ffffff;
 }
-.ms-release-card.is-latest .ms-ver-badge {
+.ms-cl-version-section.is-latest .ms-ver-badge {
   background: linear-gradient(135deg, #4f46e5 0%, #28286b 100%);
 }
 .ms-latest-pill {
@@ -900,37 +903,63 @@
   letter-spacing: 0.04em;
 }
 .ms-release-summary {
-  background: #f8fafc;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-left: 4px solid #6366f1;
-  border-radius: 0 0.75rem 0.75rem 0;
-  padding: 0.95rem 1.15rem;
+  border-radius: 0 0.85rem 0.85rem 0;
+  padding: 1rem 1.25rem;
   color: #334155;
   font-size: 0.96rem;
-  line-height: 1.65;
+  line-height: 1.68;
+  box-shadow: 0 6px 18px -14px rgba(15, 23, 42, 0.12);
 }
 .ms-group-title {
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.24rem 0.72rem;
+  padding: 0.28rem 0.78rem;
   border-radius: 999px;
-  margin-bottom: 0.95rem;
+  margin-bottom: 1rem;
 }
 .ms-group-new { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
 .ms-group-improved { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
 .ms-group-fixed { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
-.ms-change-item {
-  border: 1px solid #e2e8f0;
-  border-radius: 0.9rem;
-  padding: 1rem 1.15rem;
+.ms-cl-change-card {
   background: #ffffff;
-  margin-bottom: 0.8rem;
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid #cbd5e1;
+  border-radius: 1rem;
+  padding: 1.25rem 1.35rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 24px -18px rgba(15, 23, 42, 0.16);
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
-.ms-change-item:last-child { margin-bottom: 0; }
+.ms-cl-change-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px -18px rgba(15, 23, 42, 0.22);
+}
+.ms-cl-change-card.is-new { border-top-color: #10b981; }
+.ms-cl-change-card.is-improved { border-top-color: #3b82f6; }
+.ms-cl-change-card.is-fixed { border-top-color: #f97316; }
+.ms-cl-change-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #4f46e5;
+  text-decoration: none;
+}
+.ms-cl-change-link:hover {
+  color: #3730a3;
+  text-decoration: underline;
+}
 .ms-plat-badge {
   display: inline-block;
   font-size: 0.7rem;
@@ -1044,111 +1073,113 @@
   </div>
 </nav>
 
-<!-- v1.1.1 FLAGSHIP 6-PILLAR EXECUTIVE DEEP DIVE -->
+<!-- v1.1.1 6-PILLAR RELEASE SUMMARY -->
 
 <section class="bg-white border-bottom py-5" style="word-break: keep-all;">
   <div class="container" style="max-width: 1040px;">
     <div class="text-center mb-4">
-      <span class="ms-group-title ms-group-new mb-2">v1.1.1 FLAGSHIP HIGHLIGHTS</span>
-      <h2 class="h3 fw-bold text-dark mb-2">Was v1.1.1 zum bisher größten MarkSketch-Release macht</h2>
-      <p class="small text-secondary mx-auto mb-0" style="max-width: 720px; line-height: 1.65;">Entdecken Sie die sechs wichtigsten Neuerungen, die gleichzeitig für macOS, Windows, iOS/iPadOS und Android erschienen sind.</p>
+      <span class="ms-group-title ms-group-new mb-2">
+        v1.1.1 ÜBERSICHT
+      </span>
+      <h2 class="h3 fw-bold text-dark mb-2">v1.1.1 Funktionsübersicht</h2>
+      <p class="small text-secondary mx-auto mb-0" style="max-width: 720px; line-height: 1.65;">Sechs neue Hauptfunktionen, die gleichzeitig für macOS, Windows, iOS/iPadOS und Android erschienen sind.</p>
     </div>
 
     <div class="row g-3 g-md-4 mb-4">
       
       <div class="col-md-6 col-lg-4">
-        <div class="ms-cl-pillar-card">
+        <article class="ms-cl-pillar-card">
           <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-            <span class="fw-bold text-dark">8 Offline-Vektorcharts</span>
+            <h3 class="h6 fw-bold text-dark mb-0">8 Offline-Vektorcharts</h3>
             <span class="ms-plat-badge is-all">Zero-CDN</span>
           </div>
           <p class="small text-secondary mb-0 lh-base">Bar, HBar, Line, Area, Pie, Donut, Radar und Scatter als gestochen scharfe Offline-SVGs inkl. Chart-Toolbar und Inline-Bearbeitung.</p>
-        </div>
+        </article>
       </div>
       
       <div class="col-md-6 col-lg-4">
-        <div class="ms-cl-pillar-card">
+        <article class="ms-cl-pillar-card">
           <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-            <span class="fw-bold text-dark">:::collapse &amp; 8-farbige Zitate</span>
+            <h3 class="h6 fw-bold text-dark mb-0">:::collapse &amp; 8-farbige Zitate</h3>
             <span class="ms-plat-badge is-all">Markdown2</span>
           </div>
           <p class="small text-secondary mb-0 lh-base">Klappblöcke per :::collapse und 8 semantisch gefärbte &gt;-Zitate ohne Leerzeilen – automatisch GitHub-kompatibel.</p>
-        </div>
+        </article>
       </div>
       
       <div class="col-md-6 col-lg-4">
-        <div class="ms-cl-pillar-card">
+        <article class="ms-cl-pillar-card">
           <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-            <span class="fw-bold text-dark">Einheitliche ![]()-Medien</span>
+            <h3 class="h6 fw-bold text-dark mb-0">Einheitliche ![]()-Medien</h3>
             <span class="ms-plat-badge is-all">MP4 · MP3</span>
           </div>
           <p class="small text-secondary mb-0 lh-base">YouTube, lokale/externe MP4-Videos und MP3/WAV-Audios über Standard-![]()-Syntax inkl. lokalem Byte-Range-Seeking.</p>
-        </div>
+        </article>
       </div>
       
       <div class="col-md-6 col-lg-4">
-        <div class="ms-cl-pillar-card">
+        <article class="ms-cl-pillar-card">
           <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-            <span class="fw-bold text-dark">Offline-.pptx &amp; -.docx-Export</span>
+            <h3 class="h6 fw-bold text-dark mb-0">Offline-.pptx &amp; -.docx-Export</h3>
             <span class="ms-plat-badge is-all">OpenXML</span>
           </div>
           <p class="small text-secondary mb-0 lh-base">Native 16:9-PowerPoint-Decks und strukturierte Word-Dokumente 100 % offline ohne pandoc oder LibreOffice.</p>
-        </div>
+        </article>
       </div>
       
       <div class="col-md-6 col-lg-4">
-        <div class="ms-cl-pillar-card">
+        <article class="ms-cl-pillar-card">
           <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-            <span class="fw-bold text-dark">Mehrseitige PDF-Tinte (.pdf.mkink)</span>
+            <h3 class="h6 fw-bold text-dark mb-0">Mehrseitige PDF-Tinte (.pdf.mkink)</h3>
             <span class="ms-plat-badge is-all">v1.1.0+</span>
           </div>
           <p class="small text-secondary mb-0 lh-base">PDFs unverändert lesen, Vektor-Notizen pro Seite in .pdf.mkink sichern und im breiten-angepassten Modus präsentieren.</p>
-        </div>
+        </article>
       </div>
       
       <div class="col-md-6 col-lg-4">
-        <div class="ms-cl-pillar-card">
+        <article class="ms-cl-pillar-card">
           <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-            <span class="fw-bold text-dark">Explorer Pro, PAT &amp; Updates</span>
+            <h3 class="h6 fw-bold text-dark mb-0">Explorer Pro, PAT &amp; Updates</h3>
             <span class="ms-plat-badge is-all">UX Polish</span>
           </div>
           <p class="small text-secondary mb-0 lh-base">Workspace-übergreifendes Drag &amp; Drop, Überschreibschutz, Excel/CSV-Import, Browser-GitHub-Links und Update-Badge.</p>
-        </div>
+        </article>
       </div>
       
     </div>
 
     <!-- 5-PLATFORM NATIVE ARCHITECTURE PARITY STRIP -->
     <div class="p-4 rounded-4 border" style="background: #f8fafc;">
-      <div class="fw-bold text-dark mb-3">Reine native Entwicklung auf allen 5 Plattformen (v1.1.1 volle Kompatibilität)</div>
+      <div class="fw-bold text-dark mb-3">Native Unterstützung auf allen 5 Plattformen (v1.1.1 Dateikompatibilität)</div>
       <div class="row g-3">
         
         <div class="col-sm-6 col-lg-3">
-          <div class="ms-cl-os-card">
-            <div class="fw-bold text-dark small mb-1">macOS (SwiftUI · AppKit)</div>
-            <div class="small text-secondary">Notarisierte .dmg · Finder Quick Look · 16:9-Folien &amp; MP4-Studio</div>
-          </div>
+          <article class="ms-cl-os-card">
+            <h3 class="fw-bold text-dark small mb-1">macOS (SwiftUI · AppKit)</h3>
+            <p class="small text-secondary mb-0">Notarisierte .dmg · Finder Quick Look · 16:9-Folien &amp; MP4-Studio</p>
+          </article>
         </div>
         
         <div class="col-sm-6 col-lg-3">
-          <div class="ms-cl-os-card">
-            <div class="fw-bold text-dark small mb-1">Windows 10/11 (WinUI 3)</div>
-            <div class="small text-secondary">MS Store &amp; x64/ARM64 .exe · Surface Pen · DPAPI-PAT-Tresor</div>
-          </div>
+          <article class="ms-cl-os-card">
+            <h3 class="fw-bold text-dark small mb-1">Windows 10/11 (WinUI 3)</h3>
+            <p class="small text-secondary mb-0">MS Store &amp; x64/ARM64 .exe · Surface Pen · DPAPI-PAT-Tresor</p>
+          </article>
         </div>
         
         <div class="col-sm-6 col-lg-3">
-          <div class="ms-cl-os-card">
-            <div class="fw-bold text-dark small mb-1">iPadOS · iOS (SwiftUI)</div>
-            <div class="small text-secondary">120Hz ProMotion Scrollen · Apple Pencil · iPhone Duo Support</div>
-          </div>
+          <article class="ms-cl-os-card">
+            <h3 class="fw-bold text-dark small mb-1">iPadOS · iOS (SwiftUI)</h3>
+            <p class="small text-secondary mb-0">120Hz ProMotion Scrollen · Apple Pencil · iPhone Duo Support</p>
+          </article>
         </div>
         
         <div class="col-sm-6 col-lg-3">
-          <div class="ms-cl-os-card">
-            <div class="fw-bold text-dark small mb-1">Android (Pure Java · M3)</div>
-            <div class="small text-secondary">Phone, Foldable &amp; 14" DeX · S-Pen · Lokales Ollama &amp; Git</div>
-          </div>
+          <article class="ms-cl-os-card">
+            <h3 class="fw-bold text-dark small mb-1">Android (Pure Java · M3)</h3>
+            <p class="small text-secondary mb-0">Phone, Foldable &amp; 14" DeX · S-Pen · Lokales Ollama &amp; Git</p>
+          </article>
         </div>
         
       </div>
@@ -1156,33 +1187,37 @@
   </div>
 </section>
 
-<section class="ms-cl-body">
-  <div class="container" style="max-width: 980px;">
-    
-    <article id="v1-1-1" class="ms-release-card is-latest">
-      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-        <div class="d-flex flex-wrap align-items-center gap-2">
-          <span class="ms-ver-badge">v1.1.1</span>
-          
-          <span class="ms-latest-pill">Aktuell</span>
-          
-          <span class="small text-muted fw-semibold">2026-12-27</span>
+<!-- VERSION-BY-VERSION SECTIONS WITH ARTICLE CARD BOXES -->
+<div class="ms-cl-body">
+  
+  
+  <section id="v1-1-1" class="ms-cl-version-section is-latest">
+    <div class="container" style="max-width: 1040px;">
+      <header class="mb-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="ms-ver-badge">v1.1.1</span>
+            
+            <span class="ms-latest-pill">Aktuell</span>
+            
+            <span class="small text-muted fw-semibold">2026-12-27</span>
+          </div>
+          <div class="d-flex flex-wrap gap-1">
+            
+            <span class="ms-plat-badge">macOS</span>
+            
+            <span class="ms-plat-badge">Windows</span>
+            
+            <span class="ms-plat-badge">iPadOS · iOS</span>
+            
+            <span class="ms-plat-badge">Android</span>
+            
+          </div>
         </div>
-        <div class="d-flex flex-wrap gap-1">
-          
-          <span class="ms-plat-badge">macOS</span>
-          
-          <span class="ms-plat-badge">Windows</span>
-          
-          <span class="ms-plat-badge">iPadOS · iOS</span>
-          
-          <span class="ms-plat-badge">Android</span>
-          
-        </div>
-      </div>
 
-      <h2 class="h4 fw-bold text-dark mb-3">8 Offline-Vektordiagramme · Klapp-Akkordeon (:::collapse) · Einheitliche ![]()-Medien (YouTube · MP4 · MP3) · Offline PowerPoint (.pptx) &amp; Word (.docx) Export · 8-Farben-Hinweise · Excel/CSV-Import</h2>
-      <div class="ms-release-summary mb-4">Synchrones v1.1.1-Update für macOS, Windows, iOS und Android: 8 rein offline gerenderte SVG-Diagramme (```chart/```graph), Markdown2-Akkordeons (:::collapse/:::details), einheitliche ![]()-Medien für YouTube, Video (MP4) und Audio (MP3) mit lokalem Byte-Range-Streaming sowie reiner Offline-OpenXML-Export nach PowerPoint 16:9 (.pptx) und Microsoft Word (.docx) — plus 8-Farben-&gt;-Hinweise, Excel/CSV-Tabellenimport, Explorer Pro, Überschreibschutz-Nummerierung und Update-Alerts.</div>
+        <h2 class="h3 fw-bold text-dark mb-3">8 Offline-Vektordiagramme · Klapp-Akkordeon (:::collapse) · Einheitliche ![]()-Medien (YouTube · MP4 · MP3) · Offline PowerPoint (.pptx) &amp; Word (.docx) Export · 8-Farben-Hinweise · Excel/CSV-Import</h2>
+        <div class="ms-release-summary">Synchrones v1.1.1-Update für macOS, Windows, iOS und Android: 8 rein offline gerenderte SVG-Diagramme (```chart/```graph), Markdown2-Akkordeons (:::collapse/:::details), einheitliche ![]()-Medien für YouTube, Video (MP4) und Audio (MP3) mit lokalem Byte-Range-Streaming sowie reiner Offline-OpenXML-Export nach PowerPoint 16:9 (.pptx) und Microsoft Word (.docx) — plus 8-Farben-&gt;-Hinweise, Excel/CSV-Tabellenimport, Explorer Pro, Überschreibschutz-Nummerierung und Update-Alerts.</div>
+      </header>
 
       
       <div class="row g-3 mb-4">
@@ -1219,207 +1254,224 @@
           <span>✨</span>
           <span>Neu (New)</span>
         </div>
-        <div>
+        <div class="row g-3">
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">8 Offline-Vektordiagramme (```chart / ```graph) &amp; Klapp-Akkordeon (:::collapse / :::details)</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">8 Offline-Vektordiagramme (```chart / ```graph) &amp; Klapp-Akkordeon (:::collapse / :::details)</h3>
                 
-                <span class="ms-plat-badge">macOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">iPadOS · iOS</span>
-                
-                <span class="ms-plat-badge">Android</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">iPadOS · iOS</span>
+                  
+                  <span class="ms-plat-badge">Android</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">Balken, Horizontale Balken, Linie, Fläche, Kreis, Ring, Radar und Streudiagramm 100 % offline als SVG mit eigenem Diagramm-Toolbar-Menü und Inline-Edit/Apply. :::collapse / :::collapse{title="..." open} / :::details mit WYSIWYG-Umschaltung, verlustfreiem Round-Trip und GitHub-&lt;details&gt;&lt;summary&gt;-Export.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">Balken, Horizontale Balken, Linie, Fläche, Kreis, Ring, Radar und Streudiagramm 100 % offline als SVG mit eigenem Diagramm-Toolbar-Menü und Inline-Edit/Apply. :::collapse / :::collapse{title="..." open} / :::details mit WYSIWYG-Umschaltung, verlustfreiem Round-Trip und GitHub-&lt;details&gt;&lt;summary&gt;-Export.</p>
-            
-            <div class="mt-2">
-              <a href="/de/syntax/extended/07-charts-collapse.html" class="small fw-semibold text-decoration-none">
-                📖 2.7 Diagramme &amp; Akkordeon öffnen →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/de/syntax/extended/07-charts-collapse.html" class="ms-cl-change-link">
+                  📖 2.7 Diagramme &amp; Akkordeon öffnen →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">Einheitliche ![]()-Medieneinbettung (YouTube · Video MP4 · Audio MP3) &amp; Byte-Range-Streaming</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">Einheitliche ![]()-Medieneinbettung (YouTube · Video MP4 · Audio MP3) &amp; Byte-Range-Streaming</h3>
                 
-                <span class="ms-plat-badge">macOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">iPadOS · iOS</span>
-                
-                <span class="ms-plat-badge">Android</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">iPadOS · iOS</span>
+                  
+                  <span class="ms-plat-badge">Android</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">Dieselbe Standard-![]()-Syntax für Bilder, YouTube, externe/lokale Videos (.mp4, .webm, .mov, .m4v, .ogv) und Audio (.mp3, .wav, .m4a, .ogg, .aac, .flac, .opus) mit nativer HTML5-Wiedergabe und lokalem Byte-Range-Streaming.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">Dieselbe Standard-![]()-Syntax für Bilder, YouTube, externe/lokale Videos (.mp4, .webm, .mov, .m4v, .ogv) und Audio (.mp3, .wav, .m4a, .ogg, .aac, .flac, .opus) mit nativer HTML5-Wiedergabe und lokalem Byte-Range-Streaming.</p>
-            
-            <div class="mt-2">
-              <a href="/de/syntax/extended/06-mermaid-youtube.html" class="small fw-semibold text-decoration-none">
-                📖 2.6 Einheitliche Medien öffnen →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/de/syntax/extended/06-mermaid-youtube.html" class="ms-cl-change-link">
+                  📖 2.6 Einheitliche Medien öffnen →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">Reiner Offline-Export als PowerPoint 16:9 (.pptx) &amp; Microsoft Word (.docx)</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">Reiner Offline-Export als PowerPoint 16:9 (.pptx) &amp; Microsoft Word (.docx)</h3>
                 
-                <span class="ms-plat-badge">macOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">iPadOS · iOS</span>
-                
-                <span class="ms-plat-badge">Android</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">iPadOS · iOS</span>
+                  
+                  <span class="ms-plat-badge">Android</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">OpenXML-Export komplett offline nach .pptx (Datei → Exportieren, Befehlspalette, Präsentations-HUD PPTX-Button; inkl. Tabellen, mehrfarbiger Zitate, Diagramme, Klappblöcke, Bilder &amp; Sprechernotizen) und .docx (native Word-Überschriften Heading1–Heading6, Tabellen, klickbare Links, Diagramm-Datentabellen, Mehrspalten-Layouts &amp; eingebettete Bilder).</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">OpenXML-Export komplett offline nach .pptx (Datei → Exportieren, Befehlspalette, Präsentations-HUD PPTX-Button; inkl. Tabellen, mehrfarbiger Zitate, Diagramme, Klappblöcke, Bilder &amp; Sprechernotizen) und .docx (native Word-Überschriften Heading1–Heading6, Tabellen, klickbare Links, Diagramm-Datentabellen, Mehrspalten-Layouts &amp; eingebettete Bilder).</p>
-            
-            <div class="mt-2">
-              <a href="/de/start/export/01-export-formats.html" class="small fw-semibold text-decoration-none">
-                📖 5.1 Exportformate öffnen →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/de/start/export/01-export-formats.html" class="ms-cl-change-link">
+                  📖 5.1 Exportformate öffnen →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">Mehrfarbige &gt;-Hinweise (8 Farben) &amp; Offline Excel(.xlsx)/CSV-Tabellenimport</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">Mehrfarbige &gt;-Hinweise (8 Farben) &amp; Offline Excel(.xlsx)/CSV-Tabellenimport</h3>
                 
-                <span class="ms-plat-badge">macOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">iPadOS · iOS</span>
-                
-                <span class="ms-plat-badge">Android</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">iPadOS · iOS</span>
+                  
+                  <span class="ms-plat-badge">Android</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">Mischen Sie &gt; [!primary], [!secondary], [!info], [!success], [!warning], [!danger], [!tip] und [!note] nahtlos nacheinander und konvertieren Sie .xlsx-/CSV-/TSV-Dateien komplett offline mit Zahlen-Rechtsausrichtung in Markdown-Tabellen.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">Mischen Sie &gt; [!primary], [!secondary], [!info], [!success], [!warning], [!danger], [!tip] und [!note] nahtlos nacheinander und konvertieren Sie .xlsx-/CSV-/TSV-Dateien komplett offline mit Zahlen-Rechtsausrichtung in Markdown-Tabellen.</p>
-            
-            <div class="mt-2">
-              <a href="/de/syntax/standard/02-lists-quotes.html" class="small fw-semibold text-decoration-none">
-                📖 Syntax-Handbuch öffnen →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/de/syntax/standard/02-lists-quotes.html" class="ms-cl-change-link">
+                  📖 Syntax-Handbuch öffnen →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">Explorer Pro · GitHub im Standardbrowser öffnen · Geteilter GitHub·Git-Tab</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">Explorer Pro · GitHub im Standardbrowser öffnen · Geteilter GitHub·Git-Tab</h3>
                 
-                <span class="ms-plat-badge">macOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">iPadOS · iOS</span>
-                
-                <span class="ms-plat-badge">Android</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">iPadOS · iOS</span>
+                  
+                  <span class="ms-plat-badge">Android</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">Unterordner-/Dateierstellung im gewählten Ordner, Drag-&amp;-Drop-Verschieben über Workspaces hinweg (inkl. .mkink-Sidecars), 4 Sortiermodi, Schnellfilter, In-App-GitHub-Repository-Tab per Rechtsklick/Remote-URL sowie ein zentraler GitHub·Git-Einstellungs-Tab.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">Unterordner-/Dateierstellung im gewählten Ordner, Drag-&amp;-Drop-Verschieben über Workspaces hinweg (inkl. .mkink-Sidecars), 4 Sortiermodi, Schnellfilter, In-App-GitHub-Repository-Tab per Rechtsklick/Remote-URL sowie ein zentraler GitHub·Git-Einstellungs-Tab.</p>
-            
-            <div class="mt-2">
-              <a href="/de/start/workspace/01-workspace-explorer.html" class="small fw-semibold text-decoration-none">
-                📖 Workspace-Handbuch öffnen →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/de/start/workspace/01-workspace-explorer.html" class="ms-cl-change-link">
+                  📖 Workspace-Handbuch öffnen →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
         </div>
       </div>
       
-      <div class="mb-4">
+      <div class="">
         <div class="ms-group-title ms-group-improved">
           <span>⚡</span>
           <span>Verbessert (Improved)</span>
         </div>
-        <div>
+        <div class="row g-3">
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">Automatische Nummerierung neuer Dateien · Blinkendes Update-Badge · Tooltips · support@jiny.app</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-12">
+            <article class="ms-cl-change-card is-improved">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">Automatische Nummerierung neuer Dateien · Blinkendes Update-Badge · Tooltips · support@jiny.app</h3>
                 
-                <span class="ms-plat-badge">macOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">iPadOS · iOS</span>
-                
-                <span class="ms-plat-badge">Android</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">iPadOS · iOS</span>
+                  
+                  <span class="ms-plat-badge">Android</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">Bestehende Dateien werden beim Speichern neuer Dokumente nie überschrieben ('Name 2.md'). Bei neuer Version auf mark.jiny.app/version.json blinkt das Versions-Badge rot/weiß; alle Formatierungs-Buttons zeigen Sofort-Tooltips und support@jiny.app ist überall hinterlegt.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">Bestehende Dateien werden beim Speichern neuer Dokumente nie überschrieben ('Name 2.md'). Bei neuer Version auf mark.jiny.app/version.json blinkt das Versions-Badge rot/weiß; alle Formatierungs-Buttons zeigen Sofort-Tooltips und support@jiny.app ist überall hinterlegt.</p>
-            
-            <div class="mt-2">
-              <a href="/de/support.html" class="small fw-semibold text-decoration-none">
-                📖 Support-Center öffnen →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/de/support.html" class="ms-cl-change-link">
+                  📖 Support-Center öffnen →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
         </div>
       </div>
       
-    </article>
-    
-    <article id="v1-1-0" class="ms-release-card">
-      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-        <div class="d-flex flex-wrap align-items-center gap-2">
-          <span class="ms-ver-badge">v1.1.0</span>
-          
-          <span class="small text-muted fw-semibold">2026-12-27</span>
+    </div>
+  </section>
+  
+  
+  <section id="v1-1-0" class="ms-cl-version-section is-tinted">
+    <div class="container" style="max-width: 1040px;">
+      <header class="mb-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="ms-ver-badge">v1.1.0</span>
+            
+            <span class="small text-muted fw-semibold">2026-12-27</span>
+          </div>
+          <div class="d-flex flex-wrap gap-1">
+            
+            <span class="ms-plat-badge">macOS</span>
+            
+            <span class="ms-plat-badge">Windows</span>
+            
+            <span class="ms-plat-badge">iPadOS · iOS</span>
+            
+            <span class="ms-plat-badge">Android</span>
+            
+          </div>
         </div>
-        <div class="d-flex flex-wrap gap-1">
-          
-          <span class="ms-plat-badge">macOS</span>
-          
-          <span class="ms-plat-badge">Windows</span>
-          
-          <span class="ms-plat-badge">iPadOS · iOS</span>
-          
-          <span class="ms-plat-badge">Android</span>
-          
-        </div>
-      </div>
 
-      <h2 class="h4 fw-bold text-dark mb-3">Schreibgeschützter PDF-Viewer · .pdf.mkink v2 Multi-Page-Notizen · 16:9-PDF-Präsentation</h2>
-      <div class="ms-release-summary mb-4">Öffnen Sie PDF-Paper unter macOS und Windows schreibgeschützt, annotieren Sie seitenweise in .pdf.mkink v2 und präsentieren Sie Hochformat-PDFs in voller Breite mit synchronisiertem Scrollen. Inklusive 1020px-Lesebreite und flüssigem 120Hz-iOS-Scrollen.</div>
+        <h2 class="h3 fw-bold text-dark mb-3">Schreibgeschützter PDF-Viewer · .pdf.mkink v2 Multi-Page-Notizen · 16:9-PDF-Präsentation</h2>
+        <div class="ms-release-summary">Öffnen Sie PDF-Paper unter macOS und Windows schreibgeschützt, annotieren Sie seitenweise in .pdf.mkink v2 und präsentieren Sie Hochformat-PDFs in voller Breite mit synchronisiertem Scrollen. Inklusive 1020px-Lesebreite und flüssigem 120Hz-iOS-Scrollen.</div>
+      </header>
 
       
         
@@ -1430,67 +1482,74 @@
       
 
       
-      <div class="mb-4">
+      <div class="">
         <div class="ms-group-title ms-group-new">
           <span>✨</span>
           <span>Neuheiten</span>
         </div>
-        <div>
+        <div class="row g-3">
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">PDF-Viewer, .pdf.mkink v2 Sidecar &amp; 16:9-PDF-Präsentation (macOS · Windows · iOS · Android)</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-12">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">PDF-Viewer, .pdf.mkink v2 Sidecar &amp; 16:9-PDF-Präsentation (macOS · Windows · iOS · Android)</h3>
                 
-                <span class="ms-plat-badge">macOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">iPadOS · iOS</span>
-                
-                <span class="ms-plat-badge">Android</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">iPadOS · iOS</span>
+                  
+                  <span class="ms-plat-badge">Android</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">Zerstörungsfreie seitenweise Vektor-Annotationen (100 % macOS/Windows-kompatibel), Export annotierter PDF-Kopien, Breiteneinpassung mit vertikalem Scrollen, Tafelmodus (K) und Übersicht (G).</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">Zerstörungsfreie seitenweise Vektor-Annotationen (100 % macOS/Windows-kompatibel), Export annotierter PDF-Kopien, Breiteneinpassung mit vertikalem Scrollen, Tafelmodus (K) und Übersicht (G).</p>
-            
-            <div class="mt-2">
-              <a href="/de/start/annotation/05-pdf-viewer-ink.html" class="small fw-semibold text-decoration-none">
-                📖 Anleitung 6.5 PDF &amp; .pdf.mkink lesen →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/de/start/annotation/05-pdf-viewer-ink.html" class="ms-cl-change-link">
+                  📖 Anleitung 6.5 PDF &amp; .pdf.mkink lesen →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
         </div>
       </div>
       
-    </article>
-    
-    <article id="v1-0-4" class="ms-release-card">
-      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-        <div class="d-flex flex-wrap align-items-center gap-2">
-          <span class="ms-ver-badge">v1.0.4</span>
-          
-          <span class="small text-muted fw-semibold">2026-12-22</span>
+    </div>
+  </section>
+  
+  
+  <section id="v1-0-4" class="ms-cl-version-section is-plain">
+    <div class="container" style="max-width: 1040px;">
+      <header class="mb-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="ms-ver-badge">v1.0.4</span>
+            
+            <span class="small text-muted fw-semibold">2026-12-22</span>
+          </div>
+          <div class="d-flex flex-wrap gap-1">
+            
+            <span class="ms-plat-badge">macOS</span>
+            
+            <span class="ms-plat-badge">iPadOS · iOS</span>
+            
+            <span class="ms-plat-badge">Windows</span>
+            
+            <span class="ms-plat-badge">Android</span>
+            
+          </div>
         </div>
-        <div class="d-flex flex-wrap gap-1">
-          
-          <span class="ms-plat-badge">macOS</span>
-          
-          <span class="ms-plat-badge">iPadOS · iOS</span>
-          
-          <span class="ms-plat-badge">Windows</span>
-          
-          <span class="ms-plat-badge">Android</span>
-          
-        </div>
-      </div>
 
-      <h2 class="h4 fw-bold text-dark mb-3">Zero-CDN Offline LaTeX→MathML-Engine · Multi-Tab-Upgrade · Relative/Cloud-.md-Links &amp; Rechte-Wiederherstellung</h2>
-      <div class="ms-release-summary mb-4">Führt eine 100% offline arbeitende native MathML-Core-Engine auf allen 4 Plattformen ein. Neu sind zudem der '+'-Sofort-Entwurf aus dem Lesemodus, Drag-and-Drop-Tab-Sortierung, einheitliche Tastaturnavigation und robuste relative/Cloud-Links.</div>
+        <h2 class="h3 fw-bold text-dark mb-3">Zero-CDN Offline LaTeX→MathML-Engine · Multi-Tab-Upgrade · Relative/Cloud-.md-Links &amp; Rechte-Wiederherstellung</h2>
+        <div class="ms-release-summary">Führt eine 100% offline arbeitende native MathML-Core-Engine auf allen 4 Plattformen ein. Neu sind zudem der '+'-Sofort-Entwurf aus dem Lesemodus, Drag-and-Drop-Tab-Sortierung, einheitliche Tastaturnavigation und robuste relative/Cloud-Links.</div>
+      </header>
 
       
         
@@ -1506,156 +1565,171 @@
           <span>✨</span>
           <span>Neu (New)</span>
         </div>
-        <div>
+        <div class="row g-3">
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">Zero-CDN 100% Offline LaTeX → Native MathML Core Engine</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">Zero-CDN 100% Offline LaTeX → Native MathML Core Engine</h3>
                 
-                <span class="ms-plat-badge is-all">Alle Plattformen</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge is-all">Alle Plattformen</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">Rendert Inline- ($...$) und Blockformeln ($$...$$) komplett offline ohne externes CDN. Unterstützt Brüche, Wurzeln, Matrizen, griechische Zeichen sowie \mathbb/\mathcal und bleibt bei Rich Copy, HTML/PDF-Export und 16:9-Folien erhalten.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">Rendert Inline- ($...$) und Blockformeln ($$...$$) komplett offline ohne externes CDN. Unterstützt Brüche, Wurzeln, Matrizen, griechische Zeichen sowie \mathbb/\mathcal und bleibt bei Rich Copy, HTML/PDF-Export und 16:9-Folien erhalten.</p>
-            
-            <div class="mt-2">
-              <a href="/de/syntax/extended/05-highlight-math-yaml.html" class="small fw-semibold text-decoration-none">
-                📖 2.5 Offline LaTeX &amp; MathML im Handbuch →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/de/syntax/extended/05-highlight-math-yaml.html" class="ms-cl-change-link">
+                  📖 2.5 Offline LaTeX &amp; MathML im Handbuch →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">Lesemodus '+' Neuer Tab · Dauerhafte iPhone/iPad-Tableiste · Drag-and-Drop-Sortierung</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">Lesemodus '+' Neuer Tab · Dauerhafte iPhone/iPad-Tableiste · Drag-and-Drop-Sortierung</h3>
                 
-                <span class="ms-plat-badge is-all">Alle Plattformen</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge is-all">Alle Plattformen</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">Ein Tipp auf '+' öffnet auch im schreibgeschützten Lesemodus sofort einen entsperrten neuen Dokument-Tab. Tabs lassen sich per Drag-and-Drop (iOS/iPadOS, Windows, Android) und Kontextmenü neu anordnen.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">Ein Tipp auf '+' öffnet auch im schreibgeschützten Lesemodus sofort einen entsperrten neuen Dokument-Tab. Tabs lassen sich per Drag-and-Drop (iOS/iPadOS, Windows, Android) und Kontextmenü neu anordnen.</p>
-            
-            <div class="mt-2">
-              <a href="/de/start/workspace/02-multitab-quickopen.html" class="small fw-semibold text-decoration-none">
-                📖 2.2 Multi-Tab &amp; Sortierung im Handbuch →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/de/start/workspace/02-multitab-quickopen.html" class="ms-cl-change-link">
+                  📖 2.2 Multi-Tab &amp; Sortierung im Handbuch →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">Einheitliche Hardware-Tastatur-Tab- &amp; Scroll-Navigation</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">Einheitliche Hardware-Tastatur-Tab- &amp; Scroll-Navigation</h3>
                 
-                <span class="ms-plat-badge is-all">Alle Plattformen</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge is-all">Alle Plattformen</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">Schneller Tab-Wechsel per ⌘+←/→ (macOS/iPad) bzw. Ctrl+←/→ (Windows/Android), Pfeil-/PageUp/Down-/Space-Scrollen im Lesemodus, Ctrl/⌘+↑/↓ beim Bearbeiten sowie 2-Finger-Wischgeste mobil.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">Schneller Tab-Wechsel per ⌘+←/→ (macOS/iPad) bzw. Ctrl+←/→ (Windows/Android), Pfeil-/PageUp/Down-/Space-Scrollen im Lesemodus, Ctrl/⌘+↑/↓ beim Bearbeiten sowie 2-Finger-Wischgeste mobil.</p>
-            
-            <div class="mt-2">
-              <a href="/de/start/productivity/03-settings-shortcuts.html" class="small fw-semibold text-decoration-none">
-                📖 4.3 Alle Tastenkürzel ansehen →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/de/start/productivity/03-settings-shortcuts.html" class="ms-cl-change-link">
+                  📖 4.3 Alle Tastenkürzel ansehen →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">Erweiterte Rand-Tinte (.mkink) · Stift-/Finger-Trennung · Tafelmodus · Kostenlose OS-Spracheingabe</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">Erweiterte Rand-Tinte (.mkink) · Stift-/Finger-Trennung · Tafelmodus · Kostenlose OS-Spracheingabe</h3>
                 
-                <span class="ms-plat-badge">macOS</span>
-                
-                <span class="ms-plat-badge">iPadOS · iOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">Android</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                  <span class="ms-plat-badge">iPadOS · iOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">Android</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">Zeichnen in erweiterten Seitenrändern mit sauberer Trennung von Apple Pencil / Surface Pen / S-Pen und Finger-Scrollen, Tafel-/Whiteboard-Modus und ![](YouTube URL)-Einbettung.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">Zeichnen in erweiterten Seitenrändern mit sauberer Trennung von Apple Pencil / Surface Pen / S-Pen und Finger-Scrollen, Tafel-/Whiteboard-Modus und ![](YouTube URL)-Einbettung.</p>
-            
-            <div class="mt-2">
-              <a href="/de/annotation/" class="small fw-semibold text-decoration-none">
-                📖 Vektor-Tinte &amp; 16:9-Folien im Handbuch →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/de/annotation/" class="ms-cl-change-link">
+                  📖 Vektor-Tinte &amp; 16:9-Folien im Handbuch →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
         </div>
       </div>
       
-      <div class="mb-4">
+      <div class="">
         <div class="ms-group-title ms-group-improved">
           <span>⚡</span>
           <span>Verbessert (Improved)</span>
         </div>
-        <div>
+        <div class="row g-3">
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">Relative &amp; Cloud-.md-Links im neuen Tab · Automatische Ordnerberechtigung · NFC/NFD &amp; Kodierungen</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-12">
+            <article class="ms-cl-change-card is-improved">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">Relative &amp; Cloud-.md-Links im neuen Tab · Automatische Ordnerberechtigung · NFC/NFD &amp; Kodierungen</h3>
                 
-                <span class="ms-plat-badge is-all">Alle Plattformen</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge is-all">Alle Plattformen</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">Klick auf relative .md-Links öffnet neue Tabs inkl. automatischem iCloud-Download, Android-SAF-Freigabe, Windows-OneDrive-Wiederholung sowie UTF-8/UTF-16/CP949/Shift-JIS-Erkennung.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">Klick auf relative .md-Links öffnet neue Tabs inkl. automatischem iCloud-Download, Android-SAF-Freigabe, Windows-OneDrive-Wiederholung sowie UTF-8/UTF-16/CP949/Shift-JIS-Erkennung.</p>
-            
-            <div class="mt-2">
-              <a href="/de/start/editing/04-rich-copy-links.html" class="small fw-semibold text-decoration-none">
-                📖 3.4 Rich Copy &amp; Links im Handbuch →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/de/start/editing/04-rich-copy-links.html" class="ms-cl-change-link">
+                  📖 3.4 Rich Copy &amp; Links im Handbuch →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
         </div>
       </div>
       
-    </article>
-    
-    <article id="v1-0-3" class="ms-release-card">
-      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-        <div class="d-flex flex-wrap align-items-center gap-2">
-          <span class="ms-ver-badge">v1.0.3</span>
-          
-          <span class="small text-muted fw-semibold">2026-12-10</span>
+    </div>
+  </section>
+  
+  
+  <section id="v1-0-3" class="ms-cl-version-section is-tinted">
+    <div class="container" style="max-width: 1040px;">
+      <header class="mb-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="ms-ver-badge">v1.0.3</span>
+            
+            <span class="small text-muted fw-semibold">2026-12-10</span>
+          </div>
+          <div class="d-flex flex-wrap gap-1">
+            
+            <span class="ms-plat-badge">macOS</span>
+            
+            <span class="ms-plat-badge">iPadOS · iOS</span>
+            
+            <span class="ms-plat-badge">Windows</span>
+            
+            <span class="ms-plat-badge">Android</span>
+            
+          </div>
         </div>
-        <div class="d-flex flex-wrap gap-1">
-          
-          <span class="ms-plat-badge">macOS</span>
-          
-          <span class="ms-plat-badge">iPadOS · iOS</span>
-          
-          <span class="ms-plat-badge">Windows</span>
-          
-          <span class="ms-plat-badge">Android</span>
-          
-        </div>
-      </div>
 
-      <h2 class="h4 fw-bold text-dark mb-3">16:9-Folienpräsentation · Folienweises MP4-Vorlesungsstudio · 3 Stufen &amp; 8 Live-Sprachen</h2>
-      <div class="ms-release-summary mb-4">Start des integrierten 16:9-Präsentations- &amp; MP4-Aufnahmestudios sowie vollständige Funktionsparität auf macOS, iOS, Windows WinUI 3 und Android.</div>
+        <h2 class="h3 fw-bold text-dark mb-3">16:9-Folienpräsentation · Folienweises MP4-Vorlesungsstudio · 3 Stufen &amp; 8 Live-Sprachen</h2>
+        <div class="ms-release-summary">Start des integrierten 16:9-Präsentations- &amp; MP4-Aufnahmestudios sowie vollständige Funktionsparität auf macOS, iOS, Windows WinUI 3 und Android.</div>
+      </header>
 
       
         
@@ -1666,86 +1740,95 @@
       
 
       
-      <div class="mb-4">
+      <div class="">
         <div class="ms-group-title ms-group-new">
           <span>✨</span>
           <span>Neu (New)</span>
         </div>
-        <div>
+        <div class="row g-3">
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">16:9-Folienpräsentation &amp; Folienweises MP4-Aufnahmestudio</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">16:9-Folienpräsentation &amp; Folienweises MP4-Aufnahmestudio</h3>
                 
-                <span class="ms-plat-badge">macOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">iPadOS</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">iPadOS</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">Mit ⌥⌘P sofort präsentieren, Sprache + Live-Tinte pro Folie aufnehmen (R), einzelne Folien neu aufnehmen und per Klick zu einer MP4 verbinden (M).</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">Mit ⌥⌘P sofort präsentieren, Sprache + Live-Tinte pro Folie aufnehmen (R), einzelne Folien neu aufnehmen und per Klick zu einer MP4 verbinden (M).</p>
-            
-            <div class="mt-2">
-              <a href="/de/annotation/" class="small fw-semibold text-decoration-none">
-                📖 Vektor-Tinte &amp; 16:9-Folien im Handbuch →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/de/annotation/" class="ms-cl-change-link">
+                  📖 Vektor-Tinte &amp; 16:9-Folien im Handbuch →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">30 Tage kostenlos testen · Basic/Pro/Premium &amp; Lifetime · 8 Sprachen live</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">30 Tage kostenlos testen · Basic/Pro/Premium &amp; Lifetime · 8 Sprachen live</h3>
                 
-                <span class="ms-plat-badge is-all">Alle Plattformen</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge is-all">Alle Plattformen</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">30 Tage voller Funktionsumfang ohne Karte, danach ab $9.99/Jahr oder $79.99 Lifetime sowie sofortiger Wechsel zwischen 8 Sprachen.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">30 Tage voller Funktionsumfang ohne Karte, danach ab $9.99/Jahr oder $79.99 Lifetime sowie sofortiger Wechsel zwischen 8 Sprachen.</p>
-            
-            <div class="mt-2">
-              <a href="/de/pricing.html" class="small fw-semibold text-decoration-none">
-                📖 Preise &amp; Pläne ansehen →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/de/pricing.html" class="ms-cl-change-link">
+                  📖 Preise &amp; Pläne ansehen →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
         </div>
       </div>
       
-    </article>
-    
-    <article id="v1-0-2" class="ms-release-card">
-      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-        <div class="d-flex flex-wrap align-items-center gap-2">
-          <span class="ms-ver-badge">v1.0.2</span>
-          
-          <span class="small text-muted fw-semibold">2026-11-28</span>
+    </div>
+  </section>
+  
+  
+  <section id="v1-0-2" class="ms-cl-version-section is-plain">
+    <div class="container" style="max-width: 1040px;">
+      <header class="mb-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="ms-ver-badge">v1.0.2</span>
+            
+            <span class="small text-muted fw-semibold">2026-11-28</span>
+          </div>
+          <div class="d-flex flex-wrap gap-1">
+            
+            <span class="ms-plat-badge">macOS</span>
+            
+            <span class="ms-plat-badge">Windows</span>
+            
+            <span class="ms-plat-badge">iPadOS · iOS</span>
+            
+            <span class="ms-plat-badge">Android</span>
+            
+          </div>
         </div>
-        <div class="d-flex flex-wrap gap-1">
-          
-          <span class="ms-plat-badge">macOS</span>
-          
-          <span class="ms-plat-badge">Windows</span>
-          
-          <span class="ms-plat-badge">iPadOS · iOS</span>
-          
-          <span class="ms-plat-badge">Android</span>
-          
-        </div>
-      </div>
 
-      <h2 class="h4 fw-bold text-dark mb-3">Offline 6-Typen-Mermaid · Integriertes Git · BYOK AI Studio &amp; 5 Exportformate</h2>
-      <div class="ms-release-summary mb-4">100% offline Mermaid-Diagramme, visuelles Git ohne Terminal, BYOK-KI (Gemini, OpenAI, lokales Ollama) und 5 Exportformate.</div>
+        <h2 class="h3 fw-bold text-dark mb-3">Offline 6-Typen-Mermaid · Integriertes Git · BYOK AI Studio &amp; 5 Exportformate</h2>
+        <div class="ms-release-summary">100% offline Mermaid-Diagramme, visuelles Git ohne Terminal, BYOK-KI (Gemini, OpenAI, lokales Ollama) und 5 Exportformate.</div>
+      </header>
 
       
         
@@ -1756,82 +1839,91 @@
       
 
       
-      <div class="mb-4">
+      <div class="">
         <div class="ms-group-title ms-group-new">
           <span>✨</span>
           <span>Neu (New)</span>
         </div>
-        <div>
+        <div class="row g-3">
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">Offline Mermaid-Diagramme (6 Typen) &amp; 5 Exportformate</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">Offline Mermaid-Diagramme (6 Typen) &amp; 5 Exportformate</h3>
                 
-                <span class="ms-plat-badge is-all">Alle Plattformen</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge is-all">Alle Plattformen</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">Flowchart, Sequence, State, Mindmap, Pie und ER lokal als SVG; 4 Standard-Exportformate dauerhaft kostenlos.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">Flowchart, Sequence, State, Mindmap, Pie und ER lokal als SVG; 4 Standard-Exportformate dauerhaft kostenlos.</p>
-            
-            <div class="mt-2">
-              <a href="/de/syntax/extended/06-mermaid-youtube.html" class="small fw-semibold text-decoration-none">
-                📖 2.6 Mermaid &amp; YouTube ansehen →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/de/syntax/extended/06-mermaid-youtube.html" class="ms-cl-change-link">
+                  📖 2.6 Mermaid &amp; YouTube ansehen →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">Integriertes visuelles Git &amp; BYOK AI Studio (Confirm Diff · Dual Bild/SVG)</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">Integriertes visuelles Git &amp; BYOK AI Studio (Confirm Diff · Dual Bild/SVG)</h3>
                 
-                <span class="ms-plat-badge is-all">Alle Plattformen</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge is-all">Alle Plattformen</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">Visuelles Diff, Commit, Branches und Push/Pull direkt in der Seitenleiste sowie sichere KI-Bearbeitung mit Confirm Diff.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">Visuelles Diff, Commit, Branches und Push/Pull direkt in der Seitenleiste sowie sichere KI-Bearbeitung mit Confirm Diff.</p>
-            
-            <div class="mt-2">
-              <a href="/de/ai/" class="small fw-semibold text-decoration-none">
-                📖 BYOK AI Studio ansehen →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/de/ai/" class="ms-cl-change-link">
+                  📖 BYOK AI Studio ansehen →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
         </div>
       </div>
       
-    </article>
-    
-    <article id="v1-0-0" class="ms-release-card">
-      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-        <div class="d-flex flex-wrap align-items-center gap-2">
-          <span class="ms-ver-badge">v1.0.0 – v1.0.1</span>
-          
-          <span class="small text-muted fw-semibold">2026-11-10</span>
+    </div>
+  </section>
+  
+  
+  <section id="v1-0-0" class="ms-cl-version-section is-tinted">
+    <div class="container" style="max-width: 1040px;">
+      <header class="mb-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="ms-ver-badge">v1.0.0 – v1.0.1</span>
+            
+            <span class="small text-muted fw-semibold">2026-11-10</span>
+          </div>
+          <div class="d-flex flex-wrap gap-1">
+            
+            <span class="ms-plat-badge">macOS</span>
+            
+            <span class="ms-plat-badge">iPadOS · iOS</span>
+            
+            <span class="ms-plat-badge">Windows</span>
+            
+            <span class="ms-plat-badge">Android</span>
+            
+          </div>
         </div>
-        <div class="d-flex flex-wrap gap-1">
-          
-          <span class="ms-plat-badge">macOS</span>
-          
-          <span class="ms-plat-badge">iPadOS · iOS</span>
-          
-          <span class="ms-plat-badge">Windows</span>
-          
-          <span class="ms-plat-badge">Android</span>
-          
-        </div>
-      </div>
 
-      <h2 class="h4 fw-bold text-dark mb-3">MarkSketch Offizieller Start — Lokales natives Markdown, Direkt-Vorschau &amp; .mkink-Tinte</h2>
-      <div class="ms-release-summary mb-4">Erstveröffentlichung des lokalen .md-Arbeitsbereichs mit direkter Vorschau-Bearbeitung, Markdown2-Erweiterungen und .mkink-Vektortinte.</div>
+        <h2 class="h3 fw-bold text-dark mb-3">MarkSketch Offizieller Start — Lokales natives Markdown, Direkt-Vorschau &amp; .mkink-Tinte</h2>
+        <div class="ms-release-summary">Erstveröffentlichung des lokalen .md-Arbeitsbereichs mit direkter Vorschau-Bearbeitung, Markdown2-Erweiterungen und .mkink-Vektortinte.</div>
+      </header>
 
       
         
@@ -1842,41 +1934,43 @@
       
 
       
-      <div class="mb-4">
+      <div class="">
         <div class="ms-group-title ms-group-new">
           <span>🚀</span>
           <span>Fundament (Foundation)</span>
         </div>
-        <div>
+        <div class="row g-3">
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">Direkte Vorschau-Bearbeitung · 1:1 Split-Sync · Markdown2 · Finder Quick Look</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-12">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">Direkte Vorschau-Bearbeitung · 1:1 Split-Sync · Markdown2 · Finder Quick Look</h3>
                 
-                <span class="ms-plat-badge is-all">Alle Plattformen</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge is-all">Alle Plattformen</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">Standard-Bearbeitungssperre, 4 Themen, :::columns/:::callout-Syntax und macOS Finder Quick Look.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">Standard-Bearbeitungssperre, 4 Themen, :::columns/:::callout-Syntax und macOS Finder Quick Look.</p>
-            
-            <div class="mt-2">
-              <a href="/de/start/" class="small fw-semibold text-decoration-none">
-                📖 Zum Benutzerhandbuch →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/de/start/" class="ms-cl-change-link">
+                  📖 Zum Benutzerhandbuch →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
         </div>
       </div>
       
-    </article>
-    
-  </div>
-</section>
+    </div>
+  </section>
+  
+</div>
 
 <!-- PURE WHITE FINAL CTA BAND ABOVE GRAY FOOTER -->
 <section class="ms-cl-cta-sec bg-white border-top py-5">
@@ -1975,23 +2069,54 @@
     background: #4ade80;
     display: inline-block;
   }
-  .mq-footer-mail {
+  .mq-footer-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .mq-footer-mail-inline {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 5px;
+    color: #475569;
     font-weight: 600;
-    color: #334155;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 999px;
-    padding: 4px 12px;
     text-decoration: none;
-    transition: border-color 0.14s ease, color 0.14s ease;
+    transition: color 0.14s ease;
   }
-  .mq-footer-mail:hover {
-    border-color: #2563eb;
+  .mq-footer-mail-inline:hover {
     color: #2563eb;
+  }
+  .mq-footer-langs {
+    border-top: 1px solid #eef2f6;
+    padding: 0.85rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.79rem;
+  }
+  .mq-footer-lang-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.79rem;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.14s ease, background 0.14s ease;
+  }
+  .mq-footer-lang-link:hover {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.06);
+  }
+  .mq-footer-lang-link.is-active {
+    color: #0f172a;
+    font-weight: 700;
+    background: #e2e8f0;
   }
   .mq-footer-bottom {
     border-top: 1px solid #e2e8f0;
@@ -2013,9 +2138,9 @@
 
 <footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 pb-4 align-items-start">
-      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
-      <div class="col-lg-4">
+    <div class="row g-4 pb-4 align-items-start justify-content-between">
+      <!-- 좌측: 브랜드 소개 + 공식 스토어 버튼 + 5대 플랫폼 목록 -->
+      <div class="col-lg-5">
         <div class="d-flex align-items-center gap-2 mb-2">
           <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
@@ -2056,113 +2181,106 @@
           </a>
         </div>
 
-        <a href="mailto:support@jiny.app" class="mq-footer-mail">
-          <i class="bi bi-envelope"></i>
-          <span>support@jiny.app</span>
-        </a>
+        <!-- 5대 플랫폼 목록 (스토어 버튼 하단) -->
+        <div class="mq-footer-platforms">
+          <span>macOS</span><span>·</span><span>Windows</span><span>·</span><span>iPad</span><span>·</span><span>iPhone</span><span>·</span><span>Android</span>
+        </div>
       </div>
 
-      <!-- 2열: 제품 -->
-      <div class="col-6 col-md-4 col-lg-2">
-        <div class="mq-footer-heading">Produkt</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/de/feature.html" class="mq-footer-link">Funktionen</a>
-          </li>
-          
-          <li>
-            <a href="/de/pricing.html" class="mq-footer-link">Preise & Pläne</a>
-          </li>
-          
-          <li>
-            <a href="/de/download.html" class="mq-footer-link">Download-Center</a>
-          </li>
-          
-          <li>
-            <a href="/de/start/getting-started/01-install.html" class="mq-footer-link">Installation</a>
-          </li>
-          
-          <li>
-            <a href="/de/changelog.html" class="mq-footer-link">Änderungsprotokoll (v1.1.1)</a>
-          </li>
-          
-        </ul>
-      </div>
+      <!-- 우측: 제품 & 매뉴얼 2열 배치 -->
+      <div class="col-lg-6 ms-lg-auto">
+        <div class="row g-4 justify-content-lg-end">
+          <div class="col-6 col-sm-5 col-lg-5">
+            <div class="mq-footer-heading">Produkt</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/de/feature.html" class="mq-footer-link">Funktionen</a>
+              </li>
+              
+              <li>
+                <a href="/de/pricing.html" class="mq-footer-link">Preise & Pläne</a>
+              </li>
+              
+              <li>
+                <a href="/de/download.html" class="mq-footer-link">Download-Center</a>
+              </li>
+              
+              <li>
+                <a href="/de/start/getting-started/01-install.html" class="mq-footer-link">Installation</a>
+              </li>
+              
+              <li>
+                <a href="/de/changelog.html" class="mq-footer-link">Änderungsprotokoll (v1.1.1)</a>
+              </li>
+              
+            </ul>
+          </div>
 
-      <!-- 3열: 매뉴얼 -->
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">Dokumentation</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/de/start/"
-               
-               class="mq-footer-link">Benutzerhandbuch</a>
-          </li>
-          
-          <li>
-            <a href="/de/syntax/"
-               
-               class="mq-footer-link">Standard- & Markdown2-Syntax</a>
-          </li>
-          
-          <li>
-            <a href="/de/syntax/extended/07-charts-collapse.html"
-               
-               class="mq-footer-link">8 Offline-Charts & Collapse</a>
-          </li>
-          
-          <li>
-            <a href="/de/start/export/01-export-formats.html"
-               
-               class="mq-footer-link">7 Exportformate (PPTX·DOCX)</a>
-          </li>
-          
-          <li>
-            <a href="/de/start/workspace/01-workspace-explorer.html"
-               
-               class="mq-footer-link">Arbeitsbereiche</a>
-          </li>
-          
-        </ul>
-      </div>
-
-      <!-- 4열: 특화 기능 · 지원 -->
-      <div class="col-12 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">Tools & Support</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/de/annotation/" class="mq-footer-link">Tinte, Folien & MP4</a>
-          </li>
-          
-          <li>
-            <a href="/de/git/" class="mq-footer-link">Integriertes Git</a>
-          </li>
-          
-          <li>
-            <a href="/de/ai/" class="mq-footer-link">BYOK-KI-Studio</a>
-          </li>
-          
-          <li>
-            <a href="/de/support.html" class="mq-footer-link">Support & FAQ</a>
-          </li>
-          
-          <li>
-            <a href="/de/privacy.html" class="mq-footer-link">AGB & Datenschutz</a>
-          </li>
-          
-        </ul>
+          <div class="col-6 col-sm-6 col-lg-5">
+            <div class="mq-footer-heading">Dokumentation</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/de/start/"
+                   
+                   class="mq-footer-link">Benutzerhandbuch</a>
+              </li>
+              
+              <li>
+                <a href="/de/syntax/"
+                   
+                   class="mq-footer-link">Standard- & Markdown2-Syntax</a>
+              </li>
+              
+              <li>
+                <a href="/de/syntax/extended/07-charts-collapse.html"
+                   
+                   class="mq-footer-link">8 Offline-Charts & Collapse</a>
+              </li>
+              
+              <li>
+                <a href="/de/start/export/01-export-formats.html"
+                   
+                   class="mq-footer-link">7 Exportformate (PPTX·DOCX)</a>
+              </li>
+              
+              <li>
+                <a href="/de/start/workspace/01-workspace-explorer.html"
+                   
+                   class="mq-footer-link">Arbeitsbereiche</a>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <!-- 하단 언어 선택 바 (7개 국어 · 중앙 배치) -->
+    <div class="mq-footer-langs" aria-label="Language selection">
+      <a href="/" class="mq-footer-lang-link " data-lang="en">English</a>
+      <a href="/ko/" class="mq-footer-lang-link " data-lang="ko">한국어</a>
+      <a href="/jp/" class="mq-footer-lang-link " data-lang="jp">日本語</a>
+      <a href="/zh/" class="mq-footer-lang-link " data-lang="zh">中文</a>
+      <a href="/de/" class="mq-footer-lang-link is-active" data-lang="de">Deutsch</a>
+      <a href="/es/" class="mq-footer-lang-link " data-lang="es">Español</a>
+      <a href="/fr/" class="mq-footer-lang-link " data-lang="fr">Français</a>
+    </div>
+
+    <!-- 하단 바: 그레이스케일 로고 + 저작권 + 문의 메일 + 정책 링크 -->
     <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mq-footer-gray-brand text-secondary">
         <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
         <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. Alle Rechte vorbehalten.</span>
-        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
+        <span class="text-muted">·</span>
+        <a href="mailto:support@jiny.app" class="mq-footer-mail-inline">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>support@jiny.app</span>
+        </a>
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
         <a href="/de/support.html" class="mq-footer-link" style="font-size: 0.79rem;">Support</a>

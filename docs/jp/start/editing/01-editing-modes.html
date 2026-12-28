@@ -770,22 +770,190 @@
     margin-top: 0.25rem;
     margin-bottom: 1.15rem;
   }
-  .bd-content > h2 {
-    font-size: 1.32rem;
-    font-weight: 750;
+  .bd-content > h2,
+  .bd-content section.ms-doc-section > h2,
+  .bd-content section.ms-doc-major > h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
     color: #0f172a;
     margin-top: 2.35rem;
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.45rem;
-    border-bottom: 1px solid #eef2f6;
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
     letter-spacing: -0.015em;
   }
-  .bd-content > h3 {
+  .bd-content > h3,
+  .bd-content article.ms-doc-article > h3,
+  .bd-content section.ms-doc-topic > h3 {
     font-size: 1.08rem;
     font-weight: 700;
-    color: #1e293b;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 0.95rem;
+  }
+  .bd-content > h3 {
     margin-top: 1.65rem;
     margin-bottom: 0.6rem;
+  }
+  /* Semantic editorial hierarchy:
+     - <section class="ms-doc-section"> (##): Title -> Wide Visual Image -> Overview Explanation -> nested <article>s
+     - <article class="ms-doc-article"> (###): Title -> Left Thumbnail + generous 2rem gap + Right Lead & Bullets
+       (Mobile <768px: Title -> Thumbnail -> Lead -> Bullets vertically) */
+  .ms-doc-section {
+    padding: 0.6rem 0 1.4rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+  .ms-doc-section > h2 {
+    margin-top: 1.35rem !important;
+  }
+  .ms-doc-section-media {
+    margin: 0.95rem 0 1rem;
+  }
+  .ms-doc-section-media img {
+    width: 100%;
+    aspect-ratio: 16 / 8.5;
+    max-height: 300px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-section-intro {
+    margin-bottom: 1.35rem;
+  }
+  .ms-doc-section-intro p {
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-section-intro p:first-child {
+    font-weight: 500;
+    color: #1e293b;
+  }
+  .ms-doc-section-intro p:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article,
+  .ms-doc-topic {
+    padding: 1.45rem 0 1.55rem;
+    border-top: 1px solid #eef2f6;
+  }
+  .ms-doc-article:last-child {
+    padding-bottom: 0.45rem;
+  }
+  .ms-doc-article-grid,
+  .ms-doc-topic-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .ms-doc-article-media,
+  .ms-doc-topic-media {
+    width: 215px;
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .ms-doc-article-media img,
+  .ms-doc-topic-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-article-body,
+  .ms-doc-topic-body {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .ms-doc-article-lead,
+  .ms-doc-article-body > p:first-child,
+  .ms-doc-topic-lead {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1.65;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+  }
+  .ms-doc-article-body ul,
+  .ms-doc-article-body ol,
+  .ms-doc-topic-body ul,
+  .ms-doc-topic-body ol {
+    margin-bottom: 0;
+    padding-left: 1.2rem;
+  }
+  .ms-doc-article-body li,
+  .ms-doc-topic-body li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-body li:last-child,
+  .ms-doc-topic-body li:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article-body > p:not(.ms-doc-article-lead) {
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide {
+    margin-top: 0.95rem;
+  }
+  .ms-doc-article-wide ul,
+  .ms-doc-article-wide ol {
+    margin-bottom: 0.5rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-article-wide li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-wide p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide > :last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-section-intro ul,
+  .ms-doc-section-intro ol {
+    margin-bottom: 0.65rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-section-intro li {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-section-intro > :last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 767.98px) {
+    .ms-doc-section-media img {
+      aspect-ratio: 16 / 9.5;
+      max-height: 220px;
+    }
+    .ms-doc-article-grid,
+    .ms-doc-topic-grid {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .ms-doc-article-media,
+    .ms-doc-topic-media {
+      width: 100%;
+    }
   }
   .bd-content > p,
   .bd-content > ul li,
@@ -829,16 +997,96 @@
     margin: 2rem 0;
     opacity: 1;
   }
-  .bd-content pre {
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
+  .bd-content div.highlighter-rouge {
+    margin: 1.15rem 0;
   }
+  .bd-content div.highlight,
+  .bd-content .highlight {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0;
+    border-radius: 0;
+  }
+  .bd-content pre,
+  .bd-content .highlight pre {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    padding: 1.05rem 1.25rem !important;
+    margin: 0 !important;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.68;
+  }
+  .bd-content pre code,
+  .bd-content .highlight pre code {
+    background: transparent !important;
+    color: #f1f5f9 !important;
+    padding: 0 !important;
+    font-size: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  /* High-contrast Dark Studio Rouge Syntax Palette (WCAG AAA on #0f172a) */
+  .bd-content .highlight .p,
+  .bd-content .highlight .pi { color: #38bdf8 !important; font-weight: 600; }
+  .bd-content .highlight .gh,
+  .bd-content .highlight .gu { color: #93c5fd !important; font-weight: 700; }
+  .bd-content .highlight .gs { color: #ffffff !important; font-weight: 700; }
+  .bd-content .highlight .ge,
+  .bd-content .highlight .ges { color: #e2e8f0 !important; font-style: italic; }
+  .bd-content .highlight .gt { color: #a5b4fc !important; }
+  .bd-content .highlight .sb,
+  .bd-content .highlight .s,
+  .bd-content .highlight .s1,
+  .bd-content .highlight .s2,
+  .bd-content .highlight .sc,
+  .bd-content .highlight .sh,
+  .bd-content .highlight .si,
+  .bd-content .highlight .sr,
+  .bd-content .highlight .ss,
+  .bd-content .highlight .sx { color: #86efac !important; }
+  .bd-content .highlight .nv,
+  .bd-content .highlight .na,
+  .bd-content .highlight .nl { color: #fcd34d !important; }
+  .bd-content .highlight .se { color: #f9a8d4 !important; font-weight: 600; }
+  .bd-content .highlight .nt,
+  .bd-content .highlight .k,
+  .bd-content .highlight .kc,
+  .bd-content .highlight .kd,
+  .bd-content .highlight .kn,
+  .bd-content .highlight .kp,
+  .bd-content .highlight .kr,
+  .bd-content .highlight .kt,
+  .bd-content .highlight .o { color: #c4b5fd !important; }
+  .bd-content .highlight .m,
+  .bd-content .highlight .mi,
+  .bd-content .highlight .mf,
+  .bd-content .highlight .mh,
+  .bd-content .highlight .mo,
+  .bd-content .highlight .nb,
+  .bd-content .highlight .nc,
+  .bd-content .highlight .nf,
+  .bd-content .highlight .nn,
+  .bd-content .highlight .no { color: #7dd3fc !important; }
+  .bd-content .highlight .c,
+  .bd-content .highlight .c1,
+  .bd-content .highlight .cm,
+  .bd-content .highlight .cp,
+  .bd-content .highlight .cs,
+  .bd-content .highlight .go,
+  .bd-content .highlight .gp { color: #94a3b8 !important; }
+  .bd-content .highlight .gd,
+  .bd-content .highlight .err,
+  .bd-content .highlight .gr { color: #fca5a5 !important; }
+  .bd-content .highlight .gi { color: #86efac !important; }
   .bd-content code:not(pre code) {
     background: #f1f5f9;
-    color: #1e293b;
-    padding: 0.12rem 0.38rem;
+    color: #0f172a;
+    padding: 0.14rem 0.42rem;
     border-radius: 5px;
     font-size: 0.86em;
+    border: 1px solid #e2e8f0;
   }
 </style>
 
@@ -1491,124 +1739,227 @@
   
 </figure>
 
-<h2 id="1-3つの表示編集モード">1. 3つの表示・編集モード</h2>
+<section class="ms-doc-section">
+  <h2 id="section">1. 3つの表示・編集モード</h2>
 
-<h3 id="1-preview-直接編集モード標準--1--ctrlalt1">1. Preview 直接編集モード（標準） — <code class="language-plaintext highlighter-rouge">⌥⌘1</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Alt+1</code></h3>
-<ul>
-  <li>出版物のような美しいレンダリング画面を見ながら、<strong>段落・見出し・リスト・チェックボックス・表をクリックして直接編集</strong>できます。</li>
-  <li>チェックリスト（<code class="language-plaintext highlighter-rouge">- [ ]</code>）はプレビュー画面のチェックボックスをクリックするだけで、原文の <code class="language-plaintext highlighter-rouge">[ ]</code> ⇔ <code class="language-plaintext highlighter-rouge">[x]</code> が自動的に切り替わります。</li>
-  <li>ライブ板書（<code class="language-plaintext highlighter-rouge">.mkink</code>）は Preview（または分割モードの Preview ペイン）上でそのまま書き込めます。</li>
-</ul>
-
-<h3 id="2-code-原文モード--2--ctrlalt2">2. Code 原文モード — <code class="language-plaintext highlighter-rouge">⌥⌘2</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Alt+2</code></h3>
-<ul>
-  <li>純粋な Markdown 原文や Markdown2 拡張構文（<code class="language-plaintext highlighter-rouge">:::columns</code>、<code class="language-plaintext highlighter-rouge">:::tip</code>、<code class="language-plaintext highlighter-rouge">{w=70% center}</code>、<code class="language-plaintext highlighter-rouge">$$数式$$</code>）を1文字単位で精密に制御したいときに使います。</li>
-  <li>モバイル・タブレットでは、Code モード下部に頻出の Markdown 記号（<code class="language-plaintext highlighter-rouge">#</code>、<code class="language-plaintext highlighter-rouge">**</code>、<code class="language-plaintext highlighter-rouge">`</code>、<code class="language-plaintext highlighter-rouge">- [ ]</code>、<code class="language-plaintext highlighter-rouge">&gt;</code>）をワンタップで入力できる補助キーボードバーが表示されます。</li>
-</ul>
-
-<h3 id="3-11-分割モードcode--preview--3--ctrlalt3">3. 1:1 分割モード（Code ＋ Preview） — <code class="language-plaintext highlighter-rouge">⌥⌘3</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Alt+3</code></h3>
-<ul>
-  <li>左側に Code 原文、右側にリアルタイム Preview を並べて表示し、入力と同時に仕上がりを確認できます。</li>
-  <li><strong>双方向ソース行スクロール同期（macOS）</strong>：左の Code をスクロールしても、右の Preview をスクロールしても、ソース行番号を精密に追跡して反対側が滑らかに追従します。</li>
-  <li><strong>中央分割比率の記憶</strong>：マウスで分割境界線を調整しておくと、次回起動時もお好みの比率を保持します。</li>
-</ul>
-
-<blockquote>
-  <p><strong>最もよく使うショートカット</strong>：<strong><code class="language-plaintext highlighter-rouge">⌘/</code>（Mac）</strong> または <strong><code class="language-plaintext highlighter-rouge">Ctrl+/</code>（Windows）</strong> を押すと、Preview ⇔ Code を瞬時にトグルできます。</p>
-</blockquote>
-
-<hr />
-
-<h2 id="2-統合元に戻すzやり直しz">2. 統合元に戻す（<code class="language-plaintext highlighter-rouge">⌘Z</code>）＆やり直し（<code class="language-plaintext highlighter-rouge">⇧⌘Z</code>）</h2>
-
-<ul>
-  <li>Preview モードで編集した直後に Code モードへ切り替えて編集しても、<strong>1つの統合履歴</strong>として記録されるため一貫して元に戻せます（macOS 最大 150 段階、iPad / iPhone 80 段階、Android 100 段階）。</li>
-  <li><strong>板書モード時の自動切替</strong>：ライブ板書モード（<code class="language-plaintext highlighter-rouge">⌥⌘D</code>）がオンの間は、<code class="language-plaintext highlighter-rouge">⌘Z</code> を押すと本文テキストではなく <strong>直前に描いた板書ストローク</strong> を取り消します。</li>
-</ul>
-
-<hr />
-
-<h2 id="3-シーン別おすすめモード活用法プロワークフロー">3. シーン別おすすめモード活用法（プロワークフロー）</h2>
-
-<figure class="my-4">
-  <img src="/assets/img/features/strength_02_live_preview.jpg" alt="下書き執筆は Preview 直接編集、精密な構文チェックは 1:1 分割同期（⌥⌘3）、長文の細かい編集は Code モードと、目的に合わせて瞬時に切り替えられます。" loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
-  
-  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
-    下書き執筆は Preview 直接編集、精密な構文チェックは 1:1 分割同期（⌥⌘3）、長文の細かい編集は Code モードと、目的に合わせて瞬時に切り替えられます。
-  </figcaption>
-  
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/feature_preview_split.jpg" alt="1. 3つの表示・編集モード" loading="lazy" />
 </figure>
 
-<h3 id="下書き執筆アイデア整理">下書き執筆・アイデア整理</h3>
-<ul>
-  <li><strong>Preview モード（<code class="language-plaintext highlighter-rouge">⌥⌘1</code>）＋ フォーカスモード（<code class="language-plaintext highlighter-rouge">⌥⌘F</code>）</strong>：Markdown 記号に気を取られず、文章の流れに集中して一気に書き進められます。</li>
-</ul>
+  <article class="ms-doc-article">
+    <h3 id="preview---1--ctrlalt1">1. Preview 直接編集モード（標準） — <code class="language-plaintext highlighter-rouge">⌥⌘1</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Alt+1</code></h3>
 
-<h3 id="段組みレイアウトmermaid-図解数式の仕上げ">段組みレイアウト・Mermaid 図解・数式の仕上げ</h3>
-<ul>
-  <li><strong>1:1 分割モード（<code class="language-plaintext highlighter-rouge">⌥⌘3</code>）</strong>：左で Mermaid コードや <code class="language-plaintext highlighter-rouge">:::columns</code> 構文を調整しながら、右のレンダリング結果を 0.1 秒単位でリアルタイム検収できます。</li>
-</ul>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/strength_02_live_preview.jpg" alt="1. Preview 直接編集モード（標準） — ⌥⌘1 / Ctrl+Alt+1" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<h3 id="講義プレゼン資料閲覧">講義・プレゼン・資料閲覧</h3>
-<ul>
-  <li><strong>Preview モード ＋ 編集ロック</strong>：誤入力を防ぎながら安心してスクロール・板書（<code class="language-plaintext highlighter-rouge">⌥⌘D</code>）でき、そのまま <strong><code class="language-plaintext highlighter-rouge">⌥⌘P</code></strong> で 16:9 スライド発表へ移行できます。</li>
-</ul>
+        <ul>
+          <li>出版物のような美しいレンダリング画面を見ながら、<strong>段落・見出し・リスト・チェックボックス・表をクリックして直接編集</strong>できます。</li>
+          <li>チェックリスト（<code class="language-plaintext highlighter-rouge">- [ ]</code>）はプレビュー画面のチェックボックスをクリックするだけで、原文の <code class="language-plaintext highlighter-rouge">[ ]</code> ⇔ <code class="language-plaintext highlighter-rouge">[x]</code> が自動的に切り替わります。</li>
+          <li>ライブ板書（<code class="language-plaintext highlighter-rouge">.mkink</code>）は Preview（または分割モードの Preview ペイン）上でそのまま書き込めます。</li>
+        </ul>
 
-<hr />
+      </div>
+</div>
+  </article>
 
-<h2 id="4-無料-os-内蔵の音声入力m--ctrlaltmv104">4. 無料 OS 内蔵の音声入力（<code class="language-plaintext highlighter-rouge">⌥⌘M</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Alt+M</code>・<code class="language-plaintext highlighter-rouge">v1.0.4</code>）</h2>
+  <article class="ms-doc-article">
+    <h3 id="code---2--ctrlalt2">2. Code 原文モード — <code class="language-plaintext highlighter-rouge">⌥⌘2</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Alt+2</code></h3>
 
-<p>外部の AI サービスや有料 API キーなしで、<strong>各 OS に標準搭載されている音声認識エンジン</strong>を使い、話すだけで Markdown 文書を素早く作成できます。</p>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/course_03_developer.jpg" alt="2. Code 原文モード — ⌥⌘2 / Ctrl+Alt+2" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<ul>
-  <li><strong>起動方法</strong>：
+        <ul>
+          <li>純粋な Markdown 原文や Markdown2 拡張構文（<code class="language-plaintext highlighter-rouge">:::columns</code>、<code class="language-plaintext highlighter-rouge">:::tip</code>、<code class="language-plaintext highlighter-rouge">{w=70% center}</code>、<code class="language-plaintext highlighter-rouge">$$数式$$</code>）を1文字単位で精密に制御したいときに使います。</li>
+          <li>モバイル・タブレットでは、Code モード下部に頻出の Markdown 記号（<code class="language-plaintext highlighter-rouge">#</code>、<code class="language-plaintext highlighter-rouge">**</code>、<code class="language-plaintext highlighter-rouge">`</code>、<code class="language-plaintext highlighter-rouge">- [ ]</code>、<code class="language-plaintext highlighter-rouge">&gt;</code>）をワンタップで入力できる補助キーボードバーが表示されます。</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="code--preview--3--ctrlalt3">3. 1:1 分割モード（Code ＋ Preview） — <code class="language-plaintext highlighter-rouge">⌥⌘3</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Alt+3</code></h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/feature_preview_split.jpg" alt="3. 1:1 分割モード（Code ＋ Preview） — ⌥⌘3 / Ctrl+Alt+3" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>左側に Code 原文、右側にリアルタイム Preview を並べて表示し、入力と同時に仕上がりを確認できます。</li>
+          <li><strong>双方向ソース行スクロール同期（macOS）</strong>：左の Code をスクロールしても、右の Preview をスクロールしても、ソース行番号を精密に追跡して反対側が滑らかに追従します。</li>
+          <li><strong>中央分割比率の記憶</strong>：マウスで分割境界線を調整しておくと、次回起動時もお好みの比率を保持します。</li>
+        </ul>
+
+        <blockquote>
+          <p><strong>最もよく使うショートカット</strong>：<strong><code class="language-plaintext highlighter-rouge">⌘/</code>（Mac）</strong> または <strong><code class="language-plaintext highlighter-rouge">Ctrl+/</code>（Windows）</strong> を押すと、Preview ⇔ Code を瞬時にトグルできます。</p>
+        </blockquote>
+
+      </div>
+</div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="zz">2. 統合元に戻す（<code class="language-plaintext highlighter-rouge">⌘Z</code>）＆やり直し（<code class="language-plaintext highlighter-rouge">⇧⌘Z</code>）</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/strength_02_live_preview.jpg" alt="2. 統合元に戻す（⌘Z）＆やり直し（⇧⌘Z）" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
     <ul>
-      <li><strong>Windows</strong>：上部ツールバーの <strong>音声入力</strong> ボタン、メニュー <strong>編集 → 音声入力</strong>、または <strong><code class="language-plaintext highlighter-rouge">Ctrl+Alt+M</code></strong>（Windows 標準の音声言語パックがない PC でも、フローティングバーの <strong><code class="language-plaintext highlighter-rouge">Win+H</code></strong> ボタンから Windows システム音声入力を即起動可能）</li>
-      <li><strong>macOS</strong>：上部ツールバーの <strong>マイク</strong> ボタン、メニュー <strong>編集 → 音声入力</strong>、または <strong><code class="language-plaintext highlighter-rouge">⌥⌘M</code></strong>（Apple オンデバイス音声認識を優先利用）</li>
-      <li><strong>iPad・iPhone</strong>：エディター上部の <strong>マイク</strong> ボタン、または <code class="language-plaintext highlighter-rouge">⋯</code> その他メニュー／コマンドパレット</li>
-      <li><strong>Android</strong>：書式ツールバーの <strong>音声入力</strong> ボタン、上部その他メニュー、または外付けキーボード <strong><code class="language-plaintext highlighter-rouge">Ctrl+Alt+M</code></strong></li>
+      <li>Preview モードで編集した直後に Code モードへ切り替えて編集しても、<strong>1つの統合履歴</strong>として記録されるため一貫して元に戻せます（macOS 最大 150 段階、iPad / iPhone 80 段階、Android 100 段階）。</li>
+      <li><strong>板書モード時の自動切替</strong>：ライブ板書モード（<code class="language-plaintext highlighter-rouge">⌥⌘D</code>）がオンの間は、<code class="language-plaintext highlighter-rouge">⌘Z</code> を押すと本文テキストではなく <strong>直前に描いた板書ストローク</strong> を取り消します。</li>
     </ul>
-  </li>
-  <li><strong>安全なカーソル挿入＆多言語切替</strong>：
+
+  </div>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="section-1">3. シーン別おすすめモード活用法（プロワークフロー）</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/manual_02_editing.jpg" alt="3. シーン別おすすめモード活用法（プロワークフロー）" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>下書き執筆は Preview 直接編集、精密な構文チェックは 1:1 分割同期（⌥⌘3）、長文の細かい編集は Code モードと、目的に合わせて瞬時に切り替えられます。</p>
+
+  </div>
+
+  <article class="ms-doc-article">
+    <h3 id="section-2">下書き執筆・アイデア整理</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/course_01_beginner.jpg" alt="下書き執筆・アイデア整理" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>Preview モード（<code class="language-plaintext highlighter-rouge">⌥⌘1</code>）＋ フォーカスモード（<code class="language-plaintext highlighter-rouge">⌥⌘F</code>）</strong>：Markdown 記号に気を取られず、文章の流れに集中して一気に書き進められます。</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="mermaid-">段組みレイアウト・Mermaid 図解・数式の仕上げ</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/feature_markdown2_mermaid.jpg" alt="段組みレイアウト・Mermaid 図解・数式の仕上げ" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>1:1 分割モード（<code class="language-plaintext highlighter-rouge">⌥⌘3</code>）</strong>：左で Mermaid コードや <code class="language-plaintext highlighter-rouge">:::columns</code> 構文を調整しながら、右のレンダリング結果を 0.1 秒単位でリアルタイム検収できます。</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="section-3">講義・プレゼン・資料閲覧</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/course_02_educator.jpg" alt="講義・プレゼン・資料閲覧" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>Preview モード ＋ 編集ロック</strong>：誤入力を防ぎながら安心してスクロール・板書（<code class="language-plaintext highlighter-rouge">⌥⌘D</code>）でき、そのまま <strong><code class="language-plaintext highlighter-rouge">⌥⌘P</code></strong> で 16:9 スライド発表へ移行できます。</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="os-m--ctrlaltmv104">4. 無料 OS 内蔵の音声入力（<code class="language-plaintext highlighter-rouge">⌥⌘M</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Alt+M</code>・<code class="language-plaintext highlighter-rouge">v1.0.4</code>）</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/thumb_voice_dictation.jpg" alt="4. 無料 OS 内蔵の音声入力（⌥⌘M / Ctrl+Alt+M・v1.0.4）" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>外部の AI サービスや有料 API キーなしで、<strong>各 OS に標準搭載されている音声認識エンジン</strong>を使い、話すだけで Markdown 文書を素早く作成できます。</p>
+
     <ul>
-      <li>発話中の認識テキストは下部の <strong>フローティングライブ字幕バー</strong> にリアルタイム表示され、文が確定するか <strong>停止</strong> を押すと Preview / Code エディターの現在カーソル位置へ安全に挿入されます。</li>
-      <li>フローティングバーから <strong><code class="language-plaintext highlighter-rouge">日本語</code>・<code class="language-plaintext highlighter-rouge">English</code>・<code class="language-plaintext highlighter-rouge">한국어</code></strong> など認識言語を即座に切り替えられ、長文も途切れずに連続入力できます。</li>
+      <li><strong>起動方法</strong>：
+        <ul>
+          <li><strong>Windows</strong>：上部ツールバーの <strong>音声入力</strong> ボタン、メニュー <strong>編集 → 音声入力</strong>、または <strong><code class="language-plaintext highlighter-rouge">Ctrl+Alt+M</code></strong>（Windows 標準の音声言語パックがない PC でも、フローティングバーの <strong><code class="language-plaintext highlighter-rouge">Win+H</code></strong> ボタンから Windows システム音声入力を即起動可能）</li>
+          <li><strong>macOS</strong>：上部ツールバーの <strong>マイク</strong> ボタン、メニュー <strong>編集 → 音声入力</strong>、または <strong><code class="language-plaintext highlighter-rouge">⌥⌘M</code></strong>（Apple オンデバイス音声認識を優先利用）</li>
+          <li><strong>iPad・iPhone</strong>：エディター上部の <strong>マイク</strong> ボタン、または <code class="language-plaintext highlighter-rouge">⋯</code> その他メニュー／コマンドパレット</li>
+          <li><strong>Android</strong>：書式ツールバーの <strong>音声入力</strong> ボタン、上部その他メニュー、または外付けキーボード <strong><code class="language-plaintext highlighter-rouge">Ctrl+Alt+M</code></strong></li>
+        </ul>
+      </li>
+      <li><strong>安全なカーソル挿入＆多言語切替</strong>：
+        <ul>
+          <li>発話中の認識テキストは下部の <strong>フローティングライブ字幕バー</strong> にリアルタイム表示され、文が確定するか <strong>停止</strong> を押すと Preview / Code エディターの現在カーソル位置へ安全に挿入されます。</li>
+          <li>フローティングバーから <strong><code class="language-plaintext highlighter-rouge">日本語</code>・<code class="language-plaintext highlighter-rouge">English</code>・<code class="language-plaintext highlighter-rouge">한국어</code></strong> など認識言語を即座に切り替えられ、長文も途切れずに連続入力できます。</li>
+        </ul>
+      </li>
     </ul>
-  </li>
-</ul>
 
-<hr />
+  </div>
+</section>
 
-<h2 id="5-markdown-文書間リンク移動新規タブ自動オープンv104">5. Markdown 文書間リンク移動＆新規タブ自動オープン（<code class="language-plaintext highlighter-rouge">v1.0.4</code>）</h2>
+<section class="ms-doc-section">
+  <h2 id="markdown-v104">5. Markdown 文書間リンク移動＆新規タブ自動オープン（<code class="language-plaintext highlighter-rouge">v1.0.4</code>）</h2>
 
-<p>エクスプローラー・Finder・ファイルアプリから開いた Markdown 文書内に、別の Markdown 文書へのリンク（<code class="language-plaintext highlighter-rouge">[ガイド](./guide.html)</code>、<code class="language-plaintext highlighter-rouge">[親文書](../)</code>、<code class="language-plaintext highlighter-rouge">[特定セクション](./guide.html#install)</code>）がある場合、クリックだけで文書間を自在に行き来できます。</p>
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/thumb_rich_copy_paste.jpg" alt="5. Markdown 文書間リンク移動＆新規タブ自動オープン（v1.0.4）" loading="lazy" />
+</figure>
 
-<ul>
-  <li><strong>読み取りモード vs 編集モードの挙動</strong>：
+  <div class="ms-doc-section-intro">
+
+    <p>エクスプローラー・Finder・ファイルアプリから開いた Markdown 文書内に、別の Markdown 文書へのリンク（<code class="language-plaintext highlighter-rouge">[ガイド](./guide.html)</code>、<code class="language-plaintext highlighter-rouge">[親文書](../)</code>、<code class="language-plaintext highlighter-rouge">[特定セクション](./guide.html#install)</code>）がある場合、クリックだけで文書間を自在に行き来できます。</p>
+
     <ul>
-      <li><strong>読み取り専用モード</strong>：リンクを <strong>1回クリック／タップ</strong> するだけで即座に移動します（切替ショートカット：Windows / Android <code class="language-plaintext highlighter-rouge">Ctrl+L</code>・macOS <code class="language-plaintext highlighter-rouge">⌘L</code>）。</li>
-      <li><strong>編集モード</strong>：通常のクリック／タップは <strong>リンク文字を編集する</strong> ためのカーソル配置となり、<strong><code class="language-plaintext highlighter-rouge">Ctrl + クリック</code></strong>（Windows / Android）または <strong><code class="language-plaintext highlighter-rouge">⌘ + クリック</code></strong>（macOS / iPadOS）でリンク先を開きます。</li>
+      <li><strong>読み取りモード vs 編集モードの挙動</strong>：
+        <ul>
+          <li><strong>読み取り専用モード</strong>：リンクを <strong>1回クリック／タップ</strong> するだけで即座に移動します（切替ショートカット：Windows / Android <code class="language-plaintext highlighter-rouge">Ctrl+L</code>・macOS <code class="language-plaintext highlighter-rouge">⌘L</code>）。</li>
+          <li><strong>編集モード</strong>：通常のクリック／タップは <strong>リンク文字を編集する</strong> ためのカーソル配置となり、<strong><code class="language-plaintext highlighter-rouge">Ctrl + クリック</code></strong>（Windows / Android）または <strong><code class="language-plaintext highlighter-rouge">⌘ + クリック</code></strong>（macOS / iPadOS）でリンク先を開きます。</li>
+        </ul>
+      </li>
+      <li><strong>新規タブで開く＆重複タブ自動防止</strong>：
+        <ul>
+          <li>リンク先の <code class="language-plaintext highlighter-rouge">.md</code> 文書がまだ開いていない場合は <strong>新しいタブとして追加</strong> されるため、元の文書を失わずに参照できます。</li>
+          <li>すでにタブとして開いている文書であれば <strong>重複して開かず既存のタブへ即座にフォーカス</strong> します（編集中の内容もそのまま保持）。</li>
+        </ul>
+      </li>
     </ul>
-  </li>
-  <li><strong>新規タブで開く＆重複タブ自動防止</strong>：
-    <ul>
-      <li>リンク先の <code class="language-plaintext highlighter-rouge">.md</code> 文書がまだ開いていない場合は <strong>新しいタブとして追加</strong> されるため、元の文書を失わずに参照できます。</li>
-      <li>すでにタブとして開いている文書であれば <strong>重複して開かず既存のタブへ即座にフォーカス</strong> します（編集中の内容もそのまま保持）。</li>
-    </ul>
-  </li>
-</ul>
 
-<hr />
+    <hr />
 
-<table>
-  <tbody>
-    <tr>
-      <td><a href="/jp/start/workspace/04-mobile-swipe-move.html">← 前へ：2.4 モバイルスワイプ新規作成と安全なファイル移動</a></td>
-      <td><a href="/jp/start/index.html">マニュアルトップ</a></td>
-      <td><a href="/jp/start/editing/02-save-lock-reload.html">次へ：3.2 保存・自動保存・編集ロック・再読み込み →</a></td>
-    </tr>
-  </tbody>
-</table>
+    <table>
+      <tbody>
+        <tr>
+          <td><a href="/jp/start/workspace/04-mobile-swipe-move.html">← 前へ：2.4 モバイルスワイプ新規作成と安全なファイル移動</a></td>
+          <td><a href="/jp/start/index.html">マニュアルトップ</a></td>
+          <td><a href="/jp/start/editing/02-save-lock-reload.html">次へ：3.2 保存・自動保存・編集ロック・再読み込み →</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+</section>
 
     </div>
 
@@ -1709,23 +2060,54 @@
     background: #4ade80;
     display: inline-block;
   }
-  .mq-footer-mail {
+  .mq-footer-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .mq-footer-mail-inline {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 5px;
+    color: #475569;
     font-weight: 600;
-    color: #334155;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 999px;
-    padding: 4px 12px;
     text-decoration: none;
-    transition: border-color 0.14s ease, color 0.14s ease;
+    transition: color 0.14s ease;
   }
-  .mq-footer-mail:hover {
-    border-color: #2563eb;
+  .mq-footer-mail-inline:hover {
     color: #2563eb;
+  }
+  .mq-footer-langs {
+    border-top: 1px solid #eef2f6;
+    padding: 0.85rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.79rem;
+  }
+  .mq-footer-lang-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.79rem;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.14s ease, background 0.14s ease;
+  }
+  .mq-footer-lang-link:hover {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.06);
+  }
+  .mq-footer-lang-link.is-active {
+    color: #0f172a;
+    font-weight: 700;
+    background: #e2e8f0;
   }
   .mq-footer-bottom {
     border-top: 1px solid #e2e8f0;
@@ -1747,9 +2129,9 @@
 
 <footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 pb-4 align-items-start">
-      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
-      <div class="col-lg-4">
+    <div class="row g-4 pb-4 align-items-start justify-content-between">
+      <!-- 좌측: 브랜드 소개 + 공식 스토어 버튼 + 5대 플랫폼 목록 -->
+      <div class="col-lg-5">
         <div class="d-flex align-items-center gap-2 mb-2">
           <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
@@ -1790,113 +2172,106 @@
           </a>
         </div>
 
-        <a href="mailto:support@jiny.app" class="mq-footer-mail">
-          <i class="bi bi-envelope"></i>
-          <span>support@jiny.app</span>
-        </a>
+        <!-- 5대 플랫폼 목록 (스토어 버튼 하단) -->
+        <div class="mq-footer-platforms">
+          <span>macOS</span><span>·</span><span>Windows</span><span>·</span><span>iPad</span><span>·</span><span>iPhone</span><span>·</span><span>Android</span>
+        </div>
       </div>
 
-      <!-- 2열: 제품 -->
-      <div class="col-6 col-md-4 col-lg-2">
-        <div class="mq-footer-heading">製品</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/jp/feature.html" class="mq-footer-link">主な機能</a>
-          </li>
-          
-          <li>
-            <a href="/jp/pricing.html" class="mq-footer-link">料金プラン</a>
-          </li>
-          
-          <li>
-            <a href="/jp/download.html" class="mq-footer-link">ダウンロード</a>
-          </li>
-          
-          <li>
-            <a href="/jp/start/getting-started/01-install.html" class="mq-footer-link">インストールガイド</a>
-          </li>
-          
-          <li>
-            <a href="/jp/changelog.html" class="mq-footer-link">更新履歴 (v1.1.1)</a>
-          </li>
-          
-        </ul>
-      </div>
+      <!-- 우측: 제품 & 매뉴얼 2열 배치 -->
+      <div class="col-lg-6 ms-lg-auto">
+        <div class="row g-4 justify-content-lg-end">
+          <div class="col-6 col-sm-5 col-lg-5">
+            <div class="mq-footer-heading">製品</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/jp/feature.html" class="mq-footer-link">主な機能</a>
+              </li>
+              
+              <li>
+                <a href="/jp/pricing.html" class="mq-footer-link">料金プラン</a>
+              </li>
+              
+              <li>
+                <a href="/jp/download.html" class="mq-footer-link">ダウンロード</a>
+              </li>
+              
+              <li>
+                <a href="/jp/start/getting-started/01-install.html" class="mq-footer-link">インストールガイド</a>
+              </li>
+              
+              <li>
+                <a href="/jp/changelog.html" class="mq-footer-link">更新履歴 (v1.1.1)</a>
+              </li>
+              
+            </ul>
+          </div>
 
-      <!-- 3열: 매뉴얼 -->
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">ドキュメント</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/jp/start/"
-               
-               class="mq-footer-link">ユーザーマニュアル</a>
-          </li>
-          
-          <li>
-            <a href="/jp/syntax/"
-               
-               class="mq-footer-link">標準・拡張記法</a>
-          </li>
-          
-          <li>
-            <a href="/jp/syntax/extended/07-charts-collapse.html"
-               
-               class="mq-footer-link">8種チャート・折りたたみ</a>
-          </li>
-          
-          <li>
-            <a href="/jp/start/export/01-export-formats.html"
-               
-               class="mq-footer-link">7種文書書き出し (PPTX·DOCX)</a>
-          </li>
-          
-          <li>
-            <a href="/jp/start/workspace/01-workspace-explorer.html"
-               
-               class="mq-footer-link">ワークスペース管理</a>
-          </li>
-          
-        </ul>
-      </div>
-
-      <!-- 4열: 특화 기능 · 지원 -->
-      <div class="col-12 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">特化機能・サポート</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/jp/annotation/" class="mq-footer-link">板書・スライド・MP4</a>
-          </li>
-          
-          <li>
-            <a href="/jp/git/" class="mq-footer-link">内蔵 Git 管理</a>
-          </li>
-          
-          <li>
-            <a href="/jp/ai/" class="mq-footer-link">BYOK AI スタジオ</a>
-          </li>
-          
-          <li>
-            <a href="/jp/support.html" class="mq-footer-link">サポート・FAQ</a>
-          </li>
-          
-          <li>
-            <a href="/jp/privacy.html" class="mq-footer-link">利用規約・プライバシー</a>
-          </li>
-          
-        </ul>
+          <div class="col-6 col-sm-6 col-lg-5">
+            <div class="mq-footer-heading">ドキュメント</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/jp/start/"
+                   
+                   class="mq-footer-link">ユーザーマニュアル</a>
+              </li>
+              
+              <li>
+                <a href="/jp/syntax/"
+                   
+                   class="mq-footer-link">標準・拡張記法</a>
+              </li>
+              
+              <li>
+                <a href="/jp/syntax/extended/07-charts-collapse.html"
+                   
+                   class="mq-footer-link">8種チャート・折りたたみ</a>
+              </li>
+              
+              <li>
+                <a href="/jp/start/export/01-export-formats.html"
+                   
+                   class="mq-footer-link">7種文書書き出し (PPTX·DOCX)</a>
+              </li>
+              
+              <li>
+                <a href="/jp/start/workspace/01-workspace-explorer.html"
+                   
+                   class="mq-footer-link">ワークスペース管理</a>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <!-- 하단 언어 선택 바 (7개 국어 · 중앙 배치) -->
+    <div class="mq-footer-langs" aria-label="Language selection">
+      <a href="/" class="mq-footer-lang-link " data-lang="en">English</a>
+      <a href="/ko/" class="mq-footer-lang-link " data-lang="ko">한국어</a>
+      <a href="/jp/" class="mq-footer-lang-link is-active" data-lang="jp">日本語</a>
+      <a href="/zh/" class="mq-footer-lang-link " data-lang="zh">中文</a>
+      <a href="/de/" class="mq-footer-lang-link " data-lang="de">Deutsch</a>
+      <a href="/es/" class="mq-footer-lang-link " data-lang="es">Español</a>
+      <a href="/fr/" class="mq-footer-lang-link " data-lang="fr">Français</a>
+    </div>
+
+    <!-- 하단 바: 그레이스케일 로고 + 저작권 + 문의 메일 + 정책 링크 -->
     <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mq-footer-gray-brand text-secondary">
         <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
         <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. All Rights Reserved.</span>
-        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
+        <span class="text-muted">·</span>
+        <a href="mailto:support@jiny.app" class="mq-footer-mail-inline">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>support@jiny.app</span>
+        </a>
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
         <a href="/jp/support.html" class="mq-footer-link" style="font-size: 0.79rem;">サポート</a>

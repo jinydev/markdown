@@ -9,7 +9,14 @@ version: MarkSketch v1.1.1
 
 {% include manual_figure.html lang="de" key="annotation" %}
 
+<section class="ms-doc-section" markdown="1">
 ## 1. 1:1-Scroll- und Zoom-Synchronisation im Dokumentkoordinatensystem
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/feature_ink_annotation.jpg' | relative_url }}" alt="1. 1:1-Scroll- und Zoom-Synchronisation im Dokumentkoordinatensystem" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 Herkömmliche Bildschirm-Zeichentools legen lediglich eine starre transparente Ebene über den Monitor — sobald Sie scrollen oder zoomen, verrutscht jede Markierung weg vom Text.
 
@@ -21,11 +28,19 @@ Die Annotationsebene von MarkSketch ist dagegen **fest im internen Koordinatensy
   - Alle Koordinaten werden relativ zum Ursprung `(0, 0)` oben links am Textblock gespeichert (linker Rand mit negativem `x`, rechter Rand über der Textbreite). So bleibt die 1:1-Ausrichtung auch bei Fenstergrößenänderungen und Gerätewechseln erhalten.
   - Öffnen Sie ein Dokument mit Randnotizen auf einem **schmalen Fenster, iPhone, Smartphone oder geschlossenen Z Fold**, wird automatisch **horizontales Scrollen** freigeschaltet, damit nichts abgeschnitten wird. Bei Dokumenten ohne Randnotizen entsteht kein unnötiger horizontaler Scrollbalken.
 
----
+</div>
+</section>
 
+<section class="ms-doc-section" markdown="1">
 ## 2. Zerstörungsfreie `.mkink`-Sidecar-Dateien
 
-{% include manual_visual.html img="/assets/img/features/man_mkink_sidecar.jpg" caption="Ihre originale .md-Datei bleibt Zeichen für Zeichen unberührt — nur die transparente Vektor-Annotationsebene wird separat in einer .mkink-Sidecar-Datei gespeichert." %}
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/man_mkink_sidecar.jpg' | relative_url }}" alt="2. Zerstörungsfreie .mkink-Sidecar-Dateien" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
+
+Ihre originale .md-Datei bleibt Zeichen für Zeichen unberührt — nur die transparente Vektor-Annotationsebene wird separat in einer .mkink-Sidecar-Datei gespeichert.
 
 MarkSketch mischt niemals Annotationsdaten in Ihre `.md`-Quelldatei.
 
@@ -46,17 +61,33 @@ Mein_Vorlesungsprojekt/
 - **Nahtloses Weiterarbeiten über alle 5 Plattformen**: Liegen `.md` und `.mkink` gemeinsam in iCloud Drive, OneDrive, Google Drive oder Git, können Sie **auf dem iPad (Apple Pencil) oder Galaxy Tab (S-Pen) annotieren und das Ergebnis auf Mac oder Windows direkt präsentieren oder als PDF exportieren**.
 - **Sicherer Fallback-Speicher**: Selbst beim schreibgeschützten Öffnen einzelner Dateien ohne Ordner-Schreibrechte sichert MarkSketch Annotationen zuverlässig im geschützten App-Speicher.
 
----
+</div>
+</section>
 
+<section class="ms-doc-section" markdown="1">
 ## 3. Annotationsebene ein- und ausblenden (`⌥⌘H`)
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/annotation/promo_annotation_hero.jpg' | relative_url }}" alt="3. Annotationsebene ein- und ausblenden (⌥⌘H)" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 - Blenden Sie vorhandene Markierungen vorübergehend aus, ohne sie zu löschen, und schalten Sie sie bei Bedarf jederzeit wieder ein.
 - **Tastaturkürzel**: **`⌥⌘H`** (oder Augen-Symbol in der Annotationsleiste bzw. **Ansicht → Annotationsebene anzeigen**).
 - Perfekt, um eine Vorlesung auf einer sauberen Seite zu beginnen oder zur Wiederholung frühere Herleitungen wieder einzublenden.
 
----
+</div>
+</section>
 
+<section class="ms-doc-section" markdown="1">
 ## 4. Zusammenarbeit von `.mkink` und integriertem Git
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/git/promo_git_hero.jpg' | relative_url }}" alt="4. Zusammenarbeit von .mkink und integriertem Git" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 Beim Initialisieren eines neuen Repositories im integrierten Git-Panel (`⌃⌘3`) entscheiden Sie selbst, ob **`.mkink`-Dateien über `.gitignore` ausgeschlossen** werden sollen:
 - **Für persönliche Notizen (Ausschluss empfohlen)**: `*.mkink` in `.gitignore` aufnehmen, sodass im Team-Repository ausschließlich reine `.md`-Texte landen.
@@ -65,3 +96,6 @@ Beim Initialisieren eines neuen Repositories im integrierten Git-Panel (`⌃⌘3
 ---
 
 [← Zurück: 6.1 Annotationsstart & 8 Vektorwerkzeuge]({{ '/de/start/annotation/01-tools-8types.html' | relative_url }}) | [Handbuch-Startseite]({{ '/de/start/' | relative_url }}) | [Weiter: 6.3 Vorlesungs-Workflow & PDF-Export →]({{ '/de/start/annotation/03-lecture-pdf.html' | relative_url }})
+
+</div>
+</section>

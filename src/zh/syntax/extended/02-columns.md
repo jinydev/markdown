@@ -10,9 +10,14 @@ version: MarkSketch v1.1.1
 打破传统 Markdown 只能自上而下单列堆叠的束缚，无需手写繁琐的 HTML `<div>` 与样式代码，就能简洁地排布 **2 栏至 4 栏左右分栏布局**。
 非常适合 **左图右文讲解、双栏代码对比** 或 **三栏核心要点卡片**。
 
----
-
+<section class="ms-doc-section" markdown="1">
 ## 1. 基础结构与简写语法
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/thumb_syntax_columns_layout.jpg' | relative_url }}" alt="1. 基础结构与简写语法" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 使用 `:::columns` 与 `:::` 包裹整个多栏区块，并在各栏之间用单独一行 `|||` 分隔。除标准的 `{...}` 花括号属性语法外，也支持省去花括号的 **简写形式（`:::columns ratio=4:6 divider`）**。
 
@@ -35,23 +40,62 @@ version: MarkSketch v1.1.1
 
 > **平台支持说明**：`:::columns` + `|||` 以及 `ratio=`、`card` 在 **四大平台全部支持**（`divider` 支持 macOS · iPad/iPhone · Android，`gap=` 支持 macOS · iPad/iPhone · Windows）。第 4 节的 Preview 浮动控制栏与 `valign` / `stack` 为 **macOS（MarkSketch 引擎）** 专属增强功能。
 
+</div>
+</section>
+
+<section class="ms-doc-section" markdown="1">
 ## 2. 支持属性清单
 
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/syntax_extended_banner.jpg' | relative_url }}" alt="2. 支持属性清单" loading="lazy">
+</figure>
+
+<article class="ms-doc-article" markdown="1">
 ### 全平台核心属性
+
+<div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="{{ '/assets/img/features/thumb_syntax_columns_layout.jpg' | relative_url }}" alt="全平台核心属性" loading="lazy">
+</figure>
+<div class="ms-doc-article-body" markdown="1">
+
 - **`ratio=<比例>`（简写 `r=<比例>`）**：指定各栏宽度比例（如 `ratio=4:6`、`ratio=3:7`、`ratio=1:2:1`，省略时各栏等宽均分）。
 - **`card`**：为每一栏自动加上柔和底色与精致边框，形成卡片风格。
 
+</div>
+</div>
+</article>
+
+<article class="ms-doc-article" markdown="1">
 ### 样式、间距与响应式属性
+
+<div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="{{ '/assets/img/features/thumb_themes_four.jpg' | relative_url }}" alt="样式、间距与响应式属性" loading="lazy">
+</figure>
+<div class="ms-doc-article-body" markdown="1">
+
 - **`divider`** *（macOS · iPad/iPhone · Android）*：在各栏之间绘制 1px 竖向分隔线。
 - **`gap=<px>`** *（macOS · iPad/iPhone · Windows）*：自定义栏间距（如 `gap=16`、`gap=28`，默认 `24px`）。
 - **`valign=<对齐>`（`top`、`middle`、`bottom`）** *（macOS · iPad/iPhone）*：控制各栏垂直对齐方式（默认 `top`）。
 - **`stack=<px>`** *（macOS · iPad/iPhone）*：指定在窄窗口或移动端自动折叠为单列堆叠的宽度阈值（默认 `560px`）。
 
----
+</div>
+</div>
+</article>
+</section>
 
+<section class="ms-doc-section" markdown="1">
 ## 3. 实战排版示例
 
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/feature_preview_split.jpg' | relative_url }}" alt="3. 实战排版示例" loading="lazy">
+</figure>
+
+<article class="ms-doc-article" markdown="1">
 ### 示例 A：双栏对照（`ratio=5:5 divider`）
+
+<div class="ms-doc-article-wide" markdown="1">
 
 ```markdown
 :::columns{ratio=5:5 divider}
@@ -75,7 +119,13 @@ version: MarkSketch v1.1.1
   </div>
 </div>
 
+</div>
+</article>
+
+<article class="ms-doc-article" markdown="1">
 ### 示例 B：左图右文双栏（`ratio=4:6 middle gap=28`）
+
+<div class="ms-doc-article-wide" markdown="1">
 
 ```markdown
 :::columns{ratio=4:6 middle gap=28}
@@ -87,7 +137,13 @@ version: MarkSketch v1.1.1
 :::
 ```
 
+</div>
+</article>
+
+<article class="ms-doc-article" markdown="1">
 ### 示例 C：三栏摘要卡片（`card gap=16`）
+
+<div class="ms-doc-article-wide" markdown="1">
 
 ```markdown
 :::columns{card gap=16}
@@ -109,9 +165,18 @@ version: MarkSketch v1.1.1
   <div class="col-md-4"><div class="p-3 border rounded-3 bg-light h-100"><h6 class="fw-bold text-dark">3. 版本控制</h6><p class="small text-secondary mb-0">借助内置 Git（<code>⌃⌘3</code>）对比 Diff 并随时恢复历史快照。</p></div></div>
 </div>
 
----
+</div>
+</article>
+</section>
 
+<section class="ms-doc-section" markdown="1">
 ## 4. Preview 光标插入与浮动控制栏操作（macOS）
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/strength_02_live_preview.jpg' | relative_url }}" alt="4. Preview 光标插入与浮动控制栏操作（macOS）" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 - **一键插入模板**：点击格式工具栏的 **多栏图标** 或菜单 **格式 → Markdown2 多栏布局**，立即在 Preview 当前光标处插入多栏模板。
 - **Preview 顶部浮动控制栏**：点击多栏区块即可唤出快捷工具条：
@@ -125,3 +190,6 @@ version: MarkSketch v1.1.1
 ---
 
 [← 上一篇：2.1 图片尺寸、对齐与图注]({{ '/zh/syntax/extended/01-image-layout.html' | relative_url }}) | [扩展语法概览]({{ '/zh/syntax/extended/' | relative_url }}) | [下一篇：2.3 提示框（:::callout 兼容说明） →]({{ '/zh/syntax/extended/03-callouts.html' | relative_url }})
+
+</div>
+</section>

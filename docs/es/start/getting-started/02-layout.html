@@ -770,22 +770,190 @@
     margin-top: 0.25rem;
     margin-bottom: 1.15rem;
   }
-  .bd-content > h2 {
-    font-size: 1.32rem;
-    font-weight: 750;
+  .bd-content > h2,
+  .bd-content section.ms-doc-section > h2,
+  .bd-content section.ms-doc-major > h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
     color: #0f172a;
     margin-top: 2.35rem;
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.45rem;
-    border-bottom: 1px solid #eef2f6;
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
     letter-spacing: -0.015em;
   }
-  .bd-content > h3 {
+  .bd-content > h3,
+  .bd-content article.ms-doc-article > h3,
+  .bd-content section.ms-doc-topic > h3 {
     font-size: 1.08rem;
     font-weight: 700;
-    color: #1e293b;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 0.95rem;
+  }
+  .bd-content > h3 {
     margin-top: 1.65rem;
     margin-bottom: 0.6rem;
+  }
+  /* Semantic editorial hierarchy:
+     - <section class="ms-doc-section"> (##): Title -> Wide Visual Image -> Overview Explanation -> nested <article>s
+     - <article class="ms-doc-article"> (###): Title -> Left Thumbnail + generous 2rem gap + Right Lead & Bullets
+       (Mobile <768px: Title -> Thumbnail -> Lead -> Bullets vertically) */
+  .ms-doc-section {
+    padding: 0.6rem 0 1.4rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+  .ms-doc-section > h2 {
+    margin-top: 1.35rem !important;
+  }
+  .ms-doc-section-media {
+    margin: 0.95rem 0 1rem;
+  }
+  .ms-doc-section-media img {
+    width: 100%;
+    aspect-ratio: 16 / 8.5;
+    max-height: 300px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-section-intro {
+    margin-bottom: 1.35rem;
+  }
+  .ms-doc-section-intro p {
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-section-intro p:first-child {
+    font-weight: 500;
+    color: #1e293b;
+  }
+  .ms-doc-section-intro p:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article,
+  .ms-doc-topic {
+    padding: 1.45rem 0 1.55rem;
+    border-top: 1px solid #eef2f6;
+  }
+  .ms-doc-article:last-child {
+    padding-bottom: 0.45rem;
+  }
+  .ms-doc-article-grid,
+  .ms-doc-topic-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .ms-doc-article-media,
+  .ms-doc-topic-media {
+    width: 215px;
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .ms-doc-article-media img,
+  .ms-doc-topic-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-article-body,
+  .ms-doc-topic-body {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .ms-doc-article-lead,
+  .ms-doc-article-body > p:first-child,
+  .ms-doc-topic-lead {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1.65;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+  }
+  .ms-doc-article-body ul,
+  .ms-doc-article-body ol,
+  .ms-doc-topic-body ul,
+  .ms-doc-topic-body ol {
+    margin-bottom: 0;
+    padding-left: 1.2rem;
+  }
+  .ms-doc-article-body li,
+  .ms-doc-topic-body li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-body li:last-child,
+  .ms-doc-topic-body li:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article-body > p:not(.ms-doc-article-lead) {
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide {
+    margin-top: 0.95rem;
+  }
+  .ms-doc-article-wide ul,
+  .ms-doc-article-wide ol {
+    margin-bottom: 0.5rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-article-wide li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-wide p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide > :last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-section-intro ul,
+  .ms-doc-section-intro ol {
+    margin-bottom: 0.65rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-section-intro li {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-section-intro > :last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 767.98px) {
+    .ms-doc-section-media img {
+      aspect-ratio: 16 / 9.5;
+      max-height: 220px;
+    }
+    .ms-doc-article-grid,
+    .ms-doc-topic-grid {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .ms-doc-article-media,
+    .ms-doc-topic-media {
+      width: 100%;
+    }
   }
   .bd-content > p,
   .bd-content > ul li,
@@ -829,16 +997,96 @@
     margin: 2rem 0;
     opacity: 1;
   }
-  .bd-content pre {
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
+  .bd-content div.highlighter-rouge {
+    margin: 1.15rem 0;
   }
+  .bd-content div.highlight,
+  .bd-content .highlight {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0;
+    border-radius: 0;
+  }
+  .bd-content pre,
+  .bd-content .highlight pre {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    padding: 1.05rem 1.25rem !important;
+    margin: 0 !important;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.68;
+  }
+  .bd-content pre code,
+  .bd-content .highlight pre code {
+    background: transparent !important;
+    color: #f1f5f9 !important;
+    padding: 0 !important;
+    font-size: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  /* High-contrast Dark Studio Rouge Syntax Palette (WCAG AAA on #0f172a) */
+  .bd-content .highlight .p,
+  .bd-content .highlight .pi { color: #38bdf8 !important; font-weight: 600; }
+  .bd-content .highlight .gh,
+  .bd-content .highlight .gu { color: #93c5fd !important; font-weight: 700; }
+  .bd-content .highlight .gs { color: #ffffff !important; font-weight: 700; }
+  .bd-content .highlight .ge,
+  .bd-content .highlight .ges { color: #e2e8f0 !important; font-style: italic; }
+  .bd-content .highlight .gt { color: #a5b4fc !important; }
+  .bd-content .highlight .sb,
+  .bd-content .highlight .s,
+  .bd-content .highlight .s1,
+  .bd-content .highlight .s2,
+  .bd-content .highlight .sc,
+  .bd-content .highlight .sh,
+  .bd-content .highlight .si,
+  .bd-content .highlight .sr,
+  .bd-content .highlight .ss,
+  .bd-content .highlight .sx { color: #86efac !important; }
+  .bd-content .highlight .nv,
+  .bd-content .highlight .na,
+  .bd-content .highlight .nl { color: #fcd34d !important; }
+  .bd-content .highlight .se { color: #f9a8d4 !important; font-weight: 600; }
+  .bd-content .highlight .nt,
+  .bd-content .highlight .k,
+  .bd-content .highlight .kc,
+  .bd-content .highlight .kd,
+  .bd-content .highlight .kn,
+  .bd-content .highlight .kp,
+  .bd-content .highlight .kr,
+  .bd-content .highlight .kt,
+  .bd-content .highlight .o { color: #c4b5fd !important; }
+  .bd-content .highlight .m,
+  .bd-content .highlight .mi,
+  .bd-content .highlight .mf,
+  .bd-content .highlight .mh,
+  .bd-content .highlight .mo,
+  .bd-content .highlight .nb,
+  .bd-content .highlight .nc,
+  .bd-content .highlight .nf,
+  .bd-content .highlight .nn,
+  .bd-content .highlight .no { color: #7dd3fc !important; }
+  .bd-content .highlight .c,
+  .bd-content .highlight .c1,
+  .bd-content .highlight .cm,
+  .bd-content .highlight .cp,
+  .bd-content .highlight .cs,
+  .bd-content .highlight .go,
+  .bd-content .highlight .gp { color: #94a3b8 !important; }
+  .bd-content .highlight .gd,
+  .bd-content .highlight .err,
+  .bd-content .highlight .gr { color: #fca5a5 !important; }
+  .bd-content .highlight .gi { color: #86efac !important; }
   .bd-content code:not(pre code) {
     background: #f1f5f9;
-    color: #1e293b;
-    padding: 0.12rem 0.38rem;
+    color: #0f172a;
+    padding: 0.14rem 0.42rem;
     border-radius: 5px;
     font-size: 0.86em;
+    border: 1px solid #e2e8f0;
   }
 </style>
 
@@ -1448,130 +1696,335 @@
 
 <p>Conocer la ubicación y función de cada botón y panel al abrir MarkSketch por primera vez te permitirá trabajar con agilidad profesional desde el primer día. En escritorio (<strong>macOS · Windows</strong>) la interfaz se organiza en 6 áreas de trabajo unificadas, mientras que en móviles y tablets (<strong>iPad · iPhone · Android</strong>) se adapta automáticamente con un explorador nativo y barras de iconos consistentes.</p>
 
-<hr />
+<section class="ms-doc-section">
+  <h2 id="las-6-reas-de-escritorio-macos--windows">1. Las 6 áreas de escritorio (macOS · Windows)</h2>
 
-<h2 id="1-las-6-áreas-de-escritorio-macos--windows">1. Las 6 áreas de escritorio (macOS · Windows)</h2>
-
-<h3 id="1-barra-de-título-superior-titlebar-y-acciones-rápidas">1. Barra de título superior (Titlebar y acciones rápidas)</h3>
-<ul>
-  <li><strong>Insignia de nombre de archivo (renombrado en línea)</strong>: Haz clic directamente en el nombre del documento abierto para renombrarlo sin abrir cuadros de diálogo; su archivo de tinta asociado <code class="language-plaintext highlighter-rouge">.mkink</code> se renombra automáticamente al mismo tiempo.</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">Guardar</code> (<code class="language-plaintext highlighter-rouge">⌘S</code>) y <code class="language-plaintext highlighter-rouge">Recargar</code> (<code class="language-plaintext highlighter-rouge">⇧⌘R</code>)</strong>: El indicador de guardado se resalta cuando hay cambios pendientes; si el archivo cambia externamente (por VS Code o sincronización en la nube), aparece un punto naranja de aviso en el botón <code class="language-plaintext highlighter-rouge">Recargar</code>.</li>
-  <li><strong>Búsqueda, panel IA y Ajustes</strong>: Desde el lado derecho puedes abrir al instante la búsqueda en el documento, el panel de colaboración con IA (<code class="language-plaintext highlighter-rouge">⌥⌘A</code>) y los Ajustes (<code class="language-plaintext highlighter-rouge">⌘,</code>).</li>
-</ul>
-
-<h3 id="2-barra-superior-de-pestañas-múltiples-y-barra-de-formato">2. Barra superior de pestañas múltiples y barra de formato</h3>
-<ul>
-  <li><strong>Barra de pestañas múltiples</strong>: Mantén varios documentos <code class="language-plaintext highlighter-rouge">.md</code> abiertos en paralelo como en un navegador, alterna entre ellos, reordénalos arrastrando o ciérralos individualmente.</li>
-  <li><strong>Barra de herramientas de formato</strong>: Reúne de forma intuitiva deshacer/rehacer, encabezados (<code class="language-plaintext highlighter-rouge">H1–H6</code>), negrita/cursiva/código, enlaces, imágenes (<code class="language-plaintext highlighter-rouge">⇧⌘I</code>), inserción de YouTube, columnas de Markdown2 (<code class="language-plaintext highlighter-rouge">:::columns</code>) y 5 tipos de bloques destacados (callouts).</li>
-  <li><strong>Controles rápidos a la derecha</strong>: Zoom de fuente, números de línea y plegado de código (<code class="language-plaintext highlighter-rouge">⌥⌘L</code>), modo de anotación para clases (<code class="language-plaintext highlighter-rouge">⌥⌘D</code>) y <strong>presentación de diapositivas 16:9 en un clic (<code class="language-plaintext highlighter-rouge">⌥⌘P</code>)</strong>.</li>
-</ul>
-
-<h3 id="3-mini-carril-lateral-izquierdo-activity-rail">3. Mini carril lateral izquierdo (Activity Rail)</h3>
-<p>Un carril vertical compacto para alternar entre los paneles laterales esenciales con un solo clic:</p>
-<ul>
-  <li><strong>Explorador de archivos (<code class="language-plaintext highlighter-rouge">⌃⌘1</code>)</strong>: Navega en árbol por carpetas ilimitadas del espacio de trabajo y sus archivos <code class="language-plaintext highlighter-rouge">.md</code> e imágenes.</li>
-  <li><strong>Esquema jerárquico (<code class="language-plaintext highlighter-rouge">⌃⌘2</code>)</strong>: Muestra en tiempo real los encabezados <code class="language-plaintext highlighter-rouge">#</code> a <code class="language-plaintext highlighter-rouge">######</code> del documento; haz clic en cualquiera para desplazarte suavemente a esa sección.</li>
-  <li><strong>Control de código fuente Git integrado (<code class="language-plaintext highlighter-rouge">⌃⌘3</code>)</strong>: Muestra la insignia con el número de archivos modificados y permite gestionar Diff, commits, ramas y Push/Pull remotos.</li>
-  <li><strong>Historial de archivos recientes (<code class="language-plaintext highlighter-rouge">⌃⌘4</code>)</strong>: Consulta documentos recientes por orden cronológico o agrupados por carpeta, y fija tus archivos frecuentes en la parte superior.</li>
-  <li><strong>Bloqueo de edición, anotación y Ajustes</strong>: Accesos rápidos en la parte inferior del carril para proteger contra ediciones accidentales, activar la anotación o abrir Ajustes.</li>
-</ul>
-
-<h3 id="4-cajón-deslizante-superpuesto-paneles-izquierdo-y-derecho">4. Cajón deslizante superpuesto (paneles izquierdo y derecho)</h3>
-<ul>
-  <li>Los paneles izquierdos (Explorador, Esquema, Git y Recientes) y el <strong>panel derecho de colaboración IA BYOK</strong> se despliegan suavemente sobre el lienzo sin empujar el texto ni provocar parpadeos de maquetación.</li>
-  <li>Cuando necesites concentración total para escribir, pulsa <code class="language-plaintext highlighter-rouge">⌥⌘S</code> para ocultar todos los paneles laterales izquierdos en 0,1 segundos.</li>
-</ul>
-
-<h3 id="5-lienzo-principal-del-documento-vista-previa--código--división-11">5. Lienzo principal del documento (Vista previa · Código · División 1:1)</h3>
-<ul>
-  <li>Edita directamente en la <strong>Vista previa</strong> como en un procesador de texto moderno, o cambia a <strong>Código fuente</strong> o <strong>División bidireccional 1:1</strong> para control preciso de sintaxis.</li>
-  <li>Al hacer clic en una imagen (<code class="language-plaintext highlighter-rouge">.png</code>, <code class="language-plaintext highlighter-rouge">.jpg</code>, <code class="language-plaintext highlighter-rouge">.svg</code>) en el explorador, se abre un visor de imágenes nativo directamente en el lienzo principal.</li>
-</ul>
-
-<h3 id="6-barra-de-estado-inferior-status-bar">6. Barra de estado inferior (Status Bar)</h3>
-<ul>
-  <li><strong>Píldora de bloqueo de edición (<code class="language-plaintext highlighter-rouge">Solo lectura</code> / <code class="language-plaintext highlighter-rouge">Editando</code>)</strong>: Alterna la protección contra modificaciones accidentales con un clic.</li>
-  <li><strong>Estadísticas en tiempo real</strong>: Muestra número de palabras, caracteres, líneas y tiempo estimado de lectura al instante.</li>
-  <li><strong>Autoguardado, modos, herramientas de enfoque y temas</strong>: Reúne la hora del último autoguardado, el selector <code class="language-plaintext highlighter-rouge">Vista previa / Código / Dividido</code>, modos Enfoque y Máquina de escribir, 4 temas editoriales e insignia del plan activo.</li>
-</ul>
-
-<hr />
-
-<h2 id="2-mapa-de-la-barra-de-menús-superior-en-escritorio">2. Mapa de la barra de menús superior en escritorio</h2>
-
-<h3 id="marksketch-menú-de-la-aplicación"><code class="language-plaintext highlighter-rouge">MarkSketch</code> (Menú de la aplicación)</h3>
-<ul>
-  <li><strong>Ajustes (<code class="language-plaintext highlighter-rouge">⌘,</code>)</strong>: Configuración general, ruta de guardado de imágenes, cambio entre 8 idiomas, ajustes de IA/LLM local, asociación predeterminada en Finder e información de versión.</li>
-  <li><strong>Gestionar suscripción de MarkSketch…</strong>: Consulta días restantes de la prueba de 30 días, mejora a Basic/Pro/Premium/Vitalicio, restaura compras o canjea códigos promocionales.</li>
-</ul>
-
-<h3 id="archivo-file"><code class="language-plaintext highlighter-rouge">Archivo</code> (File)</h3>
-<ul>
-  <li>Nuevo documento (<code class="language-plaintext highlighter-rouge">⌘N</code>), nueva pestaña (<code class="language-plaintext highlighter-rouge">⌘T</code>), apertura rápida (<code class="language-plaintext highlighter-rouge">⌘P</code>), abrir archivo (<code class="language-plaintext highlighter-rouge">⌘O</code>), añadir carpeta al espacio de trabajo (<code class="language-plaintext highlighter-rouge">⇧⌘O</code>), guardar (<code class="language-plaintext highlighter-rouge">⌘S</code>), guardar como (<code class="language-plaintext highlighter-rouge">⇧⌘S</code>), recargar desde disco (<code class="language-plaintext highlighter-rouge">⇧⌘R</code>) y <strong>5 formatos de exportación (PDF · PDF de diapositivas 16:9 · HTML · <code class="language-plaintext highlighter-rouge">.md</code> GitHub · <code class="language-plaintext highlighter-rouge">.md</code> combinado)</strong>.</li>
-</ul>
-
-<h3 id="edición-y-formato-edit--format"><code class="language-plaintext highlighter-rouge">Edición</code> y <code class="language-plaintext highlighter-rouge">Formato</code> (Edit &amp; Format)</h3>
-<ul>
-  <li>Deshacer unificado (<code class="language-plaintext highlighter-rouge">⌘Z</code>) y rehacer (<code class="language-plaintext highlighter-rouge">⇧⌘Z</code>), <strong>copiar con formato (<code class="language-plaintext highlighter-rouge">⌥⌘C</code>)</strong>, <strong>pegado inteligente (<code class="language-plaintext highlighter-rouge">⇧⌥⌘V</code>)</strong>, énfasis de texto, encabezados <code class="language-plaintext highlighter-rouge">H1–H6</code>, enlaces, imágenes, YouTube, bloques Mermaid, columnas y callouts de Markdown2, y <strong>dividir o combinar documentos en línea (<code class="language-plaintext highlighter-rouge">⌥⌘E</code>)</strong>.</li>
-</ul>
-
-<h3 id="visualización-view"><code class="language-plaintext highlighter-rouge">Visualización</code> (View)</h3>
-<ul>
-  <li>Buscar en el documento actual (<code class="language-plaintext highlighter-rouge">⌘F</code>), <strong>búsqueda global en todo el espacio de trabajo (<code class="language-plaintext highlighter-rouge">⇧⌘F</code>)</strong>, <strong>paleta de comandos (<code class="language-plaintext highlighter-rouge">⇧⌘K</code>)</strong>, cambio de modo de vista (<code class="language-plaintext highlighter-rouge">⌥⌘1</code>/<code class="language-plaintext highlighter-rouge">2</code>/<code class="language-plaintext highlighter-rouge">3</code>, <code class="language-plaintext highlighter-rouge">⌘/</code>), números de línea y plegado (<code class="language-plaintext highlighter-rouge">⌥⌘L</code>), modo de anotación (<code class="language-plaintext highlighter-rouge">⌥⌘D</code>), mostrar/ocultar capa de tinta (<code class="language-plaintext highlighter-rouge">⌥⌘H</code>), <strong>iniciar presentación 16:9 (<code class="language-plaintext highlighter-rouge">⌥⌘P</code>)</strong>, modo Enfoque (<code class="language-plaintext highlighter-rouge">⌥⌘F</code>), modo Máquina de escribir (<code class="language-plaintext highlighter-rouge">⇧⌘T</code>) y los 4 temas.</li>
-</ul>
-
-<hr />
-
-<h2 id="3-distribución-en-tablets-plegables-y-teléfonos-ipad--iphone--android">3. Distribución en tablets, plegables y teléfonos (iPad · iPhone · Android)</h2>
-
-<figure class="my-4">
-  <img src="/assets/img/features/man_mobile_swipe.jpg" alt="En móviles y tablets, deslizar a la izquierda para crear un documento nuevo y deslizar con dos dedos para cambiar de pestaña te permite trabajar tan rápido como en escritorio." loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
-  
-  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
-    En móviles y tablets, deslizar a la izquierda para crear un documento nuevo y deslizar con dos dedos para cambiar de pestaña te permite trabajar tan rápido como en escritorio.
-  </figcaption>
-  
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/manual_01_start.jpg" alt="1. Las 6 áreas de escritorio (macOS · Windows)" loading="lazy" />
 </figure>
 
-<h3 id="diseño-nativo-adaptable-de-1-y-2-columnas">Diseño nativo adaptable de 1 y 2 columnas</h3>
-<ul>
-  <li><strong>iPad · Plegables desplegados (<code class="language-plaintext highlighter-rouge">580dp+</code>) · Tablets Android de 14” (<code class="language-plaintext highlighter-rouge">840dp+</code>)</strong>: Se optimiza automáticamente en un diseño dividido de 2 paneles con el explorador a la izquierda y el editor a la derecha.</li>
-  <li><strong>iPhone · Teléfonos Android · Plegables plegados</strong>: Cambia a una vista limpia de 1 columna para navegar y editar cómodamente con una sola mano.</li>
-</ul>
+  <article class="ms-doc-article">
+    <h3 id="barra-de-ttulo-superior-titlebar-y-acciones-rpidas">1. Barra de título superior (Titlebar y acciones rápidas)</h3>
 
-<h3 id="barra-superior-de-iconos-unificada">Barra superior de iconos unificada</h3>
-<ul>
-  <li><strong>Cabecera del explorador</strong>: Iconos claros para <code class="language-plaintext highlighter-rouge">Ajustes</code>, <code class="language-plaintext highlighter-rouge">Nueva carpeta</code> y <code class="language-plaintext highlighter-rouge">+</code> (nuevo documento).</li>
-  <li><strong>Cabecera del editor</strong>: Botón <code class="language-plaintext highlighter-rouge">←</code> (volver a la lista), cambio <code class="language-plaintext highlighter-rouge">Vista previa / Código / Dividido</code>, <code class="language-plaintext highlighter-rouge">Bloqueo de edición</code>, cajón de <code class="language-plaintext highlighter-rouge">Esquema</code>, <code class="language-plaintext highlighter-rouge">Anotación</code>, <code class="language-plaintext highlighter-rouge">Presentación de diapositivas</code> y menú <code class="language-plaintext highlighter-rouge">Más</code> (exportación, Git, IA y búsqueda) siguiendo el mismo flujo que en macOS.</li>
-</ul>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_autosave_lock.jpg" alt="1. Barra de título superior (Titlebar y acciones rápidas)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<hr />
+        <ul>
+          <li><strong>Insignia de nombre de archivo (renombrado en línea)</strong>: Haz clic directamente en el nombre del documento abierto para renombrarlo sin abrir cuadros de diálogo; su archivo de tinta asociado <code class="language-plaintext highlighter-rouge">.mkink</code> se renombra automáticamente al mismo tiempo.</li>
+        </ul>
 
-<table>
-  <tbody>
-    <tr>
-      <td><a href="/es/start/getting-started/01-install.html">← Anterior: 1.1 Instalación y primeros pasos</a></td>
-      <td><a href="/es/start/">Inicio del manual</a></td>
-      <td><a href="/es/start/getting-started/03-plans-restore.html">Siguiente: 1.3 Prueba de 30 días, planes y restauración →</a></td>
-    </tr>
-  </tbody>
-</table>
+      </div>
+</div>
 
-<hr />
+    <div class="ms-doc-article-wide">
 
-<h2 id="guía-visual-de-las-4-pantallas-clave-interfaz-en-español">Guía visual de las 4 pantallas clave (Interfaz en español)</h2>
+      <ul>
+        <li><strong><code class="language-plaintext highlighter-rouge">Guardar</code> (<code class="language-plaintext highlighter-rouge">⌘S</code>) y <code class="language-plaintext highlighter-rouge">Recargar</code> (<code class="language-plaintext highlighter-rouge">⇧⌘R</code>)</strong>: El indicador de guardado se resalta cuando hay cambios pendientes; si el archivo cambia externamente (por VS Code o sincronización en la nube), aparece un punto naranja de aviso en el botón <code class="language-plaintext highlighter-rouge">Recargar</code>.</li>
+        <li><strong>Búsqueda, panel IA y Ajustes</strong>: Desde el lado derecho puedes abrir al instante la búsqueda en el documento, el panel de colaboración con IA (<code class="language-plaintext highlighter-rouge">⌥⌘A</code>) y los Ajustes (<code class="language-plaintext highlighter-rouge">⌘,</code>).</li>
+      </ul>
 
-<h3 id="a-pantalla-principal-de-trabajo-espacio-de-trabajo--esquema-en-vivo--edición-directa-en-vista-previa">A. Pantalla principal de trabajo (Espacio de trabajo · Esquema en vivo · Edición directa en Vista previa)</h3>
-<p><img src="/assets/img/screenshots/es/main-preview.png" alt="Pantalla principal de trabajo de MarkSketch" /></p>
+    </div>
+  </article>
 
-<h3 id="b-división-bidireccional-11-sincronizada-código-markdown--vista-previa-en-vivo">B. División bidireccional 1:1 sincronizada (Código Markdown + Vista previa en vivo)</h3>
-<p><img src="/assets/img/screenshots/es/split-sync.png" alt="División 1:1 sincronizada de MarkSketch" /></p>
+  <article class="ms-doc-article">
+    <h3 id="barra-superior-de-pestaas-mltiples-y-barra-de-formato">2. Barra superior de pestañas múltiples y barra de formato</h3>
 
-<h3 id="c-modo-de-anotación-vectorial-en-vivo-8-herramientas--mkink">C. Modo de anotación vectorial en vivo (8 herramientas + <code class="language-plaintext highlighter-rouge">.mkink</code>)</h3>
-<p><img src="/assets/img/screenshots/es/annotation-ink.png" alt="Modo de anotación en vivo de MarkSketch" /></p>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_tab_reorder.jpg" alt="2. Barra superior de pestañas múltiples y barra de formato" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<h3 id="d-control-git-integrado-a-la-izquierda--asistente-ia-byok-a-la-derecha">D. Control Git integrado a la izquierda + Asistente IA BYOK a la derecha</h3>
-<p><img src="/assets/img/screenshots/es/git-ai-studio.png" alt="Git integrado y Estudio IA en MarkSketch" /></p>
+        <ul>
+          <li><strong>Barra de pestañas múltiples</strong>: Mantén varios documentos <code class="language-plaintext highlighter-rouge">.md</code> abiertos en paralelo como en un navegador, alterna entre ellos, reordénalos arrastrando o ciérralos individualmente.</li>
+        </ul>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ul>
+        <li><strong>Barra de herramientas de formato</strong>: Reúne de forma intuitiva deshacer/rehacer, encabezados (<code class="language-plaintext highlighter-rouge">H1–H6</code>), negrita/cursiva/código, enlaces, imágenes (<code class="language-plaintext highlighter-rouge">⇧⌘I</code>), inserción de YouTube, columnas de Markdown2 (<code class="language-plaintext highlighter-rouge">:::columns</code>) y 5 tipos de bloques destacados (callouts).</li>
+        <li><strong>Controles rápidos a la derecha</strong>: Zoom de fuente, números de línea y plegado de código (<code class="language-plaintext highlighter-rouge">⌥⌘L</code>), modo de anotación para clases (<code class="language-plaintext highlighter-rouge">⌥⌘D</code>) y <strong>presentación de diapositivas 16:9 en un clic (<code class="language-plaintext highlighter-rouge">⌥⌘P</code>)</strong>.</li>
+      </ul>
+
+    </div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="mini-carril-lateral-izquierdo-activity-rail">3. Mini carril lateral izquierdo (Activity Rail)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_explorer_drag.jpg" alt="3. Mini carril lateral izquierdo (Activity Rail)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>Un carril vertical compacto para alternar entre los paneles laterales esenciales con un solo clic:</p>
+
+        <ul>
+          <li><strong>Explorador de archivos (<code class="language-plaintext highlighter-rouge">⌃⌘1</code>)</strong>: Navega en árbol por carpetas ilimitadas del espacio de trabajo y sus archivos <code class="language-plaintext highlighter-rouge">.md</code> e imágenes.</li>
+          <li><strong>Esquema jerárquico (<code class="language-plaintext highlighter-rouge">⌃⌘2</code>)</strong>: Muestra en tiempo real los encabezados <code class="language-plaintext highlighter-rouge">#</code> a <code class="language-plaintext highlighter-rouge">######</code> del documento; haz clic en cualquiera para desplazarte suavemente a esa sección.</li>
+        </ul>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ul>
+        <li><strong>Control de código fuente Git integrado (<code class="language-plaintext highlighter-rouge">⌃⌘3</code>)</strong>: Muestra la insignia con el número de archivos modificados y permite gestionar Diff, commits, ramas y Push/Pull remotos.</li>
+        <li><strong>Historial de archivos recientes (<code class="language-plaintext highlighter-rouge">⌃⌘4</code>)</strong>: Consulta documentos recientes por orden cronológico o agrupados por carpeta, y fija tus archivos frecuentes en la parte superior.</li>
+        <li><strong>Bloqueo de edición, anotación y Ajustes</strong>: Accesos rápidos en la parte inferior del carril para proteger contra ediciones accidentales, activar la anotación o abrir Ajustes.</li>
+      </ul>
+
+    </div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="cajn-deslizante-superpuesto-paneles-izquierdo-y-derecho">4. Cajón deslizante superpuesto (paneles izquierdo y derecho)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/feature_productivity_tools.jpg" alt="4. Cajón deslizante superpuesto (paneles izquierdo y derecho)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>Los paneles izquierdos (Explorador, Esquema, Git y Recientes) y el <strong>panel derecho de colaboración IA BYOK</strong> se despliegan suavemente sobre el lienzo sin empujar el texto ni provocar parpadeos de maquetación.</li>
+          <li>Cuando necesites concentración total para escribir, pulsa <code class="language-plaintext highlighter-rouge">⌥⌘S</code> para ocultar todos los paneles laterales izquierdos en 0,1 segundos.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="lienzo-principal-del-documento-vista-previa--cdigo--divisin-11">5. Lienzo principal del documento (Vista previa · Código · División 1:1)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/feature_preview_split.jpg" alt="5. Lienzo principal del documento (Vista previa · Código · División 1:1)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>Edita directamente en la <strong>Vista previa</strong> como en un procesador de texto moderno, o cambia a <strong>Código fuente</strong> o <strong>División bidireccional 1:1</strong> para control preciso de sintaxis.</li>
+          <li>Al hacer clic en una imagen (<code class="language-plaintext highlighter-rouge">.png</code>, <code class="language-plaintext highlighter-rouge">.jpg</code>, <code class="language-plaintext highlighter-rouge">.svg</code>) en el explorador, se abre un visor de imágenes nativo directamente en el lienzo principal.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="barra-de-estado-inferior-status-bar">6. Barra de estado inferior (Status Bar)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_themes_four.jpg" alt="6. Barra de estado inferior (Status Bar)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>Píldora de bloqueo de edición (<code class="language-plaintext highlighter-rouge">Solo lectura</code> / <code class="language-plaintext highlighter-rouge">Editando</code>)</strong>: Alterna la protección contra modificaciones accidentales con un clic.</li>
+          <li><strong>Estadísticas en tiempo real</strong>: Muestra número de palabras, caracteres, líneas y tiempo estimado de lectura al instante.</li>
+          <li><strong>Autoguardado, modos, herramientas de enfoque y temas</strong>: Reúne la hora del último autoguardado, el selector <code class="language-plaintext highlighter-rouge">Vista previa / Código / Dividido</code>, modos Enfoque y Máquina de escribir, 4 temas editoriales e insignia del plan activo.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="mapa-de-la-barra-de-mens-superior-en-escritorio">2. Mapa de la barra de menús superior en escritorio</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/manual_shortcuts_hero.jpg" alt="2. Mapa de la barra de menús superior en escritorio" loading="lazy" />
+</figure>
+
+  <article class="ms-doc-article">
+    <h3 id="marksketch-men-de-la-aplicacin"><code class="language-plaintext highlighter-rouge">MarkSketch</code> (Menú de la aplicación)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/course_01_beginner.jpg" alt="MarkSketch (Menú de la aplicación)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>Ajustes (<code class="language-plaintext highlighter-rouge">⌘,</code>)</strong>: Configuración general, ruta de guardado de imágenes, cambio entre 8 idiomas, ajustes de IA/LLM local, asociación predeterminada en Finder e información de versión.</li>
+          <li><strong>Gestionar suscripción de MarkSketch…</strong>: Consulta días restantes de la prueba de 30 días, mejora a Basic/Pro/Premium/Vitalicio, restaura compras o canjea códigos promocionales.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="archivo-file"><code class="language-plaintext highlighter-rouge">Archivo</code> (File)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_pptx_docx_export.jpg" alt="Archivo (File)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>Nuevo documento (<code class="language-plaintext highlighter-rouge">⌘N</code>), nueva pestaña (<code class="language-plaintext highlighter-rouge">⌘T</code>), apertura rápida (<code class="language-plaintext highlighter-rouge">⌘P</code>), abrir archivo (<code class="language-plaintext highlighter-rouge">⌘O</code>), añadir carpeta al espacio de trabajo (<code class="language-plaintext highlighter-rouge">⇧⌘O</code>), guardar (<code class="language-plaintext highlighter-rouge">⌘S</code>), guardar como (<code class="language-plaintext highlighter-rouge">⇧⌘S</code>), recargar desde disco (<code class="language-plaintext highlighter-rouge">⇧⌘R</code>) y <strong>5 formatos de exportación (PDF · PDF de diapositivas 16:9 · HTML · <code class="language-plaintext highlighter-rouge">.md</code> GitHub · <code class="language-plaintext highlighter-rouge">.md</code> combinado)</strong>.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="edicin-y-formato-edit--format"><code class="language-plaintext highlighter-rouge">Edición</code> y <code class="language-plaintext highlighter-rouge">Formato</code> (Edit &amp; Format)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_rich_copy_paste.jpg" alt="Edición y Formato (Edit &amp; Format)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>Deshacer unificado (<code class="language-plaintext highlighter-rouge">⌘Z</code>) y rehacer (<code class="language-plaintext highlighter-rouge">⇧⌘Z</code>), <strong>copiar con formato (<code class="language-plaintext highlighter-rouge">⌥⌘C</code>)</strong>, <strong>pegado inteligente (<code class="language-plaintext highlighter-rouge">⇧⌥⌘V</code>)</strong>, énfasis de texto, encabezados <code class="language-plaintext highlighter-rouge">H1–H6</code>, enlaces, imágenes, YouTube, bloques Mermaid, columnas y callouts de Markdown2, y <strong>dividir o combinar documentos en línea (<code class="language-plaintext highlighter-rouge">⌥⌘E</code>)</strong>.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="visualizacin-view"><code class="language-plaintext highlighter-rouge">Visualización</code> (View)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_editing_focus.jpg" alt="Visualización (View)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>Buscar en el documento actual (<code class="language-plaintext highlighter-rouge">⌘F</code>), <strong>búsqueda global en todo el espacio de trabajo (<code class="language-plaintext highlighter-rouge">⇧⌘F</code>)</strong>, <strong>paleta de comandos (<code class="language-plaintext highlighter-rouge">⇧⌘K</code>)</strong>, cambio de modo de vista (<code class="language-plaintext highlighter-rouge">⌥⌘1</code>/<code class="language-plaintext highlighter-rouge">2</code>/<code class="language-plaintext highlighter-rouge">3</code>, <code class="language-plaintext highlighter-rouge">⌘/</code>), números de línea y plegado (<code class="language-plaintext highlighter-rouge">⌥⌘L</code>), modo de anotación (<code class="language-plaintext highlighter-rouge">⌥⌘D</code>), mostrar/ocultar capa de tinta (<code class="language-plaintext highlighter-rouge">⌥⌘H</code>), <strong>iniciar presentación 16:9 (<code class="language-plaintext highlighter-rouge">⌥⌘P</code>)</strong>, modo Enfoque (<code class="language-plaintext highlighter-rouge">⌥⌘F</code>), modo Máquina de escribir (<code class="language-plaintext highlighter-rouge">⇧⌘T</code>) y los 4 temas.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="distribucin-en-tablets-plegables-y-telfonos-ipad--iphone--android">3. Distribución en tablets, plegables y teléfonos (iPad · iPhone · Android)</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/man_mobile_swipe.jpg" alt="3. Distribución en tablets, plegables y teléfonos (iPad · iPhone · Android)" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>En móviles y tablets, deslizar a la izquierda para crear un documento nuevo y deslizar con dos dedos para cambiar de pestaña te permite trabajar tan rápido como en escritorio.</p>
+
+  </div>
+
+  <article class="ms-doc-article">
+    <h3 id="diseo-nativo-adaptable-de-1-y-2-columnas">Diseño nativo adaptable de 1 y 2 columnas</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_03_ios.jpg" alt="Diseño nativo adaptable de 1 y 2 columnas" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>iPad · Plegables desplegados (<code class="language-plaintext highlighter-rouge">580dp+</code>) · Tablets Android de 14” (<code class="language-plaintext highlighter-rouge">840dp+</code>)</strong>: Se optimiza automáticamente en un diseño dividido de 2 paneles con el explorador a la izquierda y el editor a la derecha.</li>
+          <li><strong>iPhone · Teléfonos Android · Plegables plegados</strong>: Cambia a una vista limpia de 1 columna para navegar y editar cómodamente con una sola mano.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="barra-superior-de-iconos-unificada">Barra superior de iconos unificada</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_04_android.jpg" alt="Barra superior de iconos unificada" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>Cabecera del explorador</strong>: Iconos claros para <code class="language-plaintext highlighter-rouge">Ajustes</code>, <code class="language-plaintext highlighter-rouge">Nueva carpeta</code> y <code class="language-plaintext highlighter-rouge">+</code> (nuevo documento).</li>
+          <li><strong>Cabecera del editor</strong>: Botón <code class="language-plaintext highlighter-rouge">←</code> (volver a la lista), cambio <code class="language-plaintext highlighter-rouge">Vista previa / Código / Dividido</code>, <code class="language-plaintext highlighter-rouge">Bloqueo de edición</code>, cajón de <code class="language-plaintext highlighter-rouge">Esquema</code>, <code class="language-plaintext highlighter-rouge">Anotación</code>, <code class="language-plaintext highlighter-rouge">Presentación de diapositivas</code> y menú <code class="language-plaintext highlighter-rouge">Más</code> (exportación, Git, IA y búsqueda) siguiendo el mismo flujo que en macOS.</li>
+        </ul>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <table>
+        <tbody>
+          <tr>
+            <td><a href="/es/start/getting-started/01-install.html">← Anterior: 1.1 Instalación y primeros pasos</a></td>
+            <td><a href="/es/start/">Inicio del manual</a></td>
+            <td><a href="/es/start/getting-started/03-plans-restore.html">Siguiente: 1.3 Prueba de 30 días, planes y restauración →</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="gua-visual-de-las-4-pantallas-clave-interfaz-en-espaol">Guía visual de las 4 pantallas clave (Interfaz en español)</h2>
+
+  <article class="ms-doc-article">
+    <h3 id="a-pantalla-principal-de-trabajo-espacio-de-trabajo--esquema-en-vivo--edicin-directa-en-vista-previa">A. Pantalla principal de trabajo (Espacio de trabajo · Esquema en vivo · Edición directa en Vista previa)</h3>
+
+    <div class="ms-doc-article-wide">
+
+      <p><img src="/assets/img/screenshots/es/main-preview.png" alt="Pantalla principal de trabajo de MarkSketch" /></p>
+
+    </div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="b-divisin-bidireccional-11-sincronizada-cdigo-markdown--vista-previa-en-vivo">B. División bidireccional 1:1 sincronizada (Código Markdown + Vista previa en vivo)</h3>
+
+    <div class="ms-doc-article-wide">
+
+      <p><img src="/assets/img/screenshots/es/split-sync.png" alt="División 1:1 sincronizada de MarkSketch" /></p>
+
+    </div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="c-modo-de-anotacin-vectorial-en-vivo-8-herramientas--mkink">C. Modo de anotación vectorial en vivo (8 herramientas + <code class="language-plaintext highlighter-rouge">.mkink</code>)</h3>
+
+    <div class="ms-doc-article-wide">
+
+      <p><img src="/assets/img/screenshots/es/annotation-ink.png" alt="Modo de anotación en vivo de MarkSketch" /></p>
+
+    </div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="d-control-git-integrado-a-la-izquierda--asistente-ia-byok-a-la-derecha">D. Control Git integrado a la izquierda + Asistente IA BYOK a la derecha</h3>
+
+    <div class="ms-doc-article-wide">
+
+      <p><img src="/assets/img/screenshots/es/git-ai-studio.png" alt="Git integrado y Estudio IA en MarkSketch" /></p>
+
+    </div>
+  </article>
+</section>
 
     </div>
 
@@ -1672,23 +2125,54 @@
     background: #4ade80;
     display: inline-block;
   }
-  .mq-footer-mail {
+  .mq-footer-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .mq-footer-mail-inline {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 5px;
+    color: #475569;
     font-weight: 600;
-    color: #334155;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 999px;
-    padding: 4px 12px;
     text-decoration: none;
-    transition: border-color 0.14s ease, color 0.14s ease;
+    transition: color 0.14s ease;
   }
-  .mq-footer-mail:hover {
-    border-color: #2563eb;
+  .mq-footer-mail-inline:hover {
     color: #2563eb;
+  }
+  .mq-footer-langs {
+    border-top: 1px solid #eef2f6;
+    padding: 0.85rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.79rem;
+  }
+  .mq-footer-lang-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.79rem;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.14s ease, background 0.14s ease;
+  }
+  .mq-footer-lang-link:hover {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.06);
+  }
+  .mq-footer-lang-link.is-active {
+    color: #0f172a;
+    font-weight: 700;
+    background: #e2e8f0;
   }
   .mq-footer-bottom {
     border-top: 1px solid #e2e8f0;
@@ -1710,9 +2194,9 @@
 
 <footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 pb-4 align-items-start">
-      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
-      <div class="col-lg-4">
+    <div class="row g-4 pb-4 align-items-start justify-content-between">
+      <!-- 좌측: 브랜드 소개 + 공식 스토어 버튼 + 5대 플랫폼 목록 -->
+      <div class="col-lg-5">
         <div class="d-flex align-items-center gap-2 mb-2">
           <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
@@ -1753,113 +2237,106 @@
           </a>
         </div>
 
-        <a href="mailto:support@jiny.app" class="mq-footer-mail">
-          <i class="bi bi-envelope"></i>
-          <span>support@jiny.app</span>
-        </a>
+        <!-- 5대 플랫폼 목록 (스토어 버튼 하단) -->
+        <div class="mq-footer-platforms">
+          <span>macOS</span><span>·</span><span>Windows</span><span>·</span><span>iPad</span><span>·</span><span>iPhone</span><span>·</span><span>Android</span>
+        </div>
       </div>
 
-      <!-- 2열: 제품 -->
-      <div class="col-6 col-md-4 col-lg-2">
-        <div class="mq-footer-heading">Producto</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/es/feature.html" class="mq-footer-link">Funciones</a>
-          </li>
-          
-          <li>
-            <a href="/es/pricing.html" class="mq-footer-link">Precios y planes</a>
-          </li>
-          
-          <li>
-            <a href="/es/download.html" class="mq-footer-link">Centro de descargas</a>
-          </li>
-          
-          <li>
-            <a href="/es/start/getting-started/01-install.html" class="mq-footer-link">Instalación</a>
-          </li>
-          
-          <li>
-            <a href="/es/changelog.html" class="mq-footer-link">Historial (v1.1.1)</a>
-          </li>
-          
-        </ul>
-      </div>
+      <!-- 우측: 제품 & 매뉴얼 2열 배치 -->
+      <div class="col-lg-6 ms-lg-auto">
+        <div class="row g-4 justify-content-lg-end">
+          <div class="col-6 col-sm-5 col-lg-5">
+            <div class="mq-footer-heading">Producto</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/es/feature.html" class="mq-footer-link">Funciones</a>
+              </li>
+              
+              <li>
+                <a href="/es/pricing.html" class="mq-footer-link">Precios y planes</a>
+              </li>
+              
+              <li>
+                <a href="/es/download.html" class="mq-footer-link">Centro de descargas</a>
+              </li>
+              
+              <li>
+                <a href="/es/start/getting-started/01-install.html" class="mq-footer-link">Instalación</a>
+              </li>
+              
+              <li>
+                <a href="/es/changelog.html" class="mq-footer-link">Historial (v1.1.1)</a>
+              </li>
+              
+            </ul>
+          </div>
 
-      <!-- 3열: 매뉴얼 -->
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">Documentación</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/es/start/"
-               
-               class="mq-footer-link">Manual de usuario</a>
-          </li>
-          
-          <li>
-            <a href="/es/syntax/"
-               
-               class="mq-footer-link">Sintaxis estándar y extendida</a>
-          </li>
-          
-          <li>
-            <a href="/es/syntax/extended/07-charts-collapse.html"
-               
-               class="mq-footer-link">8 gráficos offline y acordeón</a>
-          </li>
-          
-          <li>
-            <a href="/es/start/export/01-export-formats.html"
-               
-               class="mq-footer-link">7 exportaciones (PPTX·DOCX)</a>
-          </li>
-          
-          <li>
-            <a href="/es/start/workspace/01-workspace-explorer.html"
-               
-               class="mq-footer-link">Espacios de trabajo</a>
-          </li>
-          
-        </ul>
-      </div>
-
-      <!-- 4열: 특화 기능 · 지원 -->
-      <div class="col-12 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">Herramientas y soporte</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/es/annotation/" class="mq-footer-link">Tinta, diapos y MP4</a>
-          </li>
-          
-          <li>
-            <a href="/es/git/" class="mq-footer-link">Git visual integrado</a>
-          </li>
-          
-          <li>
-            <a href="/es/ai/" class="mq-footer-link">Estudio IA BYOK</a>
-          </li>
-          
-          <li>
-            <a href="/es/support.html" class="mq-footer-link">Soporte y FAQ</a>
-          </li>
-          
-          <li>
-            <a href="/es/privacy.html" class="mq-footer-link">Términos y privacidad</a>
-          </li>
-          
-        </ul>
+          <div class="col-6 col-sm-6 col-lg-5">
+            <div class="mq-footer-heading">Documentación</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/es/start/"
+                   
+                   class="mq-footer-link">Manual de usuario</a>
+              </li>
+              
+              <li>
+                <a href="/es/syntax/"
+                   
+                   class="mq-footer-link">Sintaxis estándar y extendida</a>
+              </li>
+              
+              <li>
+                <a href="/es/syntax/extended/07-charts-collapse.html"
+                   
+                   class="mq-footer-link">8 gráficos offline y acordeón</a>
+              </li>
+              
+              <li>
+                <a href="/es/start/export/01-export-formats.html"
+                   
+                   class="mq-footer-link">7 exportaciones (PPTX·DOCX)</a>
+              </li>
+              
+              <li>
+                <a href="/es/start/workspace/01-workspace-explorer.html"
+                   
+                   class="mq-footer-link">Espacios de trabajo</a>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <!-- 하단 언어 선택 바 (7개 국어 · 중앙 배치) -->
+    <div class="mq-footer-langs" aria-label="Language selection">
+      <a href="/" class="mq-footer-lang-link " data-lang="en">English</a>
+      <a href="/ko/" class="mq-footer-lang-link " data-lang="ko">한국어</a>
+      <a href="/jp/" class="mq-footer-lang-link " data-lang="jp">日本語</a>
+      <a href="/zh/" class="mq-footer-lang-link " data-lang="zh">中文</a>
+      <a href="/de/" class="mq-footer-lang-link " data-lang="de">Deutsch</a>
+      <a href="/es/" class="mq-footer-lang-link is-active" data-lang="es">Español</a>
+      <a href="/fr/" class="mq-footer-lang-link " data-lang="fr">Français</a>
+    </div>
+
+    <!-- 하단 바: 그레이스케일 로고 + 저작권 + 문의 메일 + 정책 링크 -->
     <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mq-footer-gray-brand text-secondary">
         <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
         <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. Todos los derechos reservados.</span>
-        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
+        <span class="text-muted">·</span>
+        <a href="mailto:support@jiny.app" class="mq-footer-mail-inline">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>support@jiny.app</span>
+        </a>
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
         <a href="/es/support.html" class="mq-footer-link" style="font-size: 0.79rem;">Soporte</a>

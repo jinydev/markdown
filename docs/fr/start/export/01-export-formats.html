@@ -770,22 +770,190 @@
     margin-top: 0.25rem;
     margin-bottom: 1.15rem;
   }
-  .bd-content > h2 {
-    font-size: 1.32rem;
-    font-weight: 750;
+  .bd-content > h2,
+  .bd-content section.ms-doc-section > h2,
+  .bd-content section.ms-doc-major > h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
     color: #0f172a;
     margin-top: 2.35rem;
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.45rem;
-    border-bottom: 1px solid #eef2f6;
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
     letter-spacing: -0.015em;
   }
-  .bd-content > h3 {
+  .bd-content > h3,
+  .bd-content article.ms-doc-article > h3,
+  .bd-content section.ms-doc-topic > h3 {
     font-size: 1.08rem;
     font-weight: 700;
-    color: #1e293b;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 0.95rem;
+  }
+  .bd-content > h3 {
     margin-top: 1.65rem;
     margin-bottom: 0.6rem;
+  }
+  /* Semantic editorial hierarchy:
+     - <section class="ms-doc-section"> (##): Title -> Wide Visual Image -> Overview Explanation -> nested <article>s
+     - <article class="ms-doc-article"> (###): Title -> Left Thumbnail + generous 2rem gap + Right Lead & Bullets
+       (Mobile <768px: Title -> Thumbnail -> Lead -> Bullets vertically) */
+  .ms-doc-section {
+    padding: 0.6rem 0 1.4rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+  .ms-doc-section > h2 {
+    margin-top: 1.35rem !important;
+  }
+  .ms-doc-section-media {
+    margin: 0.95rem 0 1rem;
+  }
+  .ms-doc-section-media img {
+    width: 100%;
+    aspect-ratio: 16 / 8.5;
+    max-height: 300px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-section-intro {
+    margin-bottom: 1.35rem;
+  }
+  .ms-doc-section-intro p {
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-section-intro p:first-child {
+    font-weight: 500;
+    color: #1e293b;
+  }
+  .ms-doc-section-intro p:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article,
+  .ms-doc-topic {
+    padding: 1.45rem 0 1.55rem;
+    border-top: 1px solid #eef2f6;
+  }
+  .ms-doc-article:last-child {
+    padding-bottom: 0.45rem;
+  }
+  .ms-doc-article-grid,
+  .ms-doc-topic-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .ms-doc-article-media,
+  .ms-doc-topic-media {
+    width: 215px;
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .ms-doc-article-media img,
+  .ms-doc-topic-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-article-body,
+  .ms-doc-topic-body {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .ms-doc-article-lead,
+  .ms-doc-article-body > p:first-child,
+  .ms-doc-topic-lead {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1.65;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+  }
+  .ms-doc-article-body ul,
+  .ms-doc-article-body ol,
+  .ms-doc-topic-body ul,
+  .ms-doc-topic-body ol {
+    margin-bottom: 0;
+    padding-left: 1.2rem;
+  }
+  .ms-doc-article-body li,
+  .ms-doc-topic-body li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-body li:last-child,
+  .ms-doc-topic-body li:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article-body > p:not(.ms-doc-article-lead) {
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide {
+    margin-top: 0.95rem;
+  }
+  .ms-doc-article-wide ul,
+  .ms-doc-article-wide ol {
+    margin-bottom: 0.5rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-article-wide li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-wide p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide > :last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-section-intro ul,
+  .ms-doc-section-intro ol {
+    margin-bottom: 0.65rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-section-intro li {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-section-intro > :last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 767.98px) {
+    .ms-doc-section-media img {
+      aspect-ratio: 16 / 9.5;
+      max-height: 220px;
+    }
+    .ms-doc-article-grid,
+    .ms-doc-topic-grid {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .ms-doc-article-media,
+    .ms-doc-topic-media {
+      width: 100%;
+    }
   }
   .bd-content > p,
   .bd-content > ul li,
@@ -829,16 +997,96 @@
     margin: 2rem 0;
     opacity: 1;
   }
-  .bd-content pre {
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
+  .bd-content div.highlighter-rouge {
+    margin: 1.15rem 0;
   }
+  .bd-content div.highlight,
+  .bd-content .highlight {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0;
+    border-radius: 0;
+  }
+  .bd-content pre,
+  .bd-content .highlight pre {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    padding: 1.05rem 1.25rem !important;
+    margin: 0 !important;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.68;
+  }
+  .bd-content pre code,
+  .bd-content .highlight pre code {
+    background: transparent !important;
+    color: #f1f5f9 !important;
+    padding: 0 !important;
+    font-size: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  /* High-contrast Dark Studio Rouge Syntax Palette (WCAG AAA on #0f172a) */
+  .bd-content .highlight .p,
+  .bd-content .highlight .pi { color: #38bdf8 !important; font-weight: 600; }
+  .bd-content .highlight .gh,
+  .bd-content .highlight .gu { color: #93c5fd !important; font-weight: 700; }
+  .bd-content .highlight .gs { color: #ffffff !important; font-weight: 700; }
+  .bd-content .highlight .ge,
+  .bd-content .highlight .ges { color: #e2e8f0 !important; font-style: italic; }
+  .bd-content .highlight .gt { color: #a5b4fc !important; }
+  .bd-content .highlight .sb,
+  .bd-content .highlight .s,
+  .bd-content .highlight .s1,
+  .bd-content .highlight .s2,
+  .bd-content .highlight .sc,
+  .bd-content .highlight .sh,
+  .bd-content .highlight .si,
+  .bd-content .highlight .sr,
+  .bd-content .highlight .ss,
+  .bd-content .highlight .sx { color: #86efac !important; }
+  .bd-content .highlight .nv,
+  .bd-content .highlight .na,
+  .bd-content .highlight .nl { color: #fcd34d !important; }
+  .bd-content .highlight .se { color: #f9a8d4 !important; font-weight: 600; }
+  .bd-content .highlight .nt,
+  .bd-content .highlight .k,
+  .bd-content .highlight .kc,
+  .bd-content .highlight .kd,
+  .bd-content .highlight .kn,
+  .bd-content .highlight .kp,
+  .bd-content .highlight .kr,
+  .bd-content .highlight .kt,
+  .bd-content .highlight .o { color: #c4b5fd !important; }
+  .bd-content .highlight .m,
+  .bd-content .highlight .mi,
+  .bd-content .highlight .mf,
+  .bd-content .highlight .mh,
+  .bd-content .highlight .mo,
+  .bd-content .highlight .nb,
+  .bd-content .highlight .nc,
+  .bd-content .highlight .nf,
+  .bd-content .highlight .nn,
+  .bd-content .highlight .no { color: #7dd3fc !important; }
+  .bd-content .highlight .c,
+  .bd-content .highlight .c1,
+  .bd-content .highlight .cm,
+  .bd-content .highlight .cp,
+  .bd-content .highlight .cs,
+  .bd-content .highlight .go,
+  .bd-content .highlight .gp { color: #94a3b8 !important; }
+  .bd-content .highlight .gd,
+  .bd-content .highlight .err,
+  .bd-content .highlight .gr { color: #fca5a5 !important; }
+  .bd-content .highlight .gi { color: #86efac !important; }
   .bd-content code:not(pre code) {
     background: #f1f5f9;
-    color: #1e293b;
-    padding: 0.12rem 0.38rem;
+    color: #0f172a;
+    padding: 0.14rem 0.42rem;
     border-radius: 5px;
     font-size: 0.86em;
+    border: 1px solid #e2e8f0;
   }
 </style>
 
@@ -1505,128 +1753,291 @@
   
 </figure>
 
-<h2 id="1-vue-densemble-des-7-formats-dexport">1. Vue d’ensemble des 7 formats d’export</h2>
+<section class="ms-doc-section">
+  <h2 id="vue-densemble-des-7-formats-dexport">1. Vue d’ensemble des 7 formats d’export</h2>
 
-<figure class="my-4">
-  <img src="/assets/img/features/course_04_publishing.jpg" alt="À partir d&#39;un seul fichier .md, exportez 100 % hors ligne en PowerPoint (.pptx), Word (.docx), PDF document, PDF Diaporama 16:9, HTML autonome, .md GitHub ou .md fusionné." loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
-  
-  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
-    À partir d'un seul fichier .md, exportez 100 % hors ligne en PowerPoint (.pptx), Word (.docx), PDF document, PDF Diaporama 16:9, HTML autonome, .md GitHub ou .md fusionné.
-  </figcaption>
-  
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/course_04_publishing.jpg" alt="1. Vue d'ensemble des 7 formats d'export" loading="lazy" />
 </figure>
 
-<h3 id="1-markdown-fusionné-unique-md--m">1. Markdown fusionné unique (<code class="language-plaintext highlighter-rouge">.md</code> · <code class="language-plaintext highlighter-rouge">⇧⌘M</code>)</h3>
-<ul>
-  <li><strong>Nom par défaut</strong> : <code class="language-plaintext highlighter-rouge">&lt;document&gt;_merged.md</code></li>
-  <li><strong>Usage idéal</strong> : rassembler des sous-documents modulaires inclus dans un seul fichier <code class="language-plaintext highlighter-rouge">.md</code> tout en conservant la syntaxe étendue Markdown2 pour archivage ou partage.</li>
-</ul>
+  <div class="ms-doc-section-intro">
 
-<h3 id="2-markdown-standard-compatible-github-md--toutes-plateformes">2. Markdown standard compatible GitHub (<code class="language-plaintext highlighter-rouge">.md</code> · toutes plateformes)</h3>
-<ul>
-  <li><strong>Nom par défaut</strong> : <code class="language-plaintext highlighter-rouge">&lt;document&gt;_github.md</code></li>
-  <li><strong>Usage idéal</strong> : publier sans aucune casse sur GitHub (<code class="language-plaintext highlighter-rouge">README.md</code>, Wiki), Notion ou tout lecteur Markdown standard.</li>
-</ul>
+    <p>À partir d’un seul fichier .md, exportez 100 % hors ligne en PowerPoint (.pptx), Word (.docx), PDF document, PDF Diaporama 16:9, HTML autonome, .md GitHub ou .md fusionné.</p>
 
-<h3 id="3-document-html-autonome-html--toutes-plateformes--e">3. Document HTML autonome (<code class="language-plaintext highlighter-rouge">.html</code> · toutes plateformes / <code class="language-plaintext highlighter-rouge">⇧⌘E</code>)</h3>
-<ul>
-  <li><strong>Nom par défaut</strong> : <code class="language-plaintext highlighter-rouge">&lt;document&gt;.html</code></li>
-  <li><strong>Usage idéal</strong> : partager une page web autonome, une annonce interne ou un portfolio fidèle au thème éditorial sélectionné, lisible dans n’importe quel navigateur.</li>
-</ul>
+  </div>
 
-<h3 id="4-pdf-document-pdf--toutes-plateformes--p">4. PDF document (<code class="language-plaintext highlighter-rouge">.pdf</code> · toutes plateformes / <code class="language-plaintext highlighter-rouge">⇧⌘P</code>)</h3>
-<ul>
-  <li><strong>Nom par défaut</strong> : <code class="language-plaintext highlighter-rouge">&lt;document&gt;.pdf</code></li>
-  <li><strong>Usage idéal</strong> : imprimer ou distribuer à des étudiants ou collègues un document à mise en page fixe incluant annotations de cours, diagrammes Mermaid hors ligne et 8 types de graphiques vectoriels.</li>
-</ul>
+  <article class="ms-doc-article">
+    <h3 id="markdown-fusionn-unique-md--m">1. Markdown fusionné unique (<code class="language-plaintext highlighter-rouge">.md</code> · <code class="language-plaintext highlighter-rouge">⇧⌘M</code>)</h3>
 
-<h3 id="5-pdf-diaporama-169-pdf--pro-et-supérieur">5. PDF Diaporama 16:9 (<code class="language-plaintext highlighter-rouge">.pdf</code> · Pro et supérieur)</h3>
-<ul>
-  <li><strong>Nom par défaut</strong> : <code class="language-plaintext highlighter-rouge">&lt;document&gt;_slides.pdf</code></li>
-  <li><strong>Usage idéal</strong> : distribuer un support de présentation multi-pages fidèle à la mise en page paysage 16:9 du mode diaporama (<code class="language-plaintext highlighter-rouge">⌥⌘P</code>).</li>
-</ul>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/strength_01_local_tabs.jpg" alt="1. Markdown fusionné unique (.md · ⇧⌘M)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<h3 id="6-diaporama-powerpoint-169-pptx--v111-100--hors-ligne">6. Diaporama PowerPoint 16:9 (<code class="language-plaintext highlighter-rouge">.pptx</code> · <code class="language-plaintext highlighter-rouge">v1.1.1</code> 100 % hors ligne)</h3>
-<ul>
-  <li><strong>Nom par défaut</strong> : <code class="language-plaintext highlighter-rouge">&lt;document&gt;.pptx</code></li>
-  <li><strong>Usage idéal</strong> : livrer ou co-éditer votre présentation directement dans Microsoft PowerPoint, Apple Keynote, Google Slides ou LibreOffice Impress.</li>
-</ul>
+        <ul>
+          <li><strong>Nom par défaut</strong> : <code class="language-plaintext highlighter-rouge">&lt;document&gt;_merged.md</code></li>
+          <li><strong>Usage idéal</strong> : rassembler des sous-documents modulaires inclus dans un seul fichier <code class="language-plaintext highlighter-rouge">.md</code> tout en conservant la syntaxe étendue Markdown2 pour archivage ou partage.</li>
+        </ul>
 
-<h3 id="7-document-microsoft-word-docx--v111-100--hors-ligne">7. Document Microsoft Word (<code class="language-plaintext highlighter-rouge">.docx</code> · <code class="language-plaintext highlighter-rouge">v1.1.1</code> 100 % hors ligne)</h3>
-<ul>
-  <li><strong>Nom par défaut</strong> : <code class="language-plaintext highlighter-rouge">&lt;document&gt;.docx</code></li>
-  <li><strong>Usage idéal</strong> : remettre un rapport, mémoire, contrat ou cours au format bureautique modifiable dans Microsoft Word, Apple Pages, Google Docs ou LibreOffice Writer.</li>
-</ul>
+      </div>
+</div>
+  </article>
 
-<hr />
+  <article class="ms-doc-article">
+    <h3 id="markdown-standard-compatible-github-md--toutes-plateformes">2. Markdown standard compatible GitHub (<code class="language-plaintext highlighter-rouge">.md</code> · toutes plateformes)</h3>
 
-<h2 id="2-export-powerpoint-169-pptx--v111">2. Export PowerPoint 16:9 (<code class="language-plaintext highlighter-rouge">.pptx</code> · <code class="language-plaintext highlighter-rouge">v1.1.1</code>)</h2>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/git/promo_git_github_sync.jpg" alt="2. Markdown standard compatible GitHub (.md · toutes plateformes)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<figure class="my-4">
-  <img src="/assets/img/annotation/promo_annotation_pdf_pptx.jpg" alt="Sans pandoc ni LibreOffice, le moteur OpenXML pur génère des diapositives PowerPoint 16:9 conservant tableaux, graphiques, images et notes du présentateur." loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
-  
-  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
-    Sans pandoc ni LibreOffice, le moteur OpenXML pur génère des diapositives PowerPoint 16:9 conservant tableaux, graphiques, images et notes du présentateur.
-  </figcaption>
-  
+        <ul>
+          <li><strong>Nom par défaut</strong> : <code class="language-plaintext highlighter-rouge">&lt;document&gt;_github.md</code></li>
+          <li><strong>Usage idéal</strong> : publier sans aucune casse sur GitHub (<code class="language-plaintext highlighter-rouge">README.md</code>, Wiki), Notion ou tout lecteur Markdown standard.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="document-html-autonome-html--toutes-plateformes--e">3. Document HTML autonome (<code class="language-plaintext highlighter-rouge">.html</code> · toutes plateformes / <code class="language-plaintext highlighter-rouge">⇧⌘E</code>)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/strength_02_live_preview.jpg" alt="3. Document HTML autonome (.html · toutes plateformes / ⇧⌘E)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>Nom par défaut</strong> : <code class="language-plaintext highlighter-rouge">&lt;document&gt;.html</code></li>
+          <li><strong>Usage idéal</strong> : partager une page web autonome, une annonce interne ou un portfolio fidèle au thème éditorial sélectionné, lisible dans n’importe quel navigateur.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="pdf-document-pdf--toutes-plateformes--p">4. PDF document (<code class="language-plaintext highlighter-rouge">.pdf</code> · toutes plateformes / <code class="language-plaintext highlighter-rouge">⇧⌘P</code>)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/feat_showcase_pdf_ink.jpg" alt="4. PDF document (.pdf · toutes plateformes / ⇧⌘P)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>Nom par défaut</strong> : <code class="language-plaintext highlighter-rouge">&lt;document&gt;.pdf</code></li>
+          <li><strong>Usage idéal</strong> : imprimer ou distribuer à des étudiants ou collègues un document à mise en page fixe incluant annotations de cours, diagrammes Mermaid hors ligne et 8 types de graphiques vectoriels.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="pdf-diaporama-169-pdf--pro-et-suprieur">5. PDF Diaporama 16:9 (<code class="language-plaintext highlighter-rouge">.pdf</code> · Pro et supérieur)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/feat_showcase_slides_studio.jpg" alt="5. PDF Diaporama 16:9 (.pdf · Pro et supérieur)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>Nom par défaut</strong> : <code class="language-plaintext highlighter-rouge">&lt;document&gt;_slides.pdf</code></li>
+          <li><strong>Usage idéal</strong> : distribuer un support de présentation multi-pages fidèle à la mise en page paysage 16:9 du mode diaporama (<code class="language-plaintext highlighter-rouge">⌥⌘P</code>).</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="diaporama-powerpoint-169-pptx--v111-100--hors-ligne">6. Diaporama PowerPoint 16:9 (<code class="language-plaintext highlighter-rouge">.pptx</code> · <code class="language-plaintext highlighter-rouge">v1.1.1</code> 100 % hors ligne)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/annotation/promo_annotation_pdf_pptx.jpg" alt="6. Diaporama PowerPoint 16:9 (.pptx · v1.1.1 100 % hors ligne)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>Nom par défaut</strong> : <code class="language-plaintext highlighter-rouge">&lt;document&gt;.pptx</code></li>
+          <li><strong>Usage idéal</strong> : livrer ou co-éditer votre présentation directement dans Microsoft PowerPoint, Apple Keynote, Google Slides ou LibreOffice Impress.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="document-microsoft-word-docx--v111-100--hors-ligne">7. Document Microsoft Word (<code class="language-plaintext highlighter-rouge">.docx</code> · <code class="language-plaintext highlighter-rouge">v1.1.1</code> 100 % hors ligne)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/feat_showcase_office_export.jpg" alt="7. Document Microsoft Word (.docx · v1.1.1 100 % hors ligne)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>Nom par défaut</strong> : <code class="language-plaintext highlighter-rouge">&lt;document&gt;.docx</code></li>
+          <li><strong>Usage idéal</strong> : remettre un rapport, mémoire, contrat ou cours au format bureautique modifiable dans Microsoft Word, Apple Pages, Google Docs ou LibreOffice Writer.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="export-powerpoint-169-pptx--v111">2. Export PowerPoint 16:9 (<code class="language-plaintext highlighter-rouge">.pptx</code> · <code class="language-plaintext highlighter-rouge">v1.1.1</code>)</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/annotation/promo_annotation_pdf_pptx.jpg" alt="2. Export PowerPoint 16:9 (.pptx · v1.1.1)" loading="lazy" />
 </figure>
 
-<p>Sans convertisseur externe (pandoc, LibreOffice, Python) ni connexion réseau, notre <strong>moteur OpenXML natif 100 % hors ligne</strong> produit un fichier écran large 16:9 (<code class="language-plaintext highlighter-rouge">.pptx</code>) qui s’ouvre sans aucun avertissement de réparation dans PowerPoint, Keynote et Google Slides, avec tous les textes et formes modifiables.</p>
+  <div class="ms-doc-section-intro">
 
-<h3 id="trois-accès-rapides">Trois accès rapides</h3>
-<ol>
-  <li><strong>Fichier → Exporter → Diaporama PowerPoint 16:9 (<code class="language-plaintext highlighter-rouge">.pptx</code>)</strong></li>
-  <li><strong>Palette de commandes (<code class="language-plaintext highlighter-rouge">⇧⌘K</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+P</code>)</strong> en tapant <code class="language-plaintext highlighter-rouge">PowerPoint</code> ou <code class="language-plaintext highlighter-rouge">PPTX</code></li>
-  <li><strong>Bouton <code class="language-plaintext highlighter-rouge">PPTX</code> dans la barre HUD supérieure</strong> du mode présentation 16:9 (<code class="language-plaintext highlighter-rouge">⌥⌘P</code>)</li>
-</ol>
+    <p>Sans pandoc ni LibreOffice, le moteur OpenXML pur génère des diapositives PowerPoint 16:9 conservant tableaux, graphiques, images et notes du présentateur.</p>
 
-<h3 id="éléments-markdown-fidèlement-préservés">Éléments Markdown fidèlement préservés</h3>
-<ul>
-  <li><strong>Découpage des diapositives &amp; palette du thème</strong> : applique vos règles de séparation (<code class="language-plaintext highlighter-rouge">---</code> / <code class="language-plaintext highlighter-rouge">#</code> / <code class="language-plaintext highlighter-rouge">##</code> / automatique) ainsi que la palette des 4 thèmes éditoriaux.</li>
-  <li><strong>Tableaux GFM &amp; blocs de code</strong> : convertis en tableaux PowerPoint natifs et encadrés de code lisibles.</li>
-  <li><strong>Citations <code class="language-plaintext highlighter-rouge">&gt;</code> multicolores (8 couleurs) &amp; blocs pliables <code class="language-plaintext highlighter-rouge">:::collapse</code></strong> : restitués sous forme de cartes d’accentuation colorées et de blocs structurés.</li>
-  <li><strong>Graphiques hors ligne (<code class="language-plaintext highlighter-rouge">```chart</code>) &amp; images locales</strong> : résumé des données de graphique et intégration automatique des images locales dans <code class="language-plaintext highlighter-rouge">ppt/media/</code>.</li>
-  <li><strong>Notes du présentateur (<code class="language-plaintext highlighter-rouge">&lt;!-- notes: ... --&gt;</code>)</strong> : écrites directement dans la zone native <code class="language-plaintext highlighter-rouge">notesSlides</code> de PowerPoint.</li>
-</ul>
+    <p>Sans convertisseur externe (pandoc, LibreOffice, Python) ni connexion réseau, notre <strong>moteur OpenXML natif 100 % hors ligne</strong> produit un fichier écran large 16:9 (<code class="language-plaintext highlighter-rouge">.pptx</code>) qui s’ouvre sans aucun avertissement de réparation dans PowerPoint, Keynote et Google Slides, avec tous les textes et formes modifiables.</p>
 
-<hr />
+  </div>
 
-<h2 id="3-export-microsoft-word-docx--v111">3. Export Microsoft Word (<code class="language-plaintext highlighter-rouge">.docx</code> · <code class="language-plaintext highlighter-rouge">v1.1.1</code>)</h2>
+  <article class="ms-doc-article">
+    <h3 id="trois-accs-rapides">Trois accès rapides</h3>
 
-<p>Assemble un paquet <code class="language-plaintext highlighter-rouge">.docx</code> standard <strong>100 % hors ligne</strong> grâce au moteur OpenXML intégré, prêt à être édité avec ses styles natifs dans Microsoft Word, Apple Pages, Google Docs et LibreOffice Writer.</p>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_pptx_docx_export.jpg" alt="Trois accès rapides" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<h3 id="deux-accès-rapides">Deux accès rapides</h3>
-<ol>
-  <li><strong>Fichier → Exporter → Document Microsoft Word (<code class="language-plaintext highlighter-rouge">.docx</code>)</strong></li>
-  <li><strong>Palette de commandes (<code class="language-plaintext highlighter-rouge">⇧⌘K</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+P</code>)</strong> en tapant <code class="language-plaintext highlighter-rouge">Word</code> ou <code class="language-plaintext highlighter-rouge">DOCX</code></li>
-</ol>
+        <ol>
+          <li><strong>Fichier → Exporter → Diaporama PowerPoint 16:9 (<code class="language-plaintext highlighter-rouge">.pptx</code>)</strong></li>
+          <li><strong>Palette de commandes (<code class="language-plaintext highlighter-rouge">⇧⌘K</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+P</code>)</strong> en tapant <code class="language-plaintext highlighter-rouge">PowerPoint</code> ou <code class="language-plaintext highlighter-rouge">PPTX</code></li>
+          <li><strong>Bouton <code class="language-plaintext highlighter-rouge">PPTX</code> dans la barre HUD supérieure</strong> du mode présentation 16:9 (<code class="language-plaintext highlighter-rouge">⌥⌘P</code>)</li>
+        </ol>
 
-<h3 id="éléments-markdown-fidèlement-préservés-1">Éléments Markdown fidèlement préservés</h3>
-<ul>
-  <li><strong>Styles de titres Word natifs (<code class="language-plaintext highlighter-rouge">Heading1</code>–<code class="language-plaintext highlighter-rouge">Heading6</code>)</strong> : le volet de navigation (Plan) et la table des matières automatique de Word fonctionnent immédiatement.</li>
-  <li><strong>Mise en forme en ligne &amp; hyperliens cliquables</strong> : gras, italique, barré, surlignage, code en ligne, formules et liens cliquables (<code class="language-plaintext highlighter-rouge">https://</code>, <code class="language-plaintext highlighter-rouge">mailto:</code>).</li>
-  <li><strong>Tableaux GFM &amp; listes (puces, numéros, tâches)</strong> : tableaux natifs <code class="language-plaintext highlighter-rouge">&lt;w:tbl&gt;</code> avec en-tête ombré et alignement des colonnes, numérotation Word et cases <code class="language-plaintext highlighter-rouge">☑</code>/<code class="language-plaintext highlighter-rouge">☐</code>.</li>
-  <li><strong>Citations <code class="language-plaintext highlighter-rouge">&gt;</code> en 8 couleurs, colonnes multiples (<code class="language-plaintext highlighter-rouge">:::columns</code>) &amp; blocs <code class="language-plaintext highlighter-rouge">:::collapse</code></strong> : encadrés à bordure colorée, tableaux multi-colonnes et sections structurées.</li>
-  <li><strong>Conversion des graphiques (<code class="language-plaintext highlighter-rouge">```chart</code>) en tableaux de données Word</strong> : les données de vos 8 types de graphiques sont présentées sous forme de tableaux natifs propres.</li>
-  <li><strong>Images locales aux proportions réelles &amp; fusion des sous-documents</strong> : les images locales sont intégrées dans <code class="language-plaintext highlighter-rouge">word/media/</code> à leur ratio d’origine, et les inclusions <code class="language-plaintext highlighter-rouge">![Titre](./sub.md)</code> sont fusionnées automatiquement.</li>
-</ul>
+      </div>
+</div>
+  </article>
 
-<hr />
+  <article class="ms-doc-article">
+    <h3 id="lments-markdown-fidlement-prservs">Éléments Markdown fidèlement préservés</h3>
 
-<h2 id="4-export-markdown-fusionné-unique-m">4. Export Markdown fusionné unique (<code class="language-plaintext highlighter-rouge">⇧⌘M</code>)</h2>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/strength_04_charts_media.jpg" alt="Éléments Markdown fidèlement préservés" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<p>Déplie en un seul fichier <code class="language-plaintext highlighter-rouge">.md</code> un document modulaire découpé en plusieurs sous-fichiers (<code class="language-plaintext highlighter-rouge">![Titre](./sections/01_intro.md)</code>).</p>
+        <ul>
+          <li><strong>Découpage des diapositives &amp; palette du thème</strong> : applique vos règles de séparation (<code class="language-plaintext highlighter-rouge">---</code> / <code class="language-plaintext highlighter-rouge">#</code> / <code class="language-plaintext highlighter-rouge">##</code> / automatique) ainsi que la palette des 4 thèmes éditoriaux.</li>
+          <li><strong>Tableaux GFM &amp; blocs de code</strong> : convertis en tableaux PowerPoint natifs et encadrés de code lisibles.</li>
+        </ul>
 
-<ul>
-  <li>Résout récursivement toutes les références <code class="language-plaintext highlighter-rouge">![Titre](./chemin.md)</code> pour les intégrer dans le corps principal.</li>
-  <li>Nettoie automatiquement les en-têtes YAML Frontmatter redondants des sous-fichiers et bloque toute référence circulaire (<code class="language-plaintext highlighter-rouge">A → B → A</code>).</li>
-  <li>Laisse intacts les exemples situés dans les blocs de code et conserve intégralement la syntaxe étendue Markdown2.</li>
-  <li>Ne modifie jamais vos fichiers sources ni vos sous-documents.</li>
-</ul>
+      </div>
+</div>
 
-<hr />
+    <div class="ms-doc-article-wide">
 
-<figure class="ms-doc-figure my-4 pb-3" style="border-bottom: 1px solid #eef2f6;">
+      <ul>
+        <li><strong>Citations <code class="language-plaintext highlighter-rouge">&gt;</code> multicolores (8 couleurs) &amp; blocs pliables <code class="language-plaintext highlighter-rouge">:::collapse</code></strong> : restitués sous forme de cartes d’accentuation colorées et de blocs structurés.</li>
+        <li><strong>Graphiques hors ligne (<code class="language-plaintext highlighter-rouge">```chart</code>) &amp; images locales</strong> : résumé des données de graphique et intégration automatique des images locales dans <code class="language-plaintext highlighter-rouge">ppt/media/</code>.</li>
+        <li><strong>Notes du présentateur (<code class="language-plaintext highlighter-rouge">&lt;!-- notes: ... --&gt;</code>)</strong> : écrites directement dans la zone native <code class="language-plaintext highlighter-rouge">notesSlides</code> de PowerPoint.</li>
+      </ul>
+
+    </div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="export-microsoft-word-docx--v111">3. Export Microsoft Word (<code class="language-plaintext highlighter-rouge">.docx</code> · <code class="language-plaintext highlighter-rouge">v1.1.1</code>)</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/feat_showcase_office_export.jpg" alt="3. Export Microsoft Word (.docx · v1.1.1)" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>Assemble un paquet <code class="language-plaintext highlighter-rouge">.docx</code> standard <strong>100 % hors ligne</strong> grâce au moteur OpenXML intégré, prêt à être édité avec ses styles natifs dans Microsoft Word, Apple Pages, Google Docs et LibreOffice Writer.</p>
+
+  </div>
+
+  <article class="ms-doc-article">
+    <h3 id="deux-accs-rapides">Deux accès rapides</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/feat_showcase_office_export.jpg" alt="Deux accès rapides" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ol>
+          <li><strong>Fichier → Exporter → Document Microsoft Word (<code class="language-plaintext highlighter-rouge">.docx</code>)</strong></li>
+          <li><strong>Palette de commandes (<code class="language-plaintext highlighter-rouge">⇧⌘K</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+P</code>)</strong> en tapant <code class="language-plaintext highlighter-rouge">Word</code> ou <code class="language-plaintext highlighter-rouge">DOCX</code></li>
+        </ol>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="lments-markdown-fidlement-prservs-1">Éléments Markdown fidèlement préservés</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/manual_03_syntax.jpg" alt="Éléments Markdown fidèlement préservés" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>Styles de titres Word natifs (<code class="language-plaintext highlighter-rouge">Heading1</code>–<code class="language-plaintext highlighter-rouge">Heading6</code>)</strong> : le volet de navigation (Plan) et la table des matières automatique de Word fonctionnent immédiatement.</li>
+          <li><strong>Mise en forme en ligne &amp; hyperliens cliquables</strong> : gras, italique, barré, surlignage, code en ligne, formules et liens cliquables (<code class="language-plaintext highlighter-rouge">https://</code>, <code class="language-plaintext highlighter-rouge">mailto:</code>).</li>
+        </ul>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ul>
+        <li><strong>Tableaux GFM &amp; listes (puces, numéros, tâches)</strong> : tableaux natifs <code class="language-plaintext highlighter-rouge">&lt;w:tbl&gt;</code> avec en-tête ombré et alignement des colonnes, numérotation Word et cases <code class="language-plaintext highlighter-rouge">☑</code>/<code class="language-plaintext highlighter-rouge">☐</code>.</li>
+        <li><strong>Citations <code class="language-plaintext highlighter-rouge">&gt;</code> en 8 couleurs, colonnes multiples (<code class="language-plaintext highlighter-rouge">:::columns</code>) &amp; blocs <code class="language-plaintext highlighter-rouge">:::collapse</code></strong> : encadrés à bordure colorée, tableaux multi-colonnes et sections structurées.</li>
+        <li><strong>Conversion des graphiques (<code class="language-plaintext highlighter-rouge">```chart</code>) en tableaux de données Word</strong> : les données de vos 8 types de graphiques sont présentées sous forme de tableaux natifs propres.</li>
+        <li><strong>Images locales aux proportions réelles &amp; fusion des sous-documents</strong> : les images locales sont intégrées dans <code class="language-plaintext highlighter-rouge">word/media/</code> à leur ratio d’origine, et les inclusions <code class="language-plaintext highlighter-rouge">![Titre](./sub.md)</code> sont fusionnées automatiquement.</li>
+      </ul>
+
+    </div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="export-markdown-fusionn-unique-m">4. Export Markdown fusionné unique (<code class="language-plaintext highlighter-rouge">⇧⌘M</code>)</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/strength_05_git_export.jpg" alt="4. Export Markdown fusionné unique (⇧⌘M)" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>Déplie en un seul fichier <code class="language-plaintext highlighter-rouge">.md</code> un document modulaire découpé en plusieurs sous-fichiers (<code class="language-plaintext highlighter-rouge">![Titre](./sections/01_intro.md)</code>).</p>
+
+    <ul>
+      <li>Résout récursivement toutes les références <code class="language-plaintext highlighter-rouge">![Titre](./chemin.md)</code> pour les intégrer dans le corps principal.</li>
+      <li>Nettoie automatiquement les en-têtes YAML Frontmatter redondants des sous-fichiers et bloque toute référence circulaire (<code class="language-plaintext highlighter-rouge">A → B → A</code>).</li>
+      <li>Laisse intacts les exemples situés dans les blocs de code et conserve intégralement la syntaxe étendue Markdown2.</li>
+      <li>Ne modifie jamais vos fichiers sources ni vos sous-documents.</li>
+    </ul>
+
+    <hr />
+
+    <figure class="ms-doc-figure my-4 pb-3" style="border-bottom: 1px solid #eef2f6;">
   <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-2">
     <div>
       <div class="text-uppercase fw-bold" style="color: #4f46e5; font-size: 0.7rem; letter-spacing: 0.06em;">CAPTURE RÉELLE · ANNOTATION VECTORIELLE</div>
@@ -1667,66 +2078,180 @@
   
 </figure>
 
-<h2 id="5-export-markdown-standard-compatible-github">5. Export Markdown standard compatible GitHub</h2>
+  </div>
+</section>
 
-<p>Convertit automatiquement vos enrichissements <strong>Markdown2</strong> et inclusions de sous-documents en Markdown GFM + HTML compatible afin d’offrir un rendu impeccable sur GitHub, Notion et tout lecteur classique.</p>
+<section class="ms-doc-section">
+  <h2 id="export-markdown-standard-compatible-github">5. Export Markdown standard compatible GitHub</h2>
 
-<h3 id="règles-de-conversion-automatique">Règles de conversion automatique</h3>
-<ul>
-  <li><strong>Inclusion de sous-document (<code class="language-plaintext highlighter-rouge">![Titre](./sub.md)</code>)</strong> → dépliée récursivement en un seul fichier.</li>
-  <li><strong>Accordéon pliable (<code class="language-plaintext highlighter-rouge">:::collapse</code> / <code class="language-plaintext highlighter-rouge">:::details</code>)</strong> → converti en bloc HTML GitHub standard <code class="language-plaintext highlighter-rouge">&lt;details&gt;&lt;summary&gt;Titre&lt;/summary&gt; ... &lt;/details&gt;</code>.</li>
-  <li><strong>Colonnes multiples (<code class="language-plaintext highlighter-rouge">:::columns</code> + <code class="language-plaintext highlighter-rouge">|||</code>)</strong> → converties en tableau HTML standard à 2 ou 3 colonnes.</li>
-  <li><strong>Encadrés (<code class="language-plaintext highlighter-rouge">:::callout{tip}</code> · raccourci <code class="language-plaintext highlighter-rouge">:::tip</code>)</strong> → convertis en alertes officielles GitHub (<code class="language-plaintext highlighter-rouge">&gt; [!TIP]</code>, <code class="language-plaintext highlighter-rouge">&gt; [!NOTE]</code>, <code class="language-plaintext highlighter-rouge">&gt; [!WARNING]</code>, etc.).</li>
-  <li><strong>YouTube &amp; médias <code class="language-plaintext highlighter-rouge">![]()</code></strong> → convertis en miniatures/liens médias cliquables sur GitHub.</li>
-  <li><strong>Images étendues (<code class="language-plaintext highlighter-rouge">{w=60% center caption="Figure 1"}</code>)</strong> → converties en balises standard <code class="language-plaintext highlighter-rouge">&lt;p align="center"&gt;&lt;img ...&gt;&lt;/p&gt;</code>.</li>
-  <li><strong>Exemples dans les blocs de code</strong> → préservés tels quels.</li>
-</ul>
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/git/promo_git_github_sync.jpg" alt="5. Export Markdown standard compatible GitHub" loading="lazy" />
+</figure>
 
-<hr />
+  <div class="ms-doc-section-intro">
 
-<h2 id="6-html-autonome-e-pdf-document-p--pdf-diaporama-169">6. HTML autonome (<code class="language-plaintext highlighter-rouge">⇧⌘E</code>), PDF document (<code class="language-plaintext highlighter-rouge">⇧⌘P</code>) &amp; PDF Diaporama 16:9</h2>
+    <p>Convertit automatiquement vos enrichissements <strong>Markdown2</strong> et inclusions de sous-documents en Markdown GFM + HTML compatible afin d’offrir un rendu impeccable sur GitHub, Notion et tout lecteur classique.</p>
 
-<h3 id="document-html-autonome-e">Document HTML autonome (<code class="language-plaintext highlighter-rouge">⇧⌘E</code>)</h3>
-<ul>
-  <li>Enregistre un fichier HTML5 complet intégrant la feuille CSS de votre thème éditorial actif (<code class="language-plaintext highlighter-rouge">Paper Light</code>, <code class="language-plaintext highlighter-rouge">Midnight Dark</code>, <code class="language-plaintext highlighter-rouge">Warm Sepia</code>, <code class="language-plaintext highlighter-rouge">GitHub Clean</code>) ainsi que les SVG hors ligne des diagrammes Mermaid et des 8 types de graphiques.</li>
-  <li>Supprime automatiquement tous les éléments d’interface d’édition (curseur, poignées de redimensionnement, numéros de ligne) pour un rendu final irréprochable.</li>
-</ul>
+  </div>
 
-<h3 id="pdf-document-p">PDF document (<code class="language-plaintext highlighter-rouge">⇧⌘P</code>)</h3>
-<ul>
-  <li>Génère un PDF vectoriel haute définition respectant votre thème, les colonnes et accordéons Markdown2, les citations <code class="language-plaintext highlighter-rouge">&gt;</code> multicolores, les diagrammes Mermaid hors ligne, les 8 types de graphiques, les formules MathML et les tableaux.</li>
-  <li><strong>Avec ou sans annotations (<code class="language-plaintext highlighter-rouge">.mkink</code>)</strong> : si la couche d’encre (<code class="language-plaintext highlighter-rouge">⌥⌘H</code>) est affichée, vos surlignages, flèches et notes sont imprimés dans le PDF ; si vous la masquez temporairement, vous obtenez un PDF vierge de toute annotation.</li>
-</ul>
+  <article class="ms-doc-article">
+    <h3 id="rgles-de-conversion-automatique">Règles de conversion automatique</h3>
 
-<h3 id="pdf-diaporama-169-pro-et-supérieur--essai-30-jours">PDF Diaporama 16:9 (Pro et supérieur · essai 30 jours)</h3>
-<ul>
-  <li>Exporte en une seule action toutes vos diapositives 16:9 (découpées selon <code class="language-plaintext highlighter-rouge">---</code> ou les titres) dans un PDF paysage multi-pages ; lancé depuis le mode présentation (<code class="language-plaintext highlighter-rouge">⌥⌘P</code>), il inclut également vos annotations en direct.</li>
-</ul>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/syntax_extended_banner.jpg" alt="Règles de conversion automatique" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<hr />
+        <ul>
+          <li><strong>Inclusion de sous-document (<code class="language-plaintext highlighter-rouge">![Titre](./sub.md)</code>)</strong> → dépliée récursivement en un seul fichier.</li>
+          <li><strong>Accordéon pliable (<code class="language-plaintext highlighter-rouge">:::collapse</code> / <code class="language-plaintext highlighter-rouge">:::details</code>)</strong> → converti en bloc HTML GitHub standard <code class="language-plaintext highlighter-rouge">&lt;details&gt;&lt;summary&gt;Titre&lt;/summary&gt; ... &lt;/details&gt;</code>.</li>
+          <li><strong>Colonnes multiples (<code class="language-plaintext highlighter-rouge">:::columns</code> + <code class="language-plaintext highlighter-rouge">|||</code>)</strong> → converties en tableau HTML standard à 2 ou 3 colonnes.</li>
+        </ul>
 
-<h2 id="7-foire-aux-questions-faq">7. Foire aux questions (FAQ)</h2>
+      </div>
+</div>
 
-<h3 id="q1-lexport-modifie-t-il-mon-fichier-md-dorigine-">Q1. L’export modifie-t-il mon fichier <code class="language-plaintext highlighter-rouge">.md</code> d’origine ?</h3>
-<p>Non. Les 7 formats d’export créent toujours un nouveau fichier à l’emplacement choisi sans jamais toucher au <code class="language-plaintext highlighter-rouge">.md</code> ni au <code class="language-plaintext highlighter-rouge">.mkink</code> source.</p>
+    <div class="ms-doc-article-wide">
 
-<h3 id="q2-faut-il-installer-microsoft-office-ou-pandoc-pour-exporter-en-pptx-ou-docx-">Q2. Faut-il installer Microsoft Office ou pandoc pour exporter en <code class="language-plaintext highlighter-rouge">.pptx</code> ou <code class="language-plaintext highlighter-rouge">.docx</code> ?</h3>
-<p>Non. MarkSketch intègre son propre moteur OpenXML natif : la génération fonctionne à 100 % hors ligne sans Microsoft Office, pandoc ni LibreOffice.</p>
+      <ul>
+        <li><strong>Encadrés (<code class="language-plaintext highlighter-rouge">:::callout{tip}</code> · raccourci <code class="language-plaintext highlighter-rouge">:::tip</code>)</strong> → convertis en alertes officielles GitHub (<code class="language-plaintext highlighter-rouge">&gt; [!TIP]</code>, <code class="language-plaintext highlighter-rouge">&gt; [!NOTE]</code>, <code class="language-plaintext highlighter-rouge">&gt; [!WARNING]</code>, etc.).</li>
+        <li><strong>YouTube &amp; médias <code class="language-plaintext highlighter-rouge">![]()</code></strong> → convertis en miniatures/liens médias cliquables sur GitHub.</li>
+        <li><strong>Images étendues (<code class="language-plaintext highlighter-rouge">{w=60% center caption="Figure 1"}</code>)</strong> → converties en balises standard <code class="language-plaintext highlighter-rouge">&lt;p align="center"&gt;&lt;img ...&gt;&lt;/p&gt;</code>.</li>
+        <li><strong>Exemples dans les blocs de code</strong> → préservés tels quels.</li>
+      </ul>
 
-<h3 id="q3-puis-je-encore-exporter-mes-documents-après-la-fin-de-lessai-ou-dun-abonnement-">Q3. Puis-je encore exporter mes documents après la fin de l’essai ou d’un abonnement ?</h3>
-<p>Oui. MarkSketch ne verrouille jamais vos fichiers locaux. Les 4 exports de base (PDF document, HTML autonome, <code class="language-plaintext highlighter-rouge">.md</code> compatible GitHub et <code class="language-plaintext highlighter-rouge">.md</code> fusionné) restent gratuits à vie et sans limite.</p>
+    </div>
+  </article>
+</section>
 
-<hr />
+<section class="ms-doc-section">
+  <h2 id="html-autonome-e-pdf-document-p--pdf-diaporama-169">6. HTML autonome (<code class="language-plaintext highlighter-rouge">⇧⌘E</code>), PDF document (<code class="language-plaintext highlighter-rouge">⇧⌘P</code>) &amp; PDF Diaporama 16:9</h2>
 
-<table>
-  <tbody>
-    <tr>
-      <td><a href="/fr/start/productivity/03-settings-shortcuts.html">← Précédent : 4.3 Paramètres · 8 langues · Raccourcis clavier</a></td>
-      <td><a href="/fr/start/index.html">Accueil du manuel</a></td>
-      <td><a href="/fr/start/annotation/01-tools-8types.html">Suivant : 6.1 Démarrer l’annotation &amp; 8 outils vectoriels →</a></td>
-    </tr>
-  </tbody>
-</table>
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/thumb_pptx_docx_export.jpg" alt="6. HTML autonome (⇧⌘E), PDF document (⇧⌘P) &amp; PDF Diaporama 16:9" loading="lazy" />
+</figure>
+
+  <article class="ms-doc-article">
+    <h3 id="document-html-autonome-e">Document HTML autonome (<code class="language-plaintext highlighter-rouge">⇧⌘E</code>)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/course_04_publishing.jpg" alt="Document HTML autonome (⇧⌘E)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>Enregistre un fichier HTML5 complet intégrant la feuille CSS de votre thème éditorial actif (<code class="language-plaintext highlighter-rouge">Paper Light</code>, <code class="language-plaintext highlighter-rouge">Midnight Dark</code>, <code class="language-plaintext highlighter-rouge">Warm Sepia</code>, <code class="language-plaintext highlighter-rouge">GitHub Clean</code>) ainsi que les SVG hors ligne des diagrammes Mermaid et des 8 types de graphiques.</li>
+          <li>Supprime automatiquement tous les éléments d’interface d’édition (curseur, poignées de redimensionnement, numéros de ligne) pour un rendu final irréprochable.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="pdf-document-p">PDF document (<code class="language-plaintext highlighter-rouge">⇧⌘P</code>)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_mkink_sidecar.jpg" alt="PDF document (⇧⌘P)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>Génère un PDF vectoriel haute définition respectant votre thème, les colonnes et accordéons Markdown2, les citations <code class="language-plaintext highlighter-rouge">&gt;</code> multicolores, les diagrammes Mermaid hors ligne, les 8 types de graphiques, les formules MathML et les tableaux.</li>
+          <li><strong>Avec ou sans annotations (<code class="language-plaintext highlighter-rouge">.mkink</code>)</strong> : si la couche d’encre (<code class="language-plaintext highlighter-rouge">⌥⌘H</code>) est affichée, vos surlignages, flèches et notes sont imprimés dans le PDF ; si vous la masquez temporairement, vous obtenez un PDF vierge de toute annotation.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="pdf-diaporama-169-pro-et-suprieur--essai-30-jours">PDF Diaporama 16:9 (Pro et supérieur · essai 30 jours)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/strength_03_ink_slides.jpg" alt="PDF Diaporama 16:9 (Pro et supérieur · essai 30 jours)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>Exporte en une seule action toutes vos diapositives 16:9 (découpées selon <code class="language-plaintext highlighter-rouge">---</code> ou les titres) dans un PDF paysage multi-pages ; lancé depuis le mode présentation (<code class="language-plaintext highlighter-rouge">⌥⌘P</code>), il inclut également vos annotations en direct.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="foire-aux-questions-faq">7. Foire aux questions (FAQ)</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/pricing_trial_ownership.jpg" alt="7. Foire aux questions (FAQ)" loading="lazy" />
+</figure>
+
+  <article class="ms-doc-article">
+    <h3 id="q1-lexport-modifie-t-il-mon-fichier-md-dorigine-">Q1. L’export modifie-t-il mon fichier <code class="language-plaintext highlighter-rouge">.md</code> d’origine ?</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_autosave_lock.jpg" alt="Q1. L'export modifie-t-il mon fichier .md d'origine ?" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>Non. Les 7 formats d’export créent toujours un nouveau fichier à l’emplacement choisi sans jamais toucher au <code class="language-plaintext highlighter-rouge">.md</code> ni au <code class="language-plaintext highlighter-rouge">.mkink</code> source.</p>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="q2-faut-il-installer-microsoft-office-ou-pandoc-pour-exporter-en-pptx-ou-docx-">Q2. Faut-il installer Microsoft Office ou pandoc pour exporter en <code class="language-plaintext highlighter-rouge">.pptx</code> ou <code class="language-plaintext highlighter-rouge">.docx</code> ?</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_pptx_docx_export.jpg" alt="Q2. Faut-il installer Microsoft Office ou pandoc pour exporter en .pptx ou .docx ?" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>Non. MarkSketch intègre son propre moteur OpenXML natif : la génération fonctionne à 100 % hors ligne sans Microsoft Office, pandoc ni LibreOffice.</p>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="q3-puis-je-encore-exporter-mes-documents-aprs-la-fin-de-lessai-ou-dun-abonnement-">Q3. Puis-je encore exporter mes documents après la fin de l’essai ou d’un abonnement ?</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/pricing_trial_ownership.jpg" alt="Q3. Puis-je encore exporter mes documents après la fin de l'essai ou d'un abonnement ?" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>Oui. MarkSketch ne verrouille jamais vos fichiers locaux. Les 4 exports de base (PDF document, HTML autonome, <code class="language-plaintext highlighter-rouge">.md</code> compatible GitHub et <code class="language-plaintext highlighter-rouge">.md</code> fusionné) restent gratuits à vie et sans limite.</p>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <table>
+        <tbody>
+          <tr>
+            <td><a href="/fr/start/productivity/03-settings-shortcuts.html">← Précédent : 4.3 Paramètres · 8 langues · Raccourcis clavier</a></td>
+            <td><a href="/fr/start/index.html">Accueil du manuel</a></td>
+            <td><a href="/fr/start/annotation/01-tools-8types.html">Suivant : 6.1 Démarrer l’annotation &amp; 8 outils vectoriels →</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+  </article>
+</section>
 
     </div>
 
@@ -1827,23 +2352,54 @@
     background: #4ade80;
     display: inline-block;
   }
-  .mq-footer-mail {
+  .mq-footer-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .mq-footer-mail-inline {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 5px;
+    color: #475569;
     font-weight: 600;
-    color: #334155;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 999px;
-    padding: 4px 12px;
     text-decoration: none;
-    transition: border-color 0.14s ease, color 0.14s ease;
+    transition: color 0.14s ease;
   }
-  .mq-footer-mail:hover {
-    border-color: #2563eb;
+  .mq-footer-mail-inline:hover {
     color: #2563eb;
+  }
+  .mq-footer-langs {
+    border-top: 1px solid #eef2f6;
+    padding: 0.85rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.79rem;
+  }
+  .mq-footer-lang-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.79rem;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.14s ease, background 0.14s ease;
+  }
+  .mq-footer-lang-link:hover {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.06);
+  }
+  .mq-footer-lang-link.is-active {
+    color: #0f172a;
+    font-weight: 700;
+    background: #e2e8f0;
   }
   .mq-footer-bottom {
     border-top: 1px solid #e2e8f0;
@@ -1865,9 +2421,9 @@
 
 <footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 pb-4 align-items-start">
-      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
-      <div class="col-lg-4">
+    <div class="row g-4 pb-4 align-items-start justify-content-between">
+      <!-- 좌측: 브랜드 소개 + 공식 스토어 버튼 + 5대 플랫폼 목록 -->
+      <div class="col-lg-5">
         <div class="d-flex align-items-center gap-2 mb-2">
           <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
@@ -1908,113 +2464,106 @@
           </a>
         </div>
 
-        <a href="mailto:support@jiny.app" class="mq-footer-mail">
-          <i class="bi bi-envelope"></i>
-          <span>support@jiny.app</span>
-        </a>
+        <!-- 5대 플랫폼 목록 (스토어 버튼 하단) -->
+        <div class="mq-footer-platforms">
+          <span>macOS</span><span>·</span><span>Windows</span><span>·</span><span>iPad</span><span>·</span><span>iPhone</span><span>·</span><span>Android</span>
+        </div>
       </div>
 
-      <!-- 2열: 제품 -->
-      <div class="col-6 col-md-4 col-lg-2">
-        <div class="mq-footer-heading">Produit</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/fr/feature.html" class="mq-footer-link">Fonctionnalités</a>
-          </li>
-          
-          <li>
-            <a href="/fr/pricing.html" class="mq-footer-link">Tarifs & offres</a>
-          </li>
-          
-          <li>
-            <a href="/fr/download.html" class="mq-footer-link">Téléchargements</a>
-          </li>
-          
-          <li>
-            <a href="/fr/start/getting-started/01-install.html" class="mq-footer-link">Installation</a>
-          </li>
-          
-          <li>
-            <a href="/fr/changelog.html" class="mq-footer-link">Nouveautés (v1.1.1)</a>
-          </li>
-          
-        </ul>
-      </div>
+      <!-- 우측: 제품 & 매뉴얼 2열 배치 -->
+      <div class="col-lg-6 ms-lg-auto">
+        <div class="row g-4 justify-content-lg-end">
+          <div class="col-6 col-sm-5 col-lg-5">
+            <div class="mq-footer-heading">Produit</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/fr/feature.html" class="mq-footer-link">Fonctionnalités</a>
+              </li>
+              
+              <li>
+                <a href="/fr/pricing.html" class="mq-footer-link">Tarifs & offres</a>
+              </li>
+              
+              <li>
+                <a href="/fr/download.html" class="mq-footer-link">Téléchargements</a>
+              </li>
+              
+              <li>
+                <a href="/fr/start/getting-started/01-install.html" class="mq-footer-link">Installation</a>
+              </li>
+              
+              <li>
+                <a href="/fr/changelog.html" class="mq-footer-link">Nouveautés (v1.1.1)</a>
+              </li>
+              
+            </ul>
+          </div>
 
-      <!-- 3열: 매뉴얼 -->
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">Documentation</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/fr/start/"
-               
-               class="mq-footer-link">Manuel utilisateur</a>
-          </li>
-          
-          <li>
-            <a href="/fr/syntax/"
-               
-               class="mq-footer-link">Syntaxe standard & étendue</a>
-          </li>
-          
-          <li>
-            <a href="/fr/syntax/extended/07-charts-collapse.html"
-               
-               class="mq-footer-link">8 graphiques & accordéon</a>
-          </li>
-          
-          <li>
-            <a href="/fr/start/export/01-export-formats.html"
-               
-               class="mq-footer-link">7 exports (PPTX·DOCX)</a>
-          </li>
-          
-          <li>
-            <a href="/fr/start/workspace/01-workspace-explorer.html"
-               
-               class="mq-footer-link">Espaces de travail</a>
-          </li>
-          
-        </ul>
-      </div>
-
-      <!-- 4열: 특화 기능 · 지원 -->
-      <div class="col-12 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">Outils & Support</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/fr/annotation/" class="mq-footer-link">Encre, diapos & MP4</a>
-          </li>
-          
-          <li>
-            <a href="/fr/git/" class="mq-footer-link">Git visuel intégré</a>
-          </li>
-          
-          <li>
-            <a href="/fr/ai/" class="mq-footer-link">Studio IA BYOK</a>
-          </li>
-          
-          <li>
-            <a href="/fr/support.html" class="mq-footer-link">Support & FAQ</a>
-          </li>
-          
-          <li>
-            <a href="/fr/privacy.html" class="mq-footer-link">Conditions & confidentialité</a>
-          </li>
-          
-        </ul>
+          <div class="col-6 col-sm-6 col-lg-5">
+            <div class="mq-footer-heading">Documentation</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/fr/start/"
+                   
+                   class="mq-footer-link">Manuel utilisateur</a>
+              </li>
+              
+              <li>
+                <a href="/fr/syntax/"
+                   
+                   class="mq-footer-link">Syntaxe standard & étendue</a>
+              </li>
+              
+              <li>
+                <a href="/fr/syntax/extended/07-charts-collapse.html"
+                   
+                   class="mq-footer-link">8 graphiques & accordéon</a>
+              </li>
+              
+              <li>
+                <a href="/fr/start/export/01-export-formats.html"
+                   
+                   class="mq-footer-link">7 exports (PPTX·DOCX)</a>
+              </li>
+              
+              <li>
+                <a href="/fr/start/workspace/01-workspace-explorer.html"
+                   
+                   class="mq-footer-link">Espaces de travail</a>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <!-- 하단 언어 선택 바 (7개 국어 · 중앙 배치) -->
+    <div class="mq-footer-langs" aria-label="Language selection">
+      <a href="/" class="mq-footer-lang-link " data-lang="en">English</a>
+      <a href="/ko/" class="mq-footer-lang-link " data-lang="ko">한국어</a>
+      <a href="/jp/" class="mq-footer-lang-link " data-lang="jp">日本語</a>
+      <a href="/zh/" class="mq-footer-lang-link " data-lang="zh">中文</a>
+      <a href="/de/" class="mq-footer-lang-link " data-lang="de">Deutsch</a>
+      <a href="/es/" class="mq-footer-lang-link " data-lang="es">Español</a>
+      <a href="/fr/" class="mq-footer-lang-link is-active" data-lang="fr">Français</a>
+    </div>
+
+    <!-- 하단 바: 그레이스케일 로고 + 저작권 + 문의 메일 + 정책 링크 -->
     <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mq-footer-gray-brand text-secondary">
         <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
         <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. Tous droits réservés.</span>
-        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
+        <span class="text-muted">·</span>
+        <a href="mailto:support@jiny.app" class="mq-footer-mail-inline">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>support@jiny.app</span>
+        </a>
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
         <a href="/fr/support.html" class="mq-footer-link" style="font-size: 0.79rem;">Support</a>

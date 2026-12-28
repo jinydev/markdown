@@ -858,21 +858,24 @@
   height: 100%;
 }
 .ms-cl-body {
-  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 18%, #f8fafc 100%);
-  padding: 3.25rem 0 4.5rem;
+  padding: 0;
 }
-.ms-release-card {
+.ms-cl-version-section {
+  padding: 3.5rem 0 3.75rem;
+  border-bottom: 1px solid #e2e8f0;
+  scroll-margin-top: 112px;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.ms-cl-version-section.is-tinted {
+  background: #f8fafc;
+}
+.ms-cl-version-section.is-plain {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 1.25rem;
-  padding: 2rem;
-  margin-bottom: 2.25rem;
-  box-shadow: 0 16px 36px -24px rgba(15, 23, 42, 0.22);
-  scroll-margin-top: 120px;
 }
-.ms-release-card.is-latest {
-  border: 1.5px solid #6366f1;
-  box-shadow: 0 22px 44px -22px rgba(67, 56, 202, 0.28);
+.ms-cl-version-section.is-latest {
+  background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 26%, #ffffff 100%);
+  border-top: 2px solid #6366f1;
 }
 .ms-ver-badge {
   display: inline-flex;
@@ -880,12 +883,12 @@
   gap: 0.45rem;
   font-size: 0.92rem;
   font-weight: 800;
-  padding: 0.35rem 0.9rem;
+  padding: 0.35rem 0.95rem;
   border-radius: 999px;
   background: #1e293b;
   color: #ffffff;
 }
-.ms-release-card.is-latest .ms-ver-badge {
+.ms-cl-version-section.is-latest .ms-ver-badge {
   background: linear-gradient(135deg, #4f46e5 0%, #28286b 100%);
 }
 .ms-latest-pill {
@@ -900,37 +903,63 @@
   letter-spacing: 0.04em;
 }
 .ms-release-summary {
-  background: #f8fafc;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-left: 4px solid #6366f1;
-  border-radius: 0 0.75rem 0.75rem 0;
-  padding: 0.95rem 1.15rem;
+  border-radius: 0 0.85rem 0.85rem 0;
+  padding: 1rem 1.25rem;
   color: #334155;
   font-size: 0.96rem;
-  line-height: 1.65;
+  line-height: 1.68;
+  box-shadow: 0 6px 18px -14px rgba(15, 23, 42, 0.12);
 }
 .ms-group-title {
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.24rem 0.72rem;
+  padding: 0.28rem 0.78rem;
   border-radius: 999px;
-  margin-bottom: 0.95rem;
+  margin-bottom: 1rem;
 }
 .ms-group-new { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
 .ms-group-improved { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
 .ms-group-fixed { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
-.ms-change-item {
-  border: 1px solid #e2e8f0;
-  border-radius: 0.9rem;
-  padding: 1rem 1.15rem;
+.ms-cl-change-card {
   background: #ffffff;
-  margin-bottom: 0.8rem;
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid #cbd5e1;
+  border-radius: 1rem;
+  padding: 1.25rem 1.35rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 24px -18px rgba(15, 23, 42, 0.16);
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
-.ms-change-item:last-child { margin-bottom: 0; }
+.ms-cl-change-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px -18px rgba(15, 23, 42, 0.22);
+}
+.ms-cl-change-card.is-new { border-top-color: #10b981; }
+.ms-cl-change-card.is-improved { border-top-color: #3b82f6; }
+.ms-cl-change-card.is-fixed { border-top-color: #f97316; }
+.ms-cl-change-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #4f46e5;
+  text-decoration: none;
+}
+.ms-cl-change-link:hover {
+  color: #3730a3;
+  text-decoration: underline;
+}
 .ms-plat-badge {
   display: inline-block;
   font-size: 0.7rem;
@@ -1044,111 +1073,113 @@
   </div>
 </nav>
 
-<!-- v1.1.1 FLAGSHIP 6-PILLAR EXECUTIVE DEEP DIVE -->
+<!-- v1.1.1 6-PILLAR RELEASE SUMMARY -->
 
 <section class="bg-white border-bottom py-5" style="word-break: keep-all;">
   <div class="container" style="max-width: 1040px;">
     <div class="text-center mb-4">
-      <span class="ms-group-title ms-group-new mb-2">v1.1.1 FLAGSHIP HIGHLIGHTS</span>
-      <h2 class="h3 fw-bold text-dark mb-2">v1.1.1 最新統合アップデート — 過去最大の進化ポイント</h2>
-      <p class="small text-secondary mx-auto mb-0" style="max-width: 720px; line-height: 1.65;">オフライン可視化、PPTX/DOCX出力、PDF複数ページ板書、エクスプローラーPro、共有GitHub PATまで全4プラットフォーム同時搭載の6大新機能をご覧ください。</p>
+      <span class="ms-group-title ms-group-new mb-2">
+        v1.1.1 主な変更点
+      </span>
+      <h2 class="h3 fw-bold text-dark mb-2">v1.1.1 主なアップデート内容</h2>
+      <p class="small text-secondary mx-auto mb-0" style="max-width: 720px; line-height: 1.65;">オフラインチャート、PPTX/DOCX出力、PDF複数ページ板書、エクスプローラー改善、共有GitHub PATなど全プラットフォーム共通の6つの主要機能です。</p>
     </div>
 
     <div class="row g-3 g-md-4 mb-4">
       
       <div class="col-md-6 col-lg-4">
-        <div class="ms-cl-pillar-card">
+        <article class="ms-cl-pillar-card">
           <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-            <span class="fw-bold text-dark">オフライン8種ベクトルチャート</span>
+            <h3 class="h6 fw-bold text-dark mb-0">オフライン8種ベクトルチャート</h3>
             <span class="ms-plat-badge is-all">Zero-CDN</span>
           </div>
           <p class="small text-secondary mb-0 lh-base">Bar・HBar・Line・Area・Pie・Donut・Radar・Scatter の8種をSVGでオフライン描画し、専用Chartバー挿入とPreview直接編集/削除に対応します。</p>
-        </div>
+        </article>
       </div>
       
       <div class="col-md-6 col-lg-4">
-        <div class="ms-cl-pillar-card">
+        <article class="ms-cl-pillar-card">
           <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-            <span class="fw-bold text-dark">折りたたみ (:::collapse) &amp; 8色引用</span>
+            <h3 class="h6 fw-bold text-dark mb-0">折りたたみ (:::collapse) &amp; 8色引用</h3>
             <span class="ms-plat-badge is-all">Markdown2</span>
           </div>
           <p class="small text-secondary mb-0 lh-base">開閉可能な :::collapse と空行なしで混在できる8色 &gt; 引用をサポートし、重複していたコールアウト構文を美しく統合しました。</p>
-        </div>
+        </article>
       </div>
       
       <div class="col-md-6 col-lg-4">
-        <div class="ms-cl-pillar-card">
+        <article class="ms-cl-pillar-card">
           <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-            <span class="fw-bold text-dark">統合 ![]() メディアストリーミング</span>
+            <h3 class="h6 fw-bold text-dark mb-0">統合 ![]() メディアストリーミング</h3>
             <span class="ms-plat-badge is-all">MP4 · MP3</span>
           </div>
           <p class="small text-secondary mb-0 lh-base">画像と同じ ![]() 構文で YouTube・MP4動画・MP3音声をHTML5インライン再生し、ローカル Byte-Range シークにも対応します。</p>
-        </div>
+        </article>
       </div>
       
       <div class="col-md-6 col-lg-4">
-        <div class="ms-cl-pillar-card">
+        <article class="ms-cl-pillar-card">
           <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-            <span class="fw-bold text-dark">完全オフライン .pptx / .docx 出力</span>
+            <h3 class="h6 fw-bold text-dark mb-0">完全オフライン .pptx / .docx 出力</h3>
             <span class="ms-plat-badge is-all">OpenXML</span>
           </div>
           <p class="small text-secondary mb-0 lh-base">pandocやLibreOffice不要の内蔵OpenXMLエンジンで、16:9 PowerPoint(.pptx) と見出し構造付き Word(.docx) を数秒で生成します。</p>
-        </div>
+        </article>
       </div>
       
       <div class="col-md-6 col-lg-4">
-        <div class="ms-cl-pillar-card">
+        <article class="ms-cl-pillar-card">
           <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-            <span class="fw-bold text-dark">複数ページ PDF 板書 (.pdf.mkink)</span>
+            <h3 class="h6 fw-bold text-dark mb-0">複数ページ PDF 板書 (.pdf.mkink)</h3>
             <span class="ms-plat-badge is-all">v1.1.0+</span>
           </div>
           <p class="small text-secondary mb-0 lh-base">原本PDFを保護しつつページ別ベクトル板書を .pdf.mkink に分離保存し、横幅フィットの縦スクロール発表モードを実現します。</p>
-        </div>
+        </article>
       </div>
       
       <div class="col-md-6 col-lg-4">
-        <div class="ms-cl-pillar-card">
+        <article class="ms-cl-pillar-card">
           <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-            <span class="fw-bold text-dark">Explorer Pro・共有PAT・更新通知</span>
+            <h3 class="h6 fw-bold text-dark mb-0">Explorer Pro・共有PAT・更新通知</h3>
             <span class="ms-plat-badge is-all">UX Polish</span>
           </div>
           <p class="small text-secondary mb-0 lh-base">ワークスペース横断ドラッグ移動、上書き防止連番保存、Excel/CSV表挿入、外部ブラウザGitHub表示、赤色点滅更新バッジを統合しました。</p>
-        </div>
+        </article>
       </div>
       
     </div>
 
     <!-- 5-PLATFORM NATIVE ARCHITECTURE PARITY STRIP -->
     <div class="p-4 rounded-4 border" style="background: #f8fafc;">
-      <div class="fw-bold text-dark mb-3">5大プラットフォーム純粋ネイティブ同時進化 (v1.1.1 完全互換)</div>
+      <div class="fw-bold text-dark mb-3">5大プラットフォーム ネイティブ対応状況 (v1.1.1 互換)</div>
       <div class="row g-3">
         
         <div class="col-sm-6 col-lg-3">
-          <div class="ms-cl-os-card">
-            <div class="fw-bold text-dark small mb-1">macOS (SwiftUI · AppKit)</div>
-            <div class="small text-secondary">公証済み arm64/x86_64 .dmg · Quick Look · 16:9発表 &amp; MP4録画</div>
-          </div>
+          <article class="ms-cl-os-card">
+            <h3 class="fw-bold text-dark small mb-1">macOS (SwiftUI · AppKit)</h3>
+            <p class="small text-secondary mb-0">公証済み arm64/x86_64 .dmg · Quick Look · 16:9発表 &amp; MP4録画</p>
+          </article>
         </div>
         
         <div class="col-sm-6 col-lg-3">
-          <div class="ms-cl-os-card">
-            <div class="fw-bold text-dark small mb-1">Windows 10/11 (WinUI 3)</div>
-            <div class="small text-secondary">MS Store 配信中 &amp; x64/ARM64 .exe · Surface Pen · DPAPI PAT金庫</div>
-          </div>
+          <article class="ms-cl-os-card">
+            <h3 class="fw-bold text-dark small mb-1">Windows 10/11 (WinUI 3)</h3>
+            <p class="small text-secondary mb-0">MS Store 配信中 &amp; x64/ARM64 .exe · Surface Pen · DPAPI PAT金庫</p>
+          </article>
         </div>
         
         <div class="col-sm-6 col-lg-3">
-          <div class="ms-cl-os-card">
-            <div class="fw-bold text-dark small mb-1">iPadOS · iOS (SwiftUI)</div>
-            <div class="small text-secondary">120Hz ProMotion 滑らかスクロール · Apple Pencil · iPhone Duo 対応</div>
-          </div>
+          <article class="ms-cl-os-card">
+            <h3 class="fw-bold text-dark small mb-1">iPadOS · iOS (SwiftUI)</h3>
+            <p class="small text-secondary mb-0">120Hz ProMotion 滑らかスクロール · Apple Pencil · iPhone Duo 対応</p>
+          </article>
         </div>
         
         <div class="col-sm-6 col-lg-3">
-          <div class="ms-cl-os-card">
-            <div class="fw-bold text-dark small mb-1">Android (Pure Java · M3)</div>
-            <div class="small text-secondary">スマホ・折りたたみ・14" DeX 3形態 · S-Pen · ローカルOllama &amp; Git</div>
-          </div>
+          <article class="ms-cl-os-card">
+            <h3 class="fw-bold text-dark small mb-1">Android (Pure Java · M3)</h3>
+            <p class="small text-secondary mb-0">スマホ・折りたたみ・14" DeX 3形態 · S-Pen · ローカルOllama &amp; Git</p>
+          </article>
         </div>
         
       </div>
@@ -1156,33 +1187,37 @@
   </div>
 </section>
 
-<section class="ms-cl-body">
-  <div class="container" style="max-width: 980px;">
-    
-    <article id="v1-1-1" class="ms-release-card is-latest">
-      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-        <div class="d-flex flex-wrap align-items-center gap-2">
-          <span class="ms-ver-badge">v1.1.1</span>
-          
-          <span class="ms-latest-pill">最新</span>
-          
-          <span class="small text-muted fw-semibold">2026-12-27</span>
+<!-- VERSION-BY-VERSION SECTIONS WITH ARTICLE CARD BOXES -->
+<div class="ms-cl-body">
+  
+  
+  <section id="v1-1-1" class="ms-cl-version-section is-latest">
+    <div class="container" style="max-width: 1040px;">
+      <header class="mb-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="ms-ver-badge">v1.1.1</span>
+            
+            <span class="ms-latest-pill">最新</span>
+            
+            <span class="small text-muted fw-semibold">2026-12-27</span>
+          </div>
+          <div class="d-flex flex-wrap gap-1">
+            
+            <span class="ms-plat-badge">macOS</span>
+            
+            <span class="ms-plat-badge">Windows</span>
+            
+            <span class="ms-plat-badge">iPadOS · iOS</span>
+            
+            <span class="ms-plat-badge">Android</span>
+            
+          </div>
         </div>
-        <div class="d-flex flex-wrap gap-1">
-          
-          <span class="ms-plat-badge">macOS</span>
-          
-          <span class="ms-plat-badge">Windows</span>
-          
-          <span class="ms-plat-badge">iPadOS · iOS</span>
-          
-          <span class="ms-plat-badge">Android</span>
-          
-        </div>
-      </div>
 
-      <h2 class="h4 fw-bold text-dark mb-3">オフライン8種チャート · 折りたたみ(:::collapse) · 統合 ![]() メディア(YouTube·MP4·MP3) · PowerPoint(.pptx) &amp; Word(.docx) オフライン書き出し · 多色引用 · Excel/CSV 表挿入</h2>
-      <div class="ms-release-summary mb-4">全4プラットフォーム（macOS・Windows・iOS・Android）で 8種の完全オフライン SVG ベクターチャート（```chart/```graph）、Markdown2 折りたたみアコーディオン（:::collapse/:::details）、標準 ![]() で統一された YouTube・動画(MP4)・音声(MP3) 埋め込み（ローカル Byte-Range ストリーミング対応）、純粋オフライン OpenXML による PowerPoint 16:9（.pptx）および Microsoft Word（.docx）エクスポートを搭載。多色 &gt; 引用ノート 8種、Excel/CSV 表挿入、エクスプローラー Pro、自動連番保存、外部ブラウザ GitHub 直結、更新通知も統合しました。</div>
+        <h2 class="h3 fw-bold text-dark mb-3">オフライン8種チャート · 折りたたみ(:::collapse) · 統合 ![]() メディア(YouTube·MP4·MP3) · PowerPoint(.pptx) &amp; Word(.docx) オフライン書き出し · 多色引用 · Excel/CSV 表挿入</h2>
+        <div class="ms-release-summary">全4プラットフォーム（macOS・Windows・iOS・Android）で 8種の完全オフライン SVG ベクターチャート（```chart/```graph）、Markdown2 折りたたみアコーディオン（:::collapse/:::details）、標準 ![]() で統一された YouTube・動画(MP4)・音声(MP3) 埋め込み（ローカル Byte-Range ストリーミング対応）、純粋オフライン OpenXML による PowerPoint 16:9（.pptx）および Microsoft Word（.docx）エクスポートを搭載。多色 &gt; 引用ノート 8種、Excel/CSV 表挿入、エクスプローラー Pro、自動連番保存、外部ブラウザ GitHub 直結、更新通知も統合しました。</div>
+      </header>
 
       
       <div class="row g-3 mb-4">
@@ -1219,234 +1254,253 @@
           <span>✨</span>
           <span>新機能 (New)</span>
         </div>
-        <div>
+        <div class="row g-3">
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">100% オフライン 8種ベクターチャート (```chart / ```graph) &amp; 折りたたみアコーディオン (:::collapse)</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">100% オフライン 8種ベクターチャート (```chart / ```graph) &amp; 折りたたみアコーディオン (:::collapse)</h3>
                 
-                <span class="ms-plat-badge">macOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">iPadOS · iOS</span>
-                
-                <span class="ms-plat-badge">Android</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">iPadOS · iOS</span>
+                  
+                  <span class="ms-plat-badge">Android</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">棒・横棒・折れ線・面・円・ドーナツ・レーダー・散布図の8種を完全オフライン SVG で描画（専用チャートメニュー・プレビュー内インライン Edit/Apply 対応）。:::collapse / :::collapse{title="..." open} / :::details は WYSIWYG 開閉とロスレス往復編集、GitHub &lt;details&gt;&lt;summary&gt; 変換に対応します。</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">棒・横棒・折れ線・面・円・ドーナツ・レーダー・散布図の8種を完全オフライン SVG で描画（専用チャートメニュー・プレビュー内インライン Edit/Apply 対応）。:::collapse / :::collapse{title="..." open} / :::details は WYSIWYG 開閉とロスレス往復編集、GitHub &lt;details&gt;&lt;summary&gt; 変換に対応します。</p>
-            
-            <div class="mt-2">
-              <a href="/jp/syntax/extended/07-charts-collapse.html" class="small fw-semibold text-decoration-none">
-                📖 2.7 8種チャート &amp; 折りたたみガイドを見る →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/jp/syntax/extended/07-charts-collapse.html" class="ms-cl-change-link">
+                  📖 2.7 8種チャート &amp; 折りたたみガイドを見る →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">統合 ![]() メディア埋め込み (YouTube · 動画 MP4 · 音声 MP3) &amp; Byte-Range ストリーミング</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">統合 ![]() メディア埋め込み (YouTube · 動画 MP4 · 音声 MP3) &amp; Byte-Range ストリーミング</h3>
                 
-                <span class="ms-plat-badge">macOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">iPadOS · iOS</span>
-                
-                <span class="ms-plat-badge">Android</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">iPadOS · iOS</span>
+                  
+                  <span class="ms-plat-badge">Android</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">画像と同じ標準 ![]() 記法で YouTube、外部/ローカル動画（.mp4, .webm, .mov, .m4v, .ogv）、音声（.mp3, .wav, .m4a, .ogg, .aac, .flac, .opus）をネイティブ HTML5 再生。ローカル Byte-Range ストリーミングでシークも滑らかです。</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">画像と同じ標準 ![]() 記法で YouTube、外部/ローカル動画（.mp4, .webm, .mov, .m4v, .ogv）、音声（.mp3, .wav, .m4a, .ogg, .aac, .flac, .opus）をネイティブ HTML5 再生。ローカル Byte-Range ストリーミングでシークも滑らかです。</p>
-            
-            <div class="mt-2">
-              <a href="/jp/syntax/extended/06-mermaid-youtube.html" class="small fw-semibold text-decoration-none">
-                📖 2.6 統合メディア埋め込みガイドを見る →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/jp/syntax/extended/06-mermaid-youtube.html" class="ms-cl-change-link">
+                  📖 2.6 統合メディア埋め込みガイドを見る →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">PowerPoint 16:9 スライド (.pptx) &amp; Microsoft Word (.docx) 純粋オフライン書き出し</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">PowerPoint 16:9 スライド (.pptx) &amp; Microsoft Word (.docx) 純粋オフライン書き出し</h3>
                 
-                <span class="ms-plat-badge">macOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">iPadOS · iOS</span>
-                
-                <span class="ms-plat-badge">Android</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">iPadOS · iOS</span>
+                  
+                  <span class="ms-plat-badge">Android</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">外部ツール不要の純粋オフライン OpenXML エンジンで .pptx（ファイル→書き出し・コマンドパレット・発表 HUD の PPTX ボタン／表・多色引用・チャート・折りたたみ・画像・発表者ノート保持）と .docx（Heading1–Heading6 見出しスタイル・表・ハイパーリンク・多色引用・チャート表・多段・画像保持）を出力できます。</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">外部ツール不要の純粋オフライン OpenXML エンジンで .pptx（ファイル→書き出し・コマンドパレット・発表 HUD の PPTX ボタン／表・多色引用・チャート・折りたたみ・画像・発表者ノート保持）と .docx（Heading1–Heading6 見出しスタイル・表・ハイパーリンク・多色引用・チャート表・多段・画像保持）を出力できます。</p>
-            
-            <div class="mt-2">
-              <a href="/jp/start/export/01-export-formats.html" class="small fw-semibold text-decoration-none">
-                📖 5.1 7種類のエクスポートガイドを見る →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/jp/start/export/01-export-formats.html" class="ms-cl-change-link">
+                  📖 5.1 7種類のエクスポートガイドを見る →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">多色 &gt; 引用ノート 8種連続混在 &amp; カラーメニュー</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">多色 &gt; 引用ノート 8種連続混在 &amp; カラーメニュー</h3>
                 
-                <span class="ms-plat-badge">macOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">iPadOS · iOS</span>
-                
-                <span class="ms-plat-badge">Android</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">iPadOS · iOS</span>
+                  
+                  <span class="ms-plat-badge">Android</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">&gt; [!primary], [!secondary], [!info], [!success], [!warning], [!danger], [!tip], [!note] を空行なしで連続混在でき、ライト/ダーク・16:9 スライド・HTML エクスポートに一貫反映されます。</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">&gt; [!primary], [!secondary], [!info], [!success], [!warning], [!danger], [!tip], [!note] を空行なしで連続混在でき、ライト/ダーク・16:9 スライド・HTML エクスポートに一貫反映されます。</p>
-            
-            <div class="mt-2">
-              <a href="/jp/syntax/standard/02-lists-quotes.html" class="small fw-semibold text-decoration-none">
-                📖 基本文法・引用ガイドを見る →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/jp/syntax/standard/02-lists-quotes.html" class="ms-cl-change-link">
+                  📖 基本文法・引用ガイドを見る →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">オフライン Excel(.xlsx) / CSV / TSV → Markdown 表自動変換挿入</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">オフライン Excel(.xlsx) / CSV / TSV → Markdown 表自動変換挿入</h3>
                 
-                <span class="ms-plat-badge">macOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">iPadOS · iOS</span>
-                
-                <span class="ms-plat-badge">Android</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">iPadOS · iOS</span>
+                  
+                  <span class="ms-plat-badge">Android</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">マルチシート .xlsx や CSV/TSV を完全オフラインで解析し、数値列の右揃えやエスケープを自動処理して Markdown 表として挿入します。</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">マルチシート .xlsx や CSV/TSV を完全オフラインで解析し、数値列の右揃えやエスケープを自動処理して Markdown 表として挿入します。</p>
-            
-            <div class="mt-2">
-              <a href="/jp/syntax/standard/03-links-images-tables.html" class="small fw-semibold text-decoration-none">
-                📖 リンク・画像・表ガイドを見る →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/jp/syntax/standard/03-links-images-tables.html" class="ms-cl-change-link">
+                  📖 リンク・画像・表ガイドを見る →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">エクスプローラー Pro · 外部ブラウザ GitHub 直結 · 共有 GitHub·Git 設定</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">エクスプローラー Pro · 外部ブラウザ GitHub 直結 · 共有 GitHub·Git 設定</h3>
                 
-                <span class="ms-plat-badge">macOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">iPadOS · iOS</span>
-                
-                <span class="ms-plat-badge">Android</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">iPadOS · iOS</span>
+                  
+                  <span class="ms-plat-badge">Android</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">選択フォルダ内でのサブフォルダ/ファイル作成、ワークスペース間ドラッグ移動(.mkink 連動)、.md 自動保持リネーム、4種ソート・フィルタ、さらにリモート URL クリックで開くアプリ内 GitHub ウェブタブと共有 PAT 設定タブを追加しました。</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">選択フォルダ内でのサブフォルダ/ファイル作成、ワークスペース間ドラッグ移動(.mkink 連動)、.md 自動保持リネーム、4種ソート・フィルタ、さらにリモート URL クリックで開くアプリ内 GitHub ウェブタブと共有 PAT 設定タブを追加しました。</p>
-            
-            <div class="mt-2">
-              <a href="/jp/start/workspace/01-workspace-explorer.html" class="small fw-semibold text-decoration-none">
-                📖 ワークスペースガイドを見る →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/jp/start/workspace/01-workspace-explorer.html" class="ms-cl-change-link">
+                  📖 ワークスペースガイドを見る →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
         </div>
       </div>
       
-      <div class="mb-4">
+      <div class="">
         <div class="ms-group-title ms-group-improved">
           <span>⚡</span>
           <span>機能改善 (Improved)</span>
         </div>
-        <div>
+        <div class="row g-3">
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">新規保存時の自動連番(上書き防止) · 赤点滅アップデート通知 · ツールバーヒント · support@jiny.app</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-12">
+            <article class="ms-cl-change-card is-improved">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">新規保存時の自動連番(上書き防止) · 赤点滅アップデート通知 · ツールバーヒント · support@jiny.app</h3>
                 
-                <span class="ms-plat-badge">macOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">iPadOS · iOS</span>
-                
-                <span class="ms-plat-badge">Android</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">iPadOS · iOS</span>
+                  
+                  <span class="ms-plat-badge">Android</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">同名ファイルが存在する場合は自動的に「名前 2.md」へ連番付与して既存ファイルを保護。mark.jiny.app/version.json 連動の赤点滅更新バッジ、全書式ボタンのホバーヒント、公式サポートメール support@jiny.app を全アプリとサイトに統一表示しました。</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">同名ファイルが存在する場合は自動的に「名前 2.md」へ連番付与して既存ファイルを保護。mark.jiny.app/version.json 連動の赤点滅更新バッジ、全書式ボタンのホバーヒント、公式サポートメール support@jiny.app を全アプリとサイトに統一表示しました。</p>
-            
-            <div class="mt-2">
-              <a href="/jp/support.html" class="small fw-semibold text-decoration-none">
-                📖 サポートセンターを見る →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/jp/support.html" class="ms-cl-change-link">
+                  📖 サポートセンターを見る →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
         </div>
       </div>
       
-    </article>
-    
-    <article id="v1-1-0" class="ms-release-card">
-      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-        <div class="d-flex flex-wrap align-items-center gap-2">
-          <span class="ms-ver-badge">v1.1.0</span>
-          
-          <span class="small text-muted fw-semibold">2026-12-27</span>
+    </div>
+  </section>
+  
+  
+  <section id="v1-1-0" class="ms-cl-version-section is-tinted">
+    <div class="container" style="max-width: 1040px;">
+      <header class="mb-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="ms-ver-badge">v1.1.0</span>
+            
+            <span class="small text-muted fw-semibold">2026-12-27</span>
+          </div>
+          <div class="d-flex flex-wrap gap-1">
+            
+            <span class="ms-plat-badge">macOS</span>
+            
+            <span class="ms-plat-badge">Windows</span>
+            
+            <span class="ms-plat-badge">iPadOS · iOS</span>
+            
+            <span class="ms-plat-badge">Android</span>
+            
+          </div>
         </div>
-        <div class="d-flex flex-wrap gap-1">
-          
-          <span class="ms-plat-badge">macOS</span>
-          
-          <span class="ms-plat-badge">Windows</span>
-          
-          <span class="ms-plat-badge">iPadOS · iOS</span>
-          
-          <span class="ms-plat-badge">Android</span>
-          
-        </div>
-      </div>
 
-      <h2 class="h4 fw-bold text-dark mb-3">読み取り専用 PDF ビューアー・.pdf.mkink v2 マルチページ板書・横幅フィット 16:9 PDF プレゼン</h2>
-      <div class="ms-release-summary mb-4">原本 PDF を一切変更せずにアプリ内で論文・教材 PDF を開き、macOS/Windows 互換の .pdf.mkink v2 マルチページ板書と横幅フィット縦スクロール対応の 16:9 PDF プレゼンを実行できます。さらに 1020px ワイド表示、iOS 120Hz スクロール最適化、GitHub 403 PAT 案内を追加しました。</div>
+        <h2 class="h3 fw-bold text-dark mb-3">読み取り専用 PDF ビューアー・.pdf.mkink v2 マルチページ板書・横幅フィット 16:9 PDF プレゼン</h2>
+        <div class="ms-release-summary">原本 PDF を一切変更せずにアプリ内で論文・教材 PDF を開き、macOS/Windows 互換の .pdf.mkink v2 マルチページ板書と横幅フィット縦スクロール対応の 16:9 PDF プレゼンを実行できます。さらに 1020px ワイド表示、iOS 120Hz スクロール最適化、GitHub 403 PAT 案内を追加しました。</div>
+      </header>
 
       
         
@@ -1457,67 +1511,74 @@
       
 
       
-      <div class="mb-4">
+      <div class="">
         <div class="ms-group-title ms-group-new">
           <span>✨</span>
           <span>新機能 (New)</span>
         </div>
-        <div>
+        <div class="row g-3">
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">読み取り専用 PDF ビューアー＆.pdf.mkink v2 板書・16:9 PDF プレゼン (全4プラットフォーム)</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-12">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">読み取り専用 PDF ビューアー＆.pdf.mkink v2 板書・16:9 PDF プレゼン (全4プラットフォーム)</h3>
                 
-                <span class="ms-plat-badge">macOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">iPadOS · iOS</span>
-                
-                <span class="ms-plat-badge">Android</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">iPadOS · iOS</span>
+                  
+                  <span class="ms-plat-badge">Android</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">原本非破壊で PDF を閲覧し、8 種ベクトル板書を &lt;ファイル名&gt;.pdf.mkink v2 にページ別保存。縦長論文は 16:9 横幅いっぱいに拡大して滑らかに上下スクロールでき、板書付き PDF コピー書き出しや黒板モード(K)に対応します。</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">原本非破壊で PDF を閲覧し、8 種ベクトル板書を <ファイル名>.pdf.mkink v2 にページ別保存。縦長論文は 16:9 横幅いっぱいに拡大して滑らかに上下スクロールでき、板書付き PDF コピー書き出しや黒板モード(K)に対応します。&lt;/p&gt;
-            
-            <div class="mt-2">
-              <a href="/jp/start/annotation/05-pdf-viewer-ink.html" class="small fw-semibold text-decoration-none">
-                📖 6.5 PDF 閲覧・板書・プレゼンガイドを見る →
-              </a>
-            </div>
-            
-          &lt;/div&gt;
-          
-        &lt;/div&gt;
-      &lt;/div&gt;
-      
-    &lt;/article&gt;
-    
-    <article id="v1-0-4" class="ms-release-card">
-      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-        <div class="d-flex flex-wrap align-items-center gap-2">
-          <span class="ms-ver-badge">v1.0.4</span>
-          
-          <span class="small text-muted fw-semibold">2026-12-22</span>
-        </div>
-        <div class="d-flex flex-wrap gap-1">
-          
-          <span class="ms-plat-badge">macOS</span>
-          
-          <span class="ms-plat-badge">iPadOS · iOS</span>
-          
-          <span class="ms-plat-badge">Windows</span>
-          
-          <span class="ms-plat-badge">Android</span>
+              <div class="mt-auto pt-3">
+                <a href="/jp/start/annotation/05-pdf-viewer-ink.html" class="ms-cl-change-link">
+                  📖 6.5 PDF 閲覧・板書・プレゼンガイドを見る →
+                </a>
+              </div>
+              
+            </article>
+          </div>
           
         </div>
       </div>
+      
+    </div>
+  </section>
+  
+  
+  <section id="v1-0-4" class="ms-cl-version-section is-plain">
+    <div class="container" style="max-width: 1040px;">
+      <header class="mb-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="ms-ver-badge">v1.0.4</span>
+            
+            <span class="small text-muted fw-semibold">2026-12-22</span>
+          </div>
+          <div class="d-flex flex-wrap gap-1">
+            
+            <span class="ms-plat-badge">macOS</span>
+            
+            <span class="ms-plat-badge">iPadOS · iOS</span>
+            
+            <span class="ms-plat-badge">Windows</span>
+            
+            <span class="ms-plat-badge">Android</span>
+            
+          </div>
+        </div>
 
-      <h2 class="h4 fw-bold text-dark mb-3">Zero-CDN オフライン LaTeX→MathML 数式エンジン・マルチタブ刷新・相対/クラウド .md リンク権限自動復旧</h2>
-      <div class="ms-release-summary mb-4">外部 CDN 不要の100%オフライン MathML Core 数式エンジンを全4プラットフォームに統一実装。閲覧モードからの '+' 即時新規タブ作成、ドラッグ＆ドロップによるタブ並び替え、外付けキーボードでのタブ切替・スクロール、相対リンクとクラウド権限の自動復旧を追加しました。</div>
+        <h2 class="h3 fw-bold text-dark mb-3">Zero-CDN オフライン LaTeX→MathML 数式エンジン・マルチタブ刷新・相対/クラウド .md リンク権限自動復旧</h2>
+        <div class="ms-release-summary">外部 CDN 不要の100%オフライン MathML Core 数式エンジンを全4プラットフォームに統一実装。閲覧モードからの '+' 即時新規タブ作成、ドラッグ＆ドロップによるタブ並び替え、外付けキーボードでのタブ切替・スクロール、相対リンクとクラウド権限の自動復旧を追加しました。</div>
+      </header>
 
       
         
@@ -1533,156 +1594,171 @@
           <span>✨</span>
           <span>新機能 (New)</span>
         </div>
-        <div>
+        <div class="row g-3">
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">Zero-CDN 100%オフライン LaTeX → ネイティブ MathML Core 数式エンジン</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">Zero-CDN 100%オフライン LaTeX → ネイティブ MathML Core 数式エンジン</h3>
                 
-                <span class="ms-plat-badge is-all">全プラットフォーム</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge is-all">全プラットフォーム</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">インターネット不要でインライン($...$)・ブロック($$...$$)数式を高速描画。分数・根号・行列・ギリシャ文字・\mathbb/\mathcal に対応し、リッチコピー・HTML/PDF 出力・16:9 スライドでもそのまま保持されます。</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">インターネット不要でインライン($...$)・ブロック($$...$$)数式を高速描画。分数・根号・行列・ギリシャ文字・\mathbb/\mathcal に対応し、リッチコピー・HTML/PDF 出力・16:9 スライドでもそのまま保持されます。</p>
-            
-            <div class="mt-2">
-              <a href="/jp/syntax/extended/05-highlight-math-yaml.html" class="small fw-semibold text-decoration-none">
-                📖 2.5 数式・MathML マニュアルを見る →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/jp/syntax/extended/05-highlight-math-yaml.html" class="ms-cl-change-link">
+                  📖 2.5 数式・MathML マニュアルを見る →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">閲覧モード '+' 即時新規タブ・iPhone/iPad 常時タブバー・ドラッグ並び替え</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">閲覧モード '+' 即時新規タブ・iPhone/iPad 常時タブバー・ドラッグ並び替え</h3>
                 
-                <span class="ms-plat-badge is-all">全プラットフォーム</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge is-all">全プラットフォーム</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">読み取り専用モードからでも '+' 一押しで編集可能な新規ドラフトタブを作成。iOS/iPadOS・Windows・Android でのドラッグ＆ドロップ並び替えと右クリックメニューにも対応しました。</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">読み取り専用モードからでも '+' 一押しで編集可能な新規ドラフトタブを作成。iOS/iPadOS・Windows・Android でのドラッグ＆ドロップ並び替えと右クリックメニューにも対応しました。</p>
-            
-            <div class="mt-2">
-              <a href="/jp/start/workspace/02-multitab-quickopen.html" class="small fw-semibold text-decoration-none">
-                📖 2.2 マルチタブ・クイックオープンを見る →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/jp/start/workspace/02-multitab-quickopen.html" class="ms-cl-change-link">
+                  📖 2.2 マルチタブ・クイックオープンを見る →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">全プラットフォーム外付けキーボード タブ切替＆ドキュメントスクロール統一</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">全プラットフォーム外付けキーボード タブ切替＆ドキュメントスクロール統一</h3>
                 
-                <span class="ms-plat-badge is-all">全プラットフォーム</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge is-all">全プラットフォーム</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">⌘+←/→ (macOS/iPad)・Ctrl+←/→ (Windows/Android) での高速タブ切替、閲覧/板書時の矢印・PageUp/Down・Space スクロール、編集中の Ctrl/⌘+↑/↓ スクロールおよびモバイル2本指スワイプに対応しました。</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">⌘+←/→ (macOS/iPad)・Ctrl+←/→ (Windows/Android) での高速タブ切替、閲覧/板書時の矢印・PageUp/Down・Space スクロール、編集中の Ctrl/⌘+↑/↓ スクロールおよびモバイル2本指スワイプに対応しました。</p>
-            
-            <div class="mt-2">
-              <a href="/jp/start/productivity/03-settings-shortcuts.html" class="small fw-semibold text-decoration-none">
-                📖 4.3 ショートカット一覧を見る →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/jp/start/productivity/03-settings-shortcuts.html" class="ms-cl-change-link">
+                  📖 4.3 ショートカット一覧を見る →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">拡張余白板書(.mkink)・スタイラス分離・黒板モード・OS標準無料音声入力</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">拡張余白板書(.mkink)・スタイラス分離・黒板モード・OS標準無料音声入力</h3>
                 
-                <span class="ms-plat-badge">macOS</span>
-                
-                <span class="ms-plat-badge">iPadOS · iOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">Android</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                  <span class="ms-plat-badge">iPadOS · iOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">Android</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">左右拡張余白への自由な書き込み、Apple Pencil / Surface Pen / S-Pen と指スクロールの分離、黒板/ホワイトボードモード、標準 ![](YouTube URL) 埋め込みを追加しました。</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">左右拡張余白への自由な書き込み、Apple Pencil / Surface Pen / S-Pen と指スクロールの分離、黒板/ホワイトボードモード、標準 ![](YouTube URL) 埋め込みを追加しました。</p>
-            
-            <div class="mt-2">
-              <a href="/jp/annotation/" class="small fw-semibold text-decoration-none">
-                📖 板書・16:9発表・MP4録画マニュアルを見る →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/jp/annotation/" class="ms-cl-change-link">
+                  📖 板書・16:9発表・MP4録画マニュアルを見る →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
         </div>
       </div>
       
-      <div class="mb-4">
+      <div class="">
         <div class="ms-group-title ms-group-improved">
           <span>⚡</span>
           <span>改善 (Improved)</span>
         </div>
-        <div>
+        <div class="row g-3">
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">相対/サブフォルダ .md リンクのタブ起動・クラウド権限自動復旧・NFC/NFD &amp; 多文字コード対応</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-12">
+            <article class="ms-cl-change-card is-improved">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">相対/サブフォルダ .md リンクのタブ起動・クラウド権限自動復旧・NFC/NFD &amp; 多文字コード対応</h3>
                 
-                <span class="ms-plat-badge is-all">全プラットフォーム</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge is-all">全プラットフォーム</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">相対パスの .md リンクをクリック/タップで新規タブ起動。iCloud(.icloud)・Android SAF・Windows OneDrive の権限/ダウンロード自動復旧と UTF-8/UTF-16/CP949/Shift-JIS 自動判定に対応しました。</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">相対パスの .md リンクをクリック/タップで新規タブ起動。iCloud(.icloud)・Android SAF・Windows OneDrive の権限/ダウンロード自動復旧と UTF-8/UTF-16/CP949/Shift-JIS 自動判定に対応しました。</p>
-            
-            <div class="mt-2">
-              <a href="/jp/start/editing/04-rich-copy-links.html" class="small fw-semibold text-decoration-none">
-                📖 3.4 リッチコピー＆リンク探索を見る →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/jp/start/editing/04-rich-copy-links.html" class="ms-cl-change-link">
+                  📖 3.4 リッチコピー＆リンク探索を見る →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
         </div>
       </div>
       
-    </article>
-    
-    <article id="v1-0-3" class="ms-release-card">
-      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-        <div class="d-flex flex-wrap align-items-center gap-2">
-          <span class="ms-ver-badge">v1.0.3</span>
-          
-          <span class="small text-muted fw-semibold">2026-12-10</span>
+    </div>
+  </section>
+  
+  
+  <section id="v1-0-3" class="ms-cl-version-section is-tinted">
+    <div class="container" style="max-width: 1040px;">
+      <header class="mb-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="ms-ver-badge">v1.0.3</span>
+            
+            <span class="small text-muted fw-semibold">2026-12-10</span>
+          </div>
+          <div class="d-flex flex-wrap gap-1">
+            
+            <span class="ms-plat-badge">macOS</span>
+            
+            <span class="ms-plat-badge">iPadOS · iOS</span>
+            
+            <span class="ms-plat-badge">Windows</span>
+            
+            <span class="ms-plat-badge">Android</span>
+            
+          </div>
         </div>
-        <div class="d-flex flex-wrap gap-1">
-          
-          <span class="ms-plat-badge">macOS</span>
-          
-          <span class="ms-plat-badge">iPadOS · iOS</span>
-          
-          <span class="ms-plat-badge">Windows</span>
-          
-          <span class="ms-plat-badge">Android</span>
-          
-        </div>
-      </div>
 
-      <h2 class="h4 fw-bold text-dark mb-3">16:9 スライド発表・スライド別 MP4 講義録画スタジオ・3段階プラン＆8言語リアルタイム切替</h2>
-      <div class="ms-release-summary mb-4">ワンクリック 16:9 発表とスライド単位の録画・撮り直し・自動結合 MP4 スタジオ、30日無料体験＋3段階プラン・買い切りプラン、8言語即時切替を全プラットフォームに展開しました。</div>
+        <h2 class="h3 fw-bold text-dark mb-3">16:9 スライド発表・スライド別 MP4 講義録画スタジオ・3段階プラン＆8言語リアルタイム切替</h2>
+        <div class="ms-release-summary">ワンクリック 16:9 発表とスライド単位の録画・撮り直し・自動結合 MP4 スタジオ、30日無料体験＋3段階プラン・買い切りプラン、8言語即時切替を全プラットフォームに展開しました。</div>
+      </header>
 
       
         
@@ -1693,86 +1769,95 @@
       
 
       
-      <div class="mb-4">
+      <div class="">
         <div class="ms-group-title ms-group-new">
           <span>✨</span>
           <span>新機能 (New)</span>
         </div>
-        <div>
+        <div class="row g-3">
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">16:9 スライド発表＆スライド別 MP4 講義録画スタジオ</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">16:9 スライド発表＆スライド別 MP4 講義録画スタジオ</h3>
                 
-                <span class="ms-plat-badge">macOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">iPadOS</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">iPadOS</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">⌥⌘P で即座に発表開始。スライドごとに音声＋ライブ板書を録画(R)し、1クリックで1本の MP4 へ自動結合(M)します。</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">⌥⌘P で即座に発表開始。スライドごとに音声＋ライブ板書を録画(R)し、1クリックで1本の MP4 へ自動結合(M)します。</p>
-            
-            <div class="mt-2">
-              <a href="/jp/annotation/" class="small fw-semibold text-decoration-none">
-                📖 板書・16:9発表・MP4録画マニュアルを見る →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/jp/annotation/" class="ms-cl-change-link">
+                  📖 板書・16:9発表・MP4録画マニュアルを見る →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">30日全機能無料体験・3段階プラン(Basic/Pro/Premium)＆買い切り・8言語切替</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">30日全機能無料体験・3段階プラン(Basic/Pro/Premium)＆買い切り・8言語切替</h3>
                 
-                <span class="ms-plat-badge is-all">全プラットフォーム</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge is-all">全プラットフォーム</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">カード登録不要の30日体験後、年額 $9.99〜 または買い切り $79.99 を選択可能。UI とガイドを8言語で即時切替できます。</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">カード登録不要の30日体験後、年額 $9.99〜 または買い切り $79.99 を選択可能。UI とガイドを8言語で即時切替できます。</p>
-            
-            <div class="mt-2">
-              <a href="/jp/pricing.html" class="small fw-semibold text-decoration-none">
-                📖 料金・プランを見る →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/jp/pricing.html" class="ms-cl-change-link">
+                  📖 料金・プランを見る →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
         </div>
       </div>
       
-    </article>
-    
-    <article id="v1-0-2" class="ms-release-card">
-      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-        <div class="d-flex flex-wrap align-items-center gap-2">
-          <span class="ms-ver-badge">v1.0.2</span>
-          
-          <span class="small text-muted fw-semibold">2026-11-28</span>
+    </div>
+  </section>
+  
+  
+  <section id="v1-0-2" class="ms-cl-version-section is-plain">
+    <div class="container" style="max-width: 1040px;">
+      <header class="mb-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="ms-ver-badge">v1.0.2</span>
+            
+            <span class="small text-muted fw-semibold">2026-11-28</span>
+          </div>
+          <div class="d-flex flex-wrap gap-1">
+            
+            <span class="ms-plat-badge">macOS</span>
+            
+            <span class="ms-plat-badge">Windows</span>
+            
+            <span class="ms-plat-badge">iPadOS · iOS</span>
+            
+            <span class="ms-plat-badge">Android</span>
+            
+          </div>
         </div>
-        <div class="d-flex flex-wrap gap-1">
-          
-          <span class="ms-plat-badge">macOS</span>
-          
-          <span class="ms-plat-badge">Windows</span>
-          
-          <span class="ms-plat-badge">iPadOS · iOS</span>
-          
-          <span class="ms-plat-badge">Android</span>
-          
-        </div>
-      </div>
 
-      <h2 class="h4 fw-bold text-dark mb-3">オフライン Mermaid 6種・内蔵 Git・BYOK AI スタジオ＆5形式エクスポート</h2>
-      <div class="ms-release-summary mb-4">完全オフラインの Mermaid 図表、CLI 不要の内蔵 Git、Gemini・OpenAI・ローカル Ollama 対応の BYOK AI と5形式エクスポートを搭載しました。</div>
+        <h2 class="h3 fw-bold text-dark mb-3">オフライン Mermaid 6種・内蔵 Git・BYOK AI スタジオ＆5形式エクスポート</h2>
+        <div class="ms-release-summary">完全オフラインの Mermaid 図表、CLI 不要の内蔵 Git、Gemini・OpenAI・ローカル Ollama 対応の BYOK AI と5形式エクスポートを搭載しました。</div>
+      </header>
 
       
         
@@ -1783,82 +1868,91 @@
       
 
       
-      <div class="mb-4">
+      <div class="">
         <div class="ms-group-title ms-group-new">
           <span>✨</span>
           <span>新機能 (New)</span>
         </div>
-        <div>
+        <div class="row g-3">
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">オフライン Mermaid 6種図表＆5形式エクスポート</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">オフライン Mermaid 6種図表＆5形式エクスポート</h3>
                 
-                <span class="ms-plat-badge is-all">全プラットフォーム</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge is-all">全プラットフォーム</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">フローチャート・シーケンス・状態・マインドマップ・円・ER図をオフライン描画。4つの標準エクスポート形式は永久無料です。</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">フローチャート・シーケンス・状態・マインドマップ・円・ER図をオフライン描画。4つの標準エクスポート形式は永久無料です。</p>
-            
-            <div class="mt-2">
-              <a href="/jp/syntax/extended/06-mermaid-youtube.html" class="small fw-semibold text-decoration-none">
-                📖 2.6 Mermaid・YouTube ガイドを見る →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/jp/syntax/extended/06-mermaid-youtube.html" class="ms-cl-change-link">
+                  📖 2.6 Mermaid・YouTube ガイドを見る →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">内蔵ビジュアル Git＆BYOK AI (Confirm Diff・画像/SVG デュアルエンジン)</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">内蔵ビジュアル Git＆BYOK AI (Confirm Diff・画像/SVG デュアルエンジン)</h3>
                 
-                <span class="ms-plat-badge is-all">全プラットフォーム</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge is-all">全プラットフォーム</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">Diff・コミット・ブランチ・Push/Pull を内蔵し、BYOK AI による安全な差分編集とクラウド画像＋ベクター SVG 生成を両立しました。</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">Diff・コミット・ブランチ・Push/Pull を内蔵し、BYOK AI による安全な差分編集とクラウド画像＋ベクター SVG 生成を両立しました。</p>
-            
-            <div class="mt-2">
-              <a href="/jp/ai/" class="small fw-semibold text-decoration-none">
-                📖 AI コラボレーションガイドを見る →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/jp/ai/" class="ms-cl-change-link">
+                  📖 AI コラボレーションガイドを見る →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
         </div>
       </div>
       
-    </article>
-    
-    <article id="v1-0-0" class="ms-release-card">
-      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-        <div class="d-flex flex-wrap align-items-center gap-2">
-          <span class="ms-ver-badge">v1.0.0 – v1.0.1</span>
-          
-          <span class="small text-muted fw-semibold">2026-11-10</span>
+    </div>
+  </section>
+  
+  
+  <section id="v1-0-0" class="ms-cl-version-section is-tinted">
+    <div class="container" style="max-width: 1040px;">
+      <header class="mb-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="ms-ver-badge">v1.0.0 – v1.0.1</span>
+            
+            <span class="small text-muted fw-semibold">2026-11-10</span>
+          </div>
+          <div class="d-flex flex-wrap gap-1">
+            
+            <span class="ms-plat-badge">macOS</span>
+            
+            <span class="ms-plat-badge">iPadOS · iOS</span>
+            
+            <span class="ms-plat-badge">Windows</span>
+            
+            <span class="ms-plat-badge">Android</span>
+            
+          </div>
         </div>
-        <div class="d-flex flex-wrap gap-1">
-          
-          <span class="ms-plat-badge">macOS</span>
-          
-          <span class="ms-plat-badge">iPadOS · iOS</span>
-          
-          <span class="ms-plat-badge">Windows</span>
-          
-          <span class="ms-plat-badge">Android</span>
-          
-        </div>
-      </div>
 
-      <h2 class="h4 fw-bold text-dark mb-3">MarkSketch 正式リリース — ローカル優先ネイティブ Markdown・Preview 直接編集・.mkink 板書</h2>
-      <div class="ms-release-summary mb-4">独自 DB に依存しない純粋ローカル .md ワークスペース、WYSIWYG プレビュー編集、Markdown2 拡張構文、スクロール連動 .mkink ベクター板書を公開しました。</div>
+        <h2 class="h3 fw-bold text-dark mb-3">MarkSketch 正式リリース — ローカル優先ネイティブ Markdown・Preview 直接編集・.mkink 板書</h2>
+        <div class="ms-release-summary">独自 DB に依存しない純粋ローカル .md ワークスペース、WYSIWYG プレビュー編集、Markdown2 拡張構文、スクロール連動 .mkink ベクター板書を公開しました。</div>
+      </header>
 
       
         
@@ -1869,41 +1963,43 @@
       
 
       
-      <div class="mb-4">
+      <div class="">
         <div class="ms-group-title ms-group-new">
           <span>🚀</span>
           <span>コア基盤 (Foundation)</span>
         </div>
-        <div>
+        <div class="row g-3">
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">Preview 直接編集・1:1 分割同期・Markdown2 拡張構文・Finder Quick Look</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-12">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">Preview 直接編集・1:1 分割同期・Markdown2 拡張構文・Finder Quick Look</h3>
                 
-                <span class="ms-plat-badge is-all">全プラットフォーム</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge is-all">全プラットフォーム</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">完成レイアウト上で直接入力でき、デフォルト編集ロックと4種のエディトリアルテーマ、macOS Finder Quick Look に対応しています。</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">完成レイアウト上で直接入力でき、デフォルト編集ロックと4種のエディトリアルテーマ、macOS Finder Quick Look に対応しています。</p>
-            
-            <div class="mt-2">
-              <a href="/jp/start/" class="small fw-semibold text-decoration-none">
-                📖 ユーザーマニュアルホームへ →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/jp/start/" class="ms-cl-change-link">
+                  📖 ユーザーマニュアルホームへ →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
         </div>
       </div>
       
-    </article>
-    
-  &lt;/div&gt;
-&lt;/section&gt;
+    </div>
+  </section>
+  
+</div>
 
 <!-- PURE WHITE FINAL CTA BAND ABOVE GRAY FOOTER -->
 <section class="ms-cl-cta-sec bg-white border-top py-5">
@@ -1923,7 +2019,6 @@
   </div>
 </section>
 
-</ファイル名></p></div></div></div></article></div></section>
 
 </div>
 
@@ -2003,23 +2098,54 @@
     background: #4ade80;
     display: inline-block;
   }
-  .mq-footer-mail {
+  .mq-footer-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .mq-footer-mail-inline {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 5px;
+    color: #475569;
     font-weight: 600;
-    color: #334155;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 999px;
-    padding: 4px 12px;
     text-decoration: none;
-    transition: border-color 0.14s ease, color 0.14s ease;
+    transition: color 0.14s ease;
   }
-  .mq-footer-mail:hover {
-    border-color: #2563eb;
+  .mq-footer-mail-inline:hover {
     color: #2563eb;
+  }
+  .mq-footer-langs {
+    border-top: 1px solid #eef2f6;
+    padding: 0.85rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.79rem;
+  }
+  .mq-footer-lang-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.79rem;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.14s ease, background 0.14s ease;
+  }
+  .mq-footer-lang-link:hover {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.06);
+  }
+  .mq-footer-lang-link.is-active {
+    color: #0f172a;
+    font-weight: 700;
+    background: #e2e8f0;
   }
   .mq-footer-bottom {
     border-top: 1px solid #e2e8f0;
@@ -2041,9 +2167,9 @@
 
 <footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 pb-4 align-items-start">
-      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
-      <div class="col-lg-4">
+    <div class="row g-4 pb-4 align-items-start justify-content-between">
+      <!-- 좌측: 브랜드 소개 + 공식 스토어 버튼 + 5대 플랫폼 목록 -->
+      <div class="col-lg-5">
         <div class="d-flex align-items-center gap-2 mb-2">
           <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
@@ -2084,113 +2210,106 @@
           </a>
         </div>
 
-        <a href="mailto:support@jiny.app" class="mq-footer-mail">
-          <i class="bi bi-envelope"></i>
-          <span>support@jiny.app</span>
-        </a>
+        <!-- 5대 플랫폼 목록 (스토어 버튼 하단) -->
+        <div class="mq-footer-platforms">
+          <span>macOS</span><span>·</span><span>Windows</span><span>·</span><span>iPad</span><span>·</span><span>iPhone</span><span>·</span><span>Android</span>
+        </div>
       </div>
 
-      <!-- 2열: 제품 -->
-      <div class="col-6 col-md-4 col-lg-2">
-        <div class="mq-footer-heading">製品</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/jp/feature.html" class="mq-footer-link">主な機能</a>
-          </li>
-          
-          <li>
-            <a href="/jp/pricing.html" class="mq-footer-link">料金プラン</a>
-          </li>
-          
-          <li>
-            <a href="/jp/download.html" class="mq-footer-link">ダウンロード</a>
-          </li>
-          
-          <li>
-            <a href="/jp/start/getting-started/01-install.html" class="mq-footer-link">インストールガイド</a>
-          </li>
-          
-          <li>
-            <a href="/jp/changelog.html" class="mq-footer-link">更新履歴 (v1.1.1)</a>
-          </li>
-          
-        </ul>
-      </div>
+      <!-- 우측: 제품 & 매뉴얼 2열 배치 -->
+      <div class="col-lg-6 ms-lg-auto">
+        <div class="row g-4 justify-content-lg-end">
+          <div class="col-6 col-sm-5 col-lg-5">
+            <div class="mq-footer-heading">製品</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/jp/feature.html" class="mq-footer-link">主な機能</a>
+              </li>
+              
+              <li>
+                <a href="/jp/pricing.html" class="mq-footer-link">料金プラン</a>
+              </li>
+              
+              <li>
+                <a href="/jp/download.html" class="mq-footer-link">ダウンロード</a>
+              </li>
+              
+              <li>
+                <a href="/jp/start/getting-started/01-install.html" class="mq-footer-link">インストールガイド</a>
+              </li>
+              
+              <li>
+                <a href="/jp/changelog.html" class="mq-footer-link">更新履歴 (v1.1.1)</a>
+              </li>
+              
+            </ul>
+          </div>
 
-      <!-- 3열: 매뉴얼 -->
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">ドキュメント</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/jp/start/"
-               
-               class="mq-footer-link">ユーザーマニュアル</a>
-          </li>
-          
-          <li>
-            <a href="/jp/syntax/"
-               
-               class="mq-footer-link">標準・拡張記法</a>
-          </li>
-          
-          <li>
-            <a href="/jp/syntax/extended/07-charts-collapse.html"
-               
-               class="mq-footer-link">8種チャート・折りたたみ</a>
-          </li>
-          
-          <li>
-            <a href="/jp/start/export/01-export-formats.html"
-               
-               class="mq-footer-link">7種文書書き出し (PPTX·DOCX)</a>
-          </li>
-          
-          <li>
-            <a href="/jp/start/workspace/01-workspace-explorer.html"
-               
-               class="mq-footer-link">ワークスペース管理</a>
-          </li>
-          
-        </ul>
-      </div>
-
-      <!-- 4열: 특화 기능 · 지원 -->
-      <div class="col-12 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">特化機能・サポート</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/jp/annotation/" class="mq-footer-link">板書・スライド・MP4</a>
-          </li>
-          
-          <li>
-            <a href="/jp/git/" class="mq-footer-link">内蔵 Git 管理</a>
-          </li>
-          
-          <li>
-            <a href="/jp/ai/" class="mq-footer-link">BYOK AI スタジオ</a>
-          </li>
-          
-          <li>
-            <a href="/jp/support.html" class="mq-footer-link">サポート・FAQ</a>
-          </li>
-          
-          <li>
-            <a href="/jp/privacy.html" class="mq-footer-link">利用規約・プライバシー</a>
-          </li>
-          
-        </ul>
+          <div class="col-6 col-sm-6 col-lg-5">
+            <div class="mq-footer-heading">ドキュメント</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/jp/start/"
+                   
+                   class="mq-footer-link">ユーザーマニュアル</a>
+              </li>
+              
+              <li>
+                <a href="/jp/syntax/"
+                   
+                   class="mq-footer-link">標準・拡張記法</a>
+              </li>
+              
+              <li>
+                <a href="/jp/syntax/extended/07-charts-collapse.html"
+                   
+                   class="mq-footer-link">8種チャート・折りたたみ</a>
+              </li>
+              
+              <li>
+                <a href="/jp/start/export/01-export-formats.html"
+                   
+                   class="mq-footer-link">7種文書書き出し (PPTX·DOCX)</a>
+              </li>
+              
+              <li>
+                <a href="/jp/start/workspace/01-workspace-explorer.html"
+                   
+                   class="mq-footer-link">ワークスペース管理</a>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <!-- 하단 언어 선택 바 (7개 국어 · 중앙 배치) -->
+    <div class="mq-footer-langs" aria-label="Language selection">
+      <a href="/" class="mq-footer-lang-link " data-lang="en">English</a>
+      <a href="/ko/" class="mq-footer-lang-link " data-lang="ko">한국어</a>
+      <a href="/jp/" class="mq-footer-lang-link is-active" data-lang="jp">日本語</a>
+      <a href="/zh/" class="mq-footer-lang-link " data-lang="zh">中文</a>
+      <a href="/de/" class="mq-footer-lang-link " data-lang="de">Deutsch</a>
+      <a href="/es/" class="mq-footer-lang-link " data-lang="es">Español</a>
+      <a href="/fr/" class="mq-footer-lang-link " data-lang="fr">Français</a>
+    </div>
+
+    <!-- 하단 바: 그레이스케일 로고 + 저작권 + 문의 메일 + 정책 링크 -->
     <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mq-footer-gray-brand text-secondary">
         <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
         <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. All Rights Reserved.</span>
-        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
+        <span class="text-muted">·</span>
+        <a href="mailto:support@jiny.app" class="mq-footer-mail-inline">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>support@jiny.app</span>
+        </a>
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
         <a href="/jp/support.html" class="mq-footer-link" style="font-size: 0.79rem;">サポート</a>

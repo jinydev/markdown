@@ -9,9 +9,14 @@ version: MarkSketch v1.1.1
 
 Starting in **`v1.1.1`** across **macOS, Windows, iOS/iPadOS, and Android**, MarkSketch renders **8 quantitative chart types 100% offline as pure vector SVG**—with zero internet or JavaScript CDN—and adds native Markdown2 **collapsible accordions (`:::collapse`)** to keep long explanations, answer keys, logs, and FAQs tidy.
 
----
-
+<section class="ms-doc-section" markdown="1">
 ## 1. Offline 8-Type Vector Charts (` ```chart ` / ` ```graph `)
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/strength_04_charts_media.jpg' | relative_url }}" alt="1. Offline 8-Type Vector Charts ( chart / graph )" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 Write concise key-value datasets inside a ` ```chart ` or ` ```graph ` fenced code block and MarkSketch's native charting engine renders crisp, publication-ready **pure vector SVG** completely offline.
 
@@ -19,9 +24,15 @@ Write concise key-value datasets inside a ` ```chart ` or ` ```graph ` fenced co
 - **Inline Edit & Apply in Preview**: Hover over any rendered chart and click **Edit** to adjust data right inside Preview, then click **Apply** to re-render immediately without leaving Preview mode.
 - **Theme & Export Fidelity**: Automatically harmonizes colors across all 4 Light/Dark themes and exports cleanly into **Standalone HTML, Document PDF, 16:9 Slide Presentation, PowerPoint (`.pptx`), and Microsoft Word (`.docx` formatted data tables)**.
 
+</div>
+
+<article class="ms-doc-article" markdown="1">
 ### Eight Supported Chart Types
 
+<div class="ms-doc-article-wide" markdown="1">
+
 #### 1. Vertical Bar Chart (`type: bar`) — Single & Multi-Series Grouped Comparison
+
 ````markdown
 ```chart
 type: bar
@@ -36,6 +47,7 @@ series:
 ````
 
 #### 2. Horizontal Bar Chart (`type: hbar`) — Model Benchmarks & Rankings
+
 ````markdown
 ```chart
 type: hbar
@@ -50,6 +62,7 @@ data:
 ````
 
 #### 3. Line Chart (`type: line`) — Time-Series Trend Comparison
+
 ````markdown
 ```chart
 type: line
@@ -64,6 +77,7 @@ series:
 ````
 
 #### 4. Area Chart (`type: area`) — Cumulative Volume & Growth Curves
+
 ````markdown
 ```chart
 type: area
@@ -78,6 +92,7 @@ series:
 ````
 
 #### 5. Pie Chart (`type: pie`) — Category Share (%) with Legend
+
 ````markdown
 ```chart
 type: pie
@@ -91,6 +106,7 @@ data:
 ````
 
 #### 6. Donut Chart (`type: donut`) — Centered Total & Legend
+
 ````markdown
 ```chart
 type: donut
@@ -104,6 +120,7 @@ data:
 ````
 
 #### 7. Radar Chart (`type: radar`) — Multi-Axis Multi-Series Evaluation
+
 ````markdown
 ```chart
 type: radar
@@ -116,6 +133,7 @@ series:
 ````
 
 #### 8. Scatter Plot (`type: scatter`) — `(x, y)` Correlation Analysis
+
 ````markdown
 ```chart
 type: scatter
@@ -128,13 +146,27 @@ series:
 ```
 ````
 
----
+</div>
+</article>
+</section>
 
+<section class="ms-doc-section" markdown="1">
 ## 2. Markdown2 Collapsible Accordions (`:::collapse` / `:::details`)
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/syntax_extended_banner.jpg' | relative_url }}" alt="2. Markdown2 Collapsible Accordions (:::collapse / :::details)" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 Fold detailed derivations, exercise answer keys, log outputs, and FAQs cleanly until readers click to expand them.
 
+</div>
+
+<article class="ms-doc-article" markdown="1">
 ### Three Supported Syntax Variants
+
+<div class="ms-doc-article-wide" markdown="1">
 
 ```markdown
 <!-- 1. Concise shorthand syntax (collapsed by default) -->
@@ -154,12 +186,31 @@ For writers familiar with HTML `<details>`, `:::details` works identically to `:
 :::
 ```
 
+</div>
+</article>
+
+<article class="ms-doc-article" markdown="1">
 ### WYSIWYG Direct Editing, Lossless Round-Trip & Export Compatibility
+
+<div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="{{ '/assets/img/git/promo_git_github_sync.jpg' | relative_url }}" alt="WYSIWYG Direct Editing, Lossless Round-Trip & Export Compatibility" loading="lazy">
+</figure>
+<div class="ms-doc-article-body" markdown="1">
+
 - **Interactive Preview Toggle & Direct Edit**: Click any accordion header in Preview to expand or collapse, and unlock editing to revise both title and body directly in WYSIWYG mode.
 - **Lossless Source Round-Trip**: Saving edits made in Preview preserves your exact `:::collapse`, `:::collapse{title="..." open}`, or `:::details` syntax and `open` attribute intact.
+
+</div>
+</div>
+
+<div class="ms-doc-article-wide" markdown="1">
+
 - **Automatic GitHub `<details><summary>` Conversion**: Exporting to **GitHub-Compatible Standard Markdown (`.md`)** automatically converts every accordion into standard `<details><summary>Title</summary> ... </details>` HTML supported natively by GitHub and Notion.
 - **PowerPoint (`.pptx`), Word (`.docx`), PDF & HTML Fidelity**: All office and web exports retain structured accordion titles and contents cleanly.
 
----
-
 [← Previous: 2.6 Offline Mermaid & Unified Media Embeds]({{ '/syntax/extended/06-mermaid-youtube.html' | relative_url }}) | [Extended Overview]({{ '/syntax/extended/' | relative_url }}) | [Next: Live Vector Annotation (`.mkink`) →]({{ '/start/annotation/01-tools-8types.html' | relative_url }})
+
+</div>
+</article>
+</section>

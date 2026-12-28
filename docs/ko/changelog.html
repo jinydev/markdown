@@ -858,21 +858,24 @@
   height: 100%;
 }
 .ms-cl-body {
-  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 18%, #f8fafc 100%);
-  padding: 3.25rem 0 4.5rem;
+  padding: 0;
 }
-.ms-release-card {
+.ms-cl-version-section {
+  padding: 3.5rem 0 3.75rem;
+  border-bottom: 1px solid #e2e8f0;
+  scroll-margin-top: 112px;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.ms-cl-version-section.is-tinted {
+  background: #f8fafc;
+}
+.ms-cl-version-section.is-plain {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 1.25rem;
-  padding: 2rem;
-  margin-bottom: 2.25rem;
-  box-shadow: 0 16px 36px -24px rgba(15, 23, 42, 0.22);
-  scroll-margin-top: 120px;
 }
-.ms-release-card.is-latest {
-  border: 1.5px solid #6366f1;
-  box-shadow: 0 22px 44px -22px rgba(67, 56, 202, 0.28);
+.ms-cl-version-section.is-latest {
+  background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 26%, #ffffff 100%);
+  border-top: 2px solid #6366f1;
 }
 .ms-ver-badge {
   display: inline-flex;
@@ -880,12 +883,12 @@
   gap: 0.45rem;
   font-size: 0.92rem;
   font-weight: 800;
-  padding: 0.35rem 0.9rem;
+  padding: 0.35rem 0.95rem;
   border-radius: 999px;
   background: #1e293b;
   color: #ffffff;
 }
-.ms-release-card.is-latest .ms-ver-badge {
+.ms-cl-version-section.is-latest .ms-ver-badge {
   background: linear-gradient(135deg, #4f46e5 0%, #28286b 100%);
 }
 .ms-latest-pill {
@@ -900,37 +903,63 @@
   letter-spacing: 0.04em;
 }
 .ms-release-summary {
-  background: #f8fafc;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-left: 4px solid #6366f1;
-  border-radius: 0 0.75rem 0.75rem 0;
-  padding: 0.95rem 1.15rem;
+  border-radius: 0 0.85rem 0.85rem 0;
+  padding: 1rem 1.25rem;
   color: #334155;
   font-size: 0.96rem;
-  line-height: 1.65;
+  line-height: 1.68;
+  box-shadow: 0 6px 18px -14px rgba(15, 23, 42, 0.12);
 }
 .ms-group-title {
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.24rem 0.72rem;
+  padding: 0.28rem 0.78rem;
   border-radius: 999px;
-  margin-bottom: 0.95rem;
+  margin-bottom: 1rem;
 }
 .ms-group-new { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
 .ms-group-improved { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
 .ms-group-fixed { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
-.ms-change-item {
-  border: 1px solid #e2e8f0;
-  border-radius: 0.9rem;
-  padding: 1rem 1.15rem;
+.ms-cl-change-card {
   background: #ffffff;
-  margin-bottom: 0.8rem;
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid #cbd5e1;
+  border-radius: 1rem;
+  padding: 1.25rem 1.35rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 24px -18px rgba(15, 23, 42, 0.16);
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
-.ms-change-item:last-child { margin-bottom: 0; }
+.ms-cl-change-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px -18px rgba(15, 23, 42, 0.22);
+}
+.ms-cl-change-card.is-new { border-top-color: #10b981; }
+.ms-cl-change-card.is-improved { border-top-color: #3b82f6; }
+.ms-cl-change-card.is-fixed { border-top-color: #f97316; }
+.ms-cl-change-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #4f46e5;
+  text-decoration: none;
+}
+.ms-cl-change-link:hover {
+  color: #3730a3;
+  text-decoration: underline;
+}
 .ms-plat-badge {
   display: inline-block;
   font-size: 0.7rem;
@@ -1044,111 +1073,113 @@
   </div>
 </nav>
 
-<!-- v1.1.1 FLAGSHIP 6-PILLAR EXECUTIVE DEEP DIVE -->
+<!-- v1.1.1 6-PILLAR RELEASE SUMMARY -->
 
 <section class="bg-white border-bottom py-5" style="word-break: keep-all;">
   <div class="container" style="max-width: 1040px;">
     <div class="text-center mb-4">
-      <span class="ms-group-title ms-group-new mb-2">v1.1.1 FLAGSHIP HIGHLIGHTS</span>
-      <h2 class="h3 fw-bold text-dark mb-2">v1.1.1 최신 통합 업데이트 — 왜 가장 큰 도약인가요?</h2>
-      <p class="small text-secondary mx-auto mb-0" style="max-width: 720px; line-height: 1.65;">오프라인 데이터 시각화부터 문서 출판(.pptx·.docx), 다중 페이지 PDF 판서, 파일 탐색기 Pro, 공용 GitHub PAT 연동까지 Mac · Windows · iOS · Android 4대 네이티브 앱에 동시 탑재된 6대 핵심 진화를 한눈에 살펴보세요.</p>
+      <span class="ms-group-title ms-group-new mb-2">
+        v1.1.1 주요 변경 요약
+      </span>
+      <h2 class="h3 fw-bold text-dark mb-2">v1.1.1 주요 업데이트 요약</h2>
+      <p class="small text-secondary mx-auto mb-0" style="max-width: 720px; line-height: 1.65;">오프라인 8종 차트, PowerPoint(.pptx)·Word(.docx) 내보내기, 다중 페이지 PDF 판서, 파일 탐색기 개선, 공용 GitHub PAT 연동 등 Mac · Windows · iOS · Android에 공통으로 추가된 6가지 주요 기능입니다.</p>
     </div>
 
     <div class="row g-3 g-md-4 mb-4">
       
       <div class="col-md-6 col-lg-4">
-        <div class="ms-cl-pillar-card">
+        <article class="ms-cl-pillar-card">
           <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-            <span class="fw-bold text-dark">오프라인 8종 벡터 차트</span>
+            <h3 class="h6 fw-bold text-dark mb-0">오프라인 8종 벡터 차트</h3>
             <span class="ms-plat-badge is-all">Zero-CDN</span>
           </div>
           <p class="small text-secondary mb-0 lh-base">Bar·HBar·Line·Area·Pie·Donut·Radar·Scatter 8종을 순수 벡터 SVG로 오프라인 렌더링하고, 전용 Chart 툴바 삽입 및 Preview 인라인 편집·적용·삭제까지 완결합니다.</p>
-        </div>
+        </article>
       </div>
       
       <div class="col-md-6 col-lg-4">
-        <div class="ms-cl-pillar-card">
+        <article class="ms-cl-pillar-card">
           <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-            <span class="fw-bold text-dark">접기(:::collapse) &amp; 8색 인용</span>
+            <h3 class="h6 fw-bold text-dark mb-0">접기(:::collapse) &amp; 8색 인용</h3>
             <span class="ms-plat-badge is-all">Markdown2</span>
           </div>
           <p class="small text-secondary mb-0 lh-base">긴 해설·FAQ를 접고 펼치는 :::collapse와 빈 줄 없이 혼합 가능한 8종 다중 색상 &gt; 주석문을 지원하며, 중복되던 콜아웃 문법을 깔끔하게 통합했습니다.</p>
-        </div>
+        </article>
       </div>
       
       <div class="col-md-6 col-lg-4">
-        <div class="ms-cl-pillar-card">
+        <article class="ms-cl-pillar-card">
           <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-            <span class="fw-bold text-dark">통합 ![]() 미디어 스트리밍</span>
+            <h3 class="h6 fw-bold text-dark mb-0">통합 ![]() 미디어 스트리밍</h3>
             <span class="ms-plat-badge is-all">MP4 · MP3</span>
           </div>
           <p class="small text-secondary mb-0 lh-base">이미지와 똑같은 ![]() 문법 하나로 YouTube, MP4/WebM 동영상, MP3/WAV 오디오를 인라인 HTML5 플레이어와 로컬 Byte-Range 구간 탐색으로 즉시 재생합니다.</p>
-        </div>
+        </article>
       </div>
       
       <div class="col-md-6 col-lg-4">
-        <div class="ms-cl-pillar-card">
+        <article class="ms-cl-pillar-card">
           <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-            <span class="fw-bold text-dark">순수 오프라인 .pptx · .docx</span>
+            <h3 class="h6 fw-bold text-dark mb-0">순수 오프라인 .pptx · .docx</h3>
             <span class="ms-plat-badge is-all">OpenXML</span>
           </div>
           <p class="small text-secondary mb-0 lh-base">pandoc·LibreOffice 없이 내장 OpenXML 엔진으로 16:9 PowerPoint(.pptx)와 네이티브 개요 스타일이 적용된 Microsoft Word(.docx)를 수 초 만에 생성합니다.</p>
-        </div>
+        </article>
       </div>
       
       <div class="col-md-6 col-lg-4">
-        <div class="ms-cl-pillar-card">
+        <article class="ms-cl-pillar-card">
           <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-            <span class="fw-bold text-dark">다중 페이지 PDF 판서</span>
+            <h3 class="h6 fw-bold text-dark mb-0">다중 페이지 PDF 판서</h3>
             <span class="ms-plat-badge is-all">v1.1.0+</span>
           </div>
           <p class="small text-secondary mb-0 lh-base">원본 PDF를 손상시키지 않는 .pdf.mkink 사이드카 판서와 가로폭 기준 세로 스크롤 PDF 프레젠테이션으로 논문·교재 강의까지 완벽 지원합니다.</p>
-        </div>
+        </article>
       </div>
       
       <div class="col-md-6 col-lg-4">
-        <div class="ms-cl-pillar-card">
+        <article class="ms-cl-pillar-card">
           <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-            <span class="fw-bold text-dark">탐색기 Pro · 공용 PAT · 알림</span>
+            <h3 class="h6 fw-bold text-dark mb-0">탐색기 Pro · 공용 PAT · 알림</h3>
             <span class="ms-plat-badge is-all">UX Polish</span>
           </div>
           <p class="small text-secondary mb-0 lh-base">작업 영역 간 드래그 이동, 덮어쓰기 방지 자동 번호 저장, Excel/CSV 표 자동 삽입, 외부 브라우저 GitHub 열기, 빨간 점멸 업데이트 알림 배지를 통합했습니다.</p>
-        </div>
+        </article>
       </div>
       
     </div>
 
     <!-- 5-PLATFORM NATIVE ARCHITECTURE PARITY STRIP -->
     <div class="p-4 rounded-4 border" style="background: #f8fafc;">
-      <div class="fw-bold text-dark mb-3">5대 플랫폼 순수 네이티브 동시 진화 (v1.1.1 100% 파일 호환)</div>
+      <div class="fw-bold text-dark mb-3">5대 플랫폼 네이티브 지원 현황 (v1.1.1 파일 호환)</div>
       <div class="row g-3">
         
         <div class="col-sm-6 col-lg-3">
-          <div class="ms-cl-os-card">
-            <div class="fw-bold text-dark small mb-1">macOS (SwiftUI · AppKit)</div>
-            <div class="small text-secondary">Apple Silicon/Intel 공증 .dmg · Finder Quick Look · 16:9 발표 &amp; MP4 녹화</div>
-          </div>
+          <article class="ms-cl-os-card">
+            <h3 class="fw-bold text-dark small mb-1">macOS (SwiftUI · AppKit)</h3>
+            <p class="small text-secondary mb-0">Apple Silicon/Intel 공증 .dmg · Finder Quick Look · 16:9 발표 &amp; MP4 녹화</p>
+          </article>
         </div>
         
         <div class="col-sm-6 col-lg-3">
-          <div class="ms-cl-os-card">
-            <div class="fw-bold text-dark small mb-1">Windows 10/11 (WinUI 3)</div>
-            <div class="small text-secondary">MS Store 정식 출시 &amp; x64/ARM64 .exe · Surface Pen · DPAPI PAT 금고</div>
-          </div>
+          <article class="ms-cl-os-card">
+            <h3 class="fw-bold text-dark small mb-1">Windows 10/11 (WinUI 3)</h3>
+            <p class="small text-secondary mb-0">MS Store 정식 출시 &amp; x64/ARM64 .exe · Surface Pen · DPAPI PAT 금고</p>
+          </article>
         </div>
         
         <div class="col-sm-6 col-lg-3">
-          <div class="ms-cl-os-card">
-            <div class="fw-bold text-dark small mb-1">iPadOS · iOS (SwiftUI)</div>
-            <div class="small text-secondary">120Hz ProMotion 부드러운 스크롤 · Apple Pencil · iPhone Duo 멀티태스킹</div>
-          </div>
+          <article class="ms-cl-os-card">
+            <h3 class="fw-bold text-dark small mb-1">iPadOS · iOS (SwiftUI)</h3>
+            <p class="small text-secondary mb-0">120Hz ProMotion 부드러운 스크롤 · Apple Pencil · iPhone Duo 멀티태스킹</p>
+          </article>
         </div>
         
         <div class="col-sm-6 col-lg-3">
-          <div class="ms-cl-os-card">
-            <div class="fw-bold text-dark small mb-1">Android (Pure Java · M3)</div>
-            <div class="small text-secondary">스마트폰·폴더블·14" DeX 3폼팩터 · S-Pen · 로컬 Ollama &amp; 내장 Git</div>
-          </div>
+          <article class="ms-cl-os-card">
+            <h3 class="fw-bold text-dark small mb-1">Android (Pure Java · M3)</h3>
+            <p class="small text-secondary mb-0">스마트폰·폴더블·14" DeX 3폼팩터 · S-Pen · 로컬 Ollama &amp; 내장 Git</p>
+          </article>
         </div>
         
       </div>
@@ -1156,33 +1187,37 @@
   </div>
 </section>
 
-<section class="ms-cl-body">
-  <div class="container" style="max-width: 980px;">
-    
-    <article id="v1-1-1" class="ms-release-card is-latest">
-      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-        <div class="d-flex flex-wrap align-items-center gap-2">
-          <span class="ms-ver-badge">v1.1.1</span>
-          
-          <span class="ms-latest-pill">최신 버전</span>
-          
-          <span class="small text-muted fw-semibold">2026-12-27</span>
+<!-- VERSION-BY-VERSION SECTIONS WITH ARTICLE CARD BOXES -->
+<div class="ms-cl-body">
+  
+  
+  <section id="v1-1-1" class="ms-cl-version-section is-latest">
+    <div class="container" style="max-width: 1040px;">
+      <header class="mb-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="ms-ver-badge">v1.1.1</span>
+            
+            <span class="ms-latest-pill">최신 버전</span>
+            
+            <span class="small text-muted fw-semibold">2026-12-27</span>
+          </div>
+          <div class="d-flex flex-wrap gap-1">
+            
+            <span class="ms-plat-badge">macOS</span>
+            
+            <span class="ms-plat-badge">Windows</span>
+            
+            <span class="ms-plat-badge">iPadOS · iOS</span>
+            
+            <span class="ms-plat-badge">Android</span>
+            
+          </div>
         </div>
-        <div class="d-flex flex-wrap gap-1">
-          
-          <span class="ms-plat-badge">macOS</span>
-          
-          <span class="ms-plat-badge">Windows</span>
-          
-          <span class="ms-plat-badge">iPadOS · iOS</span>
-          
-          <span class="ms-plat-badge">Android</span>
-          
-        </div>
-      </div>
 
-      <h2 class="h4 fw-bold text-dark mb-3">오프라인 8종 벡터 차트 · 접기 아코디언(:::collapse) · 통합 ![]() 미디어(YouTube·MP4·MP3) · PowerPoint(.pptx) &amp; Word(.docx) 오프라인 내보내기 · 다중 색상 &gt; 주석문 · Excel/CSV 표 삽입</h2>
-      <div class="ms-release-summary mb-4">전 4대 플랫폼(macOS · Windows · iOS · Android)에서 100% 오프라인 순수 벡터 SVG 8종 차트(```chart/```graph), Markdown2 접기 아코디언(:::collapse/:::details), 표준 ![]() 하나로 통일된 YouTube·동영상(MP4)·오디오(MP3) 인라인 재생 및 로컬 Byte-Range 스트리밍, 외부 변환기 없는 순수 OpenXML PowerPoint 16:9 슬라이드(.pptx) 및 Microsoft Word(.docx) 내보내기를 지원합니다. 아울러 다중 색상 &gt; 주석문 8종 연속 혼합, 오프라인 Excel(.xlsx)/CSV/TSV 표 자동 삽입, 파일 탐색기 Pro, 새 문서 덮어쓰기 방지 자동 번호 저장, 외부 브라우저 GitHub 바로 열기, 웹사이트 연동 자동 업데이트(빨간 점멸 배지) 및 공식 문의 이메일(support@jiny.app)을 통합 반영했습니다.</div>
+        <h2 class="h3 fw-bold text-dark mb-3">오프라인 8종 벡터 차트 · 접기 아코디언(:::collapse) · 통합 ![]() 미디어(YouTube·MP4·MP3) · PowerPoint(.pptx) &amp; Word(.docx) 오프라인 내보내기 · 다중 색상 &gt; 주석문 · Excel/CSV 표 삽입</h2>
+        <div class="ms-release-summary">전 4대 플랫폼(macOS · Windows · iOS · Android)에서 100% 오프라인 순수 벡터 SVG 8종 차트(```chart/```graph), Markdown2 접기 아코디언(:::collapse/:::details), 표준 ![]() 하나로 통일된 YouTube·동영상(MP4)·오디오(MP3) 인라인 재생 및 로컬 Byte-Range 스트리밍, 외부 변환기 없는 순수 OpenXML PowerPoint 16:9 슬라이드(.pptx) 및 Microsoft Word(.docx) 내보내기를 지원합니다. 아울러 다중 색상 &gt; 주석문 8종 연속 혼합, 오프라인 Excel(.xlsx)/CSV/TSV 표 자동 삽입, 파일 탐색기 Pro, 새 문서 덮어쓰기 방지 자동 번호 저장, 외부 브라우저 GitHub 바로 열기, 웹사이트 연동 자동 업데이트(빨간 점멸 배지) 및 공식 문의 이메일(support@jiny.app)을 통합 반영했습니다.</div>
+      </header>
 
       
       <div class="row g-3 mb-4">
@@ -1219,342 +1254,369 @@
           <span>✨</span>
           <span>신규 기능 (New)</span>
         </div>
-        <div>
+        <div class="row g-3">
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">100% 오프라인 8종 순수 벡터 SVG 차트 (```chart / ```graph) &amp; 전용 Chart 툴바</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">100% 오프라인 8종 순수 벡터 SVG 차트 (```chart / ```graph) &amp; 전용 Chart 툴바</h3>
                 
-                <span class="ms-plat-badge">macOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">iPadOS · iOS</span>
-                
-                <span class="ms-plat-badge">Android</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">iPadOS · iOS</span>
+                  
+                  <span class="ms-plat-badge">Android</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">막대(bar)·가로 막대(hbar)·선(line)·영역(area)·파이(pie)·도넛(donut)·레이더(radar)·산점도(scatter) 8종 차트를 외부 CDN 없이 순수 벡터 SVG로 즉시 렌더링합니다. 전용 Chart 툴바 메뉴에서 1클릭 삽입하고 Preview에서 인라인 Edit/Apply로 데이터를 즉시 수정할 수 있습니다.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">막대(bar)·가로 막대(hbar)·선(line)·영역(area)·파이(pie)·도넛(donut)·레이더(radar)·산점도(scatter) 8종 차트를 외부 CDN 없이 순수 벡터 SVG로 즉시 렌더링합니다. 전용 Chart 툴바 메뉴에서 1클릭 삽입하고 Preview에서 인라인 Edit/Apply로 데이터를 즉시 수정할 수 있습니다.</p>
-            
-            <div class="mt-2">
-              <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html" class="small fw-semibold text-decoration-none">
-                📖 2.7 오프라인 8종 벡터 차트 가이드 보기 →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html" class="ms-cl-change-link">
+                  📖 2.7 오프라인 8종 벡터 차트 가이드 보기 →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">Markdown2 접기 아코디언 (:::collapse / :::details) · WYSIWYG 토글 &amp; GitHub 자동 변환</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">Markdown2 접기 아코디언 (:::collapse / :::details) · WYSIWYG 토글 &amp; GitHub 자동 변환</h3>
                 
-                <span class="ms-plat-badge">macOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">iPadOS · iOS</span>
-                
-                <span class="ms-plat-badge">Android</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">iPadOS · iOS</span>
+                  
+                  <span class="ms-plat-badge">Android</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">:::collapse 제목, :::collapse{title="제목" open}, :::details 문법으로 긴 해설·정답·FAQ를 깔끔하게 접고 펼칩니다. Preview 클릭 토글 및 WYSIWYG 직접 편집 시 원문을 무손실 왕복(Round-Trip) 보존하며, GitHub 호환 내보내기 시 표준 &lt;details&gt;&lt;summary&gt;로 자동 변환됩니다.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">:::collapse 제목, :::collapse{title="제목" open}, :::details 문법으로 긴 해설·정답·FAQ를 깔끔하게 접고 펼칩니다. Preview 클릭 토글 및 WYSIWYG 직접 편집 시 원문을 무손실 왕복(Round-Trip) 보존하며, GitHub 호환 내보내기 시 표준 &lt;details&gt;&lt;summary&gt;로 자동 변환됩니다.</p>
-            
-            <div class="mt-2">
-              <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html" class="small fw-semibold text-decoration-none">
-                📖 2.7 접기 아코디언 (:::collapse) 가이드 보기 →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html" class="ms-cl-change-link">
+                  📖 2.7 접기 아코디언 (:::collapse) 가이드 보기 →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">통합 ![]() 미디어 임베드 (YouTube · 동영상 MP4 · 오디오 MP3) &amp; 로컬 Byte-Range 스트리밍</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">통합 ![]() 미디어 임베드 (YouTube · 동영상 MP4 · 오디오 MP3) &amp; 로컬 Byte-Range 스트리밍</h3>
                 
-                <span class="ms-plat-badge">macOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">iPadOS · iOS</span>
-                
-                <span class="ms-plat-badge">Android</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">iPadOS · iOS</span>
+                  
+                  <span class="ms-plat-badge">Android</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">이미지와 동일한 표준 ![]() 문법 하나로 YouTube 링크, 외부/로컬 동영상(.mp4, .webm, .mov, .m4v, .ogv), 외부/로컬 오디오(.mp3, .wav, .m4a, .ogg, .aac, .flac, .opus)를 네이티브 HTML5 플레이어로 인라인 재생합니다. 로컬 Byte-Range 스트리밍 지원으로 대용량 영상·음성도 끊김 없이 구간 탐색할 수 있습니다.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">이미지와 동일한 표준 ![]() 문법 하나로 YouTube 링크, 외부/로컬 동영상(.mp4, .webm, .mov, .m4v, .ogv), 외부/로컬 오디오(.mp3, .wav, .m4a, .ogg, .aac, .flac, .opus)를 네이티브 HTML5 플레이어로 인라인 재생합니다. 로컬 Byte-Range 스트리밍 지원으로 대용량 영상·음성도 끊김 없이 구간 탐색할 수 있습니다.</p>
-            
-            <div class="mt-2">
-              <a href="/ko/syntax/extended/06-Mermaid-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8-%EB%B0%8F-YouTube-%EC%9E%84%EB%B2%A0%EB%93%9C.html" class="small fw-semibold text-decoration-none">
-                📖 2.6 통합 ![]() 미디어 임베드 가이드 보기 →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/ko/syntax/extended/06-Mermaid-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8-%EB%B0%8F-YouTube-%EC%9E%84%EB%B2%A0%EB%93%9C.html" class="ms-cl-change-link">
+                  📖 2.6 통합 ![]() 미디어 임베드 가이드 보기 →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">PowerPoint 16:9 슬라이드 순수 오프라인 내보내기 (.pptx · 발표 HUD PPTX 버튼)</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">PowerPoint 16:9 슬라이드 순수 오프라인 내보내기 (.pptx · 발표 HUD PPTX 버튼)</h3>
                 
-                <span class="ms-plat-badge">macOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">iPadOS · iOS</span>
-                
-                <span class="ms-plat-badge">Android</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">iPadOS · iOS</span>
+                  
+                  <span class="ms-plat-badge">Android</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">외부 변환기(pandoc·LibreOffice) 없이 100% 오프라인 OpenXML 엔진으로 PowerPoint 16:9 슬라이드(.pptx)를 생성합니다. 파일 → 내보내기, 커맨드 팔레트, 16:9 발표 모드 HUD의 PPTX 버튼에서 즉시 실행하며 표·다중 색상 주석문·차트·접기 블록·로컬 이미지·발표자 노트를 완벽 보존합니다.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">외부 변환기(pandoc·LibreOffice) 없이 100% 오프라인 OpenXML 엔진으로 PowerPoint 16:9 슬라이드(.pptx)를 생성합니다. 파일 → 내보내기, 커맨드 팔레트, 16:9 발표 모드 HUD의 PPTX 버튼에서 즉시 실행하며 표·다중 색상 주석문·차트·접기 블록·로컬 이미지·발표자 노트를 완벽 보존합니다.</p>
-            
-            <div class="mt-2">
-              <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html" class="small fw-semibold text-decoration-none">
-                📖 5.1 PowerPoint(.pptx) 내보내기 가이드 보기 →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html" class="ms-cl-change-link">
+                  📖 5.1 PowerPoint(.pptx) 내보내기 가이드 보기 →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">Microsoft Word 순수 오프라인 내보내기 (.docx · 네이티브 Word 제목 개요 스타일)</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">Microsoft Word 순수 오프라인 내보내기 (.docx · 네이티브 Word 제목 개요 스타일)</h3>
                 
-                <span class="ms-plat-badge">macOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">iPadOS · iOS</span>
-                
-                <span class="ms-plat-badge">Android</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">iPadOS · iOS</span>
+                  
+                  <span class="ms-plat-badge">Android</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">파일 → 내보내기 및 커맨드 팔레트에서 100% 오프라인 OpenXML .docx 문서를 생성합니다. 네이티브 Word 제목 스타일(Heading1–Heading6)을 자동 매핑해 탐색 창·자동 목차가 바로 동작하며, 표·클릭 가능한 하이퍼링크·다중 색상 주석문·차트 데이터 표·다단 레이아웃·임베디드 이미지를 그대로 유지합니다.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">파일 → 내보내기 및 커맨드 팔레트에서 100% 오프라인 OpenXML .docx 문서를 생성합니다. 네이티브 Word 제목 스타일(Heading1–Heading6)을 자동 매핑해 탐색 창·자동 목차가 바로 동작하며, 표·클릭 가능한 하이퍼링크·다중 색상 주석문·차트 데이터 표·다단 레이아웃·임베디드 이미지를 그대로 유지합니다.</p>
-            
-            <div class="mt-2">
-              <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html" class="small fw-semibold text-decoration-none">
-                📖 5.1 Microsoft Word(.docx) 내보내기 가이드 보기 →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html" class="ms-cl-change-link">
+                  📖 5.1 Microsoft Word(.docx) 내보내기 가이드 보기 →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">다중 색상 &gt; 주석문(인용구) 8종 연속 혼합 지원 &amp; 툴바 컬러 메뉴</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">다중 색상 &gt; 주석문(인용구) 8종 연속 혼합 지원 &amp; 툴바 컬러 메뉴</h3>
                 
-                <span class="ms-plat-badge">macOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">iPadOS · iOS</span>
-                
-                <span class="ms-plat-badge">Android</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">iPadOS · iOS</span>
+                  
+                  <span class="ms-plat-badge">Android</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">&gt; [!primary], &gt; [!secondary], &gt; [!info], &gt; [!success], &gt; [!warning], &gt; [!danger], &gt; [!tip], &gt; [!note](및 warn·caution·error·important 별칭)를 빈 줄 없이 연속으로 섞어 작성해도 각각 색상 배지와 테두리 박스로 분리 렌더링됩니다. 서식 툴바 인용구 드롭다운 컬러 메뉴, 코드 모드 색상 하이라이팅, Preview WYSIWYG 직접 편집, 16:9 슬라이드 및 HTML 내보내기까지 100% 일관 적용됩니다.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">&gt; [!primary], &gt; [!secondary], &gt; [!info], &gt; [!success], &gt; [!warning], &gt; [!danger], &gt; [!tip], &gt; [!note](및 warn·caution·error·important 별칭)를 빈 줄 없이 연속으로 섞어 작성해도 각각 색상 배지와 테두리 박스로 분리 렌더링됩니다. 서식 툴바 인용구 드롭다운 컬러 메뉴, 코드 모드 색상 하이라이팅, Preview WYSIWYG 직접 편집, 16:9 슬라이드 및 HTML 내보내기까지 100% 일관 적용됩니다.</p>
-            
-            <div class="mt-2">
-              <a href="/ko/syntax/standard/02-%EB%AA%A9%EB%A1%9D-%EC%B2%B4%ED%81%AC%EB%B0%95%EC%8A%A4-%EC%9D%B8%EC%9A%A9%EA%B5%AC.html" class="small fw-semibold text-decoration-none">
-                📖 1.2 다중 색상 &gt; 주석문 가이드 보기 →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/ko/syntax/standard/02-%EB%AA%A9%EB%A1%9D-%EC%B2%B4%ED%81%AC%EB%B0%95%EC%8A%A4-%EC%9D%B8%EC%9A%A9%EA%B5%AC.html" class="ms-cl-change-link">
+                  📖 1.2 다중 색상 &gt; 주석문 가이드 보기 →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">오프라인 Excel(.xlsx) · CSV · TSV → 마크다운 표 자동 변환 삽입</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">오프라인 Excel(.xlsx) · CSV · TSV → 마크다운 표 자동 변환 삽입</h3>
                 
-                <span class="ms-plat-badge">macOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">iPadOS · iOS</span>
-                
-                <span class="ms-plat-badge">Android</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">iPadOS · iOS</span>
+                  
+                  <span class="ms-plat-badge">Android</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">외부 라이브러리나 인터넷 없이 순수 네이티브로 .xlsx(멀티시트 선택 지원)·CSV·TSV(UTF-8/CP949 자동 인식) 파일을 파싱해 마크다운 표로 변환 삽입합니다. 첫 행 헤더 옵션, 숫자 열 자동 우측 정렬(---:), 파이프(|)/줄바꿈(<br />) 자동 이스케이프, 실시간 미리보기를 서식 툴바 표 메뉴와 파일 탐색기에서 바로 사용할 수 있습니다.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">외부 라이브러리나 인터넷 없이 순수 네이티브로 .xlsx(멀티시트 선택 지원)·CSV·TSV(UTF-8/CP949 자동 인식) 파일을 파싱해 마크다운 표로 변환 삽입합니다. 첫 행 헤더 옵션, 숫자 열 자동 우측 정렬(---:), 파이프(|)/줄바꿈(<br />) 자동 이스케이프, 실시간 미리보기를 서식 툴바 표 메뉴와 파일 탐색기에서 바로 사용할 수 있습니다.</p>
-            
-            <div class="mt-2">
-              <a href="/ko/syntax/standard/03-%EB%A7%81%ED%81%AC-%EC%9D%B4%EB%AF%B8%EC%A7%80-%ED%91%9C.html" class="small fw-semibold text-decoration-none">
-                📖 1.3 Excel / CSV 표 자동 삽입 매뉴얼 보기 →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/ko/syntax/standard/03-%EB%A7%81%ED%81%AC-%EC%9D%B4%EB%AF%B8%EC%A7%80-%ED%91%9C.html" class="ms-cl-change-link">
+                  📖 1.3 Excel / CSV 표 자동 삽입 매뉴얼 보기 →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">작업 영역 · 파일 탐색기 Pro (서브폴더 생성 · 작업 영역 간 드래그 이동 · 정렬 · 필터)</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">작업 영역 · 파일 탐색기 Pro (서브폴더 생성 · 작업 영역 간 드래그 이동 · 정렬 · 필터)</h3>
                 
-                <span class="ms-plat-badge">macOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">iPadOS · iOS</span>
-                
-                <span class="ms-plat-badge">Android</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">iPadOS · iOS</span>
+                  
+                  <span class="ms-plat-badge">Android</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">선택한 작업 영역/서브폴더 안에서 새 파일·서브폴더를 바로 생성하고, 같은 작업 영역 내는 물론 다른 작업 영역으로도 파일과 폴더를 드래그 또는 이동 메뉴로 안전하게 옮길 수 있습니다(순환 이동 차단, .mkink/.pdf.mkink 사이드카 동반 이동). 복제, 4종 정렬, 파일명 빠른 필터, 숨김 파일 토글, 경로 복사를 함께 제공합니다.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">선택한 작업 영역/서브폴더 안에서 새 파일·서브폴더를 바로 생성하고, 같은 작업 영역 내는 물론 다른 작업 영역으로도 파일과 폴더를 드래그 또는 이동 메뉴로 안전하게 옮길 수 있습니다(순환 이동 차단, .mkink/.pdf.mkink 사이드카 동반 이동). 복제, 4종 정렬, 파일명 빠른 필터, 숨김 파일 토글, 경로 복사를 함께 제공합니다.</p>
-            
-            <div class="mt-2">
-              <a href="/ko/start/02-%EC%9E%91%EC%97%85%EC%98%81%EC%97%AD-%EB%B0%8F-%ED%8C%8C%EC%9D%BC%ED%83%90%EC%83%89%EA%B8%B0.html" class="small fw-semibold text-decoration-none">
-                📖 1.2 작업 영역 &amp; 파일 탐색기 Pro 보기 →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/ko/start/02-%EC%9E%91%EC%97%85%EC%98%81%EC%97%AD-%EB%B0%8F-%ED%8C%8C%EC%9D%BC%ED%83%90%EC%83%89%EA%B8%B0.html" class="ms-cl-change-link">
+                  📖 1.2 작업 영역 &amp; 파일 탐색기 Pro 보기 →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">외부 브라우저 GitHub 저장소 바로 열기 · 클릭 가능한 원격 URL · 공용 GitHub·Git 설정 탭</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">외부 브라우저 GitHub 저장소 바로 열기 · 클릭 가능한 원격 URL · 공용 GitHub·Git 설정 탭</h3>
                 
-                <span class="ms-plat-badge">macOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">iPadOS · iOS</span>
-                
-                <span class="ms-plat-badge">Android</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">iPadOS · iOS</span>
+                  
+                  <span class="ms-plat-badge">Android</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">Git 연결된 작업 영역 루트 우클릭 또는 Git 사이드바 원격 주소 클릭 한 번으로 인앱 웹 탭(뒤로/앞으로/새로고침/URL 복사/브라우저 열기)에서 GitHub 저장소를 바로 열 수 있습니다. Git 인증 아이콘을 리모트 연결 아이콘으로 직관화하고, 모든 작업 영역이 공유하는 암호화 PAT·작성자 전용 'GitHub · Git' 환경설정 탭을 신설했습니다.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">Git 연결된 작업 영역 루트 우클릭 또는 Git 사이드바 원격 주소 클릭 한 번으로 인앱 웹 탭(뒤로/앞으로/새로고침/URL 복사/브라우저 열기)에서 GitHub 저장소를 바로 열 수 있습니다. Git 인증 아이콘을 리모트 연결 아이콘으로 직관화하고, 모든 작업 영역이 공유하는 암호화 PAT·작성자 전용 'GitHub · Git' 환경설정 탭을 신설했습니다.</p>
-            
-            <div class="mt-2">
-              <a href="/ko/start/git/03-%EC%9B%90%EA%B2%A9%EC%97%B0%EB%8F%99-%EB%B0%8F-PAT%EB%B3%B4%EC%95%88%EC%9D%B8%EC%A6%9D.html" class="small fw-semibold text-decoration-none">
-                📖 7.3 GitHub 원격 연동 &amp; 공용 설정 탭 보기 →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/ko/start/git/03-%EC%9B%90%EA%B2%A9%EC%97%B0%EB%8F%99-%EB%B0%8F-PAT%EB%B3%B4%EC%95%88%EC%9D%B8%EC%A6%9D.html" class="ms-cl-change-link">
+                  📖 7.3 GitHub 원격 연동 &amp; 공용 설정 탭 보기 →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
         </div>
       </div>
       
-      <div class="mb-4">
+      <div class="">
         <div class="ms-group-title ms-group-improved">
           <span>⚡</span>
           <span>기능 개선 및 최적화 (Improved)</span>
         </div>
-        <div>
+        <div class="row g-3">
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">새 문서 저장 시 중복 파일명 자동 번호 부여 (덮어쓰기 방지) &amp; .md 자동 보호 이름 변경</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-improved">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">새 문서 저장 시 중복 파일명 자동 번호 부여 (덮어쓰기 방지) &amp; .md 자동 보호 이름 변경</h3>
                 
-                <span class="ms-plat-badge">macOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">iPadOS · iOS</span>
-                
-                <span class="ms-plat-badge">Android</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">iPadOS · iOS</span>
+                  
+                  <span class="ms-plat-badge">Android</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">새 문서를 생성하거나 처음 저장(⌘S/제목바 이름 입력/탐색기 새 파일)할 때 동일 이름의 파일이 이미 존재하면 기존 파일을 절대 덮어쓰지 않고 '이름 2.md', '이름 3.md'로 자동 번호를 붙여 저장합니다. 마크다운 파일 이름 변경 시에는 .md 확장자를 숨기고 자동 유지해 확장자 실수를 원천 방지합니다.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">새 문서를 생성하거나 처음 저장(⌘S/제목바 이름 입력/탐색기 새 파일)할 때 동일 이름의 파일이 이미 존재하면 기존 파일을 절대 덮어쓰지 않고 '이름 2.md', '이름 3.md'로 자동 번호를 붙여 저장합니다. 마크다운 파일 이름 변경 시에는 .md 확장자를 숨기고 자동 유지해 확장자 실수를 원천 방지합니다.</p>
-            
-            <div class="mt-2">
-              <a href="/ko/start/editing/02-%EC%A0%80%EC%9E%A5-%EC%9E%90%EB%8F%99%EC%A0%80%EC%9E%A5-%EB%8B%A4%EC%8B%9C%EC%9D%BD%EA%B8%B0.html" class="small fw-semibold text-decoration-none">
-                📖 3.2 저장 · 덮어쓰기 방지 · 이름 변경 보기 →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/ko/start/editing/02-%EC%A0%80%EC%9E%A5-%EC%9E%90%EB%8F%99%EC%A0%80%EC%9E%A5-%EB%8B%A4%EC%8B%9C%EC%9D%BD%EA%B8%B0.html" class="ms-cl-change-link">
+                  📖 3.2 저장 · 덮어쓰기 방지 · 이름 변경 보기 →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">웹사이트 연동 자동 업데이트 알림(빨간 점멸 배지) · 서식 툴바 호버 팁 · 문의 이메일(support@jiny.app)</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-improved">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">웹사이트 연동 자동 업데이트 알림(빨간 점멸 배지) · 서식 툴바 호버 팁 · 문의 이메일(support@jiny.app)</h3>
                 
-                <span class="ms-plat-badge">macOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">iPadOS · iOS</span>
-                
-                <span class="ms-plat-badge">Android</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">iPadOS · iOS</span>
+                  
+                  <span class="ms-plat-badge">Android</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">공식 사이트(mark.jiny.app/version.json)와 연동해 최신 버전이 출시되면 상태바 버전 배지가 빨간색 배경·흰색 글씨로 점멸하며 상단 업데이트 배너와 수동 확인을 제공합니다. 서식 툴바 모든 버튼에 즉시 호버/롱프레스 툴팁을 추가하고, 앱 정보 및 웹사이트 전반에 공식 문의 이메일 support@jiny.app을 통합 표시했습니다.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">공식 사이트(mark.jiny.app/version.json)와 연동해 최신 버전이 출시되면 상태바 버전 배지가 빨간색 배경·흰색 글씨로 점멸하며 상단 업데이트 배너와 수동 확인을 제공합니다. 서식 툴바 모든 버튼에 즉시 호버/롱프레스 툴팁을 추가하고, 앱 정보 및 웹사이트 전반에 공식 문의 이메일 support@jiny.app을 통합 표시했습니다.</p>
-            
-            <div class="mt-2">
-              <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html" class="small fw-semibold text-decoration-none">
-                📖 1.3 환경 설정 및 업데이트 안내 보기 →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html" class="ms-cl-change-link">
+                  📖 1.3 환경 설정 및 업데이트 안내 보기 →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
         </div>
       </div>
       
-    </article>
-    
-    <article id="v1-1-0" class="ms-release-card">
-      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-        <div class="d-flex flex-wrap align-items-center gap-2">
-          <span class="ms-ver-badge">v1.1.0</span>
-          
-          <span class="small text-muted fw-semibold">2026-12-27</span>
+    </div>
+  </section>
+  
+  
+  <section id="v1-1-0" class="ms-cl-version-section is-tinted">
+    <div class="container" style="max-width: 1040px;">
+      <header class="mb-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="ms-ver-badge">v1.1.0</span>
+            
+            <span class="small text-muted fw-semibold">2026-12-27</span>
+          </div>
+          <div class="d-flex flex-wrap gap-1">
+            
+            <span class="ms-plat-badge">macOS</span>
+            
+            <span class="ms-plat-badge">Windows</span>
+            
+            <span class="ms-plat-badge">iPadOS · iOS</span>
+            
+            <span class="ms-plat-badge">Android</span>
+            
+          </div>
         </div>
-        <div class="d-flex flex-wrap gap-1">
-          
-          <span class="ms-plat-badge">macOS</span>
-          
-          <span class="ms-plat-badge">Windows</span>
-          
-          <span class="ms-plat-badge">iPadOS · iOS</span>
-          
-          <span class="ms-plat-badge">Android</span>
-          
-        </div>
-      </div>
 
-      <h2 class="h4 fw-bold text-dark mb-3">PDF 읽기 전용 뷰어 · .pdf.mkink v2 멀티페이지 비파괴 판서 · 16:9 가로폭 스크롤 PDF 발표 · 와이드 가독 폭 개선</h2>
-      <div class="ms-release-summary mb-4">원본 PDF를 전혀 수정하지 않고 앱 안에서 논문·교재 PDF를 열어 읽고, 페이지별 정규화 좌표(.pdf.mkink v2)로 판서하고, 세로 논문도 가로폭에 맞춰 크게 스크롤하며 16:9 프레젠테이션할 수 있습니다. 아울러 와이드 프리뷰(1020px), 자동 작업 영역 등록 제안, iOS 120Hz ProMotion 스크롤 최적화 및 iPhone Duo 폴더블 대응을 함께 반영했습니다.</div>
+        <h2 class="h3 fw-bold text-dark mb-3">PDF 읽기 전용 뷰어 · .pdf.mkink v2 멀티페이지 비파괴 판서 · 16:9 가로폭 스크롤 PDF 발표 · 와이드 가독 폭 개선</h2>
+        <div class="ms-release-summary">원본 PDF를 전혀 수정하지 않고 앱 안에서 논문·교재 PDF를 열어 읽고, 페이지별 정규화 좌표(.pdf.mkink v2)로 판서하고, 세로 논문도 가로폭에 맞춰 크게 스크롤하며 16:9 프레젠테이션할 수 있습니다. 아울러 와이드 프리뷰(1020px), 자동 작업 영역 등록 제안, iOS 120Hz ProMotion 스크롤 최적화 및 iPhone Duo 폴더블 대응을 함께 반영했습니다.</div>
+      </header>
 
       
         
@@ -1570,151 +1632,164 @@
           <span>✨</span>
           <span>신규 기능 (New)</span>
         </div>
-        <div>
+        <div class="row g-3">
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">PDF 읽기 전용 뷰어 &amp; .pdf.mkink v2 멀티페이지 비파괴 판서 (macOS · Windows · iOS · Android)</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">PDF 읽기 전용 뷰어 &amp; .pdf.mkink v2 멀티페이지 비파괴 판서 (macOS · Windows · iOS · Android)</h3>
                 
-                <span class="ms-plat-badge">macOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">iPadOS · iOS</span>
-                
-                <span class="ms-plat-badge">Android</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">iPadOS · iOS</span>
+                  
+                  <span class="ms-plat-badge">Android</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">작업 영역 파일 트리·내부 마크다운 링크·⌘O/Ctrl+O로 .pdf 파일을 읽기 전용으로 바로 엽니다. 원본 PDF는 절대 수정하지 않으며, .md의 .mkink와 충돌하지 않는 &lt;파일명&gt;.pdf.mkink v2 포맷에 페이지별 0.0~1.0 정규화 좌표로 8종 벡터 판서를 저장합니다(전 4대 플랫폼 100% 호환, 판서 포함 PDF 사본 내보내기·목차 Outline·⌘F 검색 지원).</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">작업 영역 파일 트리·내부 마크다운 링크·⌘O/Ctrl+O로 .pdf 파일을 읽기 전용으로 바로 엽니다. 원본 PDF는 절대 수정하지 않으며, .md의 .mkink와 충돌하지 않는 <파일명>.pdf.mkink v2 포맷에 페이지별 0.0~1.0 정규화 좌표로 8종 벡터 판서를 저장합니다(전 4대 플랫폼 100% 호환, 판서 포함 PDF 사본 내보내기·목차 Outline·⌘F 검색 지원).&lt;/p&gt;
-            
-            <div class="mt-2">
-              <a href="/ko/start/annotation/05-PDF-%EC%9D%BD%EA%B8%B0-%ED%8C%90%EC%84%9C-%EB%B0%8F-%ED%94%84%EB%A0%88%EC%A0%A0%ED%85%8C%EC%9D%B4%EC%85%98.html" class="small fw-semibold text-decoration-none">
-                📖 6.5 PDF 읽기 · .pdf.mkink 판서 · PDF 발표 매뉴얼 보기 →
-              </a>
-            </div>
-            
-          &lt;/div&gt;
-          
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">16:9 PDF 프레젠테이션 모드 (가로폭 기준 상하 스크롤 · 칠판 · MP4 녹화)</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
-                
-                <span class="ms-plat-badge">macOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">iPadOS · iOS</span>
-                
-                <span class="ms-plat-badge">Android</span>
-                
+              <div class="mt-auto pt-3">
+                <a href="/ko/start/annotation/05-PDF-%EC%9D%BD%EA%B8%B0-%ED%8C%90%EC%84%9C-%EB%B0%8F-%ED%94%84%EB%A0%88%EC%A0%A0%ED%85%8C%EC%9D%B4%EC%85%98.html" class="ms-cl-change-link">
+                  📖 6.5 PDF 읽기 · .pdf.mkink 판서 · PDF 발표 매뉴얼 보기 →
+                </a>
               </div>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">PDF에서도 1페이지=1슬라이드로 16:9 발표를 즉시 시작합니다. 세로형 A4 논문·교재 PDF는 16:9 가로폭에 100% 맞춰 크게 확대하고 부드럽게 상하 스크롤하며(기존 .pdf.mkink 배경 판서와 라이브 판서 모두 스크롤 동기화), 16:9 가로 PDF는 중앙 맞춤으로 표시합니다. 칠판(K)·페이지 썸네일 그리드(G)·macOS 1080p/4K MP4 녹화를 함께 지원합니다.</p>
-            
-            <div class="mt-2">
-              <a href="/ko/start/annotation/05-PDF-%EC%9D%BD%EA%B8%B0-%ED%8C%90%EC%84%9C-%EB%B0%8F-%ED%94%84%EB%A0%88%EC%A0%A0%ED%85%8C%EC%9D%B4%EC%85%98.html" class="small fw-semibold text-decoration-none">
-                📖 6.5 PDF 16:9 발표 모드 안내 보기 →
-              </a>
-            </div>
-            
+            </article>
           </div>
           
-        &lt;/div&gt;
-      &lt;/div&gt;
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">16:9 PDF 프레젠테이션 모드 (가로폭 기준 상하 스크롤 · 칠판 · MP4 녹화)</h3>
+                
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">iPadOS · iOS</span>
+                  
+                  <span class="ms-plat-badge">Android</span>
+                  
+                </div>
+                
+              </div>
+              <p class="small text-secondary lh-base mb-0">PDF에서도 1페이지=1슬라이드로 16:9 발표를 즉시 시작합니다. 세로형 A4 논문·교재 PDF는 16:9 가로폭에 100% 맞춰 크게 확대하고 부드럽게 상하 스크롤하며(기존 .pdf.mkink 배경 판서와 라이브 판서 모두 스크롤 동기화), 16:9 가로 PDF는 중앙 맞춤으로 표시합니다. 칠판(K)·페이지 썸네일 그리드(G)·macOS 1080p/4K MP4 녹화를 함께 지원합니다.</p>
+              
+              <div class="mt-auto pt-3">
+                <a href="/ko/start/annotation/05-PDF-%EC%9D%BD%EA%B8%B0-%ED%8C%90%EC%84%9C-%EB%B0%8F-%ED%94%84%EB%A0%88%EC%A0%A0%ED%85%8C%EC%9D%B4%EC%85%98.html" class="ms-cl-change-link">
+                  📖 6.5 PDF 16:9 발표 모드 안내 보기 →
+                </a>
+              </div>
+              
+            </article>
+          </div>
+          
+        </div>
+      </div>
       
-      <div class="mb-4">
+      <div class="">
         <div class="ms-group-title ms-group-improved">
           <span>⚡</span>
           <span>기능 개선 및 최적화 (Improved)</span>
         </div>
-        <div>
+        <div class="row g-3">
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">와이드 본문 가독 폭(1020px) · 프레젠테이션 가로폭 최적화 · 자동 작업 영역 등록 제안</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-improved">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">와이드 본문 가독 폭(1020px) · 프레젠테이션 가로폭 최적화 · 자동 작업 영역 등록 제안</h3>
                 
-                <span class="ms-plat-badge">macOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">Android</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">Android</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">전체 화면 및 대형 모니터에서 본문 프리뷰와 16:9 슬라이드 가로폭을 여유 있게 확장했습니다. Finder·탐색기에서 단독 파일을 열 때 상위 폴더를 작업 영역에 자동 등록할지 1회만 제안해 같은 폴더 문서를 사이드바에서 자연스럽게 탐색할 수 있습니다.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">전체 화면 및 대형 모니터에서 본문 프리뷰와 16:9 슬라이드 가로폭을 여유 있게 확장했습니다. Finder·탐색기에서 단독 파일을 열 때 상위 폴더를 작업 영역에 자동 등록할지 1회만 제안해 같은 폴더 문서를 사이드바에서 자연스럽게 탐색할 수 있습니다.</p>
-            
-            <div class="mt-2">
-              <a href="/ko/start/02-%EC%9E%91%EC%97%85%EC%98%81%EC%97%AD-%EB%B0%8F-%ED%8C%8C%EC%9D%BC%ED%83%90%EC%83%89%EA%B8%B0.html" class="small fw-semibold text-decoration-none">
-                📖 2.1 작업 영역 &amp; 파일 탐색기 보기 →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/ko/start/02-%EC%9E%91%EC%97%85%EC%98%81%EC%97%AD-%EB%B0%8F-%ED%8C%8C%EC%9D%BC%ED%83%90%EC%83%89%EA%B8%B0.html" class="ms-cl-change-link">
+                  📖 2.1 작업 영역 &amp; 파일 탐색기 보기 →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">iOS 120Hz ProMotion 스크롤 끊김 해소 · iPhone Duo 폴더블 대응 · GitHub 403 친절 안내</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-improved">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">iOS 120Hz ProMotion 스크롤 끊김 해소 · iPhone Duo 폴더블 대응 · GitHub 403 친절 안내</h3>
                 
-                <span class="ms-plat-badge">iPadOS · iOS</span>
-                
-                <span class="ms-plat-badge">macOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">Android</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">iPadOS · iOS</span>
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">Android</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">iOS 120Hz 고주사율 기기에서 스크롤 중 불필요한 상태 재렌더링과 빈 SVG 레이어를 제거해 네이티브 120fps 스크롤을 구현하고 iPhone Duo 펼침/접힘 화면 전환을 최적화했습니다. GitHub Fine-grained PAT 권한 누락(403/401) 시 8개 국어 해결 안내를 표시합니다.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">iOS 120Hz 고주사율 기기에서 스크롤 중 불필요한 상태 재렌더링과 빈 SVG 레이어를 제거해 네이티브 120fps 스크롤을 구현하고 iPhone Duo 펼침/접힘 화면 전환을 최적화했습니다. GitHub Fine-grained PAT 권한 누락(403/401) 시 8개 국어 해결 안내를 표시합니다.</p>
-            
-            <div class="mt-2">
-              <a href="/ko/start/git/03-%EC%9B%90%EA%B2%A9%EC%97%B0%EB%8F%99-%EB%B0%8F-PAT%EB%B3%B4%EC%95%88%EC%9D%B8%EC%A6%9D.html" class="small fw-semibold text-decoration-none">
-                📖 7.3 GitHub 원격 연동 &amp; PAT 설정 보기 →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/ko/start/git/03-%EC%9B%90%EA%B2%A9%EC%97%B0%EB%8F%99-%EB%B0%8F-PAT%EB%B3%B4%EC%95%88%EC%9D%B8%EC%A6%9D.html" class="ms-cl-change-link">
+                  📖 7.3 GitHub 원격 연동 &amp; PAT 설정 보기 →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
         </div>
       </div>
       
-    &lt;/article&gt;
-    
-    <article id="v1-0-4" class="ms-release-card">
-      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-        <div class="d-flex flex-wrap align-items-center gap-2">
-          <span class="ms-ver-badge">v1.0.4</span>
-          
-          <span class="small text-muted fw-semibold">2026-12-22</span>
+    </div>
+  </section>
+  
+  
+  <section id="v1-0-4" class="ms-cl-version-section is-plain">
+    <div class="container" style="max-width: 1040px;">
+      <header class="mb-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="ms-ver-badge">v1.0.4</span>
+            
+            <span class="small text-muted fw-semibold">2026-12-22</span>
+          </div>
+          <div class="d-flex flex-wrap gap-1">
+            
+            <span class="ms-plat-badge">macOS</span>
+            
+            <span class="ms-plat-badge">iPadOS · iOS</span>
+            
+            <span class="ms-plat-badge">Windows</span>
+            
+            <span class="ms-plat-badge">Android</span>
+            
+          </div>
         </div>
-        <div class="d-flex flex-wrap gap-1">
-          
-          <span class="ms-plat-badge">macOS</span>
-          
-          <span class="ms-plat-badge">iPadOS · iOS</span>
-          
-          <span class="ms-plat-badge">Windows</span>
-          
-          <span class="ms-plat-badge">Android</span>
-          
-        </div>
-      </div>
 
-      <h2 class="h4 fw-bold text-dark mb-3">Zero-CDN 오프라인 LaTeX→MathML 수식 엔진 · 멀티 탭 대폭 강화 · 클라우드 상대경로 링크 &amp; 권한 자동 복구</h2>
-      <div class="ms-release-summary mb-4">외부 CDN 없이 100% 오프라인에서 선명하게 렌더링되는 네이티브 MathML Core 수식 엔진을 전 4대 플랫폼에 통합했습니다. 읽기 모드 '+' 새 문서 탭 즉시 생성, 드래그 앤 드롭 탭 순서 변경, 외장 키보드 탭 전환·스크롤, 상대/하위 폴더 .md 링크 탭 열기 및 클라우드 권한 자동 복구까지 실무·연구 워크플로우를 대폭 고도화했습니다.</div>
+        <h2 class="h3 fw-bold text-dark mb-3">Zero-CDN 오프라인 LaTeX→MathML 수식 엔진 · 멀티 탭 대폭 강화 · 클라우드 상대경로 링크 &amp; 권한 자동 복구</h2>
+        <div class="ms-release-summary">외부 CDN 없이 100% 오프라인에서 선명하게 렌더링되는 네이티브 MathML Core 수식 엔진을 전 4대 플랫폼에 통합했습니다. 읽기 모드 '+' 새 문서 탭 즉시 생성, 드래그 앤 드롭 탭 순서 변경, 외장 키보드 탭 전환·스크롤, 상대/하위 폴더 .md 링크 탭 열기 및 클라우드 권한 자동 복구까지 실무·연구 워크플로우를 대폭 고도화했습니다.</div>
+      </header>
 
       
         
@@ -1730,121 +1805,131 @@
           <span>✨</span>
           <span>신규 기능 (New)</span>
         </div>
-        <div>
+        <div class="row g-3">
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">Zero-CDN 100% 오프라인 LaTeX → 네이티브 MathML Core 수식 엔진</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">Zero-CDN 100% 오프라인 LaTeX → 네이티브 MathML Core 수식 엔진</h3>
                 
-                <span class="ms-plat-badge is-all">전 플랫폼 (macOS · iOS · Windows · Android)</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge is-all">전 플랫폼 (macOS · iOS · Windows · Android)</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">인터넷이나 외부 CDN(KaTeX/MathJax) 없이 인라인 수식($...$)과 블록 수식($$...$$)을 브라우저 네이티브 W3C MathML Core로 즉시 렌더링합니다. 분수(\frac), 제곱근(\sqrt), 위/아래 첨자, 그리스 문자, 칠판/필기체(\mathbb·\mathcal), 행렬(pmatrix/bmatrix), 장식 기호(\hat·\bar·\vec)를 완벽 지원하며 서식 복사·HTML/PDF 내보내기·16:9 슬라이드에서도 그대로 유지됩니다.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">인터넷이나 외부 CDN(KaTeX/MathJax) 없이 인라인 수식($...$)과 블록 수식($$...$$)을 브라우저 네이티브 W3C MathML Core로 즉시 렌더링합니다. 분수(\frac), 제곱근(\sqrt), 위/아래 첨자, 그리스 문자, 칠판/필기체(\mathbb·\mathcal), 행렬(pmatrix/bmatrix), 장식 기호(\hat·\bar·\vec)를 완벽 지원하며 서식 복사·HTML/PDF 내보내기·16:9 슬라이드에서도 그대로 유지됩니다.</p>
-            
-            <div class="mt-2">
-              <a href="/ko/syntax/extended/05-%ED%98%95%EA%B4%91%ED%8E%9C-%EC%88%98%EC%8B%9D-Frontmatter-%ED%98%B8%ED%99%98.html" class="small fw-semibold text-decoration-none">
-                📖 2.5 오프라인 LaTeX → MathML 수식 매뉴얼 보기 →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/ko/syntax/extended/05-%ED%98%95%EA%B4%91%ED%8E%9C-%EC%88%98%EC%8B%9D-Frontmatter-%ED%98%B8%ED%99%98.html" class="ms-cl-change-link">
+                  📖 2.5 오프라인 LaTeX → MathML 수식 매뉴얼 보기 →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">읽기 모드 '+' 원클릭 새 문서 탭 생성 &amp; iPhone·iPad 상시 탭 바</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">읽기 모드 '+' 원클릭 새 문서 탭 생성 &amp; iPhone·iPad 상시 탭 바</h3>
                 
-                <span class="ms-plat-badge is-all">전 플랫폼 (iPhone · iPad · Windows · Android · macOS)</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge is-all">전 플랫폼 (iPhone · iPad · Windows · Android · macOS)</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">문서가 열려 있지 않거나 읽기 전용(잠금) 상태에서도 상단 탭 바의 '+' 버튼을 누르면 즉시 수정 잠금이 해제된 빈 새 문서 탭을 생성하고 바로 타이핑할 수 있습니다. iPhone과 iPad에서도 탭 바가 항상 표시되며, 기존 미저장 변경 사항이 있으면 안전하게 보호합니다.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">문서가 열려 있지 않거나 읽기 전용(잠금) 상태에서도 상단 탭 바의 '+' 버튼을 누르면 즉시 수정 잠금이 해제된 빈 새 문서 탭을 생성하고 바로 타이핑할 수 있습니다. iPhone과 iPad에서도 탭 바가 항상 표시되며, 기존 미저장 변경 사항이 있으면 안전하게 보호합니다.</p>
-            
-            <div class="mt-2">
-              <a href="/ko/start/workspace/02-%EB%A9%80%ED%8B%B0%ED%83%AD-%EC%B5%9C%EA%B7%BC%EA%B8%B0%EB%A1%9D-%EB%B9%A0%EB%A5%B8%EC%97%B4%EA%B8%B0.html" class="small fw-semibold text-decoration-none">
-                📖 2.2 멀티 탭 · 새 문서 · 순서 변경 매뉴얼 보기 →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/ko/start/workspace/02-%EB%A9%80%ED%8B%B0%ED%83%AD-%EC%B5%9C%EA%B7%BC%EA%B8%B0%EB%A1%9D-%EB%B9%A0%EB%A5%B8%EC%97%B4%EA%B8%B0.html" class="ms-cl-change-link">
+                  📖 2.2 멀티 탭 · 새 문서 · 순서 변경 매뉴얼 보기 →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">드래그 앤 드롭 탭 순서 변경 &amp; 탭 컨텍스트 메뉴</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">드래그 앤 드롭 탭 순서 변경 &amp; 탭 컨텍스트 메뉴</h3>
                 
-                <span class="ms-plat-badge">iPadOS · iOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">Android</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">iPadOS · iOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">Android</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">열려 있는 여러 문서 탭을 마우스 드래그(Windows) 또는 길게 눌러 드래그(iOS/iPadOS · Android)하여 원하는 순서로 자유롭게 재배치할 수 있습니다. Windows에서는 탭 우클릭 메뉴(왼쪽/오른쪽 이동 · 다른 탭 모두 닫기)와 자동 탭 바 스크롤도 함께 제공합니다.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">열려 있는 여러 문서 탭을 마우스 드래그(Windows) 또는 길게 눌러 드래그(iOS/iPadOS · Android)하여 원하는 순서로 자유롭게 재배치할 수 있습니다. Windows에서는 탭 우클릭 메뉴(왼쪽/오른쪽 이동 · 다른 탭 모두 닫기)와 자동 탭 바 스크롤도 함께 제공합니다.</p>
-            
-            <div class="mt-2">
-              <a href="/ko/start/workspace/02-%EB%A9%80%ED%8B%B0%ED%83%AD-%EC%B5%9C%EA%B7%BC%EA%B8%B0%EB%A1%9D-%EB%B9%A0%EB%A5%B8%EC%97%B4%EA%B8%B0.html" class="small fw-semibold text-decoration-none">
-                📖 2.2 탭 순서 변경 상세 안내 보기 →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/ko/start/workspace/02-%EB%A9%80%ED%8B%B0%ED%83%AD-%EC%B5%9C%EA%B7%BC%EA%B8%B0%EB%A1%9D-%EB%B9%A0%EB%A5%B8%EC%97%B4%EA%B8%B0.html" class="ms-cl-change-link">
+                  📖 2.2 탭 순서 변경 상세 안내 보기 →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">전 플랫폼 하드웨어 키보드 탭 전환 &amp; 문서 스크롤 통일</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">전 플랫폼 하드웨어 키보드 탭 전환 &amp; 문서 스크롤 통일</h3>
                 
-                <span class="ms-plat-badge is-all">전 플랫폼 (macOS · iPad · Windows · Android)</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge is-all">전 플랫폼 (macOS · iPad · Windows · Android)</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">⌘+←/→(macOS·iPad) 및 Ctrl+←/→(Windows·Android)로 열린 탭을 빠르게 전환하고, 읽기·판서 모드에서는 ↑/↓/←/→ · PageUp/Down · Home/End · Space로 부드럽게 스크롤합니다. 편집 중에도 Code·Preview·분할 모드 구분 없이 Ctrl+↑/↓(Windows·Android) 또는 ⌘/⌥⌘+↑/↓(macOS·iPad)로 커서를 잃지 않고 스크롤하며, 모바일에서는 두 손가락 좌/우 스와이프 탭 전환을 지원합니다.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">⌘+←/→(macOS·iPad) 및 Ctrl+←/→(Windows·Android)로 열린 탭을 빠르게 전환하고, 읽기·판서 모드에서는 ↑/↓/←/→ · PageUp/Down · Home/End · Space로 부드럽게 스크롤합니다. 편집 중에도 Code·Preview·분할 모드 구분 없이 Ctrl+↑/↓(Windows·Android) 또는 ⌘/⌥⌘+↑/↓(macOS·iPad)로 커서를 잃지 않고 스크롤하며, 모바일에서는 두 손가락 좌/우 스와이프 탭 전환을 지원합니다.</p>
-            
-            <div class="mt-2">
-              <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html" class="small fw-semibold text-decoration-none">
-                📖 1.3 전체 단축키 일람표 보기 →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html" class="ms-cl-change-link">
+                  📖 1.3 전체 단축키 일람표 보기 →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">확장 여백 판서(.mkink) · 스타일러스/손가락 분리 · 칠판 모드 · OS 무료 음성 받아쓰기</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">확장 여백 판서(.mkink) · 스타일러스/손가락 분리 · 칠판 모드 · OS 무료 음성 받아쓰기</h3>
                 
-                <span class="ms-plat-badge">macOS</span>
-                
-                <span class="ms-plat-badge">iPadOS · iOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">Android</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                  <span class="ms-plat-badge">iPadOS · iOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">Android</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">문서 좌우 여백을 확장해 가로 스크롤하며 넓은 필기 공간을 확보할 수 있습니다. Apple Pencil · Surface Pen · S-Pen 입력과 손가락 스크롤을 깔끔하게 분리했으며, 칠판/화이트보드 테마, OS 내장 무료 음성 받아쓰기, 표준 마크다운 ![](YouTube URL) 인라인 유튜브 임베드를 추가했습니다.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">문서 좌우 여백을 확장해 가로 스크롤하며 넓은 필기 공간을 확보할 수 있습니다. Apple Pencil · Surface Pen · S-Pen 입력과 손가락 스크롤을 깔끔하게 분리했으며, 칠판/화이트보드 테마, OS 내장 무료 음성 받아쓰기, 표준 마크다운 ![](YouTube URL) 인라인 유튜브 임베드를 추가했습니다.</p>
-            
-            <div class="mt-2">
-              <a href="/ko/annotation/" class="small fw-semibold text-decoration-none">
-                📖 특화 판서 · 슬라이드 발표 매뉴얼 보기 →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/ko/annotation/" class="ms-cl-change-link">
+                  📖 특화 판서 · 슬라이드 발표 매뉴얼 보기 →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
         </div>
@@ -1855,98 +1940,109 @@
           <span>⚡</span>
           <span>기능 개선 (Improved)</span>
         </div>
-        <div>
+        <div class="row g-3">
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">상대/하위 폴더 .md 링크 탭 열기 &amp; 클라우드 폴더 권한 자동 복구</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-improved">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">상대/하위 폴더 .md 링크 탭 열기 &amp; 클라우드 폴더 권한 자동 복구</h3>
                 
-                <span class="ms-plat-badge is-all">전 플랫폼</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge is-all">전 플랫폼</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">읽기 전용 모드에서 ./sub/doc.md 같은 상대 경로 마크다운 링크를 일반 클릭/탭만으로 새 탭에서 즉시 열 수 있습니다. iCloud 미다운로드 파일(.icloud) 자동 다운로드 트리거, macOS 샌드박스 권한 안내, Android SAF 트리 권한 재요청 후 자동 재시도, Windows OneDrive Files On-Demand 재시도를 지원합니다.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">읽기 전용 모드에서 ./sub/doc.md 같은 상대 경로 마크다운 링크를 일반 클릭/탭만으로 새 탭에서 즉시 열 수 있습니다. iCloud 미다운로드 파일(.icloud) 자동 다운로드 트리거, macOS 샌드박스 권한 안내, Android SAF 트리 권한 재요청 후 자동 재시도, Windows OneDrive Files On-Demand 재시도를 지원합니다.</p>
-            
-            <div class="mt-2">
-              <a href="/ko/start/editing/04-%EC%84%9C%EC%8B%9D%EB%B3%B5%EC%82%AC-%EB%B0%8F-%EC%8A%A4%EB%A7%88%ED%8A%B8%EB%B6%99%EC%97%AC%EB%84%A3%EA%B8%B0.html" class="small fw-semibold text-decoration-none">
-                📖 3.4 문서 링크 탐색 · 인코딩 복구 매뉴얼 보기 →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/ko/start/editing/04-%EC%84%9C%EC%8B%9D%EB%B3%B5%EC%82%AC-%EB%B0%8F-%EC%8A%A4%EB%A7%88%ED%8A%B8%EB%B6%99%EC%97%AC%EB%84%A3%EA%B8%B0.html" class="ms-cl-change-link">
+                  📖 3.4 문서 링크 탐색 · 인코딩 복구 매뉴얼 보기 →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">한글 NFC/NFD 자소 분리 파일명 자동 매칭 &amp; 다국어 인코딩 자동 감지</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-improved">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">한글 NFC/NFD 자소 분리 파일명 자동 매칭 &amp; 다국어 인코딩 자동 감지</h3>
                 
-                <span class="ms-plat-badge is-all">전 플랫폼</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge is-all">전 플랫폼</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">macOS(NFD)와 Windows/Android(NFC) 간 클라우드 동기화 시 한글 파일명이 깨지거나 링크가 열리지 않던 문제를 정규화 매칭으로 해결했습니다. UTF-8뿐 아니라 UTF-16, CP949, EUC-KR, Shift-JIS 문서도 깨짐 없이 자동 디코딩합니다.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">macOS(NFD)와 Windows/Android(NFC) 간 클라우드 동기화 시 한글 파일명이 깨지거나 링크가 열리지 않던 문제를 정규화 매칭으로 해결했습니다. UTF-8뿐 아니라 UTF-16, CP949, EUC-KR, Shift-JIS 문서도 깨짐 없이 자동 디코딩합니다.</p>
-            
+            </article>
           </div>
           
         </div>
       </div>
       
-      <div class="mb-4">
+      <div class="">
         <div class="ms-group-title ms-group-fixed">
           <span>🔧</span>
           <span>안정성 수정 (Fixed)</span>
         </div>
-        <div>
+        <div class="row g-3">
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">iPad/Windows 키보드 단축키 중복 실행 및 IME 조합 충돌 방지</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-12">
+            <article class="ms-cl-change-card is-fixed">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">iPad/Windows 키보드 단축키 중복 실행 및 IME 조합 충돌 방지</h3>
                 
-                <span class="ms-plat-badge">iPadOS · iOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">iPadOS · iOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">외장 키보드 탭 전환 시 포커스 버블링으로 두 칸 건너뛰던 현상을 디바운스 처리로 수정하고, iPad Apple Pencil Scribble 자동 간섭 억제 및 수식 내 밑줄(_)·중첩 첨자 파싱 정확도를 대폭 개선했습니다.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">외장 키보드 탭 전환 시 포커스 버블링으로 두 칸 건너뛰던 현상을 디바운스 처리로 수정하고, iPad Apple Pencil Scribble 자동 간섭 억제 및 수식 내 밑줄(_)·중첩 첨자 파싱 정확도를 대폭 개선했습니다.</p>
-            
+            </article>
           </div>
           
         </div>
       </div>
       
-    </article>
-    
-    <article id="v1-0-3" class="ms-release-card">
-      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-        <div class="d-flex flex-wrap align-items-center gap-2">
-          <span class="ms-ver-badge">v1.0.3</span>
-          
-          <span class="small text-muted fw-semibold">2026-12-10</span>
+    </div>
+  </section>
+  
+  
+  <section id="v1-0-3" class="ms-cl-version-section is-tinted">
+    <div class="container" style="max-width: 1040px;">
+      <header class="mb-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="ms-ver-badge">v1.0.3</span>
+            
+            <span class="small text-muted fw-semibold">2026-12-10</span>
+          </div>
+          <div class="d-flex flex-wrap gap-1">
+            
+            <span class="ms-plat-badge">macOS</span>
+            
+            <span class="ms-plat-badge">iPadOS · iOS</span>
+            
+            <span class="ms-plat-badge">Windows</span>
+            
+            <span class="ms-plat-badge">Android</span>
+            
+          </div>
         </div>
-        <div class="d-flex flex-wrap gap-1">
-          
-          <span class="ms-plat-badge">macOS</span>
-          
-          <span class="ms-plat-badge">iPadOS · iOS</span>
-          
-          <span class="ms-plat-badge">Windows</span>
-          
-          <span class="ms-plat-badge">Android</span>
-          
-        </div>
-      </div>
 
-      <h2 class="h4 fw-bold text-dark mb-3">16:9 슬라이드 발표 · 슬라이드별 MP4 강의 녹화 스튜디오 · 3단계 플랜 &amp; 8개 언어 실시간 전환</h2>
-      <div class="ms-release-summary mb-4">마크다운 문서 하나로 16:9 슬라이드 발표와 슬라이드별 음성+판서 MP4 강의 녹화·재녹화·자동 병합까지 완성하는 강의 스튜디오를 출시하고, Windows WinUI 3 · Android 순수 Java 네이티브 앱의 전 기능 동기화를 달성했습니다.</div>
+        <h2 class="h3 fw-bold text-dark mb-3">16:9 슬라이드 발표 · 슬라이드별 MP4 강의 녹화 스튜디오 · 3단계 플랜 &amp; 8개 언어 실시간 전환</h2>
+        <div class="ms-release-summary">마크다운 문서 하나로 16:9 슬라이드 발표와 슬라이드별 음성+판서 MP4 강의 녹화·재녹화·자동 병합까지 완성하는 강의 스튜디오를 출시하고, Windows WinUI 3 · Android 순수 Java 네이티브 앱의 전 기능 동기화를 달성했습니다.</div>
+      </header>
 
       
         
@@ -1957,107 +2053,118 @@
       
 
       
-      <div class="mb-4">
+      <div class="">
         <div class="ms-group-title ms-group-new">
           <span>✨</span>
           <span>신규 기능 (New)</span>
         </div>
-        <div>
+        <div class="row g-3">
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">원클릭 16:9 슬라이드 발표 &amp; 슬라이드별 MP4 강의 녹화 스튜디오</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">원클릭 16:9 슬라이드 발표 &amp; 슬라이드별 MP4 강의 녹화 스튜디오</h3>
                 
-                <span class="ms-plat-badge">macOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">iPadOS</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">iPadOS</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">구분선(---)으로 작성한 마크다운을 ⌥⌘P 한 번으로 16:9 발표 모드로 전환합니다. 슬라이드별 개별 녹화(R), 틀린 장만 골라 재녹화, 클릭 한 번의 단일 MP4 자동 병합(M)과 한글 입력기에서도 오작동 없는 발표 단축키를 제공합니다.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">구분선(---)으로 작성한 마크다운을 ⌥⌘P 한 번으로 16:9 발표 모드로 전환합니다. 슬라이드별 개별 녹화(R), 틀린 장만 골라 재녹화, 클릭 한 번의 단일 MP4 자동 병합(M)과 한글 입력기에서도 오작동 없는 발표 단축키를 제공합니다.</p>
-            
-            <div class="mt-2">
-              <a href="/ko/annotation/" class="small fw-semibold text-decoration-none">
-                📖 슬라이드 발표 &amp; MP4 녹화 매뉴얼 보기 →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/ko/annotation/" class="ms-cl-change-link">
+                  📖 슬라이드 발표 &amp; MP4 녹화 매뉴얼 보기 →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">8개 언어 앱 재시작 없는 실시간 전환</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">8개 언어 앱 재시작 없는 실시간 전환</h3>
                 
-                <span class="ms-plat-badge is-all">전 플랫폼</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge is-all">전 플랫폼</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">한국어 · 영어 · 일본어 · 중국어 간체 · 중국어 번체 · 독일어 · 프랑스어 · 스페인어를 설정에서 즉시 전환하며, 웰컴 가이드와 macOS Finder 확장 메뉴까지 동시에 반영됩니다.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">한국어 · 영어 · 일본어 · 중국어 간체 · 중국어 번체 · 독일어 · 프랑스어 · 스페인어를 설정에서 즉시 전환하며, 웰컴 가이드와 macOS Finder 확장 메뉴까지 동시에 반영됩니다.</p>
-            
-            <div class="mt-2">
-              <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html" class="small fw-semibold text-decoration-none">
-                📖 1.3 환경 설정 · 8개 언어 보기 →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html" class="ms-cl-change-link">
+                  📖 1.3 환경 설정 · 8개 언어 보기 →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">30일 무료 체험 · 3단계 통합 플랜(Basic·Pro·Premium) &amp; 평생회원</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">30일 무료 체험 · 3단계 통합 플랜(Basic·Pro·Premium) &amp; 평생회원</h3>
                 
-                <span class="ms-plat-badge is-all">전 플랫폼</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge is-all">전 플랫폼</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">카드 등록 없는 30일 전 기능 무료 체험 이후 Basic($9.99/년) · Pro($19.99/년) · Premium($29.99/년) · 평생회원($79.99) 중 필요에 맞게 선택할 수 있도록 App Store(StoreKit 2) · Microsoft Store · Google Play 정책을 통일했습니다.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">카드 등록 없는 30일 전 기능 무료 체험 이후 Basic($9.99/년) · Pro($19.99/년) · Premium($29.99/년) · 평생회원($79.99) 중 필요에 맞게 선택할 수 있도록 App Store(StoreKit 2) · Microsoft Store · Google Play 정책을 통일했습니다.</p>
-            
-            <div class="mt-2">
-              <a href="/ko/pricing.html" class="small fw-semibold text-decoration-none">
-                📖 가격 및 플랜 정책 보기 →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/ko/pricing.html" class="ms-cl-change-link">
+                  📖 가격 및 플랜 정책 보기 →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
         </div>
       </div>
       
-    </article>
-    
-    <article id="v1-0-2" class="ms-release-card">
-      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-        <div class="d-flex flex-wrap align-items-center gap-2">
-          <span class="ms-ver-badge">v1.0.2</span>
-          
-          <span class="small text-muted fw-semibold">2026-11-28</span>
+    </div>
+  </section>
+  
+  
+  <section id="v1-0-2" class="ms-cl-version-section is-plain">
+    <div class="container" style="max-width: 1040px;">
+      <header class="mb-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="ms-ver-badge">v1.0.2</span>
+            
+            <span class="small text-muted fw-semibold">2026-11-28</span>
+          </div>
+          <div class="d-flex flex-wrap gap-1">
+            
+            <span class="ms-plat-badge">macOS</span>
+            
+            <span class="ms-plat-badge">Windows</span>
+            
+            <span class="ms-plat-badge">iPadOS · iOS</span>
+            
+            <span class="ms-plat-badge">Android</span>
+            
+          </div>
         </div>
-        <div class="d-flex flex-wrap gap-1">
-          
-          <span class="ms-plat-badge">macOS</span>
-          
-          <span class="ms-plat-badge">Windows</span>
-          
-          <span class="ms-plat-badge">iPadOS · iOS</span>
-          
-          <span class="ms-plat-badge">Android</span>
-          
-        </div>
-      </div>
 
-      <h2 class="h4 fw-bold text-dark mb-3">오프라인 Mermaid 6종 다이어그램 · 내장 Git 소스 제어 · BYOK AI 스튜디오 &amp; 5종 내보내기</h2>
-      <div class="ms-release-summary mb-4">인터넷 없이 그려지는 6종 Mermaid 다이어그램, CLI 설치가 필요 없는 시각적 내장 Git, 그리고 Gemini·OpenAI·로컬 Ollama를 자유롭게 전환하는 BYOK AI 스튜디오를 통합했습니다.</div>
+        <h2 class="h3 fw-bold text-dark mb-3">오프라인 Mermaid 6종 다이어그램 · 내장 Git 소스 제어 · BYOK AI 스튜디오 &amp; 5종 내보내기</h2>
+        <div class="ms-release-summary">인터넷 없이 그려지는 6종 Mermaid 다이어그램, CLI 설치가 필요 없는 시각적 내장 Git, 그리고 Gemini·OpenAI·로컬 Ollama를 자유롭게 전환하는 BYOK AI 스튜디오를 통합했습니다.</div>
+      </header>
 
       
         
@@ -2068,130 +2175,143 @@
       
 
       
-      <div class="mb-4">
+      <div class="">
         <div class="ms-group-title ms-group-new">
           <span>✨</span>
           <span>신규 기능 (New)</span>
         </div>
-        <div>
+        <div class="row g-3">
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">오프라인 6종 Mermaid 다이어그램 엔진</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">오프라인 6종 Mermaid 다이어그램 엔진</h3>
                 
-                <span class="ms-plat-badge is-all">전 플랫폼</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge is-all">전 플랫폼</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">플로우차트, 시퀀스, 상태, 마인드맵, 파이, ER 다이어그램을 외부 서버 요청 없이 로컬에서 즉시 SVG로 렌더링합니다.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">플로우차트, 시퀀스, 상태, 마인드맵, 파이, ER 다이어그램을 외부 서버 요청 없이 로컬에서 즉시 SVG로 렌더링합니다.</p>
-            
-            <div class="mt-2">
-              <a href="/ko/syntax/extended/06-Mermaid-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8-%EB%B0%8F-YouTube-%EC%9E%84%EB%B2%A0%EB%93%9C.html" class="small fw-semibold text-decoration-none">
-                📖 2.6 Mermaid · YouTube 매뉴얼 보기 →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/ko/syntax/extended/06-Mermaid-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8-%EB%B0%8F-YouTube-%EC%9E%84%EB%B2%A0%EB%93%9C.html" class="ms-cl-change-link">
+                  📖 2.6 Mermaid · YouTube 매뉴얼 보기 →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">내장 Git 소스 제어 (Diff · 커밋 · 브랜치 · Push/Pull)</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">내장 Git 소스 제어 (Diff · 커밋 · 브랜치 · Push/Pull)</h3>
                 
-                <span class="ms-plat-badge">macOS</span>
-                
-                <span class="ms-plat-badge">Windows</span>
-                
-                <span class="ms-plat-badge">iPadOS · iOS</span>
-                
-                <span class="ms-plat-badge">Android</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                  <span class="ms-plat-badge">Windows</span>
+                  
+                  <span class="ms-plat-badge">iPadOS · iOS</span>
+                  
+                  <span class="ms-plat-badge">Android</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">터미널 없이 변경 줄 하이라이트 Diff, 커밋, 스냅샷 복원, 브랜치 전환과 원격 저장소 동기화를 사이드바에서 직관적으로 처리합니다.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">터미널 없이 변경 줄 하이라이트 Diff, 커밋, 스냅샷 복원, 브랜치 전환과 원격 저장소 동기화를 사이드바에서 직관적으로 처리합니다.</p>
-            
-            <div class="mt-2">
-              <a href="/ko/git/" class="small fw-semibold text-decoration-none">
-                📖 내장 Git 소스 제어 매뉴얼 보기 →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/ko/git/" class="ms-cl-change-link">
+                  📖 내장 Git 소스 제어 매뉴얼 보기 →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">BYOK AI 협업 스튜디오 (Gemini · OpenAI · 로컬 Ollama) &amp; 듀얼 이미지/SVG 엔진</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">BYOK AI 협업 스튜디오 (Gemini · OpenAI · 로컬 Ollama) &amp; 듀얼 이미지/SVG 엔진</h3>
                 
-                <span class="ms-plat-badge is-all">전 플랫폼</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge is-all">전 플랫폼</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">내 API 키를 OS 네이티브 암호화로 안전하게 보관하고, 5종 전문가 역할·추가 .md 컨텍스트 참조·Confirm Diff 안전 교체·클라우드 이미지 + 오프라인 벡터 SVG 듀얼 생성을 지원합니다.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">내 API 키를 OS 네이티브 암호화로 안전하게 보관하고, 5종 전문가 역할·추가 .md 컨텍스트 참조·Confirm Diff 안전 교체·클라우드 이미지 + 오프라인 벡터 SVG 듀얼 생성을 지원합니다.</p>
-            
-            <div class="mt-2">
-              <a href="/ko/ai/" class="small fw-semibold text-decoration-none">
-                📖 AI 협업 스튜디오 매뉴얼 보기 →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/ko/ai/" class="ms-cl-change-link">
+                  📖 AI 협업 스튜디오 매뉴얼 보기 →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">문서 내보내기 5종 (단일 결합 MD · GitHub MD · 단독 HTML · 문서 PDF · 16:9 슬라이드 PDF)</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">문서 내보내기 5종 (단일 결합 MD · GitHub MD · 단독 HTML · 문서 PDF · 16:9 슬라이드 PDF)</h3>
                 
-                <span class="ms-plat-badge is-all">전 플랫폼</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge is-all">전 플랫폼</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">표준 4종 내보내기를 전 플랫폼 영구 무료로 개방하고, 프레젠테이션용 16:9 슬라이드 PDF 출력을 추가했습니다.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">표준 4종 내보내기를 전 플랫폼 영구 무료로 개방하고, 프레젠테이션용 16:9 슬라이드 PDF 출력을 추가했습니다.</p>
-            
-            <div class="mt-2">
-              <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html" class="small fw-semibold text-decoration-none">
-                📖 5.1 문서 내보내기 5종 매뉴얼 보기 →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html" class="ms-cl-change-link">
+                  📖 5.1 문서 내보내기 5종 매뉴얼 보기 →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
         </div>
       </div>
       
-    </article>
-    
-    <article id="v1-0-0" class="ms-release-card">
-      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-        <div class="d-flex flex-wrap align-items-center gap-2">
-          <span class="ms-ver-badge">v1.0.0 – v1.0.1</span>
-          
-          <span class="small text-muted fw-semibold">2026-11-10</span>
+    </div>
+  </section>
+  
+  
+  <section id="v1-0-0" class="ms-cl-version-section is-tinted">
+    <div class="container" style="max-width: 1040px;">
+      <header class="mb-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="ms-ver-badge">v1.0.0 – v1.0.1</span>
+            
+            <span class="small text-muted fw-semibold">2026-11-10</span>
+          </div>
+          <div class="d-flex flex-wrap gap-1">
+            
+            <span class="ms-plat-badge">macOS</span>
+            
+            <span class="ms-plat-badge">iPadOS · iOS</span>
+            
+            <span class="ms-plat-badge">Windows</span>
+            
+            <span class="ms-plat-badge">Android</span>
+            
+          </div>
         </div>
-        <div class="d-flex flex-wrap gap-1">
-          
-          <span class="ms-plat-badge">macOS</span>
-          
-          <span class="ms-plat-badge">iPadOS · iOS</span>
-          
-          <span class="ms-plat-badge">Windows</span>
-          
-          <span class="ms-plat-badge">Android</span>
-          
-        </div>
-      </div>
 
-      <h2 class="h4 fw-bold text-dark mb-3">MarkSketch 정식 출시 — 로컬 우선 순수 네이티브 마크다운 · Preview 직접 편집 · .mkink 벡터 판서</h2>
-      <div class="ms-release-summary mb-4">독자 DB 종속 없이 순수 로컬 .md 폴더를 초고속으로 다루는 MarkSketch의 첫 정식 릴리즈입니다.</div>
+        <h2 class="h3 fw-bold text-dark mb-3">MarkSketch 정식 출시 — 로컬 우선 순수 네이티브 마크다운 · Preview 직접 편집 · .mkink 벡터 판서</h2>
+        <div class="ms-release-summary">독자 DB 종속 없이 순수 로컬 .md 폴더를 초고속으로 다루는 MarkSketch의 첫 정식 릴리즈입니다.</div>
+      </header>
 
       
         
@@ -2202,83 +2322,89 @@
       
 
       
-      <div class="mb-4">
+      <div class="">
         <div class="ms-group-title ms-group-new">
           <span>🚀</span>
           <span>핵심 기반 아키텍처 (Foundation)</span>
         </div>
-        <div>
+        <div class="row g-3">
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">Preview 직접 편집 · Code · 1:1 분할 동기화 &amp; 기본 수정 잠금</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">Preview 직접 편집 · Code · 1:1 분할 동기화 &amp; 기본 수정 잠금</h3>
                 
-                <span class="ms-plat-badge is-all">전 플랫폼</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge is-all">전 플랫폼</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">완성된 레이아웃 위에서 바로 타이핑하는 WYSIWYG Preview 편집, 양방향 스크롤 1:1 분할 동기화, 열람·발표 중 오입력을 막는 기본 수정 잠금과 4종 에디토리얼 테마를 제공합니다.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">완성된 레이아웃 위에서 바로 타이핑하는 WYSIWYG Preview 편집, 양방향 스크롤 1:1 분할 동기화, 열람·발표 중 오입력을 막는 기본 수정 잠금과 4종 에디토리얼 테마를 제공합니다.</p>
-            
-            <div class="mt-2">
-              <a href="/ko/start/editing/01-%ED%8E%B8%EC%A7%91%EB%AA%A8%EB%93%9C-%EB%B0%8F-%EB%B6%84%ED%95%A0%EB%8F%99%EA%B8%B0%ED%99%94.html" class="small fw-semibold text-decoration-none">
-                📖 3.1 편집 모드 &amp; 분할 동기화 보기 →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/ko/start/editing/01-%ED%8E%B8%EC%A7%91%EB%AA%A8%EB%93%9C-%EB%B0%8F-%EB%B6%84%ED%95%A0%EB%8F%99%EA%B8%B0%ED%99%94.html" class="ms-cl-change-link">
+                  📖 3.1 편집 모드 &amp; 분할 동기화 보기 →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">Markdown2 확장 문법 &amp; 문서 스크롤 연동 .mkink 벡터 판서</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">Markdown2 확장 문법 &amp; 문서 스크롤 연동 .mkink 벡터 판서</h3>
                 
-                <span class="ms-plat-badge is-all">전 플랫폼</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge is-all">전 플랫폼</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">이미지 크기/정렬/캡션, :::columns 다단 배치, :::callout 강조 박스, 하위 .md 인라인 결합과 원본 .md를 건드리지 않는 독립 .mkink 벡터 판서 사이드카를 선보였습니다.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">이미지 크기/정렬/캡션, :::columns 다단 배치, :::callout 강조 박스, 하위 .md 인라인 결합과 원본 .md를 건드리지 않는 독립 .mkink 벡터 판서 사이드카를 선보였습니다.</p>
-            
-            <div class="mt-2">
-              <a href="/ko/syntax/extended/" class="small fw-semibold text-decoration-none">
-                📖 Markdown2 확장 문법 전체 보기 →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/ko/syntax/extended/" class="ms-cl-change-link">
+                  📖 Markdown2 확장 문법 전체 보기 →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
-          <div class="ms-change-item">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-              <h3 class="h6 fw-bold text-dark mb-0">macOS Finder Quick Look · 우클릭 새 문서 &amp; 퍼지 빠른 열기(⌘P)</h3>
-              
-              <div class="d-flex flex-wrap gap-1">
+          <div class="col-md-6">
+            <article class="ms-cl-change-card is-new">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">macOS Finder Quick Look · 우클릭 새 문서 &amp; 퍼지 빠른 열기(⌘P)</h3>
                 
-                <span class="ms-plat-badge">macOS</span>
+                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
+                  
+                  <span class="ms-plat-badge">macOS</span>
+                  
+                </div>
                 
               </div>
+              <p class="small text-secondary lh-base mb-0">Finder에서 스페이스바만으로 확장 문법이 적용된 문서를 미리 보고, 어느 폴더에서나 우클릭으로 새 .md 문서를 생성할 수 있습니다.</p>
               
-            </div>
-            <p class="small text-secondary lh-base mb-0">Finder에서 스페이스바만으로 확장 문법이 적용된 문서를 미리 보고, 어느 폴더에서나 우클릭으로 새 .md 문서를 생성할 수 있습니다.</p>
-            
-            <div class="mt-2">
-              <a href="/ko/start/productivity/02-Finder-QuickLook-OS%ED%86%B5%ED%95%A9.html" class="small fw-semibold text-decoration-none">
-                📖 4.2 Finder Quick Look &amp; OS 통합 보기 →
-              </a>
-            </div>
-            
+              <div class="mt-auto pt-3">
+                <a href="/ko/start/productivity/02-Finder-QuickLook-OS%ED%86%B5%ED%95%A9.html" class="ms-cl-change-link">
+                  📖 4.2 Finder Quick Look &amp; OS 통합 보기 →
+                </a>
+              </div>
+              
+            </article>
           </div>
           
         </div>
       </div>
       
-    </article>
-    
-  &lt;/div&gt;
-&lt;/section&gt;
+    </div>
+  </section>
+  
+</div>
 
 <!-- PURE WHITE FINAL CTA BAND ABOVE GRAY FOOTER -->
 <section class="ms-cl-cta-sec bg-white border-top py-5">
@@ -2298,7 +2424,6 @@
   </div>
 </section>
 
-</파일명></p></div></div></div></article></div></section>
 
 </div>
 
@@ -2378,23 +2503,54 @@
     background: #4ade80;
     display: inline-block;
   }
-  .mq-footer-mail {
+  .mq-footer-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .mq-footer-mail-inline {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 5px;
+    color: #475569;
     font-weight: 600;
-    color: #334155;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 999px;
-    padding: 4px 12px;
     text-decoration: none;
-    transition: border-color 0.14s ease, color 0.14s ease;
+    transition: color 0.14s ease;
   }
-  .mq-footer-mail:hover {
-    border-color: #2563eb;
+  .mq-footer-mail-inline:hover {
     color: #2563eb;
+  }
+  .mq-footer-langs {
+    border-top: 1px solid #eef2f6;
+    padding: 0.85rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.79rem;
+  }
+  .mq-footer-lang-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.79rem;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.14s ease, background 0.14s ease;
+  }
+  .mq-footer-lang-link:hover {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.06);
+  }
+  .mq-footer-lang-link.is-active {
+    color: #0f172a;
+    font-weight: 700;
+    background: #e2e8f0;
   }
   .mq-footer-bottom {
     border-top: 1px solid #e2e8f0;
@@ -2416,9 +2572,9 @@
 
 <footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 pb-4 align-items-start">
-      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
-      <div class="col-lg-4">
+    <div class="row g-4 pb-4 align-items-start justify-content-between">
+      <!-- 좌측: 브랜드 소개 + 공식 스토어 버튼 + 5대 플랫폼 목록 -->
+      <div class="col-lg-5">
         <div class="d-flex align-items-center gap-2 mb-2">
           <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
@@ -2459,113 +2615,106 @@
           </a>
         </div>
 
-        <a href="mailto:support@jiny.app" class="mq-footer-mail">
-          <i class="bi bi-envelope"></i>
-          <span>support@jiny.app</span>
-        </a>
+        <!-- 5대 플랫폼 목록 (스토어 버튼 하단) -->
+        <div class="mq-footer-platforms">
+          <span>macOS</span><span>·</span><span>Windows</span><span>·</span><span>iPad</span><span>·</span><span>iPhone</span><span>·</span><span>Android</span>
+        </div>
       </div>
 
-      <!-- 2열: 제품 -->
-      <div class="col-6 col-md-4 col-lg-2">
-        <div class="mq-footer-heading">제품</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/ko/feature.html" class="mq-footer-link">주요 기능 소개</a>
-          </li>
-          
-          <li>
-            <a href="/ko/pricing.html" class="mq-footer-link">가격 및 플랜</a>
-          </li>
-          
-          <li>
-            <a href="/ko/download.html" class="mq-footer-link">다운로드 센터</a>
-          </li>
-          
-          <li>
-            <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html" class="mq-footer-link">설치 및 화면 구성</a>
-          </li>
-          
-          <li>
-            <a href="/ko/changelog.html" class="mq-footer-link">업데이트 (v1.1.1)</a>
-          </li>
-          
-        </ul>
-      </div>
+      <!-- 우측: 제품 & 매뉴얼 2열 배치 -->
+      <div class="col-lg-6 ms-lg-auto">
+        <div class="row g-4 justify-content-lg-end">
+          <div class="col-6 col-sm-5 col-lg-5">
+            <div class="mq-footer-heading">제품</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/ko/feature.html" class="mq-footer-link">주요 기능 소개</a>
+              </li>
+              
+              <li>
+                <a href="/ko/pricing.html" class="mq-footer-link">가격 및 플랜</a>
+              </li>
+              
+              <li>
+                <a href="/ko/download.html" class="mq-footer-link">다운로드 센터</a>
+              </li>
+              
+              <li>
+                <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html" class="mq-footer-link">설치 및 화면 구성</a>
+              </li>
+              
+              <li>
+                <a href="/ko/changelog.html" class="mq-footer-link">업데이트 (v1.1.1)</a>
+              </li>
+              
+            </ul>
+          </div>
 
-      <!-- 3열: 매뉴얼 -->
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">매뉴얼</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/ko/start/"
-               
-               class="mq-footer-link">사용자 매뉴얼 홈</a>
-          </li>
-          
-          <li>
-            <a href="/ko/syntax/"
-               
-               class="mq-footer-link">표준 · 확장 문법</a>
-          </li>
-          
-          <li>
-            <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html"
-               
-               class="mq-footer-link">8종 차트 · 접기 문법</a>
-          </li>
-          
-          <li>
-            <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html"
-               
-               class="mq-footer-link">7종 문서 내보내기 (PPTX·DOCX)</a>
-          </li>
-          
-          <li>
-            <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html"
-               
-               class="mq-footer-link">환경 설정 · 단축키</a>
-          </li>
-          
-        </ul>
-      </div>
-
-      <!-- 4열: 특화 기능 · 지원 -->
-      <div class="col-12 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">특화 기능 · 지원</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/ko/annotation/" class="mq-footer-link">판서 · 발표 · MP4 녹화</a>
-          </li>
-          
-          <li>
-            <a href="/ko/git/" class="mq-footer-link">내장 Git 소스 제어</a>
-          </li>
-          
-          <li>
-            <a href="/ko/ai/" class="mq-footer-link">BYOK AI · 이미지 생성</a>
-          </li>
-          
-          <li>
-            <a href="/ko/support.html" class="mq-footer-link">고객 지원 · FAQ</a>
-          </li>
-          
-          <li>
-            <a href="/ko/privacy.html" class="mq-footer-link">이용약관 · 개인정보방침</a>
-          </li>
-          
-        </ul>
+          <div class="col-6 col-sm-6 col-lg-5">
+            <div class="mq-footer-heading">매뉴얼</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/ko/start/"
+                   
+                   class="mq-footer-link">사용자 매뉴얼 홈</a>
+              </li>
+              
+              <li>
+                <a href="/ko/syntax/"
+                   
+                   class="mq-footer-link">표준 · 확장 문법</a>
+              </li>
+              
+              <li>
+                <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html"
+                   
+                   class="mq-footer-link">8종 차트 · 접기 문법</a>
+              </li>
+              
+              <li>
+                <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html"
+                   
+                   class="mq-footer-link">7종 문서 내보내기 (PPTX·DOCX)</a>
+              </li>
+              
+              <li>
+                <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html"
+                   
+                   class="mq-footer-link">환경 설정 · 단축키</a>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <!-- 하단 언어 선택 바 (7개 국어 · 중앙 배치) -->
+    <div class="mq-footer-langs" aria-label="Language selection">
+      <a href="/" class="mq-footer-lang-link " data-lang="en">English</a>
+      <a href="/ko/" class="mq-footer-lang-link is-active" data-lang="ko">한국어</a>
+      <a href="/jp/" class="mq-footer-lang-link " data-lang="jp">日本語</a>
+      <a href="/zh/" class="mq-footer-lang-link " data-lang="zh">中文</a>
+      <a href="/de/" class="mq-footer-lang-link " data-lang="de">Deutsch</a>
+      <a href="/es/" class="mq-footer-lang-link " data-lang="es">Español</a>
+      <a href="/fr/" class="mq-footer-lang-link " data-lang="fr">Français</a>
+    </div>
+
+    <!-- 하단 바: 그레이스케일 로고 + 저작권 + 문의 메일 + 정책 링크 -->
     <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mq-footer-gray-brand text-secondary">
         <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
         <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. All Rights Reserved.</span>
-        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
+        <span class="text-muted">·</span>
+        <a href="mailto:support@jiny.app" class="mq-footer-mail-inline">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>support@jiny.app</span>
+        </a>
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
         <a href="/ko/support.html" class="mq-footer-link" style="font-size: 0.79rem;">고객 지원</a>

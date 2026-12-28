@@ -770,22 +770,190 @@
     margin-top: 0.25rem;
     margin-bottom: 1.15rem;
   }
-  .bd-content > h2 {
-    font-size: 1.32rem;
-    font-weight: 750;
+  .bd-content > h2,
+  .bd-content section.ms-doc-section > h2,
+  .bd-content section.ms-doc-major > h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
     color: #0f172a;
     margin-top: 2.35rem;
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.45rem;
-    border-bottom: 1px solid #eef2f6;
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
     letter-spacing: -0.015em;
   }
-  .bd-content > h3 {
+  .bd-content > h3,
+  .bd-content article.ms-doc-article > h3,
+  .bd-content section.ms-doc-topic > h3 {
     font-size: 1.08rem;
     font-weight: 700;
-    color: #1e293b;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 0.95rem;
+  }
+  .bd-content > h3 {
     margin-top: 1.65rem;
     margin-bottom: 0.6rem;
+  }
+  /* Semantic editorial hierarchy:
+     - <section class="ms-doc-section"> (##): Title -> Wide Visual Image -> Overview Explanation -> nested <article>s
+     - <article class="ms-doc-article"> (###): Title -> Left Thumbnail + generous 2rem gap + Right Lead & Bullets
+       (Mobile <768px: Title -> Thumbnail -> Lead -> Bullets vertically) */
+  .ms-doc-section {
+    padding: 0.6rem 0 1.4rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+  .ms-doc-section > h2 {
+    margin-top: 1.35rem !important;
+  }
+  .ms-doc-section-media {
+    margin: 0.95rem 0 1rem;
+  }
+  .ms-doc-section-media img {
+    width: 100%;
+    aspect-ratio: 16 / 8.5;
+    max-height: 300px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-section-intro {
+    margin-bottom: 1.35rem;
+  }
+  .ms-doc-section-intro p {
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-section-intro p:first-child {
+    font-weight: 500;
+    color: #1e293b;
+  }
+  .ms-doc-section-intro p:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article,
+  .ms-doc-topic {
+    padding: 1.45rem 0 1.55rem;
+    border-top: 1px solid #eef2f6;
+  }
+  .ms-doc-article:last-child {
+    padding-bottom: 0.45rem;
+  }
+  .ms-doc-article-grid,
+  .ms-doc-topic-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .ms-doc-article-media,
+  .ms-doc-topic-media {
+    width: 215px;
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .ms-doc-article-media img,
+  .ms-doc-topic-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-article-body,
+  .ms-doc-topic-body {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .ms-doc-article-lead,
+  .ms-doc-article-body > p:first-child,
+  .ms-doc-topic-lead {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1.65;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+  }
+  .ms-doc-article-body ul,
+  .ms-doc-article-body ol,
+  .ms-doc-topic-body ul,
+  .ms-doc-topic-body ol {
+    margin-bottom: 0;
+    padding-left: 1.2rem;
+  }
+  .ms-doc-article-body li,
+  .ms-doc-topic-body li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-body li:last-child,
+  .ms-doc-topic-body li:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article-body > p:not(.ms-doc-article-lead) {
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide {
+    margin-top: 0.95rem;
+  }
+  .ms-doc-article-wide ul,
+  .ms-doc-article-wide ol {
+    margin-bottom: 0.5rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-article-wide li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-wide p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide > :last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-section-intro ul,
+  .ms-doc-section-intro ol {
+    margin-bottom: 0.65rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-section-intro li {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-section-intro > :last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 767.98px) {
+    .ms-doc-section-media img {
+      aspect-ratio: 16 / 9.5;
+      max-height: 220px;
+    }
+    .ms-doc-article-grid,
+    .ms-doc-topic-grid {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .ms-doc-article-media,
+    .ms-doc-topic-media {
+      width: 100%;
+    }
   }
   .bd-content > p,
   .bd-content > ul li,
@@ -829,16 +997,96 @@
     margin: 2rem 0;
     opacity: 1;
   }
-  .bd-content pre {
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
+  .bd-content div.highlighter-rouge {
+    margin: 1.15rem 0;
   }
+  .bd-content div.highlight,
+  .bd-content .highlight {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0;
+    border-radius: 0;
+  }
+  .bd-content pre,
+  .bd-content .highlight pre {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    padding: 1.05rem 1.25rem !important;
+    margin: 0 !important;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.68;
+  }
+  .bd-content pre code,
+  .bd-content .highlight pre code {
+    background: transparent !important;
+    color: #f1f5f9 !important;
+    padding: 0 !important;
+    font-size: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  /* High-contrast Dark Studio Rouge Syntax Palette (WCAG AAA on #0f172a) */
+  .bd-content .highlight .p,
+  .bd-content .highlight .pi { color: #38bdf8 !important; font-weight: 600; }
+  .bd-content .highlight .gh,
+  .bd-content .highlight .gu { color: #93c5fd !important; font-weight: 700; }
+  .bd-content .highlight .gs { color: #ffffff !important; font-weight: 700; }
+  .bd-content .highlight .ge,
+  .bd-content .highlight .ges { color: #e2e8f0 !important; font-style: italic; }
+  .bd-content .highlight .gt { color: #a5b4fc !important; }
+  .bd-content .highlight .sb,
+  .bd-content .highlight .s,
+  .bd-content .highlight .s1,
+  .bd-content .highlight .s2,
+  .bd-content .highlight .sc,
+  .bd-content .highlight .sh,
+  .bd-content .highlight .si,
+  .bd-content .highlight .sr,
+  .bd-content .highlight .ss,
+  .bd-content .highlight .sx { color: #86efac !important; }
+  .bd-content .highlight .nv,
+  .bd-content .highlight .na,
+  .bd-content .highlight .nl { color: #fcd34d !important; }
+  .bd-content .highlight .se { color: #f9a8d4 !important; font-weight: 600; }
+  .bd-content .highlight .nt,
+  .bd-content .highlight .k,
+  .bd-content .highlight .kc,
+  .bd-content .highlight .kd,
+  .bd-content .highlight .kn,
+  .bd-content .highlight .kp,
+  .bd-content .highlight .kr,
+  .bd-content .highlight .kt,
+  .bd-content .highlight .o { color: #c4b5fd !important; }
+  .bd-content .highlight .m,
+  .bd-content .highlight .mi,
+  .bd-content .highlight .mf,
+  .bd-content .highlight .mh,
+  .bd-content .highlight .mo,
+  .bd-content .highlight .nb,
+  .bd-content .highlight .nc,
+  .bd-content .highlight .nf,
+  .bd-content .highlight .nn,
+  .bd-content .highlight .no { color: #7dd3fc !important; }
+  .bd-content .highlight .c,
+  .bd-content .highlight .c1,
+  .bd-content .highlight .cm,
+  .bd-content .highlight .cp,
+  .bd-content .highlight .cs,
+  .bd-content .highlight .go,
+  .bd-content .highlight .gp { color: #94a3b8 !important; }
+  .bd-content .highlight .gd,
+  .bd-content .highlight .err,
+  .bd-content .highlight .gr { color: #fca5a5 !important; }
+  .bd-content .highlight .gi { color: #86efac !important; }
   .bd-content code:not(pre code) {
     background: #f1f5f9;
-    color: #1e293b;
-    padding: 0.12rem 0.38rem;
+    color: #0f172a;
+    padding: 0.14rem 0.42rem;
     border-radius: 5px;
     font-size: 0.86em;
+    border: 1px solid #e2e8f0;
   }
 </style>
 
@@ -1159,92 +1407,229 @@
   </ol>
 </blockquote>
 
-<hr />
+<section class="ms-doc-section">
+  <h2 id="die-zentralen-markdown2-erweiterungen-im-berblick">1. Die zentralen Markdown2-Erweiterungen im Überblick</h2>
 
-<h2 id="1-die-zentralen-markdown2-erweiterungen-im-überblick">1. Die zentralen Markdown2-Erweiterungen im Überblick</h2>
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/syntax_extended_banner.jpg" alt="1. Die zentralen Markdown2-Erweiterungen im Überblick" loading="lazy" />
+</figure>
 
-<h3 id="1-bildgröße-ausrichtung-seitenverhältnis--bildunterschriften-altimgapngw60-center">1. Bildgröße, Ausrichtung, Seitenverhältnis &amp; Bildunterschriften (<code class="language-plaintext highlighter-rouge">![Alt](./img/a.png){w=60% center}</code>)</h3>
-<ul>
-  <li>Steuert Breite, Ausrichtung, Schatten, runde Ecken und Bildunterschrift kompakt hinter dem Bild; beim GitHub-Export erfolgt automatische Umwandlung in <code class="language-plaintext highlighter-rouge">&lt;p align="center"&gt;&lt;img ...&gt;&lt;/p&gt;</code>.</li>
-  <li>Zwei Bilder nebeneinander (<code class="language-plaintext highlighter-rouge">{w=48%}</code>) sowie Obsidian-Größenangaben (<code class="language-plaintext highlighter-rouge">![Alt|480x320](./a.png)</code>, Apple-Engine) werden ebenfalls unterstützt.</li>
-</ul>
+  <article class="ms-doc-article">
+    <h3 id="bildgre-ausrichtung-seitenverhltnis--bildunterschriften-altimgapngw60-center">1. Bildgröße, Ausrichtung, Seitenverhältnis &amp; Bildunterschriften (<code class="language-plaintext highlighter-rouge">![Alt](./img/a.png){w=60% center}</code>)</h3>
 
-<h3 id="2-mehrspalten-layout-columnsratio46-divider--">2. Mehrspalten-Layout (<code class="language-plaintext highlighter-rouge">:::columns{ratio=4:6 divider}</code> + <code class="language-plaintext highlighter-rouge">|||</code>)</h3>
-<ul>
-  <li>Erstellt 2- bis 4-spaltige Layouts und Kartenansichten ohne rohes HTML; beim GitHub-Export automatisch in Standard-HTML-<code class="language-plaintext highlighter-rouge">&lt;table&gt;</code> konvertiert.</li>
-</ul>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_ai_image_svg.jpg" alt="1. Bildgröße, Ausrichtung, Seitenverhältnis &amp; Bildunterschriften (![Alt](./img/a.png){w=60% center})" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<h3 id="3-callout-hervorhebungsboxen-callouttip-titletipp">3. Callout-Hervorhebungsboxen (<code class="language-plaintext highlighter-rouge">:::callout{tip title="Tipp"}</code>)</h3>
-<ul>
-  <li>Stellt <code class="language-plaintext highlighter-rouge">note</code>, <code class="language-plaintext highlighter-rouge">info</code>, <code class="language-plaintext highlighter-rouge">tip</code>, <code class="language-plaintext highlighter-rouge">warning</code> und <code class="language-plaintext highlighter-rouge">danger</code> dar (für neue Dokumente empfehlen wir ab <code class="language-plaintext highlighter-rouge">v1.1.1</code> die 8-farbigen <code class="language-plaintext highlighter-rouge">&gt; [!Farbe]</code>-Zitate); GitHub-Export erzeugt offizielle <code class="language-plaintext highlighter-rouge">&gt; [!TIP]</code>-Alerts.</li>
-</ul>
+        <ul>
+          <li>Steuert Breite, Ausrichtung, Schatten, runde Ecken und Bildunterschrift kompakt hinter dem Bild; beim GitHub-Export erfolgt automatische Umwandlung in <code class="language-plaintext highlighter-rouge">&lt;p align="center"&gt;&lt;img ...&gt;&lt;/p&gt;</code>.</li>
+          <li>Zwei Bilder nebeneinander (<code class="language-plaintext highlighter-rouge">{w=48%}</code>) sowie Obsidian-Größenangaben (<code class="language-plaintext highlighter-rouge">![Alt|480x320](./a.png)</code>, Apple-Engine) werden ebenfalls unterstützt.</li>
+        </ul>
 
-<h3 id="4-modulare-dokument-includes-kapitel-1ch1md">4. Modulare Dokument-Includes (<code class="language-plaintext highlighter-rouge">![Kapitel 1](./ch1.md)</code>)</h3>
-<ul>
-  <li>Bindet aufgeteilte <code class="language-plaintext highlighter-rouge">.md</code>-Kapitel inline in ein Master-Dokument ein und führt sie per Export (<code class="language-plaintext highlighter-rouge">⇧⌘M</code>) zu einer einzelnen <code class="language-plaintext highlighter-rouge">.md</code>-Datei zusammen.</li>
-</ul>
+      </div>
+</div>
+  </article>
 
-<h3 id="5-textmarker-offline-latexmathml--yaml-frontmatter">5. Textmarker, Offline-LaTeX→MathML &amp; YAML-Frontmatter</h3>
-<ul>
-  <li>Gelber Textmarker (<code class="language-plaintext highlighter-rouge">==Wichtig==</code>), 100 % offline gerenderte Formeln (<code class="language-plaintext highlighter-rouge">$E=mc^2$</code>, <code class="language-plaintext highlighter-rouge">$$ ... $$</code>) und dezente graue Metadatenkarten (<code class="language-plaintext highlighter-rouge">--- ... ---</code>).</li>
-</ul>
+  <article class="ms-doc-article">
+    <h3 id="mehrspalten-layout-columnsratio46-divider--">2. Mehrspalten-Layout (<code class="language-plaintext highlighter-rouge">:::columns{ratio=4:6 divider}</code> + <code class="language-plaintext highlighter-rouge">|||</code>)</h3>
 
-<h3 id="6-6-offline-mermaid-diagrammtypen--einheitliche--medieneinbettung-youtube--mp4--mp3">6. 6 Offline-Mermaid-Diagrammtypen &amp; einheitliche <code class="language-plaintext highlighter-rouge">![]()</code>-Medieneinbettung (YouTube · MP4 · MP3)</h3>
-<ul>
-  <li>Rendert <code class="language-plaintext highlighter-rouge">flowchart</code>, <code class="language-plaintext highlighter-rouge">sequenceDiagram</code>, <code class="language-plaintext highlighter-rouge">stateDiagram-v2</code>, <code class="language-plaintext highlighter-rouge">mindmap</code>, <code class="language-plaintext highlighter-rouge">pie</code> und <code class="language-plaintext highlighter-rouge">erDiagram</code> zu 100 % offline als Vektor-SVG und spielt über ein einziges <code class="language-plaintext highlighter-rouge">![]()</code>-Format Bilder, YouTube-Videos sowie lokale/externe Videos (<code class="language-plaintext highlighter-rouge">.mp4</code>, <code class="language-plaintext highlighter-rouge">.webm</code>, <code class="language-plaintext highlighter-rouge">.mov</code>, <code class="language-plaintext highlighter-rouge">.m4v</code>, <code class="language-plaintext highlighter-rouge">.ogv</code>) und Audios (<code class="language-plaintext highlighter-rouge">.mp3</code>, <code class="language-plaintext highlighter-rouge">.wav</code>, <code class="language-plaintext highlighter-rouge">.m4a</code>, <code class="language-plaintext highlighter-rouge">.ogg</code>, <code class="language-plaintext highlighter-rouge">.aac</code>, <code class="language-plaintext highlighter-rouge">.flac</code>, <code class="language-plaintext highlighter-rouge">.opus</code>) per nativem HTML5-Player und Byte-Range-Streaming ab.</li>
-</ul>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_syntax_columns_layout.jpg" alt="2. Mehrspalten-Layout (:::columns{ratio=4:6 divider} + |||)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<h3 id="7-8-offline-vektordiagramme--chart---graph---klappblöcke-collapse">7. 8 Offline-Vektordiagramme (<code class="language-plaintext highlighter-rouge"> </code><code class="language-plaintext highlighter-rouge">chart ` / `</code><code class="language-plaintext highlighter-rouge">graph </code>) &amp; Klappblöcke (<code class="language-plaintext highlighter-rouge">:::collapse</code>)</h3>
-<ul>
-  <li>Zeichnet Balken (<code class="language-plaintext highlighter-rouge">bar</code>), horizontale Balken (<code class="language-plaintext highlighter-rouge">hbar</code>), Linien (<code class="language-plaintext highlighter-rouge">line</code>), Flächen (<code class="language-plaintext highlighter-rouge">area</code>), Kreis (<code class="language-plaintext highlighter-rouge">pie</code>), Ring (<code class="language-plaintext highlighter-rouge">donut</code>), Netz (<code class="language-plaintext highlighter-rouge">radar</code>) und Streudiagramme (<code class="language-plaintext highlighter-rouge">scatter</code>) 100 % offline als Vektor-SVG samt Chart-Menü und Inline-Editor (Edit/Apply).</li>
-  <li><code class="language-plaintext highlighter-rouge">:::collapse Titel</code>, <code class="language-plaintext highlighter-rouge">:::collapse{title="Titel" open}</code> und <code class="language-plaintext highlighter-rouge">:::details</code> bieten Klick-Umschaltung in der Vorschau, verlustfreies Round-Trip-Editing und automatische Umwandlung in <code class="language-plaintext highlighter-rouge">&lt;details&gt;&lt;summary&gt;</code> beim GitHub-Export.</li>
-</ul>
+        <ul>
+          <li>Erstellt 2- bis 4-spaltige Layouts und Kartenansichten ohne rohes HTML; beim GitHub-Export automatisch in Standard-HTML-<code class="language-plaintext highlighter-rouge">&lt;table&gt;</code> konvertiert.</li>
+        </ul>
 
-<hr />
+      </div>
+</div>
+  </article>
 
-<h2 id="2-plattform-unterstützung-im-vergleich">2. Plattform-Unterstützung im Vergleich</h2>
+  <article class="ms-doc-article">
+    <h3 id="callout-hervorhebungsboxen-callouttip-titletipp">3. Callout-Hervorhebungsboxen (<code class="language-plaintext highlighter-rouge">:::callout{tip title="Tipp"}</code>)</h3>
 
-<h3 id="macos--ipad--iphone-gemeinsame-marksketch-engine">macOS · iPad · iPhone (gemeinsame MarkSketch Engine)</h3>
-<ul>
-  <li><strong>Vollständiges Markdown2</strong>, <strong>Dokument-Includes (<code class="language-plaintext highlighter-rouge">![Titel](./sub.md)</code>)</strong>, <strong>Obsidian <code class="language-plaintext highlighter-rouge">|WxH</code>-Bildsyntax</strong> und <strong>dauerhaft kostenloser GitHub-Export</strong>.</li>
-  <li>Auf macOS zusätzlich: <strong>Drag-Resize in der Vorschau, schwebende Spalten-Leiste, Block auslagern (<code class="language-plaintext highlighter-rouge">⌥⌘E</code>), automatisches Aufteilen und kombiniertes <code class="language-plaintext highlighter-rouge">.md</code> exportieren (<code class="language-plaintext highlighter-rouge">⇧⌘M</code>)</strong>.</li>
-</ul>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_syntax_lists_quotes.jpg" alt="3. Callout-Hervorhebungsboxen (:::callout{tip title=&quot;Tipp&quot;})" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<h3 id="windows-marksketchcore-c">Windows (<code class="language-plaintext highlighter-rouge">MarkSketch.Core</code> C#)</h3>
-<ul>
-  <li><strong>Kern-Markdown2</strong> (<code class="language-plaintext highlighter-rouge">w=</code>, <code class="language-plaintext highlighter-rouge">center</code>, <code class="language-plaintext highlighter-rouge">shadow</code>, <code class="language-plaintext highlighter-rouge">rounded</code>, <code class="language-plaintext highlighter-rouge">caption=</code>, <code class="language-plaintext highlighter-rouge">:::columns</code>, <code class="language-plaintext highlighter-rouge">:::callout</code>, <code class="language-plaintext highlighter-rouge">==</code>, <code class="language-plaintext highlighter-rouge">$$</code>, Frontmatter), <strong>Dokument-Includes (<code class="language-plaintext highlighter-rouge">![Titel](./sub.md)</code>)</strong> sowie <strong>dauerhaft kostenloser GitHub-Export</strong>.</li>
-</ul>
+        <ul>
+          <li>Stellt <code class="language-plaintext highlighter-rouge">note</code>, <code class="language-plaintext highlighter-rouge">info</code>, <code class="language-plaintext highlighter-rouge">tip</code>, <code class="language-plaintext highlighter-rouge">warning</code> und <code class="language-plaintext highlighter-rouge">danger</code> dar (für neue Dokumente empfehlen wir ab <code class="language-plaintext highlighter-rouge">v1.1.1</code> die 8-farbigen <code class="language-plaintext highlighter-rouge">&gt; [!Farbe]</code>-Zitate); GitHub-Export erzeugt offizielle <code class="language-plaintext highlighter-rouge">&gt; [!TIP]</code>-Alerts.</li>
+        </ul>
 
-<h3 id="android-commarkquillappcore-reines-java">Android (<code class="language-plaintext highlighter-rouge">com.markquill.app.core</code> reines Java)</h3>
-<ul>
-  <li><strong>Kern-Markdown2</strong> (<code class="language-plaintext highlighter-rouge">w=</code>, <code class="language-plaintext highlighter-rouge">center</code>, <code class="language-plaintext highlighter-rouge">right</code>, <code class="language-plaintext highlighter-rouge">shadow</code>, <code class="language-plaintext highlighter-rouge">border</code>, <code class="language-plaintext highlighter-rouge">round/radius</code>, <code class="language-plaintext highlighter-rouge">caption=</code>, <code class="language-plaintext highlighter-rouge">:::columns</code>, <code class="language-plaintext highlighter-rouge">:::callout</code>, <code class="language-plaintext highlighter-rouge">==</code>, <code class="language-plaintext highlighter-rouge">$$</code>, Frontmatter) sowie <strong>dauerhaft kostenloser GitHub-Export</strong>.</li>
-  <li><em>(Dokument-Includes <code class="language-plaintext highlighter-rouge">![Titel](./sub.md)</code> folgen in künftigen Updates.)</em></li>
-</ul>
+      </div>
+</div>
+  </article>
 
-<hr />
+  <article class="ms-doc-article">
+    <h3 id="modulare-dokument-includes-kapitel-1ch1md">4. Modulare Dokument-Includes (<code class="language-plaintext highlighter-rouge">![Kapitel 1](./ch1.md)</code>)</h3>
 
-<h2 id="3-detailkapitel-erweitertes-markdown2">3. Detailkapitel Erweitertes Markdown2</h2>
-<ol>
-  <li><a href="/de/syntax/extended/01-image-layout.html">2.1 Bildgröße, Ausrichtung, Seitenverhältnis &amp; Bildunterschriften (<code class="language-plaintext highlighter-rouge">{...}</code>)</a></li>
-  <li><a href="/de/syntax/extended/02-columns.html">2.2 Mehrspalten-Layout (<code class="language-plaintext highlighter-rouge">:::columns</code> + <code class="language-plaintext highlighter-rouge">|||</code>)</a></li>
-  <li><a href="/de/syntax/extended/03-callouts.html">2.3 Callout-Hervorhebungsboxen (<code class="language-plaintext highlighter-rouge">:::callout</code>)</a></li>
-  <li><a href="/de/syntax/extended/04-includes.html">2.4 Modulare Dokumentaufteilung &amp; Inline-Includes (<code class="language-plaintext highlighter-rouge">![Titel](./datei.html)</code>)</a></li>
-  <li><a href="/de/syntax/extended/05-highlight-math-yaml.html">2.5 Textmarker, Offline-MathML, Frontmatter &amp; GitHub-Export</a></li>
-  <li><a href="/de/syntax/extended/06-mermaid-youtube.html">2.6 6 Offline-Mermaid-Diagramme &amp; einheitliche <code class="language-plaintext highlighter-rouge">![]()</code>-Medieneinbettung</a></li>
-  <li><a href="/de/syntax/extended/07-charts-collapse.html">2.7 8 Offline-Vektordiagramme (<code class="language-plaintext highlighter-rouge">chart</code>/<code class="language-plaintext highlighter-rouge">graph</code>) &amp; Klappblöcke (<code class="language-plaintext highlighter-rouge">:::collapse</code>)</a></li>
-</ol>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/strength_01_local_tabs.jpg" alt="4. Modulare Dokument-Includes (![Kapitel 1](./ch1.md))" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<hr />
+        <ul>
+          <li>Bindet aufgeteilte <code class="language-plaintext highlighter-rouge">.md</code>-Kapitel inline in ein Master-Dokument ein und führt sie per Export (<code class="language-plaintext highlighter-rouge">⇧⌘M</code>) zu einer einzelnen <code class="language-plaintext highlighter-rouge">.md</code>-Datei zusammen.</li>
+        </ul>
 
-<table>
-  <tbody>
-    <tr>
-      <td><a href="/de/syntax/">← Syntax-Startseite</a></td>
-      <td><a href="/de/syntax/standard/">Standard-Markdown ansehen</a></td>
-      <td><a href="/de/syntax/extended/01-image-layout.html">Weiter: 2.1 Bildgröße &amp; Ausrichtung →</a></td>
-    </tr>
-  </tbody>
-</table>
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="textmarker-offline-latexmathml--yaml-frontmatter">5. Textmarker, Offline-LaTeX→MathML &amp; YAML-Frontmatter</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_syntax_math_code.jpg" alt="5. Textmarker, Offline-LaTeX→MathML &amp; YAML-Frontmatter" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>Gelber Textmarker (<code class="language-plaintext highlighter-rouge">==Wichtig==</code>), 100 % offline gerenderte Formeln (<code class="language-plaintext highlighter-rouge">$E=mc^2$</code>, <code class="language-plaintext highlighter-rouge">$$ ... $$</code>) und dezente graue Metadatenkarten (<code class="language-plaintext highlighter-rouge">--- ... ---</code>).</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="offline-mermaid-diagrammtypen--einheitliche--medieneinbettung-youtube--mp4--mp3">6. 6 Offline-Mermaid-Diagrammtypen &amp; einheitliche <code class="language-plaintext highlighter-rouge">![]()</code>-Medieneinbettung (YouTube · MP4 · MP3)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/feature_markdown2_mermaid.jpg" alt="6. 6 Offline-Mermaid-Diagrammtypen &amp; einheitliche ![]()-Medieneinbettung (YouTube · MP4 · MP3)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>Rendert <code class="language-plaintext highlighter-rouge">flowchart</code>, <code class="language-plaintext highlighter-rouge">sequenceDiagram</code>, <code class="language-plaintext highlighter-rouge">stateDiagram-v2</code>, <code class="language-plaintext highlighter-rouge">mindmap</code>, <code class="language-plaintext highlighter-rouge">pie</code> und <code class="language-plaintext highlighter-rouge">erDiagram</code> zu 100 % offline als Vektor-SVG und spielt über ein einziges <code class="language-plaintext highlighter-rouge">![]()</code>-Format Bilder, YouTube-Videos sowie lokale/externe Videos (<code class="language-plaintext highlighter-rouge">.mp4</code>, <code class="language-plaintext highlighter-rouge">.webm</code>, <code class="language-plaintext highlighter-rouge">.mov</code>, <code class="language-plaintext highlighter-rouge">.m4v</code>, <code class="language-plaintext highlighter-rouge">.ogv</code>) und Audios (<code class="language-plaintext highlighter-rouge">.mp3</code>, <code class="language-plaintext highlighter-rouge">.wav</code>, <code class="language-plaintext highlighter-rouge">.m4a</code>, <code class="language-plaintext highlighter-rouge">.ogg</code>, <code class="language-plaintext highlighter-rouge">.aac</code>, <code class="language-plaintext highlighter-rouge">.flac</code>, <code class="language-plaintext highlighter-rouge">.opus</code>) per nativem HTML5-Player und Byte-Range-Streaming ab.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="offline-vektordiagramme--chart---graph---klappblcke-collapse">7. 8 Offline-Vektordiagramme (<code class="language-plaintext highlighter-rouge"> </code><code class="language-plaintext highlighter-rouge">chart ` / `</code><code class="language-plaintext highlighter-rouge">graph </code>) &amp; Klappblöcke (<code class="language-plaintext highlighter-rouge">:::collapse</code>)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/strength_04_charts_media.jpg" alt="7. 8 Offline-Vektordiagramme ( chart / graph ) &amp; Klappblöcke (:::collapse)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>Zeichnet Balken (<code class="language-plaintext highlighter-rouge">bar</code>), horizontale Balken (<code class="language-plaintext highlighter-rouge">hbar</code>), Linien (<code class="language-plaintext highlighter-rouge">line</code>), Flächen (<code class="language-plaintext highlighter-rouge">area</code>), Kreis (<code class="language-plaintext highlighter-rouge">pie</code>), Ring (<code class="language-plaintext highlighter-rouge">donut</code>), Netz (<code class="language-plaintext highlighter-rouge">radar</code>) und Streudiagramme (<code class="language-plaintext highlighter-rouge">scatter</code>) 100 % offline als Vektor-SVG samt Chart-Menü und Inline-Editor (Edit/Apply).</li>
+          <li><code class="language-plaintext highlighter-rouge">:::collapse Titel</code>, <code class="language-plaintext highlighter-rouge">:::collapse{title="Titel" open}</code> und <code class="language-plaintext highlighter-rouge">:::details</code> bieten Klick-Umschaltung in der Vorschau, verlustfreies Round-Trip-Editing und automatische Umwandlung in <code class="language-plaintext highlighter-rouge">&lt;details&gt;&lt;summary&gt;</code> beim GitHub-Export.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="plattform-untersttzung-im-vergleich">2. Plattform-Unterstützung im Vergleich</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/start-ecosystem.jpg" alt="2. Plattform-Unterstützung im Vergleich" loading="lazy" />
+</figure>
+
+  <article class="ms-doc-article">
+    <h3 id="macos--ipad--iphone-gemeinsame-marksketch-engine">macOS · iPad · iPhone (gemeinsame MarkSketch Engine)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_01_mac.jpg" alt="macOS · iPad · iPhone (gemeinsame MarkSketch Engine)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>Vollständiges Markdown2</strong>, <strong>Dokument-Includes (<code class="language-plaintext highlighter-rouge">![Titel](./sub.md)</code>)</strong>, <strong>Obsidian <code class="language-plaintext highlighter-rouge">|WxH</code>-Bildsyntax</strong> und <strong>dauerhaft kostenloser GitHub-Export</strong>.</li>
+          <li>Auf macOS zusätzlich: <strong>Drag-Resize in der Vorschau, schwebende Spalten-Leiste, Block auslagern (<code class="language-plaintext highlighter-rouge">⌥⌘E</code>), automatisches Aufteilen und kombiniertes <code class="language-plaintext highlighter-rouge">.md</code> exportieren (<code class="language-plaintext highlighter-rouge">⇧⌘M</code>)</strong>.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="windows-marksketchcore-c">Windows (<code class="language-plaintext highlighter-rouge">MarkSketch.Core</code> C#)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_02_windows.jpg" alt="Windows (MarkSketch.Core C#)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>Kern-Markdown2</strong> (<code class="language-plaintext highlighter-rouge">w=</code>, <code class="language-plaintext highlighter-rouge">center</code>, <code class="language-plaintext highlighter-rouge">shadow</code>, <code class="language-plaintext highlighter-rouge">rounded</code>, <code class="language-plaintext highlighter-rouge">caption=</code>, <code class="language-plaintext highlighter-rouge">:::columns</code>, <code class="language-plaintext highlighter-rouge">:::callout</code>, <code class="language-plaintext highlighter-rouge">==</code>, <code class="language-plaintext highlighter-rouge">$$</code>, Frontmatter), <strong>Dokument-Includes (<code class="language-plaintext highlighter-rouge">![Titel](./sub.md)</code>)</strong> sowie <strong>dauerhaft kostenloser GitHub-Export</strong>.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="android-commarkquillappcore-reines-java">Android (<code class="language-plaintext highlighter-rouge">com.markquill.app.core</code> reines Java)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/platform_04_android.jpg" alt="Android (com.markquill.app.core reines Java)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>Kern-Markdown2</strong> (<code class="language-plaintext highlighter-rouge">w=</code>, <code class="language-plaintext highlighter-rouge">center</code>, <code class="language-plaintext highlighter-rouge">right</code>, <code class="language-plaintext highlighter-rouge">shadow</code>, <code class="language-plaintext highlighter-rouge">border</code>, <code class="language-plaintext highlighter-rouge">round/radius</code>, <code class="language-plaintext highlighter-rouge">caption=</code>, <code class="language-plaintext highlighter-rouge">:::columns</code>, <code class="language-plaintext highlighter-rouge">:::callout</code>, <code class="language-plaintext highlighter-rouge">==</code>, <code class="language-plaintext highlighter-rouge">$$</code>, Frontmatter) sowie <strong>dauerhaft kostenloser GitHub-Export</strong>.</li>
+          <li><em>(Dokument-Includes <code class="language-plaintext highlighter-rouge">![Titel](./sub.md)</code> folgen in künftigen Updates.)</em></li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="detailkapitel-erweitertes-markdown2">3. Detailkapitel Erweitertes Markdown2</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/manual_03_syntax.jpg" alt="3. Detailkapitel Erweitertes Markdown2" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <ol>
+      <li><a href="/de/syntax/extended/01-image-layout.html">2.1 Bildgröße, Ausrichtung, Seitenverhältnis &amp; Bildunterschriften (<code class="language-plaintext highlighter-rouge">{...}</code>)</a></li>
+      <li><a href="/de/syntax/extended/02-columns.html">2.2 Mehrspalten-Layout (<code class="language-plaintext highlighter-rouge">:::columns</code> + <code class="language-plaintext highlighter-rouge">|||</code>)</a></li>
+      <li><a href="/de/syntax/extended/03-callouts.html">2.3 Callout-Hervorhebungsboxen (<code class="language-plaintext highlighter-rouge">:::callout</code>)</a></li>
+      <li><a href="/de/syntax/extended/04-includes.html">2.4 Modulare Dokumentaufteilung &amp; Inline-Includes (<code class="language-plaintext highlighter-rouge">![Titel](./datei.html)</code>)</a></li>
+      <li><a href="/de/syntax/extended/05-highlight-math-yaml.html">2.5 Textmarker, Offline-MathML, Frontmatter &amp; GitHub-Export</a></li>
+      <li><a href="/de/syntax/extended/06-mermaid-youtube.html">2.6 6 Offline-Mermaid-Diagramme &amp; einheitliche <code class="language-plaintext highlighter-rouge">![]()</code>-Medieneinbettung</a></li>
+      <li><a href="/de/syntax/extended/07-charts-collapse.html">2.7 8 Offline-Vektordiagramme (<code class="language-plaintext highlighter-rouge">chart</code>/<code class="language-plaintext highlighter-rouge">graph</code>) &amp; Klappblöcke (<code class="language-plaintext highlighter-rouge">:::collapse</code>)</a></li>
+    </ol>
+
+    <hr />
+
+    <table>
+      <tbody>
+        <tr>
+          <td><a href="/de/syntax/">← Syntax-Startseite</a></td>
+          <td><a href="/de/syntax/standard/">Standard-Markdown ansehen</a></td>
+          <td><a href="/de/syntax/extended/01-image-layout.html">Weiter: 2.1 Bildgröße &amp; Ausrichtung →</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+</section>
 
     </div>
 
@@ -1345,23 +1730,54 @@
     background: #4ade80;
     display: inline-block;
   }
-  .mq-footer-mail {
+  .mq-footer-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .mq-footer-mail-inline {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 5px;
+    color: #475569;
     font-weight: 600;
-    color: #334155;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 999px;
-    padding: 4px 12px;
     text-decoration: none;
-    transition: border-color 0.14s ease, color 0.14s ease;
+    transition: color 0.14s ease;
   }
-  .mq-footer-mail:hover {
-    border-color: #2563eb;
+  .mq-footer-mail-inline:hover {
     color: #2563eb;
+  }
+  .mq-footer-langs {
+    border-top: 1px solid #eef2f6;
+    padding: 0.85rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.79rem;
+  }
+  .mq-footer-lang-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.79rem;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.14s ease, background 0.14s ease;
+  }
+  .mq-footer-lang-link:hover {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.06);
+  }
+  .mq-footer-lang-link.is-active {
+    color: #0f172a;
+    font-weight: 700;
+    background: #e2e8f0;
   }
   .mq-footer-bottom {
     border-top: 1px solid #e2e8f0;
@@ -1383,9 +1799,9 @@
 
 <footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 pb-4 align-items-start">
-      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
-      <div class="col-lg-4">
+    <div class="row g-4 pb-4 align-items-start justify-content-between">
+      <!-- 좌측: 브랜드 소개 + 공식 스토어 버튼 + 5대 플랫폼 목록 -->
+      <div class="col-lg-5">
         <div class="d-flex align-items-center gap-2 mb-2">
           <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
@@ -1426,113 +1842,106 @@
           </a>
         </div>
 
-        <a href="mailto:support@jiny.app" class="mq-footer-mail">
-          <i class="bi bi-envelope"></i>
-          <span>support@jiny.app</span>
-        </a>
+        <!-- 5대 플랫폼 목록 (스토어 버튼 하단) -->
+        <div class="mq-footer-platforms">
+          <span>macOS</span><span>·</span><span>Windows</span><span>·</span><span>iPad</span><span>·</span><span>iPhone</span><span>·</span><span>Android</span>
+        </div>
       </div>
 
-      <!-- 2열: 제품 -->
-      <div class="col-6 col-md-4 col-lg-2">
-        <div class="mq-footer-heading">Produkt</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/de/feature.html" class="mq-footer-link">Funktionen</a>
-          </li>
-          
-          <li>
-            <a href="/de/pricing.html" class="mq-footer-link">Preise & Pläne</a>
-          </li>
-          
-          <li>
-            <a href="/de/download.html" class="mq-footer-link">Download-Center</a>
-          </li>
-          
-          <li>
-            <a href="/de/start/getting-started/01-install.html" class="mq-footer-link">Installation</a>
-          </li>
-          
-          <li>
-            <a href="/de/changelog.html" class="mq-footer-link">Änderungsprotokoll (v1.1.1)</a>
-          </li>
-          
-        </ul>
-      </div>
+      <!-- 우측: 제품 & 매뉴얼 2열 배치 -->
+      <div class="col-lg-6 ms-lg-auto">
+        <div class="row g-4 justify-content-lg-end">
+          <div class="col-6 col-sm-5 col-lg-5">
+            <div class="mq-footer-heading">Produkt</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/de/feature.html" class="mq-footer-link">Funktionen</a>
+              </li>
+              
+              <li>
+                <a href="/de/pricing.html" class="mq-footer-link">Preise & Pläne</a>
+              </li>
+              
+              <li>
+                <a href="/de/download.html" class="mq-footer-link">Download-Center</a>
+              </li>
+              
+              <li>
+                <a href="/de/start/getting-started/01-install.html" class="mq-footer-link">Installation</a>
+              </li>
+              
+              <li>
+                <a href="/de/changelog.html" class="mq-footer-link">Änderungsprotokoll (v1.1.1)</a>
+              </li>
+              
+            </ul>
+          </div>
 
-      <!-- 3열: 매뉴얼 -->
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">Dokumentation</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/de/start/"
-               
-               class="mq-footer-link">Benutzerhandbuch</a>
-          </li>
-          
-          <li>
-            <a href="/de/syntax/"
-               
-               class="mq-footer-link">Standard- & Markdown2-Syntax</a>
-          </li>
-          
-          <li>
-            <a href="/de/syntax/extended/07-charts-collapse.html"
-               
-               class="mq-footer-link">8 Offline-Charts & Collapse</a>
-          </li>
-          
-          <li>
-            <a href="/de/start/export/01-export-formats.html"
-               
-               class="mq-footer-link">7 Exportformate (PPTX·DOCX)</a>
-          </li>
-          
-          <li>
-            <a href="/de/start/workspace/01-workspace-explorer.html"
-               
-               class="mq-footer-link">Arbeitsbereiche</a>
-          </li>
-          
-        </ul>
-      </div>
-
-      <!-- 4열: 특화 기능 · 지원 -->
-      <div class="col-12 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">Tools & Support</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/de/annotation/" class="mq-footer-link">Tinte, Folien & MP4</a>
-          </li>
-          
-          <li>
-            <a href="/de/git/" class="mq-footer-link">Integriertes Git</a>
-          </li>
-          
-          <li>
-            <a href="/de/ai/" class="mq-footer-link">BYOK-KI-Studio</a>
-          </li>
-          
-          <li>
-            <a href="/de/support.html" class="mq-footer-link">Support & FAQ</a>
-          </li>
-          
-          <li>
-            <a href="/de/privacy.html" class="mq-footer-link">AGB & Datenschutz</a>
-          </li>
-          
-        </ul>
+          <div class="col-6 col-sm-6 col-lg-5">
+            <div class="mq-footer-heading">Dokumentation</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/de/start/"
+                   
+                   class="mq-footer-link">Benutzerhandbuch</a>
+              </li>
+              
+              <li>
+                <a href="/de/syntax/"
+                   
+                   class="mq-footer-link">Standard- & Markdown2-Syntax</a>
+              </li>
+              
+              <li>
+                <a href="/de/syntax/extended/07-charts-collapse.html"
+                   
+                   class="mq-footer-link">8 Offline-Charts & Collapse</a>
+              </li>
+              
+              <li>
+                <a href="/de/start/export/01-export-formats.html"
+                   
+                   class="mq-footer-link">7 Exportformate (PPTX·DOCX)</a>
+              </li>
+              
+              <li>
+                <a href="/de/start/workspace/01-workspace-explorer.html"
+                   
+                   class="mq-footer-link">Arbeitsbereiche</a>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <!-- 하단 언어 선택 바 (7개 국어 · 중앙 배치) -->
+    <div class="mq-footer-langs" aria-label="Language selection">
+      <a href="/" class="mq-footer-lang-link " data-lang="en">English</a>
+      <a href="/ko/" class="mq-footer-lang-link " data-lang="ko">한국어</a>
+      <a href="/jp/" class="mq-footer-lang-link " data-lang="jp">日本語</a>
+      <a href="/zh/" class="mq-footer-lang-link " data-lang="zh">中文</a>
+      <a href="/de/" class="mq-footer-lang-link is-active" data-lang="de">Deutsch</a>
+      <a href="/es/" class="mq-footer-lang-link " data-lang="es">Español</a>
+      <a href="/fr/" class="mq-footer-lang-link " data-lang="fr">Français</a>
+    </div>
+
+    <!-- 하단 바: 그레이스케일 로고 + 저작권 + 문의 메일 + 정책 링크 -->
     <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mq-footer-gray-brand text-secondary">
         <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
         <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. Alle Rechte vorbehalten.</span>
-        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
+        <span class="text-muted">·</span>
+        <a href="mailto:support@jiny.app" class="mq-footer-mail-inline">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>support@jiny.app</span>
+        </a>
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
         <a href="/de/support.html" class="mq-footer-link" style="font-size: 0.79rem;">Support</a>

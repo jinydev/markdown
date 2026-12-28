@@ -770,22 +770,190 @@
     margin-top: 0.25rem;
     margin-bottom: 1.15rem;
   }
-  .bd-content > h2 {
-    font-size: 1.32rem;
-    font-weight: 750;
+  .bd-content > h2,
+  .bd-content section.ms-doc-section > h2,
+  .bd-content section.ms-doc-major > h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
     color: #0f172a;
     margin-top: 2.35rem;
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.45rem;
-    border-bottom: 1px solid #eef2f6;
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
     letter-spacing: -0.015em;
   }
-  .bd-content > h3 {
+  .bd-content > h3,
+  .bd-content article.ms-doc-article > h3,
+  .bd-content section.ms-doc-topic > h3 {
     font-size: 1.08rem;
     font-weight: 700;
-    color: #1e293b;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 0.95rem;
+  }
+  .bd-content > h3 {
     margin-top: 1.65rem;
     margin-bottom: 0.6rem;
+  }
+  /* Semantic editorial hierarchy:
+     - <section class="ms-doc-section"> (##): Title -> Wide Visual Image -> Overview Explanation -> nested <article>s
+     - <article class="ms-doc-article"> (###): Title -> Left Thumbnail + generous 2rem gap + Right Lead & Bullets
+       (Mobile <768px: Title -> Thumbnail -> Lead -> Bullets vertically) */
+  .ms-doc-section {
+    padding: 0.6rem 0 1.4rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+  .ms-doc-section > h2 {
+    margin-top: 1.35rem !important;
+  }
+  .ms-doc-section-media {
+    margin: 0.95rem 0 1rem;
+  }
+  .ms-doc-section-media img {
+    width: 100%;
+    aspect-ratio: 16 / 8.5;
+    max-height: 300px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-section-intro {
+    margin-bottom: 1.35rem;
+  }
+  .ms-doc-section-intro p {
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-section-intro p:first-child {
+    font-weight: 500;
+    color: #1e293b;
+  }
+  .ms-doc-section-intro p:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article,
+  .ms-doc-topic {
+    padding: 1.45rem 0 1.55rem;
+    border-top: 1px solid #eef2f6;
+  }
+  .ms-doc-article:last-child {
+    padding-bottom: 0.45rem;
+  }
+  .ms-doc-article-grid,
+  .ms-doc-topic-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .ms-doc-article-media,
+  .ms-doc-topic-media {
+    width: 215px;
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .ms-doc-article-media img,
+  .ms-doc-topic-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-article-body,
+  .ms-doc-topic-body {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .ms-doc-article-lead,
+  .ms-doc-article-body > p:first-child,
+  .ms-doc-topic-lead {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1.65;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+  }
+  .ms-doc-article-body ul,
+  .ms-doc-article-body ol,
+  .ms-doc-topic-body ul,
+  .ms-doc-topic-body ol {
+    margin-bottom: 0;
+    padding-left: 1.2rem;
+  }
+  .ms-doc-article-body li,
+  .ms-doc-topic-body li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-body li:last-child,
+  .ms-doc-topic-body li:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article-body > p:not(.ms-doc-article-lead) {
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide {
+    margin-top: 0.95rem;
+  }
+  .ms-doc-article-wide ul,
+  .ms-doc-article-wide ol {
+    margin-bottom: 0.5rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-article-wide li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-wide p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide > :last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-section-intro ul,
+  .ms-doc-section-intro ol {
+    margin-bottom: 0.65rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-section-intro li {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-section-intro > :last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 767.98px) {
+    .ms-doc-section-media img {
+      aspect-ratio: 16 / 9.5;
+      max-height: 220px;
+    }
+    .ms-doc-article-grid,
+    .ms-doc-topic-grid {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .ms-doc-article-media,
+    .ms-doc-topic-media {
+      width: 100%;
+    }
   }
   .bd-content > p,
   .bd-content > ul li,
@@ -829,16 +997,96 @@
     margin: 2rem 0;
     opacity: 1;
   }
-  .bd-content pre {
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
+  .bd-content div.highlighter-rouge {
+    margin: 1.15rem 0;
   }
+  .bd-content div.highlight,
+  .bd-content .highlight {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0;
+    border-radius: 0;
+  }
+  .bd-content pre,
+  .bd-content .highlight pre {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    padding: 1.05rem 1.25rem !important;
+    margin: 0 !important;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.68;
+  }
+  .bd-content pre code,
+  .bd-content .highlight pre code {
+    background: transparent !important;
+    color: #f1f5f9 !important;
+    padding: 0 !important;
+    font-size: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  /* High-contrast Dark Studio Rouge Syntax Palette (WCAG AAA on #0f172a) */
+  .bd-content .highlight .p,
+  .bd-content .highlight .pi { color: #38bdf8 !important; font-weight: 600; }
+  .bd-content .highlight .gh,
+  .bd-content .highlight .gu { color: #93c5fd !important; font-weight: 700; }
+  .bd-content .highlight .gs { color: #ffffff !important; font-weight: 700; }
+  .bd-content .highlight .ge,
+  .bd-content .highlight .ges { color: #e2e8f0 !important; font-style: italic; }
+  .bd-content .highlight .gt { color: #a5b4fc !important; }
+  .bd-content .highlight .sb,
+  .bd-content .highlight .s,
+  .bd-content .highlight .s1,
+  .bd-content .highlight .s2,
+  .bd-content .highlight .sc,
+  .bd-content .highlight .sh,
+  .bd-content .highlight .si,
+  .bd-content .highlight .sr,
+  .bd-content .highlight .ss,
+  .bd-content .highlight .sx { color: #86efac !important; }
+  .bd-content .highlight .nv,
+  .bd-content .highlight .na,
+  .bd-content .highlight .nl { color: #fcd34d !important; }
+  .bd-content .highlight .se { color: #f9a8d4 !important; font-weight: 600; }
+  .bd-content .highlight .nt,
+  .bd-content .highlight .k,
+  .bd-content .highlight .kc,
+  .bd-content .highlight .kd,
+  .bd-content .highlight .kn,
+  .bd-content .highlight .kp,
+  .bd-content .highlight .kr,
+  .bd-content .highlight .kt,
+  .bd-content .highlight .o { color: #c4b5fd !important; }
+  .bd-content .highlight .m,
+  .bd-content .highlight .mi,
+  .bd-content .highlight .mf,
+  .bd-content .highlight .mh,
+  .bd-content .highlight .mo,
+  .bd-content .highlight .nb,
+  .bd-content .highlight .nc,
+  .bd-content .highlight .nf,
+  .bd-content .highlight .nn,
+  .bd-content .highlight .no { color: #7dd3fc !important; }
+  .bd-content .highlight .c,
+  .bd-content .highlight .c1,
+  .bd-content .highlight .cm,
+  .bd-content .highlight .cp,
+  .bd-content .highlight .cs,
+  .bd-content .highlight .go,
+  .bd-content .highlight .gp { color: #94a3b8 !important; }
+  .bd-content .highlight .gd,
+  .bd-content .highlight .err,
+  .bd-content .highlight .gr { color: #fca5a5 !important; }
+  .bd-content .highlight .gi { color: #86efac !important; }
   .bd-content code:not(pre code) {
     background: #f1f5f9;
-    color: #1e293b;
-    padding: 0.12rem 0.38rem;
+    color: #0f172a;
+    padding: 0.14rem 0.42rem;
     border-radius: 5px;
     font-size: 0.86em;
+    border: 1px solid #e2e8f0;
   }
 </style>
 
@@ -1535,131 +1783,312 @@
   
 </figure>
 
-<h2 id="1-원클릭-169-슬라이드-발표-시작-p">1. 원클릭 16:9 슬라이드 발표 시작 (<code class="language-plaintext highlighter-rouge">⌥⌘P</code>)</h2>
+<section class="ms-doc-section">
+  <h2 id="p">1. 원클릭 16:9 슬라이드 발표 시작 (<code class="language-plaintext highlighter-rouge">⌥⌘P</code>)</h2>
 
-<h3 id="현재-문단에서-즉시-시작--3가지-슬라이드-분할-기준">현재 문단에서 즉시 시작 &amp; 3가지 슬라이드 분할 기준</h3>
-<ul>
-  <li>상단 툴바의 <strong>발표</strong> 버튼, 메뉴 <strong>보기 → 슬라이드 발표 모드 (<code class="language-plaintext highlighter-rouge">⌥⌘P</code>)</strong>, 또는 커맨드 팔레트(<code class="language-plaintext highlighter-rouge">⇧⌘K</code>)에서 실행하면 <strong>현재 화면 중앙에서 보고 있던 문단이 속한 슬라이드</strong>로 즉시 16:9 발표가 열립니다.</li>
-  <li>상단 분할 메뉴에서 문서 성격에 맞는 슬라이드 분할 방식을 선택할 수 있습니다.
-    <ul>
-      <li><strong>자동 (기본)</strong>: 문서에 <code class="language-plaintext highlighter-rouge">---</code> 구분선이 있으면 구분선 기준, 없으면 <code class="language-plaintext highlighter-rouge">#</code> / <code class="language-plaintext highlighter-rouge">##</code> 제목 기준으로 자동 분할합니다.</li>
-      <li><strong><code class="language-plaintext highlighter-rouge">---</code> 구분선</strong>: 명시적인 수평선(<code class="language-plaintext highlighter-rouge">---</code>)마다 새 슬라이드를 나눕니다.</li>
-      <li><strong><code class="language-plaintext highlighter-rouge"># · ##</code> 제목</strong>: 최상위·중제목 단위로 강의 챕터 슬라이드를 구성합니다.</li>
-    </ul>
-  </li>
-</ul>
-
-<h3 id="화살표-키-역할-분리--자연스러운-트랙패드터치-제스처">화살표 키 역할 분리 &amp; 자연스러운 트랙패드·터치 제스처</h3>
-<ul>
-  <li><strong>슬라이드 이동</strong>: <code class="language-plaintext highlighter-rouge">←</code> / <code class="language-plaintext highlighter-rouge">→</code>, <code class="language-plaintext highlighter-rouge">Space</code> / <code class="language-plaintext highlighter-rouge">⇧Space</code>, <code class="language-plaintext highlighter-rouge">PageDown</code> / <code class="language-plaintext highlighter-rouge">PageUp</code>, <code class="language-plaintext highlighter-rouge">Home</code> / <code class="language-plaintext highlighter-rouge">End</code> (iPad/iPhone은 좌우 스와이프)로 슬라이드를 넘깁니다.</li>
-  <li><strong>긴 슬라이드 스크롤</strong>: <code class="language-plaintext highlighter-rouge">↑</code> / <code class="language-plaintext highlighter-rouge">↓</code>로 슬라이드 내부를 스크롤하며(<code class="language-plaintext highlighter-rouge">⇧↑</code> / <code class="language-plaintext highlighter-rouge">⇧↓</code> 3배속, <code class="language-plaintext highlighter-rouge">⌥↑</code> / <code class="language-plaintext highlighter-rouge">⌥↓</code> 최상단·최하단 이동), 모든 도구 상태에서 2손가락 스크롤 · 핀치 확대 · 스마트 줌이 그대로 동작합니다.</li>
-  <li><strong>iPad Apple Pencil · 갤럭시탭 S-Pen 전용 판서 (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</strong>: iPad 발표 하단 HUD(및 <code class="language-plaintext highlighter-rouge">⋯</code> 메뉴)의 <strong>Pencil 전용 / 손가락+Pencil</strong> 토글과 Android 갤럭시탭 발표·판서 바의 <strong><code class="language-plaintext highlighter-rouge">🖊 S-Pen 전용</code> / <code class="language-plaintext highlighter-rouge">✋ 손가락+펜</code></strong> 토글로 펜과 손가락 역할을 분리합니다. 전용 모드를 켜두면 펜(Apple Pencil · S-Pen)은 포인터 상태에서도 바로 필기만 수행(스마트 팜 리젝션, S-Pen 사이드 버튼 즉시 지우개·호버 커서 지원)하고, 손가락은 슬라이드 스크롤 · 좌/우 페이지 넘김 · 줌 · YouTube 재생 탭을 자유롭게 조작할 수 있습니다.</li>
-  <li><strong>스크롤 잠금 (<code class="language-plaintext highlighter-rouge">S</code>)</strong>: 펜이나 형광펜으로 촘촘하게 필기할 때 화면이 의도치 않게 스크롤되지 않도록 <code class="language-plaintext highlighter-rouge">S</code> 키로 스크롤을 잠그거나 해제합니다.</li>
-</ul>
-
-<hr />
-
-<h2 id="2-한글-입력기-안전-단축키--라이브-판서-도구">2. 한글 입력기 안전 단축키 &amp; 라이브 판서 도구</h2>
-
-<p>발표 중 한/영 키를 바꾸지 않아도 물리 키 위치를 기준으로 모든 단축키가 즉시 작동합니다. 또한 하단 HUD 도구 버튼에 마우스를 올리면 지연 없는 즉시 단축키 툴팁이 표시됩니다.</p>
-
-<h3 id="발표-판서-도구-전환">발표 판서 도구 전환</h3>
-<ul>
-  <li><strong><code class="language-plaintext highlighter-rouge">V</code></strong>: 기본 포인터 (텍스트 선택 · YouTube 재생 · 스크롤)</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">L</code></strong>: 레이저 포인터 (잠시 남았다 사라지는 붉은 궤적)</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">P</code></strong>: 자유곡선 펜 (현재 슬라이드 전용 벡터 판서)</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">H</code></strong>: 반투명 형광펜</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">A</code></strong>: 화살표 (핵심 요소 지시)</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">E</code></strong>: 지우개 (획 단위 삭제)</li>
-</ul>
-
-<h3 id="색상--굵기--실행-취소--지우기">색상 · 굵기 · 실행 취소 · 지우기</h3>
-<ul>
-  <li><strong>색상 즉시 선택 (<code class="language-plaintext highlighter-rouge">1</code> ~ <code class="language-plaintext highlighter-rouge">6</code>) / 순환 (<code class="language-plaintext highlighter-rouge">X</code> · <code class="language-plaintext highlighter-rouge">⇧X</code>)</strong>: 숫자 키나 <code class="language-plaintext highlighter-rouge">X</code> 키를 누르면 색상이 바뀌며, 포인터·지우개 상태였다면 자동으로 펜 도구로 전환되어 바로 필기할 수 있습니다.</li>
-  <li><strong>선 굵기 조절 (<code class="language-plaintext highlighter-rouge">[</code> / <code class="language-plaintext highlighter-rouge">]</code>)</strong>: <code class="language-plaintext highlighter-rouge">2pt</code>부터 <code class="language-plaintext highlighter-rouge">12pt</code>까지 실시간으로 굵기를 조절합니다.</li>
-  <li><strong>실행 취소 &amp; 정리</strong>: <code class="language-plaintext highlighter-rouge">⌫</code> / <code class="language-plaintext highlighter-rouge">Z</code> / <code class="language-plaintext highlighter-rouge">⌘Z</code> 되돌리기, <code class="language-plaintext highlighter-rouge">⇧Z</code> / <code class="language-plaintext highlighter-rouge">⇧⌘Z</code> 다시 실행, <code class="language-plaintext highlighter-rouge">C</code> / <code class="language-plaintext highlighter-rouge">⇧⌫</code> 현재 슬라이드 판서 지우기, <code class="language-plaintext highlighter-rouge">⇧C</code> / <code class="language-plaintext highlighter-rouge">⌘⌫</code> 전체 슬라이드 판서 지우기.</li>
-</ul>
-
-<h3 id="발표-보조-기능--스마트-esc-해제">발표 보조 기능 &amp; 스마트 <code class="language-plaintext highlighter-rouge">ESC</code> 해제</h3>
-<ul>
-  <li><strong><code class="language-plaintext highlighter-rouge">G</code></strong>: 전체 슬라이드 개요 그리드 (원하는 슬라이드로 즉시 점프)</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">N</code> &amp; <code class="language-plaintext highlighter-rouge">T</code></strong>: 발표자 노트 패널(<code class="language-plaintext highlighter-rouge">&lt;!-- notes: ... --&gt;</code> 주석 표시)과 발표 경과 타이머</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">B</code></strong>: 화면 블랙아웃 (청중 집중 유도)</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">K</code> (칠판 판서 모드 · <code class="language-plaintext highlighter-rouge">v1.0.4</code>)</strong>: 슬라이드 발표 중 상세 설명이 필요할 때 즉시 <strong>칠판 · 화이트보드 · 모눈</strong> 보드를 띄워 멀티 페이지(<code class="language-plaintext highlighter-rouge">◀ 1/N ▶</code>, <code class="language-plaintext highlighter-rouge">+ 페이지</code>, <code class="language-plaintext highlighter-rouge">←</code>/<code class="language-plaintext highlighter-rouge">→</code> 또는 손가락 스와이프)로 판서할 수 있습니다. 칠판은 16:9 슬라이드 스테이지 내부에 렌더링되므로 <strong>MP4 강의 동영상 녹화(<code class="language-plaintext highlighter-rouge">R</code>)와 2x PNG 캡처(<code class="language-plaintext highlighter-rouge">⌘S</code>)에 칠판 판서 과정이 그대로 기록</strong>되며, <code class="language-plaintext highlighter-rouge">K</code> 또는 <code class="language-plaintext highlighter-rouge">ESC</code>로 기존 슬라이드와 슬라이드 판서로 즉시 복귀합니다.</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">F</code></strong>: 전체 화면 전환</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">?</code></strong>: 발표 단축키 치트시트 오버레이</li>
-  <li><strong>스마트 <code class="language-plaintext highlighter-rouge">ESC</code> 계단식 해제</strong>: 발표자 노트·개요 그리드·단축키 치트시트가 열려 있으면 먼저 닫고, 판서 도구 사용 중이면 포인터로 복귀하며, 모든 오버레이가 닫힌 기본 상태에서 <code class="language-plaintext highlighter-rouge">ESC</code>를 누르면 발표를 종료합니다.</li>
-</ul>
-
-<hr />
-
-<h2 id="3-캡처--169-슬라이드-pdf--powerpoint-pptx-내보내기">3. 캡처 · 16:9 슬라이드 PDF · PowerPoint (<code class="language-plaintext highlighter-rouge">.pptx</code>) 내보내기</h2>
-
-<figure class="my-4">
-  <img src="/assets/img/annotation/promo_annotation_pdf_pptx.jpg" alt="16:9 발표 모드 하단 HUD의 PPTX 버튼 한 번으로 표·차트·발표자 노트가 유지되는 PowerPoint(.pptx)를 오프라인 생성합니다." loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
-  
-  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
-    16:9 발표 모드 하단 HUD의 PPTX 버튼 한 번으로 표·차트·발표자 노트가 유지되는 PowerPoint(.pptx)를 오프라인 생성합니다.
-  </figcaption>
-  
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/feat_showcase_slides_studio.jpg" alt="1. 원클릭 16:9 슬라이드 발표 시작 (⌥⌘P)" loading="lazy" />
 </figure>
 
-<h3 id="현재-슬라이드-고해상도-캡처-s">현재 슬라이드 고해상도 캡처 (<code class="language-plaintext highlighter-rouge">⌘S</code>)</h3>
-<ul>
-  <li>발표 중 <code class="language-plaintext highlighter-rouge">⌘S</code>를 누르면 현재 슬라이드 본문과 라이브 판서가 결합된 <strong>2x 고해상도 PNG 이미지</strong>로 즉시 저장합니다.</li>
-</ul>
+  <article class="ms-doc-article">
+    <h3 id="section">현재 문단에서 즉시 시작 &amp; 3가지 슬라이드 분할 기준</h3>
 
-<h3 id="powerpoint-169-슬라이드-내보내기-pptx-버튼--v111">PowerPoint 16:9 슬라이드 내보내기 (<code class="language-plaintext highlighter-rouge">PPTX</code> 버튼 · <code class="language-plaintext highlighter-rouge">v1.1.1</code>)</h3>
-<ul>
-  <li>발표 화면 상단 HUD의 <strong><code class="language-plaintext highlighter-rouge">PPTX</code></strong> 버튼(또는 <strong>파일 → 내보내기 → PowerPoint 16:9 슬라이드 (<code class="language-plaintext highlighter-rouge">.pptx</code>)</strong> · 커맨드 팔레트)을 클릭하면 외부 변환기 없이 100% 오프라인 OpenXML <code class="language-plaintext highlighter-rouge">.pptx</code> 파일로 즉시 저장합니다.</li>
-  <li>표, 다중 색상 <code class="language-plaintext highlighter-rouge">&gt;</code> 주석문, 오프라인 차트, <code class="language-plaintext highlighter-rouge">:::collapse</code> 접기 블록, 로컬 이미지, 발표자 노트(<code class="language-plaintext highlighter-rouge">&lt;!-- notes: ... --&gt;</code>)가 PowerPoint · Keynote · Google Slides에서 편집 가능한 네이티브 슬라이드로 보존됩니다.</li>
-</ul>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/feat_showcase_slides_studio.jpg" alt="현재 문단에서 즉시 시작 &amp; 3가지 슬라이드 분할 기준" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<h3 id="169-다중-페이지-슬라이드-pdf-내보내기-pro-이상--30일-체험">16:9 다중 페이지 슬라이드 PDF 내보내기 (Pro 이상 · 30일 체험)</h3>
-<ul>
-  <li>발표 화면 상단 또는 <strong>파일 → 내보내기 → 16:9 슬라이드 PDF</strong>를 실행하면 모든 슬라이드가 깔끔한 16:9 가로 페이지로 구성된 배포용 발표 PDF가 생성됩니다.</li>
-</ul>
+        <ul>
+          <li>상단 툴바의 <strong>발표</strong> 버튼, 메뉴 <strong>보기 → 슬라이드 발표 모드 (<code class="language-plaintext highlighter-rouge">⌥⌘P</code>)</strong>, 또는 커맨드 팔레트(<code class="language-plaintext highlighter-rouge">⇧⌘K</code>)에서 실행하면 <strong>현재 화면 중앙에서 보고 있던 문단이 속한 슬라이드</strong>로 즉시 16:9 발표가 열립니다.</li>
+          <li>상단 분할 메뉴에서 문서 성격에 맞는 슬라이드 분할 방식을 선택할 수 있습니다.
+            <ul>
+              <li><strong>자동 (기본)</strong>: 문서에 <code class="language-plaintext highlighter-rouge">---</code> 구분선이 있으면 구분선 기준, 없으면 <code class="language-plaintext highlighter-rouge">#</code> / <code class="language-plaintext highlighter-rouge">##</code> 제목 기준으로 자동 분할합니다.</li>
+              <li><strong><code class="language-plaintext highlighter-rouge">---</code> 구분선</strong>: 명시적인 수평선(<code class="language-plaintext highlighter-rouge">---</code>)마다 새 슬라이드를 나눕니다.</li>
+              <li><strong><code class="language-plaintext highlighter-rouge"># · ##</code> 제목</strong>: 최상위·중제목 단위로 강의 챕터 슬라이드를 구성합니다.</li>
+            </ul>
+          </li>
+        </ul>
 
-<hr />
+      </div>
+</div>
+  </article>
 
-<h2 id="4-슬라이드별-강의-동영상-녹화--부분-재녹화--단일-mp4-병합-스튜디오-r--m--premium">4. 슬라이드별 강의 동영상 녹화 · 부분 재녹화 · 단일 MP4 병합 스튜디오 (<code class="language-plaintext highlighter-rouge">R</code> / <code class="language-plaintext highlighter-rouge">M</code> · Premium)</h2>
+  <article class="ms-doc-article">
+    <h3 id="section-1">화살표 키 역할 분리 &amp; 자연스러운 트랙패드·터치 제스처</h3>
 
-<figure class="my-4">
-  <img src="/assets/img/annotation/promo_rerecord_merge_workflow.jpg" alt="슬라이드별로 개별 MP4를 녹화하고 실수한 슬라이드만 R 키로 부분 재녹화한 뒤 M 키 한 번으로 1080p HD 강의 영상으로 자동 병합합니다." loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
-  
-  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
-    슬라이드별로 개별 MP4를 녹화하고 실수한 슬라이드만 R 키로 부분 재녹화한 뒤 M 키 한 번으로 1080p HD 강의 영상으로 자동 병합합니다.
-  </figcaption>
-  
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_kbd_scroll.jpg" alt="화살표 키 역할 분리 &amp; 자연스러운 트랙패드·터치 제스처" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>슬라이드 이동</strong>: <code class="language-plaintext highlighter-rouge">←</code> / <code class="language-plaintext highlighter-rouge">→</code>, <code class="language-plaintext highlighter-rouge">Space</code> / <code class="language-plaintext highlighter-rouge">⇧Space</code>, <code class="language-plaintext highlighter-rouge">PageDown</code> / <code class="language-plaintext highlighter-rouge">PageUp</code>, <code class="language-plaintext highlighter-rouge">Home</code> / <code class="language-plaintext highlighter-rouge">End</code> (iPad/iPhone은 좌우 스와이프)로 슬라이드를 넘깁니다.</li>
+          <li><strong>긴 슬라이드 스크롤</strong>: <code class="language-plaintext highlighter-rouge">↑</code> / <code class="language-plaintext highlighter-rouge">↓</code>로 슬라이드 내부를 스크롤하며(<code class="language-plaintext highlighter-rouge">⇧↑</code> / <code class="language-plaintext highlighter-rouge">⇧↓</code> 3배속, <code class="language-plaintext highlighter-rouge">⌥↑</code> / <code class="language-plaintext highlighter-rouge">⌥↓</code> 최상단·최하단 이동), 모든 도구 상태에서 2손가락 스크롤 · 핀치 확대 · 스마트 줌이 그대로 동작합니다.</li>
+        </ul>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ul>
+        <li><strong>iPad Apple Pencil · 갤럭시탭 S-Pen 전용 판서 (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</strong>: iPad 발표 하단 HUD(및 <code class="language-plaintext highlighter-rouge">⋯</code> 메뉴)의 <strong>Pencil 전용 / 손가락+Pencil</strong> 토글과 Android 갤럭시탭 발표·판서 바의 <strong><code class="language-plaintext highlighter-rouge">🖊 S-Pen 전용</code> / <code class="language-plaintext highlighter-rouge">✋ 손가락+펜</code></strong> 토글로 펜과 손가락 역할을 분리합니다. 전용 모드를 켜두면 펜(Apple Pencil · S-Pen)은 포인터 상태에서도 바로 필기만 수행(스마트 팜 리젝션, S-Pen 사이드 버튼 즉시 지우개·호버 커서 지원)하고, 손가락은 슬라이드 스크롤 · 좌/우 페이지 넘김 · 줌 · YouTube 재생 탭을 자유롭게 조작할 수 있습니다.</li>
+        <li><strong>스크롤 잠금 (<code class="language-plaintext highlighter-rouge">S</code>)</strong>: 펜이나 형광펜으로 촘촘하게 필기할 때 화면이 의도치 않게 스크롤되지 않도록 <code class="language-plaintext highlighter-rouge">S</code> 키로 스크롤을 잠그거나 해제합니다.</li>
+      </ul>
+
+    </div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="section-2">2. 한글 입력기 안전 단축키 &amp; 라이브 판서 도구</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/thumb_ink_8tools.jpg" alt="2. 한글 입력기 안전 단축키 &amp; 라이브 판서 도구" loading="lazy" />
 </figure>
 
-<p>긴 강의를 한 번에 녹화하다가 중간에 말실수를 해도 처음부터 다시 찍을 필요가 없습니다. MarkSketch는 <strong>슬라이드 단위로 독립 녹화</strong>한 뒤, 실수한 슬라이드만 다시 녹화해 <strong>단일 MP4 강의 동영상으로 자동 병합</strong>하는 스튜디오를 기본 내장했습니다.</p>
+  <div class="ms-doc-section-intro">
 
-<h3 id="깨끗한-169-네이티브-녹화">깨끗한 16:9 네이티브 녹화</h3>
-<ul>
-  <li>발표 중 <strong><code class="language-plaintext highlighter-rouge">R</code></strong> 키(또는 하단 녹화 버튼)를 누르면 즉시 녹화가 시작됩니다.</li>
-  <li><strong>HUD와 토스트 안내가 제외된 순수 16:9 슬라이드 스테이지만 캡처</strong>되며, 라이브 판서·레이저 포인터·슬라이드 스크롤·핀치 확대와 마이크 음성이 H.264 / AAC <code class="language-plaintext highlighter-rouge">.mp4</code>로 깔끔하게 기록됩니다.</li>
-  <li><strong>녹화 중 슬라이드 이동 자동 저장</strong>: 설명을 마치고 다음 슬라이드로 넘어가면 현재 슬라이드 클립이 자동으로 저장됩니다.</li>
-</ul>
+    <p>발표 중 한/영 키를 바꾸지 않아도 물리 키 위치를 기준으로 모든 단축키가 즉시 작동합니다. 또한 하단 HUD 도구 버튼에 마우스를 올리면 지연 없는 즉시 단축키 툴팁이 표시됩니다.</p>
 
-<h3 id="오디오--해상도--마이크-선택-옵션">오디오 · 해상도 · 마이크 선택 옵션</h3>
-<ul>
-  <li><strong>오디오 소스 3종</strong>: 마이크만 녹음 / 마이크 + 슬라이드 오디오(YouTube 재생음 등) / 무음 녹화</li>
-  <li><strong>마이크 장치 선택</strong>: 내장 마이크, USB 콘덴서 마이크, AirPods 등 연결된 입력 장치를 스튜디오에서 바로 선택</li>
-  <li><strong>해상도 선택</strong>: <code class="language-plaintext highlighter-rouge">1080p Full HD</code> 또는 <code class="language-plaintext highlighter-rouge">720p HD</code></li>
-</ul>
+  </div>
 
-<h3 id="녹화-스튜디오-m--검수--부분-재녹화--단일-mp4-병합">녹화 스튜디오 (<code class="language-plaintext highlighter-rouge">M</code>) — 검수 · 부분 재녹화 · 단일 MP4 병합</h3>
-<ul>
-  <li><strong><code class="language-plaintext highlighter-rouge">M</code></strong> 키를 눌러 녹화 스튜디오를 열면 전체 슬라이드 목록과 각 슬라이드의 녹화 상태·길이를 한눈에 확인할 수 있습니다.</li>
-  <li><strong>인라인 재생 검수 &amp; 부분 재녹화</strong>: 각 슬라이드 클립을 스튜디오 안에서 바로 재생해 확인하고, 마음에 들지 않는 슬라이드만 선택해 다시 녹화하거나 개별 내보내기·삭제할 수 있습니다.</li>
-  <li><strong>단일 MP4 자동 병합</strong>: 녹화가 완료된 슬라이드 클립을 정확한 오디오·비디오 싱크로 하나의 완성된 강의 영상으로 병합합니다.</li>
-</ul>
+  <article class="ms-doc-article">
+    <h3 id="section-3">발표 판서 도구 전환</h3>
 
-<h3 id="자동-폴더-구조--세션-간-영속화">자동 폴더 구조 &amp; 세션 간 영속화</h3>
-<p>녹화 클립과 완성된 병합 영상은 현재 마크다운 문서와 같은 위치의 <code class="language-plaintext highlighter-rouge">videos/</code> 폴더에 자동으로 정리되며, 앱을 종료했다가 다음 날 다시 열어도 기존 슬라이드 녹화본을 그대로 불러와 이어 작업할 수 있습니다.</p>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_ink_8tools.jpg" alt="발표 판서 도구 전환" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>내_강의_폴더/
+        <ul>
+          <li><strong><code class="language-plaintext highlighter-rouge">V</code></strong>: 기본 포인터 (텍스트 선택 · YouTube 재생 · 스크롤)</li>
+          <li><strong><code class="language-plaintext highlighter-rouge">L</code></strong>: 레이저 포인터 (잠시 남았다 사라지는 붉은 궤적)</li>
+          <li><strong><code class="language-plaintext highlighter-rouge">P</code></strong>: 자유곡선 펜 (현재 슬라이드 전용 벡터 판서)</li>
+        </ul>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ul>
+        <li><strong><code class="language-plaintext highlighter-rouge">H</code></strong>: 반투명 형광펜</li>
+        <li><strong><code class="language-plaintext highlighter-rouge">A</code></strong>: 화살표 (핵심 요소 지시)</li>
+        <li><strong><code class="language-plaintext highlighter-rouge">E</code></strong>: 지우개 (획 단위 삭제)</li>
+      </ul>
+
+    </div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="section-4">색상 · 굵기 · 실행 취소 · 지우기</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/annotation/promo_8tools_palm_rejection.jpg" alt="색상 · 굵기 · 실행 취소 · 지우기" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>색상 즉시 선택 (<code class="language-plaintext highlighter-rouge">1</code> ~ <code class="language-plaintext highlighter-rouge">6</code>) / 순환 (<code class="language-plaintext highlighter-rouge">X</code> · <code class="language-plaintext highlighter-rouge">⇧X</code>)</strong>: 숫자 키나 <code class="language-plaintext highlighter-rouge">X</code> 키를 누르면 색상이 바뀌며, 포인터·지우개 상태였다면 자동으로 펜 도구로 전환되어 바로 필기할 수 있습니다.</li>
+          <li><strong>선 굵기 조절 (<code class="language-plaintext highlighter-rouge">[</code> / <code class="language-plaintext highlighter-rouge">]</code>)</strong>: <code class="language-plaintext highlighter-rouge">2pt</code>부터 <code class="language-plaintext highlighter-rouge">12pt</code>까지 실시간으로 굵기를 조절합니다.</li>
+          <li><strong>실행 취소 &amp; 정리</strong>: <code class="language-plaintext highlighter-rouge">⌫</code> / <code class="language-plaintext highlighter-rouge">Z</code> / <code class="language-plaintext highlighter-rouge">⌘Z</code> 되돌리기, <code class="language-plaintext highlighter-rouge">⇧Z</code> / <code class="language-plaintext highlighter-rouge">⇧⌘Z</code> 다시 실행, <code class="language-plaintext highlighter-rouge">C</code> / <code class="language-plaintext highlighter-rouge">⇧⌫</code> 현재 슬라이드 판서 지우기, <code class="language-plaintext highlighter-rouge">⇧C</code> / <code class="language-plaintext highlighter-rouge">⌘⌫</code> 전체 슬라이드 판서 지우기.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="esc-">발표 보조 기능 &amp; 스마트 <code class="language-plaintext highlighter-rouge">ESC</code> 해제</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/manual_shortcuts_hero.jpg" alt="발표 보조 기능 &amp; 스마트 ESC 해제" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong><code class="language-plaintext highlighter-rouge">G</code></strong>: 전체 슬라이드 개요 그리드 (원하는 슬라이드로 즉시 점프)</li>
+          <li><strong><code class="language-plaintext highlighter-rouge">N</code> &amp; <code class="language-plaintext highlighter-rouge">T</code></strong>: 발표자 노트 패널(<code class="language-plaintext highlighter-rouge">&lt;!-- notes: ... --&gt;</code> 주석 표시)과 발표 경과 타이머</li>
+          <li><strong><code class="language-plaintext highlighter-rouge">B</code></strong>: 화면 블랙아웃 (청중 집중 유도)</li>
+        </ul>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ul>
+        <li><strong><code class="language-plaintext highlighter-rouge">K</code> (칠판 판서 모드 · <code class="language-plaintext highlighter-rouge">v1.0.4</code>)</strong>: 슬라이드 발표 중 상세 설명이 필요할 때 즉시 <strong>칠판 · 화이트보드 · 모눈</strong> 보드를 띄워 멀티 페이지(<code class="language-plaintext highlighter-rouge">◀ 1/N ▶</code>, <code class="language-plaintext highlighter-rouge">+ 페이지</code>, <code class="language-plaintext highlighter-rouge">←</code>/<code class="language-plaintext highlighter-rouge">→</code> 또는 손가락 스와이프)로 판서할 수 있습니다. 칠판은 16:9 슬라이드 스테이지 내부에 렌더링되므로 <strong>MP4 강의 동영상 녹화(<code class="language-plaintext highlighter-rouge">R</code>)와 2x PNG 캡처(<code class="language-plaintext highlighter-rouge">⌘S</code>)에 칠판 판서 과정이 그대로 기록</strong>되며, <code class="language-plaintext highlighter-rouge">K</code> 또는 <code class="language-plaintext highlighter-rouge">ESC</code>로 기존 슬라이드와 슬라이드 판서로 즉시 복귀합니다.</li>
+        <li><strong><code class="language-plaintext highlighter-rouge">F</code></strong>: 전체 화면 전환</li>
+        <li><strong><code class="language-plaintext highlighter-rouge">?</code></strong>: 발표 단축키 치트시트 오버레이</li>
+        <li><strong>스마트 <code class="language-plaintext highlighter-rouge">ESC</code> 계단식 해제</strong>: 발표자 노트·개요 그리드·단축키 치트시트가 열려 있으면 먼저 닫고, 판서 도구 사용 중이면 포인터로 복귀하며, 모든 오버레이가 닫힌 기본 상태에서 <code class="language-plaintext highlighter-rouge">ESC</code>를 누르면 발표를 종료합니다.</li>
+      </ul>
+
+    </div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="pdf--powerpoint-pptx-">3. 캡처 · 16:9 슬라이드 PDF · PowerPoint (<code class="language-plaintext highlighter-rouge">.pptx</code>) 내보내기</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/annotation/promo_annotation_pdf_pptx.jpg" alt="3. 캡처 · 16:9 슬라이드 PDF · PowerPoint (.pptx) 내보내기" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>16:9 발표 모드 하단 HUD의 PPTX 버튼 한 번으로 표·차트·발표자 노트가 유지되는 PowerPoint(.pptx)를 오프라인 생성합니다.</p>
+
+  </div>
+
+  <article class="ms-doc-article">
+    <h3 id="s">현재 슬라이드 고해상도 캡처 (<code class="language-plaintext highlighter-rouge">⌘S</code>)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/strength_03_ink_slides.jpg" alt="현재 슬라이드 고해상도 캡처 (⌘S)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>발표 중 <code class="language-plaintext highlighter-rouge">⌘S</code>를 누르면 현재 슬라이드 본문과 라이브 판서가 결합된 <strong>2x 고해상도 PNG 이미지</strong>로 즉시 저장합니다.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="powerpoint-169---pptx---v111">PowerPoint 16:9 슬라이드 내보내기 (<code class="language-plaintext highlighter-rouge">PPTX</code> 버튼 · <code class="language-plaintext highlighter-rouge">v1.1.1</code>)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/annotation/promo_annotation_pdf_pptx.jpg" alt="PowerPoint 16:9 슬라이드 내보내기 (PPTX 버튼 · v1.1.1)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>발표 화면 상단 HUD의 <strong><code class="language-plaintext highlighter-rouge">PPTX</code></strong> 버튼(또는 <strong>파일 → 내보내기 → PowerPoint 16:9 슬라이드 (<code class="language-plaintext highlighter-rouge">.pptx</code>)</strong> · 커맨드 팔레트)을 클릭하면 외부 변환기 없이 100% 오프라인 OpenXML <code class="language-plaintext highlighter-rouge">.pptx</code> 파일로 즉시 저장합니다.</li>
+          <li>표, 다중 색상 <code class="language-plaintext highlighter-rouge">&gt;</code> 주석문, 오프라인 차트, <code class="language-plaintext highlighter-rouge">:::collapse</code> 접기 블록, 로컬 이미지, 발표자 노트(<code class="language-plaintext highlighter-rouge">&lt;!-- notes: ... --&gt;</code>)가 PowerPoint · Keynote · Google Slides에서 편집 가능한 네이티브 슬라이드로 보존됩니다.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="pdf--pro---30-">16:9 다중 페이지 슬라이드 PDF 내보내기 (Pro 이상 · 30일 체험)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_pptx_docx_export.jpg" alt="16:9 다중 페이지 슬라이드 PDF 내보내기 (Pro 이상 · 30일 체험)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>발표 화면 상단 또는 <strong>파일 → 내보내기 → 16:9 슬라이드 PDF</strong>를 실행하면 모든 슬라이드가 깔끔한 16:9 가로 페이지로 구성된 배포용 발표 PDF가 생성됩니다.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="mp4---r--m--premium">4. 슬라이드별 강의 동영상 녹화 · 부분 재녹화 · 단일 MP4 병합 스튜디오 (<code class="language-plaintext highlighter-rouge">R</code> / <code class="language-plaintext highlighter-rouge">M</code> · Premium)</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/annotation/promo_rerecord_merge_workflow.jpg" alt="4. 슬라이드별 강의 동영상 녹화 · 부분 재녹화 · 단일 MP4 병합 스튜디오 (R / M · Premium)" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>슬라이드별로 개별 MP4를 녹화하고 실수한 슬라이드만 R 키로 부분 재녹화한 뒤 M 키 한 번으로 1080p HD 강의 영상으로 자동 병합합니다.</p>
+
+    <p>긴 강의를 한 번에 녹화하다가 중간에 말실수를 해도 처음부터 다시 찍을 필요가 없습니다. MarkSketch는 <strong>슬라이드 단위로 독립 녹화</strong>한 뒤, 실수한 슬라이드만 다시 녹화해 <strong>단일 MP4 강의 동영상으로 자동 병합</strong>하는 스튜디오를 기본 내장했습니다.</p>
+
+  </div>
+
+  <article class="ms-doc-article">
+    <h3 id="section-5">깨끗한 16:9 네이티브 녹화</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/feature_slide_recording.jpg" alt="깨끗한 16:9 네이티브 녹화" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>발표 중 <strong><code class="language-plaintext highlighter-rouge">R</code></strong> 키(또는 하단 녹화 버튼)를 누르면 즉시 녹화가 시작됩니다.</li>
+          <li><strong>HUD와 토스트 안내가 제외된 순수 16:9 슬라이드 스테이지만 캡처</strong>되며, 라이브 판서·레이저 포인터·슬라이드 스크롤·핀치 확대와 마이크 음성이 H.264 / AAC <code class="language-plaintext highlighter-rouge">.mp4</code>로 깔끔하게 기록됩니다.</li>
+          <li><strong>녹화 중 슬라이드 이동 자동 저장</strong>: 설명을 마치고 다음 슬라이드로 넘어가면 현재 슬라이드 클립이 자동으로 저장됩니다.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="section-6">오디오 · 해상도 · 마이크 선택 옵션</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_voice_dictation.jpg" alt="오디오 · 해상도 · 마이크 선택 옵션" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>오디오 소스 3종</strong>: 마이크만 녹음 / 마이크 + 슬라이드 오디오(YouTube 재생음 등) / 무음 녹화</li>
+          <li><strong>마이크 장치 선택</strong>: 내장 마이크, USB 콘덴서 마이크, AirPods 등 연결된 입력 장치를 스튜디오에서 바로 선택</li>
+          <li><strong>해상도 선택</strong>: <code class="language-plaintext highlighter-rouge">1080p Full HD</code> 또는 <code class="language-plaintext highlighter-rouge">720p HD</code></li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="m--------mp4-">녹화 스튜디오 (<code class="language-plaintext highlighter-rouge">M</code>) — 검수 · 부분 재녹화 · 단일 MP4 병합</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/annotation/promo_rerecord_merge_workflow.jpg" alt="녹화 스튜디오 (M) — 검수 · 부분 재녹화 · 단일 MP4 병합" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong><code class="language-plaintext highlighter-rouge">M</code></strong> 키를 눌러 녹화 스튜디오를 열면 전체 슬라이드 목록과 각 슬라이드의 녹화 상태·길이를 한눈에 확인할 수 있습니다.</li>
+          <li><strong>인라인 재생 검수 &amp; 부분 재녹화</strong>: 각 슬라이드 클립을 스튜디오 안에서 바로 재생해 확인하고, 마음에 들지 않는 슬라이드만 선택해 다시 녹화하거나 개별 내보내기·삭제할 수 있습니다.</li>
+          <li><strong>단일 MP4 자동 병합</strong>: 녹화가 완료된 슬라이드 클립을 정확한 오디오·비디오 싱크로 하나의 완성된 강의 영상으로 병합합니다.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="section-7">자동 폴더 구조 &amp; 세션 간 영속화</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_explorer_drag.jpg" alt="자동 폴더 구조 &amp; 세션 간 영속화" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>녹화 클립과 완성된 병합 영상은 현재 마크다운 문서와 같은 위치의 <code class="language-plaintext highlighter-rouge">videos/</code> 폴더에 자동으로 정리되며, 앱을 종료했다가 다음 날 다시 열어도 기존 슬라이드 녹화본을 그대로 불러와 이어 작업할 수 있습니다.</p>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>내_강의_폴더/
 ├── week01-architecture.md
 ├── week01-architecture.mkink
 └── videos/
@@ -1668,23 +2097,25 @@
     │   ├── slide_002.mp4
     │   └── slide_003.mp4
     └── week01-architecture.mp4   ← 단일 병합 완성 강의 영상
-</code></pre></div></div>
+</code></pre></div>      </div>
 
-<blockquote>
-  <p>처음 녹화를 시작할 때 OS의 <strong>화면 녹음(macOS)</strong> 및 <strong>마이크</strong> 권한 허용 창이 표시됩니다. 한 번 허용하면 이후 즉시 녹화가 시작됩니다.</p>
-</blockquote>
+      <blockquote>
+        <p>처음 녹화를 시작할 때 OS의 <strong>화면 녹음(macOS)</strong> 및 <strong>마이크</strong> 권한 허용 창이 표시됩니다. 한 번 허용하면 이후 즉시 녹화가 시작됩니다.</p>
+      </blockquote>
 
-<hr />
+      <table>
+        <tbody>
+          <tr>
+            <td><a href="./03-강의활용-및-PDF내보내기.html">← 이전: 6.3 강의·발표 실전 활용 및 PDF 내보내기</a></td>
+            <td><a href="../">매뉴얼 홈</a></td>
+            <td><a href="./05-PDF-읽기-판서-및-프레젠테이션.html">다음: 6.5 PDF 읽기 · <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> 판서 · PDF 발표 →</a></td>
+          </tr>
+        </tbody>
+      </table>
 
-<table>
-  <tbody>
-    <tr>
-      <td><a href="./03-강의활용-및-PDF내보내기.html">← 이전: 6.3 강의·발표 실전 활용 및 PDF 내보내기</a></td>
-      <td><a href="../">매뉴얼 홈</a></td>
-      <td><a href="./05-PDF-읽기-판서-및-프레젠테이션.html">다음: 6.5 PDF 읽기 · <code class="language-plaintext highlighter-rouge">.pdf.mkink</code> 판서 · PDF 발표 →</a></td>
-    </tr>
-  </tbody>
-</table>
+    </div>
+  </article>
+</section>
 
     </div>
 
@@ -1785,23 +2216,54 @@
     background: #4ade80;
     display: inline-block;
   }
-  .mq-footer-mail {
+  .mq-footer-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .mq-footer-mail-inline {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 5px;
+    color: #475569;
     font-weight: 600;
-    color: #334155;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 999px;
-    padding: 4px 12px;
     text-decoration: none;
-    transition: border-color 0.14s ease, color 0.14s ease;
+    transition: color 0.14s ease;
   }
-  .mq-footer-mail:hover {
-    border-color: #2563eb;
+  .mq-footer-mail-inline:hover {
     color: #2563eb;
+  }
+  .mq-footer-langs {
+    border-top: 1px solid #eef2f6;
+    padding: 0.85rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.79rem;
+  }
+  .mq-footer-lang-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.79rem;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.14s ease, background 0.14s ease;
+  }
+  .mq-footer-lang-link:hover {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.06);
+  }
+  .mq-footer-lang-link.is-active {
+    color: #0f172a;
+    font-weight: 700;
+    background: #e2e8f0;
   }
   .mq-footer-bottom {
     border-top: 1px solid #e2e8f0;
@@ -1823,9 +2285,9 @@
 
 <footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 pb-4 align-items-start">
-      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
-      <div class="col-lg-4">
+    <div class="row g-4 pb-4 align-items-start justify-content-between">
+      <!-- 좌측: 브랜드 소개 + 공식 스토어 버튼 + 5대 플랫폼 목록 -->
+      <div class="col-lg-5">
         <div class="d-flex align-items-center gap-2 mb-2">
           <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
@@ -1866,113 +2328,106 @@
           </a>
         </div>
 
-        <a href="mailto:support@jiny.app" class="mq-footer-mail">
-          <i class="bi bi-envelope"></i>
-          <span>support@jiny.app</span>
-        </a>
+        <!-- 5대 플랫폼 목록 (스토어 버튼 하단) -->
+        <div class="mq-footer-platforms">
+          <span>macOS</span><span>·</span><span>Windows</span><span>·</span><span>iPad</span><span>·</span><span>iPhone</span><span>·</span><span>Android</span>
+        </div>
       </div>
 
-      <!-- 2열: 제품 -->
-      <div class="col-6 col-md-4 col-lg-2">
-        <div class="mq-footer-heading">제품</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/ko/feature.html" class="mq-footer-link">주요 기능 소개</a>
-          </li>
-          
-          <li>
-            <a href="/ko/pricing.html" class="mq-footer-link">가격 및 플랜</a>
-          </li>
-          
-          <li>
-            <a href="/ko/download.html" class="mq-footer-link">다운로드 센터</a>
-          </li>
-          
-          <li>
-            <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html" class="mq-footer-link">설치 및 화면 구성</a>
-          </li>
-          
-          <li>
-            <a href="/ko/changelog.html" class="mq-footer-link">업데이트 (v1.1.1)</a>
-          </li>
-          
-        </ul>
-      </div>
+      <!-- 우측: 제품 & 매뉴얼 2열 배치 -->
+      <div class="col-lg-6 ms-lg-auto">
+        <div class="row g-4 justify-content-lg-end">
+          <div class="col-6 col-sm-5 col-lg-5">
+            <div class="mq-footer-heading">제품</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/ko/feature.html" class="mq-footer-link">주요 기능 소개</a>
+              </li>
+              
+              <li>
+                <a href="/ko/pricing.html" class="mq-footer-link">가격 및 플랜</a>
+              </li>
+              
+              <li>
+                <a href="/ko/download.html" class="mq-footer-link">다운로드 센터</a>
+              </li>
+              
+              <li>
+                <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html" class="mq-footer-link">설치 및 화면 구성</a>
+              </li>
+              
+              <li>
+                <a href="/ko/changelog.html" class="mq-footer-link">업데이트 (v1.1.1)</a>
+              </li>
+              
+            </ul>
+          </div>
 
-      <!-- 3열: 매뉴얼 -->
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">매뉴얼</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/ko/start/"
-               
-               class="mq-footer-link">사용자 매뉴얼 홈</a>
-          </li>
-          
-          <li>
-            <a href="/ko/syntax/"
-               
-               class="mq-footer-link">표준 · 확장 문법</a>
-          </li>
-          
-          <li>
-            <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html"
-               
-               class="mq-footer-link">8종 차트 · 접기 문법</a>
-          </li>
-          
-          <li>
-            <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html"
-               
-               class="mq-footer-link">7종 문서 내보내기 (PPTX·DOCX)</a>
-          </li>
-          
-          <li>
-            <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html"
-               
-               class="mq-footer-link">환경 설정 · 단축키</a>
-          </li>
-          
-        </ul>
-      </div>
-
-      <!-- 4열: 특화 기능 · 지원 -->
-      <div class="col-12 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">특화 기능 · 지원</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/ko/annotation/" class="mq-footer-link">판서 · 발표 · MP4 녹화</a>
-          </li>
-          
-          <li>
-            <a href="/ko/git/" class="mq-footer-link">내장 Git 소스 제어</a>
-          </li>
-          
-          <li>
-            <a href="/ko/ai/" class="mq-footer-link">BYOK AI · 이미지 생성</a>
-          </li>
-          
-          <li>
-            <a href="/ko/support.html" class="mq-footer-link">고객 지원 · FAQ</a>
-          </li>
-          
-          <li>
-            <a href="/ko/privacy.html" class="mq-footer-link">이용약관 · 개인정보방침</a>
-          </li>
-          
-        </ul>
+          <div class="col-6 col-sm-6 col-lg-5">
+            <div class="mq-footer-heading">매뉴얼</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/ko/start/"
+                   
+                   class="mq-footer-link">사용자 매뉴얼 홈</a>
+              </li>
+              
+              <li>
+                <a href="/ko/syntax/"
+                   
+                   class="mq-footer-link">표준 · 확장 문법</a>
+              </li>
+              
+              <li>
+                <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html"
+                   
+                   class="mq-footer-link">8종 차트 · 접기 문법</a>
+              </li>
+              
+              <li>
+                <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html"
+                   
+                   class="mq-footer-link">7종 문서 내보내기 (PPTX·DOCX)</a>
+              </li>
+              
+              <li>
+                <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html"
+                   
+                   class="mq-footer-link">환경 설정 · 단축키</a>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <!-- 하단 언어 선택 바 (7개 국어 · 중앙 배치) -->
+    <div class="mq-footer-langs" aria-label="Language selection">
+      <a href="/" class="mq-footer-lang-link " data-lang="en">English</a>
+      <a href="/ko/" class="mq-footer-lang-link is-active" data-lang="ko">한국어</a>
+      <a href="/jp/" class="mq-footer-lang-link " data-lang="jp">日本語</a>
+      <a href="/zh/" class="mq-footer-lang-link " data-lang="zh">中文</a>
+      <a href="/de/" class="mq-footer-lang-link " data-lang="de">Deutsch</a>
+      <a href="/es/" class="mq-footer-lang-link " data-lang="es">Español</a>
+      <a href="/fr/" class="mq-footer-lang-link " data-lang="fr">Français</a>
+    </div>
+
+    <!-- 하단 바: 그레이스케일 로고 + 저작권 + 문의 메일 + 정책 링크 -->
     <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mq-footer-gray-brand text-secondary">
         <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
         <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. All Rights Reserved.</span>
-        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
+        <span class="text-muted">·</span>
+        <a href="mailto:support@jiny.app" class="mq-footer-mail-inline">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>support@jiny.app</span>
+        </a>
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
         <a href="/ko/support.html" class="mq-footer-link" style="font-size: 0.79rem;">고객 지원</a>

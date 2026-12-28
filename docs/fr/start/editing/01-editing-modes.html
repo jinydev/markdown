@@ -770,22 +770,190 @@
     margin-top: 0.25rem;
     margin-bottom: 1.15rem;
   }
-  .bd-content > h2 {
-    font-size: 1.32rem;
-    font-weight: 750;
+  .bd-content > h2,
+  .bd-content section.ms-doc-section > h2,
+  .bd-content section.ms-doc-major > h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
     color: #0f172a;
     margin-top: 2.35rem;
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.45rem;
-    border-bottom: 1px solid #eef2f6;
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
     letter-spacing: -0.015em;
   }
-  .bd-content > h3 {
+  .bd-content > h3,
+  .bd-content article.ms-doc-article > h3,
+  .bd-content section.ms-doc-topic > h3 {
     font-size: 1.08rem;
     font-weight: 700;
-    color: #1e293b;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 0.95rem;
+  }
+  .bd-content > h3 {
     margin-top: 1.65rem;
     margin-bottom: 0.6rem;
+  }
+  /* Semantic editorial hierarchy:
+     - <section class="ms-doc-section"> (##): Title -> Wide Visual Image -> Overview Explanation -> nested <article>s
+     - <article class="ms-doc-article"> (###): Title -> Left Thumbnail + generous 2rem gap + Right Lead & Bullets
+       (Mobile <768px: Title -> Thumbnail -> Lead -> Bullets vertically) */
+  .ms-doc-section {
+    padding: 0.6rem 0 1.4rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+  .ms-doc-section > h2 {
+    margin-top: 1.35rem !important;
+  }
+  .ms-doc-section-media {
+    margin: 0.95rem 0 1rem;
+  }
+  .ms-doc-section-media img {
+    width: 100%;
+    aspect-ratio: 16 / 8.5;
+    max-height: 300px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-section-intro {
+    margin-bottom: 1.35rem;
+  }
+  .ms-doc-section-intro p {
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-section-intro p:first-child {
+    font-weight: 500;
+    color: #1e293b;
+  }
+  .ms-doc-section-intro p:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article,
+  .ms-doc-topic {
+    padding: 1.45rem 0 1.55rem;
+    border-top: 1px solid #eef2f6;
+  }
+  .ms-doc-article:last-child {
+    padding-bottom: 0.45rem;
+  }
+  .ms-doc-article-grid,
+  .ms-doc-topic-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .ms-doc-article-media,
+  .ms-doc-topic-media {
+    width: 215px;
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .ms-doc-article-media img,
+  .ms-doc-topic-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-article-body,
+  .ms-doc-topic-body {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .ms-doc-article-lead,
+  .ms-doc-article-body > p:first-child,
+  .ms-doc-topic-lead {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1.65;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+  }
+  .ms-doc-article-body ul,
+  .ms-doc-article-body ol,
+  .ms-doc-topic-body ul,
+  .ms-doc-topic-body ol {
+    margin-bottom: 0;
+    padding-left: 1.2rem;
+  }
+  .ms-doc-article-body li,
+  .ms-doc-topic-body li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-body li:last-child,
+  .ms-doc-topic-body li:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article-body > p:not(.ms-doc-article-lead) {
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide {
+    margin-top: 0.95rem;
+  }
+  .ms-doc-article-wide ul,
+  .ms-doc-article-wide ol {
+    margin-bottom: 0.5rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-article-wide li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-wide p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide > :last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-section-intro ul,
+  .ms-doc-section-intro ol {
+    margin-bottom: 0.65rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-section-intro li {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-section-intro > :last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 767.98px) {
+    .ms-doc-section-media img {
+      aspect-ratio: 16 / 9.5;
+      max-height: 220px;
+    }
+    .ms-doc-article-grid,
+    .ms-doc-topic-grid {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .ms-doc-article-media,
+    .ms-doc-topic-media {
+      width: 100%;
+    }
   }
   .bd-content > p,
   .bd-content > ul li,
@@ -829,16 +997,96 @@
     margin: 2rem 0;
     opacity: 1;
   }
-  .bd-content pre {
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
+  .bd-content div.highlighter-rouge {
+    margin: 1.15rem 0;
   }
+  .bd-content div.highlight,
+  .bd-content .highlight {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0;
+    border-radius: 0;
+  }
+  .bd-content pre,
+  .bd-content .highlight pre {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    padding: 1.05rem 1.25rem !important;
+    margin: 0 !important;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.68;
+  }
+  .bd-content pre code,
+  .bd-content .highlight pre code {
+    background: transparent !important;
+    color: #f1f5f9 !important;
+    padding: 0 !important;
+    font-size: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  /* High-contrast Dark Studio Rouge Syntax Palette (WCAG AAA on #0f172a) */
+  .bd-content .highlight .p,
+  .bd-content .highlight .pi { color: #38bdf8 !important; font-weight: 600; }
+  .bd-content .highlight .gh,
+  .bd-content .highlight .gu { color: #93c5fd !important; font-weight: 700; }
+  .bd-content .highlight .gs { color: #ffffff !important; font-weight: 700; }
+  .bd-content .highlight .ge,
+  .bd-content .highlight .ges { color: #e2e8f0 !important; font-style: italic; }
+  .bd-content .highlight .gt { color: #a5b4fc !important; }
+  .bd-content .highlight .sb,
+  .bd-content .highlight .s,
+  .bd-content .highlight .s1,
+  .bd-content .highlight .s2,
+  .bd-content .highlight .sc,
+  .bd-content .highlight .sh,
+  .bd-content .highlight .si,
+  .bd-content .highlight .sr,
+  .bd-content .highlight .ss,
+  .bd-content .highlight .sx { color: #86efac !important; }
+  .bd-content .highlight .nv,
+  .bd-content .highlight .na,
+  .bd-content .highlight .nl { color: #fcd34d !important; }
+  .bd-content .highlight .se { color: #f9a8d4 !important; font-weight: 600; }
+  .bd-content .highlight .nt,
+  .bd-content .highlight .k,
+  .bd-content .highlight .kc,
+  .bd-content .highlight .kd,
+  .bd-content .highlight .kn,
+  .bd-content .highlight .kp,
+  .bd-content .highlight .kr,
+  .bd-content .highlight .kt,
+  .bd-content .highlight .o { color: #c4b5fd !important; }
+  .bd-content .highlight .m,
+  .bd-content .highlight .mi,
+  .bd-content .highlight .mf,
+  .bd-content .highlight .mh,
+  .bd-content .highlight .mo,
+  .bd-content .highlight .nb,
+  .bd-content .highlight .nc,
+  .bd-content .highlight .nf,
+  .bd-content .highlight .nn,
+  .bd-content .highlight .no { color: #7dd3fc !important; }
+  .bd-content .highlight .c,
+  .bd-content .highlight .c1,
+  .bd-content .highlight .cm,
+  .bd-content .highlight .cp,
+  .bd-content .highlight .cs,
+  .bd-content .highlight .go,
+  .bd-content .highlight .gp { color: #94a3b8 !important; }
+  .bd-content .highlight .gd,
+  .bd-content .highlight .err,
+  .bd-content .highlight .gr { color: #fca5a5 !important; }
+  .bd-content .highlight .gi { color: #86efac !important; }
   .bd-content code:not(pre code) {
     background: #f1f5f9;
-    color: #1e293b;
-    padding: 0.12rem 0.38rem;
+    color: #0f172a;
+    padding: 0.14rem 0.42rem;
     border-radius: 5px;
     font-size: 0.86em;
+    border: 1px solid #e2e8f0;
   }
 </style>
 
@@ -1491,124 +1739,231 @@
   
 </figure>
 
-<h2 id="1-les-3-modes-daffichage-et-dédition">1. Les 3 modes d’affichage et d’édition</h2>
+<section class="ms-doc-section">
+  <h2 id="les-3-modes-daffichage-et-ddition">1. Les 3 modes d’affichage et d’édition</h2>
 
-<h3 id="1-mode-aperçu-direct-par-défaut--1--ctrlalt1">1. Mode Aperçu direct (par défaut) — <code class="language-plaintext highlighter-rouge">⌥⌘1</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Alt+1</code></h3>
-<ul>
-  <li>Cliquez directement sur les <strong>paragraphes, titres, listes, cases à cocher et tableaux</strong> pour les modifier dans une mise en page éditoriale soignée.</li>
-  <li>Pour une liste de tâches (<code class="language-plaintext highlighter-rouge">- [ ]</code>), un simple clic sur une case dans l’aperçu bascule automatiquement <code class="language-plaintext highlighter-rouge">[ ]</code> ↔ <code class="language-plaintext highlighter-rouge">[x]</code> dans le fichier source.</li>
-  <li>Les annotations de cours (<code class="language-plaintext highlighter-rouge">.mkink</code>) se dessinent directement par-dessus la vue Aperçu (ou sur le volet Aperçu de la vue scindée).</li>
-</ul>
-
-<h3 id="2-mode-code-source--2--ctrlalt2">2. Mode Code source — <code class="language-plaintext highlighter-rouge">⌥⌘2</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Alt+2</code></h3>
-<ul>
-  <li>Idéal pour ajuster au caractère près le Markdown pur et les extensions Markdown2 (<code class="language-plaintext highlighter-rouge">:::columns</code>, <code class="language-plaintext highlighter-rouge">:::tip</code>, <code class="language-plaintext highlighter-rouge">{w=70% center}</code>, <code class="language-plaintext highlighter-rouge">$$formules$$</code>).</li>
-  <li>Sur mobile et tablette, une barre d’outils clavier apparaît en bas du mode Code pour insérer en un toucher les symboles fréquents (<code class="language-plaintext highlighter-rouge">#</code>, <code class="language-plaintext highlighter-rouge">**</code>, <code class="language-plaintext highlighter-rouge">`</code>, <code class="language-plaintext highlighter-rouge">- [ ]</code>, <code class="language-plaintext highlighter-rouge">&gt;</code>).</li>
-</ul>
-
-<h3 id="3-mode-vue-scindée-11-code--aperçu--3--ctrlalt3">3. Mode Vue scindée 1:1 (Code + Aperçu) — <code class="language-plaintext highlighter-rouge">⌥⌘3</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Alt+3</code></h3>
-<ul>
-  <li>Affiche le Code source à gauche et l’Aperçu en direct à droite afin de vérifier chaque syntaxe au fil de la frappe.</li>
-  <li><strong>Défilement synchronisé bidirectionnel ligne par ligne (macOS)</strong> : que vous fassiez défiler le volet Code ou le volet Aperçu, l’autre panneau suit avec précision la ligne source correspondante.</li>
-  <li><strong>Mémorisation du ratio de division</strong> : la largeur choisie entre les deux volets est conservée entre vos sessions.</li>
-</ul>
-
-<blockquote>
-  <p><strong>Raccourci indispensable</strong> : appuyez sur <strong><code class="language-plaintext highlighter-rouge">⌘/</code> (Mac)</strong> ou <strong><code class="language-plaintext highlighter-rouge">Ctrl+/</code> (Windows)</strong> pour basculer instantanément entre Aperçu et Code.</p>
-</blockquote>
-
-<hr />
-
-<h2 id="2-annuler-z-et-rétablir-z-unifiés">2. Annuler (<code class="language-plaintext highlighter-rouge">⌘Z</code>) et Rétablir (<code class="language-plaintext highlighter-rouge">⇧⌘Z</code>) unifiés</h2>
-
-<ul>
-  <li>Même si vous passez du mode Aperçu au mode Code en cours de travail, toutes vos modifications partagent <strong>une pile d’historique unifiée</strong> (jusqu’à 150 étapes sur macOS, 80 sur iPad/iPhone et 100 sur Android).</li>
-  <li><strong>Bascule automatique en mode annotation</strong> : tant que le mode annotation (<code class="language-plaintext highlighter-rouge">⌥⌘D</code>) est actif, <code class="language-plaintext highlighter-rouge">⌘Z</code> annule le <strong>dernier trait d’encre</strong> plutôt que le texte du document.</li>
-</ul>
-
-<hr />
-
-<h2 id="3-quel-mode-choisir-selon-la-tâche-">3. Quel mode choisir selon la tâche ?</h2>
-
-<figure class="my-4">
-  <img src="/assets/img/features/strength_02_live_preview.jpg" alt="Rédigez en Aperçu direct, ajustez la mise en page en Vue scindée 1:1 (⌥⌘3) et contrôlez les longs documents en mode Code selon vos besoins." loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
-  
-  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
-    Rédigez en Aperçu direct, ajustez la mise en page en Vue scindée 1:1 (⌥⌘3) et contrôlez les longs documents en mode Code selon vos besoins.
-  </figcaption>
-  
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/feature_preview_split.jpg" alt="1. Les 3 modes d'affichage et d'édition" loading="lazy" />
 </figure>
 
-<h3 id="rédaction-de-premier-jet-et-prise-de-notes">Rédaction de premier jet et prise de notes</h3>
-<ul>
-  <li><strong>Mode Aperçu (<code class="language-plaintext highlighter-rouge">⌥⌘1</code>) + Mode Focus (<code class="language-plaintext highlighter-rouge">⌥⌘F</code>)</strong> : concentrez-vous sur la fluidité de vos phrases sans être distrait par les balises Markdown.</li>
-</ul>
+  <article class="ms-doc-article">
+    <h3 id="mode-aperu-direct-par-dfaut--1--ctrlalt1">1. Mode Aperçu direct (par défaut) — <code class="language-plaintext highlighter-rouge">⌥⌘1</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Alt+1</code></h3>
 
-<h3 id="colonnes-multiples-diagrammes-mermaid-et-formules-mathématiques">Colonnes multiples, diagrammes Mermaid et formules mathématiques</h3>
-<ul>
-  <li><strong>Vue scindée 1:1 (<code class="language-plaintext highlighter-rouge">⌥⌘3</code>)</strong> : modifiez votre code Mermaid ou vos blocs <code class="language-plaintext highlighter-rouge">:::columns</code> à gauche tout en vérifiant le rendu instantané à droite.</li>
-</ul>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/strength_02_live_preview.jpg" alt="1. Mode Aperçu direct (par défaut) — ⌥⌘1 / Ctrl+Alt+1" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<h3 id="cours-présentations-et-relecture">Cours, présentations et relecture</h3>
-<ul>
-  <li><strong>Mode Aperçu + Verrouillage lecture seule</strong> : faites défiler et annotez (<code class="language-plaintext highlighter-rouge">⌥⌘D</code>) sans risque de frappe involontaire, ou lancez aussitôt la présentation 16:9 avec <strong><code class="language-plaintext highlighter-rouge">⌥⌘P</code></strong>.</li>
-</ul>
+        <ul>
+          <li>Cliquez directement sur les <strong>paragraphes, titres, listes, cases à cocher et tableaux</strong> pour les modifier dans une mise en page éditoriale soignée.</li>
+          <li>Pour une liste de tâches (<code class="language-plaintext highlighter-rouge">- [ ]</code>), un simple clic sur une case dans l’aperçu bascule automatiquement <code class="language-plaintext highlighter-rouge">[ ]</code> ↔ <code class="language-plaintext highlighter-rouge">[x]</code> dans le fichier source.</li>
+          <li>Les annotations de cours (<code class="language-plaintext highlighter-rouge">.mkink</code>) se dessinent directement par-dessus la vue Aperçu (ou sur le volet Aperçu de la vue scindée).</li>
+        </ul>
 
-<hr />
+      </div>
+</div>
+  </article>
 
-<h2 id="4-dictée-vocale-native-gratuite-du-système-m--ctrlaltm--v104">4. Dictée vocale native gratuite du système (<code class="language-plaintext highlighter-rouge">⌥⌘M</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Alt+M</code> · <code class="language-plaintext highlighter-rouge">v1.0.4</code>)</h2>
+  <article class="ms-doc-article">
+    <h3 id="mode-code-source--2--ctrlalt2">2. Mode Code source — <code class="language-plaintext highlighter-rouge">⌥⌘2</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Alt+2</code></h3>
 
-<p>Dictez directement vos documents Markdown à la voix en utilisant <strong>le moteur de reconnaissance vocale intégré à votre système d’exploitation</strong>, sans service IA externe ni clé API payante.</p>
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/course_03_developer.jpg" alt="2. Mode Code source — ⌥⌘2 / Ctrl+Alt+2" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<ul>
-  <li><strong>Comment l’activer</strong> :
+        <ul>
+          <li>Idéal pour ajuster au caractère près le Markdown pur et les extensions Markdown2 (<code class="language-plaintext highlighter-rouge">:::columns</code>, <code class="language-plaintext highlighter-rouge">:::tip</code>, <code class="language-plaintext highlighter-rouge">{w=70% center}</code>, <code class="language-plaintext highlighter-rouge">$$formules$$</code>).</li>
+          <li>Sur mobile et tablette, une barre d’outils clavier apparaît en bas du mode Code pour insérer en un toucher les symboles fréquents (<code class="language-plaintext highlighter-rouge">#</code>, <code class="language-plaintext highlighter-rouge">**</code>, <code class="language-plaintext highlighter-rouge">`</code>, <code class="language-plaintext highlighter-rouge">- [ ]</code>, <code class="language-plaintext highlighter-rouge">&gt;</code>).</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="mode-vue-scinde-11-code--aperu--3--ctrlalt3">3. Mode Vue scindée 1:1 (Code + Aperçu) — <code class="language-plaintext highlighter-rouge">⌥⌘3</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Alt+3</code></h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/feature_preview_split.jpg" alt="3. Mode Vue scindée 1:1 (Code + Aperçu) — ⌥⌘3 / Ctrl+Alt+3" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>Affiche le Code source à gauche et l’Aperçu en direct à droite afin de vérifier chaque syntaxe au fil de la frappe.</li>
+          <li><strong>Défilement synchronisé bidirectionnel ligne par ligne (macOS)</strong> : que vous fassiez défiler le volet Code ou le volet Aperçu, l’autre panneau suit avec précision la ligne source correspondante.</li>
+          <li><strong>Mémorisation du ratio de division</strong> : la largeur choisie entre les deux volets est conservée entre vos sessions.</li>
+        </ul>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <blockquote>
+        <p><strong>Raccourci indispensable</strong> : appuyez sur <strong><code class="language-plaintext highlighter-rouge">⌘/</code> (Mac)</strong> ou <strong><code class="language-plaintext highlighter-rouge">Ctrl+/</code> (Windows)</strong> pour basculer instantanément entre Aperçu et Code.</p>
+      </blockquote>
+
+    </div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="annuler-z-et-rtablir-z-unifis">2. Annuler (<code class="language-plaintext highlighter-rouge">⌘Z</code>) et Rétablir (<code class="language-plaintext highlighter-rouge">⇧⌘Z</code>) unifiés</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/strength_02_live_preview.jpg" alt="2. Annuler (⌘Z) et Rétablir (⇧⌘Z) unifiés" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
     <ul>
-      <li><strong>Windows</strong> : bouton <strong><code class="language-plaintext highlighter-rouge">Dictée</code></strong> dans la barre d’outils, menu <strong>Édition → Dictée vocale</strong>, ou <strong><code class="language-plaintext highlighter-rouge">Ctrl+Alt+M</code></strong> <em>(même sur un PC sans pack vocal installé, le bouton <strong><code class="language-plaintext highlighter-rouge">Win+H</code></strong> de la barre flottante lance directement la saisie vocale Windows)</em>.</li>
-      <li><strong>macOS</strong> : bouton <strong>Micro</strong> dans la barre d’outils, menu <strong>Édition → Dictée vocale</strong>, ou <strong><code class="language-plaintext highlighter-rouge">⌥⌘M</code></strong> (utilise en priorité la reconnaissance locale Apple sur l’appareil).</li>
-      <li><strong>iPad · iPhone</strong> : bouton <strong>Micro</strong> en haut de l’éditeur, menu <code class="language-plaintext highlighter-rouge">⋯</code> Plus ou Palette de commandes.</li>
-      <li><strong>Android</strong> : bouton <strong><code class="language-plaintext highlighter-rouge">Dictée</code></strong> de la barre de mise en forme, menu Plus ou <strong><code class="language-plaintext highlighter-rouge">Ctrl+Alt+M</code></strong> au clavier externe.</li>
+      <li>Même si vous passez du mode Aperçu au mode Code en cours de travail, toutes vos modifications partagent <strong>une pile d’historique unifiée</strong> (jusqu’à 150 étapes sur macOS, 80 sur iPad/iPhone et 100 sur Android).</li>
+      <li><strong>Bascule automatique en mode annotation</strong> : tant que le mode annotation (<code class="language-plaintext highlighter-rouge">⌥⌘D</code>) est actif, <code class="language-plaintext highlighter-rouge">⌘Z</code> annule le <strong>dernier trait d’encre</strong> plutôt que le texte du document.</li>
     </ul>
-  </li>
-  <li><strong>Insertion sécurisée au curseur &amp; changement de langue</strong> :
+
+  </div>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="quel-mode-choisir-selon-la-tche-">3. Quel mode choisir selon la tâche ?</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/manual_02_editing.jpg" alt="3. Quel mode choisir selon la tâche ?" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>Rédigez en Aperçu direct, ajustez la mise en page en Vue scindée 1:1 (⌥⌘3) et contrôlez les longs documents en mode Code selon vos besoins.</p>
+
+  </div>
+
+  <article class="ms-doc-article">
+    <h3 id="rdaction-de-premier-jet-et-prise-de-notes">Rédaction de premier jet et prise de notes</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/course_01_beginner.jpg" alt="Rédaction de premier jet et prise de notes" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>Mode Aperçu (<code class="language-plaintext highlighter-rouge">⌥⌘1</code>) + Mode Focus (<code class="language-plaintext highlighter-rouge">⌥⌘F</code>)</strong> : concentrez-vous sur la fluidité de vos phrases sans être distrait par les balises Markdown.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="colonnes-multiples-diagrammes-mermaid-et-formules-mathmatiques">Colonnes multiples, diagrammes Mermaid et formules mathématiques</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/feature_markdown2_mermaid.jpg" alt="Colonnes multiples, diagrammes Mermaid et formules mathématiques" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>Vue scindée 1:1 (<code class="language-plaintext highlighter-rouge">⌥⌘3</code>)</strong> : modifiez votre code Mermaid ou vos blocs <code class="language-plaintext highlighter-rouge">:::columns</code> à gauche tout en vérifiant le rendu instantané à droite.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="cours-prsentations-et-relecture">Cours, présentations et relecture</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/course_02_educator.jpg" alt="Cours, présentations et relecture" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>Mode Aperçu + Verrouillage lecture seule</strong> : faites défiler et annotez (<code class="language-plaintext highlighter-rouge">⌥⌘D</code>) sans risque de frappe involontaire, ou lancez aussitôt la présentation 16:9 avec <strong><code class="language-plaintext highlighter-rouge">⌥⌘P</code></strong>.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="dicte-vocale-native-gratuite-du-systme-m--ctrlaltm--v104">4. Dictée vocale native gratuite du système (<code class="language-plaintext highlighter-rouge">⌥⌘M</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Alt+M</code> · <code class="language-plaintext highlighter-rouge">v1.0.4</code>)</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/thumb_voice_dictation.jpg" alt="4. Dictée vocale native gratuite du système (⌥⌘M / Ctrl+Alt+M · v1.0.4)" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>Dictez directement vos documents Markdown à la voix en utilisant <strong>le moteur de reconnaissance vocale intégré à votre système d’exploitation</strong>, sans service IA externe ni clé API payante.</p>
+
     <ul>
-      <li>Pendant que vous parlez, le texte reconnu s’affiche en direct dans une <strong>barre flottante de sous-titres</strong>, puis s’insère proprement à la position actuelle du curseur dans l’éditeur Aperçu ou Code dès validation ou clic sur <strong><code class="language-plaintext highlighter-rouge">Arrêter</code></strong>.</li>
-      <li>Changez de langue de reconnaissance (<code class="language-plaintext highlighter-rouge">Français</code>, <code class="language-plaintext highlighter-rouge">English</code>, <code class="language-plaintext highlighter-rouge">한국어</code>, <code class="language-plaintext highlighter-rouge">日本語</code>, etc.) directement depuis la barre flottante et dictez de longs paragraphes sans interruption.</li>
+      <li><strong>Comment l’activer</strong> :
+        <ul>
+          <li><strong>Windows</strong> : bouton <strong><code class="language-plaintext highlighter-rouge">Dictée</code></strong> dans la barre d’outils, menu <strong>Édition → Dictée vocale</strong>, ou <strong><code class="language-plaintext highlighter-rouge">Ctrl+Alt+M</code></strong> <em>(même sur un PC sans pack vocal installé, le bouton <strong><code class="language-plaintext highlighter-rouge">Win+H</code></strong> de la barre flottante lance directement la saisie vocale Windows)</em>.</li>
+          <li><strong>macOS</strong> : bouton <strong>Micro</strong> dans la barre d’outils, menu <strong>Édition → Dictée vocale</strong>, ou <strong><code class="language-plaintext highlighter-rouge">⌥⌘M</code></strong> (utilise en priorité la reconnaissance locale Apple sur l’appareil).</li>
+          <li><strong>iPad · iPhone</strong> : bouton <strong>Micro</strong> en haut de l’éditeur, menu <code class="language-plaintext highlighter-rouge">⋯</code> Plus ou Palette de commandes.</li>
+          <li><strong>Android</strong> : bouton <strong><code class="language-plaintext highlighter-rouge">Dictée</code></strong> de la barre de mise en forme, menu Plus ou <strong><code class="language-plaintext highlighter-rouge">Ctrl+Alt+M</code></strong> au clavier externe.</li>
+        </ul>
+      </li>
+      <li><strong>Insertion sécurisée au curseur &amp; changement de langue</strong> :
+        <ul>
+          <li>Pendant que vous parlez, le texte reconnu s’affiche en direct dans une <strong>barre flottante de sous-titres</strong>, puis s’insère proprement à la position actuelle du curseur dans l’éditeur Aperçu ou Code dès validation ou clic sur <strong><code class="language-plaintext highlighter-rouge">Arrêter</code></strong>.</li>
+          <li>Changez de langue de reconnaissance (<code class="language-plaintext highlighter-rouge">Français</code>, <code class="language-plaintext highlighter-rouge">English</code>, <code class="language-plaintext highlighter-rouge">한국어</code>, <code class="language-plaintext highlighter-rouge">日本語</code>, etc.) directement depuis la barre flottante et dictez de longs paragraphes sans interruption.</li>
+        </ul>
+      </li>
     </ul>
-  </li>
-</ul>
 
-<hr />
+  </div>
+</section>
 
-<h2 id="5-navigation-par-liens-markdown--ouverture-automatique-en-nouvel-onglet-v104">5. Navigation par liens Markdown &amp; ouverture automatique en nouvel onglet (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</h2>
+<section class="ms-doc-section">
+  <h2 id="navigation-par-liens-markdown--ouverture-automatique-en-nouvel-onglet-v104">5. Navigation par liens Markdown &amp; ouverture automatique en nouvel onglet (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</h2>
 
-<p>Lorsque votre document contient des liens vers d’autres fichiers Markdown (<code class="language-plaintext highlighter-rouge">[Guide](./guide.html)</code>, <code class="language-plaintext highlighter-rouge">[Accueil](../)</code>, <code class="language-plaintext highlighter-rouge">[Section précise](./guide.html#installation)</code>), naviguez entre eux d’un simple clic :</p>
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/thumb_rich_copy_paste.jpg" alt="5. Navigation par liens Markdown &amp; ouverture automatique en nouvel onglet (v1.0.4)" loading="lazy" />
+</figure>
 
-<ul>
-  <li><strong>Comportement distinct entre mode lecture et mode édition</strong> :
+  <div class="ms-doc-section-intro">
+
+    <p>Lorsque votre document contient des liens vers d’autres fichiers Markdown (<code class="language-plaintext highlighter-rouge">[Guide](./guide.html)</code>, <code class="language-plaintext highlighter-rouge">[Accueil](../)</code>, <code class="language-plaintext highlighter-rouge">[Section précise](./guide.html#installation)</code>), naviguez entre eux d’un simple clic :</p>
+
     <ul>
-      <li><strong>Mode lecture seule</strong> : <strong>un clic ou un toucher simple</strong> ouvre immédiatement la cible (raccourci de verrouillage : <code class="language-plaintext highlighter-rouge">Ctrl+L</code> sur Windows/Android · <code class="language-plaintext highlighter-rouge">⌘L</code> sur macOS).</li>
-      <li><strong>Mode édition</strong> : un clic normal place le curseur pour <strong>modifier le texte du lien</strong> ; utilisez <strong><code class="language-plaintext highlighter-rouge">Ctrl + clic</code></strong> (Windows/Android) ou <strong><code class="language-plaintext highlighter-rouge">⌘ + clic</code></strong> (macOS/iPadOS) pour suivre le lien.</li>
+      <li><strong>Comportement distinct entre mode lecture et mode édition</strong> :
+        <ul>
+          <li><strong>Mode lecture seule</strong> : <strong>un clic ou un toucher simple</strong> ouvre immédiatement la cible (raccourci de verrouillage : <code class="language-plaintext highlighter-rouge">Ctrl+L</code> sur Windows/Android · <code class="language-plaintext highlighter-rouge">⌘L</code> sur macOS).</li>
+          <li><strong>Mode édition</strong> : un clic normal place le curseur pour <strong>modifier le texte du lien</strong> ; utilisez <strong><code class="language-plaintext highlighter-rouge">Ctrl + clic</code></strong> (Windows/Android) ou <strong><code class="language-plaintext highlighter-rouge">⌘ + clic</code></strong> (macOS/iPadOS) pour suivre le lien.</li>
+        </ul>
+      </li>
+      <li><strong>Nouvel onglet automatique &amp; prévention des doublons</strong> :
+        <ul>
+          <li>Si le fichier <code class="language-plaintext highlighter-rouge">.md</code> ciblé n’est pas encore ouvert, il s’ouvre dans <strong>un nouvel onglet</strong> sans fermer votre document actuel.</li>
+          <li>S’il est déjà ouvert, MarkSketch <strong>bascule vers l’onglet existant</strong> sans créer de doublon ni perdre vos modifications en cours.</li>
+        </ul>
+      </li>
     </ul>
-  </li>
-  <li><strong>Nouvel onglet automatique &amp; prévention des doublons</strong> :
-    <ul>
-      <li>Si le fichier <code class="language-plaintext highlighter-rouge">.md</code> ciblé n’est pas encore ouvert, il s’ouvre dans <strong>un nouvel onglet</strong> sans fermer votre document actuel.</li>
-      <li>S’il est déjà ouvert, MarkSketch <strong>bascule vers l’onglet existant</strong> sans créer de doublon ni perdre vos modifications en cours.</li>
-    </ul>
-  </li>
-</ul>
 
-<hr />
+    <hr />
 
-<table>
-  <tbody>
-    <tr>
-      <td><a href="/fr/start/workspace/04-mobile-swipe-move.html">← Précédent : 2.4 Balayage mobile &amp; Déplacement de fichiers</a></td>
-      <td><a href="/fr/start/index.html">Accueil du manuel</a></td>
-      <td><a href="/fr/start/editing/02-save-lock-reload.html">Suivant : 3.2 Enregistrement · Verrouillage · Rechargement →</a></td>
-    </tr>
-  </tbody>
-</table>
+    <table>
+      <tbody>
+        <tr>
+          <td><a href="/fr/start/workspace/04-mobile-swipe-move.html">← Précédent : 2.4 Balayage mobile &amp; Déplacement de fichiers</a></td>
+          <td><a href="/fr/start/index.html">Accueil du manuel</a></td>
+          <td><a href="/fr/start/editing/02-save-lock-reload.html">Suivant : 3.2 Enregistrement · Verrouillage · Rechargement →</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+</section>
 
     </div>
 
@@ -1709,23 +2064,54 @@
     background: #4ade80;
     display: inline-block;
   }
-  .mq-footer-mail {
+  .mq-footer-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .mq-footer-mail-inline {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 5px;
+    color: #475569;
     font-weight: 600;
-    color: #334155;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 999px;
-    padding: 4px 12px;
     text-decoration: none;
-    transition: border-color 0.14s ease, color 0.14s ease;
+    transition: color 0.14s ease;
   }
-  .mq-footer-mail:hover {
-    border-color: #2563eb;
+  .mq-footer-mail-inline:hover {
     color: #2563eb;
+  }
+  .mq-footer-langs {
+    border-top: 1px solid #eef2f6;
+    padding: 0.85rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.79rem;
+  }
+  .mq-footer-lang-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.79rem;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.14s ease, background 0.14s ease;
+  }
+  .mq-footer-lang-link:hover {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.06);
+  }
+  .mq-footer-lang-link.is-active {
+    color: #0f172a;
+    font-weight: 700;
+    background: #e2e8f0;
   }
   .mq-footer-bottom {
     border-top: 1px solid #e2e8f0;
@@ -1747,9 +2133,9 @@
 
 <footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 pb-4 align-items-start">
-      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
-      <div class="col-lg-4">
+    <div class="row g-4 pb-4 align-items-start justify-content-between">
+      <!-- 좌측: 브랜드 소개 + 공식 스토어 버튼 + 5대 플랫폼 목록 -->
+      <div class="col-lg-5">
         <div class="d-flex align-items-center gap-2 mb-2">
           <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
@@ -1790,113 +2176,106 @@
           </a>
         </div>
 
-        <a href="mailto:support@jiny.app" class="mq-footer-mail">
-          <i class="bi bi-envelope"></i>
-          <span>support@jiny.app</span>
-        </a>
+        <!-- 5대 플랫폼 목록 (스토어 버튼 하단) -->
+        <div class="mq-footer-platforms">
+          <span>macOS</span><span>·</span><span>Windows</span><span>·</span><span>iPad</span><span>·</span><span>iPhone</span><span>·</span><span>Android</span>
+        </div>
       </div>
 
-      <!-- 2열: 제품 -->
-      <div class="col-6 col-md-4 col-lg-2">
-        <div class="mq-footer-heading">Produit</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/fr/feature.html" class="mq-footer-link">Fonctionnalités</a>
-          </li>
-          
-          <li>
-            <a href="/fr/pricing.html" class="mq-footer-link">Tarifs & offres</a>
-          </li>
-          
-          <li>
-            <a href="/fr/download.html" class="mq-footer-link">Téléchargements</a>
-          </li>
-          
-          <li>
-            <a href="/fr/start/getting-started/01-install.html" class="mq-footer-link">Installation</a>
-          </li>
-          
-          <li>
-            <a href="/fr/changelog.html" class="mq-footer-link">Nouveautés (v1.1.1)</a>
-          </li>
-          
-        </ul>
-      </div>
+      <!-- 우측: 제품 & 매뉴얼 2열 배치 -->
+      <div class="col-lg-6 ms-lg-auto">
+        <div class="row g-4 justify-content-lg-end">
+          <div class="col-6 col-sm-5 col-lg-5">
+            <div class="mq-footer-heading">Produit</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/fr/feature.html" class="mq-footer-link">Fonctionnalités</a>
+              </li>
+              
+              <li>
+                <a href="/fr/pricing.html" class="mq-footer-link">Tarifs & offres</a>
+              </li>
+              
+              <li>
+                <a href="/fr/download.html" class="mq-footer-link">Téléchargements</a>
+              </li>
+              
+              <li>
+                <a href="/fr/start/getting-started/01-install.html" class="mq-footer-link">Installation</a>
+              </li>
+              
+              <li>
+                <a href="/fr/changelog.html" class="mq-footer-link">Nouveautés (v1.1.1)</a>
+              </li>
+              
+            </ul>
+          </div>
 
-      <!-- 3열: 매뉴얼 -->
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">Documentation</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/fr/start/"
-               
-               class="mq-footer-link">Manuel utilisateur</a>
-          </li>
-          
-          <li>
-            <a href="/fr/syntax/"
-               
-               class="mq-footer-link">Syntaxe standard & étendue</a>
-          </li>
-          
-          <li>
-            <a href="/fr/syntax/extended/07-charts-collapse.html"
-               
-               class="mq-footer-link">8 graphiques & accordéon</a>
-          </li>
-          
-          <li>
-            <a href="/fr/start/export/01-export-formats.html"
-               
-               class="mq-footer-link">7 exports (PPTX·DOCX)</a>
-          </li>
-          
-          <li>
-            <a href="/fr/start/workspace/01-workspace-explorer.html"
-               
-               class="mq-footer-link">Espaces de travail</a>
-          </li>
-          
-        </ul>
-      </div>
-
-      <!-- 4열: 특화 기능 · 지원 -->
-      <div class="col-12 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">Outils & Support</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/fr/annotation/" class="mq-footer-link">Encre, diapos & MP4</a>
-          </li>
-          
-          <li>
-            <a href="/fr/git/" class="mq-footer-link">Git visuel intégré</a>
-          </li>
-          
-          <li>
-            <a href="/fr/ai/" class="mq-footer-link">Studio IA BYOK</a>
-          </li>
-          
-          <li>
-            <a href="/fr/support.html" class="mq-footer-link">Support & FAQ</a>
-          </li>
-          
-          <li>
-            <a href="/fr/privacy.html" class="mq-footer-link">Conditions & confidentialité</a>
-          </li>
-          
-        </ul>
+          <div class="col-6 col-sm-6 col-lg-5">
+            <div class="mq-footer-heading">Documentation</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/fr/start/"
+                   
+                   class="mq-footer-link">Manuel utilisateur</a>
+              </li>
+              
+              <li>
+                <a href="/fr/syntax/"
+                   
+                   class="mq-footer-link">Syntaxe standard & étendue</a>
+              </li>
+              
+              <li>
+                <a href="/fr/syntax/extended/07-charts-collapse.html"
+                   
+                   class="mq-footer-link">8 graphiques & accordéon</a>
+              </li>
+              
+              <li>
+                <a href="/fr/start/export/01-export-formats.html"
+                   
+                   class="mq-footer-link">7 exports (PPTX·DOCX)</a>
+              </li>
+              
+              <li>
+                <a href="/fr/start/workspace/01-workspace-explorer.html"
+                   
+                   class="mq-footer-link">Espaces de travail</a>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <!-- 하단 언어 선택 바 (7개 국어 · 중앙 배치) -->
+    <div class="mq-footer-langs" aria-label="Language selection">
+      <a href="/" class="mq-footer-lang-link " data-lang="en">English</a>
+      <a href="/ko/" class="mq-footer-lang-link " data-lang="ko">한국어</a>
+      <a href="/jp/" class="mq-footer-lang-link " data-lang="jp">日本語</a>
+      <a href="/zh/" class="mq-footer-lang-link " data-lang="zh">中文</a>
+      <a href="/de/" class="mq-footer-lang-link " data-lang="de">Deutsch</a>
+      <a href="/es/" class="mq-footer-lang-link " data-lang="es">Español</a>
+      <a href="/fr/" class="mq-footer-lang-link is-active" data-lang="fr">Français</a>
+    </div>
+
+    <!-- 하단 바: 그레이스케일 로고 + 저작권 + 문의 메일 + 정책 링크 -->
     <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mq-footer-gray-brand text-secondary">
         <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
         <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. Tous droits réservés.</span>
-        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
+        <span class="text-muted">·</span>
+        <a href="mailto:support@jiny.app" class="mq-footer-mail-inline">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>support@jiny.app</span>
+        </a>
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
         <a href="/fr/support.html" class="mq-footer-link" style="font-size: 0.79rem;">Support</a>

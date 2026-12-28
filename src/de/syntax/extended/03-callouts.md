@@ -11,9 +11,14 @@ version: MarkSketch v1.1.1
 
 Mit dieser Erweiterung lassen sich Tipps, Hinweise, Warnungen und wichtige Sicherheitsmeldungen als farblich abgehobene Boxen mit eigenem Titel darstellen.
 
----
-
+<section class="ms-doc-section" markdown="1">
 ## 1. Grundstruktur, Kurzsyntax & 5 Typen
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/thumb_syntax_lists_quotes.jpg' | relative_url }}" alt="1. Grundstruktur, Kurzsyntax & 5 Typen" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 Neben der vollständigen Schreibweise `:::callout{Typ title="Titel"}` unterstützt macOS auch die **Kurzsyntax ohne geschweifte Klammern (`:::tip Titel`, `:::warning Achtung`, `:::caution`, `:::info`, `:::note`)**.
 
@@ -28,19 +33,43 @@ Ohne geschweifte Klammern direkt als `:::tip`, `:::warning`, `:::caution`, `:::i
 :::
 ```
 
+</div>
+
+<article class="ms-doc-article" markdown="1">
 ### Die 5 unterstützten Callout-Typen
+
+<div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="{{ '/assets/img/features/thumb_syntax_lists_quotes.jpg' | relative_url }}" alt="Die 5 unterstützten Callout-Typen" loading="lazy">
+</figure>
+<div class="ms-doc-article-body" markdown="1">
+
 - **`note` (Standardtitel: Hinweis)** — Ergänzungen, Hintergrundinfos → GitHub-Export `> [!NOTE]`
 - **`info` (Standardtitel: Info)** — Wichtige Informationen und Leitfäden → GitHub-Export `> [!NOTE]` *(macOS · iPad/iPhone · Windows)*
 - **`tip` (Standardtitel: Tipp)** — Praxistipps und Tastaturkürzel → GitHub-Export `> [!TIP]`
+
+</div>
+</div>
+
+<div class="ms-doc-article-wide" markdown="1">
+
 - **`warning` (Standardtitel: Warnung)** — Typische Stolpersteine und Hinweise → GitHub-Export `> [!WARNING]`
 - **`danger` (Standardtitel: Gefahr)** — Kritische Hinweise zu Datenverlust oder Sicherheit → GitHub-Export `> [!CAUTION]` *(Android unterstützt zusätzlich `important` und `caution`)*
-
 - Ohne `title="..."` wird automatisch der lokalisierte Standardtitel des jeweiligen Typs angezeigt.
 - **4-Plattform-Kompatibilität**: `note`, `tip`, `warning` und `danger` werden auf **macOS, Windows, iPad/iPhone und Android** einheitlich dargestellt und beim GitHub-Export auf allen Plattformen automatisch in GitHub-Alerts übersetzt.
 
----
+</div>
+</article>
+</section>
 
+<section class="ms-doc-section" markdown="1">
 ## 2. Praxisbeispiele
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/features/manual_03_syntax.jpg' | relative_url }}" alt="2. Praxisbeispiele" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 ```markdown
 :::callout{tip title="Praxistipp"}
@@ -56,9 +85,17 @@ Schreiben Sie API-Schlüssel oder Personal Access Tokens (PAT) niemals direkt in
 :::
 ```
 
----
+</div>
+</section>
 
+<section class="ms-doc-section" markdown="1">
 ## 3. Bearbeitung in der Vorschau & Export
+
+<figure class="ms-doc-section-media">
+<img src="{{ '/assets/img/git/promo_git_github_sync.jpg' | relative_url }}" alt="3. Bearbeitung in der Vorschau & Export" loading="lazy">
+</figure>
+
+<div class="ms-doc-section-intro" markdown="1">
 
 - **Direktbearbeitung**: In der Vorschau klicken Sie einfach in eine bestehende Callout-Box, um den Text unmittelbar anzupassen.
 - **Automatischer GitHub-Export**: Über **Datei → Exportieren → GitHub-kompatibles Standard-Markdown (`.md`)** werden alle Boxen in offizielle GitHub-Alerts (`> [!TIP]`, `> [!WARNING]`, `> [!CAUTION]`) umgewandelt.
@@ -67,3 +104,6 @@ Schreiben Sie API-Schlüssel oder Personal Access Tokens (PAT) niemals direkt in
 ---
 
 [← Zurück: 2.2 Mehrspalten-Layout]({{ '/de/syntax/extended/02-columns.html' | relative_url }}) | [Übersicht Erweitertes Markdown2]({{ '/de/syntax/extended/' | relative_url }}) | [Weiter: 2.4 Modulare Dokument-Includes →]({{ '/de/syntax/extended/04-includes.html' | relative_url }})
+
+</div>
+</section>

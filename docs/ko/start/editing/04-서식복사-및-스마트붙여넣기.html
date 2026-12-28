@@ -770,22 +770,190 @@
     margin-top: 0.25rem;
     margin-bottom: 1.15rem;
   }
-  .bd-content > h2 {
-    font-size: 1.32rem;
-    font-weight: 750;
+  .bd-content > h2,
+  .bd-content section.ms-doc-section > h2,
+  .bd-content section.ms-doc-major > h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
     color: #0f172a;
     margin-top: 2.35rem;
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.45rem;
-    border-bottom: 1px solid #eef2f6;
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
     letter-spacing: -0.015em;
   }
-  .bd-content > h3 {
+  .bd-content > h3,
+  .bd-content article.ms-doc-article > h3,
+  .bd-content section.ms-doc-topic > h3 {
     font-size: 1.08rem;
     font-weight: 700;
-    color: #1e293b;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 0.95rem;
+  }
+  .bd-content > h3 {
     margin-top: 1.65rem;
     margin-bottom: 0.6rem;
+  }
+  /* Semantic editorial hierarchy:
+     - <section class="ms-doc-section"> (##): Title -> Wide Visual Image -> Overview Explanation -> nested <article>s
+     - <article class="ms-doc-article"> (###): Title -> Left Thumbnail + generous 2rem gap + Right Lead & Bullets
+       (Mobile <768px: Title -> Thumbnail -> Lead -> Bullets vertically) */
+  .ms-doc-section {
+    padding: 0.6rem 0 1.4rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+  .ms-doc-section > h2 {
+    margin-top: 1.35rem !important;
+  }
+  .ms-doc-section-media {
+    margin: 0.95rem 0 1rem;
+  }
+  .ms-doc-section-media img {
+    width: 100%;
+    aspect-ratio: 16 / 8.5;
+    max-height: 300px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-section-intro {
+    margin-bottom: 1.35rem;
+  }
+  .ms-doc-section-intro p {
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-section-intro p:first-child {
+    font-weight: 500;
+    color: #1e293b;
+  }
+  .ms-doc-section-intro p:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article,
+  .ms-doc-topic {
+    padding: 1.45rem 0 1.55rem;
+    border-top: 1px solid #eef2f6;
+  }
+  .ms-doc-article:last-child {
+    padding-bottom: 0.45rem;
+  }
+  .ms-doc-article-grid,
+  .ms-doc-topic-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .ms-doc-article-media,
+  .ms-doc-topic-media {
+    width: 215px;
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .ms-doc-article-media img,
+  .ms-doc-topic-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-article-body,
+  .ms-doc-topic-body {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .ms-doc-article-lead,
+  .ms-doc-article-body > p:first-child,
+  .ms-doc-topic-lead {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1.65;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+  }
+  .ms-doc-article-body ul,
+  .ms-doc-article-body ol,
+  .ms-doc-topic-body ul,
+  .ms-doc-topic-body ol {
+    margin-bottom: 0;
+    padding-left: 1.2rem;
+  }
+  .ms-doc-article-body li,
+  .ms-doc-topic-body li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-body li:last-child,
+  .ms-doc-topic-body li:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article-body > p:not(.ms-doc-article-lead) {
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide {
+    margin-top: 0.95rem;
+  }
+  .ms-doc-article-wide ul,
+  .ms-doc-article-wide ol {
+    margin-bottom: 0.5rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-article-wide li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-wide p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide > :last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-section-intro ul,
+  .ms-doc-section-intro ol {
+    margin-bottom: 0.65rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-section-intro li {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-section-intro > :last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 767.98px) {
+    .ms-doc-section-media img {
+      aspect-ratio: 16 / 9.5;
+      max-height: 220px;
+    }
+    .ms-doc-article-grid,
+    .ms-doc-topic-grid {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .ms-doc-article-media,
+    .ms-doc-topic-media {
+      width: 100%;
+    }
   }
   .bd-content > p,
   .bd-content > ul li,
@@ -829,16 +997,96 @@
     margin: 2rem 0;
     opacity: 1;
   }
-  .bd-content pre {
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
+  .bd-content div.highlighter-rouge {
+    margin: 1.15rem 0;
   }
+  .bd-content div.highlight,
+  .bd-content .highlight {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0;
+    border-radius: 0;
+  }
+  .bd-content pre,
+  .bd-content .highlight pre {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    padding: 1.05rem 1.25rem !important;
+    margin: 0 !important;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.68;
+  }
+  .bd-content pre code,
+  .bd-content .highlight pre code {
+    background: transparent !important;
+    color: #f1f5f9 !important;
+    padding: 0 !important;
+    font-size: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  /* High-contrast Dark Studio Rouge Syntax Palette (WCAG AAA on #0f172a) */
+  .bd-content .highlight .p,
+  .bd-content .highlight .pi { color: #38bdf8 !important; font-weight: 600; }
+  .bd-content .highlight .gh,
+  .bd-content .highlight .gu { color: #93c5fd !important; font-weight: 700; }
+  .bd-content .highlight .gs { color: #ffffff !important; font-weight: 700; }
+  .bd-content .highlight .ge,
+  .bd-content .highlight .ges { color: #e2e8f0 !important; font-style: italic; }
+  .bd-content .highlight .gt { color: #a5b4fc !important; }
+  .bd-content .highlight .sb,
+  .bd-content .highlight .s,
+  .bd-content .highlight .s1,
+  .bd-content .highlight .s2,
+  .bd-content .highlight .sc,
+  .bd-content .highlight .sh,
+  .bd-content .highlight .si,
+  .bd-content .highlight .sr,
+  .bd-content .highlight .ss,
+  .bd-content .highlight .sx { color: #86efac !important; }
+  .bd-content .highlight .nv,
+  .bd-content .highlight .na,
+  .bd-content .highlight .nl { color: #fcd34d !important; }
+  .bd-content .highlight .se { color: #f9a8d4 !important; font-weight: 600; }
+  .bd-content .highlight .nt,
+  .bd-content .highlight .k,
+  .bd-content .highlight .kc,
+  .bd-content .highlight .kd,
+  .bd-content .highlight .kn,
+  .bd-content .highlight .kp,
+  .bd-content .highlight .kr,
+  .bd-content .highlight .kt,
+  .bd-content .highlight .o { color: #c4b5fd !important; }
+  .bd-content .highlight .m,
+  .bd-content .highlight .mi,
+  .bd-content .highlight .mf,
+  .bd-content .highlight .mh,
+  .bd-content .highlight .mo,
+  .bd-content .highlight .nb,
+  .bd-content .highlight .nc,
+  .bd-content .highlight .nf,
+  .bd-content .highlight .nn,
+  .bd-content .highlight .no { color: #7dd3fc !important; }
+  .bd-content .highlight .c,
+  .bd-content .highlight .c1,
+  .bd-content .highlight .cm,
+  .bd-content .highlight .cp,
+  .bd-content .highlight .cs,
+  .bd-content .highlight .go,
+  .bd-content .highlight .gp { color: #94a3b8 !important; }
+  .bd-content .highlight .gd,
+  .bd-content .highlight .err,
+  .bd-content .highlight .gr { color: #fca5a5 !important; }
+  .bd-content .highlight .gi { color: #86efac !important; }
   .bd-content code:not(pre code) {
     background: #f1f5f9;
-    color: #1e293b;
-    padding: 0.12rem 0.38rem;
+    color: #0f172a;
+    padding: 0.14rem 0.42rem;
     border-radius: 5px;
     font-size: 0.86em;
+    border: 1px solid #e2e8f0;
   }
 </style>
 
@@ -1491,91 +1739,188 @@
   
 </figure>
 
-<h2 id="1-서식-유지-복사-c--rich-copy">1. 서식 유지 복사 (<code class="language-plaintext highlighter-rouge">⌥⌘C</code> · Rich Copy)</h2>
+<section class="ms-doc-section">
+  <h2 id="c--rich-copy">1. 서식 유지 복사 (<code class="language-plaintext highlighter-rouge">⌥⌘C</code> · Rich Copy)</h2>
 
-<p>마크다운 원문(<code class="language-plaintext highlighter-rouge">#</code>, <code class="language-plaintext highlighter-rouge">**</code>, <code class="language-plaintext highlighter-rouge">|---|---|</code>) 대신 <strong>렌더링된 서식(HTML + RTF + 평문)</strong>을 클립보드에 함께 복사합니다.</p>
-
-<h3 id="이런-곳에-바로-붙여넣어-보세요">이런 곳에 바로 붙여넣어 보세요</h3>
-<ul>
-  <li><strong>Apple 메모 · Apple Mail · Gmail</strong>: 제목 계층, 굵은 글씨, 목록, 표, 인용구, 코드 배경, <strong>오프라인 MathML 수식(<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</strong>까지 깔끔하게 붙습니다.</li>
-  <li><strong>Notion · Google Docs · Microsoft Word · Pages</strong>: 마크다운 표와 서식 블록이 네이티브 표·서식으로 자연스럽게 변환됩니다.</li>
-  <li><strong>선택 영역 또는 전체 문서</strong>: 텍스트 일부만 드래그한 뒤 <code class="language-plaintext highlighter-rouge">⌥⌘C</code>를 누르면 선택한 부분만, 아무것도 선택하지 않으면 문서 전체가 서식 유지 복사됩니다.</li>
-</ul>
-
-<hr />
-
-<h2 id="2-스마트-붙여넣기-v--smart-paste-as-markdown">2. 스마트 붙여넣기 (<code class="language-plaintext highlighter-rouge">⇧⌥⌘V</code> · Smart Paste as Markdown)</h2>
-
-<figure class="my-4">
-  <img src="/assets/img/features/manual_02_editing.jpg" alt="웹 페이지나 노션·워드에서 복사한 내용을 ⇧⌥⌘V 스마트 붙여넣기하면 깔끔한 GFM 마크다운으로 자동 정제됩니다." loading="lazy" class="img-fluid w-100" style="display: block; border-radius: 12px; border: 1px solid #eef2f6; max-height: 320px; object-fit: cover;" />
-  
-  <figcaption class="mt-2 small text-secondary" style="line-height: 1.55;">
-    웹 페이지나 노션·워드에서 복사한 내용을 ⇧⌥⌘V 스마트 붙여넣기하면 깔끔한 GFM 마크다운으로 자동 정제됩니다.
-  </figcaption>
-  
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/thumb_rich_copy_paste.jpg" alt="1. 서식 유지 복사 (⌥⌘C · Rich Copy)" loading="lazy" />
 </figure>
 
-<p>외부에서 복사한 콘텐츠의 종류를 MarkSketch가 스스로 판별해 가장 깔끔한 마크다운으로 변환해 붙여넣습니다.</p>
+  <div class="ms-doc-section-intro">
 
-<h3 id="-웹페이지--notion--word-html--표준-gfm-마크다운-자동-변환">① 웹페이지 · Notion · Word HTML → 표준 GFM 마크다운 자동 변환</h3>
-<ul>
-  <li>브라우저 기사나 Notion 문서를 복사해 <code class="language-plaintext highlighter-rouge">⇧⌥⌘V</code>로 붙여넣으면, 제목(<code class="language-plaintext highlighter-rouge">#</code>), 강조(<code class="language-plaintext highlighter-rouge">**</code>), 링크, 목록, 표, 코드 블록이 군더더기 없는 깨끗한 표준 마크다운으로 자동 정리됩니다.</li>
-</ul>
+    <p>마크다운 원문(<code class="language-plaintext highlighter-rouge">#</code>, <code class="language-plaintext highlighter-rouge">**</code>, <code class="language-plaintext highlighter-rouge">|---|---|</code>) 대신 <strong>렌더링된 서식(HTML + RTF + 평문)</strong>을 클립보드에 함께 복사합니다.</p>
 
-<h3 id="-텍스트-선택--url-붙여넣기--즉시-텍스트url-링크-생성">② 텍스트 선택 + URL 붙여넣기 → 즉시 <code class="language-plaintext highlighter-rouge">[텍스트](URL)</code> 링크 생성</h3>
-<ul>
-  <li>클립보드에 <code class="language-plaintext highlighter-rouge">https://mark.jiny.app</code> 같은 URL이 복사되어 있는 상태에서, 문서의 <code class="language-plaintext highlighter-rouge">공식 홈페이지</code>라는 단어를 드래그해 선택하고 <code class="language-plaintext highlighter-rouge">⇧⌥⌘V</code>를 누르세요.</li>
-  <li>기존 글자를 덮어쓰지 않고 즉시 <strong><code class="language-plaintext highlighter-rouge">[공식 홈페이지](https://mark.jiny.app)</code></strong> 마크다운 링크로 감싸 줍니다.</li>
-</ul>
+  </div>
 
-<h3 id="-이미지-url--클립보드-이미지--자동-피규어-삽입">③ 이미지 URL · 클립보드 이미지 → 자동 피규어 삽입</h3>
-<ul>
-  <li>클립보드에 스크린샷이나 이미지가 있으면 <code class="language-plaintext highlighter-rouge">./img/</code> 폴더에 자동 저장하고 정렬·크기 속성이 포함된 이미지 문법으로 깔끔하게 삽입합니다.</li>
-</ul>
+  <article class="ms-doc-article">
+    <h3 id="section">이런 곳에 바로 붙여넣어 보세요</h3>
 
-<hr />
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_rich_copy_paste.jpg" alt="이런 곳에 바로 붙여넣어 보세요" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
 
-<h2 id="3-상대하위-폴더-md-링크-탭-탐색--클라우드-권한-자동-복구-v104">3. 상대/하위 폴더 <code class="language-plaintext highlighter-rouge">.md</code> 링크 탭 탐색 &amp; 클라우드 권한 자동 복구 (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</h2>
+        <ul>
+          <li><strong>Apple 메모 · Apple Mail · Gmail</strong>: 제목 계층, 굵은 글씨, 목록, 표, 인용구, 코드 배경, <strong>오프라인 MathML 수식(<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</strong>까지 깔끔하게 붙습니다.</li>
+          <li><strong>Notion · Google Docs · Microsoft Word · Pages</strong>: 마크다운 표와 서식 블록이 네이티브 표·서식으로 자연스럽게 변환됩니다.</li>
+          <li><strong>선택 영역 또는 전체 문서</strong>: 텍스트 일부만 드래그한 뒤 <code class="language-plaintext highlighter-rouge">⌥⌘C</code>를 누르면 선택한 부분만, 아무것도 선택하지 않으면 문서 전체가 서식 유지 복사됩니다.</li>
+        </ul>
 
-<p>문서끼리 위키(Wiki)처럼 서로 연결해 두고 클릭·탭 한 번으로 자유롭게 넘나들 수 있습니다.</p>
+      </div>
+</div>
+  </article>
+</section>
 
-<h3 id="지원하는-3가지-링크-유형">지원하는 3가지 링크 유형</h3>
-<ul>
-  <li><strong>외부 웹 URL (<code class="language-plaintext highlighter-rouge">https://...</code>)</strong>: 시스템 기본 웹 브라우저에서 페이지를 엽니다.</li>
-  <li><strong>문서 내부 목차 앵커 (<code class="language-plaintext highlighter-rouge">#섹션-제목</code>)</strong>: 현재 문서 내 해당 <code class="language-plaintext highlighter-rouge">H1~H6</code> 제목 위치로 부드럽게 스크롤합니다.</li>
-  <li><strong>상대/하위 폴더 마크다운 링크 (<code class="language-plaintext highlighter-rouge">./chapter2.md</code>, <code class="language-plaintext highlighter-rouge">./sub/01_설계.md#알고리즘</code>)</strong>:
-    <ul>
-      <li><strong>읽기 전용 모드</strong>: 일반 클릭(데스크톱) 또는 일반 탭(모바일)만으로 연결된 <code class="language-plaintext highlighter-rouge">.md</code> 문서를 <strong>MarkSketch 새 탭</strong>으로 즉시 엽니다.</li>
-      <li><strong>편집 모드</strong>: 데스크톱에서는 <strong><code class="language-plaintext highlighter-rouge">⌘+클릭</code></strong>(macOS) / <strong><code class="language-plaintext highlighter-rouge">Ctrl+클릭</code></strong>(Windows)으로 커서 편집을 방해하지 않고 새 탭으로 이동합니다.</li>
-    </ul>
-  </li>
-</ul>
+<section class="ms-doc-section">
+  <h2 id="v--smart-paste-as-markdown">2. 스마트 붙여넣기 (<code class="language-plaintext highlighter-rouge">⇧⌥⌘V</code> · Smart Paste as Markdown)</h2>
 
-<h3 id="클라우드-권한-자동-복구--한글다국어-인코딩-지원-v104">클라우드 권한 자동 복구 &amp; 한글/다국어 인코딩 지원 (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</h3>
-<p>외부 폴더나 클라우드 드라이브에 저장된 인덱스 문서에서 하위 <code class="language-plaintext highlighter-rouge">.md</code> 링크를 열 때 발생할 수 있는 OS별 제약 사항을 MarkSketch가 자동으로 해결합니다.</p>
-<ul>
-  <li><strong>iCloud Drive (iOS · iPadOS · macOS)</strong>: 기기에 아직 내려받지 않은 <code class="language-plaintext highlighter-rouge">.icloud</code> 플레이스홀더 파일을 감지하면 자동으로 다운로드를 트리거한 뒤 탭으로 엽니다. 상위 폴더 접근 권한이 필요할 경우 한 번의 폴더 선택만으로 이후 모든 하위 링크를 매끄럽게 엽니다.</li>
-  <li><strong>Android SAF (Storage Access Framework)</strong>: 단일 파일만 열려 있어 형제/하위 폴더 권한이 없는 경우, 폴더 권한 승인 시트를 자동으로 띄우고 권한 획득 즉시 원래 클릭했던 링크를 자동 재시도하여 새 탭으로 엽니다.</li>
-  <li><strong>Windows OneDrive (Files On-Demand)</strong>: 클라우드 전용 파일 열기 지연 시 자동 재시도로 안정적으로 문서를 로드합니다.</li>
-  <li><strong>한글 NFC/NFD 자소 분리 자동 매칭</strong>: macOS(NFD)와 Windows/Android(NFC) 간 동기화된 한글 파일명 링크도 유니코드 정규화 매칭으로 끊김 없이 찾아 엽니다.</li>
-  <li><strong>다국어 문자 인코딩 자동 감지</strong>: UTF-8뿐 아니라 <strong>UTF-16, CP949, EUC-KR, Shift-JIS</strong>로 저장된 기존 문서도 글자 깨짐 없이 자동으로 디코딩합니다.</li>
-</ul>
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/manual_02_editing.jpg" alt="2. 스마트 붙여넣기 (⇧⌥⌘V · Smart Paste as Markdown)" loading="lazy" />
+</figure>
 
-<blockquote>
-  <p><strong>프로 활용 팁</strong>: 프로젝트 루트에 <code class="language-plaintext highlighter-rouge">00_마스터_인덱스.md</code> 파일을 만들고 각 챕터·하위 폴더 문서들을 <code class="language-plaintext highlighter-rouge">[1장 개요](./01_기획/01-overview.html)</code> 형태로 연결해 두면, MarkSketch가 iCloud·OneDrive·로컬 어디서나 동작하는 나만의 초고속 오프라인 개인 위키(Personal Knowledge Base)가 됩니다.</p>
-</blockquote>
+  <div class="ms-doc-section-intro">
 
-<hr />
+    <p>웹 페이지나 노션·워드에서 복사한 내용을 ⇧⌥⌘V 스마트 붙여넣기하면 깔끔한 GFM 마크다운으로 자동 정제됩니다.</p>
 
-<table>
-  <tbody>
-    <tr>
-      <td><a href="./03-집중도구-폴딩-테마.html">← 이전: 3.3 집중 도구 · 코드 폴딩 · 4종 테마</a></td>
-      <td><a href="../">매뉴얼 홈</a></td>
-      <td><a href="../productivity/01-커맨드팔레트-및-전체검색.html">다음: 4.1 커맨드 팔레트 &amp; 전체 검색 →</a></td>
-    </tr>
-  </tbody>
-</table>
+    <p>외부에서 복사한 콘텐츠의 종류를 MarkSketch가 스스로 판별해 가장 깔끔한 마크다운으로 변환해 붙여넣습니다.</p>
+
+  </div>
+
+  <article class="ms-doc-article">
+    <h3 id="notion--word-html---gfm---">① 웹페이지 · Notion · Word HTML → 표준 GFM 마크다운 자동 변환</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/manual_03_syntax.jpg" alt="① 웹페이지 · Notion · Word HTML → 표준 GFM 마크다운 자동 변환" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>브라우저 기사나 Notion 문서를 복사해 <code class="language-plaintext highlighter-rouge">⇧⌥⌘V</code>로 붙여넣으면, 제목(<code class="language-plaintext highlighter-rouge">#</code>), 강조(<code class="language-plaintext highlighter-rouge">**</code>), 링크, 목록, 표, 코드 블록이 군더더기 없는 깨끗한 표준 마크다운으로 자동 정리됩니다.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="url----url--">② 텍스트 선택 + URL 붙여넣기 → 즉시 <code class="language-plaintext highlighter-rouge">[텍스트](URL)</code> 링크 생성</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/strength_02_live_preview.jpg" alt="② 텍스트 선택 + URL 붙여넣기 → 즉시 [텍스트](URL) 링크 생성" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>클립보드에 <code class="language-plaintext highlighter-rouge">https://mark.jiny.app</code> 같은 URL이 복사되어 있는 상태에서, 문서의 <code class="language-plaintext highlighter-rouge">공식 홈페이지</code>라는 단어를 드래그해 선택하고 <code class="language-plaintext highlighter-rouge">⇧⌥⌘V</code>를 누르세요.</li>
+          <li>기존 글자를 덮어쓰지 않고 즉시 <strong><code class="language-plaintext highlighter-rouge">[공식 홈페이지](https://mark.jiny.app)</code></strong> 마크다운 링크로 감싸 줍니다.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="url-------">③ 이미지 URL · 클립보드 이미지 → 자동 피규어 삽입</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_ai_image_svg.jpg" alt="③ 이미지 URL · 클립보드 이미지 → 자동 피규어 삽입" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li>클립보드에 스크린샷이나 이미지가 있으면 <code class="language-plaintext highlighter-rouge">./img/</code> 폴더에 자동 저장하고 정렬·크기 속성이 포함된 이미지 문법으로 깔끔하게 삽입합니다.</li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+</section>
+
+<section class="ms-doc-section">
+  <h2 id="md---------v104">3. 상대/하위 폴더 <code class="language-plaintext highlighter-rouge">.md</code> 링크 탭 탐색 &amp; 클라우드 권한 자동 복구 (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/man_cloud_sync.jpg" alt="3. 상대/하위 폴더 .md 링크 탭 탐색 &amp; 클라우드 권한 자동 복구 (v1.0.4)" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>문서끼리 위키(Wiki)처럼 서로 연결해 두고 클릭·탭 한 번으로 자유롭게 넘나들 수 있습니다.</p>
+
+  </div>
+
+  <article class="ms-doc-article">
+    <h3 id="section-1">지원하는 3가지 링크 유형</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_tab_reorder.jpg" alt="지원하는 3가지 링크 유형" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <ul>
+          <li><strong>외부 웹 URL (<code class="language-plaintext highlighter-rouge">https://...</code>)</strong>: 시스템 기본 웹 브라우저에서 페이지를 엽니다.</li>
+          <li><strong>문서 내부 목차 앵커 (<code class="language-plaintext highlighter-rouge">#섹션-제목</code>)</strong>: 현재 문서 내 해당 <code class="language-plaintext highlighter-rouge">H1~H6</code> 제목 위치로 부드럽게 스크롤합니다.</li>
+          <li><strong>상대/하위 폴더 마크다운 링크 (<code class="language-plaintext highlighter-rouge">./chapter2.md</code>, <code class="language-plaintext highlighter-rouge">./sub/01_설계.md#알고리즘</code>)</strong>:
+            <ul>
+              <li><strong>읽기 전용 모드</strong>: 일반 클릭(데스크톱) 또는 일반 탭(모바일)만으로 연결된 <code class="language-plaintext highlighter-rouge">.md</code> 문서를 <strong>MarkSketch 새 탭</strong>으로 즉시 엽니다.</li>
+              <li><strong>편집 모드</strong>: 데스크톱에서는 <strong><code class="language-plaintext highlighter-rouge">⌘+클릭</code></strong>(macOS) / <strong><code class="language-plaintext highlighter-rouge">Ctrl+클릭</code></strong>(Windows)으로 커서 편집을 방해하지 않고 새 탭으로 이동합니다.</li>
+            </ul>
+          </li>
+        </ul>
+
+      </div>
+</div>
+  </article>
+
+  <article class="ms-doc-article">
+    <h3 id="v104">클라우드 권한 자동 복구 &amp; 한글/다국어 인코딩 지원 (<code class="language-plaintext highlighter-rouge">v1.0.4</code>)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/man_cloud_sync.jpg" alt="클라우드 권한 자동 복구 &amp; 한글/다국어 인코딩 지원 (v1.0.4)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>외부 폴더나 클라우드 드라이브에 저장된 인덱스 문서에서 하위 <code class="language-plaintext highlighter-rouge">.md</code> 링크를 열 때 발생할 수 있는 OS별 제약 사항을 MarkSketch가 자동으로 해결합니다.</p>
+
+        <ul>
+          <li><strong>iCloud Drive (iOS · iPadOS · macOS)</strong>: 기기에 아직 내려받지 않은 <code class="language-plaintext highlighter-rouge">.icloud</code> 플레이스홀더 파일을 감지하면 자동으로 다운로드를 트리거한 뒤 탭으로 엽니다. 상위 폴더 접근 권한이 필요할 경우 한 번의 폴더 선택만으로 이후 모든 하위 링크를 매끄럽게 엽니다.</li>
+          <li><strong>Android SAF (Storage Access Framework)</strong>: 단일 파일만 열려 있어 형제/하위 폴더 권한이 없는 경우, 폴더 권한 승인 시트를 자동으로 띄우고 권한 획득 즉시 원래 클릭했던 링크를 자동 재시도하여 새 탭으로 엽니다.</li>
+        </ul>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ul>
+        <li><strong>Windows OneDrive (Files On-Demand)</strong>: 클라우드 전용 파일 열기 지연 시 자동 재시도로 안정적으로 문서를 로드합니다.</li>
+        <li><strong>한글 NFC/NFD 자소 분리 자동 매칭</strong>: macOS(NFD)와 Windows/Android(NFC) 간 동기화된 한글 파일명 링크도 유니코드 정규화 매칭으로 끊김 없이 찾아 엽니다.</li>
+        <li><strong>다국어 문자 인코딩 자동 감지</strong>: UTF-8뿐 아니라 <strong>UTF-16, CP949, EUC-KR, Shift-JIS</strong>로 저장된 기존 문서도 글자 깨짐 없이 자동으로 디코딩합니다.</li>
+      </ul>
+
+      <blockquote>
+        <p><strong>프로 활용 팁</strong>: 프로젝트 루트에 <code class="language-plaintext highlighter-rouge">00_마스터_인덱스.md</code> 파일을 만들고 각 챕터·하위 폴더 문서들을 <code class="language-plaintext highlighter-rouge">[1장 개요](./01_기획/01-overview.html)</code> 형태로 연결해 두면, MarkSketch가 iCloud·OneDrive·로컬 어디서나 동작하는 나만의 초고속 오프라인 개인 위키(Personal Knowledge Base)가 됩니다.</p>
+      </blockquote>
+
+      <table>
+        <tbody>
+          <tr>
+            <td><a href="./03-집중도구-폴딩-테마.html">← 이전: 3.3 집중 도구 · 코드 폴딩 · 4종 테마</a></td>
+            <td><a href="../">매뉴얼 홈</a></td>
+            <td><a href="../productivity/01-커맨드팔레트-및-전체검색.html">다음: 4.1 커맨드 팔레트 &amp; 전체 검색 →</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+  </article>
+</section>
 
     </div>
 
@@ -1676,23 +2021,54 @@
     background: #4ade80;
     display: inline-block;
   }
-  .mq-footer-mail {
+  .mq-footer-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .mq-footer-mail-inline {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 5px;
+    color: #475569;
     font-weight: 600;
-    color: #334155;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 999px;
-    padding: 4px 12px;
     text-decoration: none;
-    transition: border-color 0.14s ease, color 0.14s ease;
+    transition: color 0.14s ease;
   }
-  .mq-footer-mail:hover {
-    border-color: #2563eb;
+  .mq-footer-mail-inline:hover {
     color: #2563eb;
+  }
+  .mq-footer-langs {
+    border-top: 1px solid #eef2f6;
+    padding: 0.85rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.79rem;
+  }
+  .mq-footer-lang-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.79rem;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.14s ease, background 0.14s ease;
+  }
+  .mq-footer-lang-link:hover {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.06);
+  }
+  .mq-footer-lang-link.is-active {
+    color: #0f172a;
+    font-weight: 700;
+    background: #e2e8f0;
   }
   .mq-footer-bottom {
     border-top: 1px solid #e2e8f0;
@@ -1714,9 +2090,9 @@
 
 <footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 pb-4 align-items-start">
-      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
-      <div class="col-lg-4">
+    <div class="row g-4 pb-4 align-items-start justify-content-between">
+      <!-- 좌측: 브랜드 소개 + 공식 스토어 버튼 + 5대 플랫폼 목록 -->
+      <div class="col-lg-5">
         <div class="d-flex align-items-center gap-2 mb-2">
           <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
@@ -1757,113 +2133,106 @@
           </a>
         </div>
 
-        <a href="mailto:support@jiny.app" class="mq-footer-mail">
-          <i class="bi bi-envelope"></i>
-          <span>support@jiny.app</span>
-        </a>
+        <!-- 5대 플랫폼 목록 (스토어 버튼 하단) -->
+        <div class="mq-footer-platforms">
+          <span>macOS</span><span>·</span><span>Windows</span><span>·</span><span>iPad</span><span>·</span><span>iPhone</span><span>·</span><span>Android</span>
+        </div>
       </div>
 
-      <!-- 2열: 제품 -->
-      <div class="col-6 col-md-4 col-lg-2">
-        <div class="mq-footer-heading">제품</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/ko/feature.html" class="mq-footer-link">주요 기능 소개</a>
-          </li>
-          
-          <li>
-            <a href="/ko/pricing.html" class="mq-footer-link">가격 및 플랜</a>
-          </li>
-          
-          <li>
-            <a href="/ko/download.html" class="mq-footer-link">다운로드 센터</a>
-          </li>
-          
-          <li>
-            <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html" class="mq-footer-link">설치 및 화면 구성</a>
-          </li>
-          
-          <li>
-            <a href="/ko/changelog.html" class="mq-footer-link">업데이트 (v1.1.1)</a>
-          </li>
-          
-        </ul>
-      </div>
+      <!-- 우측: 제품 & 매뉴얼 2열 배치 -->
+      <div class="col-lg-6 ms-lg-auto">
+        <div class="row g-4 justify-content-lg-end">
+          <div class="col-6 col-sm-5 col-lg-5">
+            <div class="mq-footer-heading">제품</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/ko/feature.html" class="mq-footer-link">주요 기능 소개</a>
+              </li>
+              
+              <li>
+                <a href="/ko/pricing.html" class="mq-footer-link">가격 및 플랜</a>
+              </li>
+              
+              <li>
+                <a href="/ko/download.html" class="mq-footer-link">다운로드 센터</a>
+              </li>
+              
+              <li>
+                <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html" class="mq-footer-link">설치 및 화면 구성</a>
+              </li>
+              
+              <li>
+                <a href="/ko/changelog.html" class="mq-footer-link">업데이트 (v1.1.1)</a>
+              </li>
+              
+            </ul>
+          </div>
 
-      <!-- 3열: 매뉴얼 -->
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">매뉴얼</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/ko/start/"
-               
-               class="mq-footer-link">사용자 매뉴얼 홈</a>
-          </li>
-          
-          <li>
-            <a href="/ko/syntax/"
-               
-               class="mq-footer-link">표준 · 확장 문법</a>
-          </li>
-          
-          <li>
-            <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html"
-               
-               class="mq-footer-link">8종 차트 · 접기 문법</a>
-          </li>
-          
-          <li>
-            <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html"
-               
-               class="mq-footer-link">7종 문서 내보내기 (PPTX·DOCX)</a>
-          </li>
-          
-          <li>
-            <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html"
-               
-               class="mq-footer-link">환경 설정 · 단축키</a>
-          </li>
-          
-        </ul>
-      </div>
-
-      <!-- 4열: 특화 기능 · 지원 -->
-      <div class="col-12 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">특화 기능 · 지원</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/ko/annotation/" class="mq-footer-link">판서 · 발표 · MP4 녹화</a>
-          </li>
-          
-          <li>
-            <a href="/ko/git/" class="mq-footer-link">내장 Git 소스 제어</a>
-          </li>
-          
-          <li>
-            <a href="/ko/ai/" class="mq-footer-link">BYOK AI · 이미지 생성</a>
-          </li>
-          
-          <li>
-            <a href="/ko/support.html" class="mq-footer-link">고객 지원 · FAQ</a>
-          </li>
-          
-          <li>
-            <a href="/ko/privacy.html" class="mq-footer-link">이용약관 · 개인정보방침</a>
-          </li>
-          
-        </ul>
+          <div class="col-6 col-sm-6 col-lg-5">
+            <div class="mq-footer-heading">매뉴얼</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/ko/start/"
+                   
+                   class="mq-footer-link">사용자 매뉴얼 홈</a>
+              </li>
+              
+              <li>
+                <a href="/ko/syntax/"
+                   
+                   class="mq-footer-link">표준 · 확장 문법</a>
+              </li>
+              
+              <li>
+                <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html"
+                   
+                   class="mq-footer-link">8종 차트 · 접기 문법</a>
+              </li>
+              
+              <li>
+                <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html"
+                   
+                   class="mq-footer-link">7종 문서 내보내기 (PPTX·DOCX)</a>
+              </li>
+              
+              <li>
+                <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html"
+                   
+                   class="mq-footer-link">환경 설정 · 단축키</a>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <!-- 하단 언어 선택 바 (7개 국어 · 중앙 배치) -->
+    <div class="mq-footer-langs" aria-label="Language selection">
+      <a href="/" class="mq-footer-lang-link " data-lang="en">English</a>
+      <a href="/ko/" class="mq-footer-lang-link is-active" data-lang="ko">한국어</a>
+      <a href="/jp/" class="mq-footer-lang-link " data-lang="jp">日本語</a>
+      <a href="/zh/" class="mq-footer-lang-link " data-lang="zh">中文</a>
+      <a href="/de/" class="mq-footer-lang-link " data-lang="de">Deutsch</a>
+      <a href="/es/" class="mq-footer-lang-link " data-lang="es">Español</a>
+      <a href="/fr/" class="mq-footer-lang-link " data-lang="fr">Français</a>
+    </div>
+
+    <!-- 하단 바: 그레이스케일 로고 + 저작권 + 문의 메일 + 정책 링크 -->
     <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mq-footer-gray-brand text-secondary">
         <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
         <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. All Rights Reserved.</span>
-        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
+        <span class="text-muted">·</span>
+        <a href="mailto:support@jiny.app" class="mq-footer-mail-inline">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>support@jiny.app</span>
+        </a>
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
         <a href="/ko/support.html" class="mq-footer-link" style="font-size: 0.79rem;">고객 지원</a>

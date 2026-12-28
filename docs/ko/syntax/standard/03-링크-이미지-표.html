@@ -770,22 +770,190 @@
     margin-top: 0.25rem;
     margin-bottom: 1.15rem;
   }
-  .bd-content > h2 {
-    font-size: 1.32rem;
-    font-weight: 750;
+  .bd-content > h2,
+  .bd-content section.ms-doc-section > h2,
+  .bd-content section.ms-doc-major > h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
     color: #0f172a;
     margin-top: 2.35rem;
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.45rem;
-    border-bottom: 1px solid #eef2f6;
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
     letter-spacing: -0.015em;
   }
-  .bd-content > h3 {
+  .bd-content > h3,
+  .bd-content article.ms-doc-article > h3,
+  .bd-content section.ms-doc-topic > h3 {
     font-size: 1.08rem;
     font-weight: 700;
-    color: #1e293b;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 0.95rem;
+  }
+  .bd-content > h3 {
     margin-top: 1.65rem;
     margin-bottom: 0.6rem;
+  }
+  /* Semantic editorial hierarchy:
+     - <section class="ms-doc-section"> (##): Title -> Wide Visual Image -> Overview Explanation -> nested <article>s
+     - <article class="ms-doc-article"> (###): Title -> Left Thumbnail + generous 2rem gap + Right Lead & Bullets
+       (Mobile <768px: Title -> Thumbnail -> Lead -> Bullets vertically) */
+  .ms-doc-section {
+    padding: 0.6rem 0 1.4rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+  .ms-doc-section > h2 {
+    margin-top: 1.35rem !important;
+  }
+  .ms-doc-section-media {
+    margin: 0.95rem 0 1rem;
+  }
+  .ms-doc-section-media img {
+    width: 100%;
+    aspect-ratio: 16 / 8.5;
+    max-height: 300px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-section-intro {
+    margin-bottom: 1.35rem;
+  }
+  .ms-doc-section-intro p {
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-section-intro p:first-child {
+    font-weight: 500;
+    color: #1e293b;
+  }
+  .ms-doc-section-intro p:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article,
+  .ms-doc-topic {
+    padding: 1.45rem 0 1.55rem;
+    border-top: 1px solid #eef2f6;
+  }
+  .ms-doc-article:last-child {
+    padding-bottom: 0.45rem;
+  }
+  .ms-doc-article-grid,
+  .ms-doc-topic-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .ms-doc-article-media,
+  .ms-doc-topic-media {
+    width: 215px;
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .ms-doc-article-media img,
+  .ms-doc-topic-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+  .ms-doc-article-body,
+  .ms-doc-topic-body {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .ms-doc-article-lead,
+  .ms-doc-article-body > p:first-child,
+  .ms-doc-topic-lead {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1.65;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+  }
+  .ms-doc-article-body ul,
+  .ms-doc-article-body ol,
+  .ms-doc-topic-body ul,
+  .ms-doc-topic-body ol {
+    margin-bottom: 0;
+    padding-left: 1.2rem;
+  }
+  .ms-doc-article-body li,
+  .ms-doc-topic-body li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-body li:last-child,
+  .ms-doc-topic-body li:last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-article-body > p:not(.ms-doc-article-lead) {
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide {
+    margin-top: 0.95rem;
+  }
+  .ms-doc-article-wide ul,
+  .ms-doc-article-wide ol {
+    margin-bottom: 0.5rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-article-wide li {
+    font-size: 0.91rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-article-wide p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #334155;
+    margin-bottom: 0.65rem;
+  }
+  .ms-doc-article-wide > :last-child {
+    margin-bottom: 0;
+  }
+  .ms-doc-section-intro ul,
+  .ms-doc-section-intro ol {
+    margin-bottom: 0.65rem;
+    padding-left: 1.25rem;
+  }
+  .ms-doc-section-intro li {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: #334155;
+    margin-bottom: 0.42rem;
+  }
+  .ms-doc-section-intro > :last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 767.98px) {
+    .ms-doc-section-media img {
+      aspect-ratio: 16 / 9.5;
+      max-height: 220px;
+    }
+    .ms-doc-article-grid,
+    .ms-doc-topic-grid {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .ms-doc-article-media,
+    .ms-doc-topic-media {
+      width: 100%;
+    }
   }
   .bd-content > p,
   .bd-content > ul li,
@@ -829,16 +997,96 @@
     margin: 2rem 0;
     opacity: 1;
   }
-  .bd-content pre {
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
+  .bd-content div.highlighter-rouge {
+    margin: 1.15rem 0;
   }
+  .bd-content div.highlight,
+  .bd-content .highlight {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0;
+    border-radius: 0;
+  }
+  .bd-content pre,
+  .bd-content .highlight pre {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    padding: 1.05rem 1.25rem !important;
+    margin: 0 !important;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.68;
+  }
+  .bd-content pre code,
+  .bd-content .highlight pre code {
+    background: transparent !important;
+    color: #f1f5f9 !important;
+    padding: 0 !important;
+    font-size: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  /* High-contrast Dark Studio Rouge Syntax Palette (WCAG AAA on #0f172a) */
+  .bd-content .highlight .p,
+  .bd-content .highlight .pi { color: #38bdf8 !important; font-weight: 600; }
+  .bd-content .highlight .gh,
+  .bd-content .highlight .gu { color: #93c5fd !important; font-weight: 700; }
+  .bd-content .highlight .gs { color: #ffffff !important; font-weight: 700; }
+  .bd-content .highlight .ge,
+  .bd-content .highlight .ges { color: #e2e8f0 !important; font-style: italic; }
+  .bd-content .highlight .gt { color: #a5b4fc !important; }
+  .bd-content .highlight .sb,
+  .bd-content .highlight .s,
+  .bd-content .highlight .s1,
+  .bd-content .highlight .s2,
+  .bd-content .highlight .sc,
+  .bd-content .highlight .sh,
+  .bd-content .highlight .si,
+  .bd-content .highlight .sr,
+  .bd-content .highlight .ss,
+  .bd-content .highlight .sx { color: #86efac !important; }
+  .bd-content .highlight .nv,
+  .bd-content .highlight .na,
+  .bd-content .highlight .nl { color: #fcd34d !important; }
+  .bd-content .highlight .se { color: #f9a8d4 !important; font-weight: 600; }
+  .bd-content .highlight .nt,
+  .bd-content .highlight .k,
+  .bd-content .highlight .kc,
+  .bd-content .highlight .kd,
+  .bd-content .highlight .kn,
+  .bd-content .highlight .kp,
+  .bd-content .highlight .kr,
+  .bd-content .highlight .kt,
+  .bd-content .highlight .o { color: #c4b5fd !important; }
+  .bd-content .highlight .m,
+  .bd-content .highlight .mi,
+  .bd-content .highlight .mf,
+  .bd-content .highlight .mh,
+  .bd-content .highlight .mo,
+  .bd-content .highlight .nb,
+  .bd-content .highlight .nc,
+  .bd-content .highlight .nf,
+  .bd-content .highlight .nn,
+  .bd-content .highlight .no { color: #7dd3fc !important; }
+  .bd-content .highlight .c,
+  .bd-content .highlight .c1,
+  .bd-content .highlight .cm,
+  .bd-content .highlight .cp,
+  .bd-content .highlight .cs,
+  .bd-content .highlight .go,
+  .bd-content .highlight .gp { color: #94a3b8 !important; }
+  .bd-content .highlight .gd,
+  .bd-content .highlight .err,
+  .bd-content .highlight .gr { color: #fca5a5 !important; }
+  .bd-content .highlight .gi { color: #86efac !important; }
   .bd-content code:not(pre code) {
     background: #f1f5f9;
-    color: #1e293b;
-    padding: 0.12rem 0.38rem;
+    color: #0f172a;
+    padding: 0.14rem 0.42rem;
     border-radius: 5px;
     font-size: 0.86em;
+    border: 1px solid #e2e8f0;
   }
 </style>
 
@@ -1156,117 +1404,159 @@
 
       <h1 id="13-링크--기본-이미지--표gfm-table">1.3 링크 · 기본 이미지 · 표(GFM Table)</h1>
 
-<h2 id="1-인라인-링크-텍스트url--완전-지원">1. 인라인 링크 (<code class="language-plaintext highlighter-rouge">[텍스트](URL)</code>) — 완전 지원</h2>
+<section class="ms-doc-section">
+  <h2 id="url---">1. 인라인 링크 (<code class="language-plaintext highlighter-rouge">[텍스트](URL)</code>) — 완전 지원</h2>
 
-<p>대괄호 안에 표시 텍스트를, 소괄호 안에 연결할 URL 또는 상대 파일 경로를 적습니다.</p>
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/thumb_rich_copy_paste.jpg" alt="1. 인라인 링크 ([텍스트](URL)) — 완전 지원" loading="lazy" />
+</figure>
 
-<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">[</span><span class="nv">MarkSketch GitHub 저장소</span><span class="p">](</span><span class="sx">https://github.com/jinydev/markquill_for_mac</span><span class="p">)</span>
-</code></pre></div></div>
+  <div class="ms-doc-section-intro">
 
-<p><a href="https://github.com/jinydev/markquill_for_mac">MarkSketch GitHub 저장소</a></p>
+    <p>대괄호 안에 표시 텍스트를, 소괄호 안에 연결할 URL 또는 상대 파일 경로를 적습니다.</p>
 
-<ul>
-  <li><strong>단축키</strong>: <code class="language-plaintext highlighter-rouge">⌘K</code> (서식 툴바 링크 아이콘)</li>
-  <li><strong>보안(XSS 방어)</strong>: <code class="language-plaintext highlighter-rouge">javascript:</code> 및 <code class="language-plaintext highlighter-rouge">vbscript:</code> 스킴 링크는 렌더링 시 자동으로 차단(<code class="language-plaintext highlighter-rouge">#</code>)됩니다.</li>
-  <li><strong>참고</strong>: 참조형 링크(<code class="language-plaintext highlighter-rouge">[링크][id]</code>) 및 꺾쇠 자동 링크(<code class="language-plaintext highlighter-rouge">&lt;https://...&gt;</code>)는 현재 미지원이므로 인라인 링크 형식을 사용해 주세요.</li>
-</ul>
+    <div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">[</span><span class="nv">MarkSketch GitHub 저장소</span><span class="p">](</span><span class="sx">https://github.com/jinydev/markquill_for_mac</span><span class="p">)</span>
+</code></pre></div>    </div>
 
-<hr />
+    <p><a href="https://github.com/jinydev/markquill_for_mac">MarkSketch GitHub 저장소</a></p>
 
-<h2 id="2-기본-이미지-대체-텍스트경로--완전-지원">2. 기본 이미지 (<code class="language-plaintext highlighter-rouge">![대체 텍스트](경로)</code>) — 완전 지원</h2>
+    <ul>
+      <li><strong>단축키</strong>: <code class="language-plaintext highlighter-rouge">⌘K</code> (서식 툴바 링크 아이콘)</li>
+      <li><strong>보안(XSS 방어)</strong>: <code class="language-plaintext highlighter-rouge">javascript:</code> 및 <code class="language-plaintext highlighter-rouge">vbscript:</code> 스킴 링크는 렌더링 시 자동으로 차단(<code class="language-plaintext highlighter-rouge">#</code>)됩니다.</li>
+      <li><strong>참고</strong>: 참조형 링크(<code class="language-plaintext highlighter-rouge">[링크][id]</code>) 및 꺾쇠 자동 링크(<code class="language-plaintext highlighter-rouge">&lt;https://...&gt;</code>)는 현재 미지원이므로 인라인 링크 형식을 사용해 주세요.</li>
+    </ul>
 
-<p>링크 문법 앞에 느낌표(<code class="language-plaintext highlighter-rouge">!</code>)를 붙여 이미지를 삽입합니다.</p>
+  </div>
+</section>
 
-<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">![</span><span class="nv">대체 텍스트</span><span class="p">](</span><span class="sx">./img/sample.png</span><span class="p">)</span>
+<section class="ms-doc-section">
+  <h2 id="section">2. 기본 이미지 (<code class="language-plaintext highlighter-rouge">![대체 텍스트](경로)</code>) — 완전 지원</h2>
+
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/thumb_ai_image_svg.jpg" alt="2. 기본 이미지 (![대체 텍스트](경로)) — 완전 지원" loading="lazy" />
+</figure>
+
+  <div class="ms-doc-section-intro">
+
+    <p>링크 문법 앞에 느낌표(<code class="language-plaintext highlighter-rouge">!</code>)를 붙여 이미지를 삽입합니다.</p>
+
+    <div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">![</span><span class="nv">대체 텍스트</span><span class="p">](</span><span class="sx">./img/sample.png</span><span class="p">)</span>
 <span class="p">![</span><span class="nv">외부 이미지</span><span class="p">](</span><span class="sx">https://example.com/logo.png</span><span class="p">)</span>
 <span class="p">![](</span><span class="sx">)</span>
-</code></pre></div></div>
+</code></pre></div>    </div>
 
-<ul>
-  <li><strong>단축키 &amp; 붙여넣기</strong>: <code class="language-plaintext highlighter-rouge">⇧⌘I</code>로 이미지 파일을 선택하거나, 클립보드 이미지를 <strong><code class="language-plaintext highlighter-rouge">⌘V</code>로 붙여넣기</strong>하면 문서 하위 <code class="language-plaintext highlighter-rouge">./img/</code> 폴더에 자동 저장되고 상대경로가 삽입됩니다.</li>
-  <li><strong>빈 이미지 플레이스홀더</strong>: 경로가 비어 있는 <code class="language-plaintext highlighter-rouge">![]()</code>를 입력하면 Preview에서 클릭 한 번으로 이미지 파일을 바로 고를 수 있는 플레이스홀더 배지로 표시됩니다.</li>
-  <li><strong>로컬 경로 보안 로딩</strong>: <code class="language-plaintext highlighter-rouge">./img/...</code> 상대경로는 MarkSketch 내부 커스텀 스킴(<code class="language-plaintext highlighter-rouge">markquill-local://</code>)으로 안전하게 렌더링됩니다.</li>
-  <li><strong>크기·정렬·캡션 조절</strong>: 이미지의 너비, 좌/중앙/우 정렬, 비율(<code class="language-plaintext highlighter-rouge">16:9</code>), 테두리·그림자·캡션을 조절하려면 MarkSketch 확장 문법인 <a href="../extended/01-이미지-크기-배치.html">2.1 이미지 크기 · 배치 · 비율 · 캡션</a>을 참고하세요.</li>
-  <li><strong>통합 <code class="language-plaintext highlighter-rouge">![]()</code> 미디어 임베드 (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</strong>: 동일한 <code class="language-plaintext highlighter-rouge">![]()</code> 문법에 YouTube URL, 외부/로컬 동영상(<code class="language-plaintext highlighter-rouge">.mp4</code>, <code class="language-plaintext highlighter-rouge">.webm</code>, <code class="language-plaintext highlighter-rouge">.mov</code>, <code class="language-plaintext highlighter-rouge">.m4v</code>, <code class="language-plaintext highlighter-rouge">.ogv</code>), 오디오(<code class="language-plaintext highlighter-rouge">.mp3</code>, <code class="language-plaintext highlighter-rouge">.wav</code>, <code class="language-plaintext highlighter-rouge">.m4a</code>, <code class="language-plaintext highlighter-rouge">.ogg</code>, <code class="language-plaintext highlighter-rouge">.aac</code>, <code class="language-plaintext highlighter-rouge">.flac</code>, <code class="language-plaintext highlighter-rouge">.opus</code>)를 넣으면 네이티브 HTML5 플레이어와 로컬 Byte-Range 스트리밍으로 바로 재생됩니다. 자세한 안내는 <a href="../extended/06-Mermaid-다이어그램-및-YouTube-임베드.html">2.6 통합 미디어 임베드</a>를 참고하세요.</li>
-</ul>
+    <ul>
+      <li><strong>단축키 &amp; 붙여넣기</strong>: <code class="language-plaintext highlighter-rouge">⇧⌘I</code>로 이미지 파일을 선택하거나, 클립보드 이미지를 <strong><code class="language-plaintext highlighter-rouge">⌘V</code>로 붙여넣기</strong>하면 문서 하위 <code class="language-plaintext highlighter-rouge">./img/</code> 폴더에 자동 저장되고 상대경로가 삽입됩니다.</li>
+      <li><strong>빈 이미지 플레이스홀더</strong>: 경로가 비어 있는 <code class="language-plaintext highlighter-rouge">![]()</code>를 입력하면 Preview에서 클릭 한 번으로 이미지 파일을 바로 고를 수 있는 플레이스홀더 배지로 표시됩니다.</li>
+      <li><strong>로컬 경로 보안 로딩</strong>: <code class="language-plaintext highlighter-rouge">./img/...</code> 상대경로는 MarkSketch 내부 커스텀 스킴(<code class="language-plaintext highlighter-rouge">markquill-local://</code>)으로 안전하게 렌더링됩니다.</li>
+      <li><strong>크기·정렬·캡션 조절</strong>: 이미지의 너비, 좌/중앙/우 정렬, 비율(<code class="language-plaintext highlighter-rouge">16:9</code>), 테두리·그림자·캡션을 조절하려면 MarkSketch 확장 문법인 <a href="../extended/01-이미지-크기-배치.html">2.1 이미지 크기 · 배치 · 비율 · 캡션</a>을 참고하세요.</li>
+      <li><strong>통합 <code class="language-plaintext highlighter-rouge">![]()</code> 미디어 임베드 (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</strong>: 동일한 <code class="language-plaintext highlighter-rouge">![]()</code> 문법에 YouTube URL, 외부/로컬 동영상(<code class="language-plaintext highlighter-rouge">.mp4</code>, <code class="language-plaintext highlighter-rouge">.webm</code>, <code class="language-plaintext highlighter-rouge">.mov</code>, <code class="language-plaintext highlighter-rouge">.m4v</code>, <code class="language-plaintext highlighter-rouge">.ogv</code>), 오디오(<code class="language-plaintext highlighter-rouge">.mp3</code>, <code class="language-plaintext highlighter-rouge">.wav</code>, <code class="language-plaintext highlighter-rouge">.m4a</code>, <code class="language-plaintext highlighter-rouge">.ogg</code>, <code class="language-plaintext highlighter-rouge">.aac</code>, <code class="language-plaintext highlighter-rouge">.flac</code>, <code class="language-plaintext highlighter-rouge">.opus</code>)를 넣으면 네이티브 HTML5 플레이어와 로컬 Byte-Range 스트리밍으로 바로 재생됩니다. 자세한 안내는 <a href="../extended/06-Mermaid-다이어그램-및-YouTube-임베드.html">2.6 통합 미디어 임베드</a>를 참고하세요.</li>
+    </ul>
 
-<hr />
+  </div>
+</section>
 
-<h2 id="3-표-gfm-tables--완전-지원">3. 표 (GFM Tables) — 완전 지원</h2>
+<section class="ms-doc-section">
+  <h2 id="gfm-tables---">3. 표 (GFM Tables) — 완전 지원</h2>
 
-<p>파이프(<code class="language-plaintext highlighter-rouge">|</code>)와 하이픈(<code class="language-plaintext highlighter-rouge">-</code>)으로 표를 만들고, 헤더 아래 구분선에서 콜론(<code class="language-plaintext highlighter-rouge">:</code>) 위치로 열 정렬을 지정합니다.</p>
+  <figure class="ms-doc-section-media">
+<img src="/assets/img/features/thumb_syntax_tables_excel.jpg" alt="3. 표 (GFM Tables) — 완전 지원" loading="lazy" />
+</figure>
 
-<ul>
-  <li><strong><code class="language-plaintext highlighter-rouge">:---</code> (또는 <code class="language-plaintext highlighter-rouge">---</code>)</strong>: 왼쪽 정렬 (기본)</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">:---:</code></strong>: 가운데 정렬</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">---:</code></strong>: 오른쪽 정렬</li>
-</ul>
+  <div class="ms-doc-section-intro">
 
-<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>| 기능 | 단축키 | 정렬 예시 |
+    <p>파이프(<code class="language-plaintext highlighter-rouge">|</code>)와 하이픈(<code class="language-plaintext highlighter-rouge">-</code>)으로 표를 만들고, 헤더 아래 구분선에서 콜론(<code class="language-plaintext highlighter-rouge">:</code>) 위치로 열 정렬을 지정합니다.</p>
+
+    <ul>
+      <li><strong><code class="language-plaintext highlighter-rouge">:---</code> (또는 <code class="language-plaintext highlighter-rouge">---</code>)</strong>: 왼쪽 정렬 (기본)</li>
+      <li><strong><code class="language-plaintext highlighter-rouge">:---:</code></strong>: 가운데 정렬</li>
+      <li><strong><code class="language-plaintext highlighter-rouge">---:</code></strong>: 오른쪽 정렬</li>
+    </ul>
+
+    <div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>| 기능 | 단축키 | 정렬 예시 |
 |:---|:---:|---:|
 | 저장 | <span class="sb">`⌘S`</span> | 100% |
 | 실행 취소 | <span class="sb">`⌘Z`</span> | 150단계 |
 | 다시읽기 | <span class="sb">`⇧⌘R`</span> | 실시간 감지 |
-</code></pre></div></div>
+</code></pre></div>    </div>
 
-<p><strong>실제 렌더링 결과:</strong></p>
+    <p><strong>실제 렌더링 결과:</strong></p>
 
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">기능</th>
-      <th style="text-align: center">단축키</th>
-      <th style="text-align: right">정렬 예시</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left">저장</td>
-      <td style="text-align: center"><code class="language-plaintext highlighter-rouge">⌘S</code></td>
-      <td style="text-align: right">100%</td>
-    </tr>
-    <tr>
-      <td style="text-align: left">실행 취소</td>
-      <td style="text-align: center"><code class="language-plaintext highlighter-rouge">⌘Z</code></td>
-      <td style="text-align: right">150단계</td>
-    </tr>
-    <tr>
-      <td style="text-align: left">다시읽기</td>
-      <td style="text-align: center"><code class="language-plaintext highlighter-rouge">⇧⌘R</code></td>
-      <td style="text-align: right">실시간 감지</td>
-    </tr>
-  </tbody>
-</table>
+    <table>
+      <thead>
+        <tr>
+          <th style="text-align: left">기능</th>
+          <th style="text-align: center">단축키</th>
+          <th style="text-align: right">정렬 예시</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="text-align: left">저장</td>
+          <td style="text-align: center"><code class="language-plaintext highlighter-rouge">⌘S</code></td>
+          <td style="text-align: right">100%</td>
+        </tr>
+        <tr>
+          <td style="text-align: left">실행 취소</td>
+          <td style="text-align: center"><code class="language-plaintext highlighter-rouge">⌘Z</code></td>
+          <td style="text-align: right">150단계</td>
+        </tr>
+        <tr>
+          <td style="text-align: left">다시읽기</td>
+          <td style="text-align: center"><code class="language-plaintext highlighter-rouge">⇧⌘R</code></td>
+          <td style="text-align: right">실시간 감지</td>
+        </tr>
+      </tbody>
+    </table>
 
-<ul>
-  <li>표 셀 안에서도 <strong>굵게</strong>, <em>기울임</em>, <code class="language-plaintext highlighter-rouge">인라인 코드</code>, 링크 등 인라인 서식을 자유롭게 사용할 수 있습니다.</li>
-</ul>
-
-<h3 id="31-오프라인-excelxlsx--csv--tsv--마크다운-표-자동-삽입-v111">3.1 오프라인 Excel(<code class="language-plaintext highlighter-rouge">.xlsx</code>) · CSV · TSV → 마크다운 표 자동 삽입 (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</h3>
-
-<p>직접 파이프(<code class="language-plaintext highlighter-rouge">|</code>)를 입력하지 않고도 기존 엑셀이나 CSV 데이터를 100% 오프라인에서 마크다운 표로 변환해 즉시 삽입할 수 있습니다 <em>(macOS · Windows · iOS · Android 전 플랫폼 지원)</em>.</p>
-
-<ol>
-  <li>상단 서식 툴바의 <strong>표 아이콘(<code class="language-plaintext highlighter-rouge">⊞</code>)</strong>을 클릭 → <strong><code class="language-plaintext highlighter-rouge">Excel (.xlsx) / CSV 파일에서 표 삽입...</code></strong>을 선택합니다. <em>(또는 좌측 파일 탐색기에서 <code class="language-plaintext highlighter-rouge">.xlsx</code>, <code class="language-plaintext highlighter-rouge">.csv</code>, <code class="language-plaintext highlighter-rouge">.tsv</code> 파일을 우클릭해 바로 삽입할 수 있습니다.)</em></li>
-  <li><strong>시트 선택</strong>(<code class="language-plaintext highlighter-rouge">.xlsx</code> 멀티시트 지원), <strong>첫 행을 표 헤더로 사용</strong>, <strong>숫자 열 자동 우측 정렬(<code class="language-plaintext highlighter-rouge">---:</code>)</strong>, <strong>최대 삽입 행 수</strong> 옵션을 조정하며 실시간 미리보기를 확인합니다.</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">표 삽입</code></strong>을 누르면 현재 커서 위치에 깔끔하게 이스케이프된(<code class="language-plaintext highlighter-rouge">|</code> → <code class="language-plaintext highlighter-rouge">\|</code>, 줄바꿈 → <code class="language-plaintext highlighter-rouge">&lt;br&gt;</code>) GFM 마크다운 표가 자동 삽입됩니다.
     <ul>
-      <li>한글 Windows Excel에서 저장한 <strong>CP949 / EUC-KR CSV</strong>와 <strong>UTF-8 BOM CSV</strong> 모두 깨짐 없이 자동 인식합니다.</li>
+      <li>표 셀 안에서도 <strong>굵게</strong>, <em>기울임</em>, <code class="language-plaintext highlighter-rouge">인라인 코드</code>, 링크 등 인라인 서식을 자유롭게 사용할 수 있습니다.</li>
     </ul>
-  </li>
-</ol>
 
-<hr />
+  </div>
 
-<table>
-  <tbody>
-    <tr>
-      <td><a href="./02-목록-체크박스-인용구.html">← 이전: 1.2 목록 · 체크리스트 · 인용구</a></td>
-      <td><a href="./">기본 문법 개요</a></td>
-      <td><a href="./04-코드블록-HTML.html">다음: 1.4 코드 블록 · Raw HTML →</a></td>
-    </tr>
-  </tbody>
-</table>
+  <article class="ms-doc-article">
+    <h3 id="excelxlsx--csv--tsv------v111">3.1 오프라인 Excel(<code class="language-plaintext highlighter-rouge">.xlsx</code>) · CSV · TSV → 마크다운 표 자동 삽입 (<code class="language-plaintext highlighter-rouge">v1.1.1</code>)</h3>
+
+    <div class="ms-doc-article-grid">
+<figure class="ms-doc-article-media">
+<img src="/assets/img/features/thumb_syntax_tables_excel.jpg" alt="3.1 오프라인 Excel(.xlsx) · CSV · TSV → 마크다운 표 자동 삽입 (v1.1.1)" loading="lazy" />
+</figure>
+<div class="ms-doc-article-body">
+
+        <p>직접 파이프(<code class="language-plaintext highlighter-rouge">|</code>)를 입력하지 않고도 기존 엑셀이나 CSV 데이터를 100% 오프라인에서 마크다운 표로 변환해 즉시 삽입할 수 있습니다 <em>(macOS · Windows · iOS · Android 전 플랫폼 지원)</em>.</p>
+
+        <ol>
+          <li>상단 서식 툴바의 <strong>표 아이콘(<code class="language-plaintext highlighter-rouge">⊞</code>)</strong>을 클릭 → <strong><code class="language-plaintext highlighter-rouge">Excel (.xlsx) / CSV 파일에서 표 삽입...</code></strong>을 선택합니다. <em>(또는 좌측 파일 탐색기에서 <code class="language-plaintext highlighter-rouge">.xlsx</code>, <code class="language-plaintext highlighter-rouge">.csv</code>, <code class="language-plaintext highlighter-rouge">.tsv</code> 파일을 우클릭해 바로 삽입할 수 있습니다.)</em></li>
+          <li><strong>시트 선택</strong>(<code class="language-plaintext highlighter-rouge">.xlsx</code> 멀티시트 지원), <strong>첫 행을 표 헤더로 사용</strong>, <strong>숫자 열 자동 우측 정렬(<code class="language-plaintext highlighter-rouge">---:</code>)</strong>, <strong>최대 삽입 행 수</strong> 옵션을 조정하며 실시간 미리보기를 확인합니다.</li>
+        </ol>
+
+      </div>
+</div>
+
+    <div class="ms-doc-article-wide">
+
+      <ol start="3">
+        <li><strong><code class="language-plaintext highlighter-rouge">표 삽입</code></strong>을 누르면 현재 커서 위치에 깔끔하게 이스케이프된(<code class="language-plaintext highlighter-rouge">|</code> → <code class="language-plaintext highlighter-rouge">\|</code>, 줄바꿈 → <code class="language-plaintext highlighter-rouge">&lt;br&gt;</code>) GFM 마크다운 표가 자동 삽입됩니다.
+          <ul>
+            <li>한글 Windows Excel에서 저장한 <strong>CP949 / EUC-KR CSV</strong>와 <strong>UTF-8 BOM CSV</strong> 모두 깨짐 없이 자동 인식합니다.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <table>
+        <tbody>
+          <tr>
+            <td><a href="./02-목록-체크박스-인용구.html">← 이전: 1.2 목록 · 체크리스트 · 인용구</a></td>
+            <td><a href="./">기본 문법 개요</a></td>
+            <td><a href="./04-코드블록-HTML.html">다음: 1.4 코드 블록 · Raw HTML →</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+  </article>
+</section>
 
     </div>
 
@@ -1367,23 +1657,54 @@
     background: #4ade80;
     display: inline-block;
   }
-  .mq-footer-mail {
+  .mq-footer-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .mq-footer-mail-inline {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 5px;
+    color: #475569;
     font-weight: 600;
-    color: #334155;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 999px;
-    padding: 4px 12px;
     text-decoration: none;
-    transition: border-color 0.14s ease, color 0.14s ease;
+    transition: color 0.14s ease;
   }
-  .mq-footer-mail:hover {
-    border-color: #2563eb;
+  .mq-footer-mail-inline:hover {
     color: #2563eb;
+  }
+  .mq-footer-langs {
+    border-top: 1px solid #eef2f6;
+    padding: 0.85rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.79rem;
+  }
+  .mq-footer-lang-link {
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.79rem;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.14s ease, background 0.14s ease;
+  }
+  .mq-footer-lang-link:hover {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.06);
+  }
+  .mq-footer-lang-link.is-active {
+    color: #0f172a;
+    font-weight: 700;
+    background: #e2e8f0;
   }
   .mq-footer-bottom {
     border-top: 1px solid #e2e8f0;
@@ -1405,9 +1726,9 @@
 
 <footer class="mq-footer mt-5 pt-5 pb-4">
   <div class="container">
-    <div class="row g-4 pb-4 align-items-start">
-      <!-- 1열: 브랜드 소개 + 공식 스토어 버튼 + 문의 메일 -->
-      <div class="col-lg-4">
+    <div class="row g-4 pb-4 align-items-start justify-content-between">
+      <!-- 좌측: 브랜드 소개 + 공식 스토어 버튼 + 5대 플랫폼 목록 -->
+      <div class="col-lg-5">
         <div class="d-flex align-items-center gap-2 mb-2">
           <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">MarkSketch</span>
@@ -1448,113 +1769,106 @@
           </a>
         </div>
 
-        <a href="mailto:support@jiny.app" class="mq-footer-mail">
-          <i class="bi bi-envelope"></i>
-          <span>support@jiny.app</span>
-        </a>
+        <!-- 5대 플랫폼 목록 (스토어 버튼 하단) -->
+        <div class="mq-footer-platforms">
+          <span>macOS</span><span>·</span><span>Windows</span><span>·</span><span>iPad</span><span>·</span><span>iPhone</span><span>·</span><span>Android</span>
+        </div>
       </div>
 
-      <!-- 2열: 제품 -->
-      <div class="col-6 col-md-4 col-lg-2">
-        <div class="mq-footer-heading">제품</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/ko/feature.html" class="mq-footer-link">주요 기능 소개</a>
-          </li>
-          
-          <li>
-            <a href="/ko/pricing.html" class="mq-footer-link">가격 및 플랜</a>
-          </li>
-          
-          <li>
-            <a href="/ko/download.html" class="mq-footer-link">다운로드 센터</a>
-          </li>
-          
-          <li>
-            <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html" class="mq-footer-link">설치 및 화면 구성</a>
-          </li>
-          
-          <li>
-            <a href="/ko/changelog.html" class="mq-footer-link">업데이트 (v1.1.1)</a>
-          </li>
-          
-        </ul>
-      </div>
+      <!-- 우측: 제품 & 매뉴얼 2열 배치 -->
+      <div class="col-lg-6 ms-lg-auto">
+        <div class="row g-4 justify-content-lg-end">
+          <div class="col-6 col-sm-5 col-lg-5">
+            <div class="mq-footer-heading">제품</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/ko/feature.html" class="mq-footer-link">주요 기능 소개</a>
+              </li>
+              
+              <li>
+                <a href="/ko/pricing.html" class="mq-footer-link">가격 및 플랜</a>
+              </li>
+              
+              <li>
+                <a href="/ko/download.html" class="mq-footer-link">다운로드 센터</a>
+              </li>
+              
+              <li>
+                <a href="/ko/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%94%EB%A9%B4%EA%B5%AC%EC%84%B1.html" class="mq-footer-link">설치 및 화면 구성</a>
+              </li>
+              
+              <li>
+                <a href="/ko/changelog.html" class="mq-footer-link">업데이트 (v1.1.1)</a>
+              </li>
+              
+            </ul>
+          </div>
 
-      <!-- 3열: 매뉴얼 -->
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">매뉴얼</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/ko/start/"
-               
-               class="mq-footer-link">사용자 매뉴얼 홈</a>
-          </li>
-          
-          <li>
-            <a href="/ko/syntax/"
-               
-               class="mq-footer-link">표준 · 확장 문법</a>
-          </li>
-          
-          <li>
-            <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html"
-               
-               class="mq-footer-link">8종 차트 · 접기 문법</a>
-          </li>
-          
-          <li>
-            <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html"
-               
-               class="mq-footer-link">7종 문서 내보내기 (PPTX·DOCX)</a>
-          </li>
-          
-          <li>
-            <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html"
-               
-               class="mq-footer-link">환경 설정 · 단축키</a>
-          </li>
-          
-        </ul>
-      </div>
-
-      <!-- 4열: 특화 기능 · 지원 -->
-      <div class="col-12 col-md-4 col-lg-3">
-        <div class="mq-footer-heading">특화 기능 · 지원</div>
-        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-          
-          <li>
-            <a href="/ko/annotation/" class="mq-footer-link">판서 · 발표 · MP4 녹화</a>
-          </li>
-          
-          <li>
-            <a href="/ko/git/" class="mq-footer-link">내장 Git 소스 제어</a>
-          </li>
-          
-          <li>
-            <a href="/ko/ai/" class="mq-footer-link">BYOK AI · 이미지 생성</a>
-          </li>
-          
-          <li>
-            <a href="/ko/support.html" class="mq-footer-link">고객 지원 · FAQ</a>
-          </li>
-          
-          <li>
-            <a href="/ko/privacy.html" class="mq-footer-link">이용약관 · 개인정보방침</a>
-          </li>
-          
-        </ul>
+          <div class="col-6 col-sm-6 col-lg-5">
+            <div class="mq-footer-heading">매뉴얼</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              
+              <li>
+                <a href="/ko/start/"
+                   
+                   class="mq-footer-link">사용자 매뉴얼 홈</a>
+              </li>
+              
+              <li>
+                <a href="/ko/syntax/"
+                   
+                   class="mq-footer-link">표준 · 확장 문법</a>
+              </li>
+              
+              <li>
+                <a href="/ko/syntax/extended/07-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%EC%B0%A8%ED%8A%B8-%EB%B0%8F-%EC%A0%91%EA%B8%B0-%EC%95%84%EC%BD%94%EB%94%94%EC%96%B8.html"
+                   
+                   class="mq-footer-link">8종 차트 · 접기 문법</a>
+              </li>
+              
+              <li>
+                <a href="/ko/start/export/01-%EB%AC%B8%EC%84%9C-%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0-5%EC%A2%85.html"
+                   
+                   class="mq-footer-link">7종 문서 내보내기 (PPTX·DOCX)</a>
+              </li>
+              
+              <li>
+                <a href="/ko/start/03-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8B%A8%EC%B6%95%ED%82%A4.html"
+                   
+                   class="mq-footer-link">환경 설정 · 단축키</a>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 하단 바: 그레이스케일 로고 아이콘 + 저작권 + 정책 링크 -->
+    <!-- 하단 언어 선택 바 (7개 국어 · 중앙 배치) -->
+    <div class="mq-footer-langs" aria-label="Language selection">
+      <a href="/" class="mq-footer-lang-link " data-lang="en">English</a>
+      <a href="/ko/" class="mq-footer-lang-link is-active" data-lang="ko">한국어</a>
+      <a href="/jp/" class="mq-footer-lang-link " data-lang="jp">日本語</a>
+      <a href="/zh/" class="mq-footer-lang-link " data-lang="zh">中文</a>
+      <a href="/de/" class="mq-footer-lang-link " data-lang="de">Deutsch</a>
+      <a href="/es/" class="mq-footer-lang-link " data-lang="es">Español</a>
+      <a href="/fr/" class="mq-footer-lang-link " data-lang="fr">Français</a>
+    </div>
+
+    <!-- 하단 바: 그레이스케일 로고 + 저작권 + 문의 메일 + 정책 링크 -->
     <div class="mq-footer-bottom pt-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 mq-footer-gray-brand text-secondary">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mq-footer-gray-brand text-secondary">
         <img src="/assets/img/marksketch_icon.png" alt="MarkSketch" class="mq-footer-gray-logo">
         <span>&copy; 2026 <strong class="text-secondary">JinyDev</strong>. All Rights Reserved.</span>
-        <span class="d-none d-xl-inline text-muted">· macOS · Windows · iPad · iPhone · Android</span>
+        <span class="text-muted">·</span>
+        <a href="mailto:support@jiny.app" class="mq-footer-mail-inline">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>support@jiny.app</span>
+        </a>
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
         <a href="/ko/support.html" class="mq-footer-link" style="font-size: 0.79rem;">고객 지원</a>
